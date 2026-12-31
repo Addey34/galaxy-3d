@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "jewitt-2018-311p",
+  "role": "fact-source",
+  "publisher": "Jewitt et al.",
+  "title": "The Nucleus of Active Asteroid 311P/(2013 P5) PANSTARRS",
+  "url": "https://arxiv.org/abs/1804.05897",
+  "kind": "article",
+  "journal": "The Astronomical Journal",
+  "published": "2018",
+  "accessed": "2026-12-31"
+}

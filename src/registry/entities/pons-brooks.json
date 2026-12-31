@@ -1,0 +1,113 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "pons-brooks",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Pons-Brooks",
+      "fr": "Pons-Brooks",
+      "es": "Pons-Brooks",
+      "pt-BR": "Pons-Brooks"
+    },
+    "a": 17.22582689190631,
+    "e": 0.9546254319586089,
+    "iDeg": 74.0248804312729,
+    "omDeg": 255.8924966278097,
+    "wDeg": 198.9984664098639,
+    "maDeg": 8.557778966671881,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "comet",
+    "color": "0xa6f2a0",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "A comet that comes back every 71 years, almost like Halley’s. Jean-Louis Pons found it in Marseille in 1812, William Brooks saw it again in 1883. Before its return in April 2024, outbursts gave it a strange horned shape on photographs, and it was nicknamed the devil comet. Next visit: 2095.",
+      "fr": "Une comète qui revient tous les 71 ans, presque comme celle de Halley. Jean-Louis Pons l’a trouvée à Marseille en 1812, William Brooks l’a revue en 1883. Avant son retour d’avril 2024, des éruptions lui ont donné sur les photos une étrange forme à cornes, et on l’a surnommée la comète du diable. Prochaine visite : 2095.",
+      "es": "Un cometa que vuelve cada 71 años, casi como el de Halley. Jean-Louis Pons lo halló en Marsella en 1812 y William Brooks volvió a verlo en 1883. Antes de su regreso de abril de 2024, unas erupciones le dieron en las fotos una extraña forma con cuernos, y lo apodaron el cometa del diablo. Próxima visita: 2095.",
+      "pt-BR": "Um cometa que volta a cada 71 anos, quase como o de Halley. Jean-Louis Pons o encontrou em Marselha em 1812, e William Brooks o viu de novo em 1883. Antes do seu retorno em abril de 2024, erupções lhe deram nas fotos uma estranha forma com chifres, e ele foi apelidado de cometa do diabo. Próxima visita: 2095."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/12P/Pons%E2%80%93Brooks",
+      "fr": "https://fr.wikipedia.org/wiki/12P/Pons-Brooks",
+      "es": "https://es.wikipedia.org/wiki/12P/Pons-Brooks",
+      "pt-BR": "https://pt.wikipedia.org/wiki/12P/Pons-Brooks"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 17,
+      "source": "ye-2020-pons-brooks",
+      "method": "derived",
+      "uncertainty": 6,
+      "detail": {
+        "en": "probably too large, its authors say: dust and gas added to the light of the nucleus",
+        "fr": "sans doute trop grand, disent ses auteurs : de la poussière et du gaz s’ajoutaient à la lumière du noyau",
+        "es": "probablemente demasiado grande, dicen sus autores: polvo y gas se sumaban a la luz del núcleo",
+        "pt-BR": "provavelmente grande demais, dizem os seus autores: poeira e gás se somavam à luz do núcleo"
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=12P;CAP;, CENTER=500@0).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

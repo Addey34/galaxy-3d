@@ -10,6 +10,8 @@
  *     "shapeGap": { "reason": …, "source": … }, "command": "3;", "barycentric": true, "names": { … }, "description": { en, fr, es, pt-BR } }
  * `facts`, `albedo`, `elements` : ce qu'un article publie et que la SBDB ignore (voir `lib/small-body-record.mjs`) ; `axis` : la source
  * d'une forme de `articles.*.shapeOf` (ou `articleSpins`), dont l'inclinaison de l'axe se calcule ; `mesh` : un maillage hors de DAMIT, sans rotation.
+ * `lifespan` : `{ from?, to? }`, un corps détruit (ISON, 2008 TC3) ; alors `epochJd` (une époque de son vivant) et `startTime`, `stopTime` (les bornes de son fichier)
+ * vont avec. `segments` : ses passages près d'une planète, `{ "duende-earth": { "center": "earth", "startTime": …, "stopTime": …, "stepDays": … } }`.
  * `damit.spin` absent : DAMIT ne joint pas de fichier de l'UAI, le relevé calcule la rotation.
  * `official` : le nom des tables, quand le nôtre s'en écarte (« Juno (asteroid) », parce que la sonde Juno a déjà pris le nom).
  * `article` : le titre anglais de Wikipédia, d'où viennent les liens et les noms des trois autres langues ; `names` les corrige.
@@ -222,14 +224,15 @@ function tilt({ poleRaDeg: [ra], poleDecDeg: [dec] }, { iDeg, omDeg }) {
 }
 
 for (const body of bodies) {
-  const { id, command } = body;
+  const { id, command, epochJd = EPOCH_JD } = body;
+  const epoch = new Date((epochJd - 2440587.5) * 86_400_000).toISOString();
   const facts = snapshot.sbdb[id];
   const printed = node(
     'scripts/derive-small-body-elements.mjs',
     command,
     body.horizonsName ?? facts.fullname.trim(),
     '--epoch',
-    String(EPOCH_JD),
+    String(epochJd),
     '--years',
     '0',
     ...(body.barycentric ? ['--center', '500@0'] : [])
@@ -243,13 +246,12 @@ for (const body of bodies) {
         value(key),
       ])
     ),
-    epoch: new Date((EPOCH_JD - 2440587.5) * 86_400_000).toISOString(),
+    epoch,
     ...(body.barycentric ? { barycentric: true } : {}),
   };
-  const [, x, y, z] =
-    /\['2026-01-01T00:00:00\.000Z', ([-+.\de]+), ([-+.\de]+), ([-+.\de]+)\]/.exec(
-      printed
-    );
+  const [, x, y, z] = new RegExp(
+    `\\['${epoch}', ([-+.\\de]+), ([-+.\\de]+), ([-+.\\de]+)\\]`
+  ).exec(printed);
   add(
     'src/config/smallBodyReferenceVectors.json',
     ['epoch'],
@@ -339,8 +341,19 @@ for (const body of bodies) {
     target: command,
     expectedName: (body.official ?? body.names.en).toLowerCase(),
     center: 'sun',
-    splitAtSolutionEpoch: true,
+    // Une trajectoire que JPL a calculée d'avance (Siding Spring) n'a pas d'époque de solution : rien à couper.
+    ...(body.precomputed ? {} : { splitAtSolutionEpoch: true }),
+    ...(body.startTime ? { startTime: body.startTime } : {}),
+    ...(body.stopTime ? { stopTime: body.stopTime } : {}),
   });
+  for (const [name, segment] of Object.entries(body.segments ?? {}))
+    add('scripts/horizons-small-bodies.json', ['bodies'], name, {
+      target: command,
+      expectedName: (body.official ?? body.names.en).toLowerCase(),
+      segmentOf: id,
+      approach: true,
+      ...segment,
+    });
   add('scripts/validation-targets.json', ['targets'], id, {
     command,
     expect: (body.official ?? body.names.en).toLowerCase(),
@@ -363,7 +376,9 @@ for (const body of bodies) {
 
 const names = bodies.map(({ id }) => id).join(',');
 const placed = json('public/assets/ephemerides/manifest.json').bodies;
-const missing = bodies.filter(({ id }) => !placed[id]).map(({ id }) => id);
+const missing = bodies
+  .flatMap(({ id, segments }) => [id, ...Object.keys(segments ?? {})])
+  .filter((id) => !placed[id]);
 if (missing.length > 0)
   node(
     'scripts/generate-horizons-ephemerides.mjs',

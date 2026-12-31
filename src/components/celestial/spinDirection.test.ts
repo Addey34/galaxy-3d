@@ -62,6 +62,9 @@ const animationSystem = {
 const DATE = new Date('2026-03-15T00:00:00Z');
 /** Pas de simulation du test, en secondes. Grand pour sortir du bruit numérique, moins d'un demi-tour du plus rapide (Kamoʻoalewa, 28 min). */
 const STEP_S = 500;
+/** Un pas où le corps fait moins d'un demi-tour : 2008 TC3 tourne en 97 secondes, 1998 KY26 en cinq minutes. */
+const stepOf = (cfg: CelestialBodyConfig): number =>
+  Math.min(STEP_S, 1 / Math.abs(cfg.rotationSpeed || 1e-9));
 
 const catalogue = new Map<string, CelestialBodyConfig>();
 const parentOf = new Map<string, string>();
@@ -194,8 +197,8 @@ describe('sens de rotation propre du catalogue', () => {
     const forward = buildScene();
     const backward = buildScene();
     for (const [name, cfg] of spinning) {
-      const wPlus = angularVelocity(forward[name], name, STEP_S);
-      const wMinus = angularVelocity(backward[name], name, -STEP_S);
+      const wPlus = angularVelocity(forward[name], name, stepOf(cfg));
+      const wMinus = angularVelocity(backward[name], name, -stepOf(cfg));
 
       expect(
         wPlus.length(),
@@ -249,7 +252,7 @@ describe('sens de rotation propre du catalogue', () => {
     const bodies = buildScene();
     for (const [name, cfg] of spinning) {
       const axis = bodies[name].getAxisDirection();
-      const w = angularVelocity(bodies[name], name, STEP_S);
+      const w = angularVelocity(bodies[name], name, stepOf(cfg));
       const expected =
         LEFT_HANDED.has(name) || retrograde(name)
           ? -1

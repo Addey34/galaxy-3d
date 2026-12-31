@@ -1,0 +1,112 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "2008-tc3",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "2008 TC3",
+      "fr": "2008 TC3",
+      "es": "2008 TC3",
+      "pt-BR": "2008 TC3"
+    },
+    "a": 1.265295423625434,
+    "e": 0.2812732499571657,
+    "iDeg": 2.296524791805629,
+    "omDeg": 194.1898475040321,
+    "wDeg": 233.8716347959207,
+    "maDeg": 303.968083270187,
+    "epoch": "2008-09-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xff6b5a",
+    "fallbackColor": "0x606060",
+    "lifespan": {
+      "to": "2008-10-07T02:45:40.000Z"
+    },
+    "description": {
+      "en": "The first asteroid ever seen before it struck Earth. Richard Kowalski found it in Arizona on 6 October 2008. Twenty hours later this rock a few metres wide exploded high above the desert of Sudan, at the place and time that had been worked out. Students then walked across the sand and picked up some 600 pieces of it. Galaxy shows it until it enters the air, on 7 October 2008 at 02:45 UTC.",
+      "fr": "Le premier astéroïde jamais vu avant de frapper la Terre. Richard Kowalski l’a trouvé en Arizona le 6 octobre 2008. Vingt heures plus tard, ce rocher de quelques mètres a explosé très haut au-dessus du désert du Soudan, à l’endroit et à l’heure calculés. Des étudiants ont ensuite marché dans le sable et ramassé environ 600 morceaux. Galaxy le montre jusqu’à son entrée dans l’air, le 7 octobre 2008 à 02 h 45 UTC.",
+      "es": "El primer asteroide visto antes de chocar con la Tierra. Richard Kowalski lo halló en Arizona el 6 de octubre de 2008. Veinte horas después, esta roca de unos metros explotó muy alto sobre el desierto de Sudán, en el lugar y a la hora calculados. Después, unos estudiantes caminaron por la arena y recogieron unos 600 trozos. Galaxy lo muestra hasta su entrada en el aire, el 7 de octubre de 2008 a las 02:45 UTC.",
+      "pt-BR": "O primeiro asteroide visto antes de atingir a Terra. Richard Kowalski o encontrou no Arizona em 6 de outubro de 2008. Vinte horas depois, esta rocha de alguns metros explodiu muito alto sobre o deserto do Sudão, no lugar e na hora calculados. Depois, estudantes caminharam pela areia e recolheram cerca de 600 pedaços. O Galaxy o mostra até a sua entrada no ar, em 7 de outubro de 2008 às 02:45 UTC."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/2008_TC3",
+      "fr": "https://fr.wikipedia.org/wiki/2008_TC3",
+      "es": "https://es.wikipedia.org/wiki/2008_TC3",
+      "pt-BR": "https://pt.wikipedia.org/wiki/2008_TC3"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.00175,
+      "source": "cneos-2008-tc3",
+      "method": "derived",
+      "uncertainty": 0.00075,
+      "detail": {
+        "en": "from its brightness, with a width between 2 and 5 metres",
+        "fr": "d’après son éclat, pour une largeur entre 2 et 5 mètres",
+        "es": "según su brillo, para un ancho entre 2 y 5 metros",
+        "pt-BR": "a partir do seu brilho, para uma largura entre 2 e 5 metros"
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 0.0269409,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=2008 TC3;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

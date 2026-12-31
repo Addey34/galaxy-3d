@@ -1,0 +1,133 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "ison",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "ISON",
+      "fr": "ISON",
+      "es": "ISON",
+      "pt-BR": "ISON"
+    },
+    "a": -3277.806640395169,
+    "e": 1.000003815224386,
+    "iDeg": 61.85488049498057,
+    "omDeg": 295.7383067084317,
+    "wDeg": 345.5082551478135,
+    "maDeg": -0.00174257497724706,
+    "epoch": "2013-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0xa8f0d8",
+    "fallbackColor": "0x606060",
+    "lifespan": {
+      "to": "2013-11-28T15:15:00.000Z"
+    },
+    "description": {
+      "en": "The comet that did not survive. Found in September 2012 by Vitali Nevski and Artyom Novichonok, it came for the first time from the far edge of the solar system. On 28 November 2013 it was due to pass 1.2 million kilometres above the Sun’s surface. It crumbled a few hours before. Galaxy shows it until that moment: afterwards, there was only dust.",
+      "fr": "La comète qui n’a pas survécu. Trouvée en septembre 2012 par Vitali Nevski et Artiom Novitchonok, elle venait pour la première fois du bord lointain du système solaire. Le 28 novembre 2013, elle devait passer à 1,2 million de kilomètres de la surface du Soleil. Elle s’est émiettée quelques heures avant. Galaxy la montre jusqu’à ce moment : après, il ne restait que de la poussière.",
+      "es": "El cometa que no sobrevivió. Hallado en septiembre de 2012 por Vitali Nevski y Artiom Novichónok, venía por primera vez del borde lejano del sistema solar. El 28 de noviembre de 2013 debía pasar a 1,2 millones de kilómetros de la superficie del Sol. Se deshizo unas horas antes. Galaxy lo muestra hasta ese momento: después solo quedó polvo.",
+      "pt-BR": "O cometa que não sobreviveu. Encontrado em setembro de 2012 por Vitali Nevski e Artiom Novitchonok, ele vinha pela primeira vez da borda distante do sistema solar. Em 28 de novembro de 2013, deveria passar a 1,2 milhão de quilômetros da superfície do Sol. Desfez-se algumas horas antes. O Galaxy o mostra até esse momento: depois, só restou poeira."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_ISON",
+      "fr": "https://fr.wikipedia.org/wiki/C/2012_S1_(ISON)",
+      "es": "https://es.wikipedia.org/wiki/C/2012_S1_(ISON)",
+      "pt-BR": "https://pt.wikipedia.org/wiki/C/2012_S1"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.5,
+      "source": "sekanina-kracht-2015-ison",
+      "method": "derived",
+      "uncertainty": 0.035,
+      "detail": {
+        "en": "at most: its dust also shone in the pixel where the nucleus was measured",
+        "fr": "au plus : sa poussière brillait aussi dans le pixel où le noyau a été mesuré",
+        "es": "como máximo: su polvo también brillaba en el píxel donde se midió el núcleo",
+        "pt-BR": "no máximo: a sua poeira também brilhava no pixel em que o núcleo foi medido"
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    },
+    "distanceAU": {
+      "published": false,
+      "reason": {
+        "en": "This orbit is open: the comet comes from very far away and will not come back, so it has no average distance.",
+        "fr": "Cette orbite est ouverte : la comète vient de très loin et ne reviendra pas, elle n’a donc pas de distance moyenne.",
+        "es": "Esta órbita es abierta: el cometa viene de muy lejos y no volverá, así que no tiene distancia media.",
+        "pt-BR": "Esta órbita é aberta: o cometa vem de muito longe e não voltará, portanto não tem distância média."
+      }
+    },
+    "orbitPeriodDays": {
+      "published": false,
+      "reason": {
+        "en": "This orbit is open: the comet goes past the Sun only once, so it has no year.",
+        "fr": "Cette orbite est ouverte : la comète ne passe qu’une fois près du Soleil, elle n’a donc pas d’année.",
+        "es": "Esta órbita es abierta: el cometa pasa una sola vez cerca del Sol, así que no tiene año.",
+        "pt-BR": "Esta órbita é aberta: o cometa passa uma única vez perto do Sol, portanto não tem ano."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=C/2012 S1;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

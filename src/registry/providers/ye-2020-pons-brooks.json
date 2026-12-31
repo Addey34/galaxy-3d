@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "ye-2020-pons-brooks",
+  "role": "fact-source",
+  "publisher": "Ye et al.",
+  "title": "Recovery of Returning Halley-Type Comet 12P/Pons-Brooks With the Lowell Discovery Telescope",
+  "url": "https://arxiv.org/abs/2007.01368",
+  "kind": "article",
+  "journal": "Research Notes of the AAS",
+  "published": "2020",
+  "accessed": "2026-12-31"
+}

@@ -326,6 +326,8 @@ const smallBodyElements = z
       .strict()
       .refine(({ from, to }) => from ?? to)
       .optional(),
+    /** Il tournait autour d'une planète (Shoemaker-Levy 9) : ces éléments ne valent qu'à leur date, ni distance moyenne ni année. */
+    aroundPlanet: z.literal(true).optional(),
     iDeg: z.number(),
     omDeg: z.number(),
     wDeg: z.number(),

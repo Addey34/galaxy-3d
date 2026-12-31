@@ -4404,6 +4404,10 @@
               },
               "additionalProperties": false
             },
+            "aroundPlanet": {
+              "type": "boolean",
+              "const": true
+            },
             "iDeg": {
               "type": "number"
             },

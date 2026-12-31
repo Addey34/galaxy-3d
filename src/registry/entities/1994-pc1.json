@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "1994-pc1",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "1994 PC1",
+      "fr": "1994 PC1",
+      "es": "1994 PC1",
+      "pt-BR": "1994 PC1"
+    },
+    "a": 1.348733466421494,
+    "e": 0.3294606332190045,
+    "iDeg": 33.46933691253149,
+    "omDeg": 117.8509970133633,
+    "wDeg": 47.49332041773032,
+    "maDeg": 164.0568292801834,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xffb38a",
+    "fallbackColor": "0x909090",
+    "description": {
+      "en": "One of the largest asteroids that come close to Earth: 1.1 kilometres wide. On 18 January 2022 it passed safely 2 million kilometres away, five times as far as the Moon, and amateur telescopes could follow it from one hour to the next. It spins in two hours and a half. Robert McNaught found it in Australia in 1994.",
+      "fr": "L’un des gros astéroïdes qui passent près de la Terre : 1,1 kilomètre de large. Le 18 janvier 2022, il est passé sans danger à 2 millions de kilomètres, cinq fois plus loin que la Lune, et des télescopes d’amateurs pouvaient le suivre d’une heure à l’autre. Il tourne en deux heures et demie. Robert McNaught l’a trouvé en Australie en 1994.",
+      "es": "Uno de los asteroides grandes que pasan cerca de la Tierra: 1,1 kilómetros de ancho. El 18 de enero de 2022 pasó sin peligro a 2 millones de kilómetros, cinco veces más lejos que la Luna, y los telescopios de aficionados podían seguirlo de una hora a otra. Gira en dos horas y media. Robert McNaught lo halló en Australia en 1994.",
+      "pt-BR": "Um dos grandes asteroides que passam perto da Terra: 1,1 quilômetro de largura. Em 18 de janeiro de 2022, passou sem perigo a 2 milhões de quilômetros, cinco vezes mais longe que a Lua, e telescópios de amadores podiam segui-lo de uma hora para outra. Gira em duas horas e meia. Robert McNaught o encontrou na Austrália em 1994."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/(7482)_1994_PC1",
+      "fr": "https://fr.wikipedia.org/wiki/(7482)_1994_PC1",
+      "es": "https://es.wikipedia.org/wiki/(7482)_1994_PC1"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 1.052
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.1515,
+      "detail": "radiusFromDiameter",
+      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[neos] (http://adsabs.harvard.edu/abs/2012ApJ...760L..12M)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 2.5999,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (7482;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

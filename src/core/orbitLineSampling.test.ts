@@ -8,6 +8,9 @@ import { OrbitalMechanics } from './OrbitalMechanics';
 import { SimulationClock } from './SimulationClock';
 import type { PreciseEphemerisProvider } from './PreciseEphemerisProvider';
 import { horizonsServiceFromDisk } from './horizonsTestFixture';
+import { keplerianPositionEcliptic, meanMotion } from './kepler';
+import { livesAt } from './lifespan';
+import { OPEN_ORBIT_AU } from './orbitPath';
 import type { CelestialBodies } from '@/components/systems/SceneSystem';
 import type { CelestialBodyConfig } from '@/types';
 
@@ -74,6 +77,29 @@ forEachBody(CELESTIAL_CONFIG, ({ name, config, parentName }) => {
   eccentricBodies.push({ name, config, e: elements.eccentricity });
 });
 
+/** Un monde borné dans le temps se dessine de son vivant : la veille de sa fin. */
+const aliveDate = ({ lifespan }: CelestialBodyConfig): Date =>
+  lifespan ? new Date(lifespan.toMs - 864e5) : DATE;
+
+/**
+ * Le rapport vrai entre le plus loin et le plus près. Un passage (orbite ouverte, ou de plusieurs centaines de milliers d'années) est tracé
+ * jusqu'à `OPEN_ORBIT_AU` ; ISON s'est brisée quelques heures avant son périhélie, sa ligne s'arrête où elle a fini.
+ */
+function trueRatioOf({
+  orbitalElements,
+  lifespan,
+}: CelestialBodyConfig): number {
+  const el = orbitalElements!;
+  const { eccentricity: e, semiMajorAxisAU: a } = el;
+  if (e < 1 && a < 5_000) return (1 + e) / (1 - e);
+  const perihelionMs =
+    el.epoch.getTime() - (el.meanAnomalyAtEpochRad / meanMotion(el)) * 864e5;
+  if (!lifespan || lifespan.toMs > perihelionMs)
+    return OPEN_ORBIT_AU / (a * (1 - e));
+  const end = keplerianPositionEcliptic(el, new Date(lifespan.toMs));
+  return OPEN_ORBIT_AU / Math.hypot(end.x, end.y, end.z);
+}
+
 interface LineMetrics {
   radiusRatio: number;
   maxGapDeg: number;
@@ -85,7 +111,7 @@ function measure(
   name: string,
   config: CelestialBodyConfig
 ): LineMetrics | null {
-  const points = mechanics.computeOrbitPoints(name, config, DATE);
+  const points = mechanics.computeOrbitPoints(name, config, aliveDate(config));
   if (!points) return null;
   const count = points.length / 3 - 1;
 
@@ -139,7 +165,7 @@ describe('répartition des points sur la ligne d’orbite', () => {
 
           // Rapport apoapse/periapse de l'orbite vraie. En Éducatif, la distance radiale
           // est compressée en √ (cf. `_computeEducPos`), donc le rapport l'est aussi.
-          const trueRatio = (1 + e) / (1 - e);
+          const trueRatio = trueRatioOf(config);
           const expectedRatio =
             mode === 'educ' ? Math.sqrt(trueRatio) : trueRatio;
           expect(
@@ -262,7 +288,11 @@ describe('le corps est sur sa ligne d’orbite', () => {
         if (parentName !== null || !elements || elements.barycentric) return;
         for (const iso of DATES) {
           const date = new Date(`${iso}T00:00:00Z`);
-          if (!precise.getHeliocentricAU(name, date)) continue;
+          const at = precise.getHeliocentricAU(name, date);
+          if (!at || !livesAt(config, date)) continue;
+          // La ligne d'une orbite ouverte s'arrête à 40 UA : au-delà, le corps est plus loin qu'elle.
+          if (elements.eccentricity > 1 && at.length() > OPEN_ORBIT_AU)
+            continue;
           const points = mechanics.computeOrbitPoints(name, config, date);
           const bodyAU = positions.resolve(name, config, date);
           expect(points, `${name} ${iso}`).not.toBeNull();

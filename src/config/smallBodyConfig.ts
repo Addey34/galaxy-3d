@@ -41,6 +41,8 @@ export interface SmallBodyElements {
   epoch: string;
   /** Le monde n'existe qu'entre ces instants (ISO) ; une borne absente est ouverte. */
   lifespan?: { from?: string; to?: string };
+  /** Il tournait autour d'une planète : ni distance moyenne, ni année, ni repli sur ses éléments (Shoemaker-Levy 9). */
+  aroundPlanet?: true;
   /**
    * Éléments rapportés au barycentre du Système solaire (Horizons `CENTER=500@0`) — choisi
    * corps par corps sur mesure, cf. `OrbitalElements.barycentric`.
@@ -127,8 +129,9 @@ const DEFAULT_COLOR: Record<NonNullable<SmallBodyElements['kind']>, number> = {
  */
 export function smallBodyToConfig(el: SmallBodyElements): CelestialBodyConfig {
   const kind = el.kind ?? 'asteroid';
-  // Une orbite ouverte ne se referme pas : ni distance moyenne, ni année. La fiche dit pourquoi.
-  const closed = el.e < 1;
+  // Une orbite ouverte ne se referme pas, et un fragment pris par Jupiter ne tourne pas autour du Soleil : ni distance moyenne, ni année.
+  // La fiche dit pourquoi.
+  const closed = el.e < 1 && !el.aroundPlanet;
   // Un corps barycentrique orbite le Soleil PLUS les planètes : même μ que la propagation.
   const periodDays =
     (365.256 * Math.pow(el.a, 1.5)) /
@@ -202,19 +205,23 @@ export function smallBodyToConfig(el: SmallBodyElements): CelestialBodyConfig {
       ...(el.description ? { description: el.description } : {}),
       ...(el.wiki ? { wiki: el.wiki } : {}),
     },
-    orbitalElements: {
-      semiMajorAxisAU: el.a,
-      eccentricity: el.e,
-      inclinationRad,
-      ascendingNodeRad,
-      argPerihelionRad: el.wDeg * D2R,
-      meanAnomalyAtEpochRad: el.maDeg * D2R,
-      epoch: new Date(el.epoch),
-      ...(el.barycentric ? { barycentric: true } : {}),
-      ...(el.measuredMaxDistanceAU !== undefined
-        ? { measuredMaxDistanceAU: el.measuredMaxDistanceAU }
-        : {}),
-    },
+    ...(el.aroundPlanet
+      ? {}
+      : {
+          orbitalElements: {
+            semiMajorAxisAU: el.a,
+            eccentricity: el.e,
+            inclinationRad,
+            ascendingNodeRad,
+            argPerihelionRad: el.wDeg * D2R,
+            meanAnomalyAtEpochRad: el.maDeg * D2R,
+            epoch: new Date(el.epoch),
+            ...(el.barycentric ? { barycentric: true } : {}),
+            ...(el.measuredMaxDistanceAU !== undefined
+              ? { measuredMaxDistanceAU: el.measuredMaxDistanceAU }
+              : {}),
+          },
+        }),
     ...(el.lifespan ? { lifespan: lifespanOf(el.lifespan) } : {}),
     cameraDistance: { educ: 2, explo: exploCameraDistance(el.radiusKm) },
   };

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "nssdca-shoemaker-levy-9",
+  "role": "fact-source",
+  "publisher": "NASA NSSDCA",
+  "title": "Comet Shoemaker-Levy 9 Collision with Jupiter",
+  "url": "https://nssdc.gsfc.nasa.gov/planetary/comet.html",
+  "kind": "agency",
+  "accessed": "2026-12-31"
+}

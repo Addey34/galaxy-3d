@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "ghaf",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Ghaf",
+      "fr": "Ghaf",
+      "es": "Ghaf",
+      "pt-BR": "Ghaf"
+    },
+    "a": 2.733985100426962,
+    "e": 0.1040807455622575,
+    "iDeg": 6.735837258169124,
+    "omDeg": 106.1292842232583,
+    "wDeg": 266.6401337742379,
+    "maDeg": 240.6389140916648,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x7f9a6a",
+    "fallbackColor": "0x484848",
+    "description": {
+      "en": "A dark asteroid 5.4 kilometres wide, on the route of MBR Explorer. It had only a number until the United Arab Emirates gave it the name of their national tree, the ghaf, which stays green in the middle of the desert. The spacecraft should fly past it in the early 2030s.",
+      "fr": "Un astéroïde sombre de 5,4 kilomètres, sur la route de MBR Explorer. Il n’avait qu’un numéro, jusqu’à ce que les Émirats arabes unis lui donnent le nom de leur arbre national, le ghaf, qui reste vert en plein désert. La sonde doit le survoler au début des années 2030.",
+      "es": "Un asteroide oscuro de 5,4 kilómetros, en el camino de MBR Explorer. Solo tenía un número, hasta que los Emiratos Árabes Unidos le dieron el nombre de su árbol nacional, el ghaf, que sigue verde en pleno desierto. La sonda debe sobrevolarlo a principios de la década de 2030.",
+      "pt-BR": "Um asteroide escuro de 5,4 quilômetros, no caminho da MBR Explorer. Só tinha um número, até que os Emirados Árabes Unidos lhe deram o nome da sua árvore nacional, o ghaf, que fica verde em pleno deserto. A sonda deve sobrevoá-lo no início da década de 2030."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/MBR_Explorer",
+      "fr": "https://fr.wikipedia.org/wiki/MBR_Explorer"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 5.442
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.0845,
+      "detail": "radiusFromDiameter",
+      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2011ApJ...741...68M)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (88055;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

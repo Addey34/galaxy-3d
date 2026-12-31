@@ -1,0 +1,131 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "tsuchinshan-atlas",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Tsuchinshan-ATLAS",
+      "fr": "Tsuchinshan-ATLAS",
+      "es": "Tsuchinshan-ATLAS",
+      "pt-BR": "Tsuchinshan-ATLAS"
+    },
+    "a": -9770.911108300821,
+    "e": 1.000039631421827,
+    "iDeg": 139.1398512796232,
+    "omDeg": 21.53811452933552,
+    "wDeg": 308.3376390773558,
+    "maDeg": 0.0004698159069606748,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "comet",
+    "color": "0xffd9a0",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "The great comet of October 2024. China’s Purple Mountain Observatory, called Tsuchinshan in Chinese, and the ATLAS telescope in South Africa found it at the start of 2023. It passed very close to the orbit of Mercury, then came within 71 million kilometres of Earth, with a tail that could be seen with the naked eye. It will not come back: its path now leads out of the solar system.",
+      "fr": "La grande comète d’octobre 2024. L’observatoire chinois de la Montagne Pourpre, Tsuchinshan en chinois, et le télescope ATLAS en Afrique du Sud l’ont trouvée au début de 2023. Elle est passée tout près de l’orbite de Mercure, puis à 71 millions de kilomètres de la Terre, avec une queue visible à l’œil nu. Elle ne reviendra pas : sa route mène maintenant hors du système solaire.",
+      "es": "El gran cometa de octubre de 2024. El observatorio chino de la Montaña Púrpura, Tsuchinshan en chino, y el telescopio ATLAS de Sudáfrica lo hallaron a comienzos de 2023. Pasó muy cerca de la órbita de Mercurio y luego a 71 millones de kilómetros de la Tierra, con una cola visible a simple vista. No volverá: su camino lleva ahora fuera del sistema solar.",
+      "pt-BR": "O grande cometa de outubro de 2024. O observatório chinês da Montanha Púrpura, Tsuchinshan em chinês, e o telescópio ATLAS na África do Sul o encontraram no início de 2023. Ele passou bem perto da órbita de Mercúrio e depois a 71 milhões de quilômetros da Terra, com uma cauda visível a olho nu. Não voltará: o seu caminho agora leva para fora do sistema solar."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_Tsuchinshan%E2%80%93ATLAS",
+      "fr": "https://fr.wikipedia.org/wiki/C/2023_A3_(Tsuchinshan-ATLAS)",
+      "es": "https://es.wikipedia.org/wiki/C/2023_A3_(Tsuchinshan%E2%80%93ATLAS)",
+      "pt-BR": "https://pt.wikipedia.org/wiki/C/2023_A3_(Tsuchinshan%E2%80%93ATLAS)"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 5.9,
+      "source": "liu-2025-tsuchinshan-atlas",
+      "method": "derived",
+      "uncertainty": 0.2,
+      "detail": {
+        "en": "at most: the dust around it hid the nucleus, and the ground is assumed to return 4% of the light",
+        "fr": "au plus : la poussière autour de lui cachait le noyau, et le sol est supposé renvoyer 4 % de la lumière",
+        "es": "como máximo: el polvo que lo rodeaba ocultaba el núcleo, y se supone que el suelo devuelve el 4 % de la luz",
+        "pt-BR": "no máximo: a poeira ao redor escondia o núcleo, e supõe-se que o solo devolva 4% da luz"
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    },
+    "distanceAU": {
+      "published": false,
+      "reason": {
+        "en": "This orbit is open: the comet comes from very far away and will not come back, so it has no average distance.",
+        "fr": "Cette orbite est ouverte : la comète vient de très loin et ne reviendra pas, elle n’a donc pas de distance moyenne.",
+        "es": "Esta órbita es abierta: el cometa viene de muy lejos y no volverá, así que no tiene distancia media.",
+        "pt-BR": "Esta órbita é aberta: o cometa vem de muito longe e não voltará, portanto não tem distância média."
+      }
+    },
+    "orbitPeriodDays": {
+      "published": false,
+      "reason": {
+        "en": "This orbit is open: the comet goes past the Sun only once, so it has no year.",
+        "fr": "Cette orbite est ouverte : la comète ne passe qu’une fois près du Soleil, elle n’a donc pas d’année.",
+        "es": "Esta órbita es abierta: el cometa pasa una sola vez cerca del Sol, así que no tiene año.",
+        "pt-BR": "Esta órbita é aberta: o cometa passa uma única vez perto do Sol, portanto não tem ano."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=C/2023 A3;, CENTER=500@0).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

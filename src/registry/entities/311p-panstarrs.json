@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "311p-panstarrs",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "311P PANSTARRS",
+      "fr": "311P PANSTARRS",
+      "es": "311P PANSTARRS",
+      "pt-BR": "311P PANSTARRS"
+    },
+    "a": 2.188870783943804,
+    "e": 0.1153886295153244,
+    "iDeg": 4.971284410588252,
+    "omDeg": 279.1681125063351,
+    "wDeg": 144.3210612930202,
+    "maDeg": 222.19372111485,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0xe0a880",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "A tiny asteroid of the belt that had six tails. The Hubble telescope photographed them in September 2013, spread out like the spokes of a wheel: dust that it threw off in several goes, perhaps because it was spinning too fast. Its nucleus is less than 400 metres wide. China’s Tianwen-2 spacecraft, launched in 2025, should reach it around 2035.",
+      "fr": "Un minuscule astéroïde de la ceinture qui a eu six queues. Le télescope Hubble les a photographiées en septembre 2013, ouvertes comme les rayons d’une roue : de la poussière lancée en plusieurs fois, peut-être parce qu’il tournait trop vite. Son noyau mesure moins de 400 mètres. La sonde chinoise Tianwen-2, partie en 2025, devrait l’atteindre vers 2035.",
+      "es": "Un asteroide diminuto del cinturón que tuvo seis colas. El telescopio Hubble las fotografió en septiembre de 2013, abiertas como los radios de una rueda: polvo lanzado en varias veces, quizá porque giraba demasiado rápido. Su núcleo mide menos de 400 metros. La sonda china Tianwen-2, lanzada en 2025, debería alcanzarlo hacia 2035.",
+      "pt-BR": "Um asteroide minúsculo do cinturão que teve seis caudas. O telescópio Hubble as fotografou em setembro de 2013, abertas como os raios de uma roda: poeira lançada em várias vezes, talvez porque ele girasse rápido demais. O seu núcleo tem menos de 400 metros. A sonda chinesa Tianwen-2, lançada em 2025, deve alcançá-lo por volta de 2035."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/311P/PanSTARRS",
+      "fr": "https://fr.wikipedia.org/wiki/311P/PANSTARRS",
+      "es": "https://es.wikipedia.org/wiki/311P/2013_P5_(PANSTARRS)",
+      "pt-BR": "https://pt.wikipedia.org/wiki/P/2013_P5"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.19,
+      "source": "jewitt-2018-311p",
+      "method": "derived",
+      "uncertainty": 0.03
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=311P;CAP;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "duende",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Duende",
+      "fr": "Duende",
+      "es": "Duende",
+      "pt-BR": "Duende"
+    },
+    "a": 0.9103021708876153,
+    "e": 0.08948700532564974,
+    "iDeg": 11.61036530061105,
+    "omDeg": 146.9029762318321,
+    "wDeg": 195.6738254758764,
+    "maDeg": 98.24131184540641,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xffe08a",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "On 15 February 2013 this rock 40 metres long passed 27,700 kilometres above the ground, lower than television satellites. Astronomers had been waiting for it for a year. The same morning, another rock that nobody had seen coming exploded over Chelyabinsk, in Russia: pure chance, the two came from different directions. Duende tumbles as it goes. It bears the name of a goblin of Spanish tales.",
+      "fr": "Le 15 février 2013, ce rocher long de 40 mètres est passé à 27 700 kilomètres du sol, plus bas que les satellites de télévision. Les astronomes l’attendaient depuis un an. Le même matin, un autre rocher que personne n’avait vu venir a explosé au-dessus de Tcheliabinsk, en Russie : un pur hasard, les deux venaient de directions différentes. Duende avance en culbutant. Il porte le nom d’un lutin des contes espagnols.",
+      "es": "El 15 de febrero de 2013, esta roca de 40 metros de largo pasó a 27 700 kilómetros del suelo, más abajo que los satélites de televisión. Los astrónomos la esperaban desde hacía un año. Esa misma mañana, otra roca que nadie había visto venir explotó sobre Cheliábinsk, en Rusia: pura casualidad, las dos venían de direcciones distintas. Duende avanza dando tumbos. Lleva el nombre del duende de los cuentos españoles.",
+      "pt-BR": "Em 15 de fevereiro de 2013, esta rocha de 40 metros de comprimento passou a 27.700 quilômetros do solo, mais baixo que os satélites de televisão. Os astrônomos a esperavam havia um ano. Na mesma manhã, outra rocha que ninguém tinha visto chegar explodiu sobre Tcheliabinsk, na Rússia: puro acaso, as duas vinham de direções diferentes. Duende avança dando cambalhotas. Tem o nome de um duende dos contos espanhóis."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/367943_Duende",
+      "fr": "https://fr.wikipedia.org/wiki/(367943)_Duende",
+      "es": "https://es.wikipedia.org/wiki/(367943)_Duende",
+      "pt-BR": "https://pt.wikipedia.org/wiki/367943_Duende"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.0126,
+      "source": "moskovitz-2020-duende",
+      "method": "derived",
+      "detail": "volumetricRadius"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 8.724,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (367943;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

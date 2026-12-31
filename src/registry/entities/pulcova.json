@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "pulcova",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "ambiguous-solutions",
+      "source": "DAMIT 954 et 955 (Hanuš et al. 2016) : deux axes différents, aucune taille étalonnée"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Pulcova",
+      "fr": "Pulcova",
+      "es": "Pulcova",
+      "pt-BR": "Pulcova"
+    },
+    "a": 3.152336662579551,
+    "e": 0.1078784042755642,
+    "iDeg": 13.10220982861426,
+    "omDeg": 305.5143556752952,
+    "wDeg": 188.7287093853764,
+    "maDeg": 234.9680502636029,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x93a7c4",
+    "fallbackColor": "0x484848",
+    "description": {
+      "en": "A dark asteroid 147 kilometres wide with a moon of its own, one of the first found around an asteroid: astronomers saw it in 2000 with a telescope in Hawaii. Grigory Neujmin found Pulcova in Crimea in 1913 and gave it the name of the Pulkovo Observatory, near Saint Petersburg.",
+      "fr": "Un astéroïde sombre de 147 kilomètres qui a sa propre lune, l’une des premières trouvées autour d’un astéroïde : des astronomes l’ont vue en 2000 avec un télescope d’Hawaï. Grigori Neouïmine a trouvé Pulcova en Crimée en 1913 et lui a donné le nom de l’observatoire de Poulkovo, près de Saint-Pétersbourg.",
+      "es": "Un asteroide oscuro de 147 kilómetros con su propia luna, una de las primeras halladas alrededor de un asteroide: unos astrónomos la vieron en 2000 con un telescopio de Hawái. Grigori Neúimin halló Pulcova en Crimea en 1913 y le dio el nombre del observatorio de Púlkovo, cerca de San Petersburgo.",
+      "pt-BR": "Um asteroide escuro de 147 quilômetros com a sua própria lua, uma das primeiras encontradas ao redor de um asteroide: astrônomos a viram em 2000 com um telescópio do Havaí. Grigori Neuimin encontrou Pulcova na Crimeia em 1913 e lhe deu o nome do observatório de Pulkovo, perto de São Petersburgo."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/762_Pulcova",
+      "fr": "https://fr.wikipedia.org/wiki/(762)_Pulcova",
+      "es": "https://es.wikipedia.org/wiki/(762)_Pulcova",
+      "pt-BR": "https://pt.wikipedia.org/wiki/762_Pulcova"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 147.343
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.409,
+      "detail": "radiusFromDiameter",
+      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2014ApJ...791..121M)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 5.839,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (762;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

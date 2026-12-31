@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "2015-bm510",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "2015 BM510",
+      "fr": "2015 BM510",
+      "es": "2015 BM510",
+      "pt-BR": "2015 BM510"
+    },
+    "a": 0.9475470614157203,
+    "e": 0.1212449076843714,
+    "iDeg": 1.590915189011869,
+    "omDeg": 267.6579012063549,
+    "wDeg": 357.8107507653557,
+    "maDeg": 181.6803145058582,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xe8a0a0",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "The new target of Japan’s Hayabusa2 spacecraft. After its last engine failed in 2026, it can no longer go into orbit around an asteroid, but it should fly past this one in April 2028. Nobody has measured its size: it is probably a few tens of metres. It goes around the Sun in eleven months, on a path close to Earth’s.",
+      "fr": "La nouvelle cible de la sonde japonaise Hayabusa2. Depuis la panne de son dernier moteur, en 2026, elle ne peut plus se mettre en orbite autour d’un astéroïde, mais elle doit survoler celui-ci en avril 2028. Personne n’a mesuré sa taille : sans doute quelques dizaines de mètres. Il fait le tour du Soleil en onze mois, sur une route proche de celle de la Terre.",
+      "es": "El nuevo objetivo de la sonda japonesa Hayabusa2. Desde la avería de su último motor, en 2026, ya no puede ponerse en órbita alrededor de un asteroide, pero debe sobrevolar este en abril de 2028. Nadie ha medido su tamaño: seguramente unas decenas de metros. Da la vuelta al Sol en once meses, en un camino cercano al de la Tierra.",
+      "pt-BR": "O novo alvo da sonda japonesa Hayabusa2. Desde a falha do seu último motor, em 2026, ela já não pode entrar em órbita de um asteroide, mas deve sobrevoar este em abril de 2028. Ninguém mediu o seu tamanho: provavelmente algumas dezenas de metros. Dá a volta ao Sol em onze meses, em um caminho próximo ao da Terra."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Hayabusa2",
+      "fr": "https://fr.wikipedia.org/wiki/Hayabusa_2",
+      "es": "https://es.wikipedia.org/wiki/Hayabusa_2",
+      "pt-BR": "https://pt.wikipedia.org/wiki/Hayabusa2"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.0146,
+      "published": false,
+      "reason": {
+        "en": "Never measured. If its ground returns 20% of the light, like many small rocks near Earth, its brightness gives a width of about 30 metres, and that is how it is drawn.",
+        "fr": "Jamais mesuré. Si son sol renvoie 20 % de la lumière, comme beaucoup de petits rochers proches de la Terre, son éclat donne une largeur d’environ 30 mètres, et c’est ainsi qu’il est dessiné.",
+        "es": "Nunca se ha medido. Si su suelo devuelve el 20 % de la luz, como muchas rocas pequeñas cercanas a la Tierra, su brillo da un ancho de unos 30 metros, y así se dibuja.",
+        "pt-BR": "Nunca foi medido. Se o seu solo devolve 20% da luz, como muitas rochas pequenas próximas da Terra, o seu brilho dá uma largura de cerca de 30 metros, e é assim que é desenhado."
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 0.806,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "detail": "partialLightcurve",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=2015 BM510;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

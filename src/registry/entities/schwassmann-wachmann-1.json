@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "schwassmann-wachmann-1",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Schwassmann-Wachmann 1",
+      "fr": "Schwassmann-Wachmann 1",
+      "es": "Schwassmann-Wachmann 1",
+      "pt-BR": "Schwassmann-Wachmann 1"
+    },
+    "a": 6.057682966630727,
+    "e": 0.04302118703577897,
+    "iDeg": 9.35521305474518,
+    "omDeg": 312.400723695072,
+    "wDeg": 51.82773345185553,
+    "maDeg": 161.3723672532107,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0xb9b4ff",
+    "fallbackColor": "0x484848",
+    "description": {
+      "en": "A giant among comets, about 60 kilometres wide. Unlike the others, it never comes near the Sun: it stays a little beyond Jupiter, on an almost round path, and one lap takes fifteen years. Several times a year it suddenly brightens, and nobody can predict when. Two astronomers in Hamburg, Arnold Schwassmann and Arno Wachmann, found it in 1927.",
+      "fr": "Une géante parmi les comètes, large d’environ 60 kilomètres. Contrairement aux autres, elle ne vient jamais près du Soleil : elle reste un peu au-delà de Jupiter, sur une route presque ronde, et un tour prend quinze ans. Plusieurs fois par an, elle s’allume d’un coup, et personne ne sait prévoir quand. Deux astronomes de Hambourg, Arnold Schwassmann et Arno Wachmann, l’ont trouvée en 1927.",
+      "es": "Un gigante entre los cometas, de unos 60 kilómetros de ancho. A diferencia de los demás, nunca se acerca al Sol: se queda un poco más allá de Júpiter, en un camino casi redondo, y una vuelta le lleva quince años. Varias veces al año se enciende de golpe, y nadie sabe prever cuándo. Dos astrónomos de Hamburgo, Arnold Schwassmann y Arno Wachmann, lo hallaron en 1927.",
+      "pt-BR": "Um gigante entre os cometas, com cerca de 60 quilômetros de largura. Ao contrário dos outros, ele nunca chega perto do Sol: fica um pouco além de Júpiter, em um caminho quase redondo, e uma volta leva quinze anos. Várias vezes por ano ele se acende de repente, e ninguém sabe prever quando. Dois astrônomos de Hamburgo, Arnold Schwassmann e Arno Wachmann, o encontraram em 1927."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/29P/Schwassmann%E2%80%93Wachmann",
+      "fr": "https://fr.wikipedia.org/wiki/29P/Schwassmann-Wachmann",
+      "es": "https://es.wikipedia.org/wiki/29P/Schwassmann-Wachmann"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 60.4
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 3.7,
+      "detail": "radiusFromDiameter",
+      "citation": "Schambeau, C. A.; Fernandez, Y. R.; Lisse, C. M.; Samarasinha, N.; Woodney, L. M. (2015), Icarus 260, pp. 60-72"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=29P;CAP;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

@@ -103,8 +103,9 @@ const elements = {
   wDeg: field(el, 'W'),
   maDeg: field(el, 'MA'),
 };
-if (!(elements.e < 1 && elements.a > 0))
-  throw new Error(`orbite non elliptique : ${JSON.stringify(elements)}`);
+// Une orbite ouverte (e > 1) a un demi-grand axe négatif : le périhélie a(1 - e) reste positif dans les deux cas.
+if (!(elements.a * (1 - elements.e) > 0))
+  throw new Error(`orbite incohérente : ${JSON.stringify(elements)}`);
 
 console.log(
   `    // Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '${command}',`

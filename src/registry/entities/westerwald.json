@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "westerwald",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Westerwald",
+      "fr": "Westerwald",
+      "es": "Westerwald",
+      "pt-BR": "Westerwald"
+    },
+    "a": 2.296027025693434,
+    "e": 0.1495565484540657,
+    "iDeg": 0.3777841047666434,
+    "omDeg": 53.66974717242925,
+    "wDeg": 63.44924537882328,
+    "maDeg": 273.486924541692,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xd9b48a",
+    "fallbackColor": "0x989898",
+    "description": {
+      "en": "Probably the first world that MBR Explorer, the Emirates’ spacecraft, will see up close: it should fly past it around 2030. This bright rock is only 2.3 kilometres wide. It is named after a range of low mountains in Germany, with a few old volcanoes.",
+      "fr": "Sans doute le premier monde que MBR Explorer, la sonde des Émirats, verra de près : elle doit le survoler vers 2030. Ce rocher clair ne mesure que 2,3 kilomètres. Il porte le nom d’un massif de basses montagnes d’Allemagne, avec quelques vieux volcans.",
+      "es": "Seguramente el primer mundo que MBR Explorer, la sonda de los Emiratos, verá de cerca: debe sobrevolarlo hacia 2030. Esta roca clara mide solo 2,3 kilómetros. Lleva el nombre de una sierra baja de Alemania, con algunos viejos volcanes.",
+      "pt-BR": "Provavelmente o primeiro mundo que a MBR Explorer, a sonda dos Emirados, verá de perto: ela deve sobrevoá-lo por volta de 2030. Esta rocha clara tem só 2,3 quilômetros. Tem o nome de uma serra baixa da Alemanha, com alguns velhos vulcões."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/MBR_Explorer",
+      "fr": "https://fr.wikipedia.org/wiki/MBR_Explorer"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 2.27
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.0925,
+      "detail": "radiusFromDiameter",
+      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2011ApJ...741...68M)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (10253;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

@@ -31,6 +31,11 @@
    "title": "Comet Hyakutake",
    "url": "https://sci.esa.int/web/soho/-/12367-comet-hyakutake"
   },
+  "mpc": {
+   "publisher": "IAU Minor Planet Center",
+   "title": "Minor Planet Electronic Circulars",
+   "url": "https://minorplanetcenter.net/mpec/RecentMPECs.html"
+  },
   "nasa": {
    "publisher": "NASA",
    "title": "NASA’s Lucy Spacecraft Discovers 2nd Asteroid During Dinkinesh Flyby",
@@ -43,6 +48,68 @@
   }
  },
  "bodies": {
+  "1950-da": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1950-02-22",
+     "who": "Wirtanen, C. A.",
+     "where": "Mt. Hamilton",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=29075",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
+  "1994-pc1": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1994-08-09",
+     "who": "McNaught, R. H.",
+     "where": "Siding Spring",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=7482",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
+  "1998-ky26": {
+   "claims": [
+    {
+     "source": "mpc",
+     "form": "day",
+     "day": "1998-05-28",
+     "who": "Spacewatch",
+     "url": "https://minorplanetcenter.net/mpec/J98/J98L02.html",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
+  "2008-tc3": {
+   "claims": [
+    {
+     "source": "nasa",
+     "form": "day",
+     "day": "2008-10-06",
+     "who": "Richard Kowalski",
+     "url": "https://cneos.jpl.nasa.gov/news/2008tc3.html",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
+  "2015-bm510": {
+   "claims": [
+    {
+     "source": "mpc",
+     "form": "day",
+     "day": "2015-01-25",
+     "who": "Pan-STARRS",
+     "url": "https://minorplanetcenter.net/mpec/K15/K15BE0.html",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "2024-yr4": {
    "claims": [
     {
@@ -52,6 +119,18 @@
      "who": "ATLAS",
      "url": "https://www.esa.int/Space_Safety/Planetary_Defence/ESA_actively_monitoring_near-Earth_asteroid_2024_YR4",
      "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "311p-panstarrs": {
+   "claims": [
+    {
+     "source": "esa",
+     "form": "day",
+     "day": "2013-08-27",
+     "who": "Pan-STARRS",
+     "url": "https://sci.esa.int/web/hubble/-/53140-when-is-a-comet-not-a-comet-heic1320",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -745,6 +824,32 @@
     }
    ]
   },
+  "chimaera": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1907-01-22",
+     "who": "Lohnert, K.",
+     "where": "Heidelberg",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=623",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
+  "chiminigagua": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2011-03-15",
+     "who": "Pan-STARRS 1",
+     "where": "Haleakala",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=532037",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "chiron": {
    "claims": [
     {
@@ -1057,6 +1162,19 @@
     }
    ]
   },
+  "duende": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2012-02-23",
+     "who": "OAM",
+     "where": "La Sagra",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=367943",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "dysnomia": {
    "claims": [
     {
@@ -1069,6 +1187,19 @@
      "ref": "Brown et al. (2005), IAUC 8610",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136199",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "dziewanna": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2010-03-13",
+     "who": "Udalski, A., Sheppard, S. S., Kubiak, M., Trujillo, C. A.",
+     "where": "Las Campanas",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=471143",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -1117,6 +1248,19 @@
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "elst-pizarro": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1996-07-14",
+     "who": "Elst, E. W., Pizarro, G.",
+     "where": "La Silla",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=7968",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -1561,6 +1705,19 @@
      "ref": "MPEC 2019-T132",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "ghaf": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2000-11-01",
+     "who": "LINEAR",
+     "where": "Socorro",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=88055",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -2178,6 +2335,18 @@
     }
    ]
   },
+  "ison": {
+   "claims": [
+    {
+     "source": "esa",
+     "form": "day",
+     "day": "2012-09-21",
+     "who": "Artyom Novichonok, Vitali Nevski",
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Preparing_for_Comet_ISON",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "isonoe": {
    "claims": [
     {
@@ -2285,6 +2454,19 @@
      "form": "prehistoric",
      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "justitia": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1887-09-21",
+     "who": "Palisa, J.",
+     "where": "Vienna",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=269",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -2533,6 +2715,18 @@
     }
    ]
   },
+  "lovejoy": {
+   "claims": [
+    {
+     "source": "mpc",
+     "form": "day",
+     "day": "2011-11-27",
+     "who": "Terry Lovejoy",
+     "url": "https://minorplanetcenter.net/mpec/K11/K11X16.html",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "lutetia": {
    "claims": [
     {
@@ -2663,6 +2857,18 @@
      "where": "Vienna",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=253",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "mcnaught": {
+   "claims": [
+    {
+     "source": "esa",
+     "form": "day",
+     "day": "2006-08-07",
+     "who": "Robert McNaught",
+     "url": "https://sci.esa.int/web/soho/-/40529-brightest-comet-ever-observed-by-soho",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -2829,6 +3035,19 @@
      "where": "Socorro",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=66391",
      "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "moza": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1999-09-30",
+     "who": "LINEAR",
+     "where": "Socorro",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=59980",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -3029,6 +3248,19 @@
      "where": "Oizumi",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=21900",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "ousha": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1998-09-14",
+     "who": "LINEAR",
+     "where": "Socorro",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=23871",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -3315,6 +3547,19 @@
     }
    ]
   },
+  "pons-brooks": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1812-07-21",
+     "who": "Pons, Jean Louis",
+     "where": "Marseilles, France",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=12P",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "portia": {
    "claims": [
     {
@@ -3433,6 +3678,19 @@
     }
    ]
   },
+  "pulcova": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1913-09-03",
+     "who": "Neujmin, G.",
+     "where": "Simeis",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=762",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "quaoar": {
    "claims": [
     {
@@ -3488,6 +3746,19 @@
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "rockox": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1998-08-25",
+     "who": "Elst, E. W.",
+     "where": "La Silla",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=13294",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -3572,6 +3843,19 @@
     }
    ]
   },
+  "schwassmann-wachmann-1": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1927-11-15",
+     "who": "Schwassmann, A. and Wachmann, A. A.",
+     "where": "Hamburg Observatory, Germany",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=29P",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "sedna": {
    "claims": [
     {
@@ -3612,6 +3896,18 @@
     }
    ]
   },
+  "shoemaker-levy-9": {
+   "claims": [
+    {
+     "source": "esa",
+     "form": "day",
+     "day": "1993-03-24",
+     "who": "Carolyn Shoemaker, Eugene Shoemaker, David Levy",
+     "url": "https://www.esa.int/ESA_Multimedia/Images/2013/04/Comet_Shoemaker-Levy_9_approaches_Jupiter",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "siarnaq": {
    "claims": [
     {
@@ -3624,6 +3920,18 @@
      "ref": "IAUC 7513",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "siding-spring": {
+   "claims": [
+    {
+     "source": "esa",
+     "form": "day",
+     "day": "2013-01-03",
+     "who": "Robert McNaught",
+     "url": "https://sci.esa.int/web/herschel/-/54802-herschel-view-of-comet-siding-spring",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -4140,6 +4448,18 @@
     }
    ]
   },
+  "tsuchinshan-atlas": {
+   "claims": [
+    {
+     "source": "mpc",
+     "form": "day",
+     "day": "2023-01-09",
+     "who": "Purple Mountain Observatory",
+     "url": "https://minorplanetcenter.net/mpec/K23/K23D77.html",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "umbriel": {
    "claims": [
     {
@@ -4266,6 +4586,19 @@
     }
    ]
   },
+  "westerwald": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1973-09-29",
+     "who": "van Houten, C. J., van Houten-Groeneveld, I., Gehrels, T.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=10253",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
   "weywot": {
    "claims": [
     {
@@ -4291,6 +4624,32 @@
      "where": "Astronomical Institute of Berne, Switzerland",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=81P",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "wilson-harrington": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1979-11-15",
+     "who": "Helin, E. F.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=4015",
+     "retrieved": "2026-12-31"
+    }
+   ]
+  },
+  "wirtanen": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1948-01-15",
+     "who": "Wirtanen, Carl A.",
+     "where": "Lick Observatory, California",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=46P",
+     "retrieved": "2026-12-31"
     }
    ]
   },
@@ -4346,6 +4705,13 @@
    "total": 2,
    "bytes": 226,
    "retrieved": "2026-12-30"
+  },
+  "chiminigagua": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=532037",
+   "total": 1,
+   "bytes": 97,
+   "retrieved": "2026-12-31"
   },
   "daphne": {
    "source": "sbdb",
@@ -4507,6 +4873,13 @@
    "total": 5,
    "bytes": 955,
    "retrieved": "2026-12-23"
+  },
+  "pulcova": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=762",
+   "total": 1,
+   "bytes": 93,
+   "retrieved": "2026-12-30"
   },
   "quaoar": {
    "source": "sbdb",

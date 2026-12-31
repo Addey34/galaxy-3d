@@ -96,7 +96,35 @@
     "leleakuhonua": "541132",
     "gkunhomdima": "229762",
     "kalliope": "22",
-    "camilla": "107"
+    "camilla": "107",
+    "tsuchinshan-atlas": "C/2023 A3",
+    "ison": "C/2012 S1",
+    "siding-spring": "C/2013 A1",
+    "mcnaught": "C/2006 P1",
+    "lovejoy": "C/2011 W3",
+    "pons-brooks": "12P",
+    "schwassmann-wachmann-1": "29P",
+    "wirtanen": "46P",
+    "elst-pizarro": "7968",
+    "311p-panstarrs": "311P",
+    "wilson-harrington": "4015",
+    "justitia": "269",
+    "chimaera": "623",
+    "westerwald": "10253",
+    "rockox": "13294",
+    "ghaf": "88055",
+    "ousha": "23871",
+    "moza": "59980",
+    "1998-ky26": "1998 KY26",
+    "2015-bm510": "2015 BM510",
+    "1950-da": "29075",
+    "1994-pc1": "7482",
+    "duende": "367943",
+    "2008-tc3": "2008 TC3",
+    "pulcova": "762",
+    "chiminigagua": "532037",
+    "dziewanna": "471143",
+    "shoemaker-levy-9": "D/1993 F2-G"
   },
   "nssdcaMasterCatalog": {
     "voyager1": {
@@ -389,7 +417,9 @@
         "themis": { "naifId": 2000024, "model": 5916, "expect": "(24) Themis", "iau": "stored_files/open/63699/IAUspin" },
         "apollo": { "naifId": 2001862, "model": 273, "expect": "(1862) Apollo" },
         "kalliope": { "naifId": 2000022, "model": 16282, "expect": "(22) Kalliope", "iau": "stored_files/open/126504/IAUspin" },
-        "camilla": { "naifId": 2000107, "model": 1813, "expect": "(107) Camilla", "iau": "stored_files/open/355/IAUspin.txt" }
+        "camilla": { "naifId": 2000107, "model": 1813, "expect": "(107) Camilla", "iau": "stored_files/open/355/IAUspin.txt" },
+        "justitia": { "naifId": 2000269, "model": 4966, "expect": "(269) Justitia", "iau": "stored_files/open/129744/IAUspin" },
+        "chimaera": { "naifId": 2000623, "model": 13874, "expect": "(623) Chimaera", "iau": "stored_files/open/112725/IAUspin" }
       }
     },
     "kernel": "pck00011.tpc",

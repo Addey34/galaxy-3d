@@ -82,6 +82,7 @@ const SOURCE_LABEL: Record<DiscoveryClaim['source'], string> = {
   'nasa-science': 'NASA Science',
   nasa: 'NASA',
   esa: 'ESA',
+  mpc: 'Minor Planet Center',
 };
 
 /**

@@ -66,6 +66,19 @@ import hanus2020Interamnia from './hanus-2020-interamnia.json';
 import carry2019Daphne from './carry-2019-daphne.json';
 import scheirich2019Moshup from './scheirich-2019-moshup.json';
 import rivkin2025Yr4 from './rivkin-2025-yr4.json';
+import nssdcaShoemakerLevy9 from './nssdca-shoemaker-levy-9.json';
+import liu2025TsuchinshanAtlas from './liu-2025-tsuchinshan-atlas.json';
+import sekaninaKracht2015Ison from './sekanina-kracht-2015-ison.json';
+import huiLi2018SidingSpring from './hui-li-2018-siding-spring.json';
+import li2016SidingSpring from './li-2016-siding-spring.json';
+import okoth2026Mcnaught from './okoth-2026-mcnaught.json';
+import sekaninaChodas2012Lovejoy from './sekanina-chodas-2012-lovejoy.json';
+import ye2020PonsBrooks from './ye-2020-pons-brooks.json';
+import jewitt2018311p from './jewitt-2018-311p.json';
+import moskovitz2020Duende from './moskovitz-2020-duende.json';
+import cneos2008Tc3 from './cneos-2008-tc3.json';
+import sheppard2018Chiminigagua from './sheppard-2018-chiminigagua.json';
+import pal2012Dziewanna from './pal-2012-dziewanna.json';
 import rommel2023Mani from './rommel-2023-mani.json';
 import diasOliveira2017Achlys from './dias-oliveira-2017-achlys.json';
 import santosSanz2022Huya from './santos-sanz-2022-huya.json';
@@ -187,6 +200,19 @@ export const FACT_SOURCE_PROVIDERS = {
   'carry-2019-daphne': asFactSource(carry2019Daphne),
   'scheirich-2019-moshup': asFactSource(scheirich2019Moshup),
   'rivkin-2025-yr4': asFactSource(rivkin2025Yr4),
+  'nssdca-shoemaker-levy-9': asFactSource(nssdcaShoemakerLevy9),
+  'liu-2025-tsuchinshan-atlas': asFactSource(liu2025TsuchinshanAtlas),
+  'sekanina-kracht-2015-ison': asFactSource(sekaninaKracht2015Ison),
+  'hui-li-2018-siding-spring': asFactSource(huiLi2018SidingSpring),
+  'li-2016-siding-spring': asFactSource(li2016SidingSpring),
+  'okoth-2026-mcnaught': asFactSource(okoth2026Mcnaught),
+  'sekanina-chodas-2012-lovejoy': asFactSource(sekaninaChodas2012Lovejoy),
+  'ye-2020-pons-brooks': asFactSource(ye2020PonsBrooks),
+  'jewitt-2018-311p': asFactSource(jewitt2018311p),
+  'moskovitz-2020-duende': asFactSource(moskovitz2020Duende),
+  'cneos-2008-tc3': asFactSource(cneos2008Tc3),
+  'sheppard-2018-chiminigagua': asFactSource(sheppard2018Chiminigagua),
+  'pal-2012-dziewanna': asFactSource(pal2012Dziewanna),
   'rommel-2023-mani': asFactSource(rommel2023Mani),
   'dias-oliveira-2017-achlys': asFactSource(diasOliveira2017Achlys),
   'santos-sanz-2022-huya': asFactSource(santosSanz2022Huya),

@@ -64,6 +64,7 @@ export const DISCOVERY_SOURCE_HOSTS: ReadonlySet<string> = new Set([
   'cneos.jpl.nasa.gov',
   'www.esa.int',
   'sci.esa.int',
+  'minorplanetcenter.net',
   'arxiv.org',
 ]);
 

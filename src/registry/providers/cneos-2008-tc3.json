@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "cneos-2008-tc3",
+  "role": "fact-source",
+  "publisher": "NASA JPL CNEOS",
+  "title": "Impact of Asteroid 2008 TC3 Confirmed",
+  "url": "https://cneos.jpl.nasa.gov/news/2008tc3.html",
+  "kind": "agency",
+  "accessed": "2026-12-31"
+}

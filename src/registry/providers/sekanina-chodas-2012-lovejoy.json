@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sekanina-chodas-2012-lovejoy",
+  "role": "fact-source",
+  "publisher": "Sekanina and Chodas",
+  "title": "Comet C/2011 W3 (Lovejoy): Orbit Determination, Outbursts, Disintegration of Nucleus, Dust-Tail Morphology, and Relationship to New Cluster of Bright Sungrazers",
+  "url": "https://arxiv.org/abs/1205.5839",
+  "kind": "article",
+  "journal": "The Astrophysical Journal",
+  "published": "2012",
+  "accessed": "2026-12-31"
+}

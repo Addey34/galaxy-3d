@@ -791,9 +791,36 @@ async function measureSeparation(body, deep, dates) {
  * null, et le centre Horizons de référence.
  */
 const cases = [];
+/** Les corps qui n'existent pas à toute date (`core/lifespan.ts`) : on ne les compare que de leur vivant. */
+const lifespans = new Map();
+forEachBody(CELESTIAL_CONFIG, ({ name, config: { lifespan } }) => {
+  if (lifespan) lifespans.set(name, lifespan);
+});
 const addCase = (c) => {
   if (ONLY && !ONLY.includes(c.body)) return;
   if (PROVIDERS && !PROVIDERS.includes(c.provider)) return;
+  const life = lifespans.get(c.body);
+  if (life) {
+    // Un jour de marge, comme pour toute borne : une date d'échantillon s'arrondit au jour.
+    const from = Math.max(c.window.from, life.fromMs + MS_PER_DAY);
+    const to = Math.min(c.window.to, life.toMs - MS_PER_DAY);
+    if (!(to > from)) return;
+    if (from !== c.window.from || to !== c.window.to)
+      c.window = {
+        ...c.window,
+        id: `${iso(from).slice(0, 10)}→${iso(to).slice(0, 10)} (de son vivant, demandé ${c.window.id})`,
+        clipped: true,
+        from,
+        to,
+      };
+    const same = (d) =>
+      d.body === c.body &&
+      d.provider === c.provider &&
+      d.frame === c.frame &&
+      d.window.from === from &&
+      d.window.to === to;
+    if (cases.some(same)) return;
+  }
   cases.push(c);
 };
 
