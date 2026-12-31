@@ -975,7 +975,10 @@ export class CameraSystem {
       // Vue héliocentrique (pas de suivi) : near/far classiques couvrant tout le système, sans
       // le near serré du suivi (qui clipperait les orbites proches de la caméra en vue large).
       const near = Math.max(originDist * 0.1, 0.1);
-      const far = Math.min(CAMERA_SETTINGS.exploFar, originDist + 1200);
+      const far = Math.min(
+        this._widest(CAMERA_SETTINGS.exploFar),
+        originDist + 1200
+      );
       this._applyClipPlanes(near, far);
     }
   }
@@ -1139,9 +1142,12 @@ export class CameraSystem {
     this.controls.minDistance = Math.max(minFloor, radius * minFactor);
     // Max : cadrage large du corps (facteur × rayon), plafonné par le max global du mode
     // pour ne jamais permettre de sortir du système.
-    this.controls.maxDistance = Math.min(
-      modeMax,
-      ownMaxDistance ?? radius * CAMERA_CONTROLS_SETTINGS.targetMaxRadiusFactor
+    this.controls.maxDistance = this._widest(
+      Math.min(
+        modeMax,
+        ownMaxDistance ??
+          radius * CAMERA_CONTROLS_SETTINGS.targetMaxRadiusFactor
+      )
     );
   }
 
@@ -1180,9 +1186,11 @@ export class CameraSystem {
     this.controls.minDistance = explo
       ? CAMERA_CONTROLS_SETTINGS.exploMinDistance
       : CAMERA_CONTROLS_SETTINGS.educMinDistance;
-    this.controls.maxDistance = explo
-      ? CAMERA_CONTROLS_SETTINGS.exploMaxDistance
-      : CAMERA_CONTROLS_SETTINGS.educMaxDistance;
+    this.controls.maxDistance = this._widest(
+      explo
+        ? CAMERA_CONTROLS_SETTINGS.exploMaxDistance
+        : CAMERA_CONTROLS_SETTINGS.educMaxDistance
+    );
   }
 
   /** Ajuste bornes de distance + plans near/far pour le mode d'échelle (sans bouger la caméra). */
@@ -1214,6 +1222,7 @@ export class CameraSystem {
    */
   transitionScaleMode(mode: 'educ' | 'explo'): void {
     this._scaleMode = mode;
+    this._wide = null;
     this._startFraming(mode);
     this._applyScaleModeBounds(mode);
     this.tweenGroup.removeAll();
@@ -1473,6 +1482,45 @@ export class CameraSystem {
     );
     if (!angles) return;
     this.applyViewAngles(angles.azimuthDeg, angles.polarDeg, radius * radii);
+  }
+
+  /** Le recul d'une vue large (lot 36), tant que la cible reste celle pour laquelle elle a été demandée. */
+  private _wide: { target: string | null; max: number } | null = null;
+  private _widest(max: number): number {
+    const wide = this._wide;
+    return wide && wide.target === (this.currentTarget?.name ?? null)
+      ? Math.max(max, wide.max)
+      : max;
+  }
+
+  /**
+   * Vole à `distance` de la cible courante (ou du Soleil en vue globale), du côté de `direction`, en levant la borne de recul
+   * jusque-là. La borne revient dès qu'une autre cible, un autre mode ou `null` la remplace.
+   */
+  viewWide(
+    view: {
+      direction: THREE.Vector3;
+      distance: number;
+      /** Vue globale seulement : le point regardé, le Soleil sinon. */
+      centre?: THREE.Vector3;
+    } | null
+  ): void {
+    if (!this.controls || this.renderer.xr.isPresenting) return;
+    const { currentTarget } = this;
+    this._wide = view && {
+      target: currentTarget?.name ?? null,
+      max: view.distance * 2,
+    };
+    if (currentTarget) this.refreshApproachBounds();
+    else this._applyGlobalZoomBounds();
+    if (!view) return;
+    const at = new THREE.Vector3();
+    if (currentTarget) currentTarget.group.getWorldPosition(at);
+    else if (view.centre) at.copy(view.centre);
+    this.animateToTarget(
+      at.clone().addScaledVector(view.direction, view.distance),
+      at
+    );
   }
 
   /** Le recul maximal propre à la cible ; sans place, celui du mode, sinon les bornes d'un marqueur ramèneraient contre le Soleil. */

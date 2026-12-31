@@ -3,7 +3,7 @@
  *
  * Module PUR : il lit et écrit des chaînes de requête, jamais `window`. Il vit dans le morceau
  * `stellarView` (chargé au premier usage) : le démarrage ne porte que la lecture d'une clé
- * (`ui/skyLayerToggles`), pas ce contrat.
+ * (`ui/skyLayerControls`), pas ce contrat.
  *
  * Sept clés, et seulement sept (`visit` et `step` sont celles de la visite guidée, GAL-UNIVERSE-005 ;
  * `explore` et `planet`, celles de l'exploration d'un système, GAL-UNIVERSE-006) :

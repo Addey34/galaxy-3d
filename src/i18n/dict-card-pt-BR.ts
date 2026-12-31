@@ -4,6 +4,27 @@ import type { CardMessageKey } from './dict-card-en';
 export const cardPtBR: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
   // ── L’intérieur des mondes (lot 35) ──
+  'frontiers.centre': 'O Sol e todos os seus planetas',
+  'frontiers.close': 'Fechar',
+  'frontiers.ask': 'Escolha o que você quer ver.',
+  'frontiers.shock': 'Choque de terminação, perto de {au} UA',
+  'frontiers.heliopause': 'Heliopausa, perto de {au} UA',
+  'frontiers.oortInner': 'Borda interna suposta, {au} UA',
+  'frontiers.oortOuter': 'Nuvem de Oort suposta, {au} UA',
+  'frontiers.point.earth': '{point}, Terra',
+  'frontiers.point.jupiter': '{point}, Júpiter',
+  'frontiers.view.earthPoints': 'Perto da Terra',
+  'frontiers.about.earthPoints':
+    'Em cinco lugares, os pontos de Lagrange, a atração do Sol e a da Terra deixam um objeto pequeno nos acompanhar. Aqui estão L1 e L2, a cerca de 1,5 milhão de km. Observatórios do Sol ficam perto do primeiro, e o James Webb perto do segundo, sempre girando em volta.',
+  'frontiers.view.jupiterPoints': 'Perto de Júpiter',
+  'frontiers.about.jupiterPoints':
+    'L4 vai um sexto de órbita à frente de Júpiter e L5 um sexto atrás. Ali as coisas ficam sem esforço: milhares de asteroides, os troianos, se juntaram em volta dos dois.',
+  'frontiers.view.heliosphere': 'A bolha do Sol',
+  'frontiers.about.heliosphere':
+    'O Sol sopra um vento de partículas que abre uma bolha entre as estrelas. Ele freia no choque de terminação e para na heliopausa. Só as duas Voyager atravessaram, nos quatro pontos mostrados. A bolha é desenhada redonda a essa distância, porque sua forma real é desconhecida.',
+  'frontiers.view.oort': 'A nuvem de Oort',
+  'frontiers.about.oort':
+    'Ninguém nunca a viu. Cometas vindos de muito longe, de todas as direções, sugerem um enorme reservatório de corpos gelados. Suas bordas são estimativas: ela começaria entre 2.000 e 5.000 vezes a distância da Terra ao Sol e terminaria entre 10.000 e 100.000. São desenhados os limites mais amplos.',
   'interior.label': 'O interior, em corte',
   'interior.read': 'lido em {day}',
   'interior.scale':

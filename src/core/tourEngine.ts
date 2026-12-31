@@ -10,6 +10,7 @@ import type { MissionEventKind, MissionEventSelector } from './missionEvents';
  * (`src/registry/tours/`, lot 21) plutôt que du TypeScript : le schéma
  * `src/registry/schema/tour.ts` ne décrit rien d'autre que ces formes.
  */
+import type { FrontierView } from './frontierView';
 import type { ScaleMode } from './ScaleService';
 
 export type TourStep =
@@ -69,6 +70,7 @@ export type TourStep =
   | { kind: 'inspectCraft'; craft: string }
   /** Montre une observation datée de la surface d'un corps ; l'hôte rend l'édition par défaut à la fin. */
   | { kind: 'setEdition'; body: string; edition: string }
+  | { kind: 'showFrontiers'; view: FrontierView }
   /**
    * Saute à un événement de mission NOMMÉ par un sélecteur (GAL-MISSION-EXPLORATION-002) : survol, mise en
    * orbite, contact de surface, périhélie ou périjove. La date n'est jamais écrite dans la visite : l'hôte la
@@ -105,6 +107,9 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
     if ('craft' in step) names.add(step.craft);
     if (step.kind === 'flyTo')
       for (const name of [step.from, step.side]) if (name) names.add(name);
+    if (step.kind === 'showFrontiers')
+      for (const name of ['earth', 'jupiter'])
+        if (step.view.startsWith(name)) names.add(name);
   }
   names.delete('overview');
   return [...names];
@@ -175,6 +180,8 @@ export interface TourRuntimeHost {
   isInspecting(): boolean;
   /** Pose l'édition ; résout quand la carte est posée (`false` si elle ne l'a pas été). */
   setEdition(body: string, edition: string): Promise<boolean>;
+  /** Allume les frontières et cadre cette vue ; résout une fois la caméra arrivée, ou la couche non chargée. */
+  showFrontiers(view: FrontierView): Promise<void>;
   /**
    * Résout l'événement de mission sur les relevés (chargés à la demande) et, s'il est UNIQUE, demande le saut à
    * cette date. Ne saute JAMAIS une visite fermée entre-temps (`cancelled`). Les autres issues ne touchent pas
@@ -480,6 +487,13 @@ export async function runTour(
           host.setEdition(step.body, step.edition),
           signal,
           false
+        );
+        break;
+      case 'showFrontiers':
+        await untilSettledOrCancelled(
+          host.showFrontiers(step.view),
+          signal,
+          undefined
         );
         break;
       case 'jumpToMissionEvent': {

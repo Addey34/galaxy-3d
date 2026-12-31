@@ -4,6 +4,27 @@ import type { CardMessageKey } from './dict-card-en';
 export const cardFr: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
   // ── L’intérieur des mondes (lot 35) ──
+  'frontiers.centre': 'Le Soleil et toutes ses planètes',
+  'frontiers.close': 'Fermer',
+  'frontiers.ask': 'Choisissez ce que vous voulez voir.',
+  'frontiers.shock': 'Choc terminal, vers {au} UA',
+  'frontiers.heliopause': 'Héliopause, vers {au} UA',
+  'frontiers.oortInner': 'Bord intérieur supposé, {au} UA',
+  'frontiers.oortOuter': 'Nuage d’Oort supposé, {au} UA',
+  'frontiers.point.earth': '{point}, Terre',
+  'frontiers.point.jupiter': '{point}, Jupiter',
+  'frontiers.view.earthPoints': 'Autour de la Terre',
+  'frontiers.about.earthPoints':
+    'À cinq endroits, les points de Lagrange, l’attraction du Soleil et celle de la Terre laissent un petit objet nous accompagner. Voici L1 et L2, à 1,5 million de km environ. Des observatoires du Soleil restent près du premier, James Webb près du second, en tournant toujours autour.',
+  'frontiers.view.jupiterPoints': 'Autour de Jupiter',
+  'frontiers.about.jupiterPoints':
+    'L4 a un sixième d’orbite d’avance sur Jupiter, L5 un sixième de retard. On y reste sans effort : des milliers d’astéroïdes, les troyens, se sont rassemblés autour des deux.',
+  'frontiers.view.heliosphere': 'La bulle du Soleil',
+  'frontiers.about.heliosphere':
+    'Le Soleil souffle un vent de particules qui creuse une bulle parmi les étoiles. Il freine au choc terminal et s’arrête à l’héliopause. Seules les deux Voyager ont traversé, aux quatre points montrés. La bulle est dessinée ronde à leur distance, car sa vraie forme est inconnue.',
+  'frontiers.view.oort': 'Le nuage d’Oort',
+  'frontiers.about.oort':
+    'Personne ne l’a jamais vu. Des comètes venues de très loin, de toutes les directions, font penser à un immense réservoir de corps glacés. Ses bords sont des estimations : il commencerait entre 2 000 et 5 000 fois la distance Terre-Soleil et finirait entre 10 000 et 100 000. On dessine les limites les plus larges.',
   'interior.label': 'L’intérieur, en coupe',
   'interior.read': 'lu le {day}',
   'interior.scale':

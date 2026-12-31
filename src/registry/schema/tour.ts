@@ -17,6 +17,7 @@ import {
   MISSION_EVENT_KINDS,
   missionSelectorIssues,
 } from '@/core/missionEvents';
+import { FRONTIER_VIEWS } from '@/core/frontierView';
 import { SURFACE_CHOICES } from '@/ui/surfaceChoices';
 
 /**
@@ -200,6 +201,16 @@ const step = z.discriminatedUnion('kind', [
     })
     .strict(),
   z.object({ kind: z.literal('approachCraft'), craft: targetName }).strict(),
+  /**
+   * `showFrontiers` (lot 36) allume la couche des frontières du Système solaire et cadre une de ses vues, la même que celle du
+   * bouton de la couche. L'hôte rend la couche éteinte à la fin si la visite l'a allumée.
+   */
+  z
+    .object({
+      kind: z.literal('showFrontiers'),
+      view: z.enum(FRONTIER_VIEWS),
+    })
+    .strict(),
 ]);
 
 /** Les deux formes d'événement qui dépendent d'un corps, cf. `AstronomicalEvent.body`. */

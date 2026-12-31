@@ -79,6 +79,8 @@ function toStep(step: TourStepRecord, where: string): TourStep {
       };
     case 'approachCraft':
       return { kind: 'approachCraft', craft: step.craft };
+    case 'showFrontiers':
+      return { kind: 'showFrontiers', view: step.view };
   }
 }
 

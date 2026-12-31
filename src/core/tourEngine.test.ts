@@ -54,6 +54,7 @@ function makeHost(overrides: Partial<TourRuntimeHost> = {}): TourRuntimeHost {
     inspectCraft: vi.fn(() => Promise.resolve(true)),
     isInspecting: vi.fn(() => false),
     setEdition: vi.fn(() => Promise.resolve(true)),
+    showFrontiers: vi.fn(() => Promise.resolve()),
     jumpToMissionEvent: vi.fn((): Promise<MissionEventRequest> =>
       Promise.resolve({
         status: 'requested',
@@ -820,6 +821,37 @@ describe('runTour : les durées sont du temps réel écoulé, pas des tours de p
     await run;
     expect(host.setTimeScale).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
+  });
+});
+
+describe('showFrontiers (lot 36)', () => {
+  it('attend l’arrivée de la caméra avant la légende', async () => {
+    let arrive: () => void = () => {};
+    const host = makeHost({
+      showFrontiers: vi.fn(
+        () => new Promise<void>((resolve) => (arrive = resolve))
+      ),
+    });
+    const shown: number[] = [];
+    const run = runTour(
+      {
+        id: 't',
+        title: text,
+        steps: [
+          { kind: 'showFrontiers', view: 'heliosphere' },
+          { kind: 'caption', text, durationMs: 1 },
+        ],
+      },
+      host,
+      (index) => shown.push(index),
+      makeSignal()
+    );
+    await new Promise((r) => setTimeout(r, 5));
+    expect(host.showFrontiers).toHaveBeenCalledWith('heliosphere');
+    expect(shown).toEqual([0]);
+    arrive();
+    await run;
+    expect(shown).toEqual([0, 1]);
   });
 });
 

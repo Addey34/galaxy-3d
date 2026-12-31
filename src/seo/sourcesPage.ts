@@ -37,6 +37,13 @@ import { SMALL_BODY_ELEMENTS } from '@/config/smallBodies';
 import { INTERSTELLAR_OBJECTS } from '@/config/interstellar';
 import { NAVIGABLE_TARGETS } from '@/config/navigable';
 import { ELEMENT_VALIDITY_DAYS } from '@/core/satellites';
+import {
+  FRONTIER_SOURCES,
+  HELIOPAUSE_AU,
+  OORT_INNER_AU,
+  OORT_OUTER_AU,
+  SHOCK_AU,
+} from '@/config/frontiers';
 import { escapeHtml } from './bodyLandingPage';
 import {
   type DocText,
@@ -2077,6 +2084,37 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `La couche optionnelle des satellites (éteinte par défaut) dessine les stations spatiales et les satellites les plus brillants listés par ${celestrak} (les groupes <code>stations</code> et <code>visual</code>), sous forme de points : un satellite mesure de quelques mètres à une centaine de mètres, bien moins qu’un pixel à toute distance où l’on voit la Terre, donc aucune taille n’est jamais ajoutée. Les éléments orbitaux sont les données GP de CelesTrak (format OMM), que CelesTrak construit à partir des données du 18th Space Defense Squadron diffusées par Space-Track. CelesTrak indique les mettre à jour une fois toutes les 2 heures et demande de ne pas les lire plus souvent : le service de données de Galaxy les lit à un rythme plus lent et sert le même fichier à tous, si bien que votre navigateur ne contacte jamais CelesTrak. CelesTrak ne publie aucun texte de licence sur les pages lues le 2026-11-03 ; la source est créditée dans la fenêtre d’aide et dans les mentions tierces plus bas. Les positions sont calculées avec le modèle SGP4 (bibliothèque satellite.js, licence MIT). Des éléments moyens ne valent qu’autour de leur époque : un jeu d’éléments sert à ${satelliteDays} jours de part et d’autre et n’est jamais extrapolé plus loin, si bien qu’à une date au-delà aucun satellite n’est dessiné et que le panneau Réglages le dit, au lieu d’en montrer un au mauvais endroit. Les satellites ne sont pas cliquables et n’ont pas de fiche.`,
         es: `La capa opcional de satélites (apagada por defecto) dibuja las estaciones espaciales y los satélites más brillantes listados por ${celestrak} (los grupos <code>stations</code> y <code>visual</code>), como puntos: un satélite mide de unos metros a un centenar de metros, mucho menos que un píxel a cualquier distancia desde la que se ve la Tierra, así que nunca se añade ningún tamaño. Los elementos orbitales son los datos GP de CelesTrak (formato OMM), que CelesTrak construye a partir de los datos del 18th Space Defense Squadron distribuidos por Space-Track. CelesTrak indica que los actualiza una vez cada 2 horas y pide no leerlos con más frecuencia: el servicio de datos de Galaxy los lee a un ritmo más lento y sirve el mismo archivo a todos, de modo que su navegador nunca contacta con CelesTrak. CelesTrak no publica ningún texto de licencia en las páginas leídas el 2026-11-03; la fuente se acredita en la ventana de ayuda y en los avisos de terceros más abajo. Las posiciones se calculan con el modelo SGP4 (biblioteca satellite.js, licencia MIT). Los elementos medios solo valen en torno a su época: un juego de elementos se usa hasta ${satelliteDays} días a cada lado y nunca se extrapola más allá, de modo que en una fecha posterior no se dibuja ningún satélite y el panel de Ajustes lo dice, en lugar de mostrar uno en el sitio equivocado. Los satélites no se pueden pulsar y no tienen ficha.`,
         'pt-BR': `A camada opcional de satélites (desligada por padrão) desenha as estações espaciais e os satélites mais brilhantes listados pela ${celestrak} (os grupos <code>stations</code> e <code>visual</code>), como pontos: um satélite mede de alguns metros a uma centena de metros, muito menos que um pixel em qualquer distância de onde se vê a Terra, então nenhum tamanho é jamais acrescentado. Os elementos orbitais são os dados GP da CelesTrak (formato OMM), que a CelesTrak constrói a partir dos dados do 18th Space Defense Squadron distribuídos pelo Space-Track. A CelesTrak indica atualizá-los uma vez a cada 2 horas e pede para não lê-los com mais frequência: o serviço de dados da Galaxy os lê num ritmo mais lento e serve o mesmo arquivo a todos, de modo que o seu navegador nunca contata a CelesTrak. A CelesTrak não publica nenhum texto de licença nas páginas lidas em 2026-11-03; a fonte é creditada na janela de ajuda e nos avisos de terceiros abaixo. As posições são calculadas com o modelo SGP4 (biblioteca satellite.js, licença MIT). Elementos médios só valem em torno da sua época: um conjunto de elementos é usado até ${satelliteDays} dias de cada lado e nunca é extrapolado além, de modo que numa data posterior nenhum satélite é desenhado e o painel de Ajustes diz isso, em vez de mostrar um no lugar errado. Os satélites não são clicáveis e não têm ficha.`,
+      })}</p>`
+    )
+  );
+
+  const frontierLinks = [
+    ...new Map(Object.values(FRONTIER_SOURCES).map((s) => [s.url, s])).values(),
+  ]
+    .map((s) => link(s.url, `${s.publisher}, ${s.title}`))
+    .join(' ; ');
+  const au = (n: number): string =>
+    new Intl.NumberFormat(locale).format(Math.round(n));
+  const [shock, heliopause, inner, outer] = [
+    SHOCK_AU,
+    HELIOPAUSE_AU,
+    OORT_INNER_AU,
+    OORT_OUTER_AU,
+  ].map(au);
+  sections.push(
+    docSection(
+      'frontiers',
+      L({
+        en: 'The frontiers of the solar system',
+        fr: 'Les frontières du Système solaire',
+        es: 'Las fronteras del Sistema Solar',
+        'pt-BR': 'As fronteiras do Sistema Solar',
+      }),
+      `<p>${L({
+        en: `An optional layer, off by default. The Lagrange points are computed from the position of the planet and the published masses; checked against the real paths, the James Webb telescope circles around L2 and the SOHO observatory around L1. The Sun’s bubble is drawn from the only four crossings ever measured, those of the two Voyager probes, at the place JPL Horizons gives for the probe on that day. Its termination shock is drawn at ${shock} astronomical units and its heliopause at ${heliopause}, the mean of two crossings each: its true shape is unknown. The Oort cloud has never been observed; the widest limits NASA gives are drawn, ${inner} and ${outer} astronomical units. Sources: ${frontierLinks}.`,
+        fr: `Une couche facultative, éteinte par défaut. Les points de Lagrange sont calculés à partir de la position de la planète et des masses publiées ; comparés aux trajectoires réelles, le télescope James Webb tourne bien autour de L2 et l’observatoire SOHO autour de L1. La bulle du Soleil est dessinée d’après les quatre seuls passages jamais mesurés, ceux des deux sondes Voyager, à l’endroit que JPL Horizons donne pour la sonde ce jour-là. Le choc terminal est dessiné à ${shock} unités astronomiques et l’héliopause à ${heliopause}, la moyenne de deux passages chacun : leur vraie forme est inconnue. Le nuage d’Oort n’a jamais été observé ; les limites les plus larges que donne la NASA sont dessinées, ${inner} et ${outer} unités astronomiques. Sources : ${frontierLinks}.`,
+        es: `Una capa opcional, apagada por defecto. Los puntos de Lagrange se calculan a partir de la posición del planeta y de las masas publicadas; comparados con las trayectorias reales, el telescopio James Webb gira en torno a L2 y el observatorio SOHO en torno a L1. La burbuja del Sol se dibuja a partir de los únicos cuatro cruces medidos, los de las dos sondas Voyager, en el lugar que JPL Horizons da para la sonda ese día. El choque de terminación se dibuja a ${shock} unidades astronómicas y la heliopausa a ${heliopause}, la media de dos cruces cada uno: su forma real se desconoce. La nube de Oort nunca se ha observado; se dibujan los límites más amplios que da la NASA, ${inner} y ${outer} unidades astronómicas. Fuentes: ${frontierLinks}.`,
+        'pt-BR': `Uma camada opcional, desligada por padrão. Os pontos de Lagrange são calculados a partir da posição do planeta e das massas publicadas; comparados com as trajetórias reais, o telescópio James Webb gira em torno de L2 e o observatório SOHO em torno de L1. A bolha do Sol é desenhada a partir das únicas quatro travessias já medidas, as das duas sondas Voyager, no lugar que o JPL Horizons dá para a sonda naquele dia. O choque de terminação é desenhado a ${shock} unidades astronômicas e a heliopausa a ${heliopause}, a média de duas travessias cada: sua forma real é desconhecida. A nuvem de Oort nunca foi observada; são desenhados os limites mais amplos que a NASA dá, ${inner} e ${outer} unidades astronômicas. Fontes: ${frontierLinks}.`,
       })}</p>`
     )
   );

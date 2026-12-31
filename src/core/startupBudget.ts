@@ -560,7 +560,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'systemView',
     reason:
-      "l'enveloppe de l'exploration d'un système choisi dans le CIEL (GAL-UNIVERSE-007) : rendu prêté, masque, adresse `view=system&host=`, historique ; importée par `ui/skyLayerToggles` au premier « Explorer ce système » de la fiche d'un système, ou pour une adresse `view=system`. Jamais au démarrage.",
+      "l'enveloppe de l'exploration d'un système choisi dans le CIEL (GAL-UNIVERSE-007) : rendu prêté, masque, adresse `view=system&host=`, historique ; importée par `ui/skyLayerControls` au premier « Explorer ce système » de la fiche d'un système, ou pour une adresse `view=system`. Jamais au démarrage.",
   },
   {
     chunk: 'exoplanetSystems',
@@ -645,7 +645,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'meteorLayer',
     reason:
-      "la couche des pluies de météores (2026-11-03) : radiants (`MeteorRadiants`), noms et calendrier d'activité (`core/meteors`, longitude solaire par Astronomy Engine), importée par `ui/skyLayerToggles` à la première activation de la case « Pluies de météores », éteinte au démarrage. Elle lit `sky/meteors.json` une seule fois.",
+      "la couche des pluies de météores (2026-11-03) : radiants (`MeteorRadiants`), noms et calendrier d'activité (`core/meteors`, longitude solaire par Astronomy Engine), importée par `ui/skyLayerControls` à la première activation de la case « Pluies de météores », éteinte au démarrage. Elle lit `sky/meteors.json` une seule fois.",
   },
   {
     chunk: 'satelliteLayer',
@@ -653,19 +653,29 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la couche des satellites (2026-11-03) : SGP4 (`satellite.js` 6.0.2, JavaScript pur : la 7 embarque du WebAssembly à `await` de haut niveau que le build PWA refuse), propagation et peinture 2D des stations et des satellites brillants, importée par `ui/satelliteToggle` à la première activation de la case « Satellites en orbite », éteinte au démarrage.',
   },
   {
+    chunk: 'skyLayerControls',
+    reason:
+      'les commandes des couches du ciel (lot 36) : ce que font les cases et les boutons de `ui/skyLayerToggles`, importées au premier geste sur l’un d’eux ou par une adresse `view=`.',
+  },
+  {
+    chunk: 'frontierLayer',
+    reason:
+      'les frontières du Système solaire (lot 36) : points de Lagrange, bulle du vent solaire et nuage d’Oort peints en 2D, et leur carte, importées par `ui/frontierToggle` à la première activation de la case ou par une visite, éteintes au démarrage.',
+  },
+  {
     chunk: 'deepSkyLayer',
     reason:
-      'la couche du ciel profond (2026-11-03) : repères et noms des objets NGC/IC, importée par `ui/skyLayerToggles` à la première activation de la case « Objets du ciel profond », éteinte au démarrage.',
+      'la couche du ciel profond (2026-11-03) : repères et noms des objets NGC/IC, importée par `ui/skyLayerControls` à la première activation de la case « Objets du ciel profond », éteinte au démarrage.',
   },
   {
     chunk: 'neighbourLayer',
     reason:
-      'la couche des étoiles voisines (GAL-UNIVERSE-001) : repères (`NeighbourMarkers`) et noms avec leur distance, importée par `ui/skyLayerToggles` à la première activation de la case « Étoiles voisines », éteinte au démarrage. Elle lit `sky/neighbours.json` une seule fois.',
+      'la couche des étoiles voisines (GAL-UNIVERSE-001) : repères (`NeighbourMarkers`) et noms avec leur distance, importée par `ui/skyLayerControls` à la première activation de la case « Étoiles voisines », éteinte au démarrage. Elle lit `sky/neighbours.json` une seule fois.',
   },
   {
     chunk: 'neighbourCard',
     reason:
-      "la fiche d'une étoile voisine et sa recherche (GAL-UNIVERSE-001) : importées par `ui/skyLayerToggles` à la première activation de la case « Étoiles voisines », éteinte au démarrage. Elle porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()`.",
+      "la fiche d'une étoile voisine et sa recherche (GAL-UNIVERSE-001) : importées par `ui/skyLayerControls` à la première activation de la case « Étoiles voisines », éteinte au démarrage. Elle porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()`.",
   },
   {
     chunk: 'neighbours',
@@ -675,7 +685,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'stellarView',
     reason:
-      "le voisinage solaire en 3D (GAL-UNIVERSE-002) : interface, contrôles et scène Three.js des étoiles voisines en parsecs (`NeighbourhoodScene`, `core/stellarSpace`), importée par `ui/skyLayerToggles` au premier clic sur « Voisinage solaire en 3D » ou sur le bouton d'une fiche d'étoile, jamais au démarrage. Une seule boucle et un seul renderer : le rendu de remplacement est posé dans `AnimationSystem`.",
+      "le voisinage solaire en 3D (GAL-UNIVERSE-002) : interface, contrôles et scène Three.js des étoiles voisines en parsecs (`NeighbourhoodScene`, `core/stellarSpace`), importée par `ui/skyLayerControls` au premier clic sur « Voisinage solaire en 3D » ou sur le bouton d'une fiche d'étoile, jamais au démarrage. Une seule boucle et un seul renderer : le rendu de remplacement est posé dans `AnimationSystem`.",
   },
   {
     chunk: 'GLTFLoader',
@@ -735,7 +745,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'constellationNames',
     reason:
-      'les noms des constellations (2026-11-03), couche 2D : importée par `ui/skyLayerToggles` à la première activation des figures, éteintes au démarrage. Elle lit `sky/constellations.json` (déjà en cache HTTP) et ne pèse rien au premier affichage.',
+      'les noms des constellations (2026-11-03), couche 2D : importée par `ui/skyLayerControls` à la première activation des figures, éteintes au démarrage. Elle lit `sky/constellations.json` (déjà en cache HTTP) et ne pèse rien au premier affichage.',
   },
   {
     chunk: 'exoplanets',
@@ -810,12 +820,12 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'deepSkyCard',
     reason:
-      "la fiche d'un objet du ciel profond et sa recherche (2026-11-03) : importées par `ui/skyLayerToggles` à la première activation de la case « Objets du ciel profond », éteinte au démarrage. Elle porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()`.",
+      "la fiche d'un objet du ciel profond et sa recherche (2026-11-03) : importées par `ui/skyLayerControls` à la première activation de la case « Objets du ciel profond », éteinte au démarrage. Elle porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()`.",
   },
   {
     chunk: 'deepSpaceView',
     reason:
-      "l'espace profond (2026-12-09, GAL-UNIVERSE-EXPANSION-001) : la scène (`components/stellar/DeepSpaceScene`), le calcul (`core/deepSpace`, `core/deepSpaceVisit`), le registre des distances et le parcours guidé, importés par `ui/skyLayerToggles` au premier clic sur « Espace profond », au bouton « Voir dans l'espace » d'une fiche du ciel profond ou à l'ouverture d'une adresse `view=deepspace`. Ni le démarrage ni la fiche du ciel profond ne le chargent (la fiche ne lit que le registre, un petit JSON).",
+      "l'espace profond (2026-12-09, GAL-UNIVERSE-EXPANSION-001) : la scène (`components/stellar/DeepSpaceScene`), le calcul (`core/deepSpace`, `core/deepSpaceVisit`), le registre des distances et le parcours guidé, importés par `ui/skyLayerControls` au premier clic sur « Espace profond », au bouton « Voir dans l'espace » d'une fiche du ciel profond ou à l'ouverture d'une adresse `view=deepspace`. Ni le démarrage ni la fiche du ciel profond ne le chargent (la fiche ne lit que le registre, un petit JSON).",
   },
   {
     chunk: 'viewHistory',
@@ -870,7 +880,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'exoplanetCard',
     reason:
-      "la fiche d'un système d'exoplanètes et sa recherche (2026-11-03) : importées par `ui/skyLayerToggles` à la première activation de la couche « Étoiles à exoplanètes », éteinte au démarrage. Elle porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()`.",
+      "la fiche d'un système d'exoplanètes et sa recherche (2026-11-03) : importées par `ui/skyLayerControls` à la première activation de la couche « Étoiles à exoplanètes », éteinte au démarrage. Elle porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()`.",
   },
   {
     chunk: 'ExoplanetHosts',

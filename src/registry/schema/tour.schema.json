@@ -403,6 +403,29 @@
               "craft"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "showFrontiers"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "earthPoints",
+                  "jupiterPoints",
+                  "heliosphere",
+                  "oort"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "view"
+            ],
+            "additionalProperties": false
           }
         ]
       }

@@ -51,6 +51,7 @@ import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import type { PlaybackControls } from './playback';
 import type { CraftOpener } from './craftAccess';
+import type { FrontierToggle } from './frontierToggle';
 import type CelestialObject from '@/components/celestial/CelestialObject';
 import { texturePath } from '@/config/catalog';
 import { craftModelFor } from '@/config/craftModels';
@@ -67,6 +68,8 @@ import Logger from '@/utils/Logger';
  */
 export interface TourExpeditionHost {
   openCraft: CraftOpener;
+  /** Les frontières du Système solaire (lot 36) : la couche et ses vues, celles de sa case. */
+  frontiers: Pick<FrontierToggle, 'show' | 'endTour'>;
   scene: { getBody(name: string): CelestialObject | undefined };
   /** La présence d'un engin dans la scène (GAL-MISSION-EXPLORATION-002) : la même que le bouton « Approcher » de sa fiche. */
   craft: TourCraftHost;
@@ -419,6 +422,7 @@ export function setupTourPlayer(
       case 'diveTo':
       case 'setSurface':
       case 'setEdition':
+      case 'showFrontiers':
       case 'inspectCraft':
       case 'approachCraft':
       case 'wait':
@@ -525,6 +529,7 @@ export function setupTourPlayer(
    * n'a jamais montré, ce que le schéma permet.
    */
   const restoreEditions = (): void => {
+    expedition.frontiers.endTour();
     for (const body of editionBodies) {
       const cat = editionCatalogue?.[body];
       const object = expedition.scene.getBody(body);
@@ -755,6 +760,11 @@ export function setupTourPlayer(
         const open = craftViewOpen();
         if (!open && inspecting) returnFromInspection();
         return open;
+      },
+      showFrontiers: async (view) => {
+        // Une vue peinte à plat sur l'écran : un casque ne la montre pas, la visite le dit.
+        if (xrTourBridge.isPresenting()) limit('view');
+        else await expedition.frontiers.show(view);
       },
       setEdition: async (body, edition) => {
         // La visite qui demande : une réponse tardive n'agit jamais sur une visite fermée ou remplacée.
