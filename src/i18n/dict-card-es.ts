@@ -2042,6 +2042,67 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Distancia {distance}, diferencia de altitud {delta}.',
   'measure.announce.cleared': 'Medición borrada.',
   // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.trip': 'Viajar a otro planeta',
+  'lab.exp.trip.blurb':
+    'Cuándo salir hacia Marte, cuánto dura el viaje y con qué velocidad lanzarse.',
+  'lab.trip.intro':
+    'Una nave no va en línea recta hacia un planeta. Sale con un solo impulso y luego se desliza alrededor del Sol hasta encontrar el planeta, que entretanto se ha movido. Solo se puede salir cuando los dos planetas están bien situados.',
+  'lab.trip.from': 'Salir de',
+  'lab.trip.to': 'Ir a',
+  'lab.trip.probe': 'O repetir el viaje de una sonda real',
+  'lab.trip.probe.none': 'Ninguna',
+  'lab.trip.windows': 'Los buenos días para salir',
+  'lab.trip.wait':
+    '{from} y {to} vuelven a estar situados del mismo modo cada {n} meses, más o menos. Si se pierde un buen día, hay que esperar al siguiente.',
+  'lab.trip.answer':
+    'Salida el {depart}, llegada el {arrive}: {days} de viaje.',
+  'lab.trip.days': '{n} días',
+  'lab.trip.years': '{n} años',
+  'lab.trip.boost':
+    'Desde una órbita a {km} km de altura, hay que añadir {v} km/s.',
+  'lab.trip.best': 'Es el día menos costoso de este encuentro.',
+  'lab.trip.more':
+    'Es un {p} % más de velocidad que compensar que el mejor día.',
+  'lab.trip.never':
+    'Es {x} veces la velocidad que compensar el mejor día: ningún cohete actual lo logra.',
+  'lab.trip.real.same':
+    '{name} salió de verdad ese día: el mismo que prefiere este cálculo.',
+  'lab.trip.real.after':
+    '{name} salió de verdad ese día, {n} días después del que prefiere este cálculo.',
+  'lab.trip.real.before':
+    '{name} salió de verdad ese día, {n} días antes del que prefiere este cálculo.',
+  'lab.trip.play': 'Ver el viaje',
+  'lab.trip.voyage': '{date}, día {n} del viaje',
+  'lab.trip.mapNote':
+    'Visto desde arriba. Las órbitas y la ruta están a escala; los planetas se dibujan mucho más grandes.',
+  'lab.trip.mapAlt':
+    'La ruta alrededor del Sol, vista desde arriba. Salida: {from}. Llegada: {to}. Duración: {days}.',
+  'lab.trip.mark.depart': '{world}, salida',
+  'lab.trip.mark.arrive': '{world}, llegada',
+  'lab.trip.chartTitle':
+    'Velocidad que compensar según el día de salida, en km/s',
+  'lab.trip.chartNote':
+    'Los puntos bajos son los buenos días. La curva se interrumpe donde haría falta más de {x} veces la velocidad del mejor día.',
+  'lab.trip.chartAlt':
+    'Curva de la velocidad que compensar para cada día de salida. Puntos bajos: {dates}.',
+  'lab.trip.tip': '{date}: {v} km/s',
+  'lab.trip.departure': 'Salida: {date}',
+  'lab.trip.earlier': 'Fechas anteriores',
+  'lab.trip.later': 'Fechas posteriores',
+  'lab.trip.backTitle': '¿Y la vuelta?',
+  'lab.trip.searching': 'Buscando la vuelta…',
+  'lab.trip.back':
+    'Los planetas tienen que volver a estar bien situados: {wait} de espera en el destino ({world}), salida el {depart}, regreso el {arrive}. La expedición completa: {total}.',
+  'lab.trip.a.coast':
+    'Un solo impulso al salir y después solo la atracción del Sol. Las sondas reales corrigen su rumbo unas pocas veces en el camino.',
+  'lab.trip.a.flyby':
+    'Ninguna ayuda de otro planeta en el camino. Pasar cerca de Venus o de Júpiter puede ahorrar mucha velocidad: Cassini y Galileo lo hicieron. Por eso Urano y Neptuno no se ofrecen aquí.',
+  'lab.trip.a.cost':
+    'La velocidad que compensar es la diferencia con el primer planeta al salir más la diferencia con el segundo al llegar. El mejor día es aquel en que esa suma es menor; una misión real también tiene en cuenta la estación, el lugar de llegada y el cohete.',
+  'lab.trip.a.landing':
+    'Despegar del suelo y posarse no se cuentan: solo el viaje, una vez en órbita.',
+  'lab.trip.a.sizes':
+    'Las posiciones de los planetas son las reales, día a día; las fechas de llegada de las sondas reales son las de sus fichas en Galaxy.',
   'lab.exp.sky': 'El cielo de un lugar',
   'lab.exp.sky.blurb':
     'Póngase en el suelo de un mundo y mire hacia arriba: qué hay en el cielo, dónde, y cuándo sale el Sol.',

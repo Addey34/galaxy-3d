@@ -1,0 +1,105 @@
+/* « Partir vers une autre planète » (lot 39) : le trajet vu du dessus, et la courbe des départs. */
+.lab-trip-choices,
+.lab-trip-windows {
+  flex-wrap: wrap;
+  margin: var(--sp-3) 0;
+}
+.lab-trip .lab-control[hidden],
+.lab-trip [hidden] {
+  display: none;
+}
+.lab-trip .lab-select {
+  width: 100%;
+}
+.lab-trip-windows [aria-pressed='true'] {
+  border-color: rgb(var(--accent));
+  color: rgb(var(--accent));
+}
+.lab-trip-answer {
+  margin: var(--sp-3) 0 var(--sp-1);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.lab-trip-detail,
+.lab-trip-back {
+  margin: 0 0 var(--sp-3);
+  font-size: 0.9rem;
+}
+.lab-trip-map {
+  display: block;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  background: #05070d;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+.lab-trip-orbit,
+.lab-trip-path,
+.lab-trip-done,
+.lab-trip-stop,
+.lab-trip-curve {
+  fill: none;
+}
+.lab-trip-orbit {
+  stroke: rgb(255 255 255 / 22%);
+  stroke-width: 1;
+}
+.lab-trip-path {
+  stroke: rgb(255 255 255 / 60%);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 4;
+}
+.lab-trip-done {
+  stroke: rgb(var(--accent));
+  stroke-width: 2.2;
+}
+.lab-trip-stop {
+  stroke: rgb(255 255 255 / 45%);
+}
+.lab-trip-craft {
+  fill: #fff;
+  stroke: #05070d;
+  stroke-width: 1.5;
+}
+.lab-trip-label {
+  fill: #fff;
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: #05070d;
+  stroke-width: 3px;
+}
+.lab-trip-play {
+  margin: var(--sp-3) 0 var(--sp-1);
+}
+.lab-trip-play .lab-control {
+  flex: 1 1 200px;
+}
+.lab-trip-chart {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.lab-trip-curve {
+  stroke: rgb(var(--accent));
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.lab-trip-window {
+  fill: rgb(var(--accent));
+  stroke: #05070d;
+  stroke-width: 2;
+}
+.lab-trip-cursor {
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+.lab-trip-tick,
+.lab-trip-tip {
+  fill: var(--ink-dim);
+  font-size: 9px;
+}
+.lab-trip-tip {
+  fill: #fff;
+}

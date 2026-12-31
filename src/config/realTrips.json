@@ -1,0 +1,140 @@
+[
+  {
+    "probe": "mariner-2",
+    "to": "venus",
+    "launch": "1962-08-27",
+    "arrive": "1962-12-14"
+  },
+  {
+    "probe": "venus-express",
+    "to": "venus",
+    "launch": "2005-11-09",
+    "arrive": "2006-04-11"
+  },
+  {
+    "probe": "mars-pathfinder",
+    "to": "mars",
+    "launch": "1996-12-04",
+    "arrive": "1997-07-04"
+  },
+  {
+    "probe": "mars-odyssey",
+    "to": "mars",
+    "launch": "2001-04-07",
+    "arrive": "2001-10-24"
+  },
+  {
+    "probe": "mars-express",
+    "to": "mars",
+    "launch": "2003-06-02",
+    "arrive": "2003-12-25"
+  },
+  {
+    "probe": "spirit",
+    "to": "mars",
+    "launch": "2003-06-10",
+    "arrive": "2004-01-04"
+  },
+  {
+    "probe": "opportunity",
+    "to": "mars",
+    "launch": "2003-07-08",
+    "arrive": "2004-01-25"
+  },
+  {
+    "probe": "mro",
+    "to": "mars",
+    "launch": "2005-08-12",
+    "arrive": "2006-03-10"
+  },
+  {
+    "probe": "phoenix-lander",
+    "to": "mars",
+    "launch": "2007-08-04",
+    "arrive": "2008-05-25"
+  },
+  {
+    "probe": "curiosity",
+    "to": "mars",
+    "launch": "2011-11-26",
+    "arrive": "2012-08-06"
+  },
+  {
+    "probe": "mars-orbiter-mission",
+    "to": "mars",
+    "launch": "2013-11-05",
+    "arrive": "2014-09-24"
+  },
+  {
+    "probe": "maven",
+    "to": "mars",
+    "launch": "2013-11-18",
+    "arrive": "2014-09-22"
+  },
+  {
+    "probe": "exomars-tgo",
+    "to": "mars",
+    "launch": "2016-03-14",
+    "arrive": "2016-10-19"
+  },
+  {
+    "probe": "insight",
+    "to": "mars",
+    "launch": "2018-05-05",
+    "arrive": "2018-11-26"
+  },
+  {
+    "probe": "tianwen-1",
+    "to": "mars",
+    "launch": "2020-07-23",
+    "arrive": "2021-02-10"
+  },
+  {
+    "probe": "perseverance",
+    "to": "mars",
+    "launch": "2020-07-30",
+    "arrive": "2021-02-18"
+  },
+  {
+    "probe": "hope-probe",
+    "to": "mars",
+    "launch": "2020-07-19",
+    "arrive": "2021-02-09"
+  },
+  {
+    "probe": "pioneer-10",
+    "to": "jupiter",
+    "launch": "1972-03-03",
+    "arrive": "1973-12-04"
+  },
+  {
+    "probe": "pioneer-11",
+    "to": "jupiter",
+    "launch": "1973-04-06",
+    "arrive": "1974-12-03"
+  },
+  {
+    "probe": "voyager2",
+    "to": "jupiter",
+    "launch": "1977-08-20",
+    "arrive": "1979-07-09"
+  },
+  {
+    "probe": "voyager1",
+    "to": "jupiter",
+    "launch": "1977-09-05",
+    "arrive": "1979-03-05"
+  },
+  {
+    "probe": "ulysses",
+    "to": "jupiter",
+    "launch": "1990-10-06",
+    "arrive": "1992-02-08"
+  },
+  {
+    "probe": "new-horizons",
+    "to": "jupiter",
+    "launch": "2006-01-19",
+    "arrive": "2007-02-28"
+  }
+]

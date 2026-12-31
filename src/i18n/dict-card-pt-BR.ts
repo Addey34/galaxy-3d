@@ -2034,6 +2034,67 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Distância {distance}, diferença de altitude {delta}.',
   'measure.announce.cleared': 'Medição apagada.',
   // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.trip': 'Partir para outro planeta',
+  'lab.exp.trip.blurb':
+    'Quando partir para Marte, quanto dura a viagem e com que velocidade se lançar.',
+  'lab.trip.intro':
+    'Uma nave não vai em linha reta até um planeta. Ela parte com um só impulso e depois desliza ao redor do Sol até encontrar o planeta, que se moveu nesse meio tempo. Só se pode partir quando os dois planetas estão bem posicionados.',
+  'lab.trip.from': 'Partir de',
+  'lab.trip.to': 'Ir para',
+  'lab.trip.probe': 'Ou refazer a viagem de uma sonda real',
+  'lab.trip.probe.none': 'Nenhuma',
+  'lab.trip.windows': 'Os bons dias para partir',
+  'lab.trip.wait':
+    '{from} e {to} voltam à mesma posição, um em relação ao outro, a cada {n} meses, mais ou menos. Perdido um bom dia, é preciso esperar o seguinte.',
+  'lab.trip.answer':
+    'Partida em {depart}, chegada em {arrive}: {days} de viagem.',
+  'lab.trip.days': '{n} dias',
+  'lab.trip.years': '{n} anos',
+  'lab.trip.boost':
+    'A partir de uma órbita a {km} km de altura, é preciso acrescentar {v} km/s.',
+  'lab.trip.best': 'É o dia menos custoso deste encontro.',
+  'lab.trip.more':
+    'São {p}% a mais de velocidade a compensar do que no melhor dia.',
+  'lab.trip.never':
+    'São {x} vezes a velocidade a compensar no melhor dia: nenhum foguete atual consegue.',
+  'lab.trip.real.same':
+    '{name} partiu mesmo nesse dia: exatamente o que este cálculo prefere.',
+  'lab.trip.real.after':
+    '{name} partiu mesmo nesse dia, {n} dias depois do que este cálculo prefere.',
+  'lab.trip.real.before':
+    '{name} partiu mesmo nesse dia, {n} dias antes do que este cálculo prefere.',
+  'lab.trip.play': 'Ver a viagem',
+  'lab.trip.voyage': '{date}, dia {n} da viagem',
+  'lab.trip.mapNote':
+    'Visto de cima. As órbitas e a rota estão em escala; os planetas são desenhados bem maiores.',
+  'lab.trip.mapAlt':
+    'A rota ao redor do Sol, vista de cima. Partida: {from}. Chegada: {to}. Duração: {days}.',
+  'lab.trip.mark.depart': '{world}, partida',
+  'lab.trip.mark.arrive': '{world}, chegada',
+  'lab.trip.chartTitle':
+    'Velocidade a compensar conforme o dia da partida, em km/s',
+  'lab.trip.chartNote':
+    'Os pontos baixos são os bons dias. A curva para onde seria preciso mais de {x} vezes a velocidade do melhor dia.',
+  'lab.trip.chartAlt':
+    'Curva da velocidade a compensar para cada dia de partida. Pontos baixos: {dates}.',
+  'lab.trip.tip': '{date}: {v} km/s',
+  'lab.trip.departure': 'Partida: {date}',
+  'lab.trip.earlier': 'Datas anteriores',
+  'lab.trip.later': 'Datas posteriores',
+  'lab.trip.backTitle': 'E a volta?',
+  'lab.trip.searching': 'Procurando a volta…',
+  'lab.trip.back':
+    'Os planetas precisam estar bem posicionados de novo: {wait} de espera no destino ({world}), partida em {depart}, retorno em {arrive}. A expedição inteira: {total}.',
+  'lab.trip.a.coast':
+    'Um só impulso na partida e depois só a atração do Sol. As sondas reais corrigem a rota algumas vezes no caminho.',
+  'lab.trip.a.flyby':
+    'Nenhuma ajuda de outro planeta no caminho. Passar perto de Vênus ou de Júpiter pode poupar muita velocidade: Cassini e Galileo fizeram isso. Por isso Urano e Netuno não são oferecidos aqui.',
+  'lab.trip.a.cost':
+    'A velocidade a compensar é a diferença com o primeiro planeta na partida mais a diferença com o segundo na chegada. O melhor dia é aquele em que essa soma é menor; uma missão real também considera a estação, o local de chegada e o foguete.',
+  'lab.trip.a.landing':
+    'Decolar do solo e pousar não são contados: só a viagem, uma vez em órbita.',
+  'lab.trip.a.sizes':
+    'As posições dos planetas são as reais, dia a dia; as datas de chegada das sondas reais são as de suas fichas no Galaxy.',
   'lab.exp.sky': 'O céu de um lugar',
   'lab.exp.sky.blurb':
     'Fique no chão de um mundo e olhe para cima: o que há no céu, onde, e quando o Sol nasce.',

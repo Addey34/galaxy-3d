@@ -2048,6 +2048,64 @@ export const cardEn = {
     'Distance {distance}, elevation difference {delta}.',
   'measure.announce.cleared': 'Measurement cleared.',
   // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.trip': 'Leave for another planet',
+  'lab.exp.trip.blurb':
+    'When to leave for Mars, how long the trip lasts, and how fast to go.',
+  'lab.trip.intro':
+    'A spacecraft does not fly straight to a planet. It leaves with one push, then coasts around the Sun until it meets the planet, which has moved in the meantime. You can only leave when the two planets are well placed.',
+  'lab.trip.from': 'Leave from',
+  'lab.trip.to': 'Go to',
+  'lab.trip.probe': 'Or replay a real probe',
+  'lab.trip.probe.none': 'No probe',
+  'lab.trip.windows': 'Good days to leave',
+  'lab.trip.wait':
+    '{from} and {to} return to the same positions relative to each other every {n} months or so. Miss a good day, and you wait for the next one.',
+  'lab.trip.answer': 'Leave on {depart}, arrive on {arrive}: {days} of travel.',
+  'lab.trip.days': '{n} days',
+  'lab.trip.years': '{n} years',
+  'lab.trip.boost': 'From an orbit {km} km up, you must add {v} km/s.',
+  'lab.trip.best': 'This is the cheapest day of this meeting.',
+  'lab.trip.more': 'That is {p}% more speed to make up than on the best day.',
+  'lab.trip.never':
+    'That is {x} times the speed to make up on the best day: no rocket today can do it.',
+  'lab.trip.real.same':
+    '{name} really left that day: the very day this calculation prefers.',
+  'lab.trip.real.after':
+    '{name} really left that day, {n} days after the day this calculation prefers.',
+  'lab.trip.real.before':
+    '{name} really left that day, {n} days before the day this calculation prefers.',
+  'lab.trip.play': 'Play the trip',
+  'lab.trip.voyage': '{date}, day {n} of the trip',
+  'lab.trip.mapNote':
+    'Seen from above the planets’ orbits. The orbits and the path are to scale, the planets are drawn much larger.',
+  'lab.trip.mapAlt':
+    'The path from {from} to {to} around the Sun, seen from above: {days}.',
+  'lab.trip.mark.depart': '{world}, departure',
+  'lab.trip.mark.arrive': '{world}, arrival',
+  'lab.trip.chartTitle':
+    'Speed to make up depending on the day you leave, in km/s',
+  'lab.trip.chartNote':
+    'The low points are the good days. The line stops where it would take more than {x} times the best speed.',
+  'lab.trip.chartAlt':
+    'Curve of the speed to make up for each departure day. Low points: {dates}.',
+  'lab.trip.tip': '{date}: {v} km/s',
+  'lab.trip.departure': 'Departure: {date}',
+  'lab.trip.earlier': 'Earlier dates',
+  'lab.trip.later': 'Later dates',
+  'lab.trip.backTitle': 'And the way back?',
+  'lab.trip.searching': 'Looking for the way back…',
+  'lab.trip.back':
+    'The planets have to be well placed again: wait {wait} at the destination ({world}), leave on {depart}, get home on {arrive}. The whole expedition: {total}.',
+  'lab.trip.a.coast':
+    'One push at the start, then only the Sun’s pull. Real probes correct their course a few times on the way.',
+  'lab.trip.a.flyby':
+    'No help from another planet on the way. Going past Venus or Jupiter can save a lot of speed: Cassini and Galileo did so. That is why Uranus and Neptune are not offered here.',
+  'lab.trip.a.cost':
+    'The speed to make up is the difference with the first planet at the start plus the difference with the second on arrival. The best day is the one where this sum is smallest; a real mission also weighs the season, the landing site and the rocket.',
+  'lab.trip.a.landing':
+    'Leaving the ground and landing are not counted: only the journey between two orbits.',
+  'lab.trip.a.sizes':
+    'The planets’ positions are the real ones, day by day; the arrival dates of the real probes are those of their files in Galaxy.',
   'lab.exp.sky': 'The sky from a place',
   'lab.exp.sky.blurb':
     'Stand on the ground of a world and look up: what is in the sky, where, and when the Sun rises.',

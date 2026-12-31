@@ -24,7 +24,14 @@ import type { CelestialBodyConfig } from '@/types';
 import type { LabExperimentModule } from './labShared';
 
 export type ExperimentId =
-  'gravity' | 'scale' | 'orbit' | 'light' | 'energy' | 'atmosphere' | 'sky';
+  | 'gravity'
+  | 'scale'
+  | 'orbit'
+  | 'light'
+  | 'energy'
+  | 'atmosphere'
+  | 'sky'
+  | 'trip';
 
 export interface PickerSpec {
   readonly min: number;
@@ -115,6 +122,14 @@ export const EXPERIMENTS: readonly ExperimentDef[] = [
     picker: null,
     fixedWorlds: ['earth', 'moon', 'mars'],
     load: () => import('./labSkyView'),
+  },
+  {
+    id: 'trip',
+    titleKey: 'lab.exp.trip',
+    blurbKey: 'lab.exp.trip.blurb',
+    picker: null,
+    fixedWorlds: ['earth', 'mars', 'venus', 'jupiter'],
+    load: () => import('./labTripView'),
   },
 ];
 
