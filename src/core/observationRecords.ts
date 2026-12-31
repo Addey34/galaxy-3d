@@ -23,6 +23,8 @@ export interface ObservationRecord {
   readonly to: string | null;
   /** Mosaïque que le visiteur active lui-même (`optIn`). */
   readonly optIn?: true;
+  /** Une image rapprochée, qui ne montre qu'un lieu du monde. */
+  readonly regional?: true;
   /** Nature de l'intervalle, si la fiche la déclare ; absente : la période d'acquisition de la source. */
   readonly basis?: AcquiredBasis;
   /** La fiche cite PLUSIEURS missions : son intervalle les couvre toutes, il n'est celui d'aucune. */
@@ -39,6 +41,7 @@ export interface ProductSource {
   instrument?: string;
   mission?: string;
   optIn?: boolean;
+  regional?: boolean;
   acquired?: { interval: (string | null)[][]; basis?: AcquiredBasis };
   providers?: { name: string }[];
   review?: { sourceResolution?: string };
@@ -92,6 +95,7 @@ export function productRecord(product: ProductSource): ObservationRecord {
         : null,
     ...(product.acquired?.basis ? { basis: product.acquired.basis } : {}),
     ...(product.optIn ? { optIn: true as const } : {}),
+    ...(product.regional ? { regional: true as const } : {}),
     ...(product.mission?.includes(',') ? { mixed: true as const } : {}),
   };
 }
