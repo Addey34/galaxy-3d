@@ -154,8 +154,8 @@ describe('les corps et lieux rejoints (GAL-OBSERVATION-001), lus dans les étape
       const flyTo = record.steps.flatMap((s) =>
         s.kind === 'flyTo'
           ? [s.body]
-          : s.kind === 'showFrontiers' && s.view.endsWith('Points')
-            ? [s.view.replace('Points', '')]
+          : s.kind === 'showFrontiers' && /(Points|Shield)$/.test(s.view)
+            ? [s.view.replace(/(Points|Shield)$/, '')]
             : []
       );
       expect(e.bodies.length, record.id).toBeGreaterThan(0);

@@ -25,6 +25,31 @@ export const cardEs: Record<CardMessageKey, string> = {
   'frontiers.view.oort': 'La nube de Oort',
   'frontiers.about.oort':
     'Nadie la ha visto nunca. Cometas que vienen de muy lejos, de todas las direcciones, hacen pensar en una enorme reserva de cuerpos helados. Sus bordes son estimaciones: empezaría entre 2 000 y 5 000 veces la distancia de la Tierra al Sol y terminaría entre 10 000 y 100 000. Se dibujan los límites más amplios.',
+  'shield.title': 'Escudos magnéticos',
+  'shield.button': 'Ver su escudo magnético',
+  'shield.edge': 'Borde a {distance}',
+  'shield.squeezed': 'Comprimido, {distance}',
+  'shield.relaxed': 'Relajado, {distance}',
+  'shield.wind': 'Viento solar',
+  'shield.spinAxis': 'Eje de rotación',
+  'shield.magneticAxis': 'Eje magnético',
+  'shield.oneAxis': 'Rotación y magnetismo, mismo eje',
+  'shield.note.own':
+    'Distancias contadas desde el centro del planeta. La forma se midió allí mismo. La cola sigue mucho más allá del dibujo.',
+  'shield.note.borrowed':
+    'Distancias contadas desde el centro del planeta. Solo se midió el borde del lado del Sol: la forma de la cola es la que se midió alrededor de la Tierra. Sigue mucho más allá del dibujo.',
+  'frontiers.about.mercuryShield':
+    'El campo magnético de Mercurio tiene solo una centésima parte de la fuerza del nuestro. Aun así detiene el viento del Sol, a 1 100 km del suelo de media. Los dos contornos muestran el escudo con viento fuerte y con viento más débil.',
+  'frontiers.about.earthShield':
+    'El viento del Sol choca con el campo magnético de la Tierra a unos 65 000 km, diez veces el radio del planeta, y luego lo estira en una larga cola al otro lado. El borde se mueve sin parar: en enero de 1997, una tormenta solar lo empujó más cerca que los satélites geoestacionarios, que giran a 42 000 km. La Luna está seis veces más lejos que el borde.',
+  'frontiers.about.jupiterShield':
+    'Según la fuerza del viento, el borde está casi siempre hacia los 4,5 o hacia los 6,6 millones de km: son los dos contornos. El Sol entero cabría ahí tres veces. Las cuatro lunas grandes quedan protegidas, y la cola se estira hasta la órbita de Saturno.',
+  'frontiers.about.saturnShield':
+    'El borde está casi siempre hacia los 1,3 o hacia los 1,6 millones de km. Titán gira justo detrás y pasa el 95 % de su tiempo protegido. El 1 de diciembre de 2013, una tormenta solar empujó el borde más cerca que Titán: la sonda Cassini lo encontró fuera, en pleno viento.',
+  'frontiers.about.uranusShield':
+    'Solo ha pasado una nave: la Voyager 2, en enero de 1986, encontró el borde a 460 000 km. El eje magnético se inclina 59° respecto al eje de rotación y ni siquiera pasa por el centro: el escudo se retuerce en cada vuelta. El dibujo respeta ese ángulo, no el lado hacia el que se inclina en una fecha dada. En 2025, siguiendo sus auroras, el Hubble midió la duración de su día mil veces mejor que antes.',
+  'frontiers.about.neptuneShield':
+    'También aquí una sola nave: la Voyager 2, el 25 de agosto de 1989, detectó el borde hacia los 660 000 km. El eje magnético se inclina 47° respecto al eje de rotación y pasa lejos del centro. El dibujo respeta ese ángulo, no el lado hacia el que se inclina en una fecha dada. Tritón gira bien protegido.',
   'interior.label': 'El interior, en corte',
   'interior.read': 'leído el {day}',
   'interior.scale':

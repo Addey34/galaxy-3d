@@ -38,6 +38,10 @@ body.is-capturing #frontier-card {
 #frontier-card p {
   margin: var(--sp-1) 0 0;
 }
+#frontier-card h3 {
+  margin: var(--sp-2) 0 var(--sp-1);
+  font-size: 0.8rem;
+}
 .frontier-views {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -69,4 +73,7 @@ body.is-capturing #frontier-card {
 }
 .frontier-sources a {
   color: inherit;
+}
+#frontier-shields + .frontier-views {
+  grid-template-columns: repeat(3, 1fr);
 }

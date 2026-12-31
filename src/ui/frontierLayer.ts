@@ -1,6 +1,7 @@
 /**
  * LES FRONTIÈRES DU SYSTÈME SOLAIRE (lot 36) : les points de Lagrange de la Terre et de Jupiter, la bulle du vent solaire là où
- * les deux Voyager l'ont traversée, et le nuage d'Oort que personne n'a vu.
+ * les deux Voyager l'ont traversée, le nuage d'Oort que personne n'a vu, et les boucliers magnétiques des planètes (lot 40, dessinés
+ * par `magneticShield`, à vraie échelle seulement : les choisir en Éducatif passe en Explo).
  *
  * Couche d'instrument 2D, jamais un mesh : un point de Lagrange est un lieu vide, et la bulle n'a pas de paroi. Les positions
  * suivent la règle qui place les corps et les sondes (vraie échelle en Explo, distances comprimées en Éducatif). Une bulle est
@@ -20,7 +21,13 @@ import {
 } from '@/config/frontiers';
 import { formatIsoDay } from '@/core/dateText';
 import { eclipticToScene } from '@/core/frames';
-import { FRONTIER_VIEWS, type FrontierView } from '@/core/frontierView';
+import {
+  FRONTIER_VIEWS,
+  shieldPlanet,
+  type FrontierView,
+  type ShieldPlanet,
+} from '@/core/frontierView';
+import { MAGNETIC_SHIELDS } from '@/config/magneticShields';
 import { placeInstrument } from '@/core/instrumentPlacement';
 import {
   MARKER_LABEL_HEIGHT,
@@ -34,6 +41,7 @@ import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import type { MessageKey } from '@/i18n/locales';
+import { drawShield, shieldReach, type OverlayText } from './magneticShield';
 import './frontierLayer.css';
 
 export interface FrontierEnvironment {
@@ -45,6 +53,14 @@ export interface FrontierEnvironment {
   simulationDate(): Date;
   /** Avancement du changement de mode : 0 en Éducatif, 1 en Explo. */
   morph(): number;
+  /** Passe en Explo : un bouclier n'a de sens qu'à vraie échelle. */
+  requestExplo(): void;
+  /** Le monde sélectionné : un bouclier s'efface dès qu'on en choisit un autre. */
+  selected(): string | null;
+  /** Range la fiche : sur un téléphone, elle et la carte cachaient tout le dessin. */
+  foldCard(): void;
+  /** L'orientation d'une planète telle qu'elle est dessinée. */
+  spin(name: string, out: THREE.Quaternion): THREE.Quaternion | null;
 }
 
 export interface FrontierLayer {
@@ -53,6 +69,7 @@ export interface FrontierLayer {
   update(date: Date, morph: number, space: LabelSpace | null): void;
 }
 
+type PlainView = Exclude<FrontierView, `${string}Shield`>;
 const DAY_MS = 86_400_000;
 /** Sous cette taille à l'écran (px), un ensemble tient dans un point : ses repères ne diraient rien. */
 const READABLE_PX = 34;
@@ -143,14 +160,17 @@ export async function setupFrontierLayer(
   });
   const views = document.createElement('div');
   views.className = 'frontier-views';
+  const shields = document.createElement('div');
+  shields.className = 'frontier-views';
+  shields.setAttribute('role', 'group');
+  shields.setAttribute('aria-labelledby', 'frontier-shields');
+  const shieldsTitle = document.createElement('h3');
+  shieldsTitle.id = 'frontier-shields';
+  const note = document.createElement('p');
   const about = document.createElement('p');
   about.setAttribute('role', 'status');
   const sources = document.createElement('p');
   sources.className = 'frontier-sources';
-  const link = document.createElement('a');
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  sources.append(link);
   let active = false;
   let shown: FrontierView | null = null;
   let shownMorph = 0;
@@ -159,25 +179,43 @@ export async function setupFrontierLayer(
     button.type = 'button';
     button.dataset['view'] = view;
     button.addEventListener('click', () => void show(view));
-    views.append(button);
+    (shieldPlanet(view) ? shields : views).append(button);
     return { view, button };
   });
-  card.append(title, close, views, about, sources);
+  card.append(title, close, views, shieldsTitle, shields, about, note, sources);
   document.body.append(card);
   const render = (): void => {
     title.textContent = t('settings.frontiers');
     close.setAttribute('aria-label', t('frontiers.close'));
     for (const { view, button } of buttons) {
-      button.textContent = t(`frontiers.view.${view}`);
+      const planet = shieldPlanet(view);
+      button.textContent = planet
+        ? bodyDisplayName(planet)
+        : t(`frontiers.view.${view as PlainView}`);
       button.setAttribute('aria-pressed', String(view === shown));
     }
     about.textContent = t(shown ? `frontiers.about.${shown}` : 'frontiers.ask');
-    const source = shown && FRONTIER_SOURCES[shown];
-    sources.hidden = !source;
-    if (source) {
-      link.href = source.url;
-      link.textContent = `${source.publisher}, ${source.title}`;
-    }
+    shieldsTitle.textContent = t('shield.title');
+    const planet = shieldPlanet(shown);
+    note.hidden = !planet;
+    if (planet)
+      note.textContent = t(
+        MAGNETIC_SHIELDS[planet].ownShape
+          ? 'shield.note.own'
+          : 'shield.note.borrowed'
+      );
+    const read = shown ? FRONTIER_SOURCES[shown] : [];
+    sources.hidden = !read.length;
+    sources.replaceChildren(
+      ...read.flatMap(({ publisher, title: name, url }, index) => {
+        const link = document.createElement('a');
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.href = url;
+        link.textContent = `${publisher}, ${name}`;
+        return index ? [' · ', link] : [link];
+      })
+    );
   };
   onLocaleChange(render);
 
@@ -214,14 +252,60 @@ export async function setupFrontierLayer(
     return true;
   };
 
+  // ---- cadrer un bouclier : la planète au milieu de ce que la carte, ou la légende d'une visite, laisse libre
+  const frameShield = (planet: ShieldPlanet, date: Date): void => {
+    const here = env.helioAU(planet, date);
+    if (!here) return;
+    const { innerWidth: width, innerHeight: height } = window;
+    const narrow = width <= 640;
+    if (narrow) env.foldCard();
+    const below = card.hidden
+      ? document.querySelector('.stour-card')
+      : narrow
+        ? card
+        : null;
+    const top = 56;
+    const bottom = below?.getBoundingClientRect().top || height;
+    const bar = narrow ? 56 : 0;
+    env.camera.setLensShift(-bar / 2, below ? (top + bottom - height) / 2 : 0);
+    const free = Math.min(below ? bottom - top : height, width - bar) / 2;
+    const half = Math.tan(THREE.MathUtils.degToRad(three.fov) / 2);
+    env.camera.viewWide({
+      // De profil, un peu d'en haut : le vent arrive d'un bord de l'écran, la queue part vers l'autre.
+      direction: new THREE.Vector3(-here.z, 0, here.x)
+        .normalize()
+        .setY(0.45)
+        .normalize(),
+      distance: (shieldReach(planet) * 2.7 * height) / 2 / free / half,
+    });
+  };
+  /** Rend l'objectif et la carte quand le bouclier n'est plus ce qu'on regarde. */
+  const leaveShield = (): void => {
+    env.camera.setLensShift(0, 0);
+    shown = null;
+    render();
+  };
+
   // ---- cadrer une vue : la même règle pour la carte et pour une visite
   const show = async (view: FrontierView): Promise<void> => {
+    if (shieldPlanet(shown)) env.camera.setLensShift(0, 0);
     shown = view;
     shownMorph = Math.round(env.morph());
     render();
     const { camera } = env;
     const date = env.simulationDate();
-    env.select(view === 'earthPoints' ? 'earth' : 'overview');
+    const shield = shieldPlanet(view);
+    env.select(shield ?? (view === 'earthPoints' ? 'earth' : 'overview'));
+    // Le changement de mode recadre la vue une fois fini (cf. `update`).
+    if (shield && env.morph() < 1) {
+      env.requestExplo();
+      return;
+    }
+    if (shield) {
+      frameShield(shield, date);
+      await new Promise<void>((done) => camera.whenSettled(done));
+      return;
+    }
     const earth = new THREE.Vector3();
     const direction = new THREE.Vector3(0.35, 0.62, 0.7);
     let radius: number;
@@ -297,7 +381,10 @@ export async function setupFrontierLayer(
     if (shown && (morph === 0 || morph === 1) && morph !== shownMorph) {
       const again = shown;
       shownMorph = morph;
-      if (!card.hidden) void show(again);
+      if (morph === 0 && shieldPlanet(shown)) {
+        leaveShield();
+        env.camera.viewWide(null);
+      } else if (!card.hidden) void show(again);
     }
     three.updateMatrixWorld();
     ctx.font = '12px sans-serif';
@@ -342,10 +429,21 @@ export async function setupFrontierLayer(
     const eyeDistance = eye.length();
     const au = (n: number): string =>
       new Intl.NumberFormat(intlLocale()).format(n < 1000 ? Math.round(n) : n);
-    const texts: [string, number, number, string, boolean?][] = [];
+    const shield = shieldPlanet(shown);
+    if (shield && env.selected() !== shield) leaveShield();
+    const texts: OverlayText[] =
+      shield && morph === 1
+        ? drawShield(shield, {
+            ctx,
+            eye,
+            project: (v) => (project(v) ? { ...screen } : null),
+            helioAU: (name) => env.helioAU(name, date),
+            spin: env.spin,
+          })
+        : [];
     let bubbles = 0;
     let voyagers = false;
-    if (project(p.set(0, 0, 0))) {
+    if (!shield && project(p.set(0, 0, 0))) {
       const sun = { ...screen };
       for (const { key, au: size, colour, fill } of BUBBLES) {
         const radius = morphedSceneRadius(size, morph);
@@ -438,7 +536,7 @@ export async function setupFrontierLayer(
 
     let points = 0;
     // Dès qu'une bulle se voit, on est trop loin pour lire les points des planètes.
-    for (const planet of bubbles ? [] : PLANETS) {
+    for (const planet of shield || bubbles ? [] : PLANETS) {
       if (!place(p, planet, null, date, morph) || !project(p)) continue;
       const home = { ...screen };
       if (shown === 'earthPoints' && planet.name === 'earth' && morph === 1) {
@@ -481,6 +579,7 @@ export async function setupFrontierLayer(
     for (const text of texts) label(...text);
     canvas.dataset['bubbles'] = String(bubbles);
     canvas.dataset['points'] = String(points);
+    canvas.dataset['shield'] = texts.length && shield ? shield : '';
     canvas.dataset['names'] = names.join(' | ');
   };
 
@@ -491,6 +590,7 @@ export async function setupFrontierLayer(
       canvas.hidden = !on;
       card.hidden = !withCard;
       if (on) return;
+      if (shieldPlanet(shown)) env.camera.setLensShift(0, 0);
       shown = null;
       render();
       env.camera.viewWide(null);

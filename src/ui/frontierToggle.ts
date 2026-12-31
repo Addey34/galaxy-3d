@@ -11,6 +11,8 @@ export interface FrontierToggle {
   update: FrontierLayer['update'];
   /** Une visite montre cette vue : résout une fois la caméra arrivée. */
   show(view: FrontierView): Promise<void>;
+  /** La même vue avec sa carte, demandée par la fiche d'une planète : la couche reste allumée. */
+  open(view: FrontierView): Promise<void>;
   /** La visite est finie : la couche s'éteint si c'est elle qui l'avait allumée. */
   endTour(): void;
 }
@@ -50,6 +52,10 @@ export function setupFrontierToggle(env: FrontierEnvironment): FrontierToggle {
     async show(view) {
       borrowed ||= !wanted;
       await set(true, false);
+      await layer?.view(view);
+    },
+    async open(view) {
+      await set(true);
       await layer?.view(view);
     },
     endTour() {

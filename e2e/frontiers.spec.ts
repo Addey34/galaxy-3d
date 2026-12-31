@@ -60,6 +60,16 @@ test('chaque vue montre ce qu’elle annonce, dans les deux modes', async ({
     { timeout: 30_000 }
   );
 
+  // Un bouclier magnétique (lot 40) ne se lit qu'à vraie échelle : le choisir en Éducatif passe en Explo.
+  await view('saturnShield');
+  await expect(overlay).toHaveAttribute('data-shield', 'saturn', {
+    timeout: 60_000,
+  });
+  await expect(overlay).toHaveAttribute('data-names', /Squeezed, 1,300,000 km/);
+  await expect(page.locator('[data-mode="explo"]')).toHaveClass(/is-active/);
+  // Sur un téléphone la fiche se range, sinon elle et la carte couvrent tout le dessin.
+  await expect(page.locator('#body-info')).toBeHidden();
+
   const audit = await new AxeBuilder({ page })
     .include('#frontier-card')
     .analyze();
@@ -72,4 +82,35 @@ test('chaque vue montre ce qu’elle annonce, dans les deux modes', async ({
   await expect(card).toBeHidden();
   await expect(overlay).toBeHidden();
   await expect(page.locator('#frontiers-toggle')).not.toBeChecked();
+});
+
+test('la fiche d’une planète ouvre son bouclier, et choisir un autre monde l’efface', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 800, height: 450 });
+  await blockExternalNetwork(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('ssv-guided-tour-v1', '1');
+    localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
+    localStorage.setItem('ssv-locale', 'en');
+  });
+  await page.goto('/?body=jupiter&mode=explo&date=2026-12-31T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+  await page.locator('#see-shield').dispatchEvent('click', undefined, {
+    timeout: 60_000,
+  });
+  const overlay = page.locator('#frontier-overlay');
+  await expect(overlay).toHaveAttribute('data-shield', 'jupiter', {
+    timeout: 60_000,
+  });
+  const card = page.locator('#frontier-card');
+  await expect(card).toContainText('as far as the orbit of Saturn');
+  await expect(page.locator('#frontiers-toggle')).toBeChecked();
+
+  // Vénus n'a pas de bouclier à elle : ni bouton, ni dessin resté de Jupiter.
+  await page.locator('#orbit-venus').dispatchEvent('click');
+  await expect(overlay).toHaveAttribute('data-shield', '', { timeout: 30_000 });
+  await expect(page.locator('#see-shield')).toBeHidden();
+  await expect(card.locator('[aria-pressed="true"]')).toHaveCount(0);
 });

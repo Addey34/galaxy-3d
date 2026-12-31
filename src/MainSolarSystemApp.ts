@@ -70,7 +70,7 @@ import { setupGazetteerOnDemand } from './ui/gazetteerOnDemand';
 import { setupGazetteerToggle } from './ui/gazetteerToggle';
 import { setupSkyLayerToggles } from './ui/skyLayerToggles';
 import { setupSatelliteToggle } from './ui/satelliteToggle';
-import { setupFrontierToggle } from './ui/frontierToggle';
+import { setupFrontierToggle, type FrontierToggle } from './ui/frontierToggle';
 import type {
   CraftApproach,
   CraftInspector,
@@ -468,6 +468,7 @@ function wireChrome(): {
     // ne se charge qu'à la première fiche, après le démarrage complet).
     // Le laboratoire scientifique (GAL-SCIENCE-LAB-001) : son lanceur est créé plus bas, la fiche l'ouvre AU CLIC.
     let lab: LabLauncher | null = null;
+    let frontiers: FrontierToggle | null = null;
     // Le journal de mission (GAL-INSTRUMENTAL-EXPLORATION-001) : créé à la première demande.
     let journal: ReturnType<typeof setupMissionJournalOnDemand> | null = null;
     const observation: ObservationActions = {
@@ -478,6 +479,7 @@ function wireChrome(): {
       pause: () => playback.pause(),
       startTour: (id) => tourPlayer.start(id),
       showSatellites: () => satellites?.show(),
+      showFrontier: (view) => void frontiers?.open(view),
       openNeighbourhood: () => stellarAddress.openNeighbourhood(),
       openLab: (request) => lab?.open(request),
       openMeasure: (body) => surfaceMeasure.open(body),
@@ -730,12 +732,17 @@ function wireChrome(): {
           camera: cameraSystem,
         })
       : null;
-    const frontiers = setupFrontierToggle({
+    frontiers = setupFrontierToggle({
       camera: cameraSystem,
       select: (name) => planetNav.selectBody(name),
       helioAU: (name, date) => orbitalMechanics.heliocentricAU(name, date),
       simulationDate: () => orbitalMechanics.simulationDate,
       morph: () => orbitalMechanics.scaleMorph,
+      requestExplo: () => modeSwitcher.setMode('explo'),
+      selected: () => planetNav.getSelectedBody(),
+      foldCard: () => bodyInfo.fold(),
+      spin: (name, out) =>
+        sceneSystem.getBody(name)?.getSpinQuaternion(out) ?? null,
     });
     setupKeepAppearanceToggle();
 

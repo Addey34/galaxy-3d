@@ -77,9 +77,9 @@ export function tourReach(steps: readonly unknown[]): {
       place?: unknown;
       view?: unknown;
     };
-    // Les points de Lagrange se regardent autour d'une planète : `earthPoints`, `jupiterPoints`.
+    // Les points de Lagrange se regardent autour d'une planète : `earthPoints`, `jupiterPoints` ; un bouclier aussi.
     if (step.kind === 'showFrontiers') {
-      const planet = /^(\w+)Points$/.exec(String(step.view))?.[1];
+      const planet = /^(\w+)(?:Points|Shield)$/.exec(String(step.view))?.[1];
       if (planet && !bodies.includes(planet)) bodies.push(planet);
     } else if (step.kind === 'flyTo' && typeof step.body === 'string') {
       current = step.body;

@@ -118,8 +118,11 @@ describe('points de Lagrange', () => {
 describe('passages des Voyager', () => {
   it('surveille les pages que la carte cite, toutes et elles seules', () => {
     expect(FRONTIER_PAGES.map((p) => p.url).sort()).toEqual(
+      // Les articles sont cités par leur DOI, qui ne change pas ; les fiches du NSSDCA ont leur propre surveillance.
       Object.values(FRONTIER_SOURCES)
+        .flat()
         .map((s) => s.url)
+        .filter((url) => !/doi\.org|nssdc/.test(url))
         .sort()
     );
   });

@@ -668,9 +668,14 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'l’expérience « Le ciel d’un lieu » du laboratoire (lot 37), importée par `ui/labExperiments` à l’ouverture de son onglet ou depuis le bouton d’un lieu.',
   },
   {
+    chunk: 'frontierView',
+    reason:
+      'les noms des vues de frontières et des six boucliers magnétiques (lots 36 et 40), partagés par la couche `ui/frontierLayer` et le bouton de la fiche `ui/labBlock` : aucun des deux n’est du démarrage.',
+  },
+  {
     chunk: 'frontierLayer',
     reason:
-      'les frontières du Système solaire (lot 36) : points de Lagrange, bulle du vent solaire et nuage d’Oort peints en 2D, et leur carte, importées par `ui/frontierToggle` à la première activation de la case ou par une visite, éteintes au démarrage.',
+      'les frontières du Système solaire (lots 36 et 40) : points de Lagrange, bulle du vent solaire, nuage d’Oort et boucliers magnétiques peints en 2D, et leur carte, importées par `ui/frontierToggle` à la première activation de la case ou par une visite, éteintes au démarrage.',
   },
   {
     chunk: 'deepSkyLayer',

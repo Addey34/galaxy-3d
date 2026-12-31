@@ -25,6 +25,31 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'frontiers.view.oort': 'A nuvem de Oort',
   'frontiers.about.oort':
     'Ninguém nunca a viu. Cometas vindos de muito longe, de todas as direções, sugerem um enorme reservatório de corpos gelados. Suas bordas são estimativas: ela começaria entre 2.000 e 5.000 vezes a distância da Terra ao Sol e terminaria entre 10.000 e 100.000. São desenhados os limites mais amplos.',
+  'shield.title': 'Escudos magnéticos',
+  'shield.button': 'Ver seu escudo magnético',
+  'shield.edge': 'Borda a {distance}',
+  'shield.squeezed': 'Comprimido, {distance}',
+  'shield.relaxed': 'Relaxado, {distance}',
+  'shield.wind': 'Vento solar',
+  'shield.spinAxis': 'Eixo de rotação',
+  'shield.magneticAxis': 'Eixo magnético',
+  'shield.oneAxis': 'Rotação e magnetismo, mesmo eixo',
+  'shield.note.own':
+    'Distâncias contadas a partir do centro do planeta. A forma foi medida no local. A cauda continua muito além do desenho.',
+  'shield.note.borrowed':
+    'Distâncias contadas a partir do centro do planeta. Só a borda do lado do Sol foi medida: a forma da cauda é a que se mediu em volta da Terra. Ela continua muito além do desenho.',
+  'frontiers.about.mercuryShield':
+    'O campo magnético de Mercúrio tem só um centésimo da força do nosso. Mesmo assim ele detém o vento do Sol, a 1.100 km do chão em média. Os dois contornos mostram o escudo com vento forte e com vento mais fraco.',
+  'frontiers.about.earthShield':
+    'O vento do Sol esbarra no campo magnético da Terra a cerca de 65.000 km, dez vezes o raio do planeta, e depois o estica em uma longa cauda do outro lado. A borda se mexe o tempo todo: em janeiro de 1997, uma tempestade solar a empurrou para mais perto que os satélites geoestacionários, que giram a 42.000 km. A Lua está seis vezes mais longe que a borda.',
+  'frontiers.about.jupiterShield':
+    'Conforme a força do vento, a borda fica quase sempre perto de 4,5 ou de 6,6 milhões de km: são os dois contornos. O Sol inteiro caberia ali três vezes. As quatro grandes luas ficam protegidas, e a cauda se estica até a órbita de Saturno.',
+  'frontiers.about.saturnShield':
+    'A borda fica quase sempre perto de 1,3 ou de 1,6 milhão de km. Titã gira logo atrás e passa 95% do tempo protegido. Em 1º de dezembro de 2013, uma tempestade solar empurrou a borda para mais perto que Titã: a sonda Cassini o encontrou do lado de fora, em pleno vento.',
+  'frontiers.about.uranusShield':
+    'Só uma nave passou por lá: a Voyager 2, em janeiro de 1986, encontrou a borda a 460.000 km. O eixo magnético se inclina 59° em relação ao eixo de rotação e nem passa pelo centro: o escudo se torce a cada volta. O desenho respeita esse ângulo, não o lado para o qual ele se inclina em uma data qualquer. Em 2025, seguindo suas auroras, o Hubble mediu a duração do seu dia mil vezes melhor que antes.',
+  'frontiers.about.neptuneShield':
+    'Aqui também uma só nave: a Voyager 2, em 25 de agosto de 1989, detectou a borda perto de 660.000 km. O eixo magnético se inclina 47° em relação ao eixo de rotação e passa longe do centro. O desenho respeita esse ângulo, não o lado para o qual ele se inclina em uma data qualquer. Tritão gira bem protegido.',
   'interior.label': 'O interior, em corte',
   'interior.read': 'lido em {day}',
   'interior.scale':
