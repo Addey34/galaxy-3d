@@ -1,0 +1,248 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "light-has-a-speed",
+  "title": {
+    "en": "Late by a quarter of an hour: measuring the speed of light",
+    "fr": "Un quart d’heure de retard : mesurer la vitesse de la lumière",
+    "es": "Un cuarto de hora de retraso: medir la velocidad de la luz",
+    "pt-BR": "Quinze minutos de atraso: medir a velocidade da luz"
+  },
+  "summary": {
+    "en": "In 1676 an astronomer found that light takes time to travel by watching the moons of Jupiter. Pupils redo his reasoning with two dates in 2027.",
+    "fr": "En 1676, un astronome a compris que la lumière met du temps à voyager en regardant les lunes de Jupiter. Les élèves refont son raisonnement avec deux dates de 2027.",
+    "es": "En 1676, un astrónomo comprendió que la luz tarda en viajar observando las lunas de Júpiter. Los alumnos repiten su razonamiento con dos fechas de 2027.",
+    "pt-BR": "Em 1676, um astrônomo descobriu que a luz leva tempo para viajar observando as luas de Júpiter. Os alunos refazem o seu raciocínio com duas datas de 2027."
+  },
+  "tour": "moon-shadows",
+  "ages": {
+    "from": 13,
+    "to": 18
+  },
+  "durationMinutes": 45,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Know that we see far things as they were, not as they are.",
+      "fr": "Savoir qu’on voit les choses lointaines telles qu’elles étaient, et non telles qu’elles sont.",
+      "es": "Saber que vemos las cosas lejanas como eran, no como son.",
+      "pt-BR": "Saber que vemos as coisas distantes como eram, não como são."
+    },
+    {
+      "en": "Calculate a speed from an extra distance and a delay.",
+      "fr": "Calculer une vitesse à partir d’une distance en plus et d’un retard.",
+      "es": "Calcular una velocidad a partir de una distancia de más y de un retraso.",
+      "pt-BR": "Calcular uma velocidade a partir de uma distância a mais e de um atraso."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "near": {
+      "kind": "earthDistance",
+      "body": "jupiter",
+      "at": "2027-02-11T00:00:00Z",
+      "quantity": "millionKm",
+      "decimals": 0
+    },
+    "far": {
+      "kind": "earthDistance",
+      "body": "jupiter",
+      "at": "2027-07-01T00:00:00Z",
+      "quantity": "millionKm",
+      "decimals": 0
+    },
+    "more": {
+      "kind": "earthDistance",
+      "body": "jupiter",
+      "since": "2027-02-11T00:00:00Z",
+      "at": "2027-07-01T00:00:00Z",
+      "quantity": "millionKm",
+      "decimals": 0
+    },
+    "nearMinutes": {
+      "kind": "earthDistance",
+      "body": "jupiter",
+      "at": "2027-02-11T00:00:00Z",
+      "quantity": "minutes",
+      "decimals": 0
+    },
+    "farMinutes": {
+      "kind": "earthDistance",
+      "body": "jupiter",
+      "at": "2027-07-01T00:00:00Z",
+      "quantity": "minutes",
+      "decimals": 0
+    },
+    "late": {
+      "kind": "earthDistance",
+      "body": "jupiter",
+      "since": "2027-02-11T00:00:00Z",
+      "at": "2027-07-01T00:00:00Z",
+      "quantity": "minutes",
+      "decimals": 0
+    },
+    "lateSeconds": {
+      "kind": "earthDistance",
+      "body": "jupiter",
+      "since": "2027-02-11T00:00:00Z",
+      "at": "2027-07-01T00:00:00Z",
+      "quantity": "seconds",
+      "decimals": 0
+    },
+    "across": {
+      "kind": "lightTime",
+      "body": "earth",
+      "trip": "return"
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "A clock four moons strong",
+        "fr": "Une horloge à quatre lunes",
+        "es": "Un reloj de cuatro lunas",
+        "pt-BR": "Um relógio de quatro luas"
+      },
+      "teacher": {
+        "en": "Play the tour “The shadows of the moons” with the link below, then open Jupiter’s card at the two dates. When a moon’s shadow is on the planet, the block “Its moons’ shadows” says how many minutes later the scene is seen from Earth. Io goes round Jupiter in less than two days, always at the same pace: its eclipses strike like a clock. The two delays read on the card are the whole experiment.",
+        "fr": "Jouez la visite « Les ombres des lunes » avec le lien ci-dessous, puis ouvrez la fiche de Jupiter aux deux dates. Quand l’ombre d’une lune est sur la planète, le bloc « Les ombres de ses lunes » dit combien de minutes plus tard la scène se voit de la Terre. Io fait le tour de Jupiter en moins de deux jours, toujours au même rythme : ses éclipses sonnent comme une horloge. Les deux retards lus sur la fiche sont toute l’expérience.",
+        "es": "Reproduzca la visita «Las sombras de las lunas» con el enlace de abajo y abra la ficha de Júpiter en las dos fechas. Cuando la sombra de una luna está sobre el planeta, el bloque «Las sombras de sus lunas» dice cuántos minutos más tarde se ve la escena desde la Tierra. Ío da la vuelta a Júpiter en menos de dos días, siempre al mismo ritmo: sus eclipses suenan como un reloj. Los dos retrasos leídos en la ficha son todo el experimento.",
+        "pt-BR": "Reproduza a visita “As sombras das luas” com o link abaixo e abra a ficha de Júpiter nas duas datas. Quando a sombra de uma lua está sobre o planeta, o bloco “As sombras de suas luas” diz quantos minutos mais tarde a cena é vista da Terra. Io dá a volta em Júpiter em menos de dois dias, sempre no mesmo ritmo: os seus eclipses batem como um relógio. Os dois atrasos lidos na ficha são toda a experiência."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and follow it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e siga-a até o fim."
+        },
+        {
+          "en": "Open Jupiter’s card, set the date to 11 February 2027, open “Its moons’ shadows”, press “The next shadow” and note the delay. Do it again from 1 July 2027.",
+          "fr": "Ouvrez la fiche de Jupiter, réglez la date au 11 février 2027, ouvrez « Les ombres de ses lunes », appuyez sur « La prochaine ombre » et notez le retard. Recommencez à partir du 1er juillet 2027.",
+          "es": "Abre la ficha de Júpiter, pon la fecha del 11 de febrero de 2027, abre «Las sombras de sus lunas», pulsa «La próxima sombra» y anota el retraso. Repítelo a partir del 1 de julio de 2027.",
+          "pt-BR": "Abra a ficha de Júpiter, ajuste a data para 11 de fevereiro de 2027, abra “As sombras de suas luas”, toque em “A próxima sombra” e anote o atraso. Repita a partir de 1º de julho de 2027."
+        }
+      ],
+      "questions": [
+        {
+          "id": "read",
+          "prompt": {
+            "en": "How many minutes late do we see Jupiter on each date?",
+            "fr": "Avec combien de minutes de retard voit-on Jupiter à chaque date ?",
+            "es": "¿Con cuántos minutos de retraso vemos Júpiter en cada fecha?",
+            "pt-BR": "Com quantos minutos de atraso vemos Júpiter em cada data?"
+          },
+          "answer": {
+            "en": "About {nearMinutes} minutes in February and {farMinutes} minutes in July. A minute more or less is normal: the next shadow falls a day or two after the date chosen.",
+            "fr": "Environ {nearMinutes} minutes en février et {farMinutes} minutes en juillet. Une minute de plus ou de moins est normale : la prochaine ombre tombe un jour ou deux après la date choisie.",
+            "es": "Unos {nearMinutes} minutos en febrero y {farMinutes} minutos en julio. Un minuto más o menos es normal: la próxima sombra cae uno o dos días después de la fecha elegida.",
+            "pt-BR": "Cerca de {nearMinutes} minutos em fevereiro e {farMinutes} minutos em julho. Um minuto a mais ou a menos é normal: a próxima sombra cai um ou dois dias depois da data escolhida."
+          },
+          "evidence": [
+            "nearMinutes",
+            "farMinutes"
+          ]
+        },
+        {
+          "id": "why",
+          "prompt": {
+            "en": "Why is the delay longer in July?",
+            "fr": "Pourquoi le retard est-il plus long en juillet ?",
+            "es": "¿Por qué el retraso es mayor en julio?",
+            "pt-BR": "Por que o atraso é maior em julho?"
+          },
+          "answer": {
+            "en": "Because the Earth has moved away. In February it passes between the Sun and Jupiter, {near} million km from Jupiter. In July it is {far} million km away: the light has {more} million km more to cover.",
+            "fr": "Parce que la Terre s’est éloignée. En février, elle passe entre le Soleil et Jupiter, à {near} millions de km de Jupiter. En juillet, elle en est à {far} millions de km : la lumière a {more} millions de km de plus à parcourir.",
+            "es": "Porque la Tierra se ha alejado. En febrero pasa entre el Sol y Júpiter, a {near} millones de km de Júpiter. En julio está a {far} millones de km: la luz tiene {more} millones de km más que recorrer.",
+            "pt-BR": "Porque a Terra se afastou. Em fevereiro ela passa entre o Sol e Júpiter, a {near} milhões de km de Júpiter. Em julho está a {far} milhões de km: a luz tem {more} milhões de km a mais para percorrer."
+          },
+          "evidence": [
+            "near",
+            "far",
+            "more"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "From the delay to the speed",
+        "fr": "Du retard à la vitesse",
+        "es": "Del retraso a la velocidad",
+        "pt-BR": "Do atraso à velocidade"
+      },
+      "teacher": {
+        "en": "Rømer worked in Paris with the eclipses of Io, when the moon enters or leaves Jupiter’s shadow. In September 1676 he announced that the one of 9 November would come ten minutes late, and it did. He estimated that light crosses the Earth’s orbit in 22 minutes. The value was too long, but the idea was right, and nobody had shown it before.",
+        "fr": "Rømer travaillait à Paris sur les éclipses de Io, quand la lune entre dans l’ombre de Jupiter ou en sort. En septembre 1676, il annonça que celle du 9 novembre aurait dix minutes de retard, et ce fut le cas. Il estimait que la lumière traverse l’orbite de la Terre en 22 minutes. La valeur était trop longue, mais l’idée était juste, et personne ne l’avait montrée avant lui.",
+        "es": "Rømer trabajaba en París con los eclipses de Ío, cuando la luna entra en la sombra de Júpiter o sale de ella. En septiembre de 1676 anunció que el del 9 de noviembre llegaría con diez minutos de retraso, y así fue. Estimaba que la luz cruza la órbita de la Tierra en 22 minutos. El valor era demasiado largo, pero la idea era correcta, y nadie la había demostrado antes.",
+        "pt-BR": "Rømer trabalhava em Paris com os eclipses de Io, quando a lua entra na sombra de Júpiter ou sai dela. Em setembro de 1676 ele anunciou que o de 9 de novembro chegaria com dez minutos de atraso, e foi o que aconteceu. Ele estimava que a luz atravessa a órbita da Terra em 22 minutos. O valor era longo demais, mas a ideia estava certa, e ninguém a havia demonstrado antes."
+      },
+      "steps": [
+        {
+          "en": "Subtract the two delays, then turn the minutes into seconds.",
+          "fr": "Faites la différence des deux retards, puis changez les minutes en secondes.",
+          "es": "Resta los dos retrasos y pasa los minutos a segundos.",
+          "pt-BR": "Subtraia os dois atrasos e passe os minutos para segundos."
+        }
+      ],
+      "questions": [
+        {
+          "id": "speed",
+          "prompt": {
+            "en": "The light has {more} million km more to cover. What speed do you find, in km per second?",
+            "fr": "La lumière a {more} millions de km de plus à parcourir. Quelle vitesse trouvez-vous, en km par seconde ?",
+            "es": "La luz tiene {more} millones de km más que recorrer. ¿Qué velocidad obtienes, en km por segundo?",
+            "pt-BR": "A luz tem {more} milhões de km a mais para percorrer. Que velocidade você encontra, em km por segundo?"
+          },
+          "answer": {
+            "en": "The delay grows by about {late} minutes, or {lateSeconds} seconds. {more} million km divided by {lateSeconds} s gives about 300,000 km per second. With delays read to the nearest minute, anything between 270,000 and 330,000 is a good result.",
+            "fr": "Le retard augmente d’environ {late} minutes, soit {lateSeconds} secondes. {more} millions de km divisés par {lateSeconds} s donnent environ 300 000 km par seconde. Avec des retards lus à la minute, tout résultat entre 270 000 et 330 000 est bon.",
+            "es": "El retraso aumenta unos {late} minutos, es decir {lateSeconds} segundos. {more} millones de km divididos entre {lateSeconds} s dan unos 300 000 km por segundo. Con retrasos leídos al minuto, cualquier resultado entre 270 000 y 330 000 es bueno.",
+            "pt-BR": "O atraso aumenta cerca de {late} minutos, ou seja, {lateSeconds} segundos. {more} milhões de km divididos por {lateSeconds} s dão cerca de 300 000 km por segundo. Com atrasos lidos em minutos inteiros, qualquer resultado entre 270 000 e 330 000 é bom."
+          },
+          "evidence": [
+            "more",
+            "late",
+            "lateSeconds"
+          ]
+        },
+        {
+          "id": "romer",
+          "prompt": {
+            "en": "Rømer found 22 minutes for light to cross the whole orbit of the Earth, twice its distance from the Sun. What is it really?",
+            "fr": "Rømer trouvait 22 minutes pour que la lumière traverse toute l’orbite de la Terre, deux fois sa distance au Soleil. Combien est-ce en réalité ?",
+            "es": "Rømer obtenía 22 minutos para que la luz cruzara toda la órbita de la Tierra, dos veces su distancia al Sol. ¿Cuánto es en realidad?",
+            "pt-BR": "Rømer encontrava 22 minutos para a luz atravessar toda a órbita da Terra, duas vezes a sua distância ao Sol. Quanto é na realidade?"
+          },
+          "answer": {
+            "en": "About {across}. His clocks and his tables of Io were not good enough to do better, but he had understood the essential: light does not arrive at once.",
+            "fr": "Environ {across}. Ses horloges et ses tables de Io ne permettaient pas de faire mieux, mais il avait compris l’essentiel : la lumière n’arrive pas tout de suite.",
+            "es": "Unos {across}. Sus relojes y sus tablas de Ío no permitían hacerlo mejor, pero había entendido lo esencial: la luz no llega al instante.",
+            "pt-BR": "Cerca de {across}. Os seus relógios e as suas tabelas de Io não permitiam fazer melhor, mas ele tinha entendido o essencial: a luz não chega na hora."
+          },
+          "evidence": [
+            "across"
+          ],
+          "level": "high"
+        }
+      ]
+    }
+  ]
+}

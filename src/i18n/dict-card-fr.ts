@@ -3,6 +3,19 @@ import type { CardMessageKey } from './dict-card-en';
 
 export const cardFr: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'shadow.label': 'Les ombres de ses lunes',
+  'shadow.now': 'Ombre sur la planète à cette date : {moons}.',
+  'shadow.none': 'Aucune ombre de lune sur la planète à cette date.',
+  'shadow.delay':
+    'De la Terre, on voit cette scène {minutes} min plus tard : le temps que sa lumière arrive.',
+  'shadow.next': 'La prochaine ombre',
+  'shadow.nothing':
+    'Aucune dans les {days} jours qui suivent : ses lunes passent au-dessus ou au-dessous de la ligne qui va au Soleil.',
+  'shadow.look': 'Se placer face à l’ombre',
+  'shadow.three': 'Trois ombres à la fois : {day}',
+  'shadow.titan': 'L’ombre de Titan : {day}',
+  'shadow.note':
+    'Chaque ombre est calculée à sa vraie place et à sa vraie taille, d’après les positions mesurées. Son bord flou est l’endroit où la lune ne cache qu’une partie du Soleil.',
   'comet.tail.short':
     'La comète est à {au} UA du Soleil. Rien ne dépasse de sa chevelure, large d’environ {length}.',
   'comet.tail.published':

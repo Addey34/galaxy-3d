@@ -14,7 +14,8 @@
  * Les faits arrivent par un lecteur passé en argument, en degrés : ce module ne connaît pas le
  * catalogue, et un test peut lui en donner un faux pour le falsifier.
  */
-import { Body } from 'astronomy-engine';
+import './timeScale';
+import { Body, GeoVector } from 'astronomy-engine';
 import { INTL_LOCALE, type Locale } from '@/i18n/locales';
 import type { ActivityRecord, ActivityValue } from '@/registry/schema/activity';
 import {
@@ -535,6 +536,23 @@ export function evaluateActivityValues(
                   value: loop.degrees,
                   decimals: value.decimals,
                 };
+        break;
+      }
+      case 'earthDistance': {
+        const body = planet(name, value.body);
+        const kmAt = (at: string): number => {
+          const v = GeoVector(body, new Date(at), false);
+          return Math.hypot(v.x, v.y, v.z) * KM_PER_AU;
+        };
+        const km = kmAt(value.at) - (value.since ? kmAt(value.since) : 0);
+        const seconds = (km / KM_PER_AU) * LIGHT_SECONDS_PER_AU;
+        out[name] = {
+          kind: 'count',
+          value: { millionKm: km / 1e6, minutes: seconds / 60, seconds }[
+            value.quantity
+          ],
+          decimals: value.decimals,
+        };
         break;
       }
       case 'sunlightRange':

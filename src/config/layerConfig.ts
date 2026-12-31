@@ -1571,7 +1571,7 @@ export interface EclipseShadowUniforms {
  * sphère utilisé par tous les corps) et GPU (bande d'ombre réelle, Terre uniquement) restent
  * cohérents par construction plutôt que par deux implémentations à maintenir en parallèle.
  */
-const ECLIPSE_OCCLUSION_GLSL = `
+export const ECLIPSE_OCCLUSION_GLSL = `
         float eclipseOcclusionFraction( float sunAngRad, float occAngRad, float separation ) {
           if ( sunAngRad <= 0.0 || occAngRad <= 0.0 || separation >= sunAngRad + occAngRad ) return 0.0;
           if ( separation <= abs( sunAngRad - occAngRad ) ) {
