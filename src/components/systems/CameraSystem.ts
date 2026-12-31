@@ -74,6 +74,13 @@ export interface CameraTarget {
    */
   getMaxDistance?(mode: 'educ' | 'explo'): number | undefined;
   /**
+   * L'astre dont cette cible fait le tour à cette date, quand la hiérarchie de la scène ne le dit pas : l'ancre d'un engin est posée à la
+   * racine, et change de planète au cours de sa mission.
+   */
+  getPrimary?(): CameraTarget | undefined;
+  /** Distance d'arrivée propre à la date et au mode ; sans réponse, `cameraDistance` s'applique. */
+  getArrivalDistance?(mode: 'educ' | 'explo'): number | undefined;
+  /**
    * Orientation MONDIALE du repère qui tourne avec le corps (son spin compris), pour que la
    * caméra tourne avec lui près du sol. Sans réponse, la caméra ne co-tourne jamais.
    */
@@ -740,6 +747,7 @@ export class CameraSystem {
   private _primaryOf(bodyName: string): CameraTarget | undefined {
     const body = this._target(bodyName);
     if (!body) return undefined;
+    if (body.getPrimary) return body.getPrimary();
     if (this._primaryCache?.of !== bodyName) {
       let found: CameraTarget | undefined;
       let node = body.group.parent;
@@ -1395,6 +1403,8 @@ export class CameraSystem {
     const target = this._target(bodyName);
     if (target?.isNowhere?.())
       return Math.hypot(...OVERVIEW_POSITION[this._scaleMode]);
+    const arrival = target?.getArrivalDistance?.(this._scaleMode);
+    if (arrival) return arrival;
     const cd = target?.cameraDistance;
     if (!cd) return CAMERA_SETTINGS.defaultBodyDistance;
     return this._scaleMode === 'explo' ? cd.explo : cd.educ;

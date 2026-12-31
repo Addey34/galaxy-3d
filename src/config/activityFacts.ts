@@ -5,15 +5,23 @@
  * `config/factProvenance.test.ts` confronte déjà au relevé des faits.
  */
 import type { CelestialConfig, FactProvenance } from '@/types';
-import type { EditionReader, FactReader } from '@/core/activityValues';
+import type {
+  ActivityFact,
+  EditionReader,
+  FactReader,
+} from '@/core/activityValues';
+import { factValue } from '@/core/bodyFacts';
 import { flattenBodies } from './catalog';
 import { SURFACE_VARIANTS, type SurfaceTileset } from './surfaceTilesets';
 
 export function catalogueFactReader(config: CelestialConfig): FactReader {
   const bodies = flattenBodies(config);
   return (body, fact) => {
-    const value = bodies.get(body)?.realData?.[fact];
-    if (typeof value !== 'number') return undefined;
+    const cfg = bodies.get(body);
+    // La rotation se lit dans la vitesse que la scène applique, en heures, comme sur la fiche du corps.
+    const read = cfg && factValue(cfg, fact);
+    if (read?.kind !== 'number') return undefined;
+    const { value } = read;
     // `axialTilt` est en RADIANS dans le catalogue (la scène le lit tel quel) : la fiche le
     // déclare en degrés (`{"$deg": …}`), c'est en degrés qu'une activité le cite. Une période
     // est en jours dans la fiche comme dans le catalogue.
@@ -24,7 +32,7 @@ export function catalogueFactReader(config: CelestialConfig): FactReader {
 export function catalogueFactProvenance(
   config: CelestialConfig,
   body: string,
-  fact: 'axialTilt' | 'orbitPeriodDays' | 'radiusKm' | 'distanceAU'
+  fact: ActivityFact
 ): FactProvenance | undefined {
   return flattenBodies(config).get(body)?.realData?.sources?.[fact];
 }

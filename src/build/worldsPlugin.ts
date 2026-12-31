@@ -169,6 +169,23 @@ function indexRow(id: string, color: unknown, names: LocalizedText): unknown[] {
   ];
 }
 
+/** Un instant de minuit s'écrit par son seul jour, que `Date.parse` lit au même instant (UTC). */
+const shortInstant = (iso: string): string =>
+  iso.replace(/T00:00(?::00(?:\.0+)?)?Z$/, '');
+
+/** Un fichier de positions nommé comme son entrée ne garde que la fin de son nom (`.empreinte.bin`) : `config/lateWorlds.ts` le recompose. */
+const shortFiles = (
+  entries: Record<string, { file: string }>
+): Record<string, unknown> =>
+  Object.fromEntries(
+    Object.entries(entries).map(([name, entry]) => [
+      name,
+      entry.file.startsWith(`${name}.`)
+        ? { ...entry, file: entry.file.slice(name.length) }
+        : entry,
+    ])
+  );
+
 const moduleOf = (value: unknown): string =>
   `export default ${JSON.stringify(value)};`;
 
@@ -225,9 +242,11 @@ export function worldsPlugin(root: string) {
     const { bodies } = table<{
       bodies: Record<string, { file: string; center?: string }>;
     }>('public/assets/ephemerides/manifest.json');
-    return Object.fromEntries(
-      Object.entries(bodies).filter(
-        ([name, entry]) => lateOwner(name, entry, ids) !== null
+    return shortFiles(
+      Object.fromEntries(
+        Object.entries(bodies).filter(
+          ([name, entry]) => lateOwner(name, entry, ids) !== null
+        )
       )
     );
   };
@@ -303,7 +322,7 @@ export function worldsPlugin(root: string) {
    */
   const index = (registry: Registry): string => {
     const { late, records, craft, lateCraftIds } = registry;
-    type Group = [string | null, string, 0 | 1, unknown[]];
+    type Group = [string | null, string, 0 | 1, unknown[][]];
     const groups: Group[] = [];
     for (const { id, parent } of late) {
       const record = records.get(id)!;
@@ -351,12 +370,16 @@ export function worldsPlugin(root: string) {
             coveredDays(id),
             ...(satelliteOf ?? []).map(({ body, from, to }) => [
               body,
-              from,
-              to,
+              shortInstant(from),
+              shortInstant(to),
             ]),
           ];
         }),
       ]);
+    // Une couleur déjà donnée par la ligne du dessus ne se répète pas : les petites lunes d'une planète partagent leur gris.
+    for (const [, , , rows] of groups)
+      for (let i = rows.length - 1; i > 0; i--)
+        if (rows[i]![1] === rows[i - 1]![1]) rows[i]![1] = 0;
     return `${moduleOf(groups)}\nexport const shelves=${loadersOf(SHELF_PREFIX, [...shelvesOf(registry).keys()])};`;
   };
 

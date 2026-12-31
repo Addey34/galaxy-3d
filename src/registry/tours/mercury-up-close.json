@@ -1,0 +1,130 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mercury-up-close",
+  "title": {
+    "en": "Mercury: a small planet up close",
+    "fr": "Mercure : une petite planète vue de près",
+    "es": "Mercurio: un planeta pequeño visto de cerca",
+    "pt-BR": "Mercúrio: um planeta pequeno visto de perto"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-03-31T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "31 March 2027. Mercury, the smallest planet and the closest to the Sun. At first sight it looks like our Moon: grey and full of craters. Look closer and it is a world of its own. Every image of its ground on this tour was taken by MESSENGER, a NASA spacecraft that orbited Mercury from 2011 to 2015.",
+        "fr": "31 mars 2027. Mercure, la plus petite planète et la plus proche du Soleil. Au premier regard, elle ressemble à notre Lune : grise et couverte de cratères. De près, c’est un monde à part. Toutes les images de son sol dans cette visite ont été prises par MESSENGER, une sonde de la NASA qui a tourné autour de Mercure de 2011 à 2015.",
+        "es": "31 de marzo de 2027. Mercurio, el planeta más pequeño y el más cercano al Sol. A primera vista se parece a nuestra Luna: gris y lleno de cráteres. De cerca es un mundo aparte. Todas las imágenes de su suelo en esta visita las tomó MESSENGER, una sonda de la NASA que giró alrededor de Mercurio de 2011 a 2015.",
+        "pt-BR": "31 de março de 2027. Mercúrio, o menor planeta e o mais próximo do Sol. À primeira vista, parece a nossa Lua: cinzento e cheio de crateras. De perto, é um mundo à parte. Todas as imagens do seu solo nesta visita foram feitas pela MESSENGER, uma sonda da NASA que girou em torno de Mercúrio de 2011 a 2015."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Sholem Aleichem",
+      "frameKm": 210
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Sholem Aleichem, a crater 196 km wide (IAU). In craters like this one, MESSENGER found something nobody had seen on any other world: hollows. They are shallow pits with flat floors and no rim, often bright, and grouped together. No crater marks them, so they are among the youngest things on the planet.",
+        "fr": "Sholem Aleichem, un cratère de 196 km de large (UAI). Dans des cratères comme celui-ci, MESSENGER a trouvé ce que personne n’avait vu sur aucun autre monde : des creux peu profonds, au fond plat et sans rebord, souvent clairs et groupés. Aucun cratère ne les marque : ils sont donc parmi les choses les plus jeunes de la planète.",
+        "es": "Sholem Aleichem, un cráter de 196 km de ancho (UAI). En cráteres como este, MESSENGER encontró algo que nadie había visto en ningún otro mundo: unos huecos poco profundos, de fondo plano y sin borde, a menudo claros y agrupados. Ningún cráter los marca, así que están entre lo más joven del planeta.",
+        "pt-BR": "Sholem Aleichem, uma cratera de 196 km de largura (UAI). Em crateras como esta, a MESSENGER encontrou algo que ninguém tinha visto em nenhum outro mundo: covas rasas, de fundo plano e sem borda, muitas vezes claras e agrupadas. Nenhuma cratera as marca: elas estão, portanto, entre as coisas mais jovens do planeta."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-06-19T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Kertesz",
+      "frameKm": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "19 June 2027. Kertesz, 32 km wide (IAU), has hollows on its floor too. What digs them? The leading idea: some material in the rock turns straight into gas under the fierce Sun, and the ground above it sinks. Sulphur is a good suspect, but nobody has proved it.",
+        "fr": "19 juin 2027. Kertesz, 32 km de large (UAI), a lui aussi des creux sur son fond. Qu’est-ce qui les creuse ? L’idée la plus suivie : une matière de la roche passe directement à l’état de gaz sous le Soleil écrasant, et le sol s’affaisse au-dessus. Le soufre est un bon suspect, mais personne ne l’a prouvé.",
+        "es": "19 de junio de 2027. Kertesz, de 32 km de ancho (UAI), también tiene huecos en su fondo. ¿Qué los excava? La idea más aceptada: algún material de la roca pasa directamente a gas bajo el Sol abrasador, y el suelo de encima se hunde. El azufre es un buen sospechoso, pero nadie lo ha demostrado.",
+        "pt-BR": "19 de junho de 2027. Kertesz, de 32 km de largura (UAI), também tem covas no fundo. O que as escava? A ideia mais aceita: algum material da rocha passa direto a gás sob o Sol escaldante, e o solo acima afunda. O enxofre é um bom suspeito, mas ninguém provou isso."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Raditladi",
+      "frameKm": 290
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Raditladi, 258 km wide (IAU). A big impact does not leave a simple bowl: the ground bounces back, and here it froze as a ring of mountains inside the crater. Few later craters cover it, so Raditladi is one of the youngest large basins on Mercury.",
+        "fr": "Raditladi, 258 km de large (UAI). Un grand impact ne laisse pas un simple bol : le sol rebondit, et il s’est figé ici en un anneau de montagnes à l’intérieur du cratère. Peu de cratères plus récents le recouvrent : Raditladi est l’un des plus jeunes grands bassins de Mercure.",
+        "es": "Raditladi, de 258 km de ancho (UAI). Un gran impacto no deja un simple cuenco: el suelo rebota, y aquí quedó fijado en un anillo de montañas dentro del cráter. Pocos cráteres posteriores lo cubren: Raditladi es una de las grandes cuencas más jóvenes de Mercurio.",
+        "pt-BR": "Raditladi, de 258 km de largura (UAI). Um grande impacto não deixa uma simples tigela: o solo ricocheteia, e aqui ele se fixou num anel de montanhas dentro da cratera. Poucas crateras mais recentes o cobrem: Raditladi é uma das grandes bacias mais jovens de Mercúrio."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Rachmaninoff",
+      "frameKm": 360
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Rachmaninoff, 305 km wide (IAU). The lowest point of the whole planet is on its floor, about 5.4 km below the average level. The smooth ground inside its inner ring is probably lava, and some of the last to have flowed on Mercury.",
+        "fr": "Rachmaninoff, 305 km de large (UAI). Le point le plus bas de toute la planète est sur son fond, à environ 5,4 km sous le niveau moyen. Le sol lisse, à l’intérieur de son anneau, est sans doute de la lave, l’une des dernières à avoir coulé sur Mercure.",
+        "es": "Rachmaninoff, de 305 km de ancho (UAI). El punto más bajo de todo el planeta está en su fondo, a unos 5,4 km bajo el nivel medio. El suelo liso del interior de su anillo es probablemente lava, una de las últimas que corrieron en Mercurio.",
+        "pt-BR": "Rachmaninoff, de 305 km de largura (UAI). O ponto mais baixo de todo o planeta está no seu fundo, cerca de 5,4 km abaixo do nível médio. O solo liso dentro do seu anel é provavelmente lava, uma das últimas a correr em Mercúrio."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Enterprise Rupes",
+      "frameKm": 380
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Enterprise Rupes, a cliff more than 800 km long (IAU), up to 3 km high in places. As Mercury cooled, it shrank, and its crust broke and slid over itself, like the skin of a drying apple. By how much? Up to 7 km of radius, said a study in 2014; between 2.7 and 5.6 km, says one from 2025.",
+        "fr": "Enterprise Rupes, une falaise longue de plus de 800 km (UAI), haute de 3 km par endroits. En refroidissant, Mercure a rétréci, et sa croûte s’est cassée et a glissé sur elle-même, comme la peau d’une pomme qui sèche. De combien ? Jusqu’à 7 km de rayon, disait une étude de 2014 ; entre 2,7 et 5,6 km, dit une autre de 2025.",
+        "es": "Enterprise Rupes, un acantilado de más de 800 km de largo (UAI), de hasta 3 km de alto en algunos lugares. Al enfriarse, Mercurio encogió, y su corteza se rompió y se deslizó sobre sí misma, como la piel de una manzana que se seca. ¿Cuánto? Hasta 7 km de radio, decía un estudio de 2014; entre 2,7 y 5,6 km, dice otro de 2025.",
+        "pt-BR": "Enterprise Rupes, um penhasco com mais de 800 km de comprimento (UAI), com até 3 km de altura em alguns lugares. Ao esfriar, Mercúrio encolheu, e sua crosta se quebrou e deslizou sobre si mesma, como a casca de uma maçã que seca. Quanto? Até 7 km de raio, dizia um estudo de 2014; entre 2,7 e 5,6 km, diz outro de 2025."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: names and widths come from the IAU, the lighting is the one of each date, and the ground is made of MESSENGER images and heights. At Sholem Aleichem, Kertesz and Raditladi, a small area is much sharper than the rest: zoom in to find it.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les noms et les largeurs viennent de l’UAI, l’éclairage est celui de chaque date, et le sol est fait des images et des hauteurs de MESSENGER. À Sholem Aleichem, Kertesz et Raditladi, une petite zone est bien plus nette que le reste : zoomez pour la trouver.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los nombres y las anchuras vienen de la UAI, la luz es la de cada fecha, y el suelo está hecho con las imágenes y las alturas de MESSENGER. En Sholem Aleichem, Kertesz y Raditladi, una pequeña zona es mucho más nítida que el resto: acércate para encontrarla.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os nomes e as larguras vêm da UAI, a luz é a de cada data, e o solo é feito com as imagens e as alturas da MESSENGER. Em Sholem Aleichem, Kertesz e Raditladi, uma pequena área é bem mais nítida que o resto: aproxime-se para encontrá-la."
+      }
+    }
+  ]
+}

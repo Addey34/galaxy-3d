@@ -234,6 +234,7 @@ interface Session {
   saved: {
     radius: unknown;
     cameraDistance: CameraTarget['cameraDistance'];
+    getArrivalDistance: CameraTarget['getArrivalDistance'];
     getFrameRadius: CameraTarget['getFrameRadius'];
     getClearanceRadius: CameraTarget['getClearanceRadius'];
     getApproachFloorFactor: CameraTarget['getApproachFloorFactor'];
@@ -607,6 +608,7 @@ export function createPresenceController(
       saved: {
         radius: subject.group.userData['radius'],
         cameraDistance: target.cameraDistance,
+        getArrivalDistance: target.getArrivalDistance,
         getFrameRadius: target.getFrameRadius,
         getClearanceRadius: target.getClearanceRadius,
         getApproachFloorFactor: target.getApproachFloorFactor,
@@ -706,8 +708,11 @@ export function createPresenceController(
       );
     applyLens(s);
     s.subject.target.cameraDistance = { educ: arrival, explo: arrival };
+    // Un engin en orbite a sa propre distance d'arrivée, d'où l'on voit sa planète : l'approche passe avant elle.
+    assign(s.subject.target, 'getArrivalDistance', undefined);
     host.setTarget(subject.key);
     s.subject.target.cameraDistance = s.saved.cameraDistance;
+    assign(s.subject.target, 'getArrivalDistance', s.saved.getArrivalDistance);
   };
 
   const tick = (): void => {

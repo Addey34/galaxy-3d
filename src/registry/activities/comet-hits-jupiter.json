@@ -1,0 +1,200 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "comet-hits-jupiter",
+  "title": {
+    "en": "When a comet hits Jupiter",
+    "fr": "Quand une comète percute Jupiter",
+    "es": "Cuando un cometa choca con Júpiter",
+    "pt-BR": "Quando um cometa bate em Júpiter"
+  },
+  "summary": {
+    "en": "Pupils work out when the comet really struck, and why Jupiter is hit far more often than the Earth.",
+    "fr": "Les élèves calculent quand la comète a vraiment frappé, et pourquoi Jupiter est touchée bien plus souvent que la Terre.",
+    "es": "Los alumnos calculan cuándo golpeó de verdad el cometa y por qué Júpiter recibe muchos más impactos que la Tierra.",
+    "pt-BR": "Os alunos calculam quando o cometa realmente bateu e por que Júpiter é atingido muito mais vezes do que a Terra."
+  },
+  "tour": "shoemaker-levy-9",
+  "ages": {
+    "from": 10,
+    "to": 15
+  },
+  "durationMinutes": 40,
+  "difficulty": "medium",
+  "subjects": [
+    "astronomy",
+    "physics"
+  ],
+  "objectives": [
+    {
+      "en": "Understand that we see the sky with a delay.",
+      "fr": "Comprendre que nous voyons le ciel avec du retard.",
+      "es": "Comprender que vemos el cielo con retraso.",
+      "pt-BR": "Entender que vemos o céu com atraso."
+    },
+    {
+      "en": "Compare two areas, not two widths.",
+      "fr": "Comparer deux surfaces, et non deux largeurs.",
+      "es": "Comparar dos superficies, y no dos anchuras.",
+      "pt-BR": "Comparar duas áreas, e não duas larguras."
+    },
+    {
+      "en": "Know that a planet draws in what passes close by.",
+      "fr": "Savoir qu’une planète attire ce qui passe près d’elle.",
+      "es": "Saber que un planeta atrae lo que pasa cerca.",
+      "pt-BR": "Saber que um planeta atrai o que passa perto."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A coin and a large plate, about eleven times as wide.",
+      "fr": "Une pièce de monnaie et un grand plat, environ onze fois plus large.",
+      "es": "Una moneda y un plato grande, unas once veces más ancho.",
+      "pt-BR": "Uma moeda e um prato grande, cerca de onze vezes mais largo."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "delay": {
+      "kind": "lightTime",
+      "body": "jupiter",
+      "trip": "one-way"
+    },
+    "wide": {
+      "kind": "factRatio",
+      "fact": "radiusKm",
+      "outer": "jupiter",
+      "inner": "earth",
+      "decimals": 0
+    },
+    "area": {
+      "kind": "factRatio",
+      "fact": "radiusKm",
+      "outer": "jupiter",
+      "inner": "earth",
+      "power": 2,
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "News that comes late",
+        "fr": "Une nouvelle qui arrive en retard",
+        "es": "Una noticia que llega tarde",
+        "pt-BR": "Uma notícia que chega atrasada"
+      },
+      "teacher": {
+        "en": "Play the tour “The comet that fell on Jupiter” with the link below. The first piece was seen to strike at 20:11 UTC. Light needs time to come from Jupiter: the travel time given here is for the average distance from Jupiter to the Sun, and that day Jupiter was almost as far from the Earth.",
+        "fr": "Jouez la visite « La comète qui est tombée sur Jupiter » avec le lien ci-dessous. On a vu le premier morceau frapper à 20 h 11 UTC. La lumière met du temps à venir de Jupiter : la durée donnée ici est celle de la distance moyenne entre Jupiter et le Soleil, et ce jour-là Jupiter était presque aussi loin de la Terre.",
+        "es": "Reproduzca la visita «El cometa que cayó en Júpiter» con el enlace de abajo. Se vio chocar el primer trozo a las 20:11 UTC. La luz tarda en llegar desde Júpiter: el tiempo que se da aquí es el de la distancia media entre Júpiter y el Sol, y ese día Júpiter estaba casi igual de lejos de la Tierra.",
+        "pt-BR": "Reproduza a visita “O cometa que caiu em Júpiter” com o link abaixo. Viu-se o primeiro pedaço bater às 20:11 UTC. A luz leva tempo para vir de Júpiter: o tempo dado aqui é o da distância média entre Júpiter e o Sol, e naquele dia Júpiter estava quase tão longe da Terra."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Note the time at which the first piece was seen to strike.",
+          "fr": "Notez l’heure à laquelle on a vu frapper le premier morceau.",
+          "es": "Anota la hora a la que se vio chocar el primer trozo.",
+          "pt-BR": "Anote a hora em que se viu o primeiro pedaço bater."
+        }
+      ],
+      "questions": [
+        {
+          "id": "when",
+          "prompt": {
+            "en": "The light took {delay} to reach us. At what time did the first piece really strike?",
+            "fr": "La lumière a mis {delay} à nous parvenir. À quelle heure le premier morceau a-t-il vraiment frappé ?",
+            "es": "La luz tardó {delay} en llegar. ¿A qué hora chocó de verdad el primer trozo?",
+            "pt-BR": "A luz levou {delay} para chegar até nós. A que horas o primeiro pedaço realmente bateu?"
+          },
+          "answer": {
+            "en": "{delay} earlier: a little before 19:30. When astronomers saw the first flash, everything had been over for a long time.",
+            "fr": "{delay} plus tôt : un peu avant 19 h 30. Quand les astronomes ont vu le premier éclair, tout était fini depuis longtemps.",
+            "es": "{delay} antes: un poco antes de las 19:30. Cuando los astrónomos vieron el primer destello, todo había terminado hacía rato.",
+            "pt-BR": "{delay} antes: um pouco antes das 19:30. Quando os astrônomos viram o primeiro clarão, tudo já tinha acabado havia muito tempo."
+          },
+          "evidence": [
+            "delay"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "A huge target",
+        "fr": "Une cible immense",
+        "es": "Un blanco enorme",
+        "pt-BR": "Um alvo enorme"
+      },
+      "teacher": {
+        "en": "Put the coin on the plate: the Earth in front of Jupiter. Ask first how many coins would fit side by side across the plate, then how many it would take to cover it. The first number is a width, the second an area. Then add what the plate does not show: Jupiter also pulls in what passes close by.",
+        "fr": "Posez la pièce sur le plat : la Terre devant Jupiter. Demandez d’abord combien de pièces tiendraient côte à côte en travers du plat, puis combien il en faudrait pour le couvrir. Le premier nombre est une largeur, le second une surface. Ajoutez ensuite ce que le plat ne montre pas : Jupiter attire aussi ce qui passe près d’elle.",
+        "es": "Ponga la moneda sobre el plato: la Tierra delante de Júpiter. Pregunte primero cuántas monedas cabrían en fila a lo ancho del plato y luego cuántas harían falta para cubrirlo. El primer número es una anchura; el segundo, una superficie. Añada después lo que el plato no muestra: Júpiter también atrae lo que pasa cerca.",
+        "pt-BR": "Coloque a moeda sobre o prato: a Terra diante de Júpiter. Pergunte primeiro quantas moedas caberiam lado a lado na largura do prato, depois quantas seriam necessárias para cobri-lo. O primeiro número é uma largura; o segundo, uma área. Acrescente então o que o prato não mostra: Júpiter também atrai o que passa perto."
+      },
+      "steps": [
+        {
+          "en": "Discuss in your group, then answer.",
+          "fr": "Discutez en groupe, puis répondez.",
+          "es": "Debatid en grupo y luego responded.",
+          "pt-BR": "Discutam em grupo e depois respondam."
+        }
+      ],
+      "questions": [
+        {
+          "id": "wide",
+          "prompt": {
+            "en": "How many Earths side by side would cross Jupiter?",
+            "fr": "Combien de Terres côte à côte faut-il pour traverser Jupiter ?",
+            "es": "¿Cuántas Tierras en fila hacen falta para atravesar Júpiter?",
+            "pt-BR": "Quantas Terras lado a lado são necessárias para atravessar Júpiter?"
+          },
+          "answer": {
+            "en": "About {wide}. The dark spots left by the comet looked small on Jupiter, and the largest was wider than the Earth.",
+            "fr": "Environ {wide}. Les taches sombres laissées par la comète paraissaient petites sur Jupiter, et la plus grande était plus large que la Terre.",
+            "es": "Unas {wide}. Las manchas oscuras que dejó el cometa parecían pequeñas en Júpiter, y la mayor era más ancha que la Tierra.",
+            "pt-BR": "Cerca de {wide}. As manchas escuras deixadas pelo cometa pareciam pequenas em Júpiter, e a maior era mais larga que a Terra."
+          },
+          "evidence": [
+            "wide"
+          ]
+        },
+        {
+          "id": "target",
+          "level": "high",
+          "prompt": {
+            "en": "Seen from space, Jupiter is a disc, like the plate. How many times larger is this target than the Earth?",
+            "fr": "Vue de l’espace, Jupiter est un disque, comme le plat. Combien de fois cette cible est-elle plus grande que la Terre ?",
+            "es": "Visto desde el espacio, Júpiter es un disco, como el plato. ¿Cuántas veces mayor que la Tierra es este blanco?",
+            "pt-BR": "Visto do espaço, Júpiter é um disco, como o prato. Quantas vezes esse alvo é maior que a Terra?"
+          },
+          "answer": {
+            "en": "{area} times: the width counts twice. And as Jupiter also pulls in what passes nearby, it is hit even more often than its size alone would say.",
+            "fr": "{area} fois : la largeur compte deux fois. Et comme Jupiter attire aussi ce qui passe à côté, elle est touchée plus souvent encore que sa taille ne le dit.",
+            "es": "{area} veces: la anchura cuenta dos veces. Y como Júpiter también atrae lo que pasa cerca, recibe aún más impactos de lo que dice su tamaño.",
+            "pt-BR": "{area} vezes: a largura conta duas vezes. E como Júpiter também atrai o que passa por perto, é atingido ainda mais vezes do que o seu tamanho sugere."
+          },
+          "evidence": [
+            "area"
+          ]
+        }
+      ]
+    }
+  ]
+}

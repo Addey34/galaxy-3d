@@ -1,0 +1,130 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "titan-by-radar",
+  "title": {
+    "en": "Titan by radar, under the haze",
+    "fr": "Titan au radar, sous la brume",
+    "es": "Titán por radar, bajo la bruma",
+    "pt-BR": "Titã por radar, sob a névoa"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2017-05-25T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "titan",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Titan, the largest moon of Saturn, hides under an orange haze that ordinary cameras cannot see through. The Cassini spacecraft had a radar: radio waves cross the haze, bounce off the ground and come back. On these images bright means rough, and dark means smooth. The scene is set in May 2017, but the radar images were taken between 2004 and 2014.",
+        "fr": "Titan, la plus grande lune de Saturne, se cache sous une brume orange que les appareils photo ordinaires ne percent pas. La sonde Cassini avait un radar : les ondes radio traversent la brume, rebondissent sur le sol et reviennent. Sur ces images, clair veut dire rugueux, et sombre veut dire lisse. La scène est réglée en mai 2017, mais les images radar ont été prises entre 2004 et 2014.",
+        "es": "Titán, la mayor luna de Saturno, se esconde bajo una bruma naranja que las cámaras corrientes no atraviesan. La sonda Cassini llevaba un radar: las ondas de radio cruzan la bruma, rebotan en el suelo y vuelven. En estas imágenes, claro quiere decir rugoso, y oscuro quiere decir liso. La escena está fijada en mayo de 2017, pero las imágenes de radar se tomaron entre 2004 y 2014.",
+        "pt-BR": "Titã, a maior lua de Saturno, se esconde sob uma névoa laranja que as câmeras comuns não atravessam. A sonda Cassini tinha um radar: as ondas de rádio cruzam a névoa, batem no solo e voltam. Nestas imagens, claro quer dizer áspero, e escuro quer dizer liso. A cena está fixada em maio de 2017, mas as imagens de radar foram feitas entre 2004 e 2014."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Menrva",
+      "frameKm": 240
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Menrva, 392 km wide (IAU), the largest crater on Titan. The other moons of Saturn are covered with craters; Titan has very few. That does not mean it was spared. Methane rain, rivers and sand wear its craters down and bury them, as wind and water do on Earth.",
+        "fr": "Menrva, 392 km de large (UAI), le plus grand cratère de Titan. Les autres lunes de Saturne sont criblées de cratères ; Titan en a très peu. Il n’a pourtant pas été épargné. Les pluies de méthane, les rivières et le sable usent ses cratères et les enterrent, comme le vent et l’eau sur la Terre.",
+        "es": "Menrva, de 392 km de ancho (UAI), el mayor cráter de Titán. Las demás lunas de Saturno están llenas de cráteres; Titán tiene muy pocos. Eso no quiere decir que se librara. Las lluvias de metano, los ríos y la arena desgastan sus cráteres y los entierran, como el viento y el agua en la Tierra.",
+        "pt-BR": "Menrva, de 392 km de largura (UAI), a maior cratera de Titã. As outras luas de Saturno são cobertas de crateras; Titã tem muito poucas. Isso não quer dizer que foi poupada. As chuvas de metano, os rios e a areia desgastam suas crateras e as enterram, como o vento e a água na Terra."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Doom Mons",
+      "frameKm": 190
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Doom Mons, a mountain about 1,450 m high, named after the volcano in The Lord of the Rings. Right beside it is Sotra Patera, a pit about 1,700 m deep. For NASA it is the best candidate for an ice volcano on Titan: one that would pour out water and ice instead of molten rock. A candidate, not a proof.",
+        "fr": "Doom Mons, une montagne d’environ 1 450 m de haut, qui porte le nom du volcan du Seigneur des anneaux. Juste à côté, Sotra Patera, un trou d’environ 1 700 m de profondeur. Pour la NASA, c’est le meilleur candidat au titre de volcan de glace sur Titan : il cracherait de l’eau et de la glace au lieu de roche fondue. Un candidat, pas une preuve.",
+        "es": "Doom Mons, una montaña de unos 1 450 m de altura, con el nombre del volcán de El señor de los anillos. Justo al lado está Sotra Patera, un pozo de unos 1 700 m de profundidad. Para la NASA es el mejor candidato a volcán de hielo en Titán: echaría agua y hielo en vez de roca fundida. Un candidato, no una prueba.",
+        "pt-BR": "Doom Mons, uma montanha com cerca de 1 450 m de altura, que leva o nome do vulcão de O Senhor dos Anéis. Bem ao lado está Sotra Patera, um buraco com cerca de 1 700 m de profundidade. Para a NASA, é o melhor candidato a vulcão de gelo em Titã: ele jorraria água e gelo em vez de rocha derretida. Um candidato, não uma prova."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2017-05-30T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "titan",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Mithrim Montes",
+      "frameKm": 260
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mithrim Montes, three ridges side by side near the equator. The highest summit found on Titan is here, 3,337 m high (NASA). The mountains are made of ice as hard as rock. Titan cannot carry much higher ones: deep below, the ice is too soft to hold them up.",
+        "fr": "Mithrim Montes, trois crêtes côte à côte près de l’équateur. Le plus haut sommet trouvé sur Titan est ici : 3 337 m (NASA). Ces montagnes sont en glace, dure comme de la roche. Titan ne peut guère en porter de plus hautes : en profondeur, la glace est trop molle pour les soutenir.",
+        "es": "Mithrim Montes, tres crestas una al lado de otra cerca del ecuador. La cumbre más alta encontrada en Titán está aquí: 3 337 m (NASA). Son montañas de hielo, duro como la roca. Titán apenas puede sostener otras más altas: en lo hondo, el hielo es demasiado blando para aguantarlas.",
+        "pt-BR": "Mithrim Montes, três cristas lado a lado perto do equador. O pico mais alto encontrado em Titã está aqui: 3 337 m (NASA). São montanhas de gelo, duro como rocha. Titã quase não consegue sustentar outras mais altas: lá no fundo, o gelo é mole demais para segurá-las."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Selk",
+      "frameKm": 240
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Selk, 80 km wide (IAU). Remember this name. NASA’s Dragonfly, a machine with eight rotors that will fly from place to place, is due to leave in July 2028 and to land in the dunes near this crater in 2034. When Selk was formed, the impact melted the ice: for a time, liquid water met the carbon-rich material of Titan here. Dragonfly will look for what came of it.",
+        "fr": "Selk, 80 km de large (UAI). Retenez ce nom. Dragonfly, un engin de la NASA à huit rotors qui volera d’un lieu à l’autre, doit partir en juillet 2028 et se poser dans les dunes près de ce cratère en 2034. Quand Selk s’est formé, l’impact a fait fondre la glace : pendant un temps, de l’eau liquide a rencontré ici la matière riche en carbone de Titan. Dragonfly cherchera ce qu’il en est sorti.",
+        "es": "Selk, de 80 km de ancho (UAI). Recuerda este nombre. Dragonfly, un aparato de la NASA con ocho rotores que volará de un lugar a otro, debe partir en julio de 2028 y posarse en las dunas cerca de este cráter en 2034. Cuando se formó Selk, el impacto fundió el hielo: durante un tiempo, el agua líquida se encontró aquí con el material rico en carbono de Titán. Dragonfly buscará qué salió de ello.",
+        "pt-BR": "Selk, de 80 km de largura (UAI). Guarde este nome. O Dragonfly, um aparelho da NASA com oito rotores que voará de um lugar a outro, deve partir em julho de 2028 e pousar nas dunas perto desta cratera em 2034. Quando Selk se formou, o impacto derreteu o gelo: por um tempo, água líquida encontrou aqui o material rico em carbono de Titã. O Dragonfly procurará o que surgiu disso."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Vid Flumina",
+      "frameKm": 260
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Vid Flumina, a river that runs into Ligeia Mare, a sea of liquid methane. In 2013 the radar was pointed straight down at it and saw a mirror: there is liquid at the bottom. It flows in canyons less than 1 km wide and 240 to 570 m deep. On this image they are only dark threads.",
+        "fr": "Vid Flumina, une rivière qui se jette dans Ligeia Mare, une mer de méthane liquide. En 2013, le radar a été pointé droit vers elle et a vu un miroir : il y a du liquide au fond. Elle coule dans des canyons larges de moins de 1 km et profonds de 240 à 570 m. Sur cette image, ce ne sont que des fils sombres.",
+        "es": "Vid Flumina, un río que desemboca en Ligeia Mare, un mar de metano líquido. En 2013 el radar apuntó directamente hacia abajo y vio un espejo: hay líquido en el fondo. Corre por cañones de menos de 1 km de ancho y de 240 a 570 m de profundidad. En esta imagen solo son hilos oscuros.",
+        "pt-BR": "Vid Flumina, um rio que deságua em Ligeia Mare, um mar de metano líquido. Em 2013, o radar foi apontado direto para baixo e viu um espelho: há líquido no fundo. Ele corre em cânions com menos de 1 km de largura e de 240 a 570 m de profundidade. Nesta imagem, são apenas fios escuros."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: names and widths come from the IAU, heights and depths from NASA. The radar never covered all of Titan: where it did not look, the map is Cassini’s infrared one, much blurrier. Galaxy lights the ground as if there were no haze.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les noms et les largeurs viennent de l’UAI, les hauteurs et les profondeurs de la NASA. Le radar n’a jamais couvert tout Titan : là où il n’a pas regardé, la carte est celle de Cassini en infrarouge, bien plus floue. Galaxy éclaire le sol comme s’il n’y avait pas de brume.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los nombres y las anchuras vienen de la UAI, las alturas y las profundidades de la NASA. El radar nunca cubrió todo Titán: donde no miró, el mapa es el infrarrojo de Cassini, mucho más borroso. Galaxy ilumina el suelo como si no hubiera bruma.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os nomes e as larguras vêm da UAI, as alturas e as profundidades da NASA. O radar nunca cobriu Titã inteira: onde ele não olhou, o mapa é o infravermelho da Cassini, bem mais borrado. O Galaxy ilumina o solo como se não houvesse névoa."
+      }
+    }
+  ]
+}

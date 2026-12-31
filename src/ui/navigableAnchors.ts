@@ -35,10 +35,22 @@ import {
   INTERSTELLAR_OBJECTS,
   interstellarSceneAU,
 } from '@/config/interstellar';
+import { CAMERA_CONTROLS_SETTINGS } from '@/config/engine';
+import { ORBIT_VIEW_SEPARATIONS } from '@/core/viewAngles';
+import { SQRT_K } from '@/core/ScaleService';
 import { MARKER_FRAMING_RADIUS, NAVIGABLE_TARGETS } from '@/config/navigable';
 
 /** D'où vient la position d'un objet d'instrument, en UA dans le repère de la scène. */
 type PositionSource = (date: Date) => THREE.Vector3 | null;
+
+/** L'astre dont un engin est le satellite à une date : ce que la caméra en connaît, et sa place en UA dans le repère de la scène. */
+export interface Primary {
+  readonly target: CameraTarget;
+  readonly helioAU: THREE.Vector3;
+}
+
+/** Part de la distance à l'astre sous laquelle le zoom d'Explo ne descend pas : il n'y a là qu'un point, pas une surface. */
+const ORBITER_FRAME_SHARE = 0.01;
 
 interface Anchor {
   name: string;
@@ -84,7 +96,8 @@ export function createNavigableAnchors(
   scene: THREE.Scene,
   horizons: HorizonsEphemerisService,
   place: InstrumentPlacer,
-  now: () => Date
+  now: () => Date,
+  primaryAt: (name: string, date: Date) => Primary | null = () => null
 ): NavigableAnchors {
   const anchors: Anchor[] = [];
   const targets: Record<string, CameraTarget> = {};
@@ -100,6 +113,33 @@ export function createNavigableAnchors(
     !placed.has(name) &&
     positionAU(now()) === null &&
     !horizons.publishes(name, now());
+
+  /**
+   * L'astre autour duquel l'engin tourne en ce moment, et leur écart à l'échelle vraie. La caméra le demande plusieurs fois par image, pour
+   * la seule cible suivie : gardé pour la date courante.
+   */
+  const orbitOf = (
+    anchor: Pick<Anchor, 'name' | 'positionAU'>
+  ): (() => { target: CameraTarget; separation: number } | null) => {
+    let known: { target: CameraTarget; separation: number } | null = null;
+    let at = NaN;
+    return () => {
+      const date = now();
+      if (date.getTime() === at) return known;
+      known = null;
+      const primary = primaryAt(anchor.name, date);
+      const own = primary && anchor.positionAU(date);
+      // Une position encore en route n'est pas une réponse : on la redemandera.
+      if (primary && !own) return null;
+      at = date.getTime();
+      if (primary && own)
+        known = {
+          target: primary.target,
+          separation: own.distanceTo(primary.helioAU) * SQRT_K,
+        };
+      return known;
+    };
+  };
 
   const add = (name: string, positionAU: PositionSource): void => {
     const cfg = NAVIGABLE_TARGETS.get(name);
@@ -119,7 +159,30 @@ export function createNavigableAnchors(
         group,
         cameraDistance: cfg.cameraDistance,
         isNowhere: () => nowhere(anchor),
+        getPrimary: () => orbit()?.target,
+        getArrivalDistance: (mode) => {
+          const around = mode === 'explo' ? orbit() : null;
+          return around
+            ? around.separation * ORBIT_VIEW_SEPARATIONS
+            : undefined;
+        },
+        getFrameRadius: (mode) => framing(mode),
+        getClearanceRadius: (mode) => framing(mode),
+        // Le recul reste celui d'un marqueur : on repart voir tout le système sans quitter l'engin.
+        getMaxDistance: () =>
+          MARKER_FRAMING_RADIUS *
+          CAMERA_CONTROLS_SETTINGS.targetMaxRadiusFactor,
       },
+    };
+    const orbit = orbitOf(anchor);
+    const framing = (mode: 'educ' | 'explo'): number => {
+      const around = mode === 'explo' ? orbit() : null;
+      return around
+        ? Math.min(
+            MARKER_FRAMING_RADIUS,
+            around.separation * ORBITER_FRAME_SHARE
+          )
+        : MARKER_FRAMING_RADIUS;
     };
     anchors.push(anchor);
     targets[name] = anchor.target;

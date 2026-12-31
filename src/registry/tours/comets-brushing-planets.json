@@ -1,0 +1,125 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "comets-brushing-planets",
+  "title": {
+    "en": "When a comet brushes past a planet",
+    "fr": "Quand une comète frôle une planète",
+    "es": "Cuando un cometa roza un planeta",
+    "pt-BR": "Quando um cometa passa rente a um planeta"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1959-02-04T05:50:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "churyumov-gerasimenko",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 February 1959. Nobody knows this comet yet. It passes 7.7 million km from Jupiter, and the giant bends its path. Before, it never came closer to the Sun than 2.7 times the distance of the Earth; now it will come within 1.3 times. Warmer, brighter, it is found ten years later and named Churyumov-Gerasimenko. Rosetta will land a robot on it in 2014.",
+        "fr": "4 février 1959. Personne ne connaît encore cette comète. Elle passe à 7,7 millions de km de Jupiter, et la géante courbe sa route. Avant, elle ne s’approchait jamais du Soleil à moins de 2,7 fois la distance de la Terre ; désormais, elle viendra à 1,3 fois. Plus chaude, plus brillante, elle est trouvée dix ans plus tard et nommée Tchourioumov-Guérassimenko. Rosetta y posera un robot en 2014.",
+        "es": "4 de febrero de 1959. Nadie conoce aún este cometa. Pasa a 7,7 millones de km de Júpiter, y el gigante curva su camino. Antes nunca se acercaba al Sol a menos de 2,7 veces la distancia de la Tierra; ahora llegará a 1,3 veces. Más caliente y más brillante, lo encuentran diez años después y lo llaman Churiúmov-Guerasimenko. Rosetta posará un robot en él en 2014.",
+        "pt-BR": "4 de fevereiro de 1959. Ninguém conhece ainda este cometa. Ele passa a 7,7 milhões de km de Júpiter, e o gigante curva sua rota. Antes, nunca chegava mais perto do Sol que 2,7 vezes a distância da Terra; agora, chegará a 1,3 vez. Mais quente e mais brilhante, é encontrado dez anos depois e chamado de Churyumov-Gerasimenko. A Rosetta pousará nele um robô em 2014."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1974-09-09T22:30:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "wild-2",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "9 September 1974, Jupiter from the direction of Wild 2. The comet is only 940,000 km away, closer than two of the four large moons ever come. Until then it lived between Jupiter and Uranus, in the cold. In one night it is thrown towards us. Paul Wild finds it in 1978, and NASA’s Stardust brings some of its dust home: ice and grains hardly touched by the Sun.",
+        "fr": "9 septembre 1974, Jupiter vue depuis la direction de Wild 2. La comète n’est qu’à 940 000 km, plus près que deux des quatre grandes lunes. Jusque-là, elle vivait entre Jupiter et Uranus, au froid. En une nuit, elle est lancée vers nous. Paul Wild la trouve en 1978, et la sonde Stardust de la NASA rapporte un peu de sa poussière, que le Soleil avait à peine touchée.",
+        "es": "9 de septiembre de 1974, Júpiter visto desde la dirección de Wild 2. El cometa está a solo 940 000 km, más cerca que dos de las cuatro lunas grandes. Hasta entonces vivía entre Júpiter y Urano, en el frío. En una noche sale lanzado hacia nosotros. Paul Wild lo encuentra en 1978, y la sonda Stardust de la NASA trae un poco de su polvo, que el Sol apenas había tocado.",
+        "pt-BR": "9 de setembro de 1974, Júpiter visto da direção do Wild 2. O cometa está a apenas 940 000 km, mais perto que duas das quatro grandes luas. Até então, vivia entre Júpiter e Urano, no frio. Numa noite, é lançado em nossa direção. Paul Wild o encontra em 1978, e a sonda Stardust, da NASA, traz um pouco de sua poeira, que o Sol mal havia tocado."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2014-10-19T18:28:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "siding-spring",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "19 October 2014, 18:28 UTC. Siding Spring comes from the far edge of the Solar System and passes 140,500 km from the centre of Mars. That is a little over a third of the distance from the Earth to the Moon. No known comet has ever come within ten times that distance of us.",
+        "fr": "19 octobre 2014, 18:28 UTC. Siding Spring vient du bord lointain du Système solaire et passe à 140 500 km du centre de Mars. C’est un peu plus du tiers de la distance de la Terre à la Lune. Aucune comète connue ne nous a jamais approchés à moins de dix fois cette distance.",
+        "es": "19 de octubre de 2014, 18:28 UTC. Siding Spring viene del borde lejano del Sistema Solar y pasa a 140 500 km del centro de Marte. Es poco más de un tercio de la distancia de la Tierra a la Luna. Ningún cometa conocido se nos ha acercado jamás a menos de diez veces esa distancia.",
+        "pt-BR": "19 de outubro de 2014, 18:28 UTC. O Siding Spring vem da borda distante do Sistema Solar e passa a 140 500 km do centro de Marte. É pouco mais de um terço da distância da Terra à Lua. Nenhum cometa conhecido jamais chegou a menos de dez vezes essa distância de nós."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "siding-spring",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mars at the same moment, from the direction of the comet. Its dust burns up high in the thin air: a storm of shooting stars that nobody sees. NASA had moved its orbiters so that Mars would shield them at the worst moment. MAVEN, which had just arrived, finds eight metals from the comet in the sky of Mars, including iron and sodium.",
+        "fr": "Mars au même instant, vue depuis la direction de la comète. La poussière brûle très haut dans l’air mince : une tempête d’étoiles filantes que personne ne voit. La NASA avait déplacé ses sondes pour que Mars les abrite au pire moment. MAVEN, à peine arrivée, trouve huit métaux de la comète dans le ciel de Mars, dont du fer et du sodium.",
+        "es": "Marte en el mismo instante, visto desde la dirección del cometa. El polvo arde muy arriba en el aire tenue: una tormenta de estrellas fugaces que nadie ve. La NASA había movido sus sondas para que Marte las protegiera en el peor momento. MAVEN, recién llegada, encuentra ocho metales del cometa en el cielo de Marte, entre ellos hierro y sodio.",
+        "pt-BR": "Marte no mesmo instante, visto da direção do cometa. A poeira queima bem alto no ar rarefeito: uma tempestade de estrelas cadentes que ninguém vê. A NASA tinha deslocado suas sondas para que Marte as protegesse no pior momento. A MAVEN, recém-chegada, encontra oito metais do cometa no céu de Marte, entre eles ferro e sódio."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-12-16T13:20:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "wirtanen",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "16 December 2018, 13:20 UTC. Our turn. Wirtanen passes 11.6 million km from the Earth, 30 times the distance of the Moon. For a comet that is very close: one of the ten closest passes of modern times, says the University of Maryland. From a dark place, it could be seen without any instrument, a pale green smudge.",
+        "fr": "16 décembre 2018, 13:20 UTC. À notre tour. Wirtanen passe à 11,6 millions de km de la Terre, 30 fois la distance de la Lune. Pour une comète, c’est très près : l’un des dix passages les plus proches de l’époque moderne, selon l’université du Maryland. Depuis un lieu bien sombre, on la voyait sans instrument, une tache vert pâle.",
+        "es": "16 de diciembre de 2018, 13:20 UTC. Nos toca a nosotros. Wirtanen pasa a 11,6 millones de km de la Tierra, 30 veces la distancia de la Luna. Para un cometa es muy cerca: uno de los diez pasos más cercanos de la época moderna, según la Universidad de Maryland. Desde un lugar bien oscuro se veía sin instrumentos, una mancha verde pálido.",
+        "pt-BR": "16 de dezembro de 2018, 13:20 UTC. Nossa vez. O Wirtanen passa a 11,6 milhões de km da Terra, 30 vezes a distância da Lua. Para um cometa, é muito perto: uma das dez passagens mais próximas da época moderna, segundo a Universidade de Maryland. De um lugar bem escuro, dava para vê-lo sem instrumento, uma mancha verde-pálida."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: every distance comes from the positions of JPL Horizons, counted from the centre of the planet. Galaxy draws the solid heart of each comet, neither its tail nor its cloud of dust. And when a comet comes closer still? In 1994, one of them fell on Jupiter: it has its own tour.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : chaque distance vient des positions de JPL Horizons, comptée depuis le centre de la planète. Galaxy dessine le cœur solide de chaque comète, ni sa queue ni son nuage de poussière. Et quand une comète passe encore plus près ? En 1994, l’une d’elles est tombée sur Jupiter : elle a sa propre visite.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: cada distancia viene de las posiciones de JPL Horizons, contada desde el centro del planeta. Galaxy dibuja el corazón sólido de cada cometa, ni su cola ni su nube de polvo. ¿Y cuando un cometa pasa aún más cerca? En 1994, uno de ellos cayó en Júpiter: tiene su propia visita.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: cada distância vem das posições do JPL Horizons, contada a partir do centro do planeta. O Galaxy desenha o coração sólido de cada cometa, nem a cauda nem a nuvem de poeira. E quando um cometa passa ainda mais perto? Em 1994, um deles caiu em Júpiter: ele tem sua própria visita."
+      }
+    }
+  ]
+}

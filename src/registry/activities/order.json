@@ -10,6 +10,11 @@
     "asteroid-scale",
     "parker-sunlight",
     "voyager-signal",
-    "pluto-flyby"
+    "pluto-flyby",
+    "mercury-long-day",
+    "titan-methane-rain",
+    "comet-hits-jupiter",
+    "telescope-orbits",
+    "ryugu-weak-gravity"
   ]
 }

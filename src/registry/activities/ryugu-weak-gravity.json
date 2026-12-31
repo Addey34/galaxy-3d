@@ -1,0 +1,207 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "ryugu-weak-gravity",
+  "title": {
+    "en": "How do you walk on a tiny world?",
+    "fr": "Comment marcher sur un monde minuscule ?",
+    "es": "¿Cómo se camina en un mundo diminuto?",
+    "pt-BR": "Como se anda em um mundo minúsculo?"
+  },
+  "summary": {
+    "en": "Pupils weigh themselves on Ryugu, time a fall and find out why robots hop there instead of rolling.",
+    "fr": "Les élèves se pèsent sur Ryugu, chronomètrent une chute et découvrent pourquoi les robots y sautent au lieu de rouler.",
+    "es": "Los alumnos se pesan en Ryugu, cronometran una caída y descubren por qué allí los robots saltan en lugar de rodar.",
+    "pt-BR": "Os alunos se pesam em Ryugu, cronometram uma queda e descobrem por que lá os robôs saltam em vez de rodar."
+  },
+  "tour": "ryugu-stone-by-stone",
+  "ages": {
+    "from": 11,
+    "to": 16
+  },
+  "durationMinutes": 40,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Tell mass and weight apart.",
+      "fr": "Distinguer la masse et le poids.",
+      "es": "Distinguir la masa y el peso.",
+      "pt-BR": "Distinguir a massa e o peso."
+    },
+    {
+      "en": "Understand that a small world pulls weakly.",
+      "fr": "Comprendre qu’un petit monde attire faiblement.",
+      "es": "Comprender que un mundo pequeño atrae débilmente.",
+      "pt-BR": "Entender que um mundo pequeno atrai fracamente."
+    },
+    {
+      "en": "Know that one can leave a small world for good.",
+      "fr": "Savoir qu’on peut quitter un petit monde pour de bon.",
+      "es": "Saber que se puede abandonar para siempre un mundo pequeño.",
+      "pt-BR": "Saber que é possível sair de vez de um mundo pequeno."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A stopwatch and a rubber.",
+      "fr": "Un chronomètre et une gomme.",
+      "es": "Un cronómetro y una goma de borrar.",
+      "pt-BR": "Um cronômetro e uma borracha."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "weak": {
+      "kind": "gravity",
+      "body": "ryugu",
+      "quantity": "timesWeakerThanEarth",
+      "roundTo": 1000,
+      "decimals": 0
+    },
+    "fallRyugu": {
+      "kind": "gravity",
+      "body": "ryugu",
+      "quantity": "fallSeconds",
+      "roundTo": 10,
+      "decimals": 0
+    },
+    "fallEarth": {
+      "kind": "gravity",
+      "body": "earth",
+      "quantity": "fallSeconds",
+      "decimals": 1
+    },
+    "leave": {
+      "kind": "gravity",
+      "body": "ryugu",
+      "quantity": "escapeSpeedMs",
+      "decimals": 1
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Weighing less than a sheet of paper",
+        "fr": "Peser moins qu’une feuille de papier",
+        "es": "Pesar menos que una hoja de papel",
+        "pt-BR": "Pesar menos que uma folha de papel"
+      },
+      "teacher": {
+        "en": "Play the tour “Ryugu, stone by stone” with the link below. Drop the rubber from a height of 1 m and time it: it is almost too quick for the stopwatch. Then have the class count the seconds of the same fall on Ryugu, in silence, following the rubber with a finger that comes down 1 m. The figures here take Ryugu as a ball that does not spin.",
+        "fr": "Jouez la visite « Ryugu, pierre par pierre » avec le lien ci-dessous. Lâchez la gomme d’un mètre de haut et chronométrez : c’est presque trop rapide pour le chronomètre. Puis faites compter à la classe, en silence, les secondes de la même chute sur Ryugu, en suivant la gomme d’un doigt qui descend d’un mètre. Les nombres donnés ici prennent Ryugu pour une boule qui ne tourne pas.",
+        "es": "Reproduzca la visita «Ryugu, piedra a piedra» con el enlace de abajo. Suelte la goma desde 1 m de altura y cronometre: es casi demasiado rápido. Luego haga contar a la clase, en silencio, los segundos de la misma caída en Ryugu, siguiendo la goma con un dedo que baja 1 m. Las cifras de aquí toman Ryugu por una bola que no gira.",
+        "pt-BR": "Reproduza a visita “Ryugu, pedra por pedra” com o link abaixo. Solte a borracha de 1 m de altura e cronometre: é quase rápido demais. Depois peça à turma que conte, em silêncio, os segundos da mesma queda em Ryugu, acompanhando a borracha com um dedo que desce 1 m. Os números daqui tomam Ryugu por uma bola que não gira."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Drop the rubber from a height of 1 m and time the fall.",
+          "fr": "Lâchez la gomme d’un mètre de haut et chronométrez la chute.",
+          "es": "Suelta la goma desde 1 m de altura y cronometra la caída.",
+          "pt-BR": "Solte a borracha de 1 m de altura e cronometre a queda."
+        }
+      ],
+      "questions": [
+        {
+          "id": "weigh",
+          "prompt": {
+            "en": "Gravity on Ryugu is about {weak} times weaker than ours. If you weigh 50 kg here, what would a bathroom scale show there?",
+            "fr": "La pesanteur de Ryugu est environ {weak} fois plus faible que la nôtre. Si vous pesez 50 kg ici, qu’afficherait un pèse-personne là-bas ?",
+            "es": "La gravedad de Ryugu es unas {weak} veces más débil que la nuestra. Si aquí pesas 50 kg, ¿qué marcaría allí una báscula?",
+            "pt-BR": "A gravidade de Ryugu é cerca de {weak} vezes mais fraca que a nossa. Se aqui você pesa 50 kg, o que marcaria uma balança lá?"
+          },
+          "answer": {
+            "en": "Divide 50,000 g by {weak}: less than 1 g, less than a sheet of paper. Yet your mass has not changed: there is still just as much of you.",
+            "fr": "On divise 50 000 g par {weak} : moins de 1 g, moins qu’une feuille de papier. Votre masse, elle, n’a pas changé : il y a toujours autant de matière en vous.",
+            "es": "Se dividen 50 000 g entre {weak}: menos de 1 g, menos que una hoja de papel. Tu masa, en cambio, no ha cambiado: sigues teniendo la misma cantidad de materia.",
+            "pt-BR": "Divide-se 50 000 g por {weak}: menos de 1 g, menos que uma folha de papel. A sua massa, porém, não mudou: você continua com a mesma quantidade de matéria."
+          },
+          "evidence": [
+            "weak"
+          ]
+        },
+        {
+          "id": "fall",
+          "prompt": {
+            "en": "On Earth the rubber falls 1 m in {fallEarth} s. How long on Ryugu? Guess, then check.",
+            "fr": "Sur Terre, la gomme tombe d’un mètre en {fallEarth} s. Et sur Ryugu ? Devinez, puis vérifiez.",
+            "es": "En la Tierra, la goma cae 1 m en {fallEarth} s. ¿Y en Ryugu? Adivina y luego comprueba.",
+            "pt-BR": "Na Terra, a borracha cai 1 m em {fallEarth} s. E em Ryugu? Adivinhe e depois confira."
+          },
+          "answer": {
+            "en": "About {fallRyugu} s, or two minutes. You would hardly see it move.",
+            "fr": "Environ {fallRyugu} s, soit deux minutes. On la verrait à peine bouger.",
+            "es": "Unos {fallRyugu} s, es decir, dos minutos. Apenas se la vería moverse.",
+            "pt-BR": "Cerca de {fallRyugu} s, ou seja, dois minutos. Mal se veria a borracha se mexer."
+          },
+          "evidence": [
+            "fallRyugu",
+            "fallEarth"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Discussion",
+        "fr": "Discussion",
+        "es": "Debate",
+        "pt-BR": "Discussão"
+      },
+      "teacher": {
+        "en": "A slow walk is about 1 m/s. The robots that Hayabusa2 dropped had no wheels: a weight turning inside them made them hop. Wheels need to press on the ground to get a grip.",
+        "fr": "Une marche lente, c’est environ 1 m/s. Les robots lâchés par Hayabusa2 n’avaient pas de roues : un poids qui tournait à l’intérieur les faisait sauter. Une roue doit appuyer sur le sol pour accrocher.",
+        "es": "Caminar despacio es ir a 1 m/s, más o menos. Los robots que soltó Hayabusa2 no tenían ruedas: un peso que giraba en su interior los hacía saltar. Una rueda tiene que apretar el suelo para agarrarse.",
+        "pt-BR": "Andar devagar é ir a cerca de 1 m/s. Os robôs soltos pela Hayabusa2 não tinham rodas: um peso que girava dentro deles os fazia saltar. Uma roda precisa pressionar o solo para ter aderência."
+      },
+      "steps": [
+        {
+          "en": "Discuss in your group, then answer.",
+          "fr": "Discutez en groupe, puis répondez.",
+          "es": "Debatid en grupo y luego responded.",
+          "pt-BR": "Discutam em grupo e depois respondam."
+        }
+      ],
+      "questions": [
+        {
+          "id": "leave",
+          "level": "high",
+          "prompt": {
+            "en": "On Ryugu, whatever leaves the ground faster than {leave} m/s never falls back. What would happen if you walked there as you do here?",
+            "fr": "Sur Ryugu, ce qui quitte le sol à plus de {leave} m/s ne retombe jamais. Que se passerait-il si vous y marchiez comme ici ?",
+            "es": "En Ryugu, lo que sale del suelo a más de {leave} m/s no vuelve a caer. ¿Qué pasaría si caminaras allí como aquí?",
+            "pt-BR": "Em Ryugu, o que sai do chão a mais de {leave} m/s nunca mais cai. O que aconteceria se você andasse lá como aqui?"
+          },
+          "answer": {
+            "en": "An ordinary step, at about 1 m/s, is faster than {leave} m/s: the first push of the foot could send you off into space for good. That is why the robots were built to make only small hops.",
+            "fr": "Un pas ordinaire, à environ 1 m/s, va plus vite que {leave} m/s : la première poussée du pied pourrait vous envoyer dans l’espace pour de bon. C’est pourquoi les robots étaient faits pour ne sauter qu’un peu.",
+            "es": "Un paso normal, a 1 m/s más o menos, va más deprisa que {leave} m/s: el primer empujón del pie podría mandarte al espacio para siempre. Por eso los robots estaban hechos para dar solo saltos pequeños.",
+            "pt-BR": "Um passo comum, a cerca de 1 m/s, é mais rápido que {leave} m/s: o primeiro empurrão do pé poderia mandar você para o espaço de vez. Por isso os robôs foram feitos para dar só saltos pequenos."
+          },
+          "evidence": [
+            "leave"
+          ]
+        }
+      ]
+    }
+  ]
+}

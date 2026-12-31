@@ -7,6 +7,7 @@ import {
 } from './activityFacts';
 import { catalogueEventReader } from '@/seo/activityEvents';
 import { TOUR_ORDER } from '@/registry/tours';
+import { TOUR_SCRIPTS } from './tourScripts';
 import tourOrder from '@/registry/tours/order.json';
 import {
   ACTIVITY_ORDER,
@@ -394,5 +395,115 @@ describe('les cinq fiches du lot 5 : ce que le corrigé affirme', () => {
         catalogueEventReader
       )
     ).toThrow(/événement relevé et unique/);
+  });
+});
+
+describe('les cinq fiches du lot 25 : ce que le corrigé affirme', () => {
+  const activity = (id: string) => activities.find((a) => a.id === id)!;
+  const evaluate = (id: string, facts: FactReader = readFact) =>
+    evaluateActivityValues(activity(id), facts, catalogueEditionReader);
+  const read = (id: string, facts?: FactReader) => {
+    const values = evaluate(id, facts);
+    return (name: string): string => fillSlots(`{${name}}`, values, 'fr');
+  };
+
+  it('Mercure : trois tours en deux ans, donc un midi tous les deux ans', () => {
+    const fr = read('mercury-long-day');
+    expect(fr('turns')).toBe('1,5');
+    expect(fr('dayDays')).toBe('176');
+    expect(fr('dayYears')).toBe('2');
+    // La même formule rend à la Terre ses 24 heures, à partir des 23 h 56 de sa fiche.
+    expect(fr('earthDay')).toBe('24 h 00 min');
+    expect(fr('light')).toBe('6,7');
+    const ratio =
+      readFact('earth', 'distanceAU')! / readFact('mercury', 'distanceAU')!;
+    expect(ratio.toFixed(1)).toBe('2.6');
+  });
+
+  it('refuse le jour d’un monde qui montre toujours la même face', () => {
+    const locked: FactReader = (body, fact) =>
+      body === 'mercury' && fact === 'rotationPeriod'
+        ? readFact(body, 'orbitPeriodDays')! * 24
+        : readFact(body, fact);
+    expect(() => evaluate('mercury-long-day', locked)).toThrow(
+      /tourne moins d'une fois par année/
+    );
+  });
+
+  it('Titan : la lumière et la pesanteur de sa fiche', () => {
+    const fr = read('titan-methane-rain');
+    expect(fr('far')).toBe('9,5');
+    expect(fr('light')).toBe('91');
+    expect(fr('weak')).toBe('7');
+    expect(fr('fallEarth')).toBe('0,5');
+    expect(fr('fallTitan')).toBe('1,2');
+  });
+
+  it('Jupiter : « un peu avant 19 h 30 » pour un éclair vu à 20 h 11', () => {
+    const fr = read('comet-hits-jupiter');
+    expect(fr('delay')).toBe('43 min');
+    expect(20 * 60 + 11 - 43).toBeLessThan(19 * 60 + 30);
+    expect(fr('wide')).toBe('11');
+    expect(fr('area')).toBe('126');
+  });
+
+  it('Ryugu : moins de 1 g, deux minutes de chute, et un pas suffit pour partir', () => {
+    const fr = read('ryugu-weak-gravity');
+    expect(fr('weak')).toBe('66 000');
+    expect(50_000 / 66_000).toBeLessThan(1);
+    expect(fr('fallRyugu')).toBe('120');
+    expect(fr('leave')).toBe('0,4');
+    // La visite dit le même nombre.
+    const caption = TOUR_SCRIPTS.find(
+      (s) => s.id === 'ryugu-stone-by-stone'
+    )!.steps.flatMap((s) => (s.kind === 'caption' ? [s.text.fr] : []));
+    expect(caption.join(' ')).toContain('66 000 fois plus faible');
+  });
+
+  it('télescopes : la moyenne des distances dites par la visite rend 24 et 48 heures', () => {
+    const fr = read('telescope-orbits');
+    expect(fr('oneDay')).toBe('42 200');
+    expect(fr('twoDays')).toBe('67 100');
+    const captions = TOUR_SCRIPTS.find(
+      (s) => s.id === 'earth-observatories'
+    )!.steps.flatMap((s) => (s.kind === 'caption' ? [s.text.en] : []));
+    const mean = (name: string): number => {
+      const text = captions.find((c) => c.includes(name))!;
+      const km = [...text.matchAll(/\d{1,3},\d{3}|\d+,\d{3}/g)].map((m) =>
+        Number(m[0].replace(',', ''))
+      );
+      expect(km).toHaveLength(2);
+      return (km[0]! + km[1]!) / 2;
+    };
+    expect(Math.abs(mean('ISO') / 42_200 - 1)).toBeLessThan(0.01);
+    expect(Math.abs(mean('XMM') / 67_100 - 1)).toBeLessThan(0.01);
+  });
+
+  it('une masse absente fait échouer la fiche, un grand nombre prend ses milliers selon la langue', () => {
+    const noMass: FactReader = (body, fact) =>
+      body === 'ryugu' && fact === 'massKg' ? undefined : readFact(body, fact);
+    expect(() => evaluate('ryugu-weak-gravity', noMass)).toThrow(
+      /ryugu\.massKg n'est pas publié/
+    );
+    const values = evaluate('ryugu-weak-gravity');
+    expect(fillSlots('{weak}', values, 'en')).toBe('66,000');
+  });
+
+  it('chaque fiche nomme sa visite par son vrai titre, dans chaque langue', () => {
+    for (const id of [
+      'mercury-long-day',
+      'titan-methane-rain',
+      'comet-hits-jupiter',
+      'telescope-orbits',
+      'ryugu-weak-gravity',
+    ]) {
+      const { tour, parts } = activity(id);
+      const { title } = TOUR_SCRIPTS.find((s) => s.id === tour)!;
+      for (const locale of LOCALES)
+        expect(
+          parts.map((p) => p.teacher[locale]).join(' '),
+          `${id} ${locale}`
+        ).toContain(title[locale]);
+    }
   });
 });

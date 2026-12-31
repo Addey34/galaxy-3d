@@ -25,13 +25,27 @@ import {
   subsolarLatitudeDeg,
 } from './activityMeasures';
 import { formatDateText } from './dateText';
+import { G_SI } from '@/config/factSources';
+import { escapeSpeedMs } from './labGravityModel';
 import { KM_PER_AU } from './ScaleService';
 import type { MissionEventSelector } from './missionEvents';
 
-/** Lit un fait de la fiche d'un corps (degrés pour `axialTilt`, jours pour `orbitPeriodDays`, km pour `radiusKm`, UA pour `distanceAU`) ; `undefined` s'il n'est pas publié. */
+/** Les faits qu'une activité sait lire. */
+export type ActivityFact =
+  | 'axialTilt'
+  | 'orbitPeriodDays'
+  | 'radiusKm'
+  | 'distanceAU'
+  | 'massKg'
+  | 'rotationPeriod';
+
+/**
+ * Lit un fait de la fiche d'un corps (degrés pour `axialTilt`, jours pour `orbitPeriodDays`, km pour `radiusKm`, UA pour `distanceAU`, kg
+ * pour `massKg`, heures pour `rotationPeriod`) ; `undefined` s'il n'est pas publié.
+ */
 export type FactReader = (
   body: string,
-  fact: 'axialTilt' | 'orbitPeriodDays' | 'radiusKm' | 'distanceAU'
+  fact: ActivityFact
 ) => number | undefined;
 
 /** Lit l'intervalle (ms UTC) que décrit l'édition `edition` de l'imagerie d'un corps. */
@@ -53,6 +67,8 @@ export type EvaluatedValue =
   | { kind: 'percent'; value: number; decimals: number }
   /** Un rapport sans unité (deux périodes), écrit à la précision déclarée. */
   | { kind: 'ratio'; value: number; decimals: number }
+  /** Un grand nombre, écrit avec ses milliers séparés. */
+  | { kind: 'count'; value: number; decimals: number }
   | { kind: 'hours'; value: number }
   | { kind: 'date'; date: Date }
   /** Un mois et une année : la précision d'une mosaïque, qui décrit des mois de passages. */
@@ -153,6 +169,71 @@ function missionQuantity(
   }
 }
 
+const roundedTo = (value: number, step: number | undefined): number =>
+  step ? Math.round(value / step) * step : value;
+
+/** Ce qu'une activité tire de la masse et du rayon d'un corps. */
+function gravityQuantity(
+  value: Extract<ActivityValue, { kind: 'gravity' }>,
+  need: (body: string, fact: ActivityFact) => number
+): EvaluatedValue {
+  const { decimals } = value;
+  const massKg = need(value.body, 'massKg');
+  const radiusM = need(value.body, 'radiusKm') * 1000;
+  const gravity = (G_SI * massKg) / radiusM ** 2;
+  switch (value.quantity) {
+    case 'timesWeakerThanEarth': {
+      const earth =
+        (G_SI * need('earth', 'massKg')) /
+        (need('earth', 'radiusKm') * 1000) ** 2;
+      return {
+        kind: 'count',
+        value: roundedTo(earth / gravity, value.roundTo),
+        decimals,
+      };
+    }
+    case 'escapeSpeedMs':
+      return {
+        kind: 'count',
+        value: roundedTo(escapeSpeedMs(massKg, radiusM), value.roundTo),
+        decimals,
+      };
+    case 'fallSeconds':
+      return {
+        kind: 'count',
+        value: roundedTo(Math.sqrt(2 / gravity), value.roundTo),
+        decimals,
+      };
+  }
+}
+
+/** Le jour d'un corps, d'un midi à l'autre : il tourne sur lui-même pendant qu'il avance autour du Soleil. */
+function spinQuantity(
+  name: string,
+  value: Extract<ActivityValue, { kind: 'spin' }>,
+  need: (body: string, fact: ActivityFact) => number
+): EvaluatedValue {
+  const { decimals } = value;
+  const turnDays = need(value.body, 'rotationPeriod') / 24;
+  const yearDays = need(value.body, 'orbitPeriodDays');
+  const turns = yearDays / turnDays;
+  // Au-delà d'un tour par an, le Soleil fait un tour du ciel de moins que les étoiles ; à un tour par an, il ne bouge plus.
+  if (turns <= 1)
+    throw new Error(
+      `valeur « ${name} » : ${value.body} tourne moins d'une fois par année`
+    );
+  switch (value.quantity) {
+    case 'turnsPerYear':
+      return { kind: 'ratio', value: turns, decimals };
+    case 'solarDayYears':
+      return { kind: 'ratio', value: 1 / (turns - 1), decimals };
+    case 'solarDays':
+      return { kind: 'count', value: yearDays / (turns - 1), decimals };
+    case 'solarDayTime':
+      return { kind: 'hours', value: (yearDays / (turns - 1)) * 24 };
+  }
+}
+
 /**
  * Toutes les valeurs d'une fiche, évaluées et vérifiées. Lève sur un fait absent, une précision
  * non tenue ou un désaccord.
@@ -166,6 +247,16 @@ export function evaluateActivityValues(
   const out: Record<string, EvaluatedValue> = {};
   const span = years(record);
   const perYear: Record<string, { year: number; value: number }[]> = {};
+  const needFor =
+    (name: string) =>
+    (body: string, fact: ActivityFact): number => {
+      const read = readFact(body, fact);
+      if (read === undefined || read <= 0)
+        throw new Error(
+          `valeur « ${name} » : ${body}.${fact} n'est pas publié`
+        );
+      return read;
+    };
 
   for (const [name, value] of Object.entries(record.values)) {
     switch (value.kind) {
@@ -196,6 +287,25 @@ export function evaluateActivityValues(
         out[name] = {
           kind: 'ratio',
           value: (outer! / inner!) ** (value.power ?? 1),
+          decimals: value.decimals,
+        };
+        break;
+      }
+      case 'gravity':
+        out[name] = gravityQuantity(value, needFor(name));
+        break;
+      case 'spin':
+        out[name] = spinQuantity(name, value, needFor(name));
+        break;
+      case 'orbitRadius': {
+        const gm = G_SI * needFor(name)(value.body, 'massKg');
+        const seconds = value.periodHours * 3600;
+        out[name] = {
+          kind: 'count',
+          value: roundedTo(
+            Math.cbrt(gm * (seconds / (2 * Math.PI)) ** 2) / 1000,
+            value.roundTo
+          ),
           decimals: value.decimals,
         };
         break;
@@ -335,6 +445,15 @@ function formatActivityValue(value: EvaluatedValue, locale: Locale): string {
     case 'percent':
     case 'ratio':
       return fixed(value.decimals)(value.value).replace('.', DECIMAL[locale]);
+    case 'count': {
+      const [whole, rest] = fixed(value.decimals)(value.value).split('.');
+      // Quatre chiffres se lisent sans séparateur, comme partout dans les fiches.
+      const grouped =
+        whole!.length < 5
+          ? whole!
+          : whole!.replace(/\B(?=(\d{3})+$)/g, locale === 'en' ? ',' : ' ');
+      return rest ? `${grouped}${DECIMAL[locale]}${rest}` : grouped;
+    }
     case 'hours': {
       const total = Math.round(value.value * 60);
       // Moins d'une heure : « 43 min », jamais « 0 h 43 min ».

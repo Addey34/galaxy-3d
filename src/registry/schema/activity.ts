@@ -59,6 +59,19 @@ const MISSION_QUANTITIES = [
   'sunlight',
 ] as const;
 
+/** Ce qu'une activité sait tirer de la masse et du rayon d'un corps, puis de sa rotation et de son année. */
+const GRAVITY_QUANTITIES = [
+  'timesWeakerThanEarth',
+  'escapeSpeedMs',
+  'fallSeconds',
+] as const;
+const SPIN_QUANTITIES = [
+  'solarDays',
+  'solarDayYears',
+  'solarDayTime',
+  'turnsPerYear',
+] as const;
+
 const value = z.discriminatedUnion('kind', [
   z
     .object({
@@ -86,8 +99,8 @@ const value = z.discriminatedUnion('kind', [
       fact: z.enum(RATIO_FACTS),
       outer: kebab,
       inner: kebab,
-      /** Le rapport ÉLEVÉ à une puissance : 1,5 pour la troisième loi de Kepler, 3 pour un volume. */
-      power: z.union([z.literal(1.5), z.literal(3)]).optional(),
+      /** Le rapport ÉLEVÉ à une puissance : 1,5 pour la troisième loi de Kepler, 2 pour une surface ou une lumière, 3 pour un volume. */
+      power: z.union([z.literal(1.5), z.literal(2), z.literal(3)]).optional(),
       decimals,
     })
     .strict(),
@@ -116,6 +129,42 @@ const value = z.discriminatedUnion('kind', [
       kind: z.literal('lightTime'),
       body: kebab,
       trip: z.enum(['one-way', 'return']),
+    })
+    .strict(),
+  /**
+   * Ce que donnent la masse et le rayon d'un corps, lus dans sa fiche : combien de fois sa pesanteur est plus faible que celle de la
+   * Terre, la vitesse qui suffit pour en partir (m/s), le temps d'une chute d'un mètre (s). Corps supposé rond et immobile.
+   */
+  z
+    .object({
+      kind: z.literal('gravity'),
+      body: kebab,
+      quantity: z.enum(GRAVITY_QUANTITIES),
+      /** Arrondi au multiple de ce nombre : 1000 pour « environ 66 000 fois ». */
+      roundTo: z.number().int().positive().optional(),
+      decimals,
+    })
+    .strict(),
+  /**
+   * Ce que donnent la rotation et l'année d'un corps qui tourne dans le sens de sa course : le temps d'un midi à l'autre, en jours
+   * terrestres, en années du corps ou en heures, et le nombre de tours sur lui-même par année.
+   */
+  z
+    .object({
+      kind: z.literal('spin'),
+      body: kebab,
+      quantity: z.enum(SPIN_QUANTITIES),
+      decimals,
+    })
+    .strict(),
+  /** La distance moyenne au centre de `body` (km) d'un satellite qui en fait le tour en `periodHours` : la troisième loi de Kepler. */
+  z
+    .object({
+      kind: z.literal('orbitRadius'),
+      body: kebab,
+      periodHours: z.number().positive(),
+      roundTo: z.number().int().positive().optional(),
+      decimals,
     })
     .strict(),
   /**

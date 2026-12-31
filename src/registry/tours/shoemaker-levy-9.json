@@ -1,0 +1,140 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "shoemaker-levy-9",
+  "title": {
+    "en": "The comet that fell on Jupiter",
+    "fr": "La comète qui est tombée sur Jupiter",
+    "es": "El cometa que cayó en Júpiter",
+    "pt-BR": "O cometa que caiu em Júpiter"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1993-03-24T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "shoemaker-levy-9",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 March 1993. Carolyn and Eugene Shoemaker and David Levy find a strange comet: a bar instead of a dot. It is a string of about twenty pieces. In July 1992 it had passed so close to Jupiter that the planet’s gravity pulled it apart. Galaxy shows one of these pieces, known as fragment G.",
+        "fr": "24 mars 1993. Carolyn et Eugene Shoemaker et David Levy trouvent une comète étrange : une barre au lieu d’un point. C’est un chapelet d’une vingtaine de morceaux. En juillet 1992, elle était passée si près de Jupiter que la gravité de la planète l’avait déchirée. Galaxy montre l’un de ces morceaux, le fragment G.",
+        "es": "24 de marzo de 1993. Carolyn y Eugene Shoemaker y David Levy encuentran un cometa extraño: una barra en vez de un punto. Es una hilera de unos veinte trozos. En julio de 1992 había pasado tan cerca de Júpiter que la gravedad del planeta lo rompió. Galaxy muestra uno de esos trozos, el fragmento G.",
+        "pt-BR": "24 de março de 1993. Carolyn e Eugene Shoemaker e David Levy encontram um cometa estranho: uma barra em vez de um ponto. É uma fileira de cerca de vinte pedaços. Em julho de 1992, ele tinha passado tão perto de Júpiter que a gravidade do planeta o rasgou. O Galaxy mostra um desses pedaços, o fragmento G."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1993-07-13T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "shoemaker-levy-9",
+      "distanceRadii": 20
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "13 July 1993. This comet does not go around the Sun: it goes around Jupiter. That day it is as far from it as it will ever be, 49.4 million km away. You are looking at Jupiter from its side. Astronomers have done the sums: the pieces are falling back, and they will not miss.",
+        "fr": "13 juillet 1993. Cette comète ne tourne pas autour du Soleil : elle tourne autour de Jupiter. Ce jour-là, elle en est aussi loin qu’elle le sera jamais, à 49,4 millions de km. Vous regardez Jupiter depuis son côté. Les astronomes ont fait le calcul : les morceaux retombent, et ils ne vont pas la manquer.",
+        "es": "13 de julio de 1993. Este cometa no gira alrededor del Sol: gira alrededor de Júpiter. Ese día está tan lejos de él como lo estará nunca, a 49,4 millones de km. Miras Júpiter desde su lado. Los astrónomos han hecho el cálculo: los trozos vuelven a caer, y no van a fallar.",
+        "pt-BR": "13 de julho de 1993. Este cometa não gira em torno do Sol: gira em torno de Júpiter. Nesse dia, está tão longe dele quanto jamais estará, a 49,4 milhões de km. Você olha Júpiter do lado dele. Os astrônomos fizeram as contas: os pedaços estão caindo de volta, e não vão errar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1994-07-16T20:11:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "16 July 1994, 20:11 UTC. The first piece hits. For the first time, people watch two bodies of the Solar System collide. Seen from the Earth, as here, the spot is just behind the edge of the planet. But Jupiter turns fast: 11 minutes later, the wound comes into view. The Hubble telescope is waiting for it.",
+        "fr": "16 juillet 1994, 20:11 UTC. Le premier morceau frappe. Pour la première fois, on regarde deux corps du Système solaire se percuter. Vu de la Terre, comme ici, l’endroit est juste derrière le bord de la planète. Mais Jupiter tourne vite : 11 minutes plus tard, la blessure apparaît. Le télescope Hubble l’attend.",
+        "es": "16 de julio de 1994, 20:11 UTC. Cae el primer trozo. Por primera vez se ve chocar a dos cuerpos del Sistema Solar. Visto desde la Tierra, como aquí, el lugar está justo detrás del borde del planeta. Pero Júpiter gira deprisa: 11 minutos después, la herida aparece. El telescopio Hubble la espera.",
+        "pt-BR": "16 de julho de 1994, 20:11 UTC. O primeiro pedaço atinge o planeta. Pela primeira vez, assiste-se à colisão de dois corpos do Sistema Solar. Visto da Terra, como aqui, o lugar fica logo atrás da borda do planeta. Mas Júpiter gira rápido: 11 minutos depois, a ferida aparece. O telescópio Hubble a espera."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1994-07-18T06:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "galileo",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "18 July 1994, 06:00 UTC. One witness has a better seat: the Galileo spacecraft, on its way to Jupiter and still 240 million km away. This is the planet from its side. It sees the night face where the pieces fall, and records the flashes directly.",
+        "fr": "18 juillet 1994, 06:00 UTC. Un témoin est mieux placé : la sonde Galileo, en route vers Jupiter, encore à 240 millions de km. Voici la planète vue de son côté. Elle voit la face de nuit où tombent les morceaux, et enregistre directement les éclairs.",
+        "es": "18 de julio de 1994, 06:00 UTC. Un testigo tiene mejor sitio: la sonda Galileo, de camino a Júpiter y todavía a 240 millones de km. Este es el planeta visto desde su lado. Ve la cara nocturna donde caen los trozos y registra directamente los destellos.",
+        "pt-BR": "18 de julho de 1994, 06:00 UTC. Uma testemunha está mais bem colocada: a sonda Galileo, a caminho de Júpiter, ainda a 240 milhões de km. Este é o planeta visto do lado dela. Ela vê a face noturna onde caem os pedaços e registra diretamente os clarões."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "shoemaker-levy-9",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same moment, beside fragment G. It is 185,800 km from the centre of Jupiter, half the distance from the Earth to the Moon, and has less than an hour left. It is at most 2 km wide, and will hit the clouds at 60 km/s: fast enough to cross France in 16 seconds.",
+        "fr": "Le même instant, à côté du fragment G. Il est à 185 800 km du centre de Jupiter, la moitié de la distance de la Terre à la Lune, et il lui reste moins d’une heure. Il mesure 2 km au plus, et frappera les nuages à 60 km/s : de quoi traverser la France en 16 secondes.",
+        "es": "El mismo instante, junto al fragmento G. Está a 185 800 km del centro de Júpiter, la mitad de la distancia de la Tierra a la Luna, y le queda menos de una hora. Mide 2 km como mucho y chocará con las nubes a 60 km/s: como para cruzar Francia en 16 segundos.",
+        "pt-BR": "O mesmo instante, ao lado do fragmento G. Ele está a 185 800 km do centro de Júpiter, metade da distância da Terra à Lua, e lhe resta menos de uma hora. Mede no máximo 2 km e atingirá as nuvens a 60 km/s: o bastante para atravessar a França em 16 segundos."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Each hit threw up a plume thousands of kilometres high and left a dark stain. The one from fragment G was wider than the Earth. The stains lasted for weeks, then the winds of Jupiter wiped them out. Since then, observatories have kept watch for the asteroids and comets that could threaten us.",
+        "fr": "Chaque choc a soulevé un panache haut de milliers de kilomètres et laissé une tache sombre. Celle du fragment G était plus large que la Terre. Les taches ont duré des semaines, puis les vents de Jupiter les ont effacées. Depuis, des observatoires guettent les astéroïdes et les comètes qui pourraient nous menacer.",
+        "es": "Cada choque levantó un penacho de miles de kilómetros de altura y dejó una mancha oscura. La del fragmento G era más ancha que la Tierra. Las manchas duraron semanas; luego los vientos de Júpiter las borraron. Desde entonces, los observatorios vigilan los asteroides y cometas que podrían amenazarnos.",
+        "pt-BR": "Cada choque levantou uma pluma de milhares de quilômetros de altura e deixou uma mancha escura. A do fragmento G era mais larga que a Terra. As manchas duraram semanas; depois, os ventos de Júpiter as apagaram. Desde então, observatórios vigiam os asteroides e cometas que poderiam nos ameaçar."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the distances come from JPL Horizons, which follows fragment G down to its impact. Galaxy draws a plain ball at the largest published size, and neither the other pieces, nor the plumes, nor the stains. The time of the first hit is the one at which it was seen from the Earth: its light had travelled for about 43 minutes.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances viennent de JPL Horizons, qui suit le fragment G jusqu’à son impact. Galaxy dessine une boule unie, à la plus grande taille publiée, mais ni les autres morceaux, ni les panaches, ni les taches. L’heure du premier choc est celle où on l’a vu de la Terre : sa lumière avait voyagé environ 43 minutes.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias vienen de JPL Horizons, que sigue el fragmento G hasta su impacto. Galaxy dibuja una bola lisa del mayor tamaño publicado, pero ni los demás trozos, ni los penachos, ni las manchas. La hora del primer choque es aquella en que se vio desde la Tierra: su luz había viajado unos 43 minutos.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias vêm do JPL Horizons, que acompanha o fragmento G até o impacto. O Galaxy desenha uma bola lisa, do maior tamanho publicado, mas não os outros pedaços, nem as plumas, nem as manchas. A hora do primeiro choque é aquela em que ele foi visto da Terra: sua luz tinha viajado cerca de 43 minutos."
+      }
+    }
+  ]
+}
