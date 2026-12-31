@@ -26,7 +26,7 @@ export default defineConfig({
   fullyParallel: false,
   /**
    * DEUX WORKERS (GAL-CI-STABILITY-001E). `fullyParallel: false` garde chaque fichier joué en série
-   * par un seul worker, et chaque test garde son contexte de navigateur (aucun stockage ni service
+   * par un seul worker (sauf `built-pages`, qui se déclare parallèle depuis le 2026-12-31), et chaque test garde son contexte de navigateur (aucun stockage ni service
    * worker partagé) : seuls des FICHIERS différents se recouvrent. Les six fichiers ne partagent
    * que le serveur `vite preview`, en lecture seule ; aucun n'écrit sur le disque.
    *

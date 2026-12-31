@@ -20,6 +20,7 @@
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { statSync } from 'node:fs';
+import { Agent, request } from 'node:https';
 import { join, relative, sep } from 'node:path';
 
 const clean = (v) => (v ?? '').trim().replace(/\/+$/, '');
@@ -114,6 +115,34 @@ export function compareFiles(local, remote) {
 }
 
 /**
+ * Une requête HEAD sur une connexion GARDÉE. `fetch` ferme la sienne après chaque HEAD : neuf mille poignées de main, 340 s sur une
+ * machine de GitHub loin de l'origine, assez pour que la limite du job coupe une répétition verte (2026-12-31).
+ */
+const agent = new Agent({ keepAlive: true, maxSockets: CONCURRENCY });
+const head = (url) =>
+  new Promise((done, fail) => {
+    const asked = request(
+      url,
+      {
+        method: 'HEAD',
+        agent,
+        timeout: 30_000,
+        headers: { 'Accept-Encoding': 'identity' },
+      },
+      (response) => {
+        response.resume();
+        done({
+          status: response.statusCode,
+          length: response.headers['content-length'],
+        });
+      }
+    );
+    asked.on('timeout', () => asked.destroy(new Error('sans réponse en 30 s')));
+    asked.on('error', fail);
+    asked.end();
+  });
+
+/**
  * La taille annoncée d'un fichier : un nombre, `undefined` si l'en-tête manque, `null` pour un
  * 404. Une connexion qui expire est REPRISE (mesuré le 2026-10-24 : une requête sur ~480 expirait
  * sans raison depuis un poste Windows), puis l'erreur est rendue, jamais avalée.
@@ -122,14 +151,10 @@ async function remoteSize(path, attempts = 4) {
   let last;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      const response = await fetch(`${originOf(path)}/${path}`, {
-        method: 'HEAD',
-        headers: { 'Accept-Encoding': 'identity' },
-      });
-      if (response.status === 404) return null;
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const length = response.headers.get('content-length');
-      return length === null ? undefined : Number(length);
+      const { status, length } = await head(`${originOf(path)}/${path}`);
+      if (status === 404) return null;
+      if (status !== 200) throw new Error(`HTTP ${status}`);
+      return length === undefined ? undefined : Number(length);
     } catch (error) {
       last = error;
       await new Promise((done) => setTimeout(done, 400 * attempt));
@@ -183,6 +208,7 @@ async function main() {
       }
     })
   );
+  agent.destroy();
   if (unreadable > 0) {
     console.error(
       `${unreadable} requêtes sans réponse : origine ${ORIGIN} ou ${STATIC} injoignable ?`
