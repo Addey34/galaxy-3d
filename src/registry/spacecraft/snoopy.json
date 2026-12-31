@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "snoopy",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Snoopy (Apollo 10)",
+    "fr": "Snoopy (Apollo 10)",
+    "es": "Snoopy (Apollo 10)",
+    "pt-BR": "Snoopy (Apollo 10)"
+  },
+  "description": {
+    "en": "The lunar module of Apollo 10, the rehearsal for the first landing. On 22 May 1969 Thomas Stafford and Eugene Cernan flew it to about 14 km above the Moon and came back. Its upper stage was then sent around the Sun, where it still is, untracked. The path shown is a reconstruction of its first five days alone.",
+    "fr": "Le module lunaire d’Apollo 10, la répétition du premier alunissage. Le 22 mai 1969, Thomas Stafford et Eugene Cernan l’ont mené à environ 14 km de la Lune, puis sont revenus. Son étage supérieur a ensuite été envoyé autour du Soleil, où il se trouve toujours, sans suivi. La route montrée est une reconstitution de ses cinq premiers jours seul.",
+    "es": "El módulo lunar del Apolo 10, el ensayo del primer alunizaje. El 22 de mayo de 1969 Thomas Stafford y Eugene Cernan lo llevaron a unos 14 km de la Luna y regresaron. Su etapa superior fue enviada después alrededor del Sol, donde sigue, sin seguimiento. La ruta mostrada es una reconstrucción de sus cinco primeros días en solitario.",
+    "pt-BR": "O módulo lunar da Apollo 10, o ensaio do primeiro pouso na Lua. Em 22 de maio de 1969, Thomas Stafford e Eugene Cernan o levaram a cerca de 14 km da Lua e voltaram. Seu estágio superior foi depois enviado para a órbita do Sol, onde continua, sem rastreamento. A rota mostrada é uma reconstituição de seus cinco primeiros dias sozinho."
+  },
+  "launchDate": "1969-05-18",
+  "color": "0xfff3c2",
+  "identifiers": {
+    "naif": -399101
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1969-043A"
+    },
+    "launchVehicle": {
+      "value": "Saturn 5",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1969-043A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1969-043A"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The NSSDCA page gives 13,941 kg for the whole lunar module with its propellant. The stage followed here had left its lower half and most of its propellant behind, and its mass is not given.",
+        "fr": "La page du NSSDCA donne 13 941 kg pour le module lunaire entier avec ses ergols. L’étage suivi ici avait laissé sa moitié basse et brûlé ses ergols : sa masse n’est pas donnée.",
+        "es": "La página del NSSDCA da 13.941 kg para el módulo lunar entero con su propulsante. La etapa seguida aquí había dejado su mitad inferior y gastado su propulsante: su masa no se indica.",
+        "pt-BR": "A página do NSSDCA dá 13.941 kg para o módulo lunar inteiro com seu propelente. O estágio seguido aqui havia deixado sua metade inferior e gastado seu propelente: sua massa não é informada."
+      }
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1969-05-23T09:00:00Z",
+          "1969-05-28T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

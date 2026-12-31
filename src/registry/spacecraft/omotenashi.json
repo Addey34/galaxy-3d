@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "omotenashi",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "OMOTENASHI",
+    "fr": "OMOTENASHI",
+    "es": "OMOTENASHI",
+    "pt-BR": "OMOTENASHI"
+  },
+  "description": {
+    "en": "A Japanese probe the size of a shoebox, launched with Artemis I in November 2022. It was to drop a 700 g module on the Moon with a small rocket motor and an airbag. Its solar panels did not face the Sun, and Japan’s space agency gave up the landing on 22 November.",
+    "fr": "Une sonde japonaise de la taille d’une boîte à chaussures, partie avec Artemis I en novembre 2022. Elle devait poser sur la Lune un module de 700 g, avec un petit moteur-fusée et un coussin gonflable. Ses panneaux solaires ne regardaient pas le Soleil, et l’agence spatiale japonaise a renoncé à l’alunissage le 22 novembre.",
+    "es": "Una sonda japonesa del tamaño de una caja de zapatos, lanzada con Artemis I en noviembre de 2022. Debía posar en la Luna un módulo de 700 g con un pequeño motor cohete y un airbag. Sus paneles solares no miraban al Sol, y la agencia espacial japonesa renunció al alunizaje el 22 de noviembre.",
+    "pt-BR": "Uma sonda japonesa do tamanho de uma caixa de sapatos, lançada com a Artemis I em novembro de 2022. Deveria pousar na Lua um módulo de 700 g com um pequeno motor de foguete e um airbag. Seus painéis solares não estavam voltados para o Sol, e a agência espacial japonesa desistiu do pouso em 22 de novembro."
+  },
+  "launchDate": "2022-11-16",
+  "color": "0xff8fb8",
+  "identifiers": {
+    "naif": -75
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2022-156A"
+    },
+    "launchVehicle": {
+      "value": "SLS Block 1 Crew",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2022-156A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2022-156A"
+    },
+    "massKg": {
+      "value": 14,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -75: \"Total mass : 14 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2022-11-17T00:00:00Z",
+          "2023-03-31T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

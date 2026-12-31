@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "integral",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "INTEGRAL",
+    "fr": "INTEGRAL",
+    "es": "INTEGRAL",
+    "pt-BR": "INTEGRAL"
+  },
+  "description": {
+    "en": "ESA’s gamma-ray observatory, launched in October 2002 on an elongated orbit around the Earth. It studied black holes, neutron stars and bursts of gamma rays until the end of its observations on 28 February 2025. ESA expects it to re-enter the atmosphere in early 2029. Its path is shown from October 2002 to January 2005, the period JPL’s navigators tracked: later positions, taken from public elements, jump at times.",
+    "fr": "L’observatoire des rayons gamma de l’ESA, lancé en octobre 2002 sur une orbite allongée autour de la Terre. Il a étudié trous noirs, étoiles à neutrons et sursauts gamma jusqu’à la fin de ses observations, le 28 février 2025. L’ESA attend sa rentrée dans l’atmosphère début 2029. Sa route est montrée d’octobre 2002 à janvier 2005, la période suivie par les navigateurs du JPL : les positions suivantes, tirées d’éléments publics, sautent par moments.",
+    "es": "El observatorio de rayos gamma de la ESA, lanzado en octubre de 2002 a una órbita alargada alrededor de la Tierra. Estudió agujeros negros, estrellas de neutrones y estallidos de rayos gamma hasta el final de sus observaciones, el 28 de febrero de 2025. La ESA espera su reentrada en la atmósfera a principios de 2029. Su ruta se muestra de octubre de 2002 a enero de 2005, el periodo seguido por los navegantes del JPL: las posiciones posteriores, tomadas de elementos públicos, saltan a veces.",
+    "pt-BR": "O observatório de raios gama da ESA, lançado em outubro de 2002 em uma órbita alongada ao redor da Terra. Estudou buracos negros, estrelas de nêutrons e explosões de raios gama até o fim de suas observações, em 28 de fevereiro de 2025. A ESA espera sua reentrada na atmosfera no início de 2029. Sua rota é mostrada de outubro de 2002 a janeiro de 2005, o período acompanhado pelos navegadores do JPL: as posições seguintes, tiradas de elementos públicos, saltam às vezes."
+  },
+  "launchDate": "2002-10-17",
+  "color": "0xffb3e6",
+  "identifiers": {
+    "naif": -198
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -198: \"Deployment (Proton) = Oct 17, 2002\""
+    },
+    "launchVehicle": {
+      "value": "Proton",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -198: \"Deployment (Proton)\""
+    },
+    "launchSite": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Horizons notice, the source read for this spacecraft, does not name its launch site.",
+        "fr": "La notice de JPL Horizons, la source lue pour cet engin, ne nomme pas son site de lancement.",
+        "es": "La nota de JPL Horizons, la fuente leída para esta nave, no nombra su lugar de lanzamiento.",
+        "pt-BR": "A nota do JPL Horizons, a fonte lida para esta nave, não informa seu local de lançamento."
+      }
+    },
+    "massKg": {
+      "value": 4000,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -198: \"Launch Mass: 4 tonnes\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2002-10-18T00:00:00Z",
+      "to": "2005-01-31T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2002-10-18T00:00:00Z",
+          "2005-01-31T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

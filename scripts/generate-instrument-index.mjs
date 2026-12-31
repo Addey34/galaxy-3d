@@ -411,6 +411,21 @@ for (const id of order) {
     });
   }
 
+  // Des instruments CITÉS par le porteur et absents du registre (Chandrayaan-1, trois instruments européens, 2026-12-31) :
+  // la déclaration ne vaut que tant qu'ils y manquent, et que le porteur les cite.
+  const unregistered = new Set(entry.unregisteredInstruments?.lids ?? []);
+  for (const lid of unregistered) {
+    const found = await product(lid, 'Instrument').catch((error) => {
+      if (/^(HTTP 404 |absent du cache)/.test(error.message)) return null;
+      throw error;
+    });
+    if (found || !instrumentLids.delete(lid))
+      throw new Error(
+        `${id} déclare ${lid} absent du registre : ${found ? 'il y est maintenant' : 'le porteur ne le cite plus'}. Retirer la déclaration.`
+      );
+    asymmetries.push(`${id} : ${lid} cité par le porteur, absent du registre`);
+  }
+
   const instrumentList = [];
   for (const lid of [...instrumentLids].sort()) {
     const props = await product(lid, 'Instrument');

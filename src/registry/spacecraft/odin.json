@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "odin",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Odin",
+    "fr": "Odin",
+    "es": "Odin",
+    "pt-BR": "Odin"
+  },
+  "description": {
+    "en": "A probe built in ten months for AstroForge, an American company that wants to mine asteroids. It was to photograph asteroid 2022 OB5. After a few short bursts of data following its launch in February 2025, it went silent. The path shown is the one planned at launch, never checked by tracking.",
+    "fr": "Une sonde construite en dix mois pour AstroForge, une société américaine qui veut exploiter les astéroïdes. Elle devait photographier l’astéroïde 2022 OB5. Après quelques brefs signaux suivant son lancement, en février 2025, elle s’est tue. La route montrée est celle prévue au départ, jamais vérifiée par un suivi.",
+    "es": "Una sonda construida en diez meses para AstroForge, una empresa estadounidense que quiere explotar los asteroides. Debía fotografiar el asteroide 2022 OB5. Tras unas breves señales después de su lanzamiento, en febrero de 2025, quedó en silencio. La ruta mostrada es la prevista al partir, nunca comprobada por seguimiento.",
+    "pt-BR": "Uma sonda construída em dez meses para a AstroForge, uma empresa americana que quer explorar os asteroides. Deveria fotografar o asteroide 2022 OB5. Após alguns sinais breves depois do lançamento, em fevereiro de 2025, ficou em silêncio. A rota mostrada é a prevista na partida, nunca verificada por rastreamento."
+  },
+  "launchDate": "2025-02-27",
+  "color": "0xd4c4ff",
+  "identifiers": {
+    "naif": -10001001
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -10001001: \"launched 2025-Feb-27 00:16:32 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Falcon 9",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -10001001: \"on a SpaceX Falcon 9\""
+    },
+    "launchSite": {
+      "value": "Kennedy Space Center",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -10001001: \"from Launch Complex 39A, Kennedy Space Center\""
+    },
+    "massKg": {
+      "value": 120,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -10001001: \"Mass: 120 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2025-02-28T00:00:00Z",
+          "2026-03-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

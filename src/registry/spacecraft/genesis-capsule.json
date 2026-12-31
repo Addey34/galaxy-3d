@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "genesis-capsule",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Genesis capsule",
+    "fr": "Capsule de Genesis",
+    "es": "Cápsula de Genesis",
+    "pt-BR": "Cápsula da Genesis"
+  },
+  "description": {
+    "en": "It brought back grains of the solar wind gathered by Genesis over 884 days. Released on 8 September 2004, it hit the Utah desert at 311 km/h because its parachute never opened. It broke open, but the samples could still be used. Its path is shown until a few minutes before the atmosphere.",
+    "fr": "Elle rapportait des grains de vent solaire récoltés par Genesis pendant 884 jours. Lâchée le 8 septembre 2004, elle a percuté le désert de l’Utah à 311 km/h, car son parachute ne s’est pas ouvert. Elle s’est brisée, mais les échantillons ont pu servir. Sa route est montrée jusqu’à quelques minutes de l’atmosphère.",
+    "es": "Traía granos de viento solar recogidos por Genesis durante 884 días. Liberada el 8 de septiembre de 2004, chocó con el desierto de Utah a 311 km/h porque su paracaídas no se abrió. Se rompió, pero las muestras pudieron utilizarse. Su ruta se muestra hasta unos minutos antes de la atmósfera.",
+    "pt-BR": "Trazia grãos do vento solar coletados pela Genesis durante 884 dias. Solta em 8 de setembro de 2004, atingiu o deserto de Utah a 311 km/h porque seu paraquedas não se abriu. Ela se partiu, mas as amostras puderam ser usadas. Sua rota é mostrada até poucos minutos antes da atmosfera."
+  },
+  "launchDate": "2001-08-08",
+  "color": "0xffe6a8",
+  "identifiers": {
+    "naif": -47900
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-034D"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7326",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-034D"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-034D"
+    },
+    "massKg": {
+      "value": 225,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2001-034D"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2004-08-09T15:40:00Z",
+      "to": "2004-09-08T15:40:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2004-08-09T15:40:00Z",
+          "2004-09-08T15:40:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "capsules-come-home",
+  "title": {
+    "en": "Three capsules come home",
+    "fr": "Trois capsules rentrent sur Terre",
+    "es": "Tres cápsulas vuelven a la Tierra",
+    "pt-BR": "Três cápsulas voltam à Terra"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2004-09-08T11:54:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "genesis-capsule",
+      "distanceRadii": 10
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "8 September 2004, 11:54 UTC. For 884 days Genesis let the solar wind settle on plates of silicon, gold and sapphire. It has just released the capsule that holds them, 65,658 km from the centre of the Earth. We look from the capsule’s side: almost all of the Earth it faces is in the night. Four hours to go.",
+        "fr": "8 septembre 2004, 11:54 UTC. Pendant 884 jours, Genesis a laissé le vent solaire se déposer sur des plaques de silicium, d’or et de saphir. Elle vient de lâcher la capsule qui les contient, à 65 658 km du centre de la Terre. Nous regardons depuis la capsule : la Terre qu’elle voit est presque toute dans la nuit. Il reste quatre heures.",
+        "es": "8 de septiembre de 2004, 11:54 UTC. Durante 884 días, Genesis dejó que el viento solar se depositara en placas de silicio, oro y zafiro. Acaba de soltar la cápsula que las contiene, a 65 658 km del centro de la Tierra. Miramos desde la cápsula: casi toda la Tierra que ve está de noche. Quedan cuatro horas.",
+        "pt-BR": "8 de setembro de 2004, 11:54 UTC. Durante 884 dias, a Genesis deixou o vento solar se depositar em placas de silício, ouro e safira. Ela acaba de soltar a cápsula que as contém, a 65.658 km do centro da Terra. Olhamos a partir da cápsula: quase toda a Terra que ela vê está na noite. Faltam quatro horas."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2004-09-08T15:38:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "genesis-capsule",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15:38 UTC. The capsule is falling at 8.84 km/s, 10,118 km from the centre of the Earth. In less than fifteen minutes it will meet the air. Helicopters are waiting to catch its parachute in flight, but it will never open: the capsule will hit the Utah desert at 311 km/h and break. The plates are in pieces, and scientists will still read most of what they came for.",
+        "fr": "15:38 UTC. La capsule tombe à 8,84 km/s, à 10 118 km du centre de la Terre. Dans moins de quinze minutes, elle rencontrera l’air. Des hélicoptères attendent d’attraper son parachute en vol, mais il ne s’ouvrira pas : elle percutera le désert de l’Utah à 311 km/h et se brisera. Les plaques sont en morceaux, et les scientifiques y liront quand même l’essentiel de ce qu’ils cherchaient.",
+        "es": "15:38 UTC. La cápsula cae a 8,84 km/s, a 10 118 km del centro de la Tierra. En menos de quince minutos encontrará el aire. Unos helicópteros esperan para atrapar su paracaídas en vuelo, pero no se abrirá: chocará con el desierto de Utah a 311 km/h y se romperá. Las placas quedan hechas pedazos, y aun así los científicos leerán en ellas lo esencial de lo que buscaban.",
+        "pt-BR": "15:38 UTC. A cápsula cai a 8,84 km/s, a 10.118 km do centro da Terra. Em menos de quinze minutos encontrará o ar. Helicópteros esperam para apanhar seu paraquedas em voo, mas ele não se abrirá: ela atingirá o deserto de Utah a 311 km/h e se partirá. As placas ficam em pedaços, e mesmo assim os cientistas lerão nelas o essencial do que buscavam."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2006-01-15T05:58:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "stardust-capsule",
+      "distanceRadii": 17
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 January 2006, 05:58 UTC. Another capsule, another cargo: dust from comet Wild 2, caught by Stardust two years earlier. It was let go a minute ago, 110,231 km from the centre of the Earth, at 6.96 km/s. From here to the ground, nothing steers it any more: it will only fall.",
+        "fr": "15 janvier 2006, 05:58 UTC. Une autre capsule, un autre chargement : des poussières de la comète Wild 2, attrapées par Stardust deux ans plus tôt. Elle a été lâchée il y a une minute, à 110 231 km du centre de la Terre, à 6,96 km/s. D’ici au sol, plus rien ne la pilote : elle ne fait que tomber.",
+        "es": "15 de enero de 2006, 05:58 UTC. Otra cápsula, otra carga: polvo del cometa Wild 2, atrapado por Stardust dos años antes. La soltaron hace un minuto, a 110 231 km del centro de la Tierra, a 6,96 km/s. De aquí al suelo ya nada la dirige: solo cae.",
+        "pt-BR": "15 de janeiro de 2006, 05:58 UTC. Outra cápsula, outra carga: poeira do cometa Wild 2, apanhada pela Stardust dois anos antes. Ela foi solta há um minuto, a 110.231 km do centro da Terra, a 6,96 km/s. Daqui até o solo, nada mais a dirige: ela apenas cai."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2006-01-15T09:48:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "stardust-capsule",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "09:48 UTC. The Earth has pulled on it for four hours: 11.39 km/s now, 9,018 km from the centre of the Earth, on the night side. In nine minutes it will draw a streak of fire over the American West. This time the parachute opens, and the first dust ever brought back from a comet lands in Utah.",
+        "fr": "09:48 UTC. La Terre l’a attirée pendant quatre heures : 11,39 km/s maintenant, à 9 018 km du centre de la Terre, du côté de la nuit. Dans neuf minutes, elle tracera une traînée de feu au-dessus de l’Ouest américain. Cette fois le parachute s’ouvre, et les premières poussières jamais rapportées d’une comète se posent dans l’Utah.",
+        "es": "09:48 UTC. La Tierra la ha atraído durante cuatro horas: 11,39 km/s ahora, a 9 018 km del centro de la Tierra, en el lado nocturno. En nueve minutos trazará una estela de fuego sobre el Oeste estadounidense. Esta vez el paracaídas se abre, y el primer polvo jamás traído de un cometa se posa en Utah.",
+        "pt-BR": "09:48 UTC. A Terra a atraiu durante quatro horas: 11,39 km/s agora, a 9.018 km do centro da Terra, do lado da noite. Em nove minutos ela traçará um rastro de fogo sobre o Oeste americano. Desta vez o paraquedas se abre, e a primeira poeira já trazida de um cometa pousa em Utah."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2023-09-24T14:28:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "osiris-rex-capsule",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 September 2023, 14:28 UTC. Same desert, same way in: the capsule of OSIRIS-REx is 11,218 km from the centre of the Earth, at 10.48 km/s. It carries pebbles and dust from the asteroid Bennu. The probe itself does not stop: it brushes past the Earth and sets off for another asteroid, Apophis. The capsule touches down at 14:52 UTC.",
+        "fr": "24 septembre 2023, 14:28 UTC. Même désert, même chemin : la capsule d’OSIRIS-REx est à 11 218 km du centre de la Terre, à 10,48 km/s. Elle porte des cailloux et des poussières de l’astéroïde Bennu. La sonde, elle, ne s’arrête pas : elle frôle la Terre et repart vers un autre astéroïde, Apophis. La capsule se pose à 14:52 UTC.",
+        "es": "24 de septiembre de 2023, 14:28 UTC. El mismo desierto, el mismo camino: la cápsula de OSIRIS-REx está a 11 218 km del centro de la Tierra, a 10,48 km/s. Lleva piedras y polvo del asteroide Bennu. La sonda no se detiene: roza la Tierra y parte hacia otro asteroide, Apofis. La cápsula se posa a las 14:52 UTC.",
+        "pt-BR": "24 de setembro de 2023, 14:28 UTC. O mesmo deserto, o mesmo caminho: a cápsula da OSIRIS-REx está a 11.218 km do centro da Terra, a 10,48 km/s. Ela traz pedras e poeira do asteroide Bennu. A sonda não para: passa rente à Terra e parte rumo a outro asteroide, Apófis. A cápsula pousa às 14:52 UTC."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the distances and speeds come from the paths JPL Horizons gives for each capsule, up to about ten minutes before the air. The fall through the air is told, not shown. We look from the direction of each capsule, but from farther or closer than it was. Galaxy has no 3D model of them, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances et les vitesses viennent des routes que JPL Horizons donne pour chaque capsule, jusqu’à une dizaine de minutes avant l’air. La chute dans l’air est racontée, pas montrée. Nous regardons depuis la direction de chaque capsule, mais de plus loin ou de plus près qu’elle. Galaxy n’en a pas de modèle 3D : aucune n’est donc dessinée.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias y las velocidades proceden de las rutas que JPL Horizons da para cada cápsula, hasta unos diez minutos antes del aire. La caída por el aire se cuenta, no se muestra. Miramos desde la dirección de cada cápsula, pero desde más lejos o más cerca que ella. Galaxy no tiene un modelo 3D de ellas: por eso ninguna aparece dibujada.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias e as velocidades vêm das rotas que o JPL Horizons dá para cada cápsula, até cerca de dez minutos antes do ar. A queda pelo ar é contada, não mostrada. Olhamos a partir da direção de cada cápsula, mas de mais longe ou de mais perto que ela. A Galaxy não tem modelo 3D delas: por isso nenhuma é desenhada."
+      }
+    }
+  ]
+}

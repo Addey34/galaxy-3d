@@ -6,6 +6,7 @@
   "api": "https://pds.nasa.gov/api/search/1/classes/context?q=pds:Instrument_Host.pds:type eq \"Spacecraft\"",
   "federates": [
    "urn:esa:psa",
+   "urn:isro:isda",
    "urn:jaxa:darts",
    "urn:kari:kpds",
    "urn:nasa:pds"
@@ -338,6 +339,36 @@
    "investigations": 2,
    "instruments": 3,
    "bytes": 1097
+  },
+  "ice-spacecraft": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 7,
+   "bytes": 1691
+  },
+  "contour": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 5,
+   "bytes": 1142
+  },
+  "chandrayaan-1": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 5,
+   "bytes": 1084
+  },
+  "nea-scout": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 1,
+   "bytes": 465
+  },
+  "lunar-trailblazer": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 2,
+   "bytes": 642
   }
  },
  "absent": {
@@ -386,6 +417,13 @@
   "aditya-l1": true,
   "imap": true,
   "swfo-l1": true,
-  "carruthers": true
+  "carruthers": true,
+  "snoopy": true,
+  "integral": true,
+  "genesis-capsule": true,
+  "stardust-capsule": true,
+  "osiris-rex-capsule": true,
+  "omotenashi": true,
+  "odin": true
  }
 }

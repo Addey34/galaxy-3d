@@ -1809,6 +1809,9 @@ function expected(
     case 'jpl-horizons-object-data': {
       const quote = horizonsQuote(name, p.citation);
       if (field === 'massKg') {
+        // INTEGRAL : l'en-tête d'Horizons écrit sa masse en tonnes (2026-12-31).
+        const tonnes = /(\d+(?:\.\d+)?) tonnes/.exec(quote);
+        if (tonnes) return { values: [Number(tonnes[1]) * 1000], tolerance: 0 };
         const kg = /(\d[\d,]*(?:\.\d+)?)(?: kg|-kilogram)/.exec(quote);
         if (!kg) fail(`aucune masse en kg dans « ${quote} »`);
         return { values: [Number(kg![1].replace(',', ''))], tolerance: 0 };

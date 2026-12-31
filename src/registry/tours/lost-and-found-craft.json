@@ -1,0 +1,155 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "lost-and-found-craft",
+  "title": {
+    "en": "Lost in space, sometimes found again",
+    "fr": "Perdus dans l’espace, parfois retrouvés",
+    "es": "Perdidos en el espacio, a veces hallados",
+    "pt-BR": "Perdidos no espaço, às vezes reencontrados"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1969-05-23T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "snoopy",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "23 May 1969, 12:00 UTC. The day before, two astronauts of Apollo 10 flew this lunar module, Snoopy, to about 14 km above the Moon. Empty now, it moves away, 39,969 km from the Moon’s centre, for an orbit around the Sun. Nobody has tracked it since. Astronomers think they saw it again in 2018, as a faint dot named 2018 AV2, without being sure.",
+        "fr": "23 mai 1969, 12:00 UTC. La veille, deux astronautes d’Apollo 10 ont mené ce module lunaire, Snoopy, à environ 14 km de la Lune. Vide désormais, il s’éloigne, à 39 969 km du centre de la Lune, vers une orbite autour du Soleil. Personne ne l’a suivi depuis. Des astronomes pensent l’avoir revu en 2018, sous la forme d’un point faible nommé 2018 AV2, sans en être sûrs.",
+        "es": "23 de mayo de 1969, 12:00 UTC. La víspera, dos astronautas del Apolo 10 llevaron este módulo lunar, Snoopy, a unos 14 km de la Luna. Vacío ya, se aleja, a 39 969 km del centro de la Luna, hacia una órbita alrededor del Sol. Nadie lo ha seguido desde entonces. Unos astrónomos creen haberlo visto de nuevo en 2018, como un punto débil llamado 2018 AV2, sin estar seguros.",
+        "pt-BR": "23 de maio de 1969, 12:00 UTC. Na véspera, dois astronautas da Apollo 10 levaram este módulo lunar, Snoopy, a cerca de 14 km da Lua. Agora vazio, ele se afasta, a 39.969 km do centro da Lua, rumo a uma órbita em torno do Sol. Ninguém o rastreou desde então. Astrônomos acham que o viram de novo em 2018, como um ponto fraco chamado 2018 AV2, sem ter certeza."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2002-08-15T08:49:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "contour",
+      "distanceRadii": 2.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 August 2002, 08:49 UTC. CONTOUR passes only 6,605 km from the centre of the Earth and fires its engine to leave for the comets. After that, silence. A few days later, telescopes find three dots where there should be one: the craft most likely broke up during the burn. The path followed here is that of the brightest piece.",
+        "fr": "15 août 2002, 08:49 UTC. CONTOUR passe à seulement 6 605 km du centre de la Terre et allume son moteur pour partir vers les comètes. Puis plus rien. Quelques jours plus tard, des télescopes trouvent trois points là où il devrait y en avoir un : l’engin s’est très probablement brisé pendant la poussée. La route suivie ici est celle du morceau le plus brillant.",
+        "es": "15 de agosto de 2002, 08:49 UTC. CONTOUR pasa a solo 6 605 km del centro de la Tierra y enciende su motor para partir hacia los cometas. Después, silencio. Unos días más tarde, los telescopios encuentran tres puntos donde debería haber uno: lo más probable es que la nave se rompiera durante el encendido. La ruta que seguimos aquí es la del trozo más brillante.",
+        "pt-BR": "15 de agosto de 2002, 08:49 UTC. A CONTOUR passa a apenas 6.605 km do centro da Terra e aciona seu motor para partir rumo aos cometas. Depois, silêncio. Alguns dias mais tarde, telescópios encontram três pontos onde deveria haver um: o mais provável é que a nave tenha se partido durante a queima. A rota seguida aqui é a do pedaço mais brilhante."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "ice-spacecraft",
+      "event": "flyby",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "ice-spacecraft",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 August 2014, 19:18 UTC. ICE, launched in 1978, was the first craft to visit a comet. NASA ended its mission in 1997. In May 2014, volunteers spoke to it again through the giant dish at Arecibo. They wanted to bring it back towards the Earth, but its engines no longer pushed: it passes 18,448 km from the Moon’s centre at 2.01 km/s and leaves again around the Sun.",
+        "fr": "10 août 2014, 19:18 UTC. ICE, lancée en 1978, fut la première à visiter une comète. La NASA a clos sa mission en 1997. En mai 2014, des bénévoles lui ont parlé de nouveau grâce à l’antenne géante d’Arecibo. Ils voulaient la ramener vers la Terre, mais ses moteurs ne poussaient plus : elle passe à 18 448 km du centre de la Lune, à 2,01 km/s, et repart autour du Soleil.",
+        "es": "10 de agosto de 2014, 19:18 UTC. ICE, lanzada en 1978, fue la primera en visitar un cometa. La NASA cerró su misión en 1997. En mayo de 2014, unos voluntarios volvieron a hablar con ella mediante la antena gigante de Arecibo. Querían traerla de vuelta hacia la Tierra, pero sus motores ya no empujaban: pasa a 18 448 km del centro de la Luna, a 2,01 km/s, y vuelve a partir alrededor del Sol.",
+        "pt-BR": "10 de agosto de 2014, 19:18 UTC. A ICE, lançada em 1978, foi a primeira a visitar um cometa. A NASA encerrou sua missão em 1997. Em maio de 2014, voluntários voltaram a falar com ela pela antena gigante de Arecibo. Queriam trazê-la de volta para perto da Terra, mas seus motores já não empurravam: ela passa a 18.448 km do centro da Lua, a 2,01 km/s, e parte de novo em torno do Sol."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2016-07-03T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "side": "chandrayaan-1",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 July 2016, 12:00 UTC. Chandrayaan-1, India’s first Moon craft, has been silent since August 2009. The day before, a radar beam was aimed just above the Moon’s north pole, and an echo came back at the right moment: a cube 1.5 m wide, seen from the Earth. It is 1,937 km from the Moon’s centre, about 200 km above the ground. Its whereabouts are known again.",
+        "fr": "3 juillet 2016, 12:00 UTC. Chandrayaan-1, le premier engin lunaire de l’Inde, est muette depuis août 2009. La veille, un faisceau radar a visé juste au-dessus du pôle Nord de la Lune, et un écho est revenu au bon moment : un cube de 1,5 m de côté, vu depuis la Terre. Elle est à 1 937 km du centre de la Lune, soit environ 200 km au-dessus du sol. On sait de nouveau où elle est.",
+        "es": "3 de julio de 2016, 12:00 UTC. Chandrayaan-1, la primera nave lunar de la India, está muda desde agosto de 2009. La víspera, un haz de radar apuntó justo por encima del polo norte de la Luna, y un eco volvió en el momento esperado: un cubo de 1,5 m de lado, visto desde la Tierra. Está a 1 937 km del centro de la Luna, unos 200 km por encima del suelo. Se vuelve a saber dónde está.",
+        "pt-BR": "3 de julho de 2016, 12:00 UTC. A Chandrayaan-1, a primeira nave lunar da Índia, está muda desde agosto de 2009. Na véspera, um feixe de radar mirou logo acima do polo norte da Lua, e um eco voltou no momento esperado: um cubo de 1,5 m de lado, visto da Terra. Ela está a 1.937 km do centro da Lua, cerca de 200 km acima do solo. Sabe-se de novo onde ela está."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "omotenashi",
+      "event": "flyby",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "side": "sun",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "21 November 2022, 15:38 UTC. OMOTENASHI, a Japanese probe the size of a shoebox, passes 1,879 km from the Moon’s centre, about 140 km above the ground. It was meant to land. Its solar panels faced away from the Sun and its batteries ran flat: the next day, Japan gave up. NEA Scout, released by the same rocket, passes close by at 15:46 UTC, just as silent.",
+        "fr": "21 novembre 2022, 15:38 UTC. OMOTENASHI, une sonde japonaise de la taille d’une boîte à chaussures, passe à 1 879 km du centre de la Lune, à environ 140 km du sol. Elle devait s’y poser. Ses panneaux solaires tournaient le dos au Soleil et ses batteries se sont vidées : le lendemain, le Japon a renoncé. NEA Scout, lâchée par la même fusée, passe tout près à 15:46 UTC, muette elle aussi.",
+        "es": "21 de noviembre de 2022, 15:38 UTC. OMOTENASHI, una sonda japonesa del tamaño de una caja de zapatos, pasa a 1 879 km del centro de la Luna, a unos 140 km del suelo. Debía posarse. Sus paneles solares daban la espalda al Sol y sus baterías se agotaron: al día siguiente, Japón renunció. NEA Scout, soltada por el mismo cohete, pasa muy cerca a las 15:46 UTC, también muda.",
+        "pt-BR": "21 de novembro de 2022, 15:38 UTC. A OMOTENASHI, uma sonda japonesa do tamanho de uma caixa de sapatos, passa a 1.879 km do centro da Lua, a cerca de 140 km do solo. Ela deveria pousar. Seus painéis solares davam as costas ao Sol e suas baterias se esgotaram: no dia seguinte, o Japão desistiu. A NEA Scout, solta pelo mesmo foguete, passa bem perto às 15:46 UTC, também muda."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "odin",
+      "event": "flyby",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "side": "sun",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 March 2025, 12:05 UTC. Two more left on the same rocket. Odin, which was to photograph an asteroid, should be passing 1,845 km from the Moon’s centre: nobody has heard from it for days. Lunar Trailblazer, which was to map the Moon’s water, passes at 12:02 UTC, 2,196 km out, silent too. Radars and telescopes will follow it until April. Both now go around the Sun.",
+        "fr": "3 mars 2025, 12:05 UTC. Deux autres sont parties sur la même fusée. Odin, qui devait photographier un astéroïde, devrait passer à 1 845 km du centre de la Lune : elle ne répond plus depuis des jours. Lunar Trailblazer, qui devait cartographier l’eau de la Lune, passe à 12:02 UTC, à 2 196 km, muet lui aussi. Des radars et des télescopes le suivront jusqu’en avril. Les deux tournent maintenant autour du Soleil.",
+        "es": "3 de marzo de 2025, 12:05 UTC. Otras dos partieron en el mismo cohete. Odin, que debía fotografiar un asteroide, debería pasar a 1 845 km del centro de la Luna: lleva días sin responder. Lunar Trailblazer, que debía cartografiar el agua de la Luna, pasa a las 12:02 UTC, a 2 196 km, también muda. Radares y telescopios la seguirán hasta abril. Las dos giran ahora alrededor del Sol.",
+        "pt-BR": "3 de março de 2025, 12:05 UTC. Outras duas partiram no mesmo foguete. A Odin, que deveria fotografar um asteroide, deveria estar passando a 1.845 km do centro da Lua: há dias ela não responde. A Lunar Trailblazer, que deveria mapear a água da Lua, passa às 12:02 UTC, a 2.196 km, também muda. Radares e telescópios a seguirão até abril. As duas giram agora em torno do Sol."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the distances come from the paths JPL Horizons gives. Those of ICE, Chandrayaan-1 and Lunar Trailblazer were measured again after the loss; that of Odin is only the one planned at launch. Snoopy’s is a reconstruction made in 2012. Galaxy has no 3D model of these craft, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances viennent des routes que donne JPL Horizons. Celles d’ICE, de Chandrayaan-1 et de Lunar Trailblazer ont été mesurées de nouveau après la perte ; celle d’Odin est seulement celle prévue au départ. Celle de Snoopy est une reconstitution faite en 2012. Galaxy n’a pas de modèle 3D de ces engins : aucun n’est donc dessiné.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias proceden de las rutas que da JPL Horizons. Las de ICE, Chandrayaan-1 y Lunar Trailblazer se midieron de nuevo después de la pérdida; la de Odin es solo la prevista al partir. La de Snoopy es una reconstrucción hecha en 2012. Galaxy no tiene un modelo 3D de estas naves: por eso ninguna aparece dibujada.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias vêm das rotas que o JPL Horizons dá. As da ICE, da Chandrayaan-1 e da Lunar Trailblazer foram medidas de novo depois da perda; a da Odin é apenas a prevista na partida. A do Snoopy é uma reconstituição feita em 2012. A Galaxy não tem modelo 3D dessas naves: por isso nenhuma é desenhada."
+      }
+    }
+  ]
+}

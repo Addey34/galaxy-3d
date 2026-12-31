@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-30T23:55:16.000Z",
+  "generatedAt": "2026-12-31T02:03:03.535Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -6273,12 +6273,12 @@
       "flyby": true
     },
     "hayabusa--earth-2010-06-13": {
-      "file": "hayabusa--earth-2010-06-13.c3283e73c630.bin",
+      "file": "hayabusa--earth-2010-06-13.04f97f77063d.bin",
       "target": "-130",
       "center": "earth",
       "startJdTdb": 2455358.833333333,
-      "stepDays": 0.013888888888888888,
-      "sampleCount": 162,
+      "stepDays": 0.003472222222222222,
+      "sampleCount": 646,
       "segmentOf": "hayabusa",
       "flyby": true
     },
@@ -12438,6 +12438,353 @@
       "startJdTdb": 2415020.5,
       "stepDays": 16,
       "sampleCount": 4589
+    },
+    "snoopy": {
+      "file": "snoopy.07ded9154911.bin",
+      "target": "-399101",
+      "center": "sun",
+      "startJdTdb": 2440364.875,
+      "stepDays": 0.041666666666666664,
+      "sampleCount": 112
+    },
+    "ice-spacecraft": {
+      "file": "ice-spacecraft.8e150a0ba407.bin",
+      "target": "-111",
+      "center": "sun",
+      "startJdTdb": 2456658.5,
+      "stepDays": 1,
+      "sampleCount": 731
+    },
+    "integral": {
+      "file": "integral.8ee9c33827c2.bin",
+      "target": "-198",
+      "center": "sun",
+      "startJdTdb": 2452565.5,
+      "stepDays": 1,
+      "sampleCount": 837
+    },
+    "contour": {
+      "file": "contour.e0b350f6fc10.bin",
+      "target": "-204",
+      "center": "sun",
+      "startJdTdb": 2452500.5,
+      "stepDays": 1,
+      "sampleCount": 384
+    },
+    "genesis-capsule": {
+      "file": "genesis-capsule.712a79afc798.bin",
+      "target": "-47900",
+      "center": "sun",
+      "startJdTdb": 2453227.152777778,
+      "stepDays": 1,
+      "sampleCount": 31
+    },
+    "stardust-capsule": {
+      "file": "stardust-capsule.c2183fa25556.bin",
+      "target": "-29900",
+      "center": "sun",
+      "startJdTdb": 2453732.909722222,
+      "stepDays": 1,
+      "sampleCount": 19
+    },
+    "osiris-rex-capsule": {
+      "file": "osiris-rex-capsule.6b9ff5734564.bin",
+      "target": "-64090",
+      "center": "sun",
+      "startJdTdb": 2460182.104166667,
+      "stepDays": 1,
+      "sampleCount": 31
+    },
+    "chandrayaan-1": {
+      "file": "chandrayaan-1.84049d684a57.bin",
+      "target": "-86",
+      "center": "sun",
+      "startJdTdb": 2457572.5,
+      "stepDays": 1,
+      "sampleCount": 2281
+    },
+    "omotenashi": {
+      "file": "omotenashi.282e5d0c3c53.bin",
+      "target": "-75",
+      "center": "sun",
+      "startJdTdb": 2459900.5,
+      "stepDays": 1,
+      "sampleCount": 135
+    },
+    "nea-scout": {
+      "file": "nea-scout.c5393587efa4.bin",
+      "target": "-182",
+      "center": "sun",
+      "startJdTdb": 2459900.5,
+      "stepDays": 1,
+      "sampleCount": 226
+    },
+    "lunar-trailblazer": {
+      "file": "lunar-trailblazer.73b14609dd1f.bin",
+      "target": "-242",
+      "center": "sun",
+      "startJdTdb": 2460734.5,
+      "stepDays": 1,
+      "sampleCount": 4691
+    },
+    "odin": {
+      "file": "odin.2d05a91bdc3b.bin",
+      "target": "-10001001",
+      "center": "sun",
+      "startJdTdb": 2460734.5,
+      "stepDays": 1,
+      "sampleCount": 367
+    },
+    "chandrayaan-1--moon-2022-09-26": {
+      "file": "chandrayaan-1--moon-2022-09-26.f9c7ec610ac9.bin",
+      "target": "-86",
+      "center": "moon",
+      "startJdTdb": 2457572.5,
+      "stepDays": 0.16666666666666666,
+      "sampleCount": 13681,
+      "segmentOf": "chandrayaan-1"
+    },
+    "contour--earth-2002-08-15": {
+      "file": "contour--earth-2002-08-15.24c8125eed9a.bin",
+      "target": "-204",
+      "center": "earth",
+      "startJdTdb": 2452500.5,
+      "stepDays": 0.5,
+      "sampleCount": 8,
+      "impulses": [
+        2452501.871528
+      ],
+      "segmentOf": "contour",
+      "flyby": true
+    },
+    "genesis-capsule--earth-2004-09-08": {
+      "file": "genesis-capsule--earth-2004-09-08.f41805acd6b6.bin",
+      "target": "-47900",
+      "center": "earth",
+      "startJdTdb": 2453247.208333333,
+      "stepDays": 0.013888888888888888,
+      "sampleCount": 717,
+      "segmentOf": "genesis-capsule",
+      "flyby": true
+    },
+    "ice-spacecraft--earth-2014-08-09": {
+      "file": "ice-spacecraft--earth-2014-08-09.5a32d66d31b3.bin",
+      "target": "-111",
+      "center": "earth",
+      "startJdTdb": 2456873,
+      "stepDays": 0.5,
+      "sampleCount": 23,
+      "segmentOf": "ice-spacecraft",
+      "flyby": true
+    },
+    "ice-spacecraft--moon-2014-08-10": {
+      "file": "ice-spacecraft--moon-2014-08-10.f18ccf999de6.bin",
+      "target": "-111",
+      "center": "moon",
+      "startJdTdb": 2456879.916666667,
+      "stepDays": 0.5,
+      "sampleCount": 3,
+      "segmentOf": "ice-spacecraft",
+      "flyby": true
+    },
+    "integral--earth-2002-10-22": {
+      "file": "integral--earth-2002-10-22.ef94ae08e67b.bin",
+      "target": "-198",
+      "center": "earth",
+      "startJdTdb": 2452565.5,
+      "stepDays": 0.5,
+      "sampleCount": 1673,
+      "impulses": [
+        2452567.184028,
+        2452569.052083,
+        2452571.43345,
+        2452576.954861,
+        2452577.36079,
+        2452586.975694,
+        2452598.059028,
+        2452607.961806,
+        2452614.927083,
+        2452624.878472,
+        2452630.975694,
+        2452641.989583,
+        2452656.982639,
+        2452659.954861,
+        2452666.96875,
+        2452681.871528,
+        2452689.850695,
+        2452698.864583,
+        2452707.579861,
+        2452719.927083,
+        2452732.100694,
+        2452746.447917,
+        2452761.399306,
+        2452764.399305,
+        2452789.28125,
+        2452815.239583,
+        2452842.142361,
+        2452869.086806,
+        2452890.003472,
+        2452902.003472,
+        2452914.052083,
+        2452934.871528,
+        2452960.920139,
+        2452975.128472,
+        2452989.128472,
+        2453003.753472,
+        2453030.670139,
+        2453057.572917,
+        2453066.552083,
+        2453074.107639,
+        2453096.836806,
+        2453123.420139,
+        2453147.336806,
+        2453166.503472,
+        2453177.211806,
+        2453207.170139,
+        2453228.038194,
+        2453240.003472,
+        2453269.996528,
+        2453275.982639,
+        2453293.878472,
+        2453308.836806,
+        2453332.725694,
+        2453355.052083,
+        2453371.621528
+      ],
+      "segmentOf": "integral"
+    },
+    "integral--earth-2002-10-22-2003-06-24-16h44": {
+      "file": "integral--earth-2002-10-22-2003-06-24-16h44.27d49e1bbe71.bin",
+      "target": "-198",
+      "center": "earth",
+      "startJdTdb": 2452815.197222222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "impulses": [
+        2452815.240625
+      ],
+      "segmentOf": "integral",
+      "detail": true
+    },
+    "lunar-trailblazer--earth-2025-02-28": {
+      "file": "lunar-trailblazer--earth-2025-02-28.73244e38cdbb.bin",
+      "target": "-242",
+      "center": "earth",
+      "startJdTdb": 2460734.5,
+      "stepDays": 0.5,
+      "sampleCount": 36,
+      "segmentOf": "lunar-trailblazer",
+      "flyby": true
+    },
+    "lunar-trailblazer--moon-2025-03-03": {
+      "file": "lunar-trailblazer--moon-2025-03-03.afc95deadf62.bin",
+      "target": "-242",
+      "center": "moon",
+      "startJdTdb": 2460737.25,
+      "stepDays": 0.25,
+      "sampleCount": 8,
+      "segmentOf": "lunar-trailblazer",
+      "flyby": true
+    },
+    "nea-scout--earth-2022-11-17": {
+      "file": "nea-scout--earth-2022-11-17.b8f529893430.bin",
+      "target": "-182",
+      "center": "earth",
+      "startJdTdb": 2459900.5,
+      "stepDays": 0.5,
+      "sampleCount": 38,
+      "segmentOf": "nea-scout",
+      "flyby": true
+    },
+    "nea-scout--moon-2022-11-21": {
+      "file": "nea-scout--moon-2022-11-21.92766566852c.bin",
+      "target": "-182",
+      "center": "moon",
+      "startJdTdb": 2459904.375,
+      "stepDays": 0.25,
+      "sampleCount": 8,
+      "segmentOf": "nea-scout",
+      "flyby": true
+    },
+    "odin--earth-2025-02-28": {
+      "file": "odin--earth-2025-02-28.f7739e18b836.bin",
+      "target": "-10001001",
+      "center": "earth",
+      "startJdTdb": 2460734.5,
+      "stepDays": 0.5,
+      "sampleCount": 31,
+      "segmentOf": "odin",
+      "flyby": true
+    },
+    "odin--moon-2025-03-03": {
+      "file": "odin--moon-2025-03-03.8c6ccc225133.bin",
+      "target": "-10001001",
+      "center": "moon",
+      "startJdTdb": 2460737.25,
+      "stepDays": 0.5,
+      "sampleCount": 5,
+      "segmentOf": "odin",
+      "flyby": true
+    },
+    "omotenashi--earth-2022-11-17": {
+      "file": "omotenashi--earth-2022-11-17.e137be17444b.bin",
+      "target": "-75",
+      "center": "earth",
+      "startJdTdb": 2459900.5,
+      "stepDays": 0.5,
+      "sampleCount": 35,
+      "segmentOf": "omotenashi",
+      "flyby": true
+    },
+    "omotenashi--moon-2022-11-21": {
+      "file": "omotenashi--moon-2022-11-21.cfdda152fd28.bin",
+      "target": "-75",
+      "center": "moon",
+      "startJdTdb": 2459904.375,
+      "stepDays": 0.25,
+      "sampleCount": 8,
+      "segmentOf": "omotenashi",
+      "flyby": true
+    },
+    "osiris-rex-capsule--earth-2023-09-24": {
+      "file": "osiris-rex-capsule--earth-2023-09-24.fd888a924598.bin",
+      "target": "-64090",
+      "center": "earth",
+      "startJdTdb": 2460210.25,
+      "stepDays": 0.020833333333333332,
+      "sampleCount": 90,
+      "segmentOf": "osiris-rex-capsule",
+      "flyby": true
+    },
+    "snoopy--earth-1969-05-23": {
+      "file": "snoopy--earth-1969-05-23.90bcf61f012d.bin",
+      "target": "-399101",
+      "center": "earth",
+      "startJdTdb": 2440364.958333333,
+      "stepDays": 0.5,
+      "sampleCount": 9,
+      "segmentOf": "snoopy",
+      "flyby": true
+    },
+    "snoopy--moon-1969-05-23": {
+      "file": "snoopy--moon-1969-05-23.89cb260f40a1.bin",
+      "target": "-399101",
+      "center": "moon",
+      "startJdTdb": 2440364.875,
+      "stepDays": 0.25,
+      "sampleCount": 3,
+      "segmentOf": "snoopy",
+      "flyby": true
+    },
+    "stardust-capsule--earth-2006-01-15": {
+      "file": "stardust-capsule--earth-2006-01-15.eb57e089e116.bin",
+      "target": "-29900",
+      "center": "earth",
+      "startJdTdb": 2453749,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 276,
+      "segmentOf": "stardust-capsule",
+      "flyby": true
     }
   }
 }

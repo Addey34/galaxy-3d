@@ -453,6 +453,11 @@
       "reason": "boundAtEntry"
     },
     {
+      "probe": "genesis-capsule",
+      "body": "earth",
+      "reason": "boundAtEntry"
+    },
+    {
       "probe": "grail-a",
       "body": "moon",
       "reason": "boundAtEntry"

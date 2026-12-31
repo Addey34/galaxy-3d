@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "contour",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "CONTOUR",
+    "fr": "CONTOUR",
+    "es": "CONTOUR",
+    "pt-BR": "CONTOUR"
+  },
+  "description": {
+    "en": "It was to fly past at least two comets. On 15 August 2002 it fired its engine to leave the Earth and was never heard from again; telescopes then found three objects in its place. An investigation found that it had most likely broken up during the burn. The path shown is that of the brightest of the three pieces.",
+    "fr": "Elle devait survoler au moins deux comètes. Le 15 août 2002, elle a allumé son moteur pour quitter la Terre et n’a plus jamais répondu ; des télescopes ont ensuite trouvé trois objets à sa place. Selon l’enquête, elle s’est très probablement brisée pendant la poussée. La route montrée est celle du plus brillant des trois morceaux.",
+    "es": "Debía sobrevolar al menos dos cometas. El 15 de agosto de 2002 encendió su motor para dejar la Tierra y nunca volvió a responder; los telescopios hallaron después tres objetos en su lugar. Según la investigación, lo más probable es que se rompiera durante el encendido. La ruta mostrada es la del más brillante de los tres trozos.",
+    "pt-BR": "Deveria sobrevoar pelo menos dois cometas. Em 15 de agosto de 2002, acionou seu motor para deixar a Terra e nunca mais respondeu; telescópios encontraram depois três objetos em seu lugar. Segundo a investigação, o mais provável é que tenha se partido durante a queima. A rota mostrada é a do mais brilhante dos três pedaços."
+  },
+  "launchDate": "2002-07-03",
+  "color": "0xff9a76",
+  "identifiers": {
+    "naif": -204
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2002-034A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7425",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2002-034A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2002-034A"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The NSSDCA gives the mass of the whole craft, 328 kg. The marker follows one of its pieces, whose mass is not known.",
+        "fr": "Le NSSDCA donne la masse de l’engin entier, 328 kg. Le marqueur suit l’un de ses morceaux, dont la masse n’est pas connue.",
+        "es": "El NSSDCA da la masa de la nave entera, 328 kg. El marcador sigue uno de sus trozos, cuya masa no se conoce.",
+        "pt-BR": "O NSSDCA dá a massa da nave inteira, 328 kg. O marcador segue um de seus pedaços, cuja massa não é conhecida."
+      }
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2002-08-14T00:00:00Z",
+          "2003-09-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

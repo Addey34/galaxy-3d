@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "nea-scout",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "NEA Scout",
+    "fr": "NEA Scout",
+    "es": "NEA Scout",
+    "pt-BR": "NEA Scout"
+  },
+  "description": {
+    "en": "A small NASA probe launched with Artemis I in November 2022. It was to unfold a solar sail of 86 square metres, pushed by sunlight, and fly past a tiny asteroid. No signal was ever received from it. The path shown is the one planned at launch, never checked by tracking.",
+    "fr": "Une petite sonde de la NASA partie avec Artemis I en novembre 2022. Elle devait déplier une voile solaire de 86 mètres carrés, poussée par la lumière du Soleil, et survoler un minuscule astéroïde. Aucun signal n’a jamais été reçu. La route montrée est celle prévue au départ, jamais vérifiée par un suivi.",
+    "es": "Una pequeña sonda de la NASA lanzada con Artemis I en noviembre de 2022. Debía desplegar una vela solar de 86 metros cuadrados, empujada por la luz del Sol, y sobrevolar un asteroide minúsculo. Nunca se recibió ninguna señal. La ruta mostrada es la prevista al partir, nunca comprobada por seguimiento.",
+    "pt-BR": "Uma pequena sonda da NASA lançada com a Artemis I em novembro de 2022. Deveria abrir uma vela solar de 86 metros quadrados, empurrada pela luz do Sol, e sobrevoar um asteroide minúsculo. Nenhum sinal jamais foi recebido. A rota mostrada é a prevista na partida, nunca verificada por rastreamento."
+  },
+  "launchDate": "2022-11-16",
+  "color": "0xa2f0e0",
+  "identifiers": {
+    "naif": -182
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2022-156H"
+    },
+    "launchVehicle": {
+      "value": "SLS Block 1 Crew",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2022-156H"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2022-156H"
+    },
+    "massKg": {
+      "value": 14,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2022-156H"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2022-11-17T00:00:00Z",
+          "2023-06-30T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

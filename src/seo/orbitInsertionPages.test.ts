@@ -90,14 +90,15 @@ describe('le relevé des mises en orbite', () => {
       for (const phase of phasesOf(probe)) {
         const pair = `${probe}/${phase.body}`;
         if (NOT_AN_ORBIT.has(pair)) continue;
-        // Une phase qui commence avec la trajectoire est un lancement ou une séparation, pas une arrivée : ni page, ni raison.
+        // Une phase qui commence avec la trajectoire est un lancement ou une séparation, pas une arrivée : pas de page, et la seule raison
+        // possible est « déjà liée en entrant » (la capsule de Genesis, partie d'un point d'équilibre, revient de loin).
         if (Date.parse(phase.from) - startOf(probe) < 2 * DAY) {
           expect(
-            [...record.insertions, ...record.excluded].some(
-              (e) => e.probe === probe && e.body === phase.body
-            ),
+            [...record.insertions, ...record.excluded]
+              .filter((e) => e.probe === probe && e.body === phase.body)
+              .every((e) => 'reason' in e && e.reason === 'boundAtEntry'),
             pair
-          ).toBe(false);
+          ).toBe(true);
           continue;
         }
         const insertion = record.insertions.find(
