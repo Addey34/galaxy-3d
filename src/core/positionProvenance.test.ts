@@ -11,6 +11,7 @@ import {
   type AccuracyRow,
   type PositionSource,
 } from './positionProvenance';
+import { livesAt } from './lifespan';
 import { classifyTemporal } from './temporal';
 
 const ROWS = (summaryJson as { rows: AccuracyRow[] }).rows;
@@ -182,7 +183,11 @@ describe('couverture déclarée par source', () => {
         cfg.relativeEphemeris?.kind === 'jupiterMoon'
       )
         sources.push('astronomy-engine');
-      if (cfg.orbitalElements || cfg.relativeOrbitalElements)
+      // Un monde disparu (ISON, Lovejoy, 2008 TC3) n'a plus de position aujourd'hui, donc rien à mesurer.
+      if (
+        livesAt(cfg, NOW) &&
+        (cfg.orbitalElements || cfg.relativeOrbitalElements)
+      )
         sources.push('kepler');
       for (const source of sources) {
         // Un corps qu'Horizons ne sert pas a son écart à l'éphéméride d'un article (`publishedOrbits.test.ts` le vérifie).

@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "rockox",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Rockox",
+      "fr": "Rockox",
+      "es": "Rockox",
+      "pt-BR": "Rockox"
+    },
+    "a": 2.257332485894401,
+    "e": 0.09878429054649132,
+    "iDeg": 5.736387626752028,
+    "omDeg": 48.69586807911398,
+    "wDeg": 149.2001843519107,
+    "maDeg": 165.4061689116525,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x9a8f86",
+    "fallbackColor": "0x686868",
+    "description": {
+      "en": "One of the seven asteroids chosen for MBR Explorer, the Emirates’ spacecraft, due to leave in 2028. For now it is only a point of light: nobody has seen its shape. Eric Elst found it in Chile in 1998 and named it after Nicolaas Rockox, a mayor of Antwerp four centuries ago.",
+      "fr": "L’un des sept astéroïdes choisis pour MBR Explorer, la sonde des Émirats, dont le départ est prévu en 2028. Pour l’instant, ce n’est qu’un point de lumière : personne n’a vu sa forme. Eric Elst l’a trouvé au Chili en 1998 et lui a donné le nom de Nicolaas Rockox, maire d’Anvers il y a quatre siècles.",
+      "es": "Uno de los siete asteroides elegidos para MBR Explorer, la sonda de los Emiratos, cuya salida está prevista en 2028. Por ahora es solo un punto de luz: nadie ha visto su forma. Eric Elst lo halló en Chile en 1998 y le puso el nombre de Nicolaas Rockox, alcalde de Amberes hace cuatro siglos.",
+      "pt-BR": "Um dos sete asteroides escolhidos para a MBR Explorer, a sonda dos Emirados, com partida prevista para 2028. Por enquanto é só um ponto de luz: ninguém viu a sua forma. Eric Elst o encontrou no Chile em 1998 e lhe deu o nome de Nicolaas Rockox, prefeito de Antuérpia há quatro séculos."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/MBR_Explorer",
+      "fr": "https://fr.wikipedia.org/wiki/MBR_Explorer"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 5.238
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.0255,
+      "detail": "radiusFromDiameter",
+      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2011ApJ...741...68M)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 3.24305,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "detail": "partialLightcurve",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (13294;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

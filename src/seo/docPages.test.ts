@@ -15,7 +15,10 @@ import { NAVIGABLE_TARGETS } from '@/config/navigable';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { parseSmallBodyDataset, type SmallBodyDatasetFile } from '@/core/sbdb';
 import { SQRT_K } from '@/core/ScaleService';
-import { MIN_SAMPLES_PER_ORBIT_FOR_HERMITE } from '@/core/HorizonsEphemerisService';
+import {
+  MIN_SAMPLES_PER_LOCAL_TURN,
+  MIN_SAMPLES_PER_ORBIT_FOR_HERMITE,
+} from '@/core/HorizonsEphemerisService';
 import summaryJson from '@/config/horizons-validation-summary.json';
 import { TEMPORAL_CATEGORIES, temporalCategoryLabelKey } from '@/core/temporal';
 import { EVENT_PROVIDERS } from '@/registry/providers/runtimeServices';
@@ -478,6 +481,9 @@ describe('page /methodology', () => {
     expect(en!.body).toContain(
       `From ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} samples per orbit upwards`
     );
+    expect(en!.body).toContain(
+      `would span fewer than ${MIN_SAMPLES_PER_LOCAL_TURN} samples`
+    );
   });
 
   it('montre l’erreur de production de chaque corps, en km et en rayons', () => {
@@ -673,7 +679,8 @@ describe('page /sources', () => {
     const approaches = Object.entries(manifest.bodies).filter(
       ([, e]) => e.approach
     );
-    expect(approaches.map(([key]) => key)).toEqual(['apophis-earth']);
+    expect(approaches.map(([key]) => key)).toContain('apophis-earth');
+    expect(approaches.length).toBeGreaterThan(5);
     const rows = [
       'segment, close approach',
       'segment, passage rapproché',
@@ -689,6 +696,8 @@ describe('page /sources', () => {
         /Apo(?:phis|fis)[^.]*2029-04-09[^.]*2029-04-19/
       );
       expect(page.body).not.toMatch(/Apo(?:phis|fis) (?:orbits|tourne|orbita)/);
+      // Shoemaker-Levy 9 et Jupiter, jusqu'au jour de sa chute.
+      expect(page.body).toMatch(/Shoemaker-Levy 9 \([^)]*1994-07-18/);
     });
   });
 

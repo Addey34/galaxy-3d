@@ -121,11 +121,11 @@ describe('« au plus près » l’est vraiment', () => {
 });
 
 describe('ce que les légendes racontent tient aux données', () => {
-  it('2024 YR4 passe à environ 24 000 km du centre de la Lune, au plus près à cette minute', () => {
+  it('2024 YR4 passe à environ 23 000 km du centre de la Lune, au plus près à cette minute', () => {
     const { date } = captionOf('near-earth-neighbours', 6);
     const here = km('2024-yr4', 'moon', date);
-    expect(Math.round(here / 1000)).toBe(24);
-    says('near-earth-neighbours', 6, numberPattern(24_000, 0));
+    expect(Math.round(here / 1000)).toBe(23);
+    says('near-earth-neighbours', 6, numberPattern(23_000, 0));
     for (const minutes of [-10, 10])
       expect(
         km('2024-yr4', 'moon', new Date(date.getTime() + minutes * 60_000))

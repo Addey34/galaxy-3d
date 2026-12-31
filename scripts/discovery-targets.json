@@ -70,6 +70,106 @@
         "anchor": "The icy visitor was discovered on March 27, 2020"
       }
     ],
+    "tsuchinshan-atlas": [
+      {
+        "source": "mpc",
+        "url": "https://minorplanetcenter.net/mpec/K23/K23D77.html",
+        "form": "day",
+        "day": "2023-01-09",
+        "who": "Purple Mountain Observatory",
+        "anchor": "The object was independently discovered on Jan. 9 UT at Purple Mountain"
+      }
+    ],
+    "ison": [
+      {
+        "source": "esa",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Preparing_for_Comet_ISON",
+        "form": "day",
+        "day": "2012-09-21",
+        "who": "Artyom Novichonok, Vitali Nevski",
+        "anchor": "discovered in images taken on 21 September 2012 by astronomers Artyom Novichonok and Vitali Nevski"
+      }
+    ],
+    "siding-spring": [
+      {
+        "source": "esa",
+        "url": "https://sci.esa.int/web/herschel/-/54802-herschel-view-of-comet-siding-spring",
+        "form": "day",
+        "day": "2013-01-03",
+        "who": "Robert McNaught",
+        "anchor": "Discovered on 3 January 2013, Comet Siding Spring is an Oort Cloud comet"
+      }
+    ],
+    "mcnaught": [
+      {
+        "source": "esa",
+        "url": "https://sci.esa.int/web/soho/-/40529-brightest-comet-ever-observed-by-soho",
+        "form": "day",
+        "day": "2006-08-07",
+        "who": "Robert McNaught",
+        "anchor": "discovered by Rob McNaught on 7 August 2006"
+      }
+    ],
+    "lovejoy": [
+      {
+        "source": "mpc",
+        "url": "https://minorplanetcenter.net/mpec/K11/K11X16.html",
+        "form": "day",
+        "day": "2011-11-27",
+        "who": "Terry Lovejoy",
+        "anchor": "CK11W030 C2011 11 27.73470"
+      }
+    ],
+    "311p-panstarrs": [
+      {
+        "source": "esa",
+        "url": "https://sci.esa.int/web/hubble/-/53140-when-is-a-comet-not-a-comet-heic1320",
+        "form": "day",
+        "day": "2013-08-27",
+        "who": "Pan-STARRS",
+        "anchor": "The comet was discovered by Micheli et al. on 27 August 2013"
+      }
+    ],
+    "1998-ky26": [
+      {
+        "source": "mpc",
+        "url": "https://minorplanetcenter.net/mpec/J98/J98L02.html",
+        "form": "day",
+        "day": "1998-05-28",
+        "who": "Spacewatch",
+        "anchor": "J98K26Y* C1998 05 28.22782"
+      }
+    ],
+    "2015-bm510": [
+      {
+        "source": "mpc",
+        "url": "https://minorplanetcenter.net/mpec/K15/K15BE0.html",
+        "form": "day",
+        "day": "2015-01-25",
+        "who": "Pan-STARRS",
+        "anchor": "K15Bp0M* C2015 01 25.38900"
+      }
+    ],
+    "2008-tc3": [
+      {
+        "source": "nasa",
+        "url": "https://cneos.jpl.nasa.gov/news/2008tc3.html",
+        "form": "day",
+        "day": "2008-10-06",
+        "who": "Richard Kowalski",
+        "anchor": "on the morning of October 6, 2008, Richard Kowalski, at the Catalina Sky Survey, discovered this small near-Earth asteroid"
+      }
+    ],
+    "shoemaker-levy-9": [
+      {
+        "source": "esa",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2013/04/Comet_Shoemaker-Levy_9_approaches_Jupiter",
+        "form": "day",
+        "day": "1993-03-24",
+        "who": "Carolyn Shoemaker, Eugene Shoemaker, David Levy",
+        "anchor": "discovered by astronomers Carolyn and Eugene M. Shoemaker and David Levy on 24 March 1993"
+      }
+    ],
     "halley": [
       {
         "source": "nasa-science",

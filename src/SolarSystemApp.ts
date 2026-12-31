@@ -11,6 +11,7 @@ import { SimulationClock } from './core/SimulationClock';
 import { EphemerisService } from './core/EphemerisService';
 import { OrbitalElementsService } from './core/OrbitalElementsService';
 import { OrbitalMechanics } from './core/OrbitalMechanics';
+import { openPathDates } from './core/orbitPath';
 import type { EphemerisWindows } from './core/OrbitalMechanics';
 import { HorizonsEphemerisService } from './core/HorizonsEphemerisService';
 import { FallbackPreciseEphemerisProvider } from './core/PreciseEphemerisProvider';
@@ -45,16 +46,20 @@ type ProgressCallback = (percent: number, message: string) => void;
  * que les lignes tracées ; une ligne allumée plus tard fait venir sa période à ce moment-là
  * (`_queueOrbitLine`).
  */
-function orbitPeriodsByBody(
+function orbitLinesByBody(
   shown: (name: string, kind: CelestialBodyConfig['kind']) => boolean
-): Record<string, number> {
-  const periods: Record<string, number> = {};
+) {
+  const orbitPeriodDays: Record<string, number> = {};
+  const spans: Record<string, { from: Date; to: Date }> = {};
   for (const [name, cfg] of flattenBodies(CELESTIAL_CONFIG)) {
+    if (!shown(name, cfg.kind)) continue;
     const period = cfg.realData?.orbitPeriodDays;
-    if (period !== undefined && period > 0 && shown(name, cfg.kind))
-      periods[name] = period;
+    if (period !== undefined && period > 0) orbitPeriodDays[name] = period;
+    // Une orbite ouverte n'a pas d'année : c'est tout son trajet qui est tracé.
+    const path = openPathDates(cfg, 2);
+    if (path) spans[name] = { from: path[0]!, to: path[1]! };
   }
-  return periods;
+  return { orbitPeriodDays, spans };
 }
 
 /** Au démarrage, avant que la scène existe : la règle par défaut, et rien d'autre. */
@@ -191,7 +196,7 @@ export class SolarSystemApp {
       {
         scene: {
           date: this._startDate ?? new Date(),
-          orbitPeriodDays: orbitPeriodsByBody(shownAtBoot),
+          ...orbitLinesByBody(shownAtBoot),
         },
         filesFrom: '..',
         joined: earlyEphemerides(),
@@ -216,8 +221,8 @@ export class SolarSystemApp {
   private _ephemerisWindows(): EphemerisWindows {
     const service = this._horizonsEphemeris!;
     // Relues À CHAQUE demande : l'ensemble des lignes tracées change quand le tableau change.
-    const periods = (): Record<string, number> =>
-      orbitPeriodsByBody((name) => this.systems.scene!.isOrbitLineShown(name));
+    const shownLines = () =>
+      orbitLinesByBody((name) => this.systems.scene!.isOrbitLineShown(name));
     const request = (
       date: Date,
       leadDays: number,
@@ -225,7 +230,7 @@ export class SolarSystemApp {
     ): Parameters<typeof service.hasCoverageFor>[0] => ({
       date,
       leadDays,
-      ...(lines ? { orbitPeriodDays: periods() } : {}),
+      ...(lines ? shownLines() : {}),
     });
     return {
       ready: (date, leadDays, lines) =>
@@ -541,11 +546,11 @@ export class SolarSystemApp {
     const scene = this.systems.scene;
     if (!om || !scene || !this._horizonsEphemeris) return;
     const wanted = new Set(names);
-    const periods = orbitPeriodsByBody((n) => wanted.has(n));
-    if (Object.keys(periods).length > 0)
+    const lines = orbitLinesByBody((n) => wanted.has(n));
+    if (Object.values(lines).some((l) => Object.keys(l).length > 0))
       await this._horizonsEphemeris.ensureCoverage({
         date: om.simulationDate,
-        orbitPeriodDays: periods,
+        ...lines,
       });
     const all = flattenBodies(CELESTIAL_CONFIG);
     for (const name of names) {

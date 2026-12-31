@@ -1,0 +1,115 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "lovejoy",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Lovejoy",
+      "fr": "Lovejoy",
+      "es": "Lovejoy",
+      "pt-BR": "Lovejoy"
+    },
+    "a": 78.67454829499,
+    "e": 0.9999294078131562,
+    "iDeg": 134.3557150490808,
+    "omDeg": 326.3688647333015,
+    "wDeg": 53.50902300930775,
+    "maDeg": 359.9787975642317,
+    "epoch": "2011-12-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0xbfe6ff",
+    "fallbackColor": "0x606060",
+    "lifespan": {
+      "to": "2011-12-17T14:24:00.000Z"
+    },
+    "description": {
+      "en": "The comet that went through the Sun’s atmosphere. On 16 December 2011 it passed about 135,000 kilometres above the surface, and came out the other side when nobody expected it to. Its heart broke up the next day, but its tail lit up the southern sky at Christmas. Terry Lovejoy, an amateur astronomer in Australia, had found it three weeks earlier. Galaxy shows it until its nucleus is lost.",
+      "fr": "La comète qui a traversé l’atmosphère du Soleil. Le 16 décembre 2011, elle est passée à environ 135 000 kilomètres de la surface, et elle est ressortie de l’autre côté alors que personne ne s’y attendait. Son cœur s’est brisé le lendemain, mais sa queue a éclairé le ciel du sud à Noël. Terry Lovejoy, un astronome amateur australien, l’avait trouvée trois semaines plus tôt. Galaxy la montre jusqu’à la perte de son noyau.",
+      "es": "El cometa que atravesó la atmósfera del Sol. El 16 de diciembre de 2011 pasó a unos 135 000 kilómetros de la superficie y salió por el otro lado cuando nadie lo esperaba. Su corazón se rompió al día siguiente, pero su cola iluminó el cielo del sur en Navidad. Terry Lovejoy, un astrónomo aficionado australiano, lo había hallado tres semanas antes. Galaxy lo muestra hasta la pérdida de su núcleo.",
+      "pt-BR": "O cometa que atravessou a atmosfera do Sol. Em 16 de dezembro de 2011, ele passou a cerca de 135.000 quilômetros da superfície e saiu do outro lado quando ninguém esperava. O seu coração se partiu no dia seguinte, mas a sua cauda iluminou o céu do sul no Natal. Terry Lovejoy, um astrônomo amador australiano, o havia encontrado três semanas antes. O Galaxy o mostra até a perda do seu núcleo."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/C/2011_W3_(Lovejoy)",
+      "fr": "https://fr.wikipedia.org/wiki/C/2011_W3_(Lovejoy)",
+      "es": "https://es.wikipedia.org/wiki/C/2011_W3_(Lovejoy)",
+      "pt-BR": "https://pt.wikipedia.org/wiki/C/2011_W3_(Lovejoy)"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.0875,
+      "source": "sekanina-chodas-2012-lovejoy",
+      "method": "derived",
+      "uncertainty": 0.0125,
+      "detail": {
+        "en": "estimated from its dust, just after it passed the Sun",
+        "fr": "estimé d’après sa poussière, juste après son passage près du Soleil",
+        "es": "estimado a partir de su polvo, justo después de su paso junto al Sol",
+        "pt-BR": "estimado a partir da sua poeira, logo depois da sua passagem pelo Sol"
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=C/2011 W3;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

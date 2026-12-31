@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "li-2016-siding-spring",
+  "role": "fact-source",
+  "publisher": "Li et al.",
+  "title": "Seasonal Evolution on the Nucleus of Comet C/2013 A1 (Siding Spring)",
+  "url": "https://arxiv.org/abs/1601.03709",
+  "kind": "article",
+  "journal": "The Astrophysical Journal Letters",
+  "published": "2016",
+  "accessed": "2026-12-31"
+}

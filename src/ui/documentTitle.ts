@@ -20,7 +20,7 @@
  */
 import { getLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
-import { articleOrbitOf } from '@/config/catalog';
+import { bodyTitleKey } from '@/config/catalog';
 import { NAVIGABLE_BODIES, isNavigableTarget } from '@/config/navigable';
 import {
   eclipseTitleKey,
@@ -58,9 +58,7 @@ export function setupDocumentTitle(): DocumentTitle {
           t(
             isNavigableTarget(current)
               ? 'title.instrument'
-              : articleOrbitOf(NAVIGABLE_BODIES.get(current))
-                ? 'title.articleOrbit'
-                : 'title.body',
+              : bodyTitleKey(NAVIGABLE_BODIES.get(current)),
             { name: bodyDisplayName(current) }
           );
   };

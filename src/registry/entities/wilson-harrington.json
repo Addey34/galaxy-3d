@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "wilson-harrington",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Wilson-Harrington",
+      "fr": "Wilson-Harrington",
+      "es": "Wilson-Harrington",
+      "pt-BR": "Wilson-Harrington"
+    },
+    "a": 2.626374659008361,
+    "e": 0.6308354604219704,
+    "iDeg": 2.79854771143536,
+    "omDeg": 266.7220794402134,
+    "wDeg": 95.51120391898031,
+    "maDeg": 283.901558465611,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0xc9a6e0",
+    "fallbackColor": "0x484848",
+    "description": {
+      "en": "It was seen as a comet for a few days only. In November 1949, Albert Wilson and Robert Harrington photographed it with a tail, at Palomar in California, then lost it. Thirty years later Eleanor Helin found an ordinary asteroid at the same observatory: it was the same world. No tail has been seen since. It is 4 kilometres wide and crosses the orbit of Earth.",
+      "fr": "On ne l’a vu en comète que quelques jours. En novembre 1949, Albert Wilson et Robert Harrington l’ont photographié avec une queue, à Palomar en Californie, puis l’ont perdu. Trente ans plus tard, Eleanor Helin a trouvé un astéroïde ordinaire dans le même observatoire : c’était le même monde. On n’a plus vu de queue depuis. Il mesure 4 kilomètres et croise l’orbite de la Terre.",
+      "es": "Solo se vio como cometa unos días. En noviembre de 1949, Albert Wilson y Robert Harrington lo fotografiaron con cola, en Palomar, California, y luego lo perdieron. Treinta años después, Eleanor Helin halló un asteroide corriente en el mismo observatorio: era el mismo mundo. Desde entonces no se ha visto ninguna cola. Mide 4 kilómetros y cruza la órbita de la Tierra.",
+      "pt-BR": "Só foi visto como cometa por alguns dias. Em novembro de 1949, Albert Wilson e Robert Harrington o fotografaram com uma cauda, em Palomar, na Califórnia, e depois o perderam. Trinta anos mais tarde, Eleanor Helin encontrou um asteroide comum no mesmo observatório: era o mesmo mundo. Desde então não se viu mais nenhuma cauda. Mede 4 quilômetros e cruza a órbita da Terra."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/4015_Wilson%E2%80%93Harrington",
+      "fr": "https://fr.wikipedia.org/wiki/(4015)_Wilson-Harrington",
+      "es": "https://es.wikipedia.org/wiki/(4015)_Wilson-Harrington",
+      "pt-BR": "https://pt.wikipedia.org/wiki/4015_Wilson-Harrington"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 4
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.25,
+      "detail": "radiusFromDiameter",
+      "citation": "H. Campins et al. (1995) Planet. Space Sci., v.43, pp.733-736"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 3.5736,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "detail": "partialLightcurve",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (4015;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

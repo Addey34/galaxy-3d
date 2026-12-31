@@ -74,8 +74,23 @@ const COMPONENTS_PER_SAMPLE = 6;
  *
  * Le seuil ne concerne QUE le choix de l'interpolation : les echantillons, eux, restent les
  * memes dans les deux branches.
+ *
+ * Une orbite très allongée n'a pas UNE vitesse : Lovejoy met six siècles à revenir et frôle le Soleil en quelques heures. La même
+ * question se pose donc aussi LÀ OÙ EST LE CORPS (`isFastHere`), sur la durée du tour qu'il ferait à sa distance du moment (2026-12-31).
  */
 export const MIN_SAMPLES_PER_ORBIT_FOR_HERMITE = 100;
+
+/**
+ * Le seuil LOCAL est de cinquante pas par tour, et non cent : au pas de quatre jours, 0,67 UA, en deçà de Vénus. La cubique s'y trompe
+ * d'une soixantaine de kilomètres et l'écart croît comme 1/r⁵ (345 000 km pour Phaéton à son périhélie). Plus loin, la dynamique ne connaît que le
+ * Soleil et perd contre elle près d'une planète : à cent pas, 2024 YR4 passait à 27 000 km de la Lune, pour 23 000 selon Horizons.
+ */
+export const MIN_SAMPLES_PER_LOCAL_TURN = 50;
+
+/** Vrai si, à la distance `r2` (UA²) de son astre, un corps ferait le tour en trop peu de pas de son fichier pour la cubique. */
+const isFastHere = (r2: number, mu: number, stepDays: number): boolean =>
+  4 * Math.PI ** 2 * r2 ** 1.5 <
+  mu * (MIN_SAMPLES_PER_LOCAL_TURN * stepDays) ** 2;
 
 /** Un corps sans segment inscrit (cf. `_segmentsOf`). */
 const NO_SEGMENTS: readonly string[] = [];
@@ -1817,23 +1832,29 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     // Un SEGMENT existe parce que son pas ne résout pas l'orbite (BepiColombo fait le tour de
     // Mercure en quelques heures, ancres toutes les 12 h) : il se propage toujours, et sa
     // « période catalogue » n'existe pas. Mesuré contre son propre tirage au pas de 10 min.
-    if (body.manifest.segmentOf === undefined) {
-      if (dynamics.periodDays === undefined) return null;
-      // Combien d'echantillons par revolution le fichier offre-t-il ? Au-dela du seuil la
-      // cubique est adequate et on la laisse faire : les planetes et les sondes, dont la
-      // periode se compte en annees, ne passent jamais par ici. Le critere porte sur la
-      // periode CATALOGUE, stable, et non sur la periode osculatrice de l'etat courant
-      // (cf. `BodyDynamics.periodDays`) : la branche doit etre la meme sur toute la
-      // trajectoire d'un corps, sinon on raccorde deux interpolations differentes au milieu.
-      if (dynamics.periodDays / stepDays >= MIN_SAMPLES_PER_ORBIT_FOR_HERMITE) {
-        return null;
-      }
-    }
-
     const mu = dynamics.mu;
     const values = body.samples;
     const a = index * COMPONENTS_PER_SAMPLE;
     const b = a + COMPONENTS_PER_SAMPLE;
+    if (
+      body.manifest.segmentOf === undefined &&
+      // Combien d'echantillons par revolution le fichier offre-t-il ? Au-dela du seuil la
+      // cubique est adequate et on la laisse faire. Le critere porte sur la periode CATALOGUE,
+      // stable, et non sur la periode osculatrice de l'etat courant (cf. `BodyDynamics.periodDays`).
+      (dynamics.periodDays ?? Infinity) / stepDays >=
+        MIN_SAMPLES_PER_ORBIT_FOR_HERMITE &&
+      // Puis la même question à l'endroit où il est. Les deux courbes passent par les mêmes ancres, avec la même vitesse : changer de
+      // l'une à l'autre d'un intervalle au suivant ne fait pas de saut.
+      !isFastHere(
+        Math.min(
+          values[a] ** 2 + values[a + 1] ** 2 + values[a + 2] ** 2,
+          values[b] ** 2 + values[b + 1] ** 2 + values[b + 2] ** 2
+        ),
+        mu,
+        stepDays
+      )
+    )
+      return null;
 
     _stateR.set(values[a], values[a + 1], values[a + 2]);
     _stateV.set(values[a + 3], values[a + 4], values[a + 5]);

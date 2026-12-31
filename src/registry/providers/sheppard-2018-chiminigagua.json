@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sheppard-2018-chiminigagua",
+  "role": "fact-source",
+  "publisher": "Sheppard et al.",
+  "title": "The Albedos, Sizes, Colors and Satellites of Dwarf Planets Compared with Newly Measured Dwarf Planet 2013 FY27",
+  "url": "https://arxiv.org/abs/1809.02184",
+  "kind": "article",
+  "journal": "The Astronomical Journal",
+  "published": "2018",
+  "accessed": "2026-12-31"
+}

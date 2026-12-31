@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sekanina-kracht-2015-ison",
+  "role": "fact-source",
+  "publisher": "Sekanina and Kracht",
+  "title": "Disintegration of Comet C/2012 S1 (ISON) Shortly Before Perihelion: Evidence from Independent Data Sets",
+  "url": "https://arxiv.org/abs/1404.5968",
+  "kind": "article",
+  "journal": "arXiv",
+  "published": "2015",
+  "accessed": "2026-12-31"
+}

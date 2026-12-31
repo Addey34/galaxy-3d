@@ -823,9 +823,11 @@ function wireChrome(): {
     );
     announceLateCraft = () =>
       void lateWorldsModule().then(
-        ({ lateCraftCoverage }) => {
-          const coverage = lateCraftCoverage();
-          lateCraft = new Set(coverage.map(({ name }) => name));
+        ({ lateCoverage }) => {
+          const coverage = lateCoverage();
+          lateCraft = new Set(
+            coverage.flatMap(({ name, craft }) => (craft ? [name] : []))
+          );
           navigableAnchors.announce(coverage);
         },
         () => {} // la palette réessaie d'elle-même à sa prochaine ouverture
@@ -1117,8 +1119,9 @@ function wireChrome(): {
       // Une sonde sans position à cette date n'est à aucune distance : la caméra regarde le système, pas elle.
       const absent =
         targeted !== null &&
-        NAVIGABLE_TARGETS.has(targeted) &&
-        !navigableAnchors.isAvailable(targeted);
+        (NAVIGABLE_TARGETS.has(targeted)
+          ? !navigableAnchors.isAvailable(targeted)
+          : (sceneSystem.getBody(targeted)?.isNowhere() ?? false));
       bodyInfo.updateLive(
         currentMode === 'explo' && !absent
           ? cameraSystem.getDistanceToTargetSceneUnits()

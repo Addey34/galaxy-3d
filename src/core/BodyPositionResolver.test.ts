@@ -60,6 +60,22 @@ function makeResolver(parts: {
 }
 
 describe('BodyPositionResolver', () => {
+  it('ne place pas un monde hors de ses dates, même quand une source répondrait', () => {
+    const position = new THREE.Vector3(1, 0, 0);
+    const resolver = makeResolver({
+      horizons: { getHeliocentricAU: () => position },
+      elements: { getHeliocentricAU: () => position },
+    });
+    const fallen = {
+      orbitalElements: elementsAt(1),
+      lifespan: { fromMs: -Infinity, toMs: DATE.getTime() },
+    } as unknown as CelestialBodyConfig;
+    const after = new Date(DATE.getTime() + 1);
+    expect(resolver.resolve('fallen', fallen, DATE)).not.toBeNull();
+    expect(resolver.resolve('fallen', fallen, after)).toBeNull();
+    expect(resolver.resolveSource('fallen', fallen, after)).toBeNull();
+  });
+
   it('utilise les éléments RELATIFS pour un corps parent-relative', () => {
     const relative = elementsAt(0.008);
     const absolute = elementsAt(2);

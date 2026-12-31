@@ -832,6 +832,11 @@ const index = {
       title: 'Comet Hyakutake',
       url: 'https://sci.esa.int/web/soho/-/12367-comet-hyakutake',
     },
+    mpc: {
+      publisher: 'IAU Minor Planet Center',
+      title: 'Minor Planet Electronic Circulars',
+      url: 'https://minorplanetcenter.net/mpec/RecentMPECs.html',
+    },
     nasa: {
       publisher: 'NASA',
       title:

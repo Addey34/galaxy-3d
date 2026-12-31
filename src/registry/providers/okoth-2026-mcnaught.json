@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "okoth-2026-mcnaught",
+  "role": "fact-source",
+  "publisher": "Okoth et al.",
+  "title": "Rotation Period of C/2006 P1 (McNaught) Through Morphological Analysis with Narrowband Imaging",
+  "url": "https://arxiv.org/abs/2603.00389",
+  "kind": "article",
+  "journal": "Monthly Notices of the Royal Astronomical Society",
+  "published": "2026",
+  "accessed": "2026-12-31"
+}

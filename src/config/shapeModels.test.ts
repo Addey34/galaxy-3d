@@ -46,10 +46,13 @@ const DEFINED_AXIS_RATIO = 1.03;
  * qu'en basse résolution.
  * Hydre (14,1°, 2026-12-28) : le pôle est celui que Porter et al. (2021) ajustent sur les photos avec la forme ; les photos le
  * confirment, et un seul côté de la lune a été vu, donc l'axe d'inertie du modèle dépend d'un dos que personne n'a photographié.
+ * Justitia (10,05°, 2026-12-31) : DAMIT 4966 (Marciniak et al. 2025), axe et forme ajustés ensemble sur ses variations d'éclat. Une forme
+ * tirée de la seule lumière rend mal l'épaisseur le long de l'axe ; le pôle, lui, est ce que la lumière mesure le mieux.
  */
 const MEASURED_POLE_FRAME: Readonly<Record<string, number>> = {
   gaspra: 12,
   hydra: 15,
+  justitia: 11,
 };
 
 /**

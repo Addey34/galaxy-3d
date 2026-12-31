@@ -716,6 +716,112 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  'liu-2025-tsuchinshan-atlas': {
+    'tsuchinshan-atlas': {
+      radiusKm: {
+        value: 5.9,
+        quote:
+          'we estimated the upper limit of the nucleus radius to be $\\sim\\!5.9\\pm0.2$ km, assuming a geometric albedo of 0.04',
+      },
+    },
+  },
+  'sekanina-kracht-2015-ison': {
+    ison: {
+      radiusKm: {
+        value: 0.5,
+        quote: 'was 1.0 ± 0.07 km,7 which of course is still an upper limit',
+      },
+    },
+  },
+  'hui-li-2018-siding-spring': {
+    'siding-spring': {
+      radiusKm: {
+        value: 0.5,
+        quote: '0.5 km as the nucleus size of C/2013 A1',
+      },
+    },
+  },
+  'li-2016-siding-spring': {
+    'siding-spring': {
+      rotationPeriod: {
+        value: 8,
+        quote:
+          'determined from the periodic brightness variation in the coma to be 8.00$\\pm$0.08 hours',
+      },
+    },
+  },
+  'okoth-2026-mcnaught': {
+    mcnaught: {
+      rotationPeriod: {
+        value: 11.8,
+        quote: 'rotation period of 11.8 ± 0.5 h',
+      },
+    },
+  },
+  'sekanina-chodas-2012-lovejoy': {
+    lovejoy: {
+      radiusKm: {
+        value: 0.0875,
+        quote: 'as large as 150-200 meters in diameter',
+      },
+    },
+  },
+  'ye-2020-pons-brooks': {
+    'pons-brooks': {
+      radiusKm: {
+        value: 17,
+        quote:
+          'We derive a nucleus radius of $17\\pm6$ km from the nucleus photometry, though this number is likely an overestimation',
+      },
+    },
+  },
+  'jewitt-2018-311p': {
+    '311p-panstarrs': {
+      radiusKm: { value: 0.19, quote: 'circle with radius 190±30 m' },
+    },
+  },
+  'moskovitz-2020-duende': {
+    duende: {
+      radiusKm: {
+        value: Number((Math.cbrt(20 * 20 * 40) / 2000).toFixed(4)),
+        quote:
+          'ellipsoid 20 meters along its short axes and 40 meters along its major axis',
+      },
+    },
+  },
+  'cneos-2008-tc3': {
+    '2008-tc3': {
+      radiusKm: {
+        value: 0.00175,
+        quote: 'it was estimated to be in the range of 2-5 meters in diameter',
+      },
+    },
+  },
+  'sheppard-2018-chiminigagua': {
+    chiminigagua: {
+      radiusKm: {
+        value: 765 / 2,
+        quote: 'giving an effective diameter of D = 765 +80-85 km',
+      },
+    },
+  },
+  'pal-2012-dziewanna': {
+    dziewanna: {
+      radiusKm: {
+        value: 235,
+        quote:
+          'The derived diameter of Sedna and 2010 EK139 are 995 +/- 80 km and 470 +35/-10 km',
+      },
+    },
+  },
+  'nssdca-shoemaker-levy-9': {
+    'shoemaker-levy-9': {
+      radiusKm: {
+        value: 1,
+        quote: 'fragments with diameters estimated at up to 2 kilometers',
+      },
+    },
+  },
   'rivkin-2025-yr4': {
     '2024-yr4': {
       radiusKm: {

@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "mcnaught",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "McNaught",
+      "fr": "McNaught",
+      "es": "McNaught",
+      "pt-BR": "McNaught"
+    },
+    "a": 2044.538331504564,
+    "e": 0.9999158199698367,
+    "iDeg": 77.99501223751282,
+    "omDeg": 267.2635200994141,
+    "wDeg": 156.0441326913167,
+    "maDeg": 0.07390843201756983,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "comet",
+    "color": "0xffe9c4",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "The great comet of January 2007, the brightest in more than forty years: around 12 January it could be seen in broad daylight, next to the Sun. A few days later, in the southern sky, its tail spread out like a huge fan. Robert McNaught had found it in August 2006 in Australia. Along its present path, one lap takes about ninety thousand years.",
+      "fr": "La grande comète de janvier 2007, la plus brillante depuis plus de quarante ans : vers le 12 janvier, on la voyait en plein jour, à côté du Soleil. Quelques jours plus tard, dans le ciel du sud, sa queue s’ouvrait comme un immense éventail. Robert McNaught l’avait trouvée en août 2006 en Australie. Sur sa route actuelle, un tour prend environ quatre-vingt-dix mille ans.",
+      "es": "El gran cometa de enero de 2007, el más brillante en más de cuarenta años: hacia el 12 de enero se veía a plena luz del día, junto al Sol. Unos días después, en el cielo del sur, su cola se abría como un inmenso abanico. Robert McNaught lo había hallado en agosto de 2006 en Australia. En su camino actual, una vuelta lleva unos noventa mil años.",
+      "pt-BR": "O grande cometa de janeiro de 2007, o mais brilhante em mais de quarenta anos: por volta de 12 de janeiro, era visto em plena luz do dia, ao lado do Sol. Alguns dias depois, no céu do sul, a sua cauda se abria como um imenso leque. Robert McNaught o havia encontrado em agosto de 2006 na Austrália. No seu caminho atual, uma volta leva cerca de noventa mil anos."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_McNaught",
+      "fr": "https://fr.wikipedia.org/wiki/C/2006_P1_(McNaught)",
+      "es": "https://es.wikipedia.org/wiki/Cometa_McNaught",
+      "pt-BR": "https://pt.wikipedia.org/wiki/Cometa_McNaught"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 2.5,
+      "published": false,
+      "reason": {
+        "en": "Never measured: the dust hid the nucleus, and we found no published size. It is drawn 5 km wide, the size of comet NEOWISE, only so that it can be seen.",
+        "fr": "Jamais mesuré : la poussière cachait le noyau, et nous n’avons trouvé aucune taille publiée. Il est dessiné large de 5 km, comme la comète NEOWISE, seulement pour qu’on puisse le voir.",
+        "es": "Nunca se ha medido: el polvo ocultaba el núcleo, y no hemos encontrado ningún tamaño publicado. Se dibuja con 5 km de ancho, como el cometa NEOWISE, solo para que pueda verse.",
+        "pt-BR": "Nunca foi medido: a poeira escondia o núcleo, e não encontramos nenhum tamanho publicado. É desenhado com 5 km de largura, como o cometa NEOWISE, apenas para que possa ser visto."
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 11.8,
+      "source": "okoth-2026-mcnaught",
+      "method": "measured",
+      "uncertainty": 0.5
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=C/2006 P1;, CENTER=500@0).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

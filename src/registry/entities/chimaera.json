@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "chimaera",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Chimaera",
+      "fr": "Chimère",
+      "es": "Quimera",
+      "pt-BR": "Chimaera"
+    },
+    "a": 2.461177383369929,
+    "e": 0.111655356933564,
+    "iDeg": 14.12604740271555,
+    "omDeg": 308.2783689831094,
+    "wDeg": 125.0886585196088,
+    "maDeg": 343.6426783680422,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x8a9a8c",
+    "fallbackColor": "0x484848",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.68,
+      "albedo": 0.0372,
+      "albedoSource": "IRAS-A-FPA-3-RDR-IMPS-V6.0 (JPL SBDB), 0.0372 +/- 0.002",
+      "colourSource": null,
+      "credit": {
+        "en": "Light curves, convex shape model (its hollows are not drawn) by J. Ďurech & J. Hanuš 2023 (A&A 675, A24), DAMIT model 13874 (CC BY 4.0), used at its full 1,144 facets and scaled to its published diameter of 44.09 km.",
+        "fr": "Courbes de lumière, modèle de forme convexe (ses creux ne sont pas dessinés) de J. Ďurech & J. Hanuš 2023 (A&A 675, A24), modèle DAMIT 13874 (CC BY 4.0), employé avec ses 1 144 facettes et mis à l’échelle de son diamètre publié, 44,09 km.",
+        "es": "Curvas de luz, modelo de forma convexo (sus huecos no están dibujados) de J. Ďurech & J. Hanuš 2023 (A&A 675, A24), modelo DAMIT 13874 (CC BY 4.0), usado con sus 1144 facetas completas y puesto a la escala de su diámetro publicado, 44,09 km.",
+        "pt-BR": "Curvas de luz, modelo de forma convexo (os seus côncavos não são desenhados) de J. Ďurech & J. Hanuš 2023 (A&A 675, A24), modelo DAMIT 13874 (CC BY 4.0), usado com as suas 1144 facetas completas e posto na escala do seu diâmetro publicado, 44,09 km."
+      }
+    },
+    "description": {
+      "en": "A very dark asteroid, 44 kilometres wide, the biggest piece of a family born from a great collision. MBR Explorer, the Emirates’ spacecraft, should fly past it in the early 2030s, on its way to Justitia. K. Lohnert found it in Heidelberg in 1907. It bears the name of the Chimera, the monster of Greek myth with a lion’s head, a goat’s body and a snake’s tail.",
+      "fr": "Un astéroïde très sombre de 44 kilomètres, le plus gros morceau d’une famille née d’une grande collision. MBR Explorer, la sonde des Émirats, doit le survoler au début des années 2030, en route vers Justitia. K. Lohnert l’a trouvé à Heidelberg en 1907. Il porte le nom de la Chimère, le monstre de la mythologie grecque à tête de lion, corps de chèvre et queue de serpent.",
+      "es": "Un asteroide muy oscuro de 44 kilómetros, el trozo más grande de una familia nacida de un gran choque. MBR Explorer, la sonda de los Emiratos, debe sobrevolarlo a principios de la década de 2030, de camino a Justicia. K. Lohnert lo halló en Heidelberg en 1907. Lleva el nombre de la Quimera, el monstruo de la mitología griega con cabeza de león, cuerpo de cabra y cola de serpiente.",
+      "pt-BR": "Um asteroide muito escuro de 44 quilômetros, o maior pedaço de uma família nascida de uma grande colisão. A MBR Explorer, a sonda dos Emirados, deve sobrevoá-lo no início da década de 2030, a caminho de Justitia. K. Lohnert o encontrou em Heidelberg em 1907. Tem o nome da Quimera, o monstro da mitologia grega com cabeça de leão, corpo de cabra e cauda de serpente."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/623_Chimaera",
+      "fr": "https://fr.wikipedia.org/wiki/(623)_Chim%C3%A8re",
+      "es": "https://es.wikipedia.org/wiki/(623)_Quimera",
+      "pt-BR": "https://pt.wikipedia.org/wiki/623_Chimaera"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 44.09
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.5,
+      "detail": "radiusFromDiameter",
+      "citation": "IRAS-A-FPA-3-RDR-IMPS-V6.0"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 82.5,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 13874, Ďurech & Hanuš (2023)"
+    },
+    "rotationPeriod": {
+      "value": 14.6241,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 13874, Ďurech & Hanuš (2023)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (623;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

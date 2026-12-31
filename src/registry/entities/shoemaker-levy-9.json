@@ -1,0 +1,136 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "shoemaker-levy-9",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Shoemaker-Levy 9",
+      "fr": "Shoemaker-Levy 9",
+      "es": "Shoemaker-Levy 9",
+      "pt-BR": "Shoemaker-Levy 9"
+    },
+    "a": 6.835199945075555,
+    "e": 0.2128814846925464,
+    "iDeg": 5.935513713742791,
+    "omDeg": 220.6800824727586,
+    "wDeg": 354.9341584873779,
+    "maDeg": 2.353728392642874,
+    "epoch": "1994-05-08T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0xff8fb0",
+    "fallbackColor": "0x606060",
+    "lifespan": {
+      "from": "1992-07-15T02:00:00.000Z",
+      "to": "1994-07-18T06:50:00.000Z"
+    },
+    "aroundPlanet": true,
+    "description": {
+      "en": "The comet that fell on Jupiter. The planet had captured it, and in July 1992 it passed so close that it broke into some twenty pieces, strung out like a pearl necklace. Carolyn and Eugene Shoemaker and David Levy found it in March 1993. From 16 to 22 July 1994 the pieces struck one after another. Galaxy shows fragment G, one of the biggest: on 18 July it left a dark mark wider than Earth.",
+      "fr": "La comète qui est tombée sur Jupiter. La planète l’avait capturée, et en juillet 1992 elle est passée si près qu’elle s’est brisée en une vingtaine de morceaux, alignés comme un collier de perles. Carolyn et Eugene Shoemaker et David Levy l’ont trouvée en mars 1993. Du 16 au 22 juillet 1994, les morceaux ont frappé l’un après l’autre. Galaxy montre le fragment G, l’un des plus gros : le 18 juillet, il a laissé une tache sombre plus large que la Terre.",
+      "es": "El cometa que cayó sobre Júpiter. El planeta lo había capturado, y en julio de 1992 pasó tan cerca que se rompió en unos veinte trozos, alineados como un collar de perlas. Carolyn y Eugene Shoemaker y David Levy lo hallaron en marzo de 1993. Del 16 al 22 de julio de 1994, los trozos golpearon uno tras otro. Galaxy muestra el fragmento G, uno de los más grandes: el 18 de julio dejó una mancha oscura más ancha que la Tierra.",
+      "pt-BR": "O cometa que caiu em Júpiter. O planeta o havia capturado, e em julho de 1992 ele passou tão perto que se partiu em cerca de vinte pedaços, alinhados como um colar de pérolas. Carolyn e Eugene Shoemaker e David Levy o encontraram em março de 1993. De 16 a 22 de julho de 1994, os pedaços bateram um após o outro. O Galaxy mostra o fragmento G, um dos maiores: em 18 de julho, ele deixou uma mancha escura mais larga que a Terra."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_Shoemaker%E2%80%93Levy_9",
+      "fr": "https://fr.wikipedia.org/wiki/Shoemaker-Levy_9",
+      "es": "https://es.wikipedia.org/wiki/Cometa_Shoemaker-Levy_9",
+      "pt-BR": "https://pt.wikipedia.org/wiki/Cometa_Shoemaker-Levy_9"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 2
+      },
+      "source": "nssdca-shoemaker-levy-9",
+      "method": "derived",
+      "detail": {
+        "en": "at most: the fragments were estimated at up to 2 km wide",
+        "fr": "au plus : les fragments étaient estimés à 2 km de large au maximum",
+        "es": "como máximo: se estimó que los fragmentos medían hasta 2 km de ancho",
+        "pt-BR": "no máximo: estimou-se que os fragmentos tinham até 2 km de largura"
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    },
+    "distanceAU": {
+      "published": false,
+      "reason": {
+        "en": "This fragment went around Jupiter, not around the Sun: a mean distance from the Sun would say nothing about it.",
+        "fr": "Ce fragment tournait autour de Jupiter, pas autour du Soleil : une distance moyenne au Soleil ne dirait rien de lui.",
+        "es": "Este fragmento giraba alrededor de Júpiter, no del Sol: una distancia media al Sol no diría nada de él.",
+        "pt-BR": "Este fragmento girava ao redor de Júpiter, não do Sol: uma distância média ao Sol não diria nada sobre ele."
+      }
+    },
+    "orbitPeriodDays": {
+      "published": false,
+      "reason": {
+        "en": "This fragment went around Jupiter, not around the Sun: it had no year. Its last lap, from July 1992 to its fall, took two years.",
+        "fr": "Ce fragment tournait autour de Jupiter, pas autour du Soleil : il n’avait pas d’année. Son dernier tour, de juillet 1992 à sa chute, a duré deux ans.",
+        "es": "Este fragmento giraba alrededor de Júpiter, no del Sol: no tenía año. Su última vuelta, de julio de 1992 a su caída, duró dos años.",
+        "pt-BR": "Este fragmento girava ao redor de Júpiter, não do Sol: não tinha ano. A sua última volta, de julho de 1992 até a queda, durou dois anos."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=D/1993 F2-G;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

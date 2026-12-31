@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "elst-pizarro",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Elst-Pizarro",
+      "fr": "Elst-Pizarro",
+      "es": "Elst-Pizarro",
+      "pt-BR": "Elst-Pizarro"
+    },
+    "a": 3.163249079829115,
+    "e": 0.1554865015555948,
+    "iDeg": 1.390038861466667,
+    "omDeg": 160.0978682596283,
+    "wDeg": 131.8957556179282,
+    "maDeg": 105.2743935299112,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0xd8c48f",
+    "fallbackColor": "0x484848",
+    "description": {
+      "en": "Asteroid or comet? Both. It lives in the asteroid belt, between Mars and Jupiter, but in 1996 Eric Elst and Guido Pizarro saw it with a tail, the first time for a world of the belt. The tail came back in 2001 and in 2007, each time near its closest point to the Sun: there is probably ice under its ground. It is 3.2 kilometres wide and spins in three and a half hours.",
+      "fr": "Astéroïde ou comète ? Les deux. Il vit dans la ceinture d’astéroïdes, entre Mars et Jupiter, mais en 1996 Eric Elst et Guido Pizarro l’ont vu avec une queue, une première pour un monde de la ceinture. La queue est revenue en 2001 et en 2007, chaque fois vers son point le plus proche du Soleil : il y a sans doute de la glace sous son sol. Il mesure 3,2 kilomètres et tourne en trois heures et demie.",
+      "es": "¿Asteroide o cometa? Las dos cosas. Vive en el cinturón de asteroides, entre Marte y Júpiter, pero en 1996 Eric Elst y Guido Pizarro lo vieron con cola, algo nuevo para un mundo del cinturón. La cola volvió en 2001 y en 2007, cada vez cerca de su punto más próximo al Sol: seguramente hay hielo bajo su suelo. Mide 3,2 kilómetros y gira en tres horas y media.",
+      "pt-BR": "Asteroide ou cometa? Os dois. Ele vive no cinturão de asteroides, entre Marte e Júpiter, mas em 1996 Eric Elst e Guido Pizarro o viram com uma cauda, a primeira vez para um mundo do cinturão. A cauda voltou em 2001 e em 2007, sempre perto do seu ponto mais próximo do Sol: provavelmente há gelo sob o seu solo. Mede 3,2 quilômetros e gira em três horas e meia."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/7968_Elst%E2%80%93Pizarro",
+      "fr": "https://fr.wikipedia.org/wiki/(7968)_Elst-Pizarro",
+      "es": "https://es.wikipedia.org/wiki/(7968)_Elst-Pizarro",
+      "pt-BR": "https://pt.wikipedia.org/wiki/7968_Elst-Pizarro"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 3.2
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.1,
+      "detail": "radiusFromDiameter",
+      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[ambos] (http://adsabs.harvard.edu/abs/2012ApJ...747...49B)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 3.471,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (7968;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

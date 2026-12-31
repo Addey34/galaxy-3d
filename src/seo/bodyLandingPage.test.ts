@@ -100,7 +100,9 @@ describe('pages d’atterrissage par corps', () => {
       expect(page.description).toMatch(
         page.article
           ? /on an orbit based on [^.]+(\.[^.]*)?\.$/
-          : /right now\.$/
+          : page.until
+            ? /in 3D, until \w+ \d+, \d{4}\.$/
+            : /right now\.$/
       );
     }
   });
@@ -178,6 +180,32 @@ describe('pages d’atterrissage par corps', () => {
           ),
           page.slug
         ).toBe(page.article !== undefined && !page.photos);
+      }
+    }
+  });
+
+  it('ne dit ni « en direct » ni « en ce moment » d’un monde qui n’existe plus', () => {
+    // ISON s'est défaite en 2013 : sa page promettait « position et orbite en direct » (2026-12-31).
+    const now = {
+      en: /live position|right now|is shown at its real position/,
+      fr: /en direct|en ce moment/,
+      es: /en directo|en este momento/,
+      'pt-BR': /ao vivo|neste momento/,
+    };
+    for (const locale of LOCALES) {
+      const gone = bodyLandingPages(CELESTIAL_CONFIG, ORIGIN, locale).filter(
+        (page) => page.until
+      );
+      expect(gone.map((page) => page.body).sort()).toEqual([
+        '2008-tc3',
+        'ison',
+        'lovejoy',
+        'shoemaker-levy-9',
+      ]);
+      for (const page of gone) {
+        const text = `${page.title} ${page.description} ${renderBodyPage(BASE_HTML, page)}`;
+        expect(now[locale].test(text), `${locale} ${page.slug}`).toBe(false);
+        expect(text.split(page.until!).length).toBeGreaterThan(2);
       }
     }
   });

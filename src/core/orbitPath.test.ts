@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import type { CelestialBodyConfig, CelestialConfig } from '@/types';
 import type { BodyPositionResolver } from './BodyPositionResolver';
 import type { ScaleService } from './ScaleService';
+import { OrbitalElementsService } from './OrbitalElementsService';
+import { SQRT_K } from './ScaleService';
 import { OrbitPathBuilder } from './orbitPath';
 
 /**
@@ -72,6 +74,7 @@ describe('OrbitPathBuilder', () => {
         ascendingNodeRad: 0,
         argPerihelionRad: 0,
         meanAnomalyAtEpochRad: 0.3,
+        periodDays: 100,
         epoch: new Date('2000-01-01T00:00:00Z'),
       },
     } as CelestialBodyConfig;
@@ -90,6 +93,75 @@ describe('OrbitPathBuilder', () => {
     expect(Math.max(...days) - Math.min(...days)).toBeLessThanOrEqual(100);
     expect(Math.min(...days)).toBeLessThan(0);
     expect(Math.max(...days)).toBeGreaterThan(0);
+  });
+
+  it('une orbite ouverte vient du lointain, tourne au périhélie et repart sans se refermer', () => {
+    const elements = new OrbitalElementsService();
+    const config = {
+      kind: 'comet',
+      realData: {},
+      orbitalElements: {
+        semiMajorAxisAU: -9000,
+        eccentricity: 1 + 0.4 / 9000,
+        inclinationRad: 2.4,
+        ascendingNodeRad: 0.4,
+        argPerihelionRad: 5.4,
+        meanAnomalyAtEpochRad: 0.00001,
+        epoch: new Date('2026-01-01T00:00:00Z'),
+      },
+    } as unknown as CelestialBodyConfig;
+    const line = (mode: 'educ' | 'explo'): number[] => {
+      const builder = new OrbitPathBuilder(
+        {
+          precise: () => null,
+          elementsOnly: (cfg: CelestialBodyConfig, date: Date) =>
+            elements.getHeliocentricAU(cfg.orbitalElements!, date),
+        } as unknown as BodyPositionResolver,
+        { mode } as ScaleService,
+        { bodies: {} } as CelestialConfig,
+        new Map()
+      );
+      const points = builder.computeOrbitPoints('open', config, new Date())!;
+      return Array.from(
+        { length: points.length / 3 },
+        (_, i) => Math.hypot(...points.subarray(i * 3, i * 3 + 3)) / SQRT_K
+      );
+    };
+    const explo = line('explo');
+    expect(explo[0]).toBeCloseTo(40, 1);
+    expect(explo.at(-1)).toBeCloseTo(40, 1);
+    expect(Math.min(...explo)).toBeCloseTo(0.4, 3);
+    // En Éducatif, la même courbe, distances comprimées.
+    const educ = line('educ');
+    expect(educ[0]).toBeCloseTo(Math.sqrt(40), 1);
+    expect(Math.min(...educ)).toBeCloseTo(Math.sqrt(0.4), 2);
+  });
+
+  it('le trajet d’un monde disparu s’arrête où il a fini, et suit son fichier quand il en a un', () => {
+    const toMs = Date.parse('2025-06-01T00:00:00Z');
+    const asked: number[] = [];
+    const builder = new OrbitPathBuilder(
+      {
+        precise: (_n: string, _c: CelestialBodyConfig, date: Date) => {
+          asked.push(date.getTime());
+          return new THREE.Vector3(1, 0, 0);
+        },
+        elementsOnly: () => null,
+      } as unknown as BodyPositionResolver,
+      { mode: 'explo' } as ScaleService,
+      { bodies: {} } as CelestialConfig,
+      new Map()
+    );
+    const fromMs = toMs - 100 * DAY_MS;
+    const config = {
+      kind: 'comet',
+      realData: {},
+      lifespan: { fromMs, toMs },
+    } as unknown as CelestialBodyConfig;
+    const points = builder.computeOrbitPoints('sl9', config, new Date(), 11)!;
+    expect(points).toHaveLength(33);
+    expect(Math.min(...asked)).toBe(fromMs);
+    expect(Math.max(...asked)).toBe(toMs);
   });
 
   /**

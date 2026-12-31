@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "liu-2025-tsuchinshan-atlas",
+  "role": "fact-source",
+  "publisher": "Liu et al.",
+  "title": "Great comet C/2023 A3 (Tsuchinshan-ATLAS): dust loss before perihelion",
+  "url": "https://arxiv.org/abs/2507.12756",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics",
+  "published": "2025",
+  "accessed": "2026-12-31"
+}

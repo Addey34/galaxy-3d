@@ -15,6 +15,7 @@ import type {
 import { exploCameraDistance } from '@/core/ScaleService';
 import { DEG_TO_RAD as D2R } from '@/core/MathConstants';
 import { PLANETS_TO_SUN_MASS_RATIO } from '@/core/kepler';
+import { lifespanOf } from '@/core/lifespan';
 import { DETAIL, NOT_YET_SOURCED, derived } from './factSources';
 
 /** Éléments orbitaux d'un petit corps, dans les unités publiées (degrés, UA). */
@@ -24,7 +25,7 @@ export interface SmallBodyElements {
   /** Nom d'affichage localisé — renseigner par langue seulement là où il diffère de la
    *  clé capitalisée (français : Cérès, Hygie, Éris). Absent → clé capitalisée. */
   displayName?: { en?: string; fr?: string };
-  /** Demi-grand axe (UA). */
+  /** Demi-grand axe (UA) ; négatif pour une orbite ouverte (e > 1). */
   a: number;
   /** Excentricité. */
   e: number;
@@ -38,6 +39,10 @@ export interface SmallBodyElements {
   maDeg: number;
   /** Époque de référence des éléments (ISO). */
   epoch: string;
+  /** Le monde n'existe qu'entre ces instants (ISO) ; une borne absente est ouverte. */
+  lifespan?: { from?: string; to?: string };
+  /** Il tournait autour d'une planète : ni distance moyenne, ni année, ni repli sur ses éléments (Shoemaker-Levy 9). */
+  aroundPlanet?: true;
   /**
    * Éléments rapportés au barycentre du Système solaire (Horizons `CENTER=500@0`) — choisi
    * corps par corps sur mesure, cf. `OrbitalElements.barycentric`.
@@ -124,6 +129,9 @@ const DEFAULT_COLOR: Record<NonNullable<SmallBodyElements['kind']>, number> = {
  */
 export function smallBodyToConfig(el: SmallBodyElements): CelestialBodyConfig {
   const kind = el.kind ?? 'asteroid';
+  // Une orbite ouverte ne se referme pas, et un fragment pris par Jupiter ne tourne pas autour du Soleil : ni distance moyenne, ni année.
+  // La fiche dit pourquoi.
+  const closed = el.e < 1 && !el.aroundPlanet;
   // Un corps barycentrique orbite le Soleil PLUS les planètes : même μ que la propagation.
   const periodDays =
     (365.256 * Math.pow(el.a, 1.5)) /
@@ -158,20 +166,23 @@ export function smallBodyToConfig(el: SmallBodyElements): CelestialBodyConfig {
     ...(el.rotationBody !== undefined ? { rotationBody: el.rotationBody } : {}),
     realData: {
       radiusKm: el.radiusKm,
-      distanceAU: el.a,
-      orbitPeriodDays: periodDays,
+      ...(closed ? { distanceAU: el.a, orbitPeriodDays: periodDays } : {}),
       orbitalInclination: inclinationRad,
       ascendingNode: ascendingNodeRad,
       axialTilt: (el.axialTiltDeg ?? 0) * D2R,
       // Distance et période sont DÉRIVÉES des éléments osculateurs Horizons de ce même objet :
       // la provenance se déclare ici, une fois, plutôt que corps par corps.
       sources: {
-        distanceAU: derived('jpl-horizons', {
-          detail: DETAIL.osculatingSemiMajorAxis,
-        }),
-        orbitPeriodDays: derived('jpl-horizons', {
-          detail: DETAIL.keplerPeriod,
-        }),
+        ...(closed
+          ? {
+              distanceAU: derived('jpl-horizons', {
+                detail: DETAIL.osculatingSemiMajorAxis,
+              }),
+              orbitPeriodDays: derived('jpl-horizons', {
+                detail: DETAIL.keplerPeriod,
+              }),
+            }
+          : {}),
         ...el.sources,
       },
       // Sans obliquité déclarée, la scène tourne le corps autour d'un axe droit (0°) : une
@@ -194,19 +205,24 @@ export function smallBodyToConfig(el: SmallBodyElements): CelestialBodyConfig {
       ...(el.description ? { description: el.description } : {}),
       ...(el.wiki ? { wiki: el.wiki } : {}),
     },
-    orbitalElements: {
-      semiMajorAxisAU: el.a,
-      eccentricity: el.e,
-      inclinationRad,
-      ascendingNodeRad,
-      argPerihelionRad: el.wDeg * D2R,
-      meanAnomalyAtEpochRad: el.maDeg * D2R,
-      epoch: new Date(el.epoch),
-      ...(el.barycentric ? { barycentric: true } : {}),
-      ...(el.measuredMaxDistanceAU !== undefined
-        ? { measuredMaxDistanceAU: el.measuredMaxDistanceAU }
-        : {}),
-    },
+    ...(el.aroundPlanet
+      ? {}
+      : {
+          orbitalElements: {
+            semiMajorAxisAU: el.a,
+            eccentricity: el.e,
+            inclinationRad,
+            ascendingNodeRad,
+            argPerihelionRad: el.wDeg * D2R,
+            meanAnomalyAtEpochRad: el.maDeg * D2R,
+            epoch: new Date(el.epoch),
+            ...(el.barycentric ? { barycentric: true } : {}),
+            ...(el.measuredMaxDistanceAU !== undefined
+              ? { measuredMaxDistanceAU: el.measuredMaxDistanceAU }
+              : {}),
+          },
+        }),
+    ...(el.lifespan ? { lifespan: lifespanOf(el.lifespan) } : {}),
     cameraDistance: { educ: 2, explo: exploCameraDistance(el.radiusKm) },
   };
 }

@@ -1,0 +1,30 @@
+/* Un monde absent à la date de la scène : juste sous son nom, visible même quand la fiche est repliée (téléphone). */
+.bi-absence {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3) var(--sp-3);
+}
+.bi-absence[hidden] {
+  display: none;
+}
+.bi-absence p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.bi-absence-go {
+  min-height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid rgba(var(--accent), 0.95);
+  border-radius: var(--r-pill);
+  background: var(--surface-solid);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.bi-absence-go:hover {
+  background: var(--control-bg-hover);
+}

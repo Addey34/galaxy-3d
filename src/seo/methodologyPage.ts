@@ -41,7 +41,10 @@ import { OBLIQUITY_RAD } from '@/core/frames';
 import { ORBIT_SAMPLE_WARP_MIN_ECCENTRICITY } from '@/core/orbitPath';
 import { SQRT_K } from '@/core/ScaleService';
 import { educationalParentOrbitScale } from '@/core/educationalScale';
-import { MIN_SAMPLES_PER_ORBIT_FOR_HERMITE } from '@/core/HorizonsEphemerisService';
+import {
+  MIN_SAMPLES_PER_LOCAL_TURN,
+  MIN_SAMPLES_PER_ORBIT_FOR_HERMITE,
+} from '@/core/HorizonsEphemerisService';
 import { TT_MINUS_UTC } from '@/core/timeScale';
 import {
   TEMPORAL_CATEGORIES,
@@ -398,15 +401,16 @@ function flybySegmentText(
 }
 
 /**
- * LE PASSAGE D'UN PETIT CORPS PRÈS D'UNE PLANÈTE (2026-12-25), une phrase par fichier : ce n'est ni une sonde, ni un
- * survol de sonde, et l'astéroïde n'est jamais « en orbite » autour de la planète.
+ * LES PASSAGES DE PETITS CORPS PRÈS D'UNE PLANÈTE (2026-12-25), en une phrase depuis qu'ils sont plusieurs (2026-12-31) : ce ne sont ni des
+ * sondes, ni des survols de sonde. Qui, près de quoi, quand et à quel pas : tout est LU au manifeste.
  */
 function approachSegmentText(
   entries: readonly [string, EphemerisManifestEntry][],
   nameOf: (id: string, locale: DocLocale) => string,
   locale: DocLocale
 ): string {
-  return entries
+  if (entries.length === 0) return '';
+  const list = entries
     .map(([, e]) => {
       const who = escapeHtml(nameOf(e.segmentOf!, locale));
       const near = escapeHtml(nameOf(e.center, locale));
@@ -414,14 +418,21 @@ function approachSegmentText(
       const from = isoFromJd(e.startJdTdb);
       const to = isoFromJd(e.startJdTdb + (e.sampleCount - 1) * e.stepDays);
       const text: DocText = {
-        en: ` When the asteroid ${who} passes close to ${near}, whose gravity bends its path within hours, a short file takes over from ${from} to ${to}: its position relative to the centre of ${near}, every ${step}, propagated along the hyperbola between samples.`,
-        fr: ` Quand l’astéroïde ${who} passe près d’un corps dont la gravité plie sa route en quelques heures (${near}), un fichier court prend la main du ${from} au ${to} : sa position relative au centre de ce corps, toutes les ${step}, propagée le long de l’hyperbole entre deux échantillons.`,
-        es: ` Cuando el asteroide ${who} pasa cerca de un cuerpo cuya gravedad dobla su ruta en unas horas (${near}), un archivo corto toma el relevo del ${from} al ${to}: su posición relativa al centro de ese cuerpo, cada ${step}, propagada a lo largo de la hipérbola entre dos muestras.`,
-        'pt-BR': ` Quando o asteroide ${who} passa perto de um corpo cuja gravidade dobra a sua rota em poucas horas (${near}), um arquivo curto assume de ${from} a ${to}: a sua posição relativa ao centro desse corpo, a cada ${step}, propagada ao longo da hipérbole entre duas amostras.`,
+        en: `${who} (${near}, ${from} to ${to}, every ${step})`,
+        fr: `${who} (${near}, du ${from} au ${to}, toutes les ${step})`,
+        es: `${who} (${near}, del ${from} al ${to}, cada ${step})`,
+        'pt-BR': `${who} (${near}, de ${from} a ${to}, a cada ${step})`,
       };
       return text[locale];
     })
-    .join('');
+    .join('; ');
+  const text: DocText = {
+    en: ` When an asteroid or a comet passes close to a planet or the Moon, a short file takes over: its position relative to the centre of that body, propagated along its path around it between samples. It is the case of ${list}.`,
+    fr: ` Quand un astéroïde ou une comète passe près d’une planète ou de la Lune, un fichier court prend la main : sa position relative au centre de cet astre, propagée le long de son trajet autour de lui entre deux échantillons. C’est le cas de ${list.replaceAll('; ', ' ; ')}.`,
+    es: ` Cuando un asteroide o un cometa pasa cerca de un planeta o de la Luna, un archivo corto toma el relevo: su posición relativa al centro de ese cuerpo, propagada a lo largo de su trayecto a su alrededor entre dos muestras. Es el caso de ${list}.`,
+    'pt-BR': ` Quando um asteroide ou um cometa passa perto de um planeta ou da Lua, um arquivo curto assume: a sua posição relativa ao centro desse corpo, propagada ao longo do seu trajeto ao redor dele entre duas amostras. É o caso de ${list}.`,
+  };
+  return text[locale];
 }
 
 /**
@@ -1169,10 +1180,10 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
         'pt-BR': 'Entre duas amostras: interpolação condicional',
       }),
       `<p>${L({
-        en: `A Horizons file holds exact states at a fixed step. Between two of them, a cubic (Hermite) curve is only valid if the body moves smoothly over the interval, which is false as soon as it completes several turns within one step. Galaxy therefore counts how many samples one revolution spans, using the catalogue’s mean period. From ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} samples per orbit upwards it uses the cubic. Below that, it propagates each of the two surrounding states along its own two-body orbit and blends them smoothly, so both ends stay exactly on the data.`,
-        fr: `Un fichier Horizons contient des états exacts à pas fixe. Entre deux d’entre eux, une courbe cubique (Hermite) n’est valable que si le corps se déplace régulièrement sur l’intervalle, ce qui est faux dès qu’il fait plusieurs tours en un pas. Galaxy compte donc combien d’échantillons couvre une révolution, d’après la période moyenne du catalogue. À partir de ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} échantillons par orbite, il emploie la cubique. En dessous, il propage chacun des deux états qui encadrent la date le long de sa propre orbite à deux corps, puis les fond progressivement : chaque extrémité reste exactement sur les données.`,
-        es: `Un archivo Horizons contiene estados exactos con un paso fijo. Entre dos de ellos, una curva cúbica (de Hermite) solo es válida si el cuerpo se mueve suavemente en el intervalo, lo que es falso en cuanto da varias vueltas dentro de un paso. Galaxy cuenta por tanto cuántas muestras abarca una revolución, usando el periodo medio del catálogo. A partir de ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} muestras por órbita usa la cúbica. Por debajo, propaga cada uno de los dos estados que rodean la fecha a lo largo de su propia órbita de dos cuerpos y los mezcla suavemente, de modo que ambos extremos siguen exactamente sobre los datos.`,
-        'pt-BR': `Um arquivo Horizons contém estados exatos com um passo fixo. Entre dois deles, uma curva cúbica (de Hermite) só é válida se o corpo se mover suavemente no intervalo, o que é falso assim que ele dá várias voltas dentro de um passo. A Galaxy conta então quantas amostras uma revolução abrange, usando o período médio do catálogo. A partir de ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} amostras por órbita ela usa a cúbica. Abaixo disso, ela propaga cada um dos dois estados que cercam a data ao longo da sua própria órbita de dois corpos e os mistura suavemente, de modo que as duas extremidades permanecem exatamente sobre os dados.`,
+        en: `A Horizons file holds exact states at a fixed step. Between two of them, a cubic (Hermite) curve is only valid if the body moves smoothly over the interval, which is false as soon as it completes several turns within one step. Galaxy therefore counts how many samples one revolution spans, using the catalogue’s mean period. From ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} samples per orbit upwards it uses the cubic. Below that, it propagates each of the two surrounding states along its own two-body orbit and blends them smoothly, so both ends stay exactly on the data. A comet may take centuries to come back and still sweep past the Sun within hours: it switches to its own orbit for as long as a full turn at its current distance from the Sun would span fewer than ${MIN_SAMPLES_PER_LOCAL_TURN} samples.`,
+        fr: `Un fichier Horizons contient des états exacts à pas fixe. Entre deux d’entre eux, une courbe cubique (Hermite) n’est valable que si le corps se déplace régulièrement sur l’intervalle, ce qui est faux dès qu’il fait plusieurs tours en un pas. Galaxy compte donc combien d’échantillons couvre une révolution, d’après la période moyenne du catalogue. À partir de ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} échantillons par orbite, il emploie la cubique. En dessous, il propage chacun des deux états qui encadrent la date le long de sa propre orbite à deux corps, puis les fond progressivement : chaque extrémité reste exactement sur les données. Une comète peut mettre des siècles à revenir et frôler le Soleil en quelques heures : elle passe à sa propre orbite tant qu’un tour complet, à sa distance du moment, couvrirait moins de ${MIN_SAMPLES_PER_LOCAL_TURN} échantillons.`,
+        es: `Un archivo Horizons contiene estados exactos con un paso fijo. Entre dos de ellos, una curva cúbica (de Hermite) solo es válida si el cuerpo se mueve suavemente en el intervalo, lo que es falso en cuanto da varias vueltas dentro de un paso. Galaxy cuenta por tanto cuántas muestras abarca una revolución, usando el periodo medio del catálogo. A partir de ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} muestras por órbita usa la cúbica. Por debajo, propaga cada uno de los dos estados que rodean la fecha a lo largo de su propia órbita de dos cuerpos y los mezcla suavemente, de modo que ambos extremos siguen exactamente sobre los datos. Un cometa puede tardar siglos en volver y rozar el Sol en unas horas: pasa a su propia órbita mientras una vuelta completa, a su distancia del momento, abarcaría menos de ${MIN_SAMPLES_PER_LOCAL_TURN} muestras.`,
+        'pt-BR': `Um arquivo Horizons contém estados exatos com um passo fixo. Entre dois deles, uma curva cúbica (de Hermite) só é válida se o corpo se mover suavemente no intervalo, o que é falso assim que ele dá várias voltas dentro de um passo. A Galaxy conta então quantas amostras uma revolução abrange, usando o período médio do catálogo. A partir de ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} amostras por órbita ela usa a cúbica. Abaixo disso, ela propaga cada um dos dois estados que cercam a data ao longo da sua própria órbita de dois corpos e os mistura suavemente, de modo que as duas extremidades permanecem exatamente sobre os dados. Um cometa pode levar séculos para voltar e passar rente ao Sol em poucas horas: ele passa à sua própria órbita enquanto uma volta completa, à sua distância do momento, abrangeria menos de ${MIN_SAMPLES_PER_LOCAL_TURN} amostras.`,
       })}</p><p>${L({
         en: `Two refinements follow the same rule, keeping the data and linking it with the right curve. When a moon is massive enough to pull its planet around a shared barycentre (Charon and Pluto), that wobble is removed before interpolation and added back at the requested date. And for ${flatMoons} moons the state is not carried along a perfect ellipse but under the gravity of their planet, whose flattening keeps turning and hurrying the orbit. The masses and the flattening terms (J2, J4) are those of the <a href="${SATELLITE_EPHEMERIDES_URL}" rel="noopener">JPL ephemerides of these moons</a>, the ones the files come from.`,
         fr: `Deux raffinements suivent la même règle, garder les données et les relier par la bonne courbe. Quand une lune est assez massive pour faire tourner sa planète autour d’un barycentre commun (Charon et Pluton), ce ballant est retiré avant l’interpolation puis rajouté à la date demandée. Et pour ${flatMoons} lunes, l’état n’est pas porté le long d’une ellipse parfaite mais sous la gravité de leur planète, dont l’aplatissement fait sans cesse pivoter et avancer l’orbite. Les masses et les termes d’aplatissement (J2, J4) sont ceux des <a href="${SATELLITE_EPHEMERIDES_URL}" rel="noopener">éphémérides de ces lunes au JPL</a>, celles dont viennent les fichiers.`,
@@ -1193,11 +1204,11 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
         'pt-BR': 'Órbitas keplerianas: elipses e hipérboles',
       }),
       `<p>${L({
-        en: 'For a closed orbit (eccentricity below 1), Kepler’s equation M = E − e sin E is solved for the eccentric anomaly. For an open orbit (eccentricity above 1, the interstellar objects), the hyperbolic form M = e sinh F − F is solved instead; the mean anomaly is then not an angle and is never reduced modulo 360°.',
-        fr: 'Pour une orbite fermée (excentricité inférieure à 1), l’équation de Kepler M = E − e sin E est résolue pour l’anomalie excentrique. Pour une orbite ouverte (excentricité supérieure à 1, les objets interstellaires), c’est la forme hyperbolique M = e sinh F − F qui est résolue ; l’anomalie moyenne n’est alors pas un angle et n’est jamais ramenée modulo 360°.',
-        es: 'Para una órbita cerrada (excentricidad menor que 1) se resuelve la ecuación de Kepler M = E − e sin E para la anomalía excéntrica. Para una órbita abierta (excentricidad mayor que 1, los objetos interestelares) se resuelve en su lugar la forma hiperbólica M = e sinh F − F; la anomalía media no es entonces un ángulo y nunca se reduce módulo 360°.',
+        en: 'For a closed orbit (eccentricity below 1), Kepler’s equation M = E − e sin E is solved for the eccentric anomaly. For an open orbit (eccentricity above 1: the interstellar objects and a few comets that will not come back), the hyperbolic form M = e sinh F − F is solved instead; the mean anomaly is then not an angle and is never reduced modulo 360°.',
+        fr: 'Pour une orbite fermée (excentricité inférieure à 1), l’équation de Kepler M = E − e sin E est résolue pour l’anomalie excentrique. Pour une orbite ouverte (excentricité supérieure à 1 : les objets interstellaires et quelques comètes qui ne reviendront pas), c’est la forme hyperbolique M = e sinh F − F qui est résolue ; l’anomalie moyenne n’est alors pas un angle et n’est jamais ramenée modulo 360°.',
+        es: 'Para una órbita cerrada (excentricidad menor que 1) se resuelve la ecuación de Kepler M = E − e sin E para la anomalía excéntrica. Para una órbita abierta (excentricidad mayor que 1: los objetos interestelares y algunos cometas que no volverán) se resuelve en su lugar la forma hiperbólica M = e sinh F − F; la anomalía media no es entonces un ángulo y nunca se reduce módulo 360°.',
         'pt-BR':
-          'Para uma órbita fechada (excentricidade menor que 1) resolve-se a equação de Kepler M = E − e sin E para a anomalia excêntrica. Para uma órbita aberta (excentricidade maior que 1, os objetos interestelares) resolve-se em vez disso a forma hiperbólica M = e sinh F − F; a anomalia média não é então um ângulo e nunca é reduzida módulo 360°.',
+          'Para uma órbita fechada (excentricidade menor que 1) resolve-se a equação de Kepler M = E − e sin E para a anomalia excêntrica. Para uma órbita aberta (excentricidade maior que 1: os objetos interestelares e alguns cometas que não voltarão) resolve-se em vez disso a forma hiperbólica M = e sinh F − F; a anomalia média não é então um ângulo e nunca é reduzida módulo 360°.',
       })}</p><p>${L({
         en: `A small body orbiting the Sun moves at the rate set by the Sun’s gravitational parameter. A moon’s elements are referred to its planet, and its rate comes from its measured mean sidereal period, not from the Sun, nor from the instantaneous state the elements were taken from. Orbit lines of orbits with an eccentricity of ${exact(ORBIT_SAMPLE_WARP_MIN_ECCENTRICITY, locale)} or more are sampled evenly in eccentric anomaly rather than in time, so that they reach their true closest point; hyperbolic trajectories are sampled evenly in hyperbolic anomaly.`,
         fr: `Un petit corps en orbite autour du Soleil se déplace au rythme fixé par le paramètre gravitationnel du Soleil. Les éléments d’une lune sont rapportés à sa planète, et son rythme vient de sa période sidérale moyenne mesurée, et non du Soleil ni de l’état instantané d’où les éléments ont été tirés. Les lignes des orbites d’excentricité ${exact(ORBIT_SAMPLE_WARP_MIN_ECCENTRICITY, locale)} ou plus sont échantillonnées régulièrement en anomalie excentrique plutôt que dans le temps, pour atteindre leur vrai point le plus proche ; les trajectoires hyperboliques le sont en anomalie hyperbolique.`,

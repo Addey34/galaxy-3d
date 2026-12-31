@@ -91,6 +91,7 @@
     "golevka": { "target": "6489;", "expectedName": "golevka", "center": "sun", "splitAtSolutionEpoch": true },
     "moshup": { "target": "66391;", "expectedName": "moshup", "center": "sun", "splitAtSolutionEpoch": true },
     "2024-yr4": { "target": "DES=2024 YR4;", "expectedName": "2024 yr4", "center": "sun", "splitAtSolutionEpoch": true },
+    "2024-yr4-moon": { "target": "DES=2024 YR4;", "expectedName": "2024 yr4", "segmentOf": "2024-yr4", "approach": true, "center": "moon", "startTime": "2032-12-18", "stopTime": "2032-12-27", "stepDays": 0.020833333333333332 },
     "hyakutake": { "target": "DES=C/1996 B2;", "expectedName": "hyakutake", "center": "sun", "splitAtSolutionEpoch": true },
     "neowise": { "target": "DES=C/2020 F3;", "expectedName": "neowise", "center": "sun", "splitAtSolutionEpoch": true },
     "holmes": { "target": "90000287;", "expectedName": "holmes", "center": "sun", "splitAtSolutionEpoch": true,
@@ -121,6 +122,65 @@
     },
     "camilla": { "target": "107;", "expectedName": "camilla", "center": "sun", "splitAtSolutionEpoch": true,
       "stepDays": 16
-    }
+    },
+    "tsuchinshan-atlas": { "target": "DES=C/2023 A3;", "expectedName": "tsuchinshan-atlas", "center": "sun", "splitAtSolutionEpoch": true },
+    "ison": { "target": "DES=C/2012 S1;", "expectedName": "ison", "center": "sun", "splitAtSolutionEpoch": true, "stopTime": "2013-12-03" },
+    "siding-spring": { "target": "DES=C/2013 A1;", "expectedName": "siding spring", "center": "sun" },
+    "siding-spring-mars": { "target": "DES=C/2013 A1;", "expectedName": "siding spring", "segmentOf": "siding-spring", "approach": true, "center": "mars", "startTime": "2014-10-17", "stopTime": "2014-10-22", "stepDays": 0.0625 },
+    "mcnaught": { "target": "DES=C/2006 P1;", "expectedName": "mcnaught", "center": "sun", "splitAtSolutionEpoch": true },
+    "lovejoy": { "target": "DES=C/2011 W3;", "expectedName": "lovejoy", "center": "sun", "splitAtSolutionEpoch": true, "stopTime": "2011-12-21" },
+    "pons-brooks": { "target": "DES=12P;CAP;", "expectedName": "pons-brooks", "center": "sun", "splitAtSolutionEpoch": true },
+    "schwassmann-wachmann-1": { "target": "DES=29P;CAP;", "expectedName": "schwassmann-wachmann 1", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 32
+    },
+    "wirtanen": { "target": "DES=46P;CAP;", "expectedName": "wirtanen", "center": "sun", "splitAtSolutionEpoch": true },
+    "elst-pizarro": { "target": "7968;", "expectedName": "elst-pizarro", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "311p-panstarrs": { "target": "DES=311P;CAP;", "expectedName": "311p/panstarrs", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "wilson-harrington": { "target": "4015;", "expectedName": "wilson-harrington", "center": "sun", "splitAtSolutionEpoch": true },
+    "justitia": { "target": "269;", "expectedName": "justitia", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "chimaera": { "target": "623;", "expectedName": "chimaera", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "westerwald": { "target": "10253;", "expectedName": "westerwald", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "rockox": { "target": "13294;", "expectedName": "rockox", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "ghaf": { "target": "88055;", "expectedName": "ghaf", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "ousha": { "target": "23871;", "expectedName": "ousha", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "moza": { "target": "59980;", "expectedName": "moza", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 16
+    },
+    "1998-ky26": { "target": "DES=1998 KY26;", "expectedName": "1998 ky26", "center": "sun", "splitAtSolutionEpoch": true },
+    "2015-bm510": { "target": "DES=2015 BM510;", "expectedName": "2015 bm510", "center": "sun", "splitAtSolutionEpoch": true },
+    "1950-da": { "target": "29075;", "expectedName": "1950 da", "center": "sun", "splitAtSolutionEpoch": true },
+    "1994-pc1": { "target": "7482;", "expectedName": "1994 pc1", "center": "sun", "splitAtSolutionEpoch": true },
+    "duende": { "target": "367943;", "expectedName": "duende", "center": "sun", "splitAtSolutionEpoch": true },
+    "duende-earth": { "target": "367943;", "expectedName": "duende", "segmentOf": "duende", "approach": true, "center": "earth", "startTime": "2013-02-11", "stopTime": "2013-02-20", "stepDays": 0.0625 },
+    "2008-tc3": { "target": "DES=2008 TC3;", "expectedName": "2008 tc3", "center": "sun", "splitAtSolutionEpoch": true, "stopTime": "2008-10-07 02:50" },
+    "2008-tc3-earth": { "target": "DES=2008 TC3;", "expectedName": "2008 tc3", "segmentOf": "2008-tc3", "approach": true, "center": "earth", "startTime": "2008-10-01", "stopTime": "2008-10-07 02:50", "stepDays": 0.003472222222222222 },
+    "pulcova": { "target": "762;", "expectedName": "pulcova", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 16
+    },
+    "chiminigagua": { "target": "532037;", "expectedName": "chiminigagua", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "dziewanna": { "target": "471143;", "expectedName": "dziewanna", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "shoemaker-levy-9": { "target": "DES=D/1993 F2-G;", "expectedName": "shoemaker-levy 9", "center": "sun", "splitAtSolutionEpoch": true, "startTime": "1992-07-15", "stopTime": "1994-07-18 07:00" },
+    "shoemaker-levy-9-jupiter": { "target": "DES=D/1993 F2-G;", "expectedName": "shoemaker-levy 9", "segmentOf": "shoemaker-levy-9", "approach": true, "center": "jupiter", "startTime": "1992-07-15 01:00", "stopTime": "1994-07-18 07:00", "stepDays": 0.25 },
+    "shoemaker-levy-9-fall": { "target": "DES=D/1993 F2-G;", "expectedName": "shoemaker-levy 9", "segmentOf": "shoemaker-levy-9", "approach": true, "center": "jupiter", "startTime": "1994-07-17 00:00", "stopTime": "1994-07-18 07:00", "stepDays": 0.0125 }
   }
 }

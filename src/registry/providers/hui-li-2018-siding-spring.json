@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "hui-li-2018-siding-spring",
+  "role": "fact-source",
+  "publisher": "Hui and Li",
+  "title": "Is the Cometary Nucleus Extraction Technique Reliable?",
+  "url": "https://arxiv.org/abs/1807.07993",
+  "kind": "article",
+  "journal": "Publications of the Astronomical Society of the Pacific",
+  "published": "2018",
+  "accessed": "2026-12-31"
+}

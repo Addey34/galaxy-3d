@@ -624,6 +624,28 @@ asteroids (6489) Golevka and (66391) Moshup.
 - **Modification**: converted to glTF at their full resolution, with the pole brought onto +Y; nothing
   decimated. Each carries a uniform colour at its published albedo.
 
+`public/assets/models/justitia/justitia_shape_1k.glb` and `public/assets/models/chimaera/chimaera_shape_1k.glb`:
+asteroids (269) Justitia and (623) Chimaera.
+
+- **Source**: DAMIT (Charles University, Prague), models 4966 and 13874. **Licence: CC BY 4.0**, with the
+  attribution displayed in the app's info card.
+- **Data credit**: Justitia, Marciniak et al. 2025, *Planetary Science Journal* 6, 60; Chimaera, J. Ďurech and
+  J. Hanuš 2023, *A&A* 675, A24.
+- **Modification**: converted to glTF at their full resolution, with the pole brought onto +Y; nothing
+  decimated. Chimaera, which DAMIT publishes without a size, is scaled to its published mean diameter. Each
+  carries a uniform colour at its published albedo.
+
+`public/assets/models/1950-da/1950-da_shape_1k.glb`: asteroid (29075) 1950 DA.
+
+- **Source**: NASA/JPL, asteroid radar research, `1950DA_RetrogradeModel.wf`
+  (<https://echo.jpl.nasa.gov/asteroids/shapes/>). Courtesy NASA/JPL-Caltech. The file carries no notice of
+  its own; the [use policy](https://www.jpl.nasa.gov/jpl-image-use-policy) of JPL public web sites, written
+  for images and video, allows any use without prior permission.
+- **Data credit**: M. W. Busch et al. 2007, *Icarus* 190, 608, from radar observations at Goldstone and
+  Arecibo. They publish two possible shapes; Galaxy shows the retrograde one.
+- **Modification**: converted to glTF at its full resolution, with the pole brought onto +Y; nothing
+  decimated. It carries a uniform colour at its published albedo.
+
 **Surface colour baked into the models** (`scripts/bake-shape-colour.mjs`, per-vertex colour, no
 texture shipped). Mean brightness = the published geometric albedo converted to the app's display
 convention measured on the Moon texture; contrasts and colour ratios come from mission maps:

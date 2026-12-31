@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "dziewanna",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Dziewanna",
+      "fr": "Dziewanna",
+      "es": "Dziewanna",
+      "pt-BR": "Dziewanna"
+    },
+    "a": 69.35839122090077,
+    "e": 0.531364053152912,
+    "iDeg": 29.45969621086772,
+    "omDeg": 346.185066156656,
+    "wDeg": 284.7053916048662,
+    "maDeg": 351.9605274487509,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0xbfe08a",
+    "fallbackColor": "0x898989",
+    "visualRadius": 0.037,
+    "description": {
+      "en": "A world beyond Neptune, about 470 kilometres wide. Its path is very stretched: at its closest it comes nearly as close to the Sun as Neptune, at its farthest it goes three times as far, and one lap takes more than 570 years. A Polish telescope in Chile found it in 2010. Dziewanna is the Slavic goddess of wild nature, forests and the hunt.",
+      "fr": "Un monde au-delà de Neptune, d’environ 470 kilomètres. Sa route est très allongée : au plus près, il s’approche du Soleil presque autant que Neptune ; au plus loin, il va trois fois plus loin, et un tour prend plus de 570 ans. Un télescope polonais installé au Chili l’a trouvé en 2010. Dziewanna est la déesse slave de la nature sauvage, des forêts et de la chasse.",
+      "es": "Un mundo más allá de Neptuno, de unos 470 kilómetros. Su camino es muy alargado: en el punto más cercano se acerca al Sol casi tanto como Neptuno; en el más lejano va tres veces más lejos, y una vuelta le lleva más de 570 años. Un telescopio polaco instalado en Chile lo halló en 2010. Dziewanna es la diosa eslava de la naturaleza salvaje, los bosques y la caza.",
+      "pt-BR": "Um mundo além de Netuno, com cerca de 470 quilômetros. O seu caminho é muito alongado: no ponto mais próximo, chega perto do Sol quase tanto quanto Netuno; no mais distante, vai três vezes mais longe, e uma volta leva mais de 570 anos. Um telescópio polonês instalado no Chile o encontrou em 2010. Dziewanna é a deusa eslava da natureza selvagem, das florestas e da caça."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/471143_Dziewanna",
+      "fr": "https://fr.wikipedia.org/wiki/(471143)_Dziewanna",
+      "es": "https://es.wikipedia.org/wiki/(471143)_Dziewanna",
+      "pt-BR": "https://pt.wikipedia.org/wiki/471143_Dziewanna"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 470
+      },
+      "source": "pal-2012-dziewanna",
+      "method": "derived",
+      "uncertainty": 11.25,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 7.07,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "detail": "partialLightcurve",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (471143;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

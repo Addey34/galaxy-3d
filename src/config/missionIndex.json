@@ -17,7 +17,31 @@
  "retrieved": "2026-12-22",
  "missions": 113,
  "bodies": {
+  "1950-da": {
+   "count": 0,
+   "bytes": 0
+  },
+  "1994-pc1": {
+   "count": 0,
+   "bytes": 0
+  },
+  "1998-ky26": {
+   "count": 0,
+   "bytes": 0
+  },
+  "2008-tc3": {
+   "count": 0,
+   "bytes": 0
+  },
+  "2015-bm510": {
+   "count": 0,
+   "bytes": 0
+  },
   "2024-yr4": {
+   "count": 0,
+   "bytes": 0
+  },
+  "311p-panstarrs": {
    "count": 0,
    "bytes": 0
   },
@@ -213,6 +237,14 @@
    "count": 1,
    "bytes": 129
   },
+  "chimaera": {
+   "count": 0,
+   "bytes": 0
+  },
+  "chiminigagua": {
+   "count": 0,
+   "bytes": 0
+  },
   "chiron": {
    "count": 0,
    "bytes": 0
@@ -301,7 +333,15 @@
    "count": 1,
    "bytes": 113
   },
+  "duende": {
+   "count": 0,
+   "bytes": 0
+  },
   "dysnomia": {
+   "count": 0,
+   "bytes": 0
+  },
+  "dziewanna": {
    "count": 0,
    "bytes": 0
   },
@@ -320,6 +360,10 @@
   "elara": {
    "count": 1,
    "bytes": 129
+  },
+  "elst-pizarro": {
+   "count": 0,
+   "bytes": 0
   },
   "enceladus": {
    "count": 3,
@@ -442,6 +486,10 @@
    "bytes": 0
   },
   "gerd": {
+   "count": 0,
+   "bytes": 0
+  },
+  "ghaf": {
    "count": 0,
    "bytes": 0
   },
@@ -617,6 +665,10 @@
    "count": 0,
    "bytes": 0
   },
+  "ison": {
+   "count": 0,
+   "bytes": 0
+  },
   "isonoe": {
    "count": 0,
    "bytes": 0
@@ -648,6 +700,10 @@
   "jupiter": {
    "count": 15,
    "bytes": 1895
+  },
+  "justitia": {
+   "count": 0,
+   "bytes": 0
   },
   "kale": {
    "count": 0,
@@ -717,6 +773,10 @@
    "count": 1,
    "bytes": 135
   },
+  "lovejoy": {
+   "count": 0,
+   "bytes": 0
+  },
   "lutetia": {
    "count": 1,
    "bytes": 154
@@ -756,6 +816,10 @@
   "mathilde": {
    "count": 1,
    "bytes": 173
+  },
+  "mcnaught": {
+   "count": 0,
+   "bytes": 0
   },
   "megaclite": {
    "count": 0,
@@ -802,6 +866,10 @@
    "bytes": 4303
   },
   "moshup": {
+   "count": 0,
+   "bytes": 0
+  },
+  "moza": {
    "count": 0,
    "bytes": 0
   },
@@ -860,6 +928,10 @@
   "orus": {
    "count": 1,
    "bytes": 113
+  },
+  "ousha": {
+   "count": 0,
+   "bytes": 0
   },
   "paaliaq": {
    "count": 1,
@@ -937,6 +1009,10 @@
    "count": 1,
    "bytes": 113
   },
+  "pons-brooks": {
+   "count": 0,
+   "bytes": 0
+  },
   "portia": {
    "count": 0,
    "bytes": 0
@@ -969,6 +1045,10 @@
    "count": 1,
    "bytes": 111
   },
+  "pulcova": {
+   "count": 0,
+   "bytes": 0
+  },
   "quaoar": {
    "count": 0,
    "bytes": 0
@@ -984,6 +1064,10 @@
   "rhea": {
    "count": 3,
    "bytes": 347
+  },
+  "rockox": {
+   "count": 0,
+   "bytes": 0
   },
   "romulus": {
    "count": 0,
@@ -1009,6 +1093,10 @@
    "count": 4,
    "bytes": 471
   },
+  "schwassmann-wachmann-1": {
+   "count": 0,
+   "bytes": 0
+  },
   "sedna": {
    "count": 0,
    "bytes": 0
@@ -1021,9 +1109,17 @@
    "count": 0,
    "bytes": 0
   },
+  "shoemaker-levy-9": {
+   "count": 0,
+   "bytes": 0
+  },
   "siarnaq": {
    "count": 1,
    "bytes": 135
+  },
+  "siding-spring": {
+   "count": 0,
+   "bytes": 0
   },
   "sinope": {
    "count": 0,
@@ -1173,6 +1269,10 @@
    "count": 1,
    "bytes": 111
   },
+  "tsuchinshan-atlas": {
+   "count": 0,
+   "bytes": 0
+  },
   "umbriel": {
    "count": 1,
    "bytes": 111
@@ -1205,6 +1305,10 @@
    "count": 1,
    "bytes": 167
   },
+  "westerwald": {
+   "count": 0,
+   "bytes": 0
+  },
   "weywot": {
    "count": 0,
    "bytes": 0
@@ -1212,6 +1316,14 @@
   "wild-2": {
    "count": 1,
    "bytes": 129
+  },
+  "wilson-harrington": {
+   "count": 0,
+   "bytes": 0
+  },
+  "wirtanen": {
+   "count": 0,
+   "bytes": 0
   },
   "xiangliu": {
    "count": 0,

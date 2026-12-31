@@ -66,6 +66,7 @@ import {
   convertSpeedMs,
   getUnitSystem,
   distanceDecimals,
+  radiusQuantity,
   convertTemperatureC,
   onUnitSystemChange,
 } from '@/core/units';
@@ -148,6 +149,8 @@ function formatMass(kg: number): string {
  * signe porte le sens (Triton rétrograde), pas la durée ; sans cela Triton affichait « -142h 57m ».
  */
 function formatSiderealRotation(hours: number): string {
+  // 2008 TC3 tourne en 97 secondes : « 0h 2m » ne le disait pas.
+  if (hours < 1) return `${num(hours * 60, 1)} min`;
   if (hours < 48) {
     const h = Math.floor(hours);
     const m = Math.round((hours - h) * 60);
@@ -354,7 +357,7 @@ function formatNumericFact(
 ): string {
   switch (field) {
     case 'radiusKm': {
-      const radius = convertDistanceKm(value);
+      const radius = radiusQuantity(value);
       // Décimales selon l'ordre de grandeur. Sans ça un corps sous le kilomètre s'affichait
       // « 0 km » : Bennu, 242 mètres de rayon, annonçait donc zéro. L'arrondi par défaut
       // convient aux planètes parce qu'elles se comptent en milliers de kilomètres, pas parce

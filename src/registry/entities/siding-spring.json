@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "siding-spring",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Siding Spring",
+      "fr": "Siding Spring",
+      "es": "Siding Spring",
+      "pt-BR": "Siding Spring"
+    },
+    "a": 6548.505585892723,
+    "e": 0.9997861583837834,
+    "iDeg": 128.9672016474371,
+    "omDeg": 301.0379629150919,
+    "wDeg": 2.492757783632906,
+    "maDeg": 0.007603671509046527,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "comet",
+    "color": "0x9fd0ff",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "The comet that brushed past Mars. On 19 October 2014 it passed 140,500 kilometres from the centre of the planet, a little more than a third of the distance from Earth to the Moon. Five spacecraft were in orbit there: they watched it, and one of them photographed its nucleus. Robert McNaught had found it in January 2013 at Siding Spring, in Australia.",
+      "fr": "La comète qui a frôlé Mars. Le 19 octobre 2014, elle est passée à 140 500 kilomètres du centre de la planète, un peu plus du tiers de la distance de la Terre à la Lune. Cinq sondes tournaient autour : elles l’ont observée, et l’une d’elles a photographié son noyau. Robert McNaught l’avait trouvée en janvier 2013 à Siding Spring, en Australie.",
+      "es": "El cometa que rozó Marte. El 19 de octubre de 2014 pasó a 140 500 kilómetros del centro del planeta, algo más de un tercio de la distancia de la Tierra a la Luna. Cinco sondas giraban alrededor: lo observaron, y una de ellas fotografió su núcleo. Robert McNaught lo había hallado en enero de 2013 en Siding Spring, Australia.",
+      "pt-BR": "O cometa que passou raspando por Marte. Em 19 de outubro de 2014, ele passou a 140.500 quilômetros do centro do planeta, pouco mais de um terço da distância da Terra à Lua. Cinco sondas giravam ao redor: elas o observaram, e uma delas fotografou o seu núcleo. Robert McNaught o havia encontrado em janeiro de 2013 em Siding Spring, na Austrália."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/C/2013_A1_(Siding_Spring)",
+      "fr": "https://fr.wikipedia.org/wiki/C/2013_A1_(Siding_Spring)",
+      "es": "https://es.wikipedia.org/wiki/C/2013_A1",
+      "pt-BR": "https://pt.wikipedia.org/wiki/C/2013_A1"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.5,
+      "source": "hui-li-2018-siding-spring",
+      "method": "measured"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 8,
+      "source": "li-2016-siding-spring",
+      "method": "measured",
+      "uncertainty": 0.08
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=C/2013 A1;, CENTER=500@0).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

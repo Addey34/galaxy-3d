@@ -1,9 +1,15 @@
 import * as THREE from 'three';
 import type { CelestialBodyConfig, CelestialConfig } from '@/types';
+import type { OrbitalElements } from './kepler';
 import type { BodyPositionResolver } from './BodyPositionResolver';
 import type { ScaleService } from './ScaleService';
 import { SQRT_K } from './ScaleService';
-import { solveKepler } from './kepler';
+import {
+  meanMotion as meanMotionOf,
+  openOrbitDates,
+  openOrbitReach,
+  solveKepler,
+} from './kepler';
 import { educationalParentOrbitScale } from './educationalScale';
 import {
   MU_SUN_AU3_PER_DAY2,
@@ -65,13 +71,46 @@ interface PreciseState {
 export const drawnPeriodDays = (cfg: CelestialBodyConfig): number | undefined =>
   cfg.realData?.orbitPeriodDays ?? cfg.relativeOrbitalElements?.periodDays;
 
+/** Jusqu'où va la ligne d'une orbite ouverte : au-delà de Neptune, comme les plus grandes orbites dessinées d'office. */
+export const OPEN_ORBIT_AU = 40;
+
+/** Au-delà, un tour déborde de ce qu'une `Date` sait écrire (± 270 000 ans autour de 1970) : Siding Spring met 530 000 ans à revenir. */
+const LONGEST_LAP_DAYS = 1e8;
+
+/** Vrai pour une orbite dont on ne trace que le passage près du Soleil : ouverte, ou trop longue pour nos dates. */
+const isPassage = (el: OrbitalElements): boolean =>
+  el.eccentricity > 1 || (2 * Math.PI) / meanMotionOf(el) > LONGEST_LAP_DAYS;
+
 /**
  * Combien de fois plus de points pour une orbite très étirée. Au périhélie, un pas égal d'anomalie excentrique tourne de
  * √((1 + e) / (1 − e)) fois plus : 8 pour Halley, que la ligne ordinaire tient, 20 pour Hale-Bopp, qui y perdait 14 degrés d'un coup.
+ * Une orbite ouverte suit la même règle, sur la seule part de courbe que l'on trace.
  */
-function lineRefinement(cfg: CelestialBodyConfig): number {
-  const e = cfg.orbitalElements?.eccentricity ?? 0;
-  return e < 1 ? Math.ceil(Math.sqrt((1 + e) / (1 - e)) / 14) : 1;
+function lineRefinement({ orbitalElements: el }: CelestialBodyConfig): number {
+  if (!el) return 1;
+  const e = el.eccentricity;
+  const turns = isPassage(el) ? openOrbitReach(el, OPEN_ORBIT_AU) / Math.PI : 1;
+  return Math.ceil((Math.sqrt((1 + e) / Math.abs(1 - e)) * turns) / 14);
+}
+
+/** Les dates d'un trajet qui ne se referme pas, tant que le corps existe ; `null` pour une orbite fermée. */
+export function openPathDates(
+  cfg: CelestialBodyConfig,
+  count: number
+): Date[] | null {
+  const { orbitalElements: el, lifespan } = cfg;
+  let dates: Date[];
+  if (el && isPassage(el)) dates = openOrbitDates(el, OPEN_ORBIT_AU, count);
+  else if (lifespan && !el) {
+    const step = (lifespan.toMs - lifespan.fromMs) / (count - 1);
+    dates = Array.from(
+      { length: count },
+      (_, i) => new Date(lifespan.fromMs + step * i)
+    );
+  } else return null;
+  const end = lifespan?.toMs ?? Infinity;
+  if (dates.at(-1)!.getTime() <= end) return dates;
+  return [...dates.filter((at) => at.getTime() < end), new Date(end)];
 }
 
 export class OrbitPathBuilder {
@@ -183,7 +222,11 @@ export class OrbitPathBuilder {
     }
 
     // Anomalies a la date courante, sur les elements eux-memes.
-    const meanMotion = (2 * Math.PI) / periodDays;
+    // Le mouvement moyen des éléments, pas la période arrondie de la fiche : sur les six siècles de Lovejoy, l'arrondi déplaçait les points
+    // de sept minutes, assez pour manquer son périhélie d'un tiers de million de kilomètres.
+    const meanMotion = cfg.orbitalElements
+      ? meanMotionOf(cfg.orbitalElements)
+      : (2 * Math.PI) / periodDays;
     const daysSinceEpoch =
       (date.getTime() - elements.epoch.getTime()) / MS_PER_DAY;
     return {
@@ -311,6 +354,34 @@ export class OrbitPathBuilder {
     };
   }
 
+  /**
+   * Un trajet qui ne se referme pas : une orbite ouverte, qui arrive du lointain et y repart, ou la vie d'un fragment pris par une planète.
+   * Tiré du fichier du corps quand il couvre tout le trajet, sinon des éléments, jamais des deux ; arrêté là où le corps a disparu.
+   */
+  private pathPoints(
+    name: string,
+    cfg: CelestialBodyConfig,
+    date: Date,
+    dates: readonly Date[]
+  ): Float32Array | null {
+    const filed = [dates[0], dates.at(-1)].every(
+      (at) => at && this.positions.precise(name, cfg, at)
+    );
+    const points = new Float32Array(dates.length * 3);
+    for (const [i, at] of dates.entries()) {
+      const point = filed
+        ? this.positions.precise(name, cfg, at)
+        : this.positions.elementsOnly(cfg, at, date);
+      if (!point) return null;
+      const distance = point.length();
+      point.multiplyScalar(
+        this.scale.mode === 'explo' ? SQRT_K : SQRT_K / Math.sqrt(distance)
+      );
+      point.toArray(points, i * 3);
+    }
+    return points;
+  }
+
   /** Calcule la trajectoire orbitale adaptée au mode courant. */
   computeOrbitPoints(
     _name: string,
@@ -320,6 +391,8 @@ export class OrbitPathBuilder {
       ? EXPLO_ORBIT_SAMPLE_COUNT
       : ORBIT_SAMPLE_COUNT) * lineRefinement(cfg)
   ): Float32Array | null {
+    const open = openPathDates(cfg, nPoints);
+    if (open) return this.pathPoints(_name, cfg, _date, open);
     if (this.scale.mode === 'explo') {
       const periodDays = drawnPeriodDays(cfg);
       if (!periodDays || periodDays <= 0) return null;

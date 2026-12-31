@@ -218,7 +218,7 @@ export function solveHyperbolicKepler(
  * Mouvement moyen (rad/jour) : période explicite, sinon 3ᵉ loi de Kepler autour du Soleil,
  * ou du Soleil augmenté des planètes pour des éléments barycentriques.
  */
-function meanMotion(el: OrbitalElements): number {
+export function meanMotion(el: OrbitalElements): number {
   if (el.periodDays && el.periodDays > 0) return (2 * Math.PI) / el.periodDays;
   const a = Math.abs(el.semiMajorAxisAU);
   const k = el.barycentric
@@ -282,6 +282,34 @@ export function keplerianPositionEcliptic(
   const yOrb = a * Math.sqrt(1 - e * e) * sinE;
   if (el.precession) return precessed(el, el.precession, xOrb, yOrb, date);
   return perifocalToEcliptic(el, xOrb, yOrb);
+}
+
+/** L'anomalie où une orbite se trouve à `reachAU` du Soleil : hyperbolique si elle est ouverte, excentrique si elle est très longue. */
+export const openOrbitReach = (
+  { semiMajorAxisAU: a, eccentricity: e }: OrbitalElements,
+  reachAU: number
+): number =>
+  e > 1
+    ? Math.acosh((reachAU / Math.abs(a) + 1) / e)
+    : Math.acos((1 - reachAU / a) / e);
+
+/**
+ * Les dates où passe la ligne d'une orbite OUVERTE, ou si longue qu'on n'en trace que le passage, de part et d'autre du périhélie jusqu'à `reachAU` du Soleil. Réparties en anomalie
+ * hyperbolique, comme une ellipse l'est en anomalie excentrique : serrées au périhélie, où la courbe tourne.
+ */
+export function openOrbitDates(
+  el: OrbitalElements,
+  reachAU: number,
+  count: number
+): Date[] {
+  const e = el.eccentricity;
+  const reach = openOrbitReach(el, reachAU);
+  return Array.from({ length: count }, (_, i) => {
+    const f = reach * ((2 * i) / (count - 1) - 1);
+    const mean = e > 1 ? e * Math.sinh(f) - f : f - e * Math.sin(f);
+    const days = (mean - el.meanAnomalyAtEpochRad) / meanMotion(el);
+    return new Date(el.epoch.getTime() + days * MS_PER_DAY);
+  });
 }
 
 /** Le même point du plan orbital, péricentre avancé puis plan tourné autour de l'axe du corps central (Rodrigues). */

@@ -41,6 +41,20 @@ const REASONS = {
     'pt-BR':
       'A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo.',
   },
+  openDistance: {
+    en: 'This orbit is open: the comet comes from very far away and will not come back, so it has no average distance.',
+    fr: 'Cette orbite est ouverte : la comète vient de très loin et ne reviendra pas, elle n’a donc pas de distance moyenne.',
+    es: 'Esta órbita es abierta: el cometa viene de muy lejos y no volverá, así que no tiene distancia media.',
+    'pt-BR':
+      'Esta órbita é aberta: o cometa vem de muito longe e não voltará, portanto não tem distância média.',
+  },
+  openPeriod: {
+    en: 'This orbit is open: the comet goes past the Sun only once, so it has no year.',
+    fr: 'Cette orbite est ouverte : la comète ne passe qu’une fois près du Soleil, elle n’a donc pas d’année.',
+    es: 'Esta órbita es abierta: el cometa pasa una sola vez cerca del Sol, así que no tiene año.',
+    'pt-BR':
+      'Esta órbita é aberta: o cometa passa uma única vez perto do Sol, portanto não tem ano.',
+  },
 };
 const unknown = (reason) => ({ published: false, reason });
 
@@ -99,7 +113,8 @@ export const citationOf = (ref) =>
  * @param facts la ligne de ce corps dans `factSources.snapshot.json` (`sbdb`)
  * @param orbit `{ a, e, iDeg, omDeg, wDeg, maDeg, epoch, barycentric }` d'Horizons
  * `body` peut aussi porter ce qu'un ARTICLE publie et que la SBDB ignore : `facts` (des faits de fiche, repris tels quels), `albedo`
- * (`{ value, from }`), `elements` (un anneau, une taille en mode éducatif).
+ * (`{ value, from }`), `elements` (un anneau, une taille en mode éducatif). `lifespan` : les dates d'un corps qui n'existe
+ * plus (`{ from?, to? }`), ou pas encore.
  * @param shape `{ model, article, credit, extentRatio, tiltDeg, hours }` de DAMIT, ou `null`
  */
 export function smallBodyRecord(body, facts, orbit, shape) {
@@ -177,6 +192,8 @@ export function smallBodyRecord(body, facts, orbit, shape) {
             },
           }
         : {}),
+      ...(body.lifespan ? { lifespan: body.lifespan } : {}),
+      ...(body.aroundPlanet ? { aroundPlanet: true } : {}),
       ...body.elements,
       description: body.description,
       wiki: body.wiki,
@@ -247,6 +264,12 @@ export function smallBodyRecord(body, facts, orbit, shape) {
               ...cite(rotationHours),
             }
           : unknown(REASONS.noRotation),
+      ...(orbit.e >= 1
+        ? {
+            distanceAU: unknown(REASONS.openDistance),
+            orbitPeriodDays: unknown(REASONS.openPeriod),
+          }
+        : {}),
       ...own,
     },
     notes: {

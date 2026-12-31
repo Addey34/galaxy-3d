@@ -148,6 +148,55 @@ const MARKERS = [
     what: 'page de l’ESA',
   },
   {
+    // DÉRIVÉ, et lu le 2026-12-31 : une circulaire porte son numéro, « MPEC 2023-D77 » à l'adresse K23/K23D77.
+    prefix: 'https://minorplanetcenter.net/mpec/',
+    marker: (url) => {
+      const [, century, year, half] = /\/([JK])(\d\d)([A-Z])\w+\.html$/.exec(
+        url
+      );
+      return `MPEC ${century === 'J' ? 19 : 20}${year}-${half}`;
+    },
+    what: 'circulaire du Minor Planet Center',
+  },
+  {
+    // Lus le 2026-12-31 : la phrase qui date la découverte, ou donne la taille.
+    prefix: 'https://sci.esa.int/web/soho/-/40529-',
+    marker: () => 'discovered by Rob McNaught',
+    what: 'page de l’ESA',
+  },
+  {
+    prefix: 'https://sci.esa.int/web/herschel/-/54802-',
+    marker: () => 'Discovered on 3 January 2013',
+    what: 'page de l’ESA',
+  },
+  {
+    prefix: 'https://sci.esa.int/web/hubble/-/53140-',
+    marker: () => 'discovered by Micheli et al. on 27 August 2013',
+    what: 'page de l’ESA',
+  },
+  {
+    prefix:
+      'https://www.esa.int/ESA_Multimedia/Images/2013/04/Comet_Shoemaker-Levy_9_',
+    marker: () => 'David Levy on 24 March 1993',
+    what: 'page de l’ESA',
+  },
+  {
+    prefix:
+      'https://www.esa.int/Science_Exploration/Space_Science/Preparing_for_Comet_ISON',
+    marker: () => 'images taken on 21 September 2012',
+    what: 'page de l’ESA',
+  },
+  {
+    prefix: 'https://cneos.jpl.nasa.gov/news/2008tc3.html',
+    marker: () => 'Richard Kowalski, at the Catalina Sky Survey',
+    what: 'page du CNEOS (JPL)',
+  },
+  {
+    prefix: 'https://nssdc.gsfc.nasa.gov/planetary/comet.html',
+    marker: () => '20 discernable fragments',
+    what: 'page du NSSDCA',
+  },
+  {
     prefix: 'https://sci.esa.int/web/soho/',
     marker: () => 'Discovered by Yuji Hyakutake',
     what: 'page de l’ESA',

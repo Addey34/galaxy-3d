@@ -205,7 +205,23 @@
     "chaos": 0.38578,
     "leleakuhonua": 0.50327,
     "kalliope": 0.19231,
-    "camilla": 0.19231
+    "camilla": 0.19231,
+    "schwassmann-wachmann-1": 0.25462,
+    "elst-pizarro": 0.46294,
+    "wilson-harrington": 0.38578,
+    "justitia": 0.19231,
+    "chimaera": 0.19231,
+    "westerwald": 0.49843,
+    "rockox": 0.50205,
+    "ghaf": 0.41665,
+    "ousha": 0.3935,
+    "moza": 0.49534,
+    "1998-ky26": 0.49904,
+    "1950-da": 0.19231,
+    "1994-pc1": 0.4966,
+    "pulcova": 0.30863,
+    "chiminigagua": 0.4958,
+    "dziewanna": 0.49968
   },
   "albedos": {
     "mercury": 0.142,
@@ -411,7 +427,23 @@
     "chaos": 0.05,
     "leleakuhonua": 0.21,
     "kalliope": 0.166,
-    "camilla": 0.059
+    "camilla": 0.059,
+    "schwassmann-wachmann-1": 0.033,
+    "elst-pizarro": 0.06,
+    "wilson-harrington": 0.05,
+    "justitia": 0.058,
+    "chimaera": 0.0372,
+    "westerwald": 0.313,
+    "rockox": 0.139,
+    "ghaf": 0.054,
+    "ousha": 0.051,
+    "moza": 0.121,
+    "1998-ky26": 0.52,
+    "1950-da": 0.07,
+    "1994-pc1": 0.277,
+    "pulcova": 0.04,
+    "chiminigagua": 0.17,
+    "dziewanna": 0.25
   },
   "rows": [
     {
@@ -3177,6 +3209,239 @@
     },
     {
       "body": "camilla-s1",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "tsuchinshan-atlas",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "ison",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "siding-spring",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "mcnaught",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "lovejoy",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "pons-brooks",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "schwassmann-wachmann-1",
+      "rule": "plain",
+      "albedo": 0.033,
+      "source": {
+        "path": "sbdb.schwassmann-wachmann-1.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=29P"
+      },
+      "tintLuminance": 0.0648,
+      "gain": 0.25462
+    },
+    {
+      "body": "wirtanen",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "elst-pizarro",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "sbdb.elst-pizarro.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=7968"
+      },
+      "tintLuminance": 0.0648,
+      "gain": 0.46294
+    },
+    {
+      "body": "311p-panstarrs",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "wilson-harrington",
+      "rule": "plain",
+      "albedo": 0.05,
+      "source": {
+        "path": "sbdb.wilson-harrington.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=4015"
+      },
+      "tintLuminance": 0.0648,
+      "gain": 0.38578
+    },
+    {
+      "body": "justitia",
+      "rule": "baked",
+      "albedo": 0.058,
+      "gain": 0.19231
+    },
+    {
+      "body": "chimaera",
+      "rule": "baked",
+      "albedo": 0.0372,
+      "gain": 0.19231
+    },
+    {
+      "body": "westerwald",
+      "rule": "plain",
+      "albedo": 0.313,
+      "source": {
+        "path": "sbdb.westerwald.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=10253"
+      },
+      "tintLuminance": 0.31399,
+      "gain": 0.49843
+    },
+    {
+      "body": "rockox",
+      "rule": "plain",
+      "albedo": 0.139,
+      "source": {
+        "path": "sbdb.rockox.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=13294"
+      },
+      "tintLuminance": 0.13843,
+      "gain": 0.50205
+    },
+    {
+      "body": "ghaf",
+      "rule": "plain",
+      "albedo": 0.054,
+      "source": {
+        "path": "sbdb.ghaf.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=88055"
+      },
+      "tintLuminance": 0.0648,
+      "gain": 0.41665
+    },
+    {
+      "body": "ousha",
+      "rule": "plain",
+      "albedo": 0.051,
+      "source": {
+        "path": "sbdb.ousha.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=23871"
+      },
+      "tintLuminance": 0.0648,
+      "gain": 0.3935
+    },
+    {
+      "body": "moza",
+      "rule": "plain",
+      "albedo": 0.121,
+      "source": {
+        "path": "sbdb.moza.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=59980"
+      },
+      "tintLuminance": 0.12214,
+      "gain": 0.49534
+    },
+    {
+      "body": "1998-ky26",
+      "rule": "plain",
+      "albedo": 0.52,
+      "source": {
+        "path": "sbdb.1998-ky26.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1998%20KY26"
+      },
+      "tintLuminance": 0.521,
+      "gain": 0.49904
+    },
+    {
+      "body": "2015-bm510",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "1950-da",
+      "rule": "baked",
+      "albedo": 0.07,
+      "gain": 0.19231
+    },
+    {
+      "body": "1994-pc1",
+      "rule": "plain",
+      "albedo": 0.277,
+      "source": {
+        "path": "sbdb.1994-pc1.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=7482"
+      },
+      "tintLuminance": 0.27889,
+      "gain": 0.4966
+    },
+    {
+      "body": "duende",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "2008-tc3",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "pulcova",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "sbdb.pulcova.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=762"
+      },
+      "tintLuminance": 0.0648,
+      "gain": 0.30863
+    },
+    {
+      "body": "chiminigagua",
+      "rule": "plain",
+      "albedo": 0.17,
+      "source": {
+        "path": "articles.sheppard-2018-chiminigagua.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/1809.02184"
+      },
+      "tintLuminance": 0.17144,
+      "gain": 0.4958
+    },
+    {
+      "body": "dziewanna",
+      "rule": "plain",
+      "albedo": 0.25,
+      "source": {
+        "path": "articles.pal-2012-dziewanna.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/1204.0899"
+      },
+      "tintLuminance": 0.25016,
+      "gain": 0.49968
+    },
+    {
+      "body": "shoemaker-levy-9",
       "rule": "excluded",
       "exclusion": "noColour",
       "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"

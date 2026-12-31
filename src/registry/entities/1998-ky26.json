@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "1998-ky26",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "ambiguous-solutions",
+      "source": "Modèle radar d’Ostro et al. 1999 (echo.jpl.nasa.gov, ky26.obj), large d’environ 30 m et bâti sur une rotation de 10,7 min ; Santana-Ros et al. 2025 mesurent 11 m et 5,35 min"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "1998 KY26",
+      "fr": "1998 KY26",
+      "es": "1998 KY26",
+      "pt-BR": "1998 KY26"
+    },
+    "a": 1.228858388872451,
+    "e": 0.2001040958450747,
+    "iDeg": 1.491153658747214,
+    "omDeg": 84.18224805526742,
+    "wDeg": 210.0015397955701,
+    "maDeg": 30.64920901662283,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xf0ead2",
+    "fallbackColor": "0xbfbfbf",
+    "description": {
+      "en": "One of the smallest worlds shown here: 11 metres, the length of a bus. It makes a full turn in a little over five minutes. Japan’s Hayabusa2 spacecraft was to land on it in 2031, but its last engine failed in August 2026, and the visit was cancelled in November. It was found in 1998, a few days before it passed 806,000 kilometres from Earth.",
+      "fr": "L’un des plus petits mondes montrés ici : 11 mètres, la longueur d’un bus. Il fait un tour complet en un peu plus de cinq minutes. La sonde japonaise Hayabusa2 devait s’y poser en 2031, mais son dernier moteur est tombé en panne en août 2026, et la visite a été annulée en novembre. Il a été trouvé en 1998, quelques jours avant de passer à 806 000 kilomètres de la Terre.",
+      "es": "Uno de los mundos más pequeños que se muestran aquí: 11 metros, lo que mide un autobús. Da una vuelta completa en poco más de cinco minutos. La sonda japonesa Hayabusa2 debía posarse en él en 2031, pero su último motor falló en agosto de 2026, y la visita se canceló en noviembre. Se halló en 1998, unos días antes de pasar a 806 000 kilómetros de la Tierra.",
+      "pt-BR": "Um dos menores mundos mostrados aqui: 11 metros, o comprimento de um ônibus. Dá uma volta completa em pouco mais de cinco minutos. A sonda japonesa Hayabusa2 deveria pousar nele em 2031, mas o seu último motor falhou em agosto de 2026, e a visita foi cancelada em novembro. Foi encontrado em 1998, alguns dias antes de passar a 806.000 quilômetros da Terra."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/1998_KY26",
+      "fr": "https://fr.wikipedia.org/wiki/1998_KY26",
+      "es": "https://es.wikipedia.org/wiki/1998_KY26",
+      "pt-BR": "https://pt.wikipedia.org/wiki/1998_KY26"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 0.011
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.001,
+      "detail": "radiusFromDiameter",
+      "citation": "Santana-Ros et al. (2025) Nat. Commun. 16, 8275"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 0.089193,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "Santana-Ros et al. (2025) Nat. Commun. 16, 8275"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=1998 KY26;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

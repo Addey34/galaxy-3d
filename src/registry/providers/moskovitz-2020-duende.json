@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "moskovitz-2020-duende",
+  "role": "fact-source",
+  "publisher": "Moskovitz et al.",
+  "title": "Observational Investigation of the 2013 Near-Earth Encounter by Asteroid (367943) Duende",
+  "url": "https://arxiv.org/abs/1911.00609",
+  "kind": "article",
+  "journal": "Icarus",
+  "published": "2020",
+  "accessed": "2026-12-31"
+}

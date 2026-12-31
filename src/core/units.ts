@@ -80,6 +80,11 @@ export function distanceDecimals(value: number): number {
   return 0;
 }
 
+/** Le rayon d'un corps, en mètres ou en pieds sous cent mètres : 2008 TC3, 1,75 m, s'affichait « 0,002 km ». */
+export function radiusQuantity(km: number): Quantity {
+  return km < 0.1 ? convertHeightKm(km) : convertDistanceKm(km);
+}
+
 /** °C → valeur + unité dans le système courant. */
 export function convertTemperatureC(celsius: number): {
   value: number;

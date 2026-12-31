@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "moza",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Moza",
+      "fr": "Moza",
+      "es": "Moza",
+      "pt-BR": "Moza"
+    },
+    "a": 3.054132820128317,
+    "e": 0.03089742985136541,
+    "iDeg": 11.76030899254867,
+    "omDeg": 142.5728699656264,
+    "wDeg": 309.2671583896745,
+    "maDeg": 241.3957648430478,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xe6d9c9",
+    "fallbackColor": "0x626262",
+    "description": {
+      "en": "An asteroid 8 kilometres wide that spins very fast, once every two and a quarter hours. Moza is the name given in the Gulf to a rare pearl, perfectly round and pure. MBR Explorer, the Emirates’ spacecraft, should fly past it in the early 2030s, before it reaches Justitia.",
+      "fr": "Un astéroïde de 8 kilomètres qui tourne très vite, un tour toutes les deux heures et quart. Moza est le nom donné dans le Golfe à une perle rare, parfaitement ronde et pure. MBR Explorer, la sonde des Émirats, doit le survoler au début des années 2030, avant d’atteindre Justitia.",
+      "es": "Un asteroide de 8 kilómetros que gira muy deprisa, una vuelta cada dos horas y cuarto. Moza es el nombre que se da en el Golfo a una perla rara, perfectamente redonda y pura. MBR Explorer, la sonda de los Emiratos, debe sobrevolarlo a principios de la década de 2030, antes de llegar a Justicia.",
+      "pt-BR": "Um asteroide de 8 quilômetros que gira muito rápido, uma volta a cada duas horas e quinze. Moza é o nome dado no Golfo a uma pérola rara, perfeitamente redonda e pura. A MBR Explorer, a sonda dos Emirados, deve sobrevoá-lo no início da década de 2030, antes de chegar a Justitia."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/MBR_Explorer",
+      "fr": "https://fr.wikipedia.org/wiki/MBR_Explorer"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 7.969
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.152,
+      "detail": "radiusFromDiameter",
+      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2011ApJ...741...68M)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 2.27,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "detail": "partialLightcurve",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (59980;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

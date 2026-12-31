@@ -1299,6 +1299,89 @@ const ARTICLES = {
       },
     ],
   },
+  // LES COMÈTES CÉLÈBRES ET LES MONDES À VISITER (2026-12-31) : ce que la SBDB ne publie pas d’eux.
+  'liu-2025-tsuchinshan-atlas': {
+    arxiv: '2507.12756v1',
+    quotes: [
+      'we estimated the upper limit of the nucleus radius to be $\\sim\\!5.9\\pm0.2$ km, assuming a geometric albedo of 0.04',
+    ],
+  },
+  'sekanina-kracht-2015-ison': {
+    arxivPdf: '1404.5968v6',
+    quotes: ['was 1.0 ± 0.07 km,7 which of course is still an upper limit'],
+  },
+  'hui-li-2018-siding-spring': {
+    arxivPdf: '1807.07993',
+    quotes: ['0.5 km as the nucleus size of C/2013 A1'],
+  },
+  'li-2016-siding-spring': {
+    arxiv: '1601.03709v1',
+    quotes: [
+      'determined from the periodic brightness variation in the coma to be 8.00$\\pm$0.08 hours',
+    ],
+  },
+  'okoth-2026-mcnaught': {
+    arxivPdf: '2603.00389v1',
+    quotes: ['rotation period of 11.8 ± 0.5 h'],
+  },
+  'sekanina-chodas-2012-lovejoy': {
+    arxivPdf: '1205.5839v1',
+    quotes: ['as large as 150-200 meters in diameter'],
+  },
+  'ye-2020-pons-brooks': {
+    arxiv: '2007.01368v1',
+    quotes: [
+      'We derive a nucleus radius of $17\\pm6$ km from the nucleus photometry, though this number is likely an overestimation',
+    ],
+  },
+  'jewitt-2018-311p': {
+    arxivPdf: '1804.05897v1',
+    quotes: ['circle with radius 190±30 m'],
+  },
+  'moskovitz-2020-duende': {
+    arxivPdf: '1911.00609v1',
+    quotes: [
+      'ellipsoid 20 meters along its short axes and 40 meters along its major axis',
+    ],
+  },
+  'cneos-2008-tc3': {
+    url: 'https://cneos.jpl.nasa.gov/news/2008tc3.html',
+    quotes: ['it was estimated to be in the range of 2-5 meters in diameter'],
+  },
+  'sheppard-2018-chiminigagua': {
+    arxiv: '1809.02184v1',
+    quotes: [
+      'The geometric albedo of 2013 FY27 was found to be 0.17 -0.030+0.045',
+      'giving an effective diameter of D = 765 +80-85 km',
+    ],
+    albedoOf: [
+      {
+        body: 'chiminigagua',
+        value: 0.17,
+        quote:
+          'The geometric albedo of 2013 FY27 was found to be 0.17 -0.030+0.045',
+      },
+    ],
+  },
+  'pal-2012-dziewanna': {
+    arxiv: '1204.0899v1',
+    quotes: [
+      'The derived diameter of Sedna and 2010 EK139 are 995 +/- 80 km and 470 +35/-10 km',
+      'the respective geometric albedos are pV 0.32 +/- 0.06 and 0.25 +0.02/-0.05',
+    ],
+    albedoOf: [
+      {
+        body: 'dziewanna',
+        value: 0.25,
+        quote:
+          'the respective geometric albedos are pV 0.32 +/- 0.06 and 0.25 +0.02/-0.05',
+      },
+    ],
+  },
+  'nssdca-shoemaker-levy-9': {
+    url: 'https://nssdc.gsfc.nasa.gov/planetary/comet.html',
+    quotes: ['fragments with diameters estimated at up to 2 kilometers'],
+  },
   'rivkin-2025-yr4': {
     pdf: 'https://ntrs.nasa.gov/api/citations/20250003212/downloads/RNAAS_YR4_submitted_28mar25.pdf',
     quotes: [

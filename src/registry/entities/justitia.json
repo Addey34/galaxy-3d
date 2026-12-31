@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "justitia",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Justitia",
+      "fr": "Justitia",
+      "es": "Justicia",
+      "pt-BR": "Justitia"
+    },
+    "a": 2.613151676501103,
+    "e": 0.2166164019348267,
+    "iDeg": 5.477920658276504,
+    "omDeg": 156.5021616791813,
+    "wDeg": 120.1629909442811,
+    "maDeg": 300.5919502170413,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xd9775a",
+    "fallbackColor": "0x484848",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.25,
+      "albedo": 0.058,
+      "albedoSource": "DAMIT 4966, Marciniak et al. (2025), 0.058 +/- 0.006",
+      "colourSource": null,
+      "credit": {
+        "en": "Light curves, convex shape model (its hollows are not drawn) by Marciniak et al. 2025 (Planetary Science Journal 6, 60), DAMIT model 4966 (CC BY 4.0), used at its full 1,144 facets.",
+        "fr": "Courbes de lumière, modèle de forme convexe (ses creux ne sont pas dessinés) de Marciniak et al. 2025 (Planetary Science Journal 6, 60), modèle DAMIT 4966 (CC BY 4.0), employé avec ses 1 144 facettes.",
+        "es": "Curvas de luz, modelo de forma convexo (sus huecos no están dibujados) de Marciniak et al. 2025 (Planetary Science Journal 6, 60), modelo DAMIT 4966 (CC BY 4.0), usado con sus 1144 facetas completas.",
+        "pt-BR": "Curvas de luz, modelo de forma convexo (os seus côncavos não são desenhados) de Marciniak et al. 2025 (Planetary Science Journal 6, 60), modelo DAMIT 4966 (CC BY 4.0), usado com as suas 1144 facetas completas."
+      }
+    },
+    "description": {
+      "en": "One of the reddest worlds of the asteroid belt. Its colour is like that of the icy worlds beyond Neptune: it may have been born there, then been pushed towards the Sun. The Emirates’ MBR Explorer spacecraft, due to leave in 2028, should go into orbit around it in 2034 and set down a small lander. Justitia is about 58 kilometres wide and takes 33 hours to turn. Johann Palisa found it in Vienna in 1887.",
+      "fr": "L’un des mondes les plus rouges de la ceinture d’astéroïdes. Sa couleur est celle des mondes glacés d’au-delà de Neptune : il est peut-être né là-bas, avant d’être poussé vers le Soleil. La sonde émiratie MBR Explorer, dont le départ est prévu en 2028, doit se mettre en orbite autour de lui en 2034 et y poser un petit atterrisseur. Justitia mesure environ 58 kilomètres et met 33 heures à tourner. Johann Palisa l’a trouvé à Vienne en 1887.",
+      "es": "Uno de los mundos más rojos del cinturón de asteroides. Su color es el de los mundos helados de más allá de Neptuno: quizá nació allí y luego fue empujado hacia el Sol. La sonda emiratí MBR Explorer, cuya salida está prevista en 2028, debe ponerse en órbita a su alrededor en 2034 y posar un pequeño módulo. Justicia mide unos 58 kilómetros y tarda 33 horas en girar. Johann Palisa lo halló en Viena en 1887.",
+      "pt-BR": "Um dos mundos mais vermelhos do cinturão de asteroides. A sua cor é a dos mundos gelados de além de Netuno: talvez tenha nascido lá e depois sido empurrado para o Sol. A sonda dos Emirados MBR Explorer, com partida prevista para 2028, deve entrar em órbita ao seu redor em 2034 e pousar um pequeno módulo. Justitia tem cerca de 58 quilômetros e leva 33 horas para girar. Johann Palisa o encontrou em Viena em 1887."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/269_Justitia",
+      "fr": "https://fr.wikipedia.org/wiki/(269)_Justitia",
+      "es": "https://es.wikipedia.org/wiki/(269)_Justicia",
+      "pt-BR": "https://pt.wikipedia.org/wiki/269_Justitia"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 58
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 1,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 4966, Marciniak et al. (2025)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 165.7,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 4966, Marciniak et al. (2025)"
+    },
+    "rotationPeriod": {
+      "value": 33.129615,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 4966, Marciniak et al. (2025)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (269;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

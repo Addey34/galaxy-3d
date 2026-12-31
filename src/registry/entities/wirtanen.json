@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "wirtanen",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Wirtanen",
+      "fr": "Wirtanen",
+      "es": "Wirtanen",
+      "pt-BR": "Wirtanen"
+    },
+    "a": 3.092652888575574,
+    "e": 0.6586250482799493,
+    "iDeg": 11.74922930042342,
+    "omDeg": 82.16375262566456,
+    "wDeg": 356.3568528997599,
+    "maDeg": 107.2666464530232,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0x8ff0c0",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "The comet that Europe’s Rosetta spacecraft should have visited. Its launch was put off, and Rosetta went to Churyumov-Gerasimenko instead. Wirtanen is only 1.2 kilometres wide, but it goes around the Sun in five years and four months. On 16 December 2018 it passed 11.6 million kilometres from Earth, a green patch visible to the naked eye. Carl Wirtanen had found it in California in 1948.",
+      "fr": "La comète que la sonde européenne Rosetta aurait dû visiter. Son départ a été repoussé, et Rosetta est allée vers Tchourioumov-Guérassimenko. Wirtanen ne mesure que 1,2 kilomètre, mais elle fait le tour du Soleil en cinq ans et quatre mois. Le 16 décembre 2018, elle est passée à 11,6 millions de kilomètres de la Terre, une tache verte visible à l’œil nu. Carl Wirtanen l’avait trouvée en Californie en 1948.",
+      "es": "El cometa que la sonda europea Rosetta debería haber visitado. Su lanzamiento se aplazó, y Rosetta fue a Churiúmov-Guerasimenko. Wirtanen mide solo 1,2 kilómetros, pero da la vuelta al Sol en cinco años y cuatro meses. El 16 de diciembre de 2018 pasó a 11,6 millones de kilómetros de la Tierra, una mancha verde visible a simple vista. Carl Wirtanen lo había hallado en California en 1948.",
+      "pt-BR": "O cometa que a sonda europeia Rosetta deveria ter visitado. O lançamento foi adiado, e a Rosetta foi para Churyumov-Gerasimenko. O Wirtanen tem só 1,2 quilômetro, mas dá a volta ao Sol em cinco anos e quatro meses. Em 16 de dezembro de 2018, passou a 11,6 milhões de quilômetros da Terra, uma mancha verde visível a olho nu. Carl Wirtanen o havia encontrado na Califórnia em 1948."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/46P/Wirtanen",
+      "fr": "https://fr.wikipedia.org/wiki/46P/Wirtanen",
+      "es": "https://es.wikipedia.org/wiki/46P/Wirtanen",
+      "pt-BR": "https://pt.wikipedia.org/wiki/46P/_Wirtanen"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 1.2
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "Lamy,P.L.,Toth,I.,Fernandez,Y.R.,Weaver,H.A. (2004) Comets II, pp. 223-264"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-31",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=46P;CAP;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

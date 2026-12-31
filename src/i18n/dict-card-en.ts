@@ -1007,6 +1007,12 @@ export const cardEn = {
     'Seen face-on, its two rings block less than 1% of the light that crosses them, and the picture shows them that way: almost invisible. This instrument aid brightens them. How bright their dust is has not been measured: it is assumed to be as dark as the ground of Quaoar. One stretch of the outer ring is much denser, but nobody knows where it is today or how long it is, so it is not drawn.',
   'bi.shapeOrigin.arcs':
     'Its rings are so thin and so dark that Voyager 2 had to look at them against the light to see them well, and the picture shows them that way: invisible. This instrument aid brightens them. Their brightness is the one the Webb telescope measured in infrared light in 2022. Two denser stretches of the outer ring, Fraternité and Égalité, are placed from their motion followed since 1989; two others, Liberté and Courage, had vanished by 2009 and are not drawn.',
+  // Un monde absent à la date de la scène (`ui/lifespanBlock`).
+  'life.over':
+    '{body} no longer exists at the date of the scene. Galaxy shows it until {date}.',
+  'life.notYet':
+    '{body} does not exist yet at the date of the scene. Galaxy shows it from {date}.',
+  'life.go': 'Go to {date}',
   // Un corps qui culbute (`ui/tumbleBlock`).
   'tb.title': 'Which way it is turned',
   'tb.period': 'from {from} to {to}',

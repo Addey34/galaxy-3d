@@ -27,7 +27,8 @@ type DiscoverySource =
   | 'jpl-planets'
   | 'nasa-science'
   | 'nasa'
-  | 'esa';
+  | 'esa'
+  | 'mpc';
 
 /** Une affirmation de découverte, telle que sa source la déclare. */
 export type DiscoveryClaim = {

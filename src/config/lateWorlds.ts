@@ -11,6 +11,7 @@
  */
 import groups, { shelves } from 'virtual:late-worlds';
 import { shelfOf } from '@/core/lateShelf';
+import { lifespanOf } from '@/core/lifespan';
 import type { BodyKind, CelestialBodyConfig, LocalizedText } from '@/types';
 import { loadCatalogue, type EntityRecord } from '@/registry/load';
 import { spacecraftMission } from '@/registry/spacecraft';
@@ -40,8 +41,8 @@ export type LateIndexGroup = readonly [
     color: string,
     name: string,
     others?: Partial<LocalizedText> | 0,
-    launchDate?: string,
-    covers?: readonly [from: string, to: string],
+    launchDate?: string | 0,
+    covers?: readonly [from: string | 0, to: string | 0],
     ...phases: (readonly [body: string, from: string, to: string])[],
   ])[],
 ];
@@ -59,7 +60,7 @@ export interface LateIndexRow {
   readonly displayName: LocalizedText;
   /** Une sonde : ce que le journal et les fiches des mondes en disent avant qu'elle ne soit chargée. */
   readonly craft?: Pick<SpacecraftMission, 'launchDate' | 'satelliteOf'>;
-  /** Une sonde : les jours que ses positions couvrent. */
+  /** Une sonde : les jours que ses positions couvrent. Un monde borné dans le temps : ses bornes (`core/lifespan.ts`). */
   readonly covers?: { readonly fromMs: number; readonly toMs: number };
 }
 
@@ -108,12 +109,16 @@ const worlds: readonly LateIndexRow[] = groups.flatMap(
         'pt-BR': en,
         ...(others || {}),
       },
-      ...(launchDate && covers
+      ...(covers
         ? {
-            covers: {
-              fromMs: Date.parse(covers[0]),
-              toMs: Date.parse(covers[1]),
-            },
+            covers: lifespanOf({
+              from: covers[0] || undefined,
+              to: covers[1] || undefined,
+            }),
+          }
+        : {}),
+      ...(launchDate
+        ? {
             craft: {
               launchDate,
               satelliteOf: phases.map(([body, from, to]) => ({
@@ -148,13 +153,16 @@ export const knownCraft = (): Pick<
   ];
 };
 
-/** Les jours que couvre chaque sonde de l'index : ce que la liste en dit avant de la charger. */
-export const lateCraftCoverage = (): {
+/** Les jours que couvre chaque sonde de l'index, et ceux d'un monde qui n'existe pas à toute date : la liste les grise en dehors. */
+export const lateCoverage = (): {
   name: string;
+  craft: boolean;
   fromMs: number;
   toMs: number;
 }[] =>
-  worlds.flatMap(({ id, covers }) => (covers ? [{ name: id, ...covers }] : []));
+  worlds.flatMap(({ id, craft, covers }) =>
+    covers ? [{ name: id, craft: craft !== undefined, ...covers }] : []
+  );
 
 /** Les petites lunes qui entrent quand on regarde ce corps, ou la planète dont il est la lune. */
 export function companionsOf(name: string): string[] {

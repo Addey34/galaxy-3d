@@ -27,7 +27,13 @@ import { elideFrench } from '@/core/frenchElision';
 import { frenchSpacing, frenchSpacingHtml } from '@/build/frenchSpacing';
 import { bodyFigure } from '@/config/bodyFigure';
 import type { Figure } from '@/core/ellipsoid';
-import { articleOrbitOf, flattenBodies, modelPath } from '@/config/catalog';
+import {
+  articleOrbitOf,
+  bodyTitleKey,
+  flattenBodies,
+  modelPath,
+} from '@/config/catalog';
+import { formatIsoDay } from '@/core/dateText';
 import { RING_STRUCTURES } from '@/config/ringStructures';
 import type {
   CelestialBodyConfig,
@@ -52,7 +58,7 @@ import {
   temperatureLabelKey,
 } from '@/core/factQuantity';
 import { KM_PER_AU } from '@/core/ScaleService';
-import { distanceDecimals } from '@/core/units';
+import { distanceDecimals, radiusQuantity } from '@/core/units';
 import { CARD_HEIGHT, CARD_WIDTH } from './socialCard';
 import { messages } from '@/i18n/allDictionaries';
 import { HTML_LANG, LOCALES, LOCALE_PATH, type Locale } from '@/i18n/locales';
@@ -233,6 +239,8 @@ export interface BodyPage extends LandingPage {
   displayName: string;
   /** L'article dont vient l'orbite, quand ce n'est pas le JPL (`articleOrbitOf`). */
   article?: string;
+  /** Le dernier jour d'un monde qui n'existe plus, écrit dans la langue de la page (`lifespan`). */
+  until?: string;
   /** Sa place vient de photos de la sonde `article`, pas d'un article (Dactyle, `publishedOrbit.photos`). */
   photos?: true;
   summary: string;
@@ -528,8 +536,17 @@ function formatAsOf(asOf: string, locale: Locale = 'en'): string {
     : `${name} ${year}`;
 }
 
+const YEARS: Readonly<Record<Locale, string>> = {
+  en: 'years',
+  fr: 'ans',
+  es: 'años',
+  'pt-BR': 'anos',
+};
+
 function formatRotation(hours: number, locale: Locale = 'en'): string {
   const dict = messages[locale];
+  if (hours < 1)
+    return `${formatNumber(hours * 60, 1, locale)} ${locale === 'es' || locale === 'pt-BR' ? 'minutos' : 'minutes'}`;
   return hours < 48
     ? `${formatNumber(hours, 2, locale)} ${dict['unit.hours']}`
     : `${formatNumber(hours / 24, hours / 24 < 10 ? 2 : 1, locale)} ${dict['unit.days']}`;
@@ -617,7 +634,10 @@ function bodyFactsWithSources(
           radiusLabelKey(entry.provenance) === 'stat.radius1Bar'
             ? dict['stat.radius1Bar']
             : factLabel('radius', locale);
-        value = `${formatNumber(v, distanceDecimals(v), locale)} km`;
+        {
+          const radius = radiusQuantity(v);
+          value = `${formatNumber(radius.value, distanceDecimals(radius.value), locale)} ${radius.unit}`;
+        }
         break;
       case 'massKg':
         label = factLabel('mass', locale);
@@ -657,7 +677,11 @@ function bodyFactsWithSources(
         break;
       case 'orbitPeriodDays':
         label = factLabel('orbitalPeriod', locale);
-        value = `${formatNumber(v, v < 10 ? 2 : 0, locale)} ${dict['unit.days']}`;
+        // Sedna met onze mille ans : au-delà de cent mille jours, le compte en jours ne dit plus rien à personne.
+        value =
+          v < 1e5
+            ? `${formatNumber(v, v < 10 ? 2 : 0, locale)} ${dict['unit.days']}`
+            : `${formatNumber(v / 365.25, 0, locale)} ${YEARS[locale]}`;
         break;
       case 'rotationPeriod':
         // Sidérale, synodique ou neutre selon ce que la source déclare (`core/factQuantity.ts`).
@@ -816,6 +840,20 @@ const PAGE_TEXT = {
     'pt-BR':
       'A vista mostra {name} na sua posição real, calculada a partir das efemérides NASA/JPL.',
   },
+  /** Un monde qui n'existe plus (ISON) : ni « en ce moment », ni « en direct ». `{article}` porte le jour de sa fin. */
+  placedUntil: {
+    en: '{name} no longer exists. The view shows it until {article}, at its real position, computed from NASA/JPL ephemeris data.',
+    fr: '{name} n’existe plus. La vue montre ce monde jusqu’au {article}, à sa position réelle, calculée à partir des éphémérides NASA/JPL.',
+    es: '{name} ya no existe. La vista muestra este mundo hasta el {article}, en su posición real, calculada a partir de las efemérides NASA/JPL.',
+    'pt-BR':
+      '{name} não existe mais. A vista mostra este mundo até {article}, na sua posição real, calculada a partir das efemérides NASA/JPL.',
+  },
+  callToActionUntil: {
+    en: 'See {name} in 3D, until {article}.',
+    fr: 'Voir {name} en 3D, jusqu’au {article}.',
+    es: 'Ver {name} en 3D, hasta el {article}.',
+    'pt-BR': 'Veja {name} em 3D, até {article}.',
+  },
   /** La même phrase pour une lune placée d'après un article (`articleOrbitOf`) : rien n'y dit « position réelle ». */
   placedByArticle: {
     en: 'The view places {name} on an orbit based on a scientific article ({article}), not on NASA/JPL ephemeris data; its card gives the accuracy of that orbit at the date shown, or says that it is not measured.',
@@ -939,10 +977,14 @@ export function bodyLandingPages(
     const parent = parentOf.get(name);
     const article = articleOrbitOf(cfg);
     const photos = cfg.publishedOrbit?.photos !== undefined;
-    const title = dict[article ? 'title.articleOrbit' : 'title.body'].replace(
-      '{name}',
-      displayName
-    );
+    const until = cfg.lifespan
+      ? formatIsoDay(
+          new Date(cfg.lifespan.toMs).toISOString().slice(0, 10),
+          locale,
+          locale
+        )
+      : undefined;
+    const title = dict[bodyTitleKey(cfg)].replace('{name}', displayName);
     const spoken = nameInSentence(name, locale, displayName);
     const invitation = article
       ? pageText(
@@ -951,7 +993,9 @@ export function bodyLandingPages(
           spoken,
           article
         )
-      : pageText('callToAction', locale, spoken);
+      : until
+        ? pageText('callToActionUntil', locale, spoken, until)
+        : pageText('callToAction', locale, spoken);
     const description =
       cfg.realData?.description?.[locale] ??
       cfg.realData?.description?.en ??
@@ -973,6 +1017,7 @@ export function bodyLandingPages(
       body: name,
       locale,
       article,
+      ...(until ? { until } : {}),
       ...(photos ? { photos } : {}),
       title,
       // La phrase d'appel est ajoutée APRÈS la troncature : sinon c'est elle qui se fait
@@ -1104,7 +1149,9 @@ function contentBlock(page: BodyPage): string {
         spoken,
         page.article
       )
-    : pageText('placed', page.locale, spoken);
+    : page.until
+      ? pageText('placedUntil', page.locale, spoken, page.until)
+      : pageText('placed', page.locale, spoken);
   return (
     summary +
     `<p>${escapeHtml(placed)} ${escapeHtml(pageText('intro', page.locale, spoken))}</p>` +
