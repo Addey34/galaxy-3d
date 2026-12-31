@@ -178,6 +178,24 @@ describe('la zone libre : ce que ni la fiche ni le bandeau ne recouvrent', () =>
       expect(free.top >= o.bottom || free.bottom <= o.top).toBe(true);
   });
 
+  it('téléphone, bandeau posé sur la barre du bas : la place est entre la fiche et lui, jamais derrière la barre', () => {
+    // Rectangles mesurés à 390 x 844 et 360 x 640, dans l'ordre où `ui/craftPresence` les donne.
+    const large = freeWindow(390, 844, [
+      { left: 46, top: 52, right: 334, bottom: 307 },
+      { left: 8, top: 757, right: 382, bottom: 836 },
+      { left: 340, top: 8, right: 382, bottom: 528 },
+      { left: 16, top: 591, right: 318, bottom: 752 },
+    ]);
+    expect(large).toEqual({ left: 0, top: 307, right: 340, bottom: 591 });
+    const small = freeWindow(360, 640, [
+      { left: 16, top: 52, right: 304, bottom: 307 },
+      { left: 8, top: 553, right: 352, bottom: 632 },
+      { left: 310, top: 8, right: 352, bottom: 528 },
+      { left: 16, top: 387, right: 288, bottom: 548 },
+    ]);
+    expect(small).toEqual({ left: 0, top: 307, right: 310, bottom: 387 });
+  });
+
   it('pendant une visite sur un petit téléphone, l’engin tient au-dessus du bandeau, pas derrière la carte', () => {
     // Rectangles mesurés le 2026-12-24 à 360 x 640 : la carte de la visite, puis le bandeau de présence.
     for (const [card, chip] of [

@@ -50,7 +50,7 @@ describe('les distances des légendes sont celles de la route livrée', () => {
   it.each([
     ['mars-four-landings', 2, 'spirit', 'mars'],
     ['moon-water', 1, 'clementine', 'moon'],
-    ['moon-water', 3, 'lcross', 'moon'],
+    ['moon-water', 4, 'lcross', 'moon'],
   ] as const)('%s, légende %i : %s', (id, rank, craft, body) => {
     const { date } = captionOf(id, rank);
     says(id, rank, numberPattern(Math.round(distanceKm(craft, body, date)), 0));
@@ -58,12 +58,12 @@ describe('les distances des légendes sont celles de la route livrée', () => {
 
   it.each([
     ['sun-sentinels', 2, 'ace'],
-    ['sun-sentinels', 3, 'dscovr'],
-    ['sun-sentinels', 4, 'imap'],
-    ['sun-sentinels', 5, 'aditya-l1'],
+    ['sun-sentinels', 4, 'dscovr'],
+    ['sun-sentinels', 5, 'imap'],
+    ['sun-sentinels', 6, 'aditya-l1'],
     ['oldest-light', 2, 'wmap'],
-    ['oldest-light', 3, 'planck'],
-    ['oldest-light', 5, 'herschel'],
+    ['oldest-light', 4, 'planck'],
+    ['oldest-light', 6, 'herschel'],
   ] as const)('%s, légende %i : %s, en millions de km', (id, rank, craft) => {
     const { date } = captionOf(id, rank);
     says(id, rank, numberPattern(distanceKm(craft, 'earth', date) / 1e6, 2));
@@ -73,7 +73,7 @@ describe('les distances des légendes sont celles de la route livrée', () => {
 describe('les événements du relevé', () => {
   // Leur distance et leur vitesse sont tenues par `worldTours.test.ts`.
   it.each([
-    ['moon-water', 2],
+    ['moon-water', 3],
     ['moon-india-japan', 1],
     ['moon-india-japan', 2],
     ['moon-india-japan', 4],
@@ -85,7 +85,7 @@ describe('les événements du relevé', () => {
   });
 
   it('LCROSS tombe à 2 km/s', () => {
-    const { date } = captionOf('moon-water', 3);
+    const { date } = captionOf('moon-water', 4);
     expect(speedKmS('lcross', 'moon', date)).toBeCloseTo(2, 1);
   });
 });
@@ -111,7 +111,7 @@ describe('ce que les légendes racontent tient aux données', () => {
   });
 
   it('LADEE vole à une quarantaine de kilomètres du sol moyen', () => {
-    const { date } = captionOf('moon-water', 5);
+    const { date } = captionOf('moon-water', 6);
     const altitude = distanceKm('ladee', 'moon', date) - 1737.4;
     expect(altitude).toBeGreaterThan(30);
     expect(altitude).toBeLessThan(50);
@@ -133,13 +133,10 @@ describe('ce que les légendes racontent tient aux données', () => {
     says('moon-india-japan', 3, numberPattern(69, 0));
   });
 
-  it('aucune de ces visites ne montre un engin, et chacune le dit à la fin', () => {
+  it('aucune des visites sans modèle ne montre un engin, et chacune le dit à la fin', () => {
     for (const id of [
       'mars-four-landings',
-      'moon-water',
       'moon-india-japan',
-      'sun-sentinels',
-      'oldest-light',
       'mariner-2-venus',
     ]) {
       const last = steps(id).at(-1)!;

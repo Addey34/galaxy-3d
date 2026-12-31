@@ -34,6 +34,7 @@ import {
   type CraftLoad,
   type CraftOmitted,
 } from './craftLoader';
+import { craftSphere } from './craftFrame';
 
 export const CRAFT_FOV_DEG = 38;
 const HIGHLIGHT = new THREE.Color(0x3b82f6);
@@ -45,7 +46,8 @@ interface Highlighted {
 }
 
 /** Les sommets de tous les maillages sous `root`, dans le repère de la scène (matrices monde appliquées), à plat. */
-function collectPoints(root: THREE.Object3D): Float32Array {
+/** Les sommets qui tiennent dans le cadre : le bout d'une antenne de 35 mètres ne règle pas la distance de vue. */
+function collectPoints(root: THREE.Object3D, radius: number): Float32Array {
   root.updateMatrixWorld(true);
   const chunks: Float32Array[] = [];
   let total = 0;
@@ -56,14 +58,17 @@ function collectPoints(root: THREE.Object3D): Float32Array {
     const position = mesh.geometry.getAttribute('position');
     if (!position) return;
     const out = new Float32Array(position.count * 3);
+    let n = 0;
     for (let i = 0; i < position.count; i += 1) {
       v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
-      out[i * 3] = v.x;
-      out[i * 3 + 1] = v.y;
-      out[i * 3 + 2] = v.z;
+      if (v.length() > radius * 1.001) continue;
+      out[n] = v.x;
+      out[n + 1] = v.y;
+      out[n + 2] = v.z;
+      n += 3;
     }
-    chunks.push(out);
-    total += out.length;
+    chunks.push(out.subarray(0, n));
+    total += n;
   });
   const all = new Float32Array(total);
   let at = 0;
@@ -183,22 +188,21 @@ export class CraftScene {
     this.scene.environment = target.texture;
   }
 
-  /** Adopte un modèle chargé : recentré sur sa boîte, ramené à une sphère de rayon 1. Rejette un modèle sans maillage. */
+  /** Adopte un modèle chargé : recentré sur son cadre (`craftFrame`), ramené à une sphère de rayon 1. Rejette un modèle sans maillage. */
   useModel(object: THREE.Object3D): void {
     let meshes = 0;
     object.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) meshes++;
     });
     if (meshes === 0) throw new Error('glTF sans maillage');
-    const box = new THREE.Box3().setFromObject(object);
-    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const sphere = craftSphere(object);
     const holder = new THREE.Group();
     object.position.sub(sphere.center);
     holder.add(object);
     holder.scale.setScalar(this.radius / Math.max(sphere.radius, 1e-9));
     this.scene.add(holder);
     this.model = holder;
-    this.points = collectPoints(holder);
+    this.points = collectPoints(holder, this.radius);
     this.fitCache = null;
   }
 

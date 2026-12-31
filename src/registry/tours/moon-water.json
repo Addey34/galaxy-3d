@@ -38,6 +38,19 @@
       }
     },
     {
+      "kind": "approachCraft",
+      "craft": "clementine"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same instant, up close: Clementine itself, launched in January 1994. It stayed around the Moon for a little over two months. The model is at a presentation scale and in an illustrative orientation; its place is the real one.",
+        "fr": "Le même instant, de près : Clementine elle-même, lancée en janvier 1994. Elle est restée autour de la Lune un peu plus de deux mois. Le modèle est à une échelle de présentation et dans une orientation illustrative ; sa place est la vraie.",
+        "es": "El mismo instante, de cerca: la propia Clementine, lanzada en enero de 1994. Estuvo alrededor de la Luna algo más de dos meses. El modelo está a una escala de presentación y en una orientación ilustrativa; su lugar es el verdadero.",
+        "pt-BR": "O mesmo instante, de perto: a própria Clementine, lançada em janeiro de 1994. Ela ficou ao redor da Lua por pouco mais de dois meses. O modelo está em uma escala de apresentação e em uma orientação ilustrativa; o lugar é o verdadeiro."
+      }
+    },
+    {
       "kind": "jumpToMissionEvent",
       "craft": "lunar-prospector",
       "event": "orbit-insertion",
@@ -121,10 +134,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: the distances and speeds come from JPL Horizons, and the Moon is lit as it was at each moment. The impacts and the plumes are told, not drawn. Galaxy has no 3D model of these craft, so none is drawn.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances et les vitesses viennent de JPL Horizons, et la Lune est éclairée comme elle l’était à chaque instant. Les chocs et les panaches sont racontés, pas dessinés. Galaxy n’a pas de modèle 3D de ces engins, aucun n’est donc dessiné.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias y las velocidades vienen de JPL Horizons, y la Luna está iluminada como lo estaba en cada momento. Los choques y los penachos se cuentan, no se dibujan. Galaxy no tiene un modelo 3D de estas naves, así que no se dibuja ninguna.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias e as velocidades vêm do JPL Horizons, e a Lua está iluminada como estava em cada momento. Os impactos e as plumas são contados, não desenhados. O Galaxy não tem um modelo 3D destas naves, por isso nenhuma é desenhada."
+        "en": "What this tour measured and what it represented: the distances and speeds come from JPL Horizons, and the Moon is lit as it was at each moment. The impacts and the plumes are told, not drawn. The model of Clementine is NASA’s, enlarged and turned for the eye: only its position comes from the trajectory. The other craft are told, not drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances et les vitesses viennent de JPL Horizons, et la Lune est éclairée comme elle l’était à chaque instant. Les chocs et les panaches sont racontés, pas dessinés. Le modèle de Clementine est celui de la NASA, agrandi et tourné pour l’œil : seule sa position vient de la trajectoire. Les autres engins sont racontés, pas dessinés.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias y las velocidades vienen de JPL Horizons, y la Luna está iluminada como lo estaba en cada momento. Los choques y los penachos se cuentan, no se dibujan. El modelo de Clementine es el de la NASA, ampliado y girado para la vista: solo su posición viene de la trayectoria. Las otras naves se cuentan, no se dibujan.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias e as velocidades vêm do JPL Horizons, e a Lua está iluminada como estava em cada momento. Os impactos e as plumas são contados, não desenhados. O modelo da Clementine é o da NASA, ampliado e girado para os olhos: só a posição vem da trajetória. As outras naves são contadas, não desenhadas."
       }
     }
   ]

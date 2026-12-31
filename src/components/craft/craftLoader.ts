@@ -172,6 +172,51 @@ function eachStandardMaterial(
 }
 
 /**
+ * Quatre fichiers de la NASA (LADEE, Spitzer, SOHO, SDO ; mesuré le 2026-12-31) portent des normales opposées au sens de leurs faces :
+ * leur côté au Soleil y était noir, et l'autre éclairé. Une géométrie dont la plus grande part de l'aire est dans ce cas voit ses normales
+ * retournées ; les autres ne sont pas touchées. Rend le nombre de géométries reprises.
+ */
+export function turnInwardNormals(root: THREE.Object3D): number {
+  const seen = new Set<THREE.BufferGeometry>();
+  let turned = 0;
+  const [a, b, c, n] = [0, 1, 2, 3].map(() => new THREE.Vector3()) as [
+    THREE.Vector3,
+    THREE.Vector3,
+    THREE.Vector3,
+    THREE.Vector3,
+  ];
+  root.traverse((o) => {
+    const geometry = (o as THREE.Mesh).isMesh
+      ? (o as THREE.Mesh).geometry
+      : null;
+    if (!geometry || seen.has(geometry)) return;
+    seen.add(geometry);
+    const position = geometry.getAttribute('position');
+    const normal = geometry.getAttribute('normal');
+    if (!position || !normal) return;
+    const index = geometry.index;
+    const corner = (i: number): number => (index ? index.getX(i) : i);
+    const corners = index?.count ?? position.count;
+    // Un échantillon de faces suffit : c'est tout le fichier qui est à l'envers, pas une face.
+    const stride = 3 * Math.max(1, Math.floor(corners / 3 / 500));
+    let outward = 0;
+    for (let i = 0; i + 2 < corners; i += stride) {
+      a.fromBufferAttribute(position, corner(i));
+      b.fromBufferAttribute(position, corner(i + 1)).sub(a);
+      c.fromBufferAttribute(position, corner(i + 2)).sub(a);
+      // Le produit vectoriel vaut deux fois l'aire : une grande face pèse plus qu'une petite.
+      outward += b.cross(c).dot(n.fromBufferAttribute(normal, corner(i)));
+    }
+    if (outward >= 0) return;
+    for (let i = 0; i < normal.count; i += 1)
+      normal.setXYZ(i, -normal.getX(i), -normal.getY(i), -normal.getZ(i));
+    normal.needsUpdate = true;
+    turned += 1;
+  });
+  return turned;
+}
+
+/**
  * Sous la seule lumière du Soleil (scène astronomique, pas d'environnement), plafonne la `metalness` de chaque matériau
  * (`core/craftPresentation`, aide à la lecture NON physique, mesurée). La valeur du fichier est gardée sur le matériau
  * pour que `restorePhysicalMaterials` la rende ; appliquer deux fois est sans effet de plus.
@@ -457,6 +502,7 @@ export function loadCraftModel(url: string): CraftLoad {
       // garde les noeuds de l'original : la présentation se cherche par l'adresse de RÉFÉRENCE.
       const presentation = craftModelByUrl(url)?.presentation;
       if (presentation) omitCraftNodes(gltf.scene, presentation.omitNodes);
+      turnInwardNormals(gltf.scene);
       applySunOnlyMaterials(gltf.scene);
       return gltf.scene;
     } finally {

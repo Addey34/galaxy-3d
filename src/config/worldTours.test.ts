@@ -98,7 +98,7 @@ const says = (id: string, rank: number, value: number, decimals = 0) => {
 /** Les légendes d'un événement qui n'en citent pas la vitesse. */
 const WITHOUT_SPEED = new Set([
   'pluto-family 1',
-  'moon-lro-artemis 6',
+  'moon-lro-artemis 7',
   'ulysses-stereo-sun 3',
   'moon-india-japan 2',
   'moon-india-japan 4',
@@ -123,7 +123,7 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     ['once-seen-moons', 2, 'umbriel', 'uranus'],
     ['once-seen-moons', 5, 'proteus', 'neptune'],
     ['apophis-2029', 2, 'apophis', 'earth'],
-    ['moon-lro-artemis', 3, 'grail-a', 'grail-b'],
+    ['moon-lro-artemis', 4, 'grail-a', 'grail-b'],
     ['venus-express-akatsuki', 5, 'akatsuki', 'venus'],
     ['space-telescopes', 2, 'chandra', 'earth'],
   ] as const)('%s, légende %i : %s à %s', (id, rank, a, b) => {
@@ -142,21 +142,21 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     ['pioneers-jupiter-saturn', 2],
     ['pioneers-jupiter-saturn', 3],
     ['moon-lro-artemis', 1],
-    ['moon-lro-artemis', 5],
     ['moon-lro-artemis', 6],
+    ['moon-lro-artemis', 7],
     ['venus-express-akatsuki', 1],
     ['venus-express-akatsuki', 3],
     ['venus-express-akatsuki', 4],
     ['mars-odyssey-insight', 1],
-    ['mars-odyssey-insight', 2],
-    ['mars-odyssey-insight', 4],
+    ['mars-odyssey-insight', 3],
+    ['mars-odyssey-insight', 5],
     ['deep-impact-comets', 1],
     ['deep-impact-comets', 2],
     ['deep-impact-comets', 3],
     ['space-telescopes', 1],
     ['ulysses-stereo-sun', 1],
     ['ulysses-stereo-sun', 3],
-    ['moon-water', 2],
+    ['moon-water', 3],
     ['moon-india-japan', 1],
     ['moon-india-japan', 2],
     ['moon-india-japan', 4],
@@ -200,8 +200,8 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     // Orion au plus loin, à une centaine de km près : la NASA donne 432 210 km d'altitude (268 563 milles), soit 438 588 km du centre ;
     // la route servie en est à moins de 0,1 % (son pas est de 12 h).
     const FARTHEST_KM = 432_210 + 6_378;
-    says('moon-lro-artemis', 4, Math.round(FARTHEST_KM / 100) * 100);
-    const orion = captionOf('moon-lro-artemis', 4).date;
+    says('moon-lro-artemis', 5, Math.round(FARTHEST_KM / 100) * 100);
+    const orion = captionOf('moon-lro-artemis', 5).date;
     expect(
       Math.abs(distanceKm('artemis-1', 'earth', orion) / FARTHEST_KM - 1)
     ).toBeLessThan(0.001);
@@ -223,14 +223,14 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
           .length() * KM_PER_AU
       );
     };
-    const { date: passage } = captionOf('moon-lro-artemis', 7);
-    says('moon-lro-artemis', 7, fromEarth(passage));
+    const { date: passage } = captionOf('moon-lro-artemis', 8);
+    says('moon-lro-artemis', 8, fromEarth(passage));
     const farthest = Math.max(
       ...Array.from({ length: 31 }, (_, i) =>
         fromEarth(new Date(passage.getTime() + i * 60_000))
       )
     );
-    says('moon-lro-artemis', 7, farthest);
+    says('moon-lro-artemis', 8, farthest);
 
     // Venus Express au ras des nuages, puis une demi-journée plus tard (rayon de Vénus : 6 052 km).
     const { date: dive } = captionOf('venus-express-akatsuki', 2);

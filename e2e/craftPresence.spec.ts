@@ -243,6 +243,11 @@ test('en français, le bandeau dit la même chose et tient dans 390 px', async (
   expect(box).not.toBeNull();
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+  // Posé juste au-dessus de la barre du bas : plus haut, il coupait la place de l'engin en deux bandes étroites.
+  const bar = await page.locator('.dock--bottom').boundingBox();
+  const gap = bar!.y - (box!.y + box!.height);
+  expect(gap).toBeGreaterThanOrEqual(0);
+  expect(gap).toBeLessThan(24);
   // Élément par élément : aucun contrôle du bandeau ne déborde de lui.
   const overflow = await chip.evaluate((el) => {
     const right = el.getBoundingClientRect().right + 0.5;

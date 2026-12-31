@@ -95,16 +95,16 @@
       }
     },
     {
-      "kind": "flyTo",
-      "body": "sdo"
+      "kind": "approachCraft",
+      "craft": "sdo"
     },
     {
       "kind": "caption",
       "text": {
-        "en": "The same moment. The Solar Dynamics Observatory looks the other way, at the Sun, day and night. It is about 42,200 km from the centre of the Earth, where one turn takes one day. That way it never loses sight of its ground station, and can send down a flood of images without stopping.",
-        "fr": "Le même instant. Le Solar Dynamics Observatory regarde de l’autre côté, vers le Soleil, jour et nuit. Il est à environ 42 200 km du centre de la Terre, là où un tour dure un jour. Il ne perd ainsi jamais de vue sa station au sol, et peut lui envoyer sans arrêt un flot d’images.",
-        "es": "El mismo instante. El Solar Dynamics Observatory mira hacia el otro lado, hacia el Sol, día y noche. Está a unos 42 200 km del centro de la Tierra, donde una vuelta dura un día. Así nunca pierde de vista su estación en tierra y puede enviarle sin parar un torrente de imágenes.",
-        "pt-BR": "O mesmo instante. O Solar Dynamics Observatory olha para o outro lado, para o Sol, dia e noite. Está a cerca de 42 200 km do centro da Terra, onde uma volta dura um dia. Assim, nunca perde de vista sua estação em terra e pode lhe enviar sem parar uma enxurrada de imagens."
+        "en": "The same moment. The Solar Dynamics Observatory looks the other way, at the Sun, day and night. It is about 42,200 km from the centre of the Earth, where one turn takes one day. That way it never loses sight of its ground station, and can send down a flood of images without stopping. The model is at a presentation scale and in an illustrative orientation; its place is the real one.",
+        "fr": "Le même instant. Le Solar Dynamics Observatory regarde de l’autre côté, vers le Soleil, jour et nuit. Il est à environ 42 200 km du centre de la Terre, là où un tour dure un jour. Il ne perd ainsi jamais de vue sa station au sol, et peut lui envoyer sans arrêt un flot d’images. Le modèle est à une échelle de présentation et dans une orientation illustrative ; sa place est la vraie.",
+        "es": "El mismo instante. El Solar Dynamics Observatory mira hacia el otro lado, hacia el Sol, día y noche. Está a unos 42 200 km del centro de la Tierra, donde una vuelta dura un día. Así nunca pierde de vista su estación en tierra y puede enviarle sin parar un torrente de imágenes. El modelo está a una escala de presentación y en una orientación ilustrativa; su lugar es el verdadero.",
+        "pt-BR": "O mesmo instante. O Solar Dynamics Observatory olha para o outro lado, para o Sol, dia e noite. Está a cerca de 42 200 km do centro da Terra, onde uma volta dura um dia. Assim, nunca perde de vista sua estação em terra e pode lhe enviar sem parar uma enxurrada de imagens. O modelo está em uma escala de apresentação e em uma orientação ilustrativa; o lugar é o verdadeiro."
       }
     },
     {
@@ -114,16 +114,16 @@
       }
     },
     {
-      "kind": "flyTo",
-      "body": "mms"
+      "kind": "approachCraft",
+      "craft": "mms"
     },
     {
       "kind": "caption",
       "text": {
-        "en": "2 December 2026. MMS-1 is 177,180 km away, almost halfway to the Moon. It flies with three twins, and they do not take pictures: they feel. Where the magnetic fields of the Sun and the Earth break and join, energy bursts out and feeds the auroras. Four probes together can tell in which direction it goes.",
-        "fr": "2 décembre 2026. MMS-1 est à 177 180 km, presque à mi-chemin de la Lune. Il vole avec trois jumeaux, et ils ne prennent pas de photos : ils sentent. Là où les champs magnétiques du Soleil et de la Terre se rompent et se rejoignent, une énergie jaillit et nourrit les aurores. Quatre engins ensemble peuvent dire dans quelle direction elle part.",
-        "es": "2 de diciembre de 2026. MMS-1 está a 177 180 km, casi a medio camino de la Luna. Vuela con tres gemelos, y no hacen fotos: sienten. Donde los campos magnéticos del Sol y de la Tierra se rompen y se unen, brota una energía que alimenta las auroras. Cuatro naves juntas pueden decir en qué dirección va.",
-        "pt-BR": "2 de dezembro de 2026. O MMS-1 está a 177 180 km, quase a meio caminho da Lua. Ele voa com três gêmeos, e eles não tiram fotos: eles sentem. Onde os campos magnéticos do Sol e da Terra se rompem e se unem, uma energia jorra e alimenta as auroras. Quatro naves juntas podem dizer em que direção ela vai."
+        "en": "2 December 2026. MMS-1 is 177,180 km away, almost halfway to the Moon. It flies with three twins, and they do not take pictures: they feel. Where the magnetic fields of the Sun and the Earth break and join, energy bursts out and feeds the auroras. Four probes together can tell in which direction it goes. The model is at a presentation scale and in an illustrative orientation; its place is the real one.",
+        "fr": "2 décembre 2026. MMS-1 est à 177 180 km, presque à mi-chemin de la Lune. Il vole avec trois jumeaux, et ils ne prennent pas de photos : ils sentent. Là où les champs magnétiques du Soleil et de la Terre se rompent et se rejoignent, une énergie jaillit et nourrit les aurores. Quatre engins ensemble peuvent dire dans quelle direction elle part. Le modèle est à une échelle de présentation et dans une orientation illustrative ; sa place est la vraie.",
+        "es": "2 de diciembre de 2026. MMS-1 está a 177 180 km, casi a medio camino de la Luna. Vuela con tres gemelos, y no hacen fotos: sienten. Donde los campos magnéticos del Sol y de la Tierra se rompen y se unen, brota una energía que alimenta las auroras. Cuatro naves juntas pueden decir en qué dirección va. El modelo está a una escala de presentación y en una orientación ilustrativa; su lugar es el verdadero.",
+        "pt-BR": "2 de dezembro de 2026. O MMS-1 está a 177 180 km, quase a meio caminho da Lua. Ele voa com três gêmeos, e eles não tiram fotos: eles sentem. Onde os campos magnéticos do Sol e da Terra se rompem e se unem, uma energia jorra e alimenta as auroras. Quatro naves juntas podem dizer em que direção ela vai. O modelo está em uma escala de apresentação e em uma orientação ilustrativa; o lugar é o verdadeiro."
       }
     },
     {
@@ -150,10 +150,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: every distance comes from JPL Horizons, counted from the centre of the Earth. Galaxy has no reliable 3D model of these seven craft: when one is on screen, it is only a marker at its true place. The Earth is at its true size and in the light of that moment.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : chaque distance vient de JPL Horizons, comptée depuis le centre de la Terre. Galaxy n’a de modèle 3D fiable d’aucun de ces sept engins : quand l’un d’eux est à l’écran, ce n’est qu’un repère, à sa vraie place. La Terre est à sa vraie taille et dans la lumière de cet instant.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: cada distancia viene de JPL Horizons, contada desde el centro de la Tierra. Galaxy no tiene un modelo 3D fiable de ninguna de estas siete naves: cuando una está en pantalla, es solo una marca en su lugar verdadero. La Tierra está a su tamaño real y con la luz de ese instante.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: cada distância vem do JPL Horizons, contada a partir do centro da Terra. O Galaxy não tem um modelo 3D confiável de nenhuma destas sete naves: quando uma está na tela, é só um marcador em seu lugar verdadeiro. A Terra está em seu tamanho real e na luz daquele instante."
+        "en": "What this tour measured and what it represented: every distance comes from JPL Horizons, counted from the centre of the Earth. The models of the Solar Dynamics Observatory and MMS-1 are NASA’s, enlarged and turned for the eye: only their positions come from the trajectories. Galaxy has no reliable 3D model of the other five: when one is on screen, it is only a marker at its true place. The Earth is at its true size and in the light of that moment.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : chaque distance vient de JPL Horizons, comptée depuis le centre de la Terre. Les modèles du Solar Dynamics Observatory et de MMS-1 sont ceux de la NASA, agrandis et tournés pour l’œil : seules leurs positions viennent des trajectoires. Galaxy n’a pas de modèle 3D fiable des cinq autres : quand l’un d’eux est à l’écran, ce n’est qu’un repère, à sa vraie place. La Terre est à sa vraie taille et dans la lumière de cet instant.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: cada distancia viene de JPL Horizons, contada desde el centro de la Tierra. Los modelos del Solar Dynamics Observatory y de MMS-1 son los de la NASA, ampliados y girados para la vista: solo sus posiciones vienen de las trayectorias. Galaxy no tiene un modelo 3D fiable de los otros cinco: cuando uno está en pantalla, es solo una marca en su lugar verdadero. La Tierra está a su tamaño real y con la luz de ese instante.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: cada distância vem do JPL Horizons, contada a partir do centro da Terra. Os modelos do Solar Dynamics Observatory e da MMS-1 são os da NASA, ampliados e girados para os olhos: só as posições vêm das trajetórias. O Galaxy não tem um modelo 3D confiável dos outros cinco: quando um deles está na tela, é só um marcador no seu lugar verdadeiro. A Terra está em seu tamanho real e na luz daquele instante."
       }
     }
   ]

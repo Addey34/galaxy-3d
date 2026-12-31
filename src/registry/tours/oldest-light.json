@@ -59,6 +59,19 @@
       }
     },
     {
+      "kind": "approachCraft",
+      "craft": "wmap"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same instant, up close: WMAP, seen from the side the Sun lights. The great disc is its shield. It always faces the Sun, and the instruments work in its shadow, on the other side. The model is at a presentation scale and in an illustrative orientation; its place is the real one.",
+        "fr": "Le même instant, de près : WMAP, du côté que le Soleil éclaire. Le grand disque est son bouclier. Il fait toujours face au Soleil, et les instruments travaillent dans son ombre, de l’autre côté. Le modèle est à une échelle de présentation et dans une orientation illustrative ; sa place est la vraie.",
+        "es": "El mismo instante, de cerca: WMAP, por el lado que ilumina el Sol. El gran disco es su escudo. Siempre mira al Sol, y los instrumentos trabajan a su sombra, al otro lado. El modelo está a una escala de presentación y en una orientación ilustrativa; su lugar es el verdadero.",
+        "pt-BR": "O mesmo instante, de perto: o WMAP, do lado que o Sol ilumina. O grande disco é o seu escudo. Ele está sempre voltado para o Sol, e os instrumentos trabalham na sombra dele, do outro lado. O modelo está em uma escala de apresentação e em uma orientação ilustrativa; o lugar é o verdadeiro."
+      }
+    },
+    {
       "kind": "jumpToDate",
       "date": {
         "$date": "2009-08-13T00:00:00Z"
@@ -118,10 +131,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: the distances come from JPL Horizons, and the Earth is lit as it was at each moment. The camera looks at the Moon and the Earth from the direction of WMAP, but from closer. The oldest light is told, not shown: no eye could see it. Galaxy has no 3D model of these craft, so none is drawn.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances viennent de JPL Horizons, et la Terre est éclairée comme elle l’était à chaque instant. La caméra regarde la Lune et la Terre depuis la direction de WMAP, mais de plus près. La plus vieille lumière est racontée, pas montrée : aucun œil ne pourrait la voir. Galaxy n’a pas de modèle 3D de ces engins, aucun n’est donc dessiné.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias vienen de JPL Horizons, y la Tierra está iluminada como lo estaba en cada momento. La cámara mira la Luna y la Tierra desde la dirección de WMAP, pero de más cerca. La luz más antigua se cuenta, no se muestra: ningún ojo podría verla. Galaxy no tiene un modelo 3D de estas naves, así que no se dibuja ninguna.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias vêm do JPL Horizons, e a Terra está iluminada como estava em cada momento. A câmera olha a Lua e a Terra da direção do WMAP, mas de mais perto. A luz mais antiga é contada, não mostrada: nenhum olho poderia vê-la. O Galaxy não tem um modelo 3D destas naves, por isso nenhuma é desenhada."
+        "en": "What this tour measured and what it represented: the distances come from JPL Horizons, and the Earth is lit as it was at each moment. The camera looks at the Moon and the Earth from the direction of WMAP, but from closer. The oldest light is told, not shown: no eye could see it. The model of WMAP is NASA’s, enlarged and turned for the eye: only its position comes from the trajectory. Galaxy has no 3D model of the other craft, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances viennent de JPL Horizons, et la Terre est éclairée comme elle l’était à chaque instant. La caméra regarde la Lune et la Terre depuis la direction de WMAP, mais de plus près. La plus vieille lumière est racontée, pas montrée : aucun œil ne pourrait la voir. Le modèle de WMAP est celui de la NASA, agrandi et tourné pour l’œil : seule sa position vient de la trajectoire. Galaxy n’a pas de modèle 3D des autres engins, aucun n’est donc dessiné.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias vienen de JPL Horizons, y la Tierra está iluminada como lo estaba en cada momento. La cámara mira la Luna y la Tierra desde la dirección de WMAP, pero de más cerca. La luz más antigua se cuenta, no se muestra: ningún ojo podría verla. El modelo de WMAP es el de la NASA, ampliado y girado para la vista: solo su posición viene de la trayectoria. Galaxy no tiene modelo 3D de las otras naves, así que no se dibuja ninguna.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias vêm do JPL Horizons, e a Terra está iluminada como estava em cada momento. A câmera olha a Lua e a Terra da direção do WMAP, mas de mais perto. A luz mais antiga é contada, não mostrada: nenhum olho poderia vê-la. O modelo do WMAP é o da NASA, ampliado e girado para os olhos: só a posição vem da trajetória. O Galaxy não tem modelo 3D das outras naves, por isso nenhuma é desenhada."
       }
     }
   ]

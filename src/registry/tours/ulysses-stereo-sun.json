@@ -44,16 +44,16 @@
       }
     },
     {
-      "kind": "flyTo",
-      "body": "ulysses"
+      "kind": "approachCraft",
+      "craft": "ulysses"
     },
     {
       "kind": "caption",
       "text": {
-        "en": "4 October 1994. Ulysses is almost straight below the Sun, 79 degrees south of the plane in which the planets move. No spacecraft had ever been there. Ten months later, in August 1995, it passes just as high on the north side.",
-        "fr": "4 octobre 1994. Ulysses est presque à la verticale sous le Soleil, à 79 degrés au sud du plan où tournent les planètes. Aucun engin n’était jamais allé là. Dix mois plus tard, en août 1995, elle passe aussi haut du côté nord.",
-        "es": "4 de octubre de 1994. Ulysses está casi en vertical bajo el Sol, a 79 grados al sur del plano en que se mueven los planetas. Ninguna nave había estado nunca allí. Diez meses después, en agosto de 1995, pasa igual de alto por el lado norte.",
-        "pt-BR": "4 de outubro de 1994. A Ulysses está quase na vertical abaixo do Sol, a 79 graus ao sul do plano em que os planetas se movem. Nenhuma nave jamais tinha estado ali. Dez meses depois, em agosto de 1995, ela passa igualmente alto pelo lado norte."
+        "en": "4 October 1994. Ulysses is almost straight below the Sun, 79 degrees south of the plane in which the planets move. No spacecraft had ever been there. Ten months later, in August 1995, it passes just as high on the north side. The model is at a presentation scale and in an illustrative orientation; its place is the real one.",
+        "fr": "4 octobre 1994. Ulysses est presque à la verticale sous le Soleil, à 79 degrés au sud du plan où tournent les planètes. Aucun engin n’était jamais allé là. Dix mois plus tard, en août 1995, elle passe aussi haut du côté nord. Le modèle est à une échelle de présentation et dans une orientation illustrative ; sa place est la vraie.",
+        "es": "4 de octubre de 1994. Ulysses está casi en vertical bajo el Sol, a 79 grados al sur del plano en que se mueven los planetas. Ninguna nave había estado nunca allí. Diez meses después, en agosto de 1995, pasa igual de alto por el lado norte. El modelo está a una escala de presentación y en una orientación ilustrativa; su lugar es el verdadero.",
+        "pt-BR": "4 de outubro de 1994. A Ulysses está quase na vertical abaixo do Sol, a 79 graus ao sul do plano em que os planetas se movem. Nenhuma nave jamais tinha estado ali. Dez meses depois, em agosto de 1995, ela passa igualmente alto pelo lado norte. O modelo está em uma escala de apresentação e em uma orientação ilustrativa; o lugar é o verdadeiro."
       }
     },
     {
@@ -119,10 +119,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: the times, distances, speeds and angles come from the JPL Horizons trajectories. The angle of Ulysses is counted from the plane of the Earth’s orbit. The surface of the Sun is an illustration, not the Sun of those days. Galaxy has no 3D model of these probes, so none is drawn.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances, les vitesses et les angles viennent des trajectoires de JPL Horizons. L’angle d’Ulysses est compté depuis le plan de l’orbite de la Terre. La surface du Soleil est une illustration, pas le Soleil de ces jours-là. Galaxy n’a pas de modèle 3D de ces sondes, aucun n’est donc dessiné.",
-        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias, las velocidades y los ángulos vienen de las trayectorias de JPL Horizons. El ángulo de Ulysses se cuenta desde el plano de la órbita de la Tierra. La superficie del Sol es una ilustración, no el Sol de aquellos días. Galaxy no tiene un modelo 3D de estas sondas, así que no se dibuja ninguno.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias, as velocidades e os ângulos vêm das trajetórias do JPL Horizons. O ângulo da Ulysses é contado a partir do plano da órbita da Terra. A superfície do Sol é uma ilustração, não o Sol daqueles dias. O Galaxy não tem modelo 3D de nenhuma dessas sondas, então nenhum é desenhado."
+        "en": "What this tour measured and what it represented: the times, distances, speeds and angles come from the JPL Horizons trajectories. The angle of Ulysses is counted from the plane of the Earth’s orbit. The surface of the Sun is an illustration, not the Sun of those days. The model of Ulysses is NASA’s, enlarged and turned for the eye: only its position comes from the trajectory. The twins are told, not drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances, les vitesses et les angles viennent des trajectoires de JPL Horizons. L’angle d’Ulysses est compté depuis le plan de l’orbite de la Terre. La surface du Soleil est une illustration, pas le Soleil de ces jours-là. Le modèle d’Ulysses est celui de la NASA, agrandi et tourné pour l’œil : seule sa position vient de la trajectoire. Les jumelles sont racontées, pas dessinées.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias, las velocidades y los ángulos vienen de las trayectorias de JPL Horizons. El ángulo de Ulysses se cuenta desde el plano de la órbita de la Tierra. La superficie del Sol es una ilustración, no el Sol de aquellos días. El modelo de Ulysses es el de la NASA, ampliado y girado para la vista: solo su posición viene de la trayectoria. Las gemelas se cuentan, no se dibujan.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias, as velocidades e os ângulos vêm das trajetórias do JPL Horizons. O ângulo da Ulysses é contado a partir do plano da órbita da Terra. A superfície do Sol é uma ilustração, não o Sol daqueles dias. O modelo da Ulysses é o da NASA, ampliado e girado para os olhos: só a posição vem da trajetória. As gêmeas são contadas, não desenhadas."
       }
     }
   ]

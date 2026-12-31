@@ -63,7 +63,11 @@ body.is-capturing .craft-presence-chip {
     /* La colonne des boutons de la fenêtre (3,5 rem) reste libre à droite. */
     max-width: calc(100vw - var(--sp-4) - 4.5rem);
     right: 4.5rem;
-    bottom: calc(var(--sp-3) + env(safe-area-inset-bottom, 0px) + 200px);
+    /* Juste au-dessus des deux rangées du bas (mode, lecture). À 200 px du bas, il coupait la place libre en deux bandes étroites, et
+       l'engin se cadrait dans celle du dessous, derrière la barre de lecture (mesuré à 390 x 844, 2026-12-31). */
+    bottom: calc(var(--edge-b) + 5.25rem);
+    gap: var(--sp-1) var(--sp-2);
+    font-size: 0.78rem;
     justify-content: flex-start;
   }
   .craft-presence-button {

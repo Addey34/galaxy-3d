@@ -23,6 +23,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 const DIST = resolve(import.meta.dirname, '../dist');
 
+// Plus de la moitié des scénarios de la suite sont ici et aucun ne partage d'état : les deux workers se les répartissent, sinon l'un
+// finit seul ce fichier pendant que l'autre attend.
+test.describe.configure({ mode: 'parallel' });
+
 /** Le `<h1>` d'un document construit, lu sur le disque. Jamais saisi à la main. */
 function builtHeading(path: string): string {
   const file = join(DIST, path, 'index.html');

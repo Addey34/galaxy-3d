@@ -51,6 +51,32 @@ const TARGETS = {
     'MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER)',
   'near-shoemaker': 'NEAR Shoemaker',
   stardust: 'Stardust',
+  // La deuxième vague (2026-12-31) : même dépôt, même commit. Entre deux versions d'un engin, celle qui se lit le mieux à l'écran.
+  'pioneer-10': 'Pioneer 10',
+  ulysses: 'Ulysses',
+  // Sans l'impacteur, parti s'écraser sur Tempel 1 le 4 juillet 2005 : l'engin de tout le reste du vol.
+  'deep-impact': ['Deep Impact (EPOXI)', 'EPOXI (without impactor)'],
+  'deep-space-1': 'Deep Space 1',
+  clementine: 'Clementine',
+  ladee: 'Lunar Atmosphere and Dust Environment Explorer (LADEE)',
+  lro: 'Lunar Reconnaissance Orbiter (A)',
+  mro: 'Mars Reconnaissance Orbiter (MRO) (C)',
+  'mars-odyssey': 'Mars Odyssey',
+  spitzer: 'Spitzer Space Telescope',
+  chandra: 'Chandra X-ray Observatory',
+  kepler: 'Kepler (A)',
+  tess: 'Transiting Exoplanet Survey Satellite (TESS) (A)',
+  roman: 'Nancy Grace Roman Space Telescope (A)',
+  stereo: 'Solar TErrestrial RElations Observatory (STEREO)',
+  soho: 'Solar and Heliospheric Observatory',
+  sdo: 'Solar Dynamics Observatory',
+  mms: 'Magnetospheric Multiscale (MMS) (B)',
+  themis:
+    'Time History of Events and Macroscale Interactions During Substorms (THEMIS)',
+  wind: 'Wind',
+  ace: 'Advanced Composition Explorer',
+  dscovr: 'Deep Space Climate Observatory (DSCOVR) (Triana)',
+  wmap: 'Wilkinson Microwave Anisotropy Probe (WMAP)',
 };
 
 /**
@@ -71,6 +97,12 @@ const EXTERNAL = {
     url: 'https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/t/TGO.glb',
     page: 'https://science.nasa.gov/resource/trace-gas-orbiter-3d-model/',
     credit: 'NASA Visualization Technology Applications and Development (VTAD)',
+  },
+  marco: {
+    url: 'https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/m/MarCO.glb',
+    page: 'https://science.nasa.gov/resource/marco-3d-model/',
+    credit: 'NASA Visualization Technology Applications and Development (VTAD)',
+    retrieved: '2026-12-31',
   },
 };
 const EXTERNAL_REPOSITORY = 'science.nasa.gov/3d-resources';
@@ -164,7 +196,7 @@ async function main() {
       repository: EXTERNAL_REPOSITORY,
       sourcePage: source.page,
       credit: source.credit,
-      retrieved: known?.files[id]?.retrieved ?? RETRIEVED,
+      retrieved: known?.files[id]?.retrieved ?? source.retrieved ?? RETRIEVED,
       bytes: bytes.length,
       sha256: sha256(bytes),
       ...describe(bytes),

@@ -43,7 +43,8 @@ import {
   computeLightAttenuation,
   type SphericalOccluder,
 } from '@/core/eclipse';
-import { bestViewDirection } from '@/core/craftView';
+import { bestViewDirection, surfaceSamples } from '@/core/craftView';
+import { craftSphere, craftTriangles } from './craftFrame';
 import {
   CraftRetention,
   craftBudgetFor,
@@ -453,7 +454,7 @@ export function createPresenceController(
     presentationRadiusFor(subject.presentationRadiusKm);
 
   /**
-   * Choisit, d'après la géométrie posée, l'angle qui montre la silhouette la plus large du côté éclairé
+   * Choisit, d'après la géométrie posée, l'angle qui montre le plus de surface éclairée
    * (`core/craftView`) et demande à la caméra de s'y placer. Orientation illustrative, jamais une attitude.
    */
   const chooseView = (s: Session): void => {
@@ -461,21 +462,6 @@ export function createPresenceController(
     if (!holder || !host.setViewDirection) return;
     holder.updateWorldMatrix(true, true);
     s.subject.group.getWorldPosition(craftPos);
-    const points: number[] = [];
-    const p = new THREE.Vector3();
-    holder.traverse((o) => {
-      const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
-      const position = mesh.geometry.getAttribute('position');
-      if (!position) return;
-      const stride = Math.max(1, Math.floor(position.count / 1500));
-      for (let i = 0; i < position.count; i += stride) {
-        p.fromBufferAttribute(position, i)
-          .applyMatrix4(mesh.matrixWorld)
-          .sub(craftPos);
-        points.push(p.x, p.y, p.z);
-      }
-    });
     // La face éclairée regarde vers le Soleil.
     const toward = towardSun();
     host.camera.getWorldPosition(cameraPos);
@@ -483,20 +469,20 @@ export function createPresenceController(
       .subVectors(cameraPos, craftPos)
       .normalize();
     const best = bestViewDirection(
-      points,
+      surfaceSamples(craftTriangles(holder, craftPos)),
       [toward.x, toward.y, toward.z],
-      [arrival.x, arrival.y, arrival.z]
+      [arrival.x, arrival.y, arrival.z],
+      radiusOf(s.subject)
     );
     host.setViewDirection({ x: best[0], y: best[1], z: best[2] });
   };
 
   const attach = (s: Session, object: THREE.Object3D): void => {
     if (!s.model) return;
-    const box = new THREE.Box3().setFromObject(object);
-    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const sphere = craftSphere(object);
     const holder = new THREE.Group();
     holder.name = `craft-presence:${s.model.id}`;
-    // Recentré sur sa boîte, ramené au rayon de présentation (CONSTANT : jamais fonction de la distance).
+    // Recentré sur son cadre (`craftFrame`), ramené au rayon de présentation (CONSTANT : jamais fonction de la distance).
     object.position.sub(sphere.center);
     holder.add(object);
     holder.scale.setScalar(

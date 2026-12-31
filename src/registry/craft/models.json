@@ -46,7 +46,11 @@
     {
       "id": "jwst-b",
       "sunFacing": {
-        "axis": [0, -1, 0],
+        "axis": [
+          0,
+          -1,
+          0
+        ],
         "source": {
           "name": "NASA Webb sunshield: always between the Sun/Earth/Moon and the telescope",
           "url": "https://science.nasa.gov/mission/webb/webbs-sunshield/",
@@ -301,7 +305,11 @@
     {
       "id": "parker-solar-probe",
       "sunFacing": {
-        "axis": [0, 0, -1],
+        "axis": [
+          0,
+          0,
+          -1
+        ],
         "source": {
           "name": "NASA, Parker Solar Probe: the heat shield faces the Sun",
           "url": "https://www.nasa.gov/science-research/heliophysics/traveling-to-the-sun-why-wont-parker-solar-probe-melt/",
@@ -613,7 +621,11 @@
     {
       "id": "messenger",
       "sunFacing": {
-        "axis": [1, 0, 0],
+        "axis": [
+          1,
+          0,
+          0
+        ],
         "source": {
           "name": "JHU APL, MESSENGER spacecraft: keeps its sunshade pointed at the Sun",
           "url": "https://messenger.jhuapl.edu/About/Spacecraft-and-Instruments.html",
@@ -752,6 +764,750 @@
           }
         }
       ]
+    },
+    {
+      "id": "pioneer-10",
+      "targets": [
+        "pioneer-10",
+        "pioneer-11"
+      ],
+      "name": {
+        "en": "Pioneer 10 and 11",
+        "fr": "Pioneer 10 et 11",
+        "es": "Pioneer 10 y 11",
+        "pt-BR": "Pioneer 10 e 11"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "highGainAntennaDiameter",
+          "valueM": 2.74,
+          "label": {
+            "en": "High-gain antenna diameter",
+            "fr": "Diamètre de l’antenne à grand gain",
+            "es": "Diámetro de la antena de alta ganancia",
+            "pt-BR": "Diâmetro da antena de alto ganho"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Pioneer 10 (2.74-m-diameter parabolic dish antenna)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-012A",
+            "asOf": "2026-12-31"
+          }
+        },
+        {
+          "id": "magnetometerBoom",
+          "valueM": 6.6,
+          "label": {
+            "en": "Magnetometer boom length",
+            "fr": "Longueur du mât du magnétomètre",
+            "es": "Longitud del mástil del magnetómetro",
+            "pt-BR": "Comprimento do mastro do magnetômetro"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Pioneer 10 (third boom, 6.6 m)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-012A",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ulysses",
+      "targets": [
+        "ulysses"
+      ],
+      "name": {
+        "en": "Ulysses",
+        "fr": "Ulysses",
+        "es": "Ulysses",
+        "pt-BR": "Ulysses"
+      },
+      "parts": []
+    },
+    {
+      "id": "deep-impact",
+      "targets": [
+        "deep-impact"
+      ],
+      "name": {
+        "en": "Deep Impact",
+        "fr": "Deep Impact",
+        "es": "Deep Impact",
+        "pt-BR": "Deep Impact"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "bodyLength",
+          "valueM": 3.2,
+          "label": {
+            "en": "Length of the flyby spacecraft (about)",
+            "fr": "Longueur du module de survol (environ)",
+            "es": "Longitud del módulo de sobrevuelo (aproximada)",
+            "pt-BR": "Comprimento do módulo de sobrevoo (aproximado)"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Deep Impact (approximately 3.2 m x 1.7 m x 2.3 m)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2005-001A",
+            "asOf": "2026-12-31"
+          }
+        },
+        {
+          "id": "highGainAntennaDiameter",
+          "valueM": 1,
+          "label": {
+            "en": "High-gain antenna diameter",
+            "fr": "Diamètre de l’antenne à grand gain",
+            "es": "Diámetro de la antena de alta ganancia",
+            "pt-BR": "Diâmetro da antena de alto ganho"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Deep Impact (1 meter diameter parabolic dish antenna)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2005-001A",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deep-space-1",
+      "targets": [
+        "deep-space-1"
+      ],
+      "name": {
+        "en": "Deep Space 1",
+        "fr": "Deep Space 1",
+        "es": "Deep Space 1",
+        "pt-BR": "Deep Space 1"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "solarArraySpan",
+          "valueM": 11.75,
+          "label": {
+            "en": "Solar array span (about)",
+            "fr": "Envergure des panneaux solaires (environ)",
+            "es": "Envergadura de los paneles solares (aproximada)",
+            "pt-BR": "Envergadura dos painéis solares (aproximada)"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Deep Space 1 (roughly 11.75 m when deployed)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-061A",
+            "asOf": "2026-12-31"
+          }
+        },
+        {
+          "id": "height",
+          "valueM": 2.5,
+          "label": {
+            "en": "Height",
+            "fr": "Hauteur",
+            "es": "Altura",
+            "pt-BR": "Altura"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Deep Space 1 (2.5 m high)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-061A",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clementine",
+      "targets": [
+        "clementine"
+      ],
+      "name": {
+        "en": "Clementine",
+        "fr": "Clementine",
+        "es": "Clementine",
+        "pt-BR": "Clementine"
+      },
+      "parts": []
+    },
+    {
+      "id": "ladee",
+      "targets": [
+        "ladee"
+      ],
+      "name": {
+        "en": "LADEE",
+        "fr": "LADEE",
+        "es": "LADEE",
+        "pt-BR": "LADEE"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "height",
+          "valueM": 2.37,
+          "label": {
+            "en": "Height",
+            "fr": "Hauteur",
+            "es": "Altura",
+            "pt-BR": "Altura"
+          },
+          "source": {
+            "name": "NASA NSSDCA, LADEE (height of 2.37 meters)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2013-047A",
+            "asOf": "2026-12-31"
+          }
+        },
+        {
+          "id": "diameter",
+          "valueM": 1.85,
+          "label": {
+            "en": "Diameter",
+            "fr": "Diamètre",
+            "es": "Diámetro",
+            "pt-BR": "Diâmetro"
+          },
+          "source": {
+            "name": "NASA NSSDCA, LADEE (1.85 meter-diameter cylinder)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2013-047A",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lro",
+      "targets": [
+        "lro"
+      ],
+      "name": {
+        "en": "Lunar Reconnaissance Orbiter",
+        "fr": "Lunar Reconnaissance Orbiter",
+        "es": "Lunar Reconnaissance Orbiter",
+        "pt-BR": "Lunar Reconnaissance Orbiter"
+      },
+      "parts": []
+    },
+    {
+      "id": "mro",
+      "targets": [
+        "mro"
+      ],
+      "name": {
+        "en": "Mars Reconnaissance Orbiter",
+        "fr": "Mars Reconnaissance Orbiter",
+        "es": "Mars Reconnaissance Orbiter",
+        "pt-BR": "Mars Reconnaissance Orbiter"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "highGainAntennaDiameter",
+          "valueM": 3,
+          "label": {
+            "en": "High-gain antenna diameter",
+            "fr": "Diamètre de l’antenne à grand gain",
+            "es": "Diámetro de la antena de alta ganancia",
+            "pt-BR": "Diâmetro da antena de alto ganho"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Mars Reconnaissance Orbiter (3 m diameter steerable high-gain dish antenna)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2005-029A",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mars-odyssey",
+      "targets": [
+        "mars-odyssey"
+      ],
+      "name": {
+        "en": "Mars Odyssey",
+        "fr": "Mars Odyssey",
+        "es": "Mars Odyssey",
+        "pt-BR": "Mars Odyssey"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "bodyWidth",
+          "valueM": 2.6,
+          "label": {
+            "en": "Body width",
+            "fr": "Largeur du corps",
+            "es": "Anchura del cuerpo",
+            "pt-BR": "Largura do corpo"
+          },
+          "source": {
+            "name": "NASA Science, 2001 Mars Odyssey (2.6 meters wide)",
+            "url": "https://science.nasa.gov/mission/odyssey/",
+            "asOf": "2026-12-31"
+          }
+        },
+        {
+          "id": "gammaSensorBoom",
+          "valueM": 6,
+          "label": {
+            "en": "Gamma sensor boom length",
+            "fr": "Longueur du mât du capteur gamma",
+            "es": "Longitud del mástil del sensor gamma",
+            "pt-BR": "Comprimento do mastro do sensor gama"
+          },
+          "source": {
+            "name": "NASA NSSDCA, 2001 Mars Odyssey (deployable 6 meter boom)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2001-013A",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spitzer",
+      "targets": [
+        "spitzer"
+      ],
+      "name": {
+        "en": "Spitzer",
+        "fr": "Spitzer",
+        "es": "Spitzer",
+        "pt-BR": "Spitzer"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "mirrorDiameter",
+          "valueM": 0.85,
+          "label": {
+            "en": "Mirror diameter",
+            "fr": "Diamètre du miroir",
+            "es": "Diámetro del espejo",
+            "pt-BR": "Diâmetro do espelho"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Spitzer (85 cm diameter aperture)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-038A",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandra",
+      "targets": [
+        "chandra"
+      ],
+      "name": {
+        "en": "Chandra",
+        "fr": "Chandra",
+        "es": "Chandra",
+        "pt-BR": "Chandra"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "length",
+          "valueM": 13.8,
+          "label": {
+            "en": "Length",
+            "fr": "Longueur",
+            "es": "Longitud",
+            "pt-BR": "Comprimento"
+          },
+          "source": {
+            "name": "Chandra X-ray Center, spacecraft specifications (13.8 m x 19.5 m)",
+            "url": "https://chandra.harvard.edu/about/specs.html",
+            "asOf": "2026-12-31"
+          }
+        },
+        {
+          "id": "solarArraySpan",
+          "valueM": 19.5,
+          "label": {
+            "en": "Solar array span",
+            "fr": "Envergure des panneaux solaires",
+            "es": "Envergadura de los paneles solares",
+            "pt-BR": "Envergadura dos painéis solares"
+          },
+          "source": {
+            "name": "Chandra X-ray Center, spacecraft specifications (13.8 m x 19.5 m)",
+            "url": "https://chandra.harvard.edu/about/specs.html",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kepler",
+      "targets": [
+        "kepler"
+      ],
+      "name": {
+        "en": "Kepler",
+        "fr": "Kepler",
+        "es": "Kepler",
+        "pt-BR": "Kepler"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "mirrorDiameter",
+          "valueM": 1.4,
+          "label": {
+            "en": "Mirror diameter",
+            "fr": "Diamètre du miroir",
+            "es": "Diámetro del espejo",
+            "pt-BR": "Diâmetro do espelho"
+          },
+          "source": {
+            "name": "NASA Science, Kepler (mirror 1.4 meters)",
+            "url": "https://science.nasa.gov/mission/kepler/",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tess",
+      "targets": [
+        "tess"
+      ],
+      "name": {
+        "en": "TESS",
+        "fr": "TESS",
+        "es": "TESS",
+        "pt-BR": "TESS"
+      },
+      "parts": []
+    },
+    {
+      "id": "roman",
+      "targets": [
+        "roman"
+      ],
+      "name": {
+        "en": "Roman Space Telescope",
+        "fr": "Télescope Roman",
+        "es": "Telescopio Roman",
+        "pt-BR": "Telescópio Roman"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "mirrorDiameter",
+          "valueM": 2.4,
+          "label": {
+            "en": "Mirror diameter",
+            "fr": "Diamètre du miroir",
+            "es": "Diámetro del espejo",
+            "pt-BR": "Diâmetro do espelho"
+          },
+          "source": {
+            "name": "NASA Goddard, Roman Space Telescope (2.4 meters across)",
+            "url": "https://roman.gsfc.nasa.gov/observatory.html",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stereo",
+      "targets": [
+        "stereo-a",
+        "stereo-b"
+      ],
+      "name": {
+        "en": "STEREO-A and STEREO-B",
+        "fr": "STEREO-A et STEREO-B",
+        "es": "STEREO-A y STEREO-B",
+        "pt-BR": "STEREO-A e STEREO-B"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "solarArraySpan",
+          "valueM": 6.47,
+          "label": {
+            "en": "Solar array span",
+            "fr": "Envergure des panneaux solaires",
+            "es": "Envergadura de los paneles solares",
+            "pt-BR": "Envergadura dos painéis solares"
+          },
+          "source": {
+            "name": "NASA Goddard, STEREO (6.47 meters wide, solar arrays deployed)",
+            "url": "https://stereo.gsfc.nasa.gov/spacecraft.shtml",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soho",
+      "targets": [
+        "soho"
+      ],
+      "name": {
+        "en": "SOHO",
+        "fr": "SOHO",
+        "es": "SOHO",
+        "pt-BR": "SOHO"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "solarArraySpan",
+          "valueM": 9.5,
+          "label": {
+            "en": "Solar array span",
+            "fr": "Envergure des panneaux solaires",
+            "es": "Envergadura de los paneles solares",
+            "pt-BR": "Envergadura dos painéis solares"
+          },
+          "source": {
+            "name": "ESA, SOHO fact sheet (span with solar array deployed 9.5 m)",
+            "url": "https://sci.esa.int/web/soho/-/47368-fact-sheet",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sdo",
+      "sunFacing": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "source": {
+          "name": "NASA Goddard, SDO spacecraft: a sun-pointing axis",
+          "url": "https://sdo.gsfc.nasa.gov/mission/spacecraft.php",
+          "asOf": "2026-12-31"
+        }
+      },
+      "targets": [
+        "sdo"
+      ],
+      "name": {
+        "en": "Solar Dynamics Observatory",
+        "fr": "Solar Dynamics Observatory",
+        "es": "Solar Dynamics Observatory",
+        "pt-BR": "Solar Dynamics Observatory"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "length",
+          "valueM": 4.5,
+          "label": {
+            "en": "Length, along the axis pointed at the Sun",
+            "fr": "Longueur, dans l’axe pointé vers le Soleil",
+            "es": "Longitud, en el eje que apunta al Sol",
+            "pt-BR": "Comprimento, no eixo apontado para o Sol"
+          },
+          "source": {
+            "name": "NASA Goddard, SDO spacecraft (4.5 m along the sun-pointing axis)",
+            "url": "https://sdo.gsfc.nasa.gov/mission/spacecraft.php",
+            "asOf": "2026-12-31"
+          }
+        },
+        {
+          "id": "solarArraySpan",
+          "valueM": 6.25,
+          "label": {
+            "en": "Solar array span",
+            "fr": "Envergure des panneaux solaires",
+            "es": "Envergadura de los paneles solares",
+            "pt-BR": "Envergadura dos painéis solares"
+          },
+          "source": {
+            "name": "NASA Goddard, SDO spacecraft (6.25 m)",
+            "url": "https://sdo.gsfc.nasa.gov/mission/spacecraft.php",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mms",
+      "targets": [
+        "mms"
+      ],
+      "name": {
+        "en": "MMS-1",
+        "fr": "MMS-1",
+        "es": "MMS-1",
+        "pt-BR": "MMS-1"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "width",
+          "valueM": 3.5,
+          "label": {
+            "en": "Body width (about)",
+            "fr": "Largeur du corps (environ)",
+            "es": "Anchura del cuerpo (aproximada)",
+            "pt-BR": "Largura do corpo (aproximada)"
+          },
+          "source": {
+            "name": "NASA Goddard, MMS spacecraft (approximately 3.5 meters wide)",
+            "url": "https://mms.gsfc.nasa.gov/spacecraft.html",
+            "asOf": "2026-12-31"
+          }
+        },
+        {
+          "id": "wireBoom",
+          "valueM": 60,
+          "label": {
+            "en": "Length of each wire boom (cut short in the model)",
+            "fr": "Longueur de chaque antenne filaire (raccourcie dans le modèle)",
+            "es": "Longitud de cada antena de hilo (acortada en el modelo)",
+            "pt-BR": "Comprimento de cada antena de fio (encurtada no modelo)"
+          },
+          "source": {
+            "name": "NASA Goddard, MMS spacecraft (four 60 meter wire booms)",
+            "url": "https://mms.gsfc.nasa.gov/spacecraft.html",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "themis",
+      "targets": [
+        "themis-b",
+        "themis-c"
+      ],
+      "name": {
+        "en": "THEMIS-B and THEMIS-C",
+        "fr": "THEMIS-B et THEMIS-C",
+        "es": "THEMIS-B y THEMIS-C",
+        "pt-BR": "THEMIS-B e THEMIS-C"
+      },
+      "parts": []
+    },
+    {
+      "id": "wind",
+      "targets": [
+        "wind-spacecraft"
+      ],
+      "name": {
+        "en": "Wind",
+        "fr": "Wind",
+        "es": "Wind",
+        "pt-BR": "Wind"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "diameter",
+          "valueM": 2.8,
+          "label": {
+            "en": "Body diameter (about)",
+            "fr": "Diamètre du corps (environ)",
+            "es": "Diámetro del cuerpo (aproximado)",
+            "pt-BR": "Diâmetro do corpo (aproximado)"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Wind (approximately 2.8 m in diameter by 1.25 m high)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1994-071A",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ace",
+      "sunFacing": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "source": {
+          "name": "Caltech, ACE mission: spin axis along the Earth-Sun line, instruments on the sunward deck",
+          "url": "https://izw1.caltech.edu/ACE/ace_mission.html",
+          "asOf": "2026-12-31"
+        }
+      },
+      "targets": [
+        "ace"
+      ],
+      "name": {
+        "en": "ACE",
+        "fr": "ACE",
+        "es": "ACE",
+        "pt-BR": "ACE"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "width",
+          "valueM": 1.6,
+          "label": {
+            "en": "Body width",
+            "fr": "Largeur du corps",
+            "es": "Anchura del cuerpo",
+            "pt-BR": "Largura do corpo"
+          },
+          "source": {
+            "name": "Caltech, ACE mission (1.6 meters across and 1 meter high)",
+            "url": "https://izw1.caltech.edu/ACE/ace_mission.html",
+            "asOf": "2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dscovr",
+      "targets": [
+        "dscovr"
+      ],
+      "name": {
+        "en": "DSCOVR",
+        "fr": "DSCOVR",
+        "es": "DSCOVR",
+        "pt-BR": "DSCOVR"
+      },
+      "parts": []
+    },
+    {
+      "id": "wmap",
+      "sunFacing": {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "source": {
+          "name": "NASA, WMAP observatory: the sun shield and solar panels always protect the instrument from the Sun",
+          "url": "https://map.gsfc.nasa.gov/mission/observatory_shield.html",
+          "asOf": "2026-12-31"
+        }
+      },
+      "targets": [
+        "wmap"
+      ],
+      "name": {
+        "en": "WMAP",
+        "fr": "WMAP",
+        "es": "WMAP",
+        "pt-BR": "WMAP"
+      },
+      "parts": []
+    },
+    {
+      "id": "marco",
+      "targets": [
+        "marco-a",
+        "marco-b"
+      ],
+      "name": {
+        "en": "MarCO-A and MarCO-B",
+        "fr": "MarCO-A et MarCO-B",
+        "es": "MarCO-A y MarCO-B",
+        "pt-BR": "MarCO-A e MarCO-B"
+      },
+      "parts": []
     }
   ]
 }

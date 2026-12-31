@@ -44,9 +44,9 @@ const entries = Object.entries(craftFiles.files) as [string, Entry][];
 const leans = entries.filter(([, e]) => e.lean);
 
 describe('variantes légères des modèles d’engins', () => {
-  it('le registre en déclare exactement la liste du générateur, onze', () => {
+  it('le registre en déclare exactement la liste du générateur, vingt-deux', () => {
     expect(leans.map(([id]) => id).sort()).toEqual([...LEAN_IDS].sort());
-    expect(leans).toHaveLength(11);
+    expect(leans).toHaveLength(22);
   });
 
   it('chaque variante est dans l’arbre, à l’octet près, distincte de son original, qui reste en place et inchangé', () => {
@@ -63,7 +63,7 @@ describe('variantes légères des modèles d’engins', () => {
         bytes: entry.bytes,
       });
       expect(lean.transformation, id).toBe(TRANSFORMATION);
-      // Un gain réel, sinon la variante n'a pas lieu d'être (le moins bon des huit : -39 %).
+      // Un gain réel, sinon la variante n'a pas lieu d'être (le moins bon : -39 %).
       expect(lean.bytes, id).toBeLessThan(entry.bytes * 0.7);
     }
   });
@@ -88,7 +88,7 @@ describe('variantes légères des modèles d’engins', () => {
     }
   });
 
-  it('le chargeur sonde le WebP selon l’ORIGINAL (`webp`), pas selon la variante : neuf modèles, quelle que soit la publication', () => {
+  it('le chargeur sonde le WebP selon l’ORIGINAL (`webp`), pas selon la variante, quelle que soit la publication', () => {
     for (const model of CRAFT_MODELS) {
       const entry = (craftFiles.files as Record<string, Entry>)[model.id]!;
       const declares = (
@@ -96,21 +96,9 @@ describe('variantes légères des modèles d’engins', () => {
       ).includes('EXT_texture_webp');
       expect(model.webp, model.id).toBe(declares);
     }
-    expect(
-      CRAFT_MODELS.filter((m) => m.webp)
-        .map((m) => m.id)
-        .sort()
-    ).toEqual([
-      'aqua-b',
-      'cassini-huygens-a',
-      'dawn',
-      'hubble-a',
-      'messenger',
-      'near-shoemaker',
-      'parker-solar-probe',
-      'rosetta',
-      'stardust',
-    ]);
+    // Les fichiers à textures WebP de la NASA portent leur repli PNG : deux témoins.
+    for (const id of ['cassini-huygens-a', 'ulysses'])
+      expect(CRAFT_MODELS.find((m) => m.id === id)!.webp, id).toBe(true);
     // Un modèle à variante sans WebP d'origine (ExoMars, New Horizons : PNG seuls) ne se sonde que s'il a une variante PUBLIÉE.
     for (const id of ['exomars-tgo', 'new-horizons'])
       expect(CRAFT_MODELS.find((m) => m.id === id)!.webp, id).toBe(false);
@@ -171,8 +159,12 @@ describe('variantes légères des modèles d’engins', () => {
         derivedFrom: { sha256: string; bytes: number };
       }[];
     };
+    // Le paquet ne porte que ce qui reste à publier : les variantes déjà en ligne n'y sont plus.
     expect(bundle.files.map((f) => f.id).sort()).toEqual(
-      leans.map(([id]) => id).sort()
+      leans
+        .filter(([, entry]) => !entry.lean!.published)
+        .map(([id]) => id)
+        .sort()
     );
     for (const f of bundle.files) {
       const entry = leans.find(([id]) => id === f.id)![1].lean!;
