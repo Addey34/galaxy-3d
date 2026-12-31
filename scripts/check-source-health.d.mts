@@ -8,6 +8,9 @@
  * rougir la garde, qui appelle ces fonctions sur des fragments de réponses RÉELLES.
  */
 
+/** Chaque page d'instruments d'engin, et un mot qu'elle doit porter. */
+export function payloadPages(): { url: string; word: string }[];
+
 /** Ce qu'une réponse doit contenir pour que la source soit dite vivante. */
 export interface MarkerRule {
   /** Préfixe d'URL auquel cette règle s'applique ; le premier qui correspond gagne. */

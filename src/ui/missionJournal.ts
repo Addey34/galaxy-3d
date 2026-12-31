@@ -929,7 +929,7 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
         if (!archive || archive === 'absent') return [];
         return archive.instruments
           .filter((i) =>
-            link.instruments.some((id) => i.lid.endsWith(`:${id}`))
+            link.instruments.some((id) => i.lid?.endsWith(`:${id}`))
           )
           .map((i) => i.name);
       })
@@ -1065,7 +1065,7 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
         e.observation?.links.some(
           (l) =>
             l.craft === subject.name &&
-            l.instruments.some((id) => item.lid.endsWith(`:${id}`))
+            l.instruments.some((id) => item.lid?.endsWith(`:${id}`))
         )
       );
       for (const entry of linked) {
@@ -1118,6 +1118,17 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
         else appendInstrumentList(instrumentsBody, group.instruments);
       }
       if (orphans.length) appendInstrumentList(instrumentsBody, orphans);
+      if (archive.source)
+        instrumentsBody.append(
+          el(
+            'p',
+            'journal-gap',
+            `${t('bi.instruments.pageNote', {
+              publisher: archive.source.publisher,
+              date: day(Date.parse(`${archive.source.retrieved}T00:00:00Z`)),
+            })} ${archive.source.title}.`
+          )
+        );
       if (archive.investigations.length) {
         instrumentsBody.append(
           el('p', 'journal-host', t('bi.instruments.investigations'))

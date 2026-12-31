@@ -259,9 +259,9 @@ function instrumentsBlock(
   const { groups, orphans } = groupByHost(input.archive);
   // Le nom publié, et sous lui l'identifiant du PDS qui en est la citation : c'est ce que dit la
   // note de fin de bloc, reprise de la fiche (`bi.instruments.note`).
-  const list = (names: readonly { name: string; lid: string }[]): string =>
+  const list = (names: readonly { name: string; lid?: string }[]): string =>
     names.length
-      ? `<ul>${names.map((i) => `<li>${escapeHtml(i.name)}<br><code>${escapeHtml(i.lid)}</code></li>`).join('')}</ul>`
+      ? `<ul>${names.map((i) => `<li>${escapeHtml(i.name)}${i.lid ? `<br><code>${escapeHtml(i.lid)}</code>` : ''}</li>`).join('')}</ul>`
       : `<p>${escapeHtml(dict['bi.instruments.hostEmpty']!)}</p>`;
   // Un seul porteur : sa liste directement. Plusieurs (BepiColombo) : chacun sous son nom publié.
   const hosts =
@@ -283,12 +283,27 @@ function instrumentsBlock(
         })
         .join('')}</ul>`
     : '';
+  const { source } = input.archive;
+  // La liste d'une agence (lot 32) : la page lue tient lieu de citation, en lien.
+  const note = source
+    ? `${escapeHtml(
+        dict['bi.instruments.pageNote']!.replace(
+          '{publisher}',
+          source.publisher
+        ).replace('{date}', longDay(source.retrieved, locale))
+      )} <a href="${escapeHtml(source.url)}" rel="noopener noreferrer">${escapeHtml(source.title)}</a>`
+    : escapeHtml(
+        dict['bi.instruments.note']!.replace(
+          '{date}',
+          longDay(retrieved, locale)
+        )
+      );
   return (
     heading +
     hosts +
     (orphans.length ? list(orphans) : '') +
     investigations +
-    `<p>${escapeHtml(dict['bi.instruments.note']!.replace('{date}', longDay(retrieved, locale)))}</p>`
+    `<p>${note}</p>`
   );
 }
 

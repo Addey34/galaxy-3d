@@ -526,6 +526,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.instruments.absent':
     'El archivo del PDS no declara aquí ninguna investigación, y por tanto ningún instrumento.',
   'bi.instruments.absentNote': 'Leído en el archivo del PDS el {date}.',
+  'bi.instruments.pageNote':
+    'Nombres de los instrumentos: {publisher}, página leída el {date}. El archivo del PDS no conoce esta nave. Para leer:',
   'bi.instruments.note':
     'Lo que el archivo del PDS declara que lleva esta sonda, leído el {date}. Cada nombre es el que publica el archivo, y el identificador debajo es su cita.',
   'place.marker.hint':
@@ -762,6 +764,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'craft.partsNone':
     'Este modelo es un solo bloque: su archivo no nombra piezas separadas.',
   'craft.instruments': 'Instrumentos declarados en el archivo del PDS',
+  'craft.instrumentsNoteFrom':
+    'Fuente de la lista: {publisher}. El modelo 3D no indica dónde está cada instrumento.',
   'craft.instrumentsNote':
     'La lista procede del registro de contexto del PDS, no del modelo 3D: el modelo no indica dónde está cada instrumento.',
   'craft.provenance': 'Procedencia',

@@ -16,8 +16,9 @@ import { blockExternalNetwork } from './netBlock';
  *    DEPUIS LE 2026-10-03 la sonde a sa page et GARDE son chemin : une adresse relative résoudrait
  *    en `/voyager1/assets/…`, et ce scénario rougit (falsifié, cf. la ligne qui exige le chemin) ;
  *  - que RIEN n'est demandé au démarrage : ni l'index, ni aucune liste ;
- *  - qu'une sonde que l'archive ne connaît PAS le DIT, au lieu de masquer son bloc. C'est le choix
- *    du lot 42 : un visiteur qui passe de Cassini à Parker Solar Probe verrait sinon un bloc
+ *  - qu'un engin que le PDS ignore montre la liste de son agence (lot 32) ;
+ *  - qu'une sonde sans AUCUNE liste publiée le DIT, au lieu de masquer son bloc. C'est le choix
+ *    du lot 42 : un visiteur qui passe de Cassini à une capsule verrait sinon un bloc
  *    disparaître sans savoir pourquoi ;
  *  - qu'un porteur SANS instrument garde sa place (l'orbiteur magnétosphérique de BepiColombo) ;
  *  - et que la DATE DE LA SCÈNE change l'état des investigations, ce qui est ce qui distingue ce
@@ -34,6 +35,13 @@ const INDEX = JSON.parse(
   spacecraft: Record<string, { hosts: number; instruments: number }>;
   absent: Record<string, true>;
 };
+/** Les engins que le PDS ignore et dont l'agence nomme les instruments (lot 32). */
+const PAYLOADS = JSON.parse(
+  readFileSync(
+    resolve(import.meta.dirname, '../src/config/craftPayloadIndex.json'),
+    'utf-8'
+  )
+) as Record<string, { source: { url: string }; instruments: unknown[] }>;
 
 test.beforeEach(async ({ page }) => {
   await blockExternalNetwork(page);
@@ -108,7 +116,7 @@ test('remplit le bloc sur la fiche d’une sonde, et son adresse RÉSOUT', async
 test('une sonde que l’archive ne connaît pas le DIT, au lieu de masquer le bloc', async ({
   page,
 }) => {
-  const absent = Object.keys(INDEX.absent);
+  const absent = Object.keys(INDEX.absent).filter((id) => !(id in PAYLOADS));
   expect(
     absent.length,
     'aucune sonde absente : ce scénario ne prouverait rien'
@@ -131,6 +139,26 @@ test('une sonde que l’archive ne connaît pas le DIT, au lieu de masquer le bl
     asked,
     `demandé alors qu’aucun fichier n’existe : ${asked.join(', ')}`
   ).toEqual([]);
+});
+
+test('un engin que le PDS ignore montre la liste de son agence, et la page lue en lien', async ({
+  page,
+}) => {
+  const jwst = PAYLOADS['jwst']!;
+  await boot(page, '?body=jwst');
+  const instruments = block(page);
+  await expect(instruments).toBeVisible({ timeout: 15_000 });
+  await instruments.locator('summary').click();
+  await expect(instruments.locator('ul > li')).toHaveCount(
+    jwst.instruments.length
+  );
+  await expect(instruments).toContainText('Near-Infrared Camera (NIRCam)');
+  await expect(instruments.locator('.bi-instruments-source')).toHaveAttribute(
+    'href',
+    jwst.source.url
+  );
+  // Une page d'agence ne donne pas d'identifiant : aucune ligne vide sous les noms.
+  await expect(instruments.locator('.bi-instruments-lid')).toHaveCount(0);
 });
 
 test('un CORPS du catalogue n’affiche aucun bloc instruments, et n’en demande pas la liste', async ({

@@ -20,6 +20,7 @@ import gazetteerIndex from '@/config/gazetteerIndex.json';
 import earthNamesIndex from '@/config/earthNamesIndex.json';
 import gazetteerAdoptionIndex from '@/config/gazetteerAdoptionIndex.json';
 import missionIndex from '@/config/missionIndex.json';
+import craftPayloads from '@/config/craftPayloadIndex.json';
 import instrumentIndex from '@/config/instrumentIndex.json';
 import placeObservationIndex from '@/config/placeObservationIndex.json';
 import discoveryIndex from '@/config/discoveryIndex.json';
@@ -187,6 +188,37 @@ function instrumentRows(): CardBlockSourceRow[] {
   ];
 }
 
+/** Une ligne par PAGE d'agence lue : deux engins jumeaux partagent la leur. */
+function craftPayloadRows(): CardBlockSourceRow[] {
+  const byPage = new Map<string, (typeof craftPayloads)['ace'][]>();
+  for (const payload of Object.values(craftPayloads))
+    byPage.set(payload.source.url, [
+      ...(byPage.get(payload.source.url) ?? []),
+      payload as (typeof craftPayloads)['ace'],
+    ]);
+  return [...byPage.values()].map((payloads) => {
+    const { publisher, title, url } = payloads[0]!.source;
+    const instruments = sum(payloads, (p) => p.instruments.length);
+    const craft = payloads.length;
+    const s = (n: number): string => (n > 1 ? 's' : '');
+    return {
+      index: 'craftPayloadIndex.json',
+      publisher,
+      title,
+      url,
+      usedBy: ['bi.instruments.label'],
+      coverage: (locale) =>
+        ({
+          en: `${count(instruments, locale)} instrument${s(instruments)} on ${count(craft, locale)} spacecraft`,
+          fr: `${count(instruments, locale)} instrument${s(instruments)} sur ${count(craft, locale)} engin${s(craft)}`,
+          es: `${count(instruments, locale)} instrumento${s(instruments)} en ${count(craft, locale)} nave${s(craft)}`,
+          'pt-BR': `${count(instruments, locale)} instrumento${s(instruments)} em ${count(craft, locale)} nave${s(craft)}`,
+        })[locale],
+      asOf: dateSpan(payloads.map((p) => p.source.retrieved)),
+    };
+  });
+}
+
 function atmosphereProfileRows(): CardBlockSourceRow[] {
   const { providers, profiles, absent } = atmosphereProfileIndex;
   const none = Object.keys(absent).length;
@@ -340,6 +372,7 @@ export const CARD_BLOCK_INDEXES: Record<string, () => CardBlockSourceRow[]> = {
   'gazetteerAdoptionIndex.json': gazetteerAdoptionRows,
   'missionIndex.json': missionRows,
   'instrumentIndex.json': instrumentRows,
+  'craftPayloadIndex.json': craftPayloadRows,
   'placeObservationIndex.json': placeObservationRows,
   'discoveryIndex.json': discoveryRows,
   'atmosphereProfileIndex.json': atmosphereProfileRows,

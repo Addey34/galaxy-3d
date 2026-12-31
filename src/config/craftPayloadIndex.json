@@ -1,0 +1,1201 @@
+{
+  "ace": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Cosmic Ray Isotope Spectrometer (CRIS)",
+        "id": "spase://SMWG/Instrument/ACE/CRIS"
+      },
+      {
+        "name": "Electron Proton Alpha Monitor (EPAM)",
+        "id": "spase://SMWG/Instrument/ACE/EPAM"
+      },
+      {
+        "name": "Magnetic Field Instrument (MAG)",
+        "id": "spase://SMWG/Instrument/ACE/MAG"
+      },
+      {
+        "name": "Solar Energetic Particle Ionic Charge Analyzer (SEPICA)",
+        "id": "spase://SMWG/Instrument/ACE/SEPICA"
+      },
+      {
+        "name": "Solar Isotope Spectrometer (SIS)",
+        "id": "spase://SMWG/Instrument/ACE/SIS"
+      },
+      {
+        "name": "Solar Wind Electron, Proton and Alpha Monitor (SWEPAM)",
+        "id": "spase://SMWG/Instrument/ACE/SWEPAM"
+      },
+      {
+        "name": "Solar Wind Ion Composition Spectrometer (SWICS)",
+        "id": "spase://SMWG/Instrument/ACE/SWICS"
+      },
+      {
+        "name": "Solar Wind Ion Mass Spectrometer (SWIMS)",
+        "id": "spase://SMWG/Instrument/ACE/SWIMS"
+      },
+      {
+        "name": "Ultra-Low Energy Isotope Spectrometer (ULEIS)",
+        "id": "spase://SMWG/Instrument/ACE/ULEIS"
+      }
+    ]
+  },
+  "aditya-l1": {
+    "source": {
+      "publisher": "ISRO",
+      "title": "Aditya-L1",
+      "url": "https://www.isro.gov.in/Aditya_L1.html",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Visible Emission Line Coronagraph (VELC)"
+      },
+      {
+        "name": "Solar Ultraviolet Imaging Telescope (SUIT)"
+      },
+      {
+        "name": "Solar Low Energy X-ray Spectrometer (SoLEXS)"
+      },
+      {
+        "name": "High Energy L1 Orbiting X-ray Spectrometer (HEL1OS)"
+      },
+      {
+        "name": "Aditya Solar wind Particle Experiment (ASPEX)"
+      },
+      {
+        "name": "Plasma Analyser Package For Aditya (PAPA)"
+      },
+      {
+        "name": "Advanced Tri-axial High Resolution Digital Magnetometers"
+      }
+    ]
+  },
+  "biosentinel": {
+    "source": {
+      "publisher": "NASA",
+      "title": "What is BioSentinel?",
+      "url": "https://www.nasa.gov/centers-and-facilities/ames/what-is-biosentinel/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "BioSensor"
+      }
+    ]
+  },
+  "carruthers": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "GeoCoronal Imager (GCI)",
+        "id": "spase://SMWG/Instrument/Carruthers/GCI"
+      }
+    ]
+  },
+  "chandra": {
+    "source": {
+      "publisher": "Chandra X-ray Center",
+      "title": "Science Instruments",
+      "url": "https://chandra.si.edu/about/science_instruments.html",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "High Resolution Camera (HRC)"
+      },
+      {
+        "name": "Advanced CCD Imaging Spectrometer (ACIS)"
+      },
+      {
+        "name": "High Energy Transmission Grating Spectrometer (HETGS)"
+      },
+      {
+        "name": "Low Energy Transmission Grating Spectrometer (LETGS)"
+      }
+    ]
+  },
+  "chandrayaan-2": {
+    "source": {
+      "publisher": "ISRO",
+      "title": "Chandrayaan-2 science data archive",
+      "url": "https://www.issdc.gov.in/chandrayaan2.html",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "CLASS"
+      },
+      {
+        "name": "CHACE-2"
+      },
+      {
+        "name": "XSM"
+      },
+      {
+        "name": "IIRS"
+      },
+      {
+        "name": "TMC-2"
+      },
+      {
+        "name": "OHRC"
+      },
+      {
+        "name": "DFRS"
+      },
+      {
+        "name": "DFSAR"
+      }
+    ]
+  },
+  "chandrayaan-3": {
+    "source": {
+      "publisher": "ISRO",
+      "title": "Chandrayaan-3 Details",
+      "url": "https://www.isro.gov.in/Chandrayaan3_Details.html",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Radio Anatomy of Moon Bound Hypersensitive ionosphere and Atmosphere (RAMBHA)"
+      },
+      {
+        "name": "Chandra’s Surface Thermophysical Experiment (ChaSTE)"
+      },
+      {
+        "name": "Instrument for Lunar Seismic Activity (ILSA)"
+      },
+      {
+        "name": "Laser Retroreflector Array (LRA)"
+      },
+      {
+        "name": "Alpha Particle X-Ray Spectrometer (APXS)"
+      },
+      {
+        "name": "Laser Induced Breakdown Spectroscope (LIBS)"
+      },
+      {
+        "name": "Spectro-polarimetry of HAbitable Planet Earth (SHAPE)"
+      }
+    ]
+  },
+  "equuleus": {
+    "source": {
+      "publisher": "JAXA",
+      "title": "OMOTENASHI and EQUULEUS",
+      "url": "https://cosmos.isas.jaxa.jp/omotenashi-equuleus-the-tiny-spacecraft-onboard-the-worlds-most-powerful-rocket/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "DEtection camera for Lunar impact PHenomena IN 6U Spacecraft (DELPHINUS)"
+      },
+      {
+        "name": "Plasmaspheric Helium ion Observation by Enhanced New Imager in eXtreme-ultraviolet (PHOENIX)"
+      },
+      {
+        "name": "Cis-Lunar Object detector within THermal insulation (CLOTH)"
+      }
+    ]
+  },
+  "escapade-blue": {
+    "source": {
+      "publisher": "NASA",
+      "title": "ESCAPADE",
+      "url": "https://science.nasa.gov/mission/escapade/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Electrostatic Analyzer"
+      },
+      {
+        "name": "Magnetometer"
+      },
+      {
+        "name": "Langmuir Probe"
+      },
+      {
+        "name": "Visible and Infrared Cameras"
+      }
+    ]
+  },
+  "escapade-gold": {
+    "source": {
+      "publisher": "NASA",
+      "title": "ESCAPADE",
+      "url": "https://science.nasa.gov/mission/escapade/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Electrostatic Analyzer"
+      },
+      {
+        "name": "Magnetometer"
+      },
+      {
+        "name": "Langmuir Probe"
+      },
+      {
+        "name": "Visible and Infrared Cameras"
+      }
+    ]
+  },
+  "euclid": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "Euclid fact sheet",
+      "url": "https://sci.esa.int/web/euclid/-/fact-sheet",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Visual Imaging Channel (VIS)"
+      },
+      {
+        "name": "Near-Infrared Spectrometer and Photometer (NISP)"
+      }
+    ]
+  },
+  "gaia": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "Gaia factsheet",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-factsheet",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Astrometric field (AF)"
+      },
+      {
+        "name": "Blue and red photometers (BP and RP)"
+      },
+      {
+        "name": "Radial-velocity spectrometer (RVS)"
+      }
+    ]
+  },
+  "genesis": {
+    "source": {
+      "publisher": "NASA",
+      "title": "Genesis",
+      "url": "https://science.nasa.gov/mission/genesis/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Solar Wind Ion Monitor"
+      },
+      {
+        "name": "Electron Monitor"
+      }
+    ]
+  },
+  "halca": {
+    "source": {
+      "publisher": "JAXA",
+      "title": "HALCA",
+      "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/past/halca.html",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Large antenna"
+      }
+    ]
+  },
+  "hera": {
+    "source": {
+      "publisher": "Observatoire de la Côte d’Azur",
+      "title": "Hera Mission Instruments",
+      "url": "https://www.heramission.space/hera-instruments",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Asteroid Framing Camera (AFC)"
+      },
+      {
+        "name": "Thermal Infra Red Imager (TIRI)"
+      },
+      {
+        "name": "Planetary ALTimeter (PALT)"
+      },
+      {
+        "name": "HyperScout"
+      }
+    ]
+  },
+  "herschel": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "Herschel Science Instruments",
+      "url": "https://www.cosmos.esa.int/web/herschel/science-instruments",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Photodetector Array Camera and Spectrometer (PACS)"
+      },
+      {
+        "name": "Spectral and Photometric Imaging REceiver (SPIRE)"
+      },
+      {
+        "name": "Heterodyne Instrument for the Far Infrared (HIFI)"
+      }
+    ]
+  },
+  "hope-probe": {
+    "source": {
+      "publisher": "Space Science Reviews",
+      "title": "The Emirates Mars Mission (Amiri et al. 2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8830993",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Emirates eXploration Imager (EXI)"
+      },
+      {
+        "name": "Emirates Mars InfraRed Spectrometer (EMIRS)"
+      },
+      {
+        "name": "Emirates Mars Ultraviolet Spectrometer (EMUS)"
+      }
+    ]
+  },
+  "imap": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Compact Dual Ion Composition Experiment (CoDICE)",
+        "id": "spase://SMWG/Instrument/IMAP/CoDICE"
+      },
+      {
+        "name": "GLObal Solar Wind Structure (GLOWS)",
+        "id": "spase://SMWG/Instrument/IMAP/GLOWS"
+      },
+      {
+        "name": "High-energy Ion Telescope (HIT)",
+        "id": "spase://SMWG/Instrument/IMAP/HIT"
+      },
+      {
+        "name": "IMAP-Hi High Energy Neutral Atom Imager",
+        "id": "spase://SMWG/Instrument/IMAP/Hi"
+      },
+      {
+        "name": "Interstellar Dust Experiment (IDEX)",
+        "id": "spase://SMWG/Instrument/IMAP/IDEX"
+      },
+      {
+        "name": "IMAP-Lo Neutral Atom Imager",
+        "id": "spase://SMWG/Instrument/IMAP/Lo"
+      },
+      {
+        "name": "Magnetometer (MAG)",
+        "id": "spase://SMWG/Instrument/IMAP/MAG"
+      },
+      {
+        "name": "Solar Wind and Pickup Ions (SWAPI)",
+        "id": "spase://SMWG/Instrument/IMAP/SWAPI"
+      },
+      {
+        "name": "Solar Wind Electron (SWE)",
+        "id": "spase://SMWG/Instrument/IMAP/SWE"
+      },
+      {
+        "name": "IMAP-Ultra Energetic Neutral Atom Imager",
+        "id": "spase://SMWG/Instrument/IMAP/Ultra"
+      }
+    ]
+  },
+  "integral": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "INTEGRAL Scientific Payload",
+      "url": "https://www.cosmos.esa.int/web/integral/instruments",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Spectrometer SPI"
+      },
+      {
+        "name": "Imager IBIS"
+      },
+      {
+        "name": "X-Ray Monitor JEM-X"
+      },
+      {
+        "name": "Optical Monitoring Camera OMC"
+      },
+      {
+        "name": "Radiation environment monitor (IREM)"
+      }
+    ]
+  },
+  "iso": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "ISO fact sheet",
+      "url": "https://sci.esa.int/web/iso/-/47361-fact-sheet",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "ISOCAM"
+      },
+      {
+        "name": "ISOPHOT"
+      },
+      {
+        "name": "SWS"
+      },
+      {
+        "name": "LWS"
+      }
+    ]
+  },
+  "jwst": {
+    "source": {
+      "publisher": "NASA",
+      "title": "Webb’s Scientific Instruments",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/webbs-scientific-instruments/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Mid-Infrared Instrument (MIRI)"
+      },
+      {
+        "name": "Near-Infrared Camera (NIRCam)"
+      },
+      {
+        "name": "Near-Infrared Spectrograph (NIRSpec)"
+      },
+      {
+        "name": "Near-Infrared Imager and Slitless Spectrograph (NIRISS)"
+      },
+      {
+        "name": "Fine Guidance Sensor (FGS)"
+      }
+    ]
+  },
+  "kepler": {
+    "source": {
+      "publisher": "NASA NSSDCA",
+      "title": "Kepler",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2009-011A",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Photometer"
+      }
+    ]
+  },
+  "lisa-pathfinder": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "LISA Pathfinder",
+      "url": "https://www.cosmos.esa.int/web/lisa-pathfinder",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "LISA Technology Package"
+      },
+      {
+        "name": "Disturbance Reduction System"
+      }
+    ]
+  },
+  "lunar-flashlight": {
+    "source": {
+      "publisher": "NASA",
+      "title": "Lunar Flashlight",
+      "url": "https://www.nasa.gov/mission/lunar-flashlight/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Near-infrared lasers"
+      },
+      {
+        "name": "Onboard spectrometer"
+      }
+    ]
+  },
+  "marco-a": {
+    "source": {
+      "publisher": "NASA",
+      "title": "MarCO",
+      "url": "https://science.nasa.gov/mission/marco/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "UHF Radio Receiver"
+      },
+      {
+        "name": "X Band Radio Transmitter"
+      }
+    ]
+  },
+  "marco-b": {
+    "source": {
+      "publisher": "NASA",
+      "title": "MarCO",
+      "url": "https://science.nasa.gov/mission/marco/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "UHF Radio Receiver"
+      },
+      {
+        "name": "X Band Radio Transmitter"
+      }
+    ]
+  },
+  "mariner-2": {
+    "source": {
+      "publisher": "NASA",
+      "title": "Mariner 2",
+      "url": "https://science.nasa.gov/mission/mariner-2/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Microwave Radiometer"
+      },
+      {
+        "name": "Infrared Radiometer"
+      },
+      {
+        "name": "Fluxgate Magnetometer"
+      },
+      {
+        "name": "Cosmic Dust Detector"
+      },
+      {
+        "name": "Solar Plasma Spectrometer"
+      },
+      {
+        "name": "Energetic Particle Detectors"
+      },
+      {
+        "name": "Ionization Chamber"
+      }
+    ]
+  },
+  "mars-orbiter-mission": {
+    "source": {
+      "publisher": "ISRO",
+      "title": "Mars Orbiter Mission Spacecraft",
+      "url": "https://www.isro.gov.in/MarsOrbiterMissionSpacecraft.html",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Mars Color Camera (MCC)"
+      },
+      {
+        "name": "Thermal Infrared Imaging Spectrometer (TIS)"
+      },
+      {
+        "name": "Methane Sensor for Mars (MSM)"
+      },
+      {
+        "name": "Mars Exospheric Neutral Composition Analyser (MENCA)"
+      },
+      {
+        "name": "Lyman Alpha Photometer (LAP)"
+      }
+    ]
+  },
+  "mms": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Energetic Ion Spectrometer (EIS)",
+        "id": "spase://SMWG/Instrument/MMS/1/EnergeticParticleDetector/EIS"
+      },
+      {
+        "name": "Fly's Eye Energetic Particle Sensor (FEEPS)",
+        "id": "spase://SMWG/Instrument/MMS/1/EnergeticParticleDetector/FEEPS"
+      },
+      {
+        "name": "Axial Double Probe (ADP)",
+        "id": "spase://SMWG/Instrument/MMS/1/FIELDS/ADP"
+      },
+      {
+        "name": "Electron Drift Instrument (EDI)",
+        "id": "spase://SMWG/Instrument/MMS/1/FIELDS/EDI"
+      },
+      {
+        "name": "Fluxgate Magnetometer (FGM)",
+        "id": "spase://SMWG/Instrument/MMS/1/FIELDS/FGM"
+      },
+      {
+        "name": "Search Coil Magnetometer (SCM)",
+        "id": "spase://SMWG/Instrument/MMS/1/FIELDS/SCM"
+      },
+      {
+        "name": "Spin-Plane Double Probe (SDP)",
+        "id": "spase://SMWG/Instrument/MMS/1/FIELDS/SDP"
+      },
+      {
+        "name": "Dual Electron Spectrometers (DES)",
+        "id": "spase://SMWG/Instrument/MMS/1/FastPlasmaInstrument/DES"
+      },
+      {
+        "name": "Dual Ion Spectrometers (DIS)",
+        "id": "spase://SMWG/Instrument/MMS/1/FastPlasmaInstrument/DIS"
+      },
+      {
+        "name": "Hot Plasma Composition Analyzer (HPCA)",
+        "id": "spase://SMWG/Instrument/MMS/1/HotPlasmaCompositionAnalyzer"
+      },
+      {
+        "name": "Active Spacecraft Potential Control (ASPOC)",
+        "id": "spase://SMWG/Instrument/MMS/1/InstrumentControl/ASPOC"
+      }
+    ]
+  },
+  "mmx": {
+    "source": {
+      "publisher": "JAXA",
+      "title": "MMX science",
+      "url": "https://www.mmx.jaxa.jp/en/science/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "TElescopic Nadir imager for GeOmOrphology (TENGOO)"
+      },
+      {
+        "name": "Optical RadiOmeter composed of CHromatic Imagers (OROCHI)"
+      },
+      {
+        "name": "Light Detection And Ranging (LIDAR)"
+      },
+      {
+        "name": "MMX InfraRed Spectrometer (MIRS)"
+      },
+      {
+        "name": "Mars-moon Exploration with GAmma rays and NEutrons (MEGANE)"
+      },
+      {
+        "name": "Circum-Martian Dust Monitor (CMDM)"
+      },
+      {
+        "name": "Mass Spectrum Analyzer (MSA)"
+      },
+      {
+        "name": "IDEFIX"
+      },
+      {
+        "name": "CSMP"
+      },
+      {
+        "name": "PSMP"
+      },
+      {
+        "name": "SRC"
+      },
+      {
+        "name": "IREM"
+      },
+      {
+        "name": "SHV"
+      }
+    ]
+  },
+  "nozomi": {
+    "source": {
+      "publisher": "JAXA",
+      "title": "NOZOMI",
+      "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/past/nozomi.html",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Mars Imaging Camera"
+      },
+      {
+        "name": "Magnetic Field Measurement (MGF)"
+      },
+      {
+        "name": "Probe for Electron Temperature (PET)"
+      },
+      {
+        "name": "Electron Spectrum Analyzer (ESA)"
+      },
+      {
+        "name": "Ion Spectrum Analyzer (ISA)"
+      },
+      {
+        "name": "Electron and Ion Spectrometer (EIS)"
+      },
+      {
+        "name": "Extra Ultraviolet Scanner (XUV)"
+      },
+      {
+        "name": "Ultraviolet Imaging Spectrometer (UVS)"
+      },
+      {
+        "name": "Plasma Wave and Sounder (PWS)"
+      },
+      {
+        "name": "Low Frequency Plasma Wave Analyzer (LFA)"
+      },
+      {
+        "name": "Ion Mass Imager (IMI)"
+      },
+      {
+        "name": "Mars Dust Counter (MDC)"
+      },
+      {
+        "name": "Neutral Mass Spectrometer (NMS)"
+      },
+      {
+        "name": "Thermal Plasma Analyzer (TPA)"
+      }
+    ]
+  },
+  "odin": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "Odin",
+      "url": "https://earth.esa.int/eogateway/missions/odin",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Submillimeter wave Radiometer (SMR)"
+      },
+      {
+        "name": "Optical Spectrograph and Infrared Imaging System (OSIRIS)"
+      }
+    ]
+  },
+  "omotenashi": {
+    "source": {
+      "publisher": "JAXA",
+      "title": "OMOTENASHI and EQUULEUS",
+      "url": "https://cosmos.isas.jaxa.jp/omotenashi-equuleus-the-tiny-spacecraft-onboard-the-worlds-most-powerful-rocket/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Portable dosimeter"
+      }
+    ]
+  },
+  "parker-solar-probe": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "FIELDS",
+        "id": "spase://SMWG/Instrument/ParkerSolarProbe/FIELDS"
+      },
+      {
+        "name": "Integrated Science Investigation of the Sun (ISOIS)",
+        "id": "spase://SMWG/Instrument/ParkerSolarProbe/ISOIS"
+      },
+      {
+        "name": "Solar Wind Electrons Alphas and Protons (SWEAP)",
+        "id": "spase://SMWG/Instrument/ParkerSolarProbe/SWEAP"
+      },
+      {
+        "name": "Wide-field Imager for Solar Probe (WISPR)",
+        "id": "spase://SMWG/Instrument/ParkerSolarProbe/WISPR"
+      }
+    ]
+  },
+  "planck": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "Planck instruments",
+      "url": "https://sci.esa.int/web/planck/-/34730-instruments",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Low Frequency Instrument (LFI)"
+      },
+      {
+        "name": "High Frequency Instrument (HFI)"
+      }
+    ]
+  },
+  "roman": {
+    "source": {
+      "publisher": "NASA",
+      "title": "Nancy Grace Roman Space Telescope",
+      "url": "https://science.nasa.gov/mission/roman-space-telescope/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Wide Field Instrument"
+      },
+      {
+        "name": "Coronagraph Instrument"
+      }
+    ]
+  },
+  "sdo": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Atmospheric Imaging Assembly (AIA)",
+        "id": "spase://SMWG/Instrument/SDO/AIA"
+      },
+      {
+        "name": "ExtremeUltraviolet Variability Experiment (EVE)",
+        "id": "spase://SMWG/Instrument/SDO/EVE"
+      },
+      {
+        "name": "Helioseismic and Magnetic Imager (HMI)",
+        "id": "spase://SMWG/Instrument/SDO/HMI"
+      }
+    ]
+  },
+  "slim": {
+    "source": {
+      "publisher": "JAXA",
+      "title": "SLIM",
+      "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/past/slim.html",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Multi-Band Camera (MBC)"
+      },
+      {
+        "name": "Lunar Excursion Vehicle (LEV-1)"
+      },
+      {
+        "name": "Transformable Lunar Rover (LEV-2)"
+      }
+    ]
+  },
+  "smile": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "Smile factsheet",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/smile/smile-factsheet",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Light ion analyser (LIA)"
+      },
+      {
+        "name": "Magnetometer (MAG)"
+      },
+      {
+        "name": "Soft X-ray imager (SXI)"
+      },
+      {
+        "name": "Ultraviolet aurora imager (UVI)"
+      }
+    ]
+  },
+  "solar-orbiter": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "Solar Orbiter instruments",
+      "url": "https://sci.esa.int/web/solar-orbiter/-/51217-instruments",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Energetic Particle Detector (EPD)"
+      },
+      {
+        "name": "Magnetometer (MAG)"
+      },
+      {
+        "name": "Radio and Plasma Waves (RPW)"
+      },
+      {
+        "name": "Solar Wind Analyser (SWA)"
+      },
+      {
+        "name": "Extreme Ultraviolet Imager (EUI)"
+      },
+      {
+        "name": "Coronagraph (Metis)"
+      },
+      {
+        "name": "Polarimetric and Helioseismic Imager (PHI)"
+      },
+      {
+        "name": "Heliospheric Imager (SoloHI)"
+      },
+      {
+        "name": "Spectral Imaging of the Coronal Environment (SPICE)"
+      },
+      {
+        "name": "X-ray Spectrometer/Telescope (STIX)"
+      }
+    ]
+  },
+  "stereo-a": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "In-situ Measurements of Particles and CME Transients (IMPACT)",
+        "id": "spase://SMWG/Instrument/STEREO-A/IMPACT"
+      },
+      {
+        "name": "Plasma and Supra-Thermal Ion Composition (PLASTIC)",
+        "id": "spase://SMWG/Instrument/STEREO-A/PLASTIC"
+      },
+      {
+        "name": "Sun Earth Connection Coronal and Heliospheric Investigation (SECCHI)",
+        "id": "spase://SMWG/Instrument/STEREO-A/SECCHI"
+      },
+      {
+        "name": "Waves (SWAVES)",
+        "id": "spase://SMWG/Instrument/STEREO-A/SWAVES"
+      }
+    ]
+  },
+  "stereo-b": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "In-situ Measurements of Particles and CME Transients (IMPACT)",
+        "id": "spase://SMWG/Instrument/STEREO-B/IMPACT"
+      },
+      {
+        "name": "Plasma and Supra-Thermal Ion Composition (PLASTIC)",
+        "id": "spase://SMWG/Instrument/STEREO-B/PLASTIC"
+      },
+      {
+        "name": "Sun Earth Connection Coronal and Heliospheric Investigation (SECCHI)",
+        "id": "spase://SMWG/Instrument/STEREO-B/SECCHI"
+      },
+      {
+        "name": "Waves (SWAVES)",
+        "id": "spase://SMWG/Instrument/STEREO-B/SWAVES"
+      }
+    ]
+  },
+  "swfo-l1": {
+    "source": {
+      "publisher": "NOAA NESDIS",
+      "title": "SOLAR-1 Instruments",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/future-programs/swfo/solar-1-instruments",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Solar Wind Plasma Sensor (SWiPS)"
+      },
+      {
+        "name": "SupraThermal Ion Sensor (STIS)"
+      },
+      {
+        "name": "Magnetometer (MAG)"
+      },
+      {
+        "name": "Compact CORongraph (CCOR)"
+      }
+    ]
+  },
+  "tess": {
+    "source": {
+      "publisher": "MIT",
+      "title": "TESS science",
+      "url": "https://tess.mit.edu/science/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Four identical cameras"
+      }
+    ]
+  },
+  "themis-b": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Electric Field Instrument (EFI)",
+        "id": "spase://SMWG/Instrument/THEMIS/B/EFI"
+      },
+      {
+        "name": "Electrostatic Analyzers (ESA)",
+        "id": "spase://SMWG/Instrument/THEMIS/B/ESA"
+      },
+      {
+        "name": "Fluxgate Magnetometer (FGM)",
+        "id": "spase://SMWG/Instrument/THEMIS/B/FGM"
+      },
+      {
+        "name": "Search Coil Magnetometer (SCM)",
+        "id": "spase://SMWG/Instrument/THEMIS/B/SCM"
+      },
+      {
+        "name": "Solid State Telescope (SST)",
+        "id": "spase://SMWG/Instrument/THEMIS/B/SST"
+      }
+    ]
+  },
+  "themis-c": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Electric Field Instrument (EFI)",
+        "id": "spase://SMWG/Instrument/THEMIS/C/EFI"
+      },
+      {
+        "name": "Electrostatic Analyzers (ESA)",
+        "id": "spase://SMWG/Instrument/THEMIS/C/ESA"
+      },
+      {
+        "name": "Fluxgate Magnetometer (FGM)",
+        "id": "spase://SMWG/Instrument/THEMIS/C/FGM"
+      },
+      {
+        "name": "Search Coil Magnetometer (SCM)",
+        "id": "spase://SMWG/Instrument/THEMIS/C/SCM"
+      },
+      {
+        "name": "Solid State Telescope (SST)",
+        "id": "spase://SMWG/Instrument/THEMIS/C/SST"
+      }
+    ]
+  },
+  "wind-spacecraft": {
+    "source": {
+      "publisher": "SPASE Metadata Working Group",
+      "title": "SPASE registry",
+      "url": "https://github.com/hpde/SMWG",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Hot Plasma and Charged Particles (3DP)",
+        "id": "spase://SMWG/Instrument/Wind/3DP"
+      },
+      {
+        "name": "Energetic Particle Acceleration, Composition and Transport (EPACT)",
+        "id": "spase://SMWG/Instrument/Wind/EPACT"
+      },
+      {
+        "name": "Gamma Ray Burst Detector (KONUS)",
+        "id": "spase://SMWG/Instrument/Wind/KONUS"
+      },
+      {
+        "name": "Magnetic Field Investigation (MFI)",
+        "id": "spase://SMWG/Instrument/Wind/MFI"
+      },
+      {
+        "name": "Solar Wind and Suprathermal Ion Composition Experiment (SMS)",
+        "id": "spase://SMWG/Instrument/Wind/SMS"
+      },
+      {
+        "name": "Solar Wind Experiment (SWE)",
+        "id": "spase://SMWG/Instrument/Wind/SWE"
+      },
+      {
+        "name": "Transient Gamma Ray and EUV Spectrometer (TGRS)",
+        "id": "spase://SMWG/Instrument/Wind/TGRS"
+      },
+      {
+        "name": "Plasma and Radio Waves (WAVES)",
+        "id": "spase://SMWG/Instrument/Wind/WAVES"
+      }
+    ]
+  },
+  "wmap": {
+    "source": {
+      "publisher": "NASA",
+      "title": "WMAP overview",
+      "url": "https://science.nasa.gov/mission/wmap/wmap-overview/",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "Microwave radiometers"
+      }
+    ]
+  },
+  "xmm-newton": {
+    "source": {
+      "publisher": "European Space Agency",
+      "title": "XMM-Newton factsheet",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/xmm-newton/xmm-newton-factsheet",
+      "retrieved": "2026-12-31"
+    },
+    "instruments": [
+      {
+        "name": "European Photon Imaging Camera (EPIC)"
+      },
+      {
+        "name": "Reflection Grating Spectrometer (RGS)"
+      },
+      {
+        "name": "Optical Monitor (OM)"
+      }
+    ]
+  }
+}

@@ -14,9 +14,8 @@
  * redéfini ici : une investigation a la forme d'un `MissionRecord`, et `missionStanding` de
  * `core/missions.ts` répond déjà, avec son quatrième état pour celles qui ne déclarent pas de fin.
  *
- * UNE SONDE QUE L'ARCHIVE NE CONNAÎT PAS LE DIT, elle ne masque pas son bloc. Parker Solar Probe et
- * le JWST sont dans ce cas, mesuré avec témoin : le bloc affiche alors la raison, parce qu'un
- * visiteur qui passe de Cassini à Parker verrait sinon un bloc disparaître sans savoir pourquoi.
+ * UNE SONDE QUE LE PDS NE CONNAÎT PAS montre la liste de son agence, avec la page lue en lien (lot 32) ;
+ * sans liste publiée, elle le DIT au lieu de masquer son bloc.
  */
 import {
   instrumentProvenance,
@@ -35,6 +34,15 @@ import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import { formatInteger } from './localNumber';
+import { safeExternalUrl } from '@/utils/safeUrl';
+
+/**
+ * L'hôte d'une page d'agence. Il n'y a pas de liste fermée à tenir ici : l'adresse vient de
+ * `craftPayloadIndex.json`, que son test confronte à ses cibles, et `safeExternalUrl` refuse tout ce
+ * qui n'est pas https.
+ */
+const hostOf = (url: string | undefined): ReadonlySet<string> =>
+  new Set(url && URL.canParse(url) ? [new URL(url).hostname] : []);
 
 /** Le jour d'une borne, dans la langue courante. `core/dateText.ts` porte la règle de l'ordinal. */
 const formatDay = (iso: string): string =>
@@ -108,8 +116,10 @@ export function setupInstrumentsBlock(
       // L'IDENTIFIANT LOGIQUE **EST** LA CITATION, et il est publié comme tel : le PDS s'en sert
       // pour citer un produit. Il n'est pas un lien, parce qu'aucune page humaine stable n'a été
       // VÉRIFIÉE derrière lui, et un lien mort serait pire qu'un texte exact.
-      lid.textContent = instrument.lid;
-      li.append(lid);
+      if (instrument.lid) {
+        lid.textContent = instrument.lid;
+        li.append(lid);
+      }
       list.append(li);
     }
     into.append(list);
@@ -184,9 +194,24 @@ export function setupInstrumentsBlock(
       body.append(list);
     }
 
-    note.textContent = t('bi.instruments.note', {
-      date: formatDay(provenance.retrieved),
-    });
+    const { source } = state;
+    note.textContent = source
+      ? t('bi.instruments.pageNote', {
+          publisher: source.publisher,
+          date: formatDay(source.retrieved),
+        })
+      : t('bi.instruments.note', { date: formatDay(provenance.retrieved) });
+    // La page lue, en lien : contrairement à un identifiant du PDS, elle vient d'être ouverte.
+    const href = safeExternalUrl(source?.url, hostOf(source?.url));
+    if (source && href) {
+      const link = document.createElement('a');
+      link.className = 'bi-instruments-source';
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = source.title;
+      note.append(' ', link);
+    }
     block.hidden = false;
     rendered = spacecraft;
     renderedDay = sceneDate.toISOString().slice(0, 10);

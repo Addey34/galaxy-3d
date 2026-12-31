@@ -32,6 +32,7 @@ import discoveryIndex from '@/config/discoveryIndex.json';
 import missionIndex from '@/config/missionIndex.json';
 import gazetteerIndex from '@/config/gazetteerIndex.json';
 import placeObservationIndex from '@/config/placeObservationIndex.json';
+import craftPayloads from '@/config/craftPayloadIndex.json';
 import instrumentIndex from '@/config/instrumentIndex.json';
 import { textureReviews } from '@/registry/products';
 import {
@@ -645,6 +646,13 @@ export function collectInventory(root: string): Inventory {
             { instruments: number } | undefined
           >
         )[id]?.instruments ??
+        // La liste de l'agence, pour un engin que le PDS n'archive pas (lot 32).
+        (
+          craftPayloads as Record<
+            string,
+            { instruments: unknown[] } | undefined
+          >
+        )[id]?.instruments.length ??
         (id in instrumentIndex.absent ? 'absent-de-l-archive' : null))
       : null;
     const facts = factsOf(cfg);

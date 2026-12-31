@@ -38,7 +38,8 @@ interface InstrumentHost {
  * serait inventer. Le `lid` cite la fiche du PDS, qui la porte.
  */
 export interface InstrumentRecord {
-  readonly lid: string;
+  /** L'identifiant publié par la source. Absent quand elle est une page d'agence, qui n'en donne pas (lot 32). */
+  readonly lid?: string;
   readonly name: string;
   /** Le porteur qui l'embarque, quand l'archive le déclare. */
   readonly host: string | null;
@@ -46,12 +47,51 @@ export interface InstrumentRecord {
   readonly naif?: number;
 }
 
-/** Ce que l'archive du PDS déclare d'une sonde. */
+/** La page d'où viennent les instruments d'un engin que le PDS n'archive pas (`pnpm payloads:generate`). */
+export interface PayloadSource {
+  readonly publisher: string;
+  readonly title: string;
+  readonly url: string;
+  /** Le jour où CETTE page a été lue. */
+  readonly retrieved: string;
+}
+
+/** Une entrée de `config/craftPayloadIndex.json`. */
+export interface CraftPayload {
+  readonly source: PayloadSource;
+  readonly instruments: readonly {
+    readonly name: string;
+    readonly id?: string;
+  }[];
+}
+
+/** Ce que l'archive du PDS déclare d'une sonde, ou à défaut ce que son agence publie (`source`). */
 export interface SpacecraftArchive {
   readonly hosts: readonly InstrumentHost[];
   /** Les investigations où cette sonde figure, du plus ancien début au plus récent. */
   readonly investigations: readonly MissionRecord[];
   readonly instruments: readonly InstrumentRecord[];
+  /** Présent SEULEMENT quand la liste ne vient pas du PDS. */
+  readonly source?: PayloadSource;
+}
+
+/**
+ * La liste d'une agence, sous la forme d'une archive : ni porteur ni investigation, qui sont des
+ * notions du PDS, et la page lue pour toute provenance.
+ */
+export function payloadArchive(payload: CraftPayload): SpacecraftArchive {
+  return {
+    hosts: [],
+    investigations: [],
+    instruments: sortInstruments(
+      payload.instruments.map(({ name, id }) => ({
+        name,
+        host: null,
+        ...(id ? { lid: id } : {}),
+      }))
+    ),
+    source: payload.source,
+  };
 }
 
 /**
