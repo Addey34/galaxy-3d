@@ -658,6 +658,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'les commandes des couches du ciel (lot 36) : ce que font les cases et les boutons de `ui/skyLayerToggles`, importées au premier geste sur l’un d’eux ou par une adresse `view=`.',
   },
   {
+    chunk: 'labTripView',
+    reason:
+      'l’expérience « Partir vers une autre planète » du laboratoire (lot 39), importée par `ui/labExperiments` à l’ouverture de son onglet.',
+  },
+  {
     chunk: 'labSkyView',
     reason:
       'l’expérience « Le ciel d’un lieu » du laboratoire (lot 37), importée par `ui/labExperiments` à l’ouverture de son onglet ou depuis le bouton d’un lieu.',

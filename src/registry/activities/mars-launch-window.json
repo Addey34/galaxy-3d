@@ -1,0 +1,229 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "mars-launch-window",
+  "title": {
+    "en": "When do we leave for Mars?",
+    "fr": "Quand partir pour Mars ?",
+    "es": "¿Cuándo salimos hacia Marte?",
+    "pt-BR": "Quando partimos para Marte?"
+  },
+  "summary": {
+    "en": "Pupils work out how long a trip to Mars takes, where Mars must be on departure day, and why a missed launch costs more than two years. Then they check their numbers on real missions.",
+    "fr": "Les élèves calculent la durée d’un voyage vers Mars, la place que Mars doit avoir le jour du départ, et pourquoi un départ manqué coûte plus de deux ans. Ils vérifient ensuite leurs nombres sur de vraies missions.",
+    "es": "Los alumnos calculan cuánto dura un viaje a Marte, dónde debe estar Marte el día de la salida y por qué perder una salida cuesta más de dos años. Después comprueban sus números con misiones reales.",
+    "pt-BR": "Os alunos calculam quanto dura uma viagem a Marte, onde Marte precisa estar no dia da partida e por que perder uma partida custa mais de dois anos. Depois conferem seus números em missões reais."
+  },
+  "tour": "mars-four-landings",
+  "ages": {
+    "from": 14,
+    "to": 18
+  },
+  "durationMinutes": 50,
+  "difficulty": "hard",
+  "subjects": [
+    "astronomy",
+    "physics"
+  ],
+  "objectives": [
+    {
+      "en": "Understand that a spacecraft coasts around the Sun instead of flying straight.",
+      "fr": "Comprendre qu’un engin glisse autour du Soleil au lieu de voler tout droit.",
+      "es": "Comprender que una nave se desliza alrededor del Sol en lugar de volar en línea recta.",
+      "pt-BR": "Compreender que uma nave desliza ao redor do Sol em vez de voar em linha reta."
+    },
+    {
+      "en": "Use Kepler’s third law to work out the length of a trip.",
+      "fr": "Se servir de la troisième loi de Kepler pour calculer la durée d’un voyage.",
+      "es": "Usar la tercera ley de Kepler para calcular la duración de un viaje.",
+      "pt-BR": "Usar a terceira lei de Kepler para calcular a duração de uma viagem."
+    },
+    {
+      "en": "Aim at a moving target: find where Mars must be at departure.",
+      "fr": "Viser une cible qui bouge : trouver où Mars doit être au départ.",
+      "es": "Apuntar a un blanco que se mueve: hallar dónde debe estar Marte al salir.",
+      "pt-BR": "Mirar um alvo que se move: descobrir onde Marte precisa estar na partida."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, a compass and a protractor, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, un compas et un rapporteur, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora, un compás y un transportador, y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora, um compasso e um transferidor, e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "far": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "mars",
+      "inner": "earth",
+      "decimals": 2
+    },
+    "trip": {
+      "kind": "synodic",
+      "inner": "earth",
+      "outer": "mars",
+      "quantity": "tripDays",
+      "decimals": 0
+    },
+    "swept": {
+      "kind": "synodic",
+      "inner": "earth",
+      "outer": "mars",
+      "quantity": "sweptDegrees",
+      "decimals": 0
+    },
+    "ahead": {
+      "kind": "synodic",
+      "inner": "earth",
+      "outer": "mars",
+      "quantity": "aheadDegrees",
+      "decimals": 0
+    },
+    "again": {
+      "kind": "synodic",
+      "inner": "earth",
+      "outer": "mars",
+      "quantity": "days",
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "How long is the trip?",
+        "fr": "Combien de temps dure le voyage ?",
+        "es": "¿Cuánto dura el viaje?",
+        "pt-BR": "Quanto tempo dura a viagem?"
+      },
+      "teacher": {
+        "en": "Play the tour with the link below: four craft arrive at Mars, each after months of travel. Then ask how they got there. Most pupils draw a straight line. In fact a craft leaves with one push, and then the Sun’s pull bends its path into half an ellipse that touches the Earth’s orbit on one side and that of Mars on the other. Draw it with them: two circles of radius 1 and 1.5, the Sun in the middle.",
+        "fr": "Jouez la visite avec le lien ci-dessous : quatre engins arrivent sur Mars, chacun après des mois de voyage. Demandez ensuite par où ils sont passés. La plupart des élèves tracent une ligne droite. En réalité, l’engin part d’un seul élan, puis l’attraction du Soleil courbe sa route en une demi-ellipse qui touche l’orbite de la Terre d’un côté et celle de Mars de l’autre. Dessinez-la avec eux : deux cercles de rayon 1 et 1,5, le Soleil au milieu.",
+        "es": "Reproduzca la visita con el enlace de abajo: cuatro naves llegan a Marte, cada una tras meses de viaje. Pregunte después por dónde pasaron. La mayoría de los alumnos traza una línea recta. En realidad la nave sale con un solo impulso y la atracción del Sol curva su ruta en media elipse que toca la órbita de la Tierra por un lado y la de Marte por el otro. Dibújela con ellos: dos círculos de radio 1 y 1,5, con el Sol en el centro.",
+        "pt-BR": "Reproduza a visita com o link abaixo: quatro naves chegam a Marte, cada uma após meses de viagem. Pergunte depois por onde elas passaram. A maioria dos alunos traça uma linha reta. Na verdade, a nave parte com um só impulso e a atração do Sol curva sua rota em meia elipse, que toca a órbita da Terra de um lado e a de Marte do outro. Desenhe-a com eles: dois círculos de raio 1 e 1,5, com o Sol no centro."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Draw the Sun, then two circles around it: the Earth’s orbit, 5 cm in radius, and that of Mars, 7.6 cm.",
+          "fr": "Dessinez le Soleil, puis deux cercles autour : l’orbite de la Terre, 5 cm de rayon, et celle de Mars, 7,6 cm.",
+          "es": "Dibuja el Sol y dos círculos a su alrededor: la órbita de la Tierra, de 5 cm de radio, y la de Marte, de 7,6 cm.",
+          "pt-BR": "Desenhe o Sol e dois círculos ao redor: a órbita da Terra, com 5 cm de raio, e a de Marte, com 7,6 cm."
+        },
+        {
+          "en": "Mark the Earth on its circle, and the arrival on the circle of Mars, exactly on the other side of the Sun. Join them with half an ellipse.",
+          "fr": "Marquez la Terre sur son cercle, et l’arrivée sur le cercle de Mars, exactement de l’autre côté du Soleil. Reliez-les par une demi-ellipse.",
+          "es": "Marca la Tierra en su círculo y la llegada en el círculo de Marte, exactamente al otro lado del Sol. Únelas con media elipse.",
+          "pt-BR": "Marque a Terra em seu círculo e a chegada no círculo de Marte, exatamente do outro lado do Sol. Ligue-as com meia elipse."
+        }
+      ],
+      "questions": [
+        {
+          "id": "trip",
+          "prompt": {
+            "en": "Half the long side of this ellipse is (1 + {far}) ÷ 2. Raise it to the power 1.5: you get the number of years for a full lap. How many days does the trip, half a lap, take?",
+            "fr": "La moitié du grand côté de cette ellipse vaut (1 + {far}) ÷ 2. Élevez-la à la puissance 1,5 : vous obtenez le nombre d’années d’un tour complet. Combien de jours dure le voyage, un demi-tour ?",
+            "es": "La mitad del lado largo de esta elipse es (1 + {far}) ÷ 2. Elévala a la potencia 1,5: obtienes el número de años de una vuelta completa. ¿Cuántos días dura el viaje, media vuelta?",
+            "pt-BR": "A metade do lado maior desta elipse é (1 + {far}) ÷ 2. Eleve-a à potência 1,5: você obtém o número de anos de uma volta completa. Quantos dias dura a viagem, meia volta?"
+          },
+          "answer": {
+            "en": "About {trip} days, eight and a half months. Kepler’s third law gives the full lap in years; divide it by two, then multiply by 365. The real trips offered in the science lab took between six and a half months and just under eleven: they follow a slightly shorter or longer path.",
+            "fr": "Environ {trip} jours, huit mois et demi. La troisième loi de Kepler donne le tour complet en années ; on le divise par deux, puis on multiplie par 365. Les vrais voyages proposés dans le laboratoire ont duré de six mois et demi à un peu moins de onze mois : ils suivent une route un peu plus courte ou un peu plus longue.",
+            "es": "Unos {trip} días, ocho meses y medio. La tercera ley de Kepler da la vuelta completa en años; se divide entre dos y se multiplica por 365. Los viajes reales que propone el laboratorio duraron entre seis meses y medio y algo menos de once: siguen una ruta algo más corta o más larga.",
+            "pt-BR": "Cerca de {trip} dias, oito meses e meio. A terceira lei de Kepler dá a volta completa em anos; divide-se por dois e multiplica-se por 365. As viagens reais propostas no laboratório duraram de seis meses e meio a pouco menos de onze: elas seguem uma rota um pouco mais curta ou mais longa."
+          },
+          "evidence": [
+            "far",
+            "trip"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Aim ahead of Mars",
+        "fr": "Viser devant Mars",
+        "es": "Apuntar por delante de Marte",
+        "pt-BR": "Mirar à frente de Marte"
+      },
+      "teacher": {
+        "en": "Compare with a pass to a running teammate: you throw ahead of them. During the trip Mars keeps going round, and it must reach the meeting point at the same time as the craft. Pupils find its lead with a protractor. Then they open the science lab (the flask button), choose “Leave for another planet”, and compare: the drawing there uses the real, slightly squashed orbits, so the numbers move a little.",
+        "fr": "Comparez avec une passe à un coéquipier qui court : on lance devant lui. Pendant le voyage, Mars continue de tourner, et elle doit arriver au rendez-vous en même temps que l’engin. Les élèves trouvent son avance au rapporteur. Ils ouvrent ensuite le laboratoire scientifique (le bouton en forme de fiole), choisissent « Partir vers une autre planète » et comparent : le dessin y suit les vraies orbites, un peu écrasées, donc les nombres bougent un peu.",
+        "es": "Compárelo con un pase a un compañero que corre: se lanza por delante de él. Durante el viaje Marte sigue girando y debe llegar a la cita al mismo tiempo que la nave. Los alumnos hallan su ventaja con el transportador. Después abren el laboratorio científico (el botón en forma de matraz), eligen «Viajar a otro planeta» y comparan: allí el dibujo sigue las órbitas reales, algo achatadas, así que los números cambian un poco.",
+        "pt-BR": "Compare com um passe para um colega que corre: lança-se à frente dele. Durante a viagem, Marte continua girando e precisa chegar ao encontro ao mesmo tempo que a nave. Os alunos descobrem sua vantagem com o transferidor. Depois abrem o laboratório científico (o botão em forma de frasco), escolhem “Partir para outro planeta” e comparam: lá o desenho segue as órbitas reais, um pouco achatadas, então os números mudam um pouco."
+      },
+      "steps": [
+        {
+          "en": "Read on the card of Mars how long it takes to go round the Sun (the “Orbit” line). Work out how many degrees it covers during the trip.",
+          "fr": "Lisez sur la fiche de Mars la durée de son tour du Soleil (la ligne « Orbite »). Calculez combien de degrés elle parcourt pendant le voyage.",
+          "es": "Lee en la ficha de Marte cuánto tarda en dar la vuelta al Sol (la línea «Órbita»). Calcula cuántos grados recorre durante el viaje.",
+          "pt-BR": "Leia na ficha de Marte quanto ela leva para dar a volta ao Sol (a linha “Órbita”). Calcule quantos graus ela percorre durante a viagem."
+        },
+        {
+          "en": "On your drawing, go back that many degrees from the arrival point: Mars is there on departure day.",
+          "fr": "Sur votre dessin, reculez d’autant de degrés depuis le point d’arrivée : Mars est là le jour du départ.",
+          "es": "En tu dibujo, retrocede esos grados desde el punto de llegada: Marte está ahí el día de la salida.",
+          "pt-BR": "No seu desenho, volte essa quantidade de graus a partir do ponto de chegada: Marte está ali no dia da partida."
+        },
+        {
+          "en": "Open the lab, “Leave for another planet”, and replay Perseverance’s trip.",
+          "fr": "Ouvrez le laboratoire, « Partir vers une autre planète », et refaites le trajet de Perseverance.",
+          "es": "Abre el laboratorio, «Viajar a otro planeta», y repite el viaje de Perseverance.",
+          "pt-BR": "Abra o laboratório, “Partir para outro planeta”, e refaça a viagem da Perseverance."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ahead",
+          "prompt": {
+            "en": "How far ahead of the Earth must Mars be when we leave?",
+            "fr": "De combien Mars doit-elle être en avance sur la Terre au moment du départ ?",
+            "es": "¿Cuánta ventaja debe llevar Marte sobre la Tierra en el momento de salir?",
+            "pt-BR": "Quanto Marte precisa estar à frente da Terra no momento da partida?"
+          },
+          "answer": {
+            "en": "About {ahead}°. During the {trip} days of the trip Mars covers {swept}°, and the craft covers half a turn, 180°. The difference is the lead Mars needs.",
+            "fr": "Environ {ahead}°. Pendant les {trip} jours du voyage, Mars parcourt {swept}°, et l’engin un demi-tour, 180°. La différence est l’avance qu’il faut à Mars.",
+            "es": "Unos {ahead}°. Durante los {trip} días del viaje Marte recorre {swept}° y la nave media vuelta, 180°. La diferencia es la ventaja que necesita Marte.",
+            "pt-BR": "Cerca de {ahead}°. Durante os {trip} dias da viagem, Marte percorre {swept}°, e a nave meia volta, 180°. A diferença é a vantagem de que Marte precisa."
+          },
+          "evidence": [
+            "trip",
+            "swept",
+            "ahead"
+          ]
+        },
+        {
+          "id": "again",
+          "prompt": {
+            "en": "The rocket breaks down and we miss the departure. How long until Mars is in the right place again?",
+            "fr": "La fusée tombe en panne et le départ est manqué. Dans combien de temps Mars sera-t-elle de nouveau à la bonne place ?",
+            "es": "El cohete se avería y perdemos la salida. ¿Cuánto falta para que Marte vuelva a estar en el lugar correcto?",
+            "pt-BR": "O foguete quebra e perdemos a partida. Daqui a quanto tempo Marte estará de novo no lugar certo?"
+          },
+          "answer": {
+            "en": "About {again} days, two years and two months: the time the Earth, which is faster, takes to gain a full lap on Mars. It is also why several countries launch towards Mars in the same month: three missions left in July 2020.",
+            "fr": "Environ {again} jours, deux ans et deux mois : le temps que met la Terre, plus rapide, à prendre un tour complet d’avance sur Mars. C’est aussi pourquoi plusieurs pays partent vers Mars le même mois : trois missions en juillet 2020.",
+            "es": "Unos {again} días, dos años y dos meses: el tiempo que tarda la Tierra, más rápida, en sacarle una vuelta completa a Marte. Por eso varios países salen hacia Marte el mismo mes: tres misiones en julio de 2020.",
+            "pt-BR": "Cerca de {again} dias, dois anos e dois meses: o tempo que a Terra, mais rápida, leva para abrir uma volta completa sobre Marte. É também por isso que vários países partem para Marte no mesmo mês: três missões em julho de 2020."
+          },
+          "evidence": [
+            "again"
+          ]
+        }
+      ]
+    }
+  ]
+}

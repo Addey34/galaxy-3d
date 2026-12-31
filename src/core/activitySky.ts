@@ -22,6 +22,15 @@ const DAY_MS = 86_400_000;
 export const synodicDays = (innerDays: number, outerDays: number): number =>
   1 / (1 / innerDays - 1 / outerDays);
 
+/** Le voyage d'une demi-ellipse entre deux planètes, jours : sa largeur est la somme des deux orbites (loi de Kepler). */
+export const halfEllipseTripDays = (
+  innerDays: number,
+  outerDays: number
+): number => {
+  const far = (outerDays / innerDays) ** (2 / 3);
+  return (innerDays / 2) * ((1 + far) / 2) ** 1.5;
+};
+
 /** La masse (kg) de l'astre dont une lune fait le tour, d'après sa distance et sa durée (loi de Kepler). */
 export const centralMassKg = (distanceAu: number, periodDays: number): number =>
   (4 * Math.PI ** 2 * (distanceAu * KM_PER_AU * 1000) ** 3) /

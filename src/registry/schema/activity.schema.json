@@ -802,7 +802,10 @@
                 "type": "string",
                 "enum": [
                   "days",
-                  "dailyDelay"
+                  "dailyDelay",
+                  "tripDays",
+                  "sweptDegrees",
+                  "aheadDegrees"
                 ]
               },
               "decimals": {

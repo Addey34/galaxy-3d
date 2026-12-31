@@ -45,6 +45,7 @@ const DEFERRED_READERS: Record<string, string> = {
   'core/interior.ts': 'cardBlocks',
   'ui/frontierLayer.ts': 'frontierLayer',
   'ui/labSkyView.ts': 'labSkyView',
+  'ui/labTripView.ts': 'labTripView',
   'ui/surfaceEditionsBlock.ts': 'cardBlocks',
   'ui/tumbleBlock.ts': 'cardBlocks',
   'ui/lifespanBlock.ts': 'cardBlocks',

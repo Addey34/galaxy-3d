@@ -4,6 +4,8 @@
  *
  * L'expérience lit la date de la scène au montage et n'y écrit jamais : ses dates sont les siennes.
  */
+// Pose les noms des mondes tardifs : la plupart des sondes de la liste ne sont pas du démarrage.
+import '@/config/lateWorlds';
 import realTrips from '@/config/realTrips.json';
 import {
   DESTINATIONS,
@@ -55,6 +57,8 @@ const ROOF = 3;
 /** La durée d'un voyage joué à l'écran, en secondes. */
 const PLAY_S = 8;
 
+/** Une coordonnée du dessin, au dixième d'unité. */
+const tenth = (v: number): string => String(Math.round(v * 10) / 10);
 const cost = (trip: Trip): number => trip.leaveKmS + trip.arriveKmS;
 const color = (value: number): string =>
   `#${value.toString(16).padStart(6, '0')}`;
@@ -403,9 +407,7 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
   let points: [number, number][] = [];
 
   const line = (list: readonly (readonly [number, number])[]): string =>
-    list
-      .map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`)
-      .join('');
+    list.map(([x, y], i) => `${i ? 'L' : 'M'}${tenth(x)} ${tenth(y)}`).join('');
 
   const drawMap = (): void => {
     if (!trip) return;
@@ -490,16 +492,16 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
       [to, moving.to],
     ] as const) {
       const [x, y] = flat(planetState(launchPlanet(id).body, now).r);
-      dot.setAttribute('cx', x.toFixed(1));
-      dot.setAttribute('cy', y.toFixed(1));
+      dot.setAttribute('cx', tenth(x));
+      dot.setAttribute('cy', tenth(y));
     }
     const at = progress * (points.length - 1);
     const i = Math.min(points.length - 2, Math.floor(at));
     const [p, q] = [points[i]!, points[i + 1]!];
     const x = p[0] + (q[0] - p[0]) * (at - i);
     const y = p[1] + (q[1] - p[1]) * (at - i);
-    moving.craft.setAttribute('cx', x.toFixed(1));
-    moving.craft.setAttribute('cy', y.toFixed(1));
+    moving.craft.setAttribute('cx', tenth(x));
+    moving.craft.setAttribute('cy', tenth(y));
     moving.done.setAttribute('d', line([...points.slice(0, i + 1), [x, y]]));
     voyage.set(Math.round(progress * 1000));
     const passed = Math.round(progress * trip.days);
@@ -600,7 +602,7 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
     for (const s of sweep) {
       const inside = cost(s) <= roof;
       if (inside)
-        d += `${open ? 'L' : 'M'}${plot.x(s.departMs).toFixed(1)} ${plot.y(cost(s), roof).toFixed(1)}`;
+        d += `${open ? 'L' : 'M'}${tenth(plot.x(s.departMs))} ${tenth(plot.y(cost(s), roof))}`;
       open = inside;
     }
     chart.append(svgEl('path', { d, class: 'lab-trip-curve' }));

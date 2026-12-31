@@ -129,6 +129,7 @@ export const EXPERIMENTS: readonly ExperimentDef[] = [
     blurbKey: 'lab.exp.trip.blurb',
     picker: null,
     fixedWorlds: ['earth', 'mars', 'venus', 'jupiter'],
+    activity: 'mars-launch-window',
     load: () => import('./labTripView'),
   },
 ];
