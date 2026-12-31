@@ -1,0 +1,144 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "venus-titan-landings",
+  "title": {
+    "en": "Landing under thick skies: Venus and Titan",
+    "fr": "Se poser sous un ciel épais : Vénus et Titan",
+    "es": "Posarse bajo un cielo espeso: Venus y Titán",
+    "pt-BR": "Pousar sob um céu espesso: Vênus e Titã"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1972-07-22T09:29:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Venus and Titan, the largest moon of Saturn, are the two worlds beyond Earth where spacecraft have landed under an air thicker than ours. No orbiter has photographed these landers on Venus: for most of them the position is a circle 150 km in radius, and the view takes in the whole of it. The ground you see is the radar map of the Magellan probe, with black bands where it did not look, and the craft are not drawn.",
+        "fr": "Vénus et Titan, la plus grande lune de Saturne, sont les deux mondes, hors la Terre, où des engins se sont posés sous un air plus épais que le nôtre. Aucune sonde en orbite n’a photographié ceux de Vénus : pour la plupart, la position est un cercle de 150 km de rayon, et la vue l’embrasse en entier. Le sol que vous voyez est la carte radar de la sonde Magellan, avec des bandes noires là où elle n’a pas regardé, et les engins ne sont pas dessinés.",
+        "es": "Venus y Titán, la mayor luna de Saturno, son los dos mundos, aparte de la Tierra, donde unas naves se han posado bajo un aire más espeso que el nuestro. Ninguna sonda en órbita ha fotografiado las de Venus: para la mayoría, la posición es un círculo de 150 km de radio, y la vista lo abarca entero. El suelo que ve es el mapa de radar de la sonda Magellan, con franjas negras donde no miró, y las naves no están dibujadas.",
+        "pt-BR": "Vênus e Titã, a maior lua de Saturno, são os dois mundos, fora a Terra, onde naves pousaram sob um ar mais espesso que o nosso. Nenhuma sonda em órbita fotografou as de Vênus: para a maioria, a posição é um círculo de 150 km de raio, e a vista o abrange por inteiro. O solo que você vê é o mapa de radar da sonda Magellan, com faixas pretas onde ela não olhou, e as naves não estão desenhadas."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Venera 8",
+      "frameKm": 5000
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "22 July 1972, 09:29 UTC. Venera 8 comes down on the day side, the first probe to do so, just after sunrise: the Sun is only 4° above the horizon. It holds out for 50 minutes on the ground, at about 470 °C, and answers a question of the time: yes, daylight does reach the surface of Venus.",
+        "fr": "22 juillet 1972, 09:29 UTC. Venera 8 arrive du côté jour, la première sonde à le faire, juste après le lever du Soleil : il n’est qu’à 4° au-dessus de l’horizon. Elle tient 50 minutes au sol, par environ 470 °C, et répond à une question de l’époque : oui, la lumière du jour atteint la surface de Vénus.",
+        "es": "22 de julio de 1972, 09:29 UTC. Venera 8 llega al lado diurno, la primera sonda en hacerlo, justo después del amanecer: el Sol está a solo 4° sobre el horizonte. Aguanta 50 minutos en el suelo, a unos 470 °C, y responde a una pregunta de la época: sí, la luz del día llega a la superficie de Venus.",
+        "pt-BR": "22 de julho de 1972, 09:29 UTC. A Venera 8 chega ao lado diurno, a primeira sonda a fazê-lo, logo depois do nascer do Sol: ele está a apenas 4° acima do horizonte. Ela resiste 50 minutos no solo, a cerca de 470 °C, e responde a uma pergunta da época: sim, a luz do dia chega à superfície de Vênus."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1975-10-22T05:13:07Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Venera 9",
+      "frameKm": 700
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "22 October 1975. Venera 9 sends the first photograph ever received from the surface of another planet: flat rocks, scattered around the lander, in the light of a cloudy day on Earth. It keeps transmitting for 53 minutes. The Sun stands 55° high, above the clouds.",
+        "fr": "22 octobre 1975. Venera 9 envoie la première photo jamais reçue de la surface d’une autre planète : des roches plates éparpillées autour de l’engin, dans la lumière d’un jour nuageux sur la Terre. Elle émet pendant 53 minutes. Le Soleil est à 55° de hauteur, au-dessus des nuages.",
+        "es": "22 de octubre de 1975. Venera 9 envía la primera foto jamás recibida de la superficie de otro planeta: rocas planas esparcidas alrededor de la nave, con la luz de un día nublado en la Tierra. Transmite durante 53 minutos. El Sol está a 55° de altura, por encima de las nubes.",
+        "pt-BR": "22 de outubro de 1975. A Venera 9 envia a primeira foto já recebida da superfície de outro planeta: rochas planas espalhadas ao redor da nave, na luz de um dia nublado na Terra. Ela transmite durante 53 minutos. O Sol está a 55° de altura, acima das nuvens."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1978-12-09T19:47:59Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Pioneer Venus Day Probe",
+      "frameKm": 3000
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "9 December 1978, 19:47:59 UTC. Four American probes fall into Venus on the same day, spread over the planet. None was built to survive the impact. This one, the Day Probe, does: it goes on transmitting from the ground for 67 minutes, and its instruments see the dust it raised take several minutes to settle.",
+        "fr": "9 décembre 1978, 19:47:59 UTC. Quatre sondes américaines tombent sur Vénus le même jour, réparties sur la planète. Aucune n’était faite pour survivre au choc. Celle-ci, la Day Probe, y survit : elle émet encore 67 minutes depuis le sol, et ses instruments voient la poussière qu’elle a soulevée mettre plusieurs minutes à retomber.",
+        "es": "9 de diciembre de 1978, 19:47:59 UTC. Cuatro sondas estadounidenses caen en Venus el mismo día, repartidas por el planeta. Ninguna estaba hecha para sobrevivir al choque. Esta, la Day Probe, sobrevive: sigue transmitiendo 67 minutos desde el suelo, y sus instrumentos ven que el polvo que levantó tarda varios minutos en posarse.",
+        "pt-BR": "9 de dezembro de 1978, 19:47:59 UTC. Quatro sondas americanas caem em Vênus no mesmo dia, espalhadas pelo planeta. Nenhuma foi feita para sobreviver ao choque. Esta, a Day Probe, sobrevive: continua transmitindo do solo por 67 minutos, e seus instrumentos veem a poeira que ela levantou levar vários minutos para assentar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1982-03-01T03:57:21Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Venera 13"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 March 1982. Venera 13 was meant to last 32 minutes. It lasts 127, at 462 °C and under nearly 89 times the pressure of our air at sea level, and sends the first colour photographs of the surface of Venus: brown-orange rocks and loose soil.",
+        "fr": "1er mars 1982. Venera 13 devait tenir 32 minutes. Elle en tient 127, par 462 °C et sous près de 89 fois la pression de notre air au niveau de la mer, et envoie les premières photos en couleur de la surface de Vénus : des roches brun orangé et un sol meuble.",
+        "es": "1 de marzo de 1982. Venera 13 debía aguantar 32 minutos. Aguanta 127, a 462 °C y bajo casi 89 veces la presión de nuestro aire al nivel del mar, y envía las primeras fotos en color de la superficie de Venus: rocas de color marrón anaranjado y suelo suelto.",
+        "pt-BR": "1º de março de 1982. A Venera 13 deveria durar 32 minutos. Dura 127, a 462 °C e sob quase 89 vezes a pressão do nosso ar ao nível do mar, e envia as primeiras fotos coloridas da superfície de Vênus: rochas marrom-alaranjadas e solo solto."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2005-01-14T11:38:11Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "titan"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Huygens"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 January 2005, 11:38:11 UTC. Huygens, built by ESA, touches down on Titan at 4.5 m/s, on a plain strewn with pebbles. It goes on transmitting for 3 hours and 10 minutes. No probe has landed farther from the Sun. The map is an infrared mosaic by Cassini, much too coarse to show a pebble.",
+        "fr": "14 janvier 2005, 11:38:11 UTC. Huygens, construite par l’ESA, touche le sol de Titan à 4,5 m/s, sur une plaine semée de galets. Elle émet encore pendant 3 heures et 10 minutes. Aucune sonde ne s’est posée plus loin du Soleil. La carte est une mosaïque infrarouge de Cassini, bien trop grossière pour montrer un galet.",
+        "es": "14 de enero de 2005, 11:38:11 UTC. Huygens, construida por la ESA, toca el suelo de Titán a 4,5 m/s, en una llanura sembrada de guijarros. Sigue transmitiendo durante 3 horas y 10 minutos. Ninguna sonda se ha posado más lejos del Sol. El mapa es un mosaico infrarrojo de Cassini, demasiado grueso para mostrar un guijarro.",
+        "pt-BR": "14 de janeiro de 2005, 11:38:11 UTC. A Huygens, construída pela ESA, toca o solo de Titã a 4,5 m/s, em uma planície semeada de seixos. Ela continua transmitindo por 3 horas e 10 minutos. Nenhuma sonda pousou mais longe do Sol. O mapa é um mosaico infravermelho da Cassini, grosseiro demais para mostrar um seixo."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Durations, temperatures and pressures come from Beyond Earth, a NASA history; the height of the Sun is computed by Galaxy. The other landers of Venus are in its card, under Landing sites, each with its source. The times of the Soviet landers are those at which their signal reached Earth.",
+        "fr": "Les durées, les températures et les pressions viennent de « Beyond Earth », une histoire publiée par la NASA ; la hauteur du Soleil est calculée par Galaxy. Les autres engins de Vénus sont dans sa fiche, sous « Sites d’atterrissage », chacun avec sa source. Les heures des engins soviétiques sont celles où leur signal est arrivé sur Terre.",
+        "es": "Las duraciones, las temperaturas y las presiones vienen de «Beyond Earth», una historia publicada por la NASA; la altura del Sol la calcula Galaxy. Las demás naves de Venus están en su ficha, en «Lugares de aterrizaje», cada una con su fuente. Las horas de las naves soviéticas son las de la llegada de su señal a la Tierra.",
+        "pt-BR": "As durações, as temperaturas e as pressões vêm de “Beyond Earth”, uma história publicada pela NASA; a altura do Sol é calculada pelo Galaxy. As outras naves de Vênus estão na ficha do planeta, em “Locais de pouso”, cada uma com a sua fonte. As horas das naves soviéticas são as da chegada do sinal delas à Terra."
+      }
+    }
+  ]
+}

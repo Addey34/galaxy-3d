@@ -9,9 +9,9 @@
  * confronté au gazetteer par `notablePlaces.test.ts`. La plongée est celle de la recherche
  * universelle et des visites (`ui/placeDive`), donc le repère, le cadrage et l'abandon au geste y sont déjà.
  *
- * LA LUNE ET MARS y listent leurs SITES D'ATTERRISSAGE (`config/landingSites`), dans l'ordre des dates : l'UAI n'en nomme presque aucun,
- * et c'est là que l'imagerie est la plus fine. La note dit la finesse de l'image à cet endroit, ou qu'il n'y en a pas. Le bloc y est
- * replié : la liste est longue.
+ * UN MONDE OÙ UN ENGIN S'EST POSÉ OU ÉCRASÉ liste d'abord ses SITES (`config/landingSites`), dans l'ordre des dates : l'UAI n'en nomme
+ * presque aucun. La note dit la finesse de l'image à cet endroit, ou qu'il n'y en a pas, et pour Vénus à combien de km près la position
+ * est connue. Le bloc est replié quand sa première liste est longue.
  *
  * LA NUIT : un lieu choisi peut être dans l'ombre à la date de la scène, et l'écran reste noir. La note le dit et propose d'avancer
  * l'horloge jusqu'au prochain matin de ce lieu (`core/localDaylight`), sauf si le Soleil n'y monte pas en cette saison.
@@ -51,6 +51,9 @@ export const NOTABLE_PLACES = notablePlaces.bodies as Record<
 export const iauUrl = (iauId: number): string =>
   `https://planetarynames.wr.usgs.gov/Feature/${iauId}`;
 
+/** Au-delà, le bloc s'affiche replié. */
+const OPEN_UP_TO = 8;
+
 export function setupNotablePlacesBlock(
   api: PublicAPI,
   bodyInfo: BodyInfoPanel
@@ -63,8 +66,8 @@ export function setupNotablePlacesBlock(
   const detail = block?.querySelector<HTMLElement>('.bi-notable-detail');
   if (!block || !label || !hint || !list || !detail) return;
 
-  /** Les points d'impact, sous la liste des sites ; `null` pour un monde qui n'en a pas. */
-  let impactList: HTMLElement | null = null;
+  /** Les listes qui suivent la première : points d'impact, lieux remarquables d'un monde où un engin s'est aussi posé. */
+  let more: HTMLElement[] = [];
   let rendered: string | null = null;
   let names: NamedFeature[] | null = null;
   let loading: string | null = null;
@@ -177,6 +180,12 @@ export function setupNotablePlacesBlock(
     sources.className = 'bi-notable-sources';
     sources.append(document.createTextNode(`${t('bi.landing.position')} : `));
     appendLinks(sources, [site.source]);
+    if (site.withinKm !== undefined)
+      note.textContent += ` ${
+        site.withinKm === null
+          ? t('bi.landing.noMargin')
+          : t('bi.landing.within', { km: site.withinKm })
+      }`;
     detail.append(title, note, sources);
   };
 
@@ -195,33 +204,57 @@ export function setupNotablePlacesBlock(
     });
   };
 
+  /** Les listes d'un monde, dans l'ordre affiché : atterrissages, impacts, lieux nommés par l'UAI. */
+  const listsOf = (
+    body: string
+  ): { kind: string; hint: string; places: readonly { name: string }[] }[] =>
+    [
+      {
+        kind: 'landing',
+        hint: t('bi.landing.hint'),
+        places: landingSitesOf(body),
+      },
+      {
+        kind: 'impact',
+        // La Lune a sa phrase : ses impacts ont été retrouvés en photo, sauf un.
+        hint: t(body === 'moon' ? 'bi.impact.hint' : 'bi.impact.hintOther'),
+        places: impactPointsOf(body),
+      },
+      {
+        kind: 'notable',
+        hint: t('bi.notable.hint'),
+        places: NOTABLE_PLACES[body] ?? [],
+      },
+    ].filter(({ places }) => places.length > 0);
+
+  const titleOf = (kind: string, count: number): string =>
+    `${t(`bi.${kind}.label` as 'bi.landing.label')} (${count})`;
+
   const render = (body: string): void => {
-    const landings = landingSitesOf(body);
-    const places: readonly { name: string }[] =
-      landings.length > 0 ? landings : (NOTABLE_PLACES[body] ?? []);
-    const kind = landings.length > 0 ? 'bi.landing' : 'bi.notable';
-    label.textContent = `${t(`${kind}.label`)} (${places.length})`;
-    hint.textContent = t(`${kind}.hint`);
+    const [first, ...others] = listsOf(body);
+    more.forEach((element) => element.remove());
+    more = [];
     list.replaceChildren();
-    addButtons(list, body, places);
-    impactList?.remove();
-    impactList = null;
-    const impacts = impactPointsOf(body);
-    if (impacts.length > 0) {
-      impactList = document.createElement('div');
+    block.hidden = !first;
+    if (!first) return;
+    label.textContent = titleOf(first.kind, first.places.length);
+    hint.textContent = first.hint;
+    addButtons(list, body, first.places);
+    more = others.map(({ kind, hint: about, places }) => {
+      const section = document.createElement('div');
       const title = document.createElement('p');
       title.className = 'bi-impact-title';
-      title.textContent = `${t('bi.impact.label')} (${impacts.length})`;
-      const about = document.createElement('p');
-      about.className = 'bi-notable-hint';
-      about.textContent = t('bi.impact.hint');
+      title.textContent = titleOf(kind, places.length);
+      const text = document.createElement('p');
+      text.className = 'bi-notable-hint';
+      text.textContent = about;
       const items = document.createElement('ul');
-      items.className = 'bi-notable-list bi-impact-list';
-      addButtons(items, body, impacts);
-      impactList.append(title, about, items);
-      list.after(impactList);
-    }
-    block.hidden = places.length === 0;
+      items.className = `bi-notable-list bi-${kind}-list`;
+      addButtons(items, body, places);
+      section.append(title, text, items);
+      return section;
+    });
+    list.after(...more);
   };
 
   const addButtons = (
@@ -257,8 +290,8 @@ export function setupNotablePlacesBlock(
 
   const sync = (): void => {
     const current = bodyInfo.currentBody();
-    const landings = current ? landingSitesOf(current).length : 0;
-    if (!current || (!NOTABLE_PLACES[current] && landings === 0)) {
+    const listed = current ? listsOf(current) : [];
+    if (!current || listed.length === 0) {
       block.hidden = true;
       rendered = null;
       return;
@@ -274,7 +307,8 @@ export function setupNotablePlacesBlock(
         rendered = current;
         chosen = null;
         detail.replaceChildren();
-        block.open = landings === 0;
+        // Une longue liste reste repliée.
+        block.open = listed[0]!.places.length <= OPEN_UP_TO;
         render(current);
       })
       .finally(() => {

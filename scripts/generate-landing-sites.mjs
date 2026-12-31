@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* global console, fetch, process */
+/* global Buffer, console, fetch, process */
 /**
  * LES SITES D'ATTERRISSAGE DE LA LUNE ET DE MARS (lot 6, 2026-12-30) : où chaque engin s'est posé, le jour, et la finesse de l'image que
  * Galaxy sert à cet endroit. L'UAI ne nomme presque aucun de ces sites : sans ce fichier, Viking 1 ou Surveyor 1 ne se trouvaient ni dans
@@ -23,6 +23,7 @@
  *
  * Écrit src/config/landingSites.json ; `--check` n'écrit rien et sort en code 1 si le fichier livré a dérivé.
  */
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
@@ -117,6 +118,16 @@ const MARS = [
   ['Viking 2', '1976-09-03', ODE, ode('Viking Lander 2 Landing Site')],
   ['Mars Pathfinder', '1997-07-04', ODE, ode('Pathfinder Landing Site')],
   [
+    'Beagle 2',
+    '2003-12-25',
+    {
+      label: 'Bridges et al. 2017',
+      url: 'https://doi.org/10.1098/rsos.170785',
+      read: epmc('10.1098/rsos.170785'),
+    },
+    new RegExp(`${NUMBER}°\\s*E, ${NUMBER}°\\s*N`),
+  ],
+  [
     'Spirit',
     '2004-01-04',
     ODE,
@@ -179,6 +190,10 @@ const MARS_DAY = {
     nmc('1996-068A'),
     'impacted at 16:56:55 UT (12:56:55 p.m. EDT) on 4 July 1997',
   ],
+  'Beagle 2': [
+    'https://science.nasa.gov/photojournal/components-of-beagle-2-flight-system-on-mars/',
+    'hardware from the Dec. 25, 2003, arrival at Mars',
+  ],
   Spirit: [
     nmc('2003-027A'),
     'landing took place at 04:35 UT on 4 January 2004',
@@ -192,6 +207,352 @@ const MARS_DAY = {
     epmc('10.1038/s41598-021-00647-2'),
     'landed on Mars on February 18 and May 15, 2021',
   ],
+};
+
+/**
+ * Vénus, Titan, les petits mondes et trois impacts (lot 17). Ici la position est RECOPIÉE, parce que ces textes n'ont pas de forme commune
+ * (deux colonnes mêlées par la lecture optique, longitude vers l'ouest, degré lu « 0 ») : chaque entrée cite mot pour mot les passages
+ * qui publient la position et le jour (`[page, passage]`), et le script échoue si l'un d'eux n'y est plus.
+ *
+ * VÉNUS : personne n'a photographié ces engins depuis l'orbite. `withinKm` est le rayon du cercle publié ; `null` : la source ne donne
+ * aucune marge. Absent partout ailleurs. Venera 7 n'est pas là : aucune position relue dans une source ouverte. Le livre de la NASA date
+ * l'arrivée de Venera 14 du 3 mars et celle de Venera 11 du 15 décembre, contre sa propre phrase (séparée le 23, entrée deux jours après) :
+ * le jour de Venera 14 vient du NSSDCA.
+ */
+const GEOLOGY = {
+  label: 'Basilevsky and Weitz 1992, NASA NTRS',
+  url: 'https://ntrs.nasa.gov/citations/19930005108',
+  read: 'https://ntrs.nasa.gov/api/citations/19930005108/downloads/19930005108.txt',
+};
+const BOOK = {
+  label: 'Beyond Earth, NASA SP-2018-4041',
+  url: 'https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf',
+};
+const nssdcaProbe = (id) => ({ label: 'NASA NSSDCA', url: nmc(id) });
+const bioc = (id) =>
+  `https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/${id}/unicode`;
+const RYUGU_SAMPLES = {
+  label: 'Nakamura et al. 2022',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9246647/',
+  read: bioc('PMC9246647'),
+};
+const MASCOT = {
+  label: 'Schröder et al. 2022',
+  url: 'https://arxiv.org/abs/2209.00856',
+  read: 'https://arxiv.org/html/2209.00856',
+};
+const ABYDOS = {
+  label: 'Hoang et al. 2020',
+  url: 'https://arxiv.org/abs/2008.03180',
+  read: 'https://arxiv.org/html/2008.03180',
+};
+const DART = {
+  label: 'Daly et al. 2023',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10115643/',
+  read: bioc('PMC10115643'),
+};
+const ESA_HUYGENS = {
+  label: 'ESA, Huygens landing site',
+  url: 'https://sci.esa.int/cassini-huygens/55235-huygens-landing-site',
+};
+const ESA_SCHIAPARELLI = {
+  label: 'ESA, Mars Reconnaissance Orbiter views Schiaparelli landing site',
+  url: 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/ExoMars/Mars_Reconnaissance_Orbiter_views_Schiaparelli_landing_site',
+};
+const VENUS_CIRCLE_KM = 150;
+
+/** Monde → nom, jour, latitude, longitude EST, source, passages, et pour Vénus le rayon du cercle. */
+const QUOTED = {
+  venus: [
+    [
+      'Venera 8',
+      '1972-07-22',
+      -10.7,
+      335.25,
+      GEOLOGY,
+      [
+        [GEOLOGY, '10.70°S, 335.25°E'],
+        [BOOK, 'flyby bus at 07:40 UT on 22 July 1972'],
+      ],
+      VENUS_CIRCLE_KM,
+    ],
+    [
+      'Venera 9',
+      '1975-10-22',
+      31.01,
+      291.64,
+      GEOLOGY,
+      [
+        [GEOLOGY, 'at 31.010N,'],
+        [GEOLOGY, '291.640E.'],
+        [BOOK, 'at 05:13:07 UT on 22 October'],
+      ],
+      VENUS_CIRCLE_KM,
+    ],
+    [
+      'Venera 10',
+      '1975-10-25',
+      15.42,
+      291.51,
+      GEOLOGY,
+      [
+        [GEOLOGY, 'at 15.42°N,'],
+        [GEOLOGY, '291.51'],
+        [
+          BOOK,
+          'from its parent on 23 October and entered the atmosphere two days later',
+        ],
+      ],
+      VENUS_CIRCLE_KM,
+    ],
+    [
+      'Pioneer Venus Large Probe',
+      '1978-12-09',
+      4.4,
+      304,
+      nssdcaProbe('1978-078D'),
+      [
+        [
+          nssdcaProbe('1978-078D'),
+          'impacted the surface (4.4 N, 304 E) at 19:39:55 UT',
+        ],
+        [nssdcaProbe('1978-078D'), 'on 9 December at 18:45:32 UT'],
+      ],
+      null,
+    ],
+    [
+      'Pioneer Venus North Probe',
+      '1978-12-09',
+      59.3,
+      4.8,
+      nssdcaProbe('1978-078E'),
+      [
+        [
+          nssdcaProbe('1978-078E'),
+          'touched down on the surface (59.3 N, 4.8 E) at',
+        ],
+        [nssdcaProbe('1978-078E'), 'reached Venus on 9 December 1978'],
+      ],
+      null,
+    ],
+    [
+      'Pioneer Venus Night Probe',
+      '1978-12-09',
+      -28.7,
+      56.7,
+      nssdcaProbe('1978-078F'),
+      [
+        [
+          nssdcaProbe('1978-078F'),
+          'touched down on the surface (28.7 S, 56.7 E) at',
+        ],
+        [nssdcaProbe('1978-078F'), 'reached Venus on 9 December 1978'],
+      ],
+      null,
+    ],
+    [
+      'Pioneer Venus Day Probe',
+      '1978-12-09',
+      -31.3,
+      317,
+      nssdcaProbe('1978-078G'),
+      [
+        [
+          nssdcaProbe('1978-078G'),
+          'touched down on the surface (31.3 S, 317 E) at',
+        ],
+        [nssdcaProbe('1978-078G'), 'reached Venus on 9 December 1978'],
+      ],
+      null,
+    ],
+    [
+      'Venera 12',
+      '1978-12-21',
+      -7,
+      294,
+      BOOK,
+      [
+        [
+          BOOK,
+          'at 03:30 UT on 21 December 1978. Landing coordinates were 7° S / 294° E',
+        ],
+      ],
+      null,
+    ],
+    [
+      'Venera 11',
+      '1978-12-25',
+      -14,
+      299,
+      BOOK,
+      [
+        [
+          BOOK,
+          'On 23 December 1978, the lander separated from the flyby probe and entered the Venusian atmosphere two days later',
+        ],
+        [BOOK, 'Landing coordinates were 14° S / 299° longitude'],
+      ],
+      null,
+    ],
+    [
+      'Venera 13',
+      '1982-03-01',
+      -7.55,
+      303.69,
+      GEOLOGY,
+      [
+        [GEOLOGY, 'at 7.55°S,'],
+        [GEOLOGY, '303.69°E'],
+        [BOOK, 'at 03:57:21 UT on March 1, 1982'],
+      ],
+      VENUS_CIRCLE_KM,
+    ],
+    [
+      'Venera 14',
+      '1982-03-05',
+      -13.05,
+      310.19,
+      GEOLOGY,
+      [
+        [GEOLOGY, 'at 13.050S, 310.190E'],
+        [
+          'https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v14_yg06848.html',
+          'at 13 S, 310 E on 5 March 1982',
+        ],
+      ],
+      VENUS_CIRCLE_KM,
+    ],
+    [
+      'Vega 1',
+      '1985-06-11',
+      8.1,
+      175.85,
+      GEOLOGY,
+      [
+        [GEOLOGY, 'at 8.10°N,'],
+        [GEOLOGY, '175.85°E'],
+        [BOOK, 'at 03:02:54 UT on 11 June 1985'],
+      ],
+      VENUS_CIRCLE_KM,
+    ],
+    [
+      'Vega 2',
+      '1985-06-15',
+      -7.14,
+      177.67,
+      GEOLOGY,
+      [
+        [GEOLOGY, 'at7.14°S, 177.670E'],
+        [BOOK, 'at 03:00:50 UT on 15 June 1985'],
+      ],
+      VENUS_CIRCLE_KM,
+    ],
+  ],
+  titan: [
+    [
+      'Huygens',
+      '2005-01-14',
+      -10.3,
+      167.7,
+      ESA_HUYGENS,
+      [
+        [ESA_HUYGENS, '192.3 degrees west, 10.3 degrees south'],
+        [BOOK, 'at 09:05:56 UT on 14 January 2005'],
+      ],
+    ],
+  ],
+  ryugu: [
+    [
+      'MASCOT',
+      '2018-10-03',
+      -22.31,
+      317.15,
+      MASCOT,
+      [
+        [MASCOT, '22.31^{\\circ} S and longitude 317.15'],
+        [MASCOT, 'On 3 October 2018, a lander was released'],
+      ],
+    ],
+    // Jours publiés, au Japon ; le premier contact a eu lieu le 21 février en UTC.
+    [
+      'Hayabusa2 TD1',
+      '2019-02-22',
+      4.3,
+      206.47,
+      RYUGU_SAMPLES,
+      [
+        [RYUGU_SAMPLES, 'On the 22nd of February 2019'],
+        [RYUGU_SAMPLES, '4.30°N and 206.47°E'],
+      ],
+    ],
+    [
+      'Hayabusa2 TD2',
+      '2019-07-11',
+      10.13,
+      300.595,
+      RYUGU_SAMPLES,
+      [
+        [RYUGU_SAMPLES, 'On the 11th of July 2019'],
+        [RYUGU_SAMPLES, '10.130°N and 300.595°E'],
+      ],
+    ],
+  ],
+  'churyumov-gerasimenko': [
+    [
+      'Philae',
+      '2014-11-12',
+      -8.04,
+      358.4,
+      ABYDOS,
+      [
+        [ABYDOS, 'Abydos is located at -1.60 ∘ longitude and -8.04 ∘ latitude'],
+        [ABYDOS, 'on 12 November 2014'],
+      ],
+    ],
+  ],
+};
+/** Les trois impacts d'ailleurs que la Lune ; celui de MESSENGER est lu, avec sa source, dans le relevé des contacts. */
+const QUOTED_IMPACTS = {
+  // « EDM », le nom du module : l'UAI a déjà donné Schiaparelli à un cratère de Mars.
+  mars: [
+    [
+      'Schiaparelli EDM',
+      '2016-10-19',
+      -2.07,
+      353.79,
+      ESA_SCHIAPARELLI,
+      [
+        [
+          ESA_SCHIAPARELLI,
+          '353.79 degrees east longitude, 2.07 degrees south latitude',
+        ],
+        [ESA_SCHIAPARELLI, 'at 14:42 GMT on 19 October'],
+      ],
+    ],
+  ],
+  dimorphos: [
+    [
+      'DART',
+      '2022-09-26',
+      -8.84,
+      264.3,
+      DART,
+      [
+        [DART, '8.84 ± 0.45° S, 264.30 ± 0.47° E'],
+        [DART, '26 September 2022 at 23:14:24.183'],
+      ],
+    ],
+  ],
+};
+
+/**
+ * Les sondes dont la TRAJECTOIRE reconstruite s'arrête sur le sol : la position est calculée par `pnpm contacts:generate`. Le même calcul
+ * retrouve à 0,01° près six atterrisseurs de Mars, et Rosetta y finit à moins de 10 m de la surface du modèle 3D de la comète.
+ */
+const RECONSTRUCTED = {
+  'near-shoemaker': 'NEAR Shoemaker',
+  rosetta: 'Rosetta',
+  'osiris-rex': 'OSIRIS-REx',
 };
 
 const refresh = process.argv.includes('--refresh');
@@ -306,6 +667,100 @@ async function marsSites() {
   return sites;
 }
 
+/** Le texte où l'on cherche un passage. Un livre en PDF passe par `pdftotext` ; ses signes de degré, perdus, sont remis. */
+const readTexts = new Map();
+function quotedText(source) {
+  const url = typeof source === 'string' ? source : (source.read ?? source.url);
+  if (!readTexts.has(url)) readTexts.set(url, readText(url));
+  return readTexts.get(url);
+}
+
+async function readText(url) {
+  if (url.includes('/BioC_json/'))
+    return JSON.parse(await page(url))
+      .flatMap((c) => c.documents)
+      .flatMap((d) => d.passages)
+      .map((passage) => passage.text)
+      .join(' ')
+      .replace(/\s+/g, ' ');
+  if (!url.endsWith('.pdf'))
+    return pageText(await page(url)).replace(/\s+/g, ' ');
+  const file = join(
+    CACHE,
+    `${createHash('sha1').update(url).digest('hex').slice(0, 16)}.pdf`
+  );
+  mkdirSync(CACHE, { recursive: true });
+  if (!existsSync(file) || refresh) {
+    const response = await fetch(url, {
+      headers: { 'User-Agent': 'spacecraft-catalogue/1.0 (node)' },
+    });
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (bytes.subarray(0, 5).toString() !== '%PDF-')
+      throw new Error(`pas un PDF : ${url}`);
+    writeFileSync(file, bytes);
+  }
+  return execFileSync('pdftotext', ['-enc', 'UTF-8', file, '-'], {
+    maxBuffer: 1 << 26,
+  })
+    .toString('utf8')
+    .replace(/\s+/g, ' ');
+}
+
+async function quotedSites(entries) {
+  const sites = [];
+  const missing = [];
+  for (const [name, date, lat, lon, source, proofs, withinKm] of entries) {
+    for (const [where, passage] of proofs)
+      if (!(await quotedText(where)).includes(passage))
+        missing.push(`${name} : « ${passage} »`);
+    sites.push({
+      name,
+      lat,
+      lon,
+      date,
+      source: { label: source.label, url: source.url },
+      ...(withinKm === undefined ? {} : { withinKm }),
+    });
+  }
+  if (missing.length)
+    throw new Error(
+      `passages qui ne sont plus publiés : ${missing.join(' ; ')}`
+    );
+  return sites;
+}
+
+const contacts = JSON.parse(
+  readFileSync(join(ROOT, 'src/seo/surfaceContacts.json'), 'utf8')
+).contacts;
+const reconstructed = (body) =>
+  contacts
+    .filter((c) => c.body === body && RECONSTRUCTED[c.probe])
+    .map((c) => ({
+      name: RECONSTRUCTED[c.probe],
+      lat: c.latitudeDeg,
+      lon: c.longitudeEastDeg,
+      date: c.at.slice(0, 10),
+      source: {
+        label: 'NASA/JPL Horizons',
+        url: 'https://ssd.jpl.nasa.gov/horizons/',
+      },
+    }));
+
+const radiusKm = (body) => {
+  const { value } = JSON.parse(
+    readFileSync(join(ROOT, `src/registry/entities/${body}.json`), 'utf8')
+  ).facts.radiusKm;
+  return value.$diameterKm ? value.$diameterKm / 2 : value;
+};
+
+/** Largeur cadrée quand 2 km ne vont pas : le cercle de Vénus en entier, le désert de Huygens (carte à 180 m), un quart de rayon d'un petit monde. */
+function frameKm(body) {
+  if (body === 'venus') return 2 * VENUS_CIRCLE_KM;
+  if (body === 'titan') return 60;
+  const quarter = radiusKm(body) / 4;
+  return quarter < 2 ? Number(quarter.toPrecision(2)) : null;
+}
+
 /** La finesse, en mètres par pixel, de l'image régionale qui montre ce point, ou `null`. */
 export function imageMetres(body, lat, lon) {
   const signed = lon > 180 ? lon - 360 : lon;
@@ -332,7 +787,8 @@ export function imageMetres(body, lat, lon) {
       : signed > w && signed < e && lat > s && lat < n;
     if (!covered) continue;
     const metres = Math.round(
-      (KM_PER_DEGREE[body] * 1000) / fiche.publishedPixelsPerDegree
+      ((KM_PER_DEGREE[body] ?? (radiusKm(body) * Math.PI) / 180) * 1000) /
+        fiche.publishedPixelsPerDegree
     );
     best = best === null ? metres : Math.min(best, metres);
   }
@@ -340,8 +796,34 @@ export function imageMetres(body, lat, lon) {
 }
 
 const table = await page(NSSDCA.url);
-const bodies = { moon: moonSites(table), mars: await marsSites() };
-const impacts = { moon: moonSites(table, CRASHED) };
+const bodies = {
+  moon: moonSites(table),
+  mars: await marsSites(),
+  venus: await quotedSites(QUOTED.venus),
+  titan: await quotedSites(QUOTED.titan),
+  eros: reconstructed('eros'),
+  ryugu: await quotedSites(QUOTED.ryugu),
+  bennu: reconstructed('bennu'),
+  'churyumov-gerasimenko': [
+    ...(await quotedSites(QUOTED['churyumov-gerasimenko'])),
+    ...reconstructed('churyumov-gerasimenko'),
+  ],
+};
+const messenger = contacts.find((c) => c.probe === 'messenger').published;
+const impacts = {
+  moon: moonSites(table, CRASHED),
+  mercury: [
+    {
+      name: 'MESSENGER',
+      lat: messenger.latitudeDeg,
+      lon: messenger.longitudeDeg,
+      date: messenger.at.slice(0, 10),
+      source: { label: messenger.name, url: messenger.url },
+    },
+  ],
+  mars: await quotedSites(QUOTED_IMPACTS.mars),
+  dimorphos: await quotedSites(QUOTED_IMPACTS.dimorphos),
+};
 for (const [body, sites] of [
   ...Object.entries(bodies),
   ...Object.entries(impacts),
@@ -349,7 +831,11 @@ for (const [body, sites] of [
   sites.sort(
     (a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name)
   );
-  for (const site of sites) site.imageM = imageMetres(body, site.lat, site.lon);
+  const frame = frameKm(body);
+  for (const site of sites) {
+    site.imageM = imageMetres(body, site.lat, site.lon);
+    if (frame !== null) site.frameKm = frame;
+  }
   console.log(
     `${body} : ${sites.length} sites, ${sites.filter((s) => s.imageM).length} sous une image fine ; sans : ${sites
       .filter((s) => !s.imageM)

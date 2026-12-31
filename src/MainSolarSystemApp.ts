@@ -80,6 +80,7 @@ import type { CraftApproachStart } from './core/tourEngine';
 import type { ObservationActions } from './ui/observationAccess';
 import { setupKeepAppearanceToggle } from './ui/keepAppearanceToggle';
 import gazetteerIndex from './config/gazetteerIndex.json';
+import { UNNAMED_LANDING_BODIES } from './config/unnamedLandingBodies';
 import { EARTH_NAMES_BODY } from './core/earthNames';
 import { SpacecraftOverlay } from './ui/spacecraftOverlay';
 import { createNavigableAnchors } from './ui/navigableAnchors';
@@ -668,7 +669,8 @@ function wireChrome(): {
       const named = new Set(Object.keys(gazetteerIndex.bodies));
       for (const [name, cfg] of flattenBodies(CELESTIAL_CONFIG)) {
         const km = cfg.realData?.radiusKm;
-        if (km && named.has(name)) gazetteerRadii.set(name, km);
+        if (km && (named.has(name) || UNNAMED_LANDING_BODIES.has(name)))
+          gazetteerRadii.set(name, km);
       }
     };
     fillGazetteerRadii();

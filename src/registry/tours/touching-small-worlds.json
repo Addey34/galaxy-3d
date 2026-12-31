@@ -1,0 +1,169 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "touching-small-worlds",
+  "title": {
+    "en": "Touching a small world",
+    "fr": "Toucher un petit monde",
+    "es": "Tocar un mundo pequeño",
+    "pt-BR": "Tocar um mundo pequeno"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2001-02-12T19:44:16Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "eros"
+    },
+    {
+      "kind": "diveTo",
+      "place": "NEAR Shoemaker",
+      "frameKm": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 February 2001, 19:44:16 UTC. NEAR Shoemaker comes to rest on Eros, the first landing on an asteroid. It was built to orbit, not to land. On a world this small, weight is almost nothing: it touched the ground at walking pace and kept working for about two weeks.",
+        "fr": "12 février 2001, 19:44:16 UTC. NEAR Shoemaker s’immobilise sur Éros, le premier atterrissage sur un astéroïde. Elle était faite pour tourner autour, pas pour se poser. Sur un monde si petit, on ne pèse presque rien : elle a touché le sol à l’allure d’un marcheur et a continué à fonctionner environ deux semaines.",
+        "es": "12 de febrero de 2001, 19:44:16 UTC. NEAR Shoemaker se detiene sobre Eros, el primer aterrizaje en un asteroide. Estaba hecha para orbitar, no para posarse. En un mundo tan pequeño casi no se pesa nada: tocó el suelo a paso de persona y siguió funcionando unas dos semanas.",
+        "pt-BR": "12 de fevereiro de 2001, 19:44:16 UTC. A NEAR Shoemaker para sobre Eros, o primeiro pouso em um asteroide. Ela foi feita para orbitar, não para pousar. Em um mundo tão pequeno, quase não se pesa nada: ela tocou o solo no ritmo de uma caminhada e continuou funcionando por cerca de duas semanas."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2014-11-12T17:31:17Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "churyumov-gerasimenko"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Philae",
+      "frameKm": 2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 November 2014, comet Churyumov-Gerasimenko. ESA’s lander Philae touches down at 15:34 UTC, bounces, and only stops two hours later, here, at a spot named Abydos. It was found again in September 2016, wedged into a dark crack. Look at the light: the ground next to it is in shadow here too.",
+        "fr": "12 novembre 2014, comète Tchourioumov-Guérassimenko. L’atterrisseur Philae de l’ESA touche le sol à 15:34 UTC, rebondit et ne s’arrête que deux heures plus tard, ici, en un lieu nommé Abydos. On l’a retrouvé en septembre 2016, coincé dans une fissure sombre. Regardez la lumière : ici aussi, le sol voisin est dans l’ombre.",
+        "es": "12 de noviembre de 2014, cometa Churyumov-Gerasimenko. El módulo Philae de la ESA toca el suelo a las 15:34 UTC, rebota y no se detiene hasta dos horas después, aquí, en un lugar llamado Abydos. Fue hallado en septiembre de 2016, encajado en una grieta oscura. Fíjese en la luz: aquí también el suelo vecino está en sombra.",
+        "pt-BR": "12 de novembro de 2014, cometa Churyumov-Gerasimenko. O módulo Philae, da ESA, toca o solo às 15:34 UTC, quica e só para duas horas depois, aqui, em um lugar chamado Abydos. Foi reencontrado em setembro de 2016, preso em uma fenda escura. Observe a luz: aqui também o solo vizinho está na sombra."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2016-09-30T10:39:34Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Rosetta",
+      "frameKm": 2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "30 September 2016, 10:39:34 UTC. After two years around the comet, Rosetta itself is laid down on it, and the mission ends. Its published trajectory and the comet’s published shape come from two different teams: laid one on the other, they agree to within 10 m.",
+        "fr": "30 septembre 2016, 10:39:34 UTC. Après deux ans autour de la comète, Rosetta elle-même y est déposée, et la mission s’achève. Sa trajectoire publiée et la forme publiée de la comète viennent de deux équipes différentes : posées l’une sur l’autre, elles s’accordent à moins de 10 m.",
+        "es": "30 de septiembre de 2016, 10:39:34 UTC. Tras dos años alrededor del cometa, la propia Rosetta es posada sobre él y la misión termina. Su trayectoria publicada y la forma publicada del cometa vienen de dos equipos distintos: puestas una sobre otra, coinciden con menos de 10 m de diferencia.",
+        "pt-BR": "30 de setembro de 2016, 10:39:34 UTC. Depois de dois anos ao redor do cometa, a própria Rosetta é pousada nele, e a missão termina. Sua trajetória publicada e a forma publicada do cometa vêm de duas equipes diferentes: colocadas uma sobre a outra, concordam com menos de 10 m de diferença."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2019-02-21T22:29:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "ryugu"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Hayabusa2 TD1",
+      "frameKm": 0.3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "21 February 2019, 22:29 UTC, already the 22nd in Japan. Hayabusa2 touches Ryugu here to collect grains, then leaves. It comes back in July and touches down again, 870 m away according to the team. The Sun is almost straight overhead: the shadows have nearly vanished.",
+        "fr": "21 février 2019, 22:29 UTC, déjà le 22 au Japon. Hayabusa2 touche Ryugu ici pour ramasser des grains, puis repart. Elle reviendra se poser en juillet, à 870 m de là selon l’équipe. Le Soleil est presque à la verticale : les ombres ont quasiment disparu.",
+        "es": "21 de febrero de 2019, 22:29 UTC, ya día 22 en Japón. Hayabusa2 toca Ryugu aquí para recoger granos y se marcha. Volverá a posarse en julio, a 870 m de aquí según el equipo. El Sol está casi en la vertical: las sombras casi han desaparecido.",
+        "pt-BR": "21 de fevereiro de 2019, 22:29 UTC, já dia 22 no Japão. A Hayabusa2 toca Ryugu aqui para recolher grãos e vai embora. Ela voltará a pousar em julho, a 870 m daqui segundo a equipe. O Sol está quase na vertical: as sombras praticamente desapareceram."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2020-10-20T21:50:11Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "bennu"
+    },
+    {
+      "kind": "diveTo",
+      "place": "OSIRIS-REx",
+      "frameKm": 0.15
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 October 2020, 21:50:11 UTC. OSIRIS-REx reaches out its arm and touches Bennu for six seconds, near the north pole, then backs away. The place shown is computed from its trajectory: it falls a few metres from the site that the team had chosen, Nightingale.",
+        "fr": "20 octobre 2020, 21:50:11 UTC. OSIRIS-REx tend son bras et touche Bennu pendant six secondes, près du pôle nord, puis recule. L’endroit montré est calculé d’après sa trajectoire : il tombe à quelques mètres du site que l’équipe avait choisi, Nightingale.",
+        "es": "20 de octubre de 2020, 21:50:11 UTC. OSIRIS-REx extiende su brazo y toca Bennu durante seis segundos, cerca del polo norte, y retrocede. El lugar mostrado se calcula a partir de su trayectoria: cae a unos metros del sitio que el equipo había elegido, Nightingale.",
+        "pt-BR": "20 de outubro de 2020, 21:50:11 UTC. A OSIRIS-REx estende o braço e toca Bennu por seis segundos, perto do polo norte, e recua. O lugar mostrado é calculado a partir da trajetória dela: cai a poucos metros do local que a equipe havia escolhido, Nightingale."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2022-09-26T23:14:24Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "dimorphos"
+    },
+    {
+      "kind": "diveTo",
+      "place": "DART",
+      "frameKm": 0.06
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "26 September 2022, 23:14:24 UTC. DART does not land: it hits Dimorphos on purpose, at 6.1 km/s, to push it. The point of impact lies between two boulders seen in its last images, Atabaque and Bodhran. The shape shown is that of Dimorphos before the impact.",
+        "fr": "26 septembre 2022, 23:14:24 UTC. DART ne se pose pas : elle percute exprès Dimorphos, à 6,1 km/s, pour le pousser. Le point d’impact se trouve entre deux rochers vus sur ses dernières images, Atabaque et Bodhran. La forme montrée est celle de Dimorphos avant l’impact.",
+        "es": "26 de septiembre de 2022, 23:14:24 UTC. DART no se posa: choca a propósito contra Dimorphos, a 6,1 km/s, para empujarlo. El punto de impacto está entre dos rocas vistas en sus últimas imágenes, Atabaque y Bodhran. La forma mostrada es la de Dimorphos antes del impacto.",
+        "pt-BR": "26 de setembro de 2022, 23:14:24 UTC. A DART não pousa: ela atinge Dimorphos de propósito, a 6,1 km/s, para empurrá-lo. O ponto de impacto fica entre duas rochas vistas em suas últimas imagens, Atabaque e Bodhran. A forma mostrada é a de Dimorphos antes do impacto."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The places of NEAR, Rosetta and OSIRIS-REx are computed from the trajectory served by JPL Horizons; those of Philae, Hayabusa2 and DART are published by the teams. Each is in the card of its world, with its source. The craft themselves are not drawn on the ground.",
+        "fr": "Les endroits de NEAR, de Rosetta et d’OSIRIS-REx sont calculés d’après la trajectoire que sert JPL Horizons ; ceux de Philae, de Hayabusa2 et de DART sont publiés par les équipes. Chacun est dans la fiche de son monde, avec sa source. Les engins eux-mêmes ne sont pas dessinés au sol.",
+        "es": "Los lugares de NEAR, Rosetta y OSIRIS-REx se calculan a partir de la trayectoria que sirve JPL Horizons; los de Philae, Hayabusa2 y DART los publican los equipos. Cada uno está en la ficha de su mundo, con su fuente. Las naves en sí no están dibujadas en el suelo.",
+        "pt-BR": "Os lugares da NEAR, da Rosetta e da OSIRIS-REx são calculados a partir da trajetória servida pelo JPL Horizons; os da Philae, da Hayabusa2 e da DART são publicados pelas equipes. Cada um está na ficha do seu mundo, com a sua fonte. As naves em si não estão desenhadas no solo."
+      }
+    }
+  ]
+}

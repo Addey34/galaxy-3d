@@ -556,6 +556,12 @@ export const cardEn = {
     'What fell on the Moon, where it has since been located: rocket stages crashed on purpose, probes at the end of their mission, landings that failed. LRO photographed their marks, except LCROSS, which fell into a shadow no camera can see into. In date order.',
   'bi.impact.image':
     'Here the ground image goes down to {metres} m per pixel. The source banner gives its date, which is not the date of the impact.',
+  'bi.impact.hintOther':
+    'What came down on this world, in date order. The craft itself is not drawn.',
+  'bi.landing.within':
+    'The source places it to within {km} km: the craft is somewhere in that circle.',
+  'bi.landing.noMargin':
+    'The source gives no margin of error for this position.',
   'bi.landing.position': 'Position',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',

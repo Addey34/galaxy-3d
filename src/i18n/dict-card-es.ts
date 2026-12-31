@@ -532,6 +532,12 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Lo que cayó en la Luna, allí donde se ha localizado: etapas de cohete estrelladas a propósito, sondas al final de su misión, aterrizajes fallidos. LRO fotografió sus huellas, salvo la de LCROSS, que cayó en una sombra donde ninguna cámara puede ver. Por orden de fecha.',
   'bi.impact.image':
     'Aquí la imagen del suelo llega a {metres} m por píxel. La banda de la fuente indica su fecha, que no es la del impacto.',
+  'bi.impact.hintOther':
+    'Lo que cayó en este mundo, por orden de fechas. La nave en sí no está dibujada.',
+  'bi.landing.within':
+    'La fuente lo sitúa con un margen de {km} km: la nave está en algún punto de ese círculo.',
+  'bi.landing.noMargin':
+    'La fuente no da un margen de error para esta posición.',
   'bi.landing.position': 'Posición',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marsella',

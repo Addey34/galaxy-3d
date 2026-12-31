@@ -5,6 +5,8 @@ import type { AnimationSystem } from '@/components/systems/AnimationSystem';
 import type { TextureSystem } from '@/components/systems/TextureSystem';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { iauLongitudeToSceneLongitude } from '@/core/gazetteer';
+import surfaceContacts from '@/seo/surfaceContacts.json';
 import CelestialObject from './CelestialObject';
 import { parseShapeGlb } from './shapeGlb';
 
@@ -75,6 +77,31 @@ describe('le point au sol d’un corps à modèle de forme', () => {
       }
       // Sur ces corps allongés, la sphère moyenne se trompe de plus de 10 % pour la plupart des lieux.
       expect(farFromSphere / places.length).toBeGreaterThan(0.5);
+    }
+  );
+});
+
+describe('où les sondes se sont posées (lot 17)', () => {
+  it.each([
+    // [monde, engin, écart toléré en km]
+    ['churyumov-gerasimenko', 'rosetta', 0.01],
+    ['bennu', 'osiris-rex', 0.006],
+    ['eros', 'near-shoemaker', 0.2],
+  ] as const)(
+    '%s : la trajectoire de %s finit sur le modèle, à moins de %f km',
+    async (body, probe, within) => {
+      const { object } = await modelled(body);
+      const contact = surfaceContacts.contacts.find((c) => c.probe === probe)!;
+      object.group.updateWorldMatrix(true, true);
+      const ground = object
+        .surfacePointToWorld(
+          contact.latitudeDeg!,
+          iauLongitudeToSceneLongitude(contact.longitudeEastDeg!)
+        )
+        .distanceTo(object.group.getWorldPosition(new THREE.Vector3()));
+      const config = flattenBodies(CELESTIAL_CONFIG).get(body)!;
+      const km = (ground / config.radius) * config.realData!.radiusKm!;
+      expect(Math.abs(km - contact.distanceKm)).toBeLessThan(within);
     }
   );
 });

@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { impactPointsOf, landingSitesOf } from './landingSites';
 import { TOUR_SCRIPTS } from './tourScripts';
+import { UNNAMED_LANDING_BODIES } from './unnamedLandingBodies';
 import type { TourScript } from '@/core/tourEngine';
 
 /**
@@ -25,7 +26,10 @@ function namesOf(body: string): Named[] {
       : resolve(ROOT, 'gazetteer', `${body}.json`);
   // Les sites d'atterrissage passent par le même lecteur que les noms de l'UAI (`config/placeObservations`).
   return [
-    ...(JSON.parse(readFileSync(file, 'utf-8')) as Named[]),
+    // La comète de Rosetta n'a aucun nom de l'UAI, donc aucun fichier.
+    ...(UNNAMED_LANDING_BODIES.has(body)
+      ? []
+      : (JSON.parse(readFileSync(file, 'utf-8')) as Named[])),
     ...landingSitesOf(body),
     ...impactPointsOf(body),
   ];

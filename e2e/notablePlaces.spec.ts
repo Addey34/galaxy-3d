@@ -94,10 +94,34 @@ test('Lune : un site d’atterrissage dans la nuit propose le prochain matin, et
 test('un corps sans lieu remarquable n’affiche pas le bloc', async ({
   page,
 }) => {
-  await page.goto('/?mode=explo&body=venus');
+  await page.goto('/?mode=explo&body=jupiter');
   await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
   if (!(await page.locator('#body-info').isVisible()))
     await page.locator('#info-trigger').dispatchEvent('click');
   await expect(page.locator('#body-info')).toBeVisible();
   await expect(page.locator('.bi-notable')).toBeHidden();
+});
+
+test('67P, sans aucun nom de l’UAI : Rosetta est dans sa fiche, et un clic y plonge', async ({
+  page,
+}) => {
+  await page.goto(
+    '/?mode=explo&body=churyumov-gerasimenko&date=2016-09-30T10:39:34Z'
+  );
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+  if (!(await page.locator('#body-info').isVisible()))
+    await page.locator('#info-trigger').dispatchEvent('click');
+  const place = page.locator('.bi-notable-place[data-place="Rosetta"]');
+  await expect(place).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('.bi-notable-label')).toHaveText(
+    'Landing sites (2)'
+  );
+  await place.dispatchEvent('click');
+  await expect(page.locator('.bi-notable-title')).toContainText('Rosetta');
+  await expect(page.locator('.bi-notable-sources')).toContainText(
+    'NASA/JPL Horizons'
+  );
+  await expect(page.locator('#formation-marker')).toBeVisible({
+    timeout: 60_000,
+  });
 });
