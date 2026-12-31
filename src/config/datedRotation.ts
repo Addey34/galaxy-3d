@@ -22,12 +22,14 @@ import type { MapFrame } from './worldTraits';
  * gazetteer) ; l'activer pour un corps non vérifié le ferait pivoter d'un angle inconnu. La Lune
  * (Mare Crisium, Tycho) et Mars (Syrtis Major) ont leur témoin ; la Terre a sa propre voie, par
  * le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`). Mercure (ses cratères nommés se calent à 0°)
- * et Vénus (Maxwell, Hecate Chasma) sont entrées le 2026-12-24.
+ * et Vénus (Maxwell, Hecate Chasma) sont entrées le 2026-12-24. Le Soleil le 2026-12-31 : son image n'a pas de repère, ses taches si,
+ * et leurs longitudes relevées depuis 1874 retombent sur ce modèle (`sunSpots.test.ts`).
  *
  * Les manques sont écrits, pas oubliés : les nuages des quatre géantes dérivent, leurs cartes n'ont donc pas de méridien à dater.
  * Le critère est la classification (`astroBody`), jamais un nom.
  */
 export const DATED_ROTATION_BODIES: ReadonlySet<Body> = new Set([
+  Body.Sun,
   Body.Moon,
   Body.Mars,
   Body.Mercury,

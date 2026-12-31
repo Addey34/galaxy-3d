@@ -10,6 +10,31 @@
  */
 
 export const cardEn = {
+  // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'sun.spots.label': 'Sunspots at this date',
+  'sun.spots.reading': 'Reading the record…',
+  'sun.spots.failed': 'The sunspot record cannot be read right now.',
+  'sun.spots.count':
+    'Record of {day}. Groups of spots on the side facing Earth: {count}.',
+  'sun.spots.none': 'Record of {day}: no spot on the side facing Earth.',
+  'sun.spots.noRecord':
+    'Nobody recorded the spots on {day}, or that record is not in Galaxy.',
+  'sun.spots.before': 'The daily records start on {day}.',
+  'sun.spots.future': 'Nobody knows the spots of a day yet to come.',
+  'sun.spots.unnamed': 'an unnumbered group',
+  'sun.spots.largest':
+    'The largest: {name}. The face of the Earth would fit in it {earths} times.',
+  'sun.spots.face': 'See this side',
+  'sun.spots.look': 'Go to the largest',
+  'sun.spots.show': 'Visible light, with the measured spots',
+  'sun.spots.days': 'Days to see',
+  'sun.spots.day.largest': 'the largest ever recorded',
+  'sun.spots.day.quebec': 'the storm that cut the power in Quebec',
+  'sun.spots.day.halloween': 'the Halloween storms',
+  'sun.spots.day.aurora2024': 'the auroras of May 2024',
+  'sun.spots.day.none': 'a Sun without a spot',
+  'sun.spots.note':
+    'Position and area are measured, once a day, from Earth: the far side of the Sun was not seen. Each group is drawn as one round spot, because its shape is not in the record. In visible light the Sun is plain and darker at its edge; its orange tint is a display choice, it is white. Untick to get the artist’s image back.',
   // ── Position à cette date (2026-12-26) : l'écart mesuré, sorti du démarrage avec son bloc ──
   'position.error':
     'Mean measured gap to JPL Horizons: {distance} ({from}–{to})',

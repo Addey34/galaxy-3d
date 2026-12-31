@@ -195,7 +195,7 @@ describe('OrbitalMechanics.syncDatedSurfaceRotations', () => {
       if (config.astroBody && DATED_ROTATION_BODIES.has(config.astroBody))
         listed.push(name);
     });
-    expect(listed.sort()).toEqual(['mars', 'mercury', 'moon', 'venus']);
+    expect(listed.sort()).toEqual(['mars', 'mercury', 'moon', 'sun', 'venus']);
   });
 
   // Point subsolaire d'Horizons (quantité 15), relevé le 2026-12-24. Longitudes EST : Horizons donne Mercure en Ouest.

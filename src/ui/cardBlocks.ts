@@ -33,6 +33,7 @@ import { setupPlacesBlock } from './placesBlock';
 import { setupPositionProvenance } from './positionProvenance';
 import { setupRingBlock } from './ringBlock';
 import { setupShapeOriginBlock } from './shapeOriginBlock';
+import { setupSunSpotsBlock } from './sunSpotsBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
 import { setupSurfaceMeasureBlock } from './surfaceMeasureBlock';
 import { setupTumbleBlock } from './tumbleBlock';
@@ -51,6 +52,7 @@ export function setupCardBlocks(
   setupCitiesBlock(api, bodyInfo);
   setupNotablePlacesBlock(api, bodyInfo);
   setupRingBlock(api, bodyInfo);
+  setupSunSpotsBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft, approachCraft);

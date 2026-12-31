@@ -2,6 +2,33 @@
 import type { CardMessageKey } from './dict-card-en';
 
 export const cardFr: Record<CardMessageKey, string> = {
+  // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'sun.spots.label': 'Les taches à cette date',
+  'sun.spots.reading': 'Lecture du relevé…',
+  'sun.spots.failed':
+    'Le relevé des taches ne peut pas être lu pour le moment.',
+  'sun.spots.count':
+    'Relevé du {day}. Groupes de taches sur la face tournée vers la Terre : {count}.',
+  'sun.spots.none':
+    'Relevé du {day} : aucune tache sur la face tournée vers la Terre.',
+  'sun.spots.noRecord':
+    'Personne n’a relevé les taches le {day}, ou ce relevé n’est pas dans Galaxy.',
+  'sun.spots.before': 'Les relevés quotidiens commencent le {day}.',
+  'sun.spots.future': 'Personne ne connaît les taches d’un jour à venir.',
+  'sun.spots.unnamed': 'un groupe sans numéro',
+  'sun.spots.largest':
+    'Le plus grand : {name}. La face de la Terre y tiendrait {earths} fois.',
+  'sun.spots.face': 'Voir cette face',
+  'sun.spots.look': 'Aller au plus grand',
+  'sun.spots.show': 'Lumière visible, avec les taches mesurées',
+  'sun.spots.days': 'Des jours à voir',
+  'sun.spots.day.largest': 'le plus grand groupe jamais relevé',
+  'sun.spots.day.quebec': 'la tempête qui a coupé le courant au Québec',
+  'sun.spots.day.halloween': 'les tempêtes d’Halloween',
+  'sun.spots.day.aurora2024': 'les aurores de mai 2024',
+  'sun.spots.day.none': 'un Soleil sans tache',
+  'sun.spots.note':
+    'La position et l’aire sont mesurées, une fois par jour, depuis la Terre : la face cachée du Soleil n’a pas été vue. Chaque groupe est dessiné comme une seule tache ronde, car sa forme n’est pas dans le relevé. En lumière visible le Soleil est uni, plus sombre au bord ; sa teinte orangée est un choix d’affichage, il est blanc. Décocher rend l’image du graphiste.',
   // ── Position à cette date (2026-12-26) : l'écart mesuré, sorti du démarrage avec son bloc ──
   'position.error':
     'Écart moyen mesuré à JPL Horizons : {distance} ({from}–{to})',

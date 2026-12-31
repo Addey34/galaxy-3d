@@ -62,7 +62,7 @@ export const SERVICE_ACCESS: Readonly<
   },
   'services.swpc.noaa.gov': {
     access: 'public-tiles',
-    why: 'Dernière prévision publique des aurores de la NOAA (SWPC), sans clé, une lecture toutes les cinq minutes, seulement si la couche est active et la scène proche du présent.',
+    why: 'Dernière prévision publique des aurores de la NOAA (SWPC), sans clé, une lecture toutes les cinq minutes, seulement si la couche est active et la scène proche du présent ; et le relevé des taches solaires des trente derniers jours, lu une fois, sur la fiche du Soleil, si la scène est plus récente que les fichiers livrés.',
   },
   'api.open-meteo.com': {
     access: 'quota-fallback',

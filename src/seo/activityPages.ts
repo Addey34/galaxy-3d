@@ -30,6 +30,8 @@ import {
   editionTileset,
 } from '@/config/activityFacts';
 import { activityEvent, catalogueEventReader } from './activityEvents';
+import { catalogueSpotReader } from './activitySpots';
+import SPOT_SOURCE from '@/registry/providers/noaa-swpc-solar-regions.json';
 import { factSource } from '@/config/factSourceRegistry';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { flattenBodies } from '@/config/catalog';
@@ -235,6 +237,13 @@ const TEXT = {
     'pt-BR':
       '{craft}, trajetória “{solution}”: NASA/JPL Horizons, consultada em {date}.',
   },
+  spotLine: {
+    en: 'Sun, positions of the sunspot groups: {publisher}, {title}, read on {date}.',
+    fr: 'Soleil, positions des groupes de taches : {publisher}, {title}, lu le {date}.',
+    es: 'Sol, posiciones de los grupos de manchas: {publisher}, {title}, consultado el {date}.',
+    'pt-BR':
+      'Sol, posições dos grupos de manchas: {publisher}, {title}, consultado em {date}.',
+  },
   eventNote: {
     en: 'Every figure of the answer key is calculated from the trajectory of the mission and the sourced facts of the body cards, not typed. Sources:',
     fr: 'Chaque valeur du corrigé est calculée d’après la trajectoire de la mission et les faits sourcés des fiches des corps, et non tapée. Sources :',
@@ -427,6 +436,20 @@ function factLines(
       }
       if (detail.retrieved > latest) latest = detail.retrieved;
     }
+    if (value.kind === 'spotDrift' && !seen.has(SPOT_SOURCE.url)) {
+      const { publisher, title, url, accessed } = SPOT_SOURCE;
+      seen.add(url);
+      lines.push(
+        `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(
+          fill(TEXT.spotLine[locale], {
+            publisher,
+            title,
+            date: longDay(accessed, locale),
+          })
+        )}</a>`
+      );
+      if (accessed > latest) latest = accessed;
+    }
     if (value.kind === 'solarEclipse' && !seen.has(ECLIPSE_TABLE_SOURCE.url)) {
       const { publisher, title, url, accessed } = ECLIPSE_TABLE_SOURCE;
       seen.add(url);
@@ -473,13 +496,17 @@ function factLines(
                       { body: value.body, fact: 'rotationPeriod' },
                       { body: value.body, fact: 'orbitPeriodDays' },
                     ]
-                  : value.kind === 'orbitRadius'
-                    ? [{ body: value.body, fact: 'massKg' }]
-                    : value.kind === 'missionEvent' &&
-                        value.body !== undefined &&
-                        value.quantity !== 'speedKmS'
-                      ? [{ body: value.body, fact: 'radiusKm' }]
-                      : [];
+                  : value.kind === 'spotDrift'
+                    ? value.quantity === 'starTurnDays'
+                      ? [{ body: 'earth', fact: 'orbitPeriodDays' }]
+                      : []
+                    : value.kind === 'orbitRadius'
+                      ? [{ body: value.body, fact: 'massKg' }]
+                      : value.kind === 'missionEvent' &&
+                          value.body !== undefined &&
+                          value.quantity !== 'speedKmS'
+                        ? [{ body: value.body, fact: 'radiusKm' }]
+                        : [];
     for (const { body: bodyId, fact } of read) {
       const key = `${bodyId}.${fact}`;
       if (seen.has(key)) continue;
@@ -526,7 +553,8 @@ function activityPage(
     activity,
     catalogueFactReader(config),
     catalogueEditionReader,
-    catalogueEventReader
+    catalogueEventReader,
+    catalogueSpotReader
   );
   const text = (t: DocText | Record<Locale, string>): string =>
     escapeHtml(t[locale]);

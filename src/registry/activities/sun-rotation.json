@@ -1,0 +1,194 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "sun-rotation",
+  "title": {
+    "en": "How fast does the Sun turn?",
+    "fr": "À quelle vitesse tourne le Soleil ?",
+    "es": "¿A qué velocidad gira el Sol?",
+    "pt-BR": "Com que velocidade o Sol gira?"
+  },
+  "summary": {
+    "en": "Pupils follow one real group of sunspots for eight days, as Galileo did, and work out how long the Sun takes to turn.",
+    "fr": "Les élèves suivent un vrai groupe de taches pendant huit jours, comme Galilée, et calculent combien de temps le Soleil met à faire un tour.",
+    "es": "Los alumnos siguen un grupo real de manchas durante ocho días, como Galileo, y calculan cuánto tarda el Sol en dar una vuelta.",
+    "pt-BR": "Os alunos seguem um grupo real de manchas por oito dias, como Galileu, e calculam quanto tempo o Sol leva para dar uma volta."
+  },
+  "tour": "sunspots",
+  "ages": {
+    "from": 12,
+    "to": 18
+  },
+  "durationMinutes": 45,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "See that the Sun turns on itself, from a mark on its surface.",
+      "fr": "Constater que le Soleil tourne sur lui-même, grâce à une marque à sa surface.",
+      "es": "Comprobar que el Sol gira sobre sí mismo, gracias a una marca en su superficie.",
+      "pt-BR": "Constatar que o Sol gira sobre si mesmo, graças a uma marca em sua superfície."
+    },
+    {
+      "en": "Go from an angle covered in eight days to the length of a full turn.",
+      "fr": "Passer d’un angle parcouru en huit jours à la durée d’un tour entier.",
+      "es": "Pasar de un ángulo recorrido en ocho días a la duración de una vuelta entera.",
+      "pt-BR": "Passar de um ângulo percorrido em oito dias à duração de uma volta inteira."
+    },
+    {
+      "en": "Explain why the turn seen from the Earth is longer than the real one.",
+      "fr": "Expliquer pourquoi le tour vu de la Terre est plus long que le vrai.",
+      "es": "Explicar por qué la vuelta vista desde la Tierra es más larga que la real.",
+      "pt-BR": "Explicar por que a volta vista da Terra é mais longa que a real."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "start": {
+      "kind": "spotDrift",
+      "group": 10486,
+      "from": "2003-10-25T00:00:00Z",
+      "to": "2003-11-02T00:00:00Z",
+      "quantity": "startDeg",
+      "decimals": 0
+    },
+    "end": {
+      "kind": "spotDrift",
+      "group": 10486,
+      "from": "2003-10-25T00:00:00Z",
+      "to": "2003-11-02T00:00:00Z",
+      "quantity": "endDeg",
+      "decimals": 0
+    },
+    "moved": {
+      "kind": "spotDrift",
+      "group": 10486,
+      "from": "2003-10-25T00:00:00Z",
+      "to": "2003-11-02T00:00:00Z",
+      "quantity": "movedDeg",
+      "decimals": 0
+    },
+    "turn": {
+      "kind": "spotDrift",
+      "group": 10486,
+      "from": "2003-10-25T00:00:00Z",
+      "to": "2003-11-02T00:00:00Z",
+      "quantity": "turnDays",
+      "decimals": 1
+    },
+    "starTurn": {
+      "kind": "spotDrift",
+      "group": 10486,
+      "from": "2003-10-25T00:00:00Z",
+      "to": "2003-11-02T00:00:00Z",
+      "quantity": "starTurnDays",
+      "decimals": 1
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Eight days of one spot",
+        "fr": "Huit jours d’une tache",
+        "es": "Ocho días de una mancha",
+        "pt-BR": "Oito dias de uma mancha"
+      },
+      "teacher": {
+        "en": "Remind the class first: never look at the Sun without a proper solar filter, with or without a telescope. Then play the tour “The spots of the Sun” with the link below. The positions are those the American weather service noted each day in 2003. A drawing of the Sun as a circle, with the three positions of the group, helps to see that the marks crowd together near the edge although the Sun turns evenly.",
+        "fr": "Rappelez d’abord à la classe qu’on ne regarde jamais le Soleil sans un vrai filtre solaire, avec ou sans instrument. Jouez ensuite la visite « Les taches du Soleil » avec le lien ci-dessous. Les positions sont celles que le service météo américain a notées chaque jour en 2003. Un dessin du Soleil en cercle, avec les trois positions du groupe, aide à voir que les marques se serrent près du bord alors que le Soleil tourne régulièrement.",
+        "es": "Recuerde primero a la clase que nunca se mira al Sol sin un verdadero filtro solar, con o sin instrumento. Reproduzca después la visita «Las manchas del Sol» con el enlace de abajo. Las posiciones son las que el servicio meteorológico estadounidense anotó cada día en 2003. Un dibujo del Sol como un círculo, con las tres posiciones del grupo, ayuda a ver que las marcas se juntan cerca del borde aunque el Sol gira de manera regular.",
+        "pt-BR": "Lembre primeiro à turma que nunca se olha para o Sol sem um verdadeiro filtro solar, com ou sem instrumento. Depois reproduza a visita “As manchas do Sol” com o link abaixo. As posições são as que o serviço meteorológico americano anotou a cada dia em 2003. Um desenho do Sol como um círculo, com as três posições do grupo, ajuda a ver que as marcas se juntam perto da borda embora o Sol gire de maneira regular."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Note the angle of group 10486 on 25 October 2003, before the middle, then on 2 November, after the middle.",
+          "fr": "Notez l’angle du groupe 10486 le 25 octobre 2003, avant le milieu, puis le 2 novembre, après le milieu.",
+          "es": "Anota el ángulo del grupo 10486 el 25 de octubre de 2003, antes del centro, y el 2 de noviembre, después del centro.",
+          "pt-BR": "Anote o ângulo do grupo 10486 em 25 de outubro de 2003, antes do meio, e em 2 de novembro, depois do meio."
+        }
+      ],
+      "questions": [
+        {
+          "id": "angle",
+          "prompt": {
+            "en": "Through what angle did the group travel in these eight days?",
+            "fr": "Quel angle le groupe a-t-il parcouru pendant ces huit jours ?",
+            "es": "¿Qué ángulo recorrió el grupo en esos ocho días?",
+            "pt-BR": "Que ângulo o grupo percorreu nesses oito dias?"
+          },
+          "answer": {
+            "en": "{start}° to reach the middle, then {end}° beyond it: {moved}° in all.",
+            "fr": "{start}° pour atteindre le milieu, puis {end}° au-delà : {moved}° en tout.",
+            "es": "{start}° hasta el centro y luego {end}° más allá: {moved}° en total.",
+            "pt-BR": "{start}° até o meio e depois {end}° além dele: {moved}° no total."
+          },
+          "evidence": [
+            "start",
+            "end",
+            "moved"
+          ]
+        },
+        {
+          "id": "turn",
+          "prompt": {
+            "en": "How many days would it take to go all the way round, 360°?",
+            "fr": "Combien de jours lui faudrait-il pour faire le tour entier, 360° ?",
+            "es": "¿Cuántos días necesitaría para dar la vuelta entera, 360°?",
+            "pt-BR": "Quantos dias levaria para dar a volta inteira, 360°?"
+          },
+          "answer": {
+            "en": "360 divided by {moved}°, times 8 days: about {turn} days. Galileo found about a month.",
+            "fr": "360 divisé par {moved}°, fois 8 jours : environ {turn} jours. Galilée trouvait environ un mois.",
+            "es": "360 dividido entre {moved}°, por 8 días: unos {turn} días. Galileo encontró aproximadamente un mes.",
+            "pt-BR": "360 dividido por {moved}°, vezes 8 dias: cerca de {turn} dias. Galileu encontrou cerca de um mês."
+          },
+          "evidence": [
+            "moved",
+            "turn"
+          ]
+        },
+        {
+          "id": "earth-moves",
+          "level": "high",
+          "prompt": {
+            "en": "In that time the Earth has moved along its orbit, the same way the Sun turns. Is the Sun’s real turn longer or shorter? Work it out.",
+            "fr": "Pendant ce temps, la Terre a avancé sur son orbite, dans le sens où tourne le Soleil. Le vrai tour du Soleil est-il plus long ou plus court ? Calculez-le.",
+            "es": "Durante ese tiempo, la Tierra ha avanzado en su órbita, en el mismo sentido en que gira el Sol. ¿La vuelta real del Sol es más larga o más corta? Calcúlala.",
+            "pt-BR": "Nesse tempo, a Terra avançou em sua órbita, no mesmo sentido em que o Sol gira. A volta real do Sol é mais longa ou mais curta? Calcule."
+          },
+          "answer": {
+            "en": "Shorter: the spot has to catch up with us. In one day the Earth covers 360/365.25 of a degree, which is added to the daily angle of the spot. That gives about {starTurn} days. Compare with the rotation on the Sun’s card, given for almost the same latitude.",
+            "fr": "Plus court : la tache doit nous rattraper. En un jour, la Terre parcourt 360/365,25 de degré, qui s’ajoute à l’angle quotidien de la tache. On trouve environ {starTurn} jours. Comparez avec la rotation de la fiche du Soleil, donnée presque à la même latitude.",
+            "es": "Más corta: la mancha tiene que alcanzarnos. En un día la Tierra recorre 360/365,25 de grado, que se suma al ángulo diario de la mancha. Resultan unos {starTurn} días. Compara con la rotación de la ficha del Sol, dada casi en la misma latitud.",
+            "pt-BR": "Mais curta: a mancha precisa nos alcançar. Em um dia a Terra percorre 360/365,25 de grau, que se soma ao ângulo diário da mancha. O resultado é cerca de {starTurn} dias. Compare com a rotação da ficha do Sol, dada quase na mesma latitude."
+          },
+          "evidence": [
+            "turn",
+            "starTurn"
+          ]
+        }
+      ]
+    }
+  ]
+}

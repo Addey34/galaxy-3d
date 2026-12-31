@@ -2,6 +2,33 @@
 import type { CardMessageKey } from './dict-card-en';
 
 export const cardPtBR: Record<CardMessageKey, string> = {
+  // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'sun.spots.label': 'As manchas nesta data',
+  'sun.spots.reading': 'Lendo o registro…',
+  'sun.spots.failed': 'O registro das manchas não pode ser lido no momento.',
+  'sun.spots.count':
+    'Registro de {day}. Grupos de manchas na face voltada para a Terra: {count}.',
+  'sun.spots.none':
+    'Registro de {day}: nenhuma mancha na face voltada para a Terra.',
+  'sun.spots.noRecord':
+    'Ninguém registrou as manchas em {day}, ou esse registro não está no Galaxy.',
+  'sun.spots.before': 'Os registros diários começam em {day}.',
+  'sun.spots.future':
+    'Ninguém conhece as manchas de um dia que ainda não chegou.',
+  'sun.spots.unnamed': 'um grupo sem número',
+  'sun.spots.largest':
+    'O maior: {name}. A face da Terra caberia nele {earths} vezes.',
+  'sun.spots.face': 'Ver esta face',
+  'sun.spots.look': 'Ir para o maior',
+  'sun.spots.show': 'Luz visível, com as manchas medidas',
+  'sun.spots.days': 'Dias para ver',
+  'sun.spots.day.largest': 'o maior grupo já registrado',
+  'sun.spots.day.quebec': 'a tempestade que cortou a energia em Quebec',
+  'sun.spots.day.halloween': 'as tempestades de Halloween',
+  'sun.spots.day.aurora2024': 'as auroras de maio de 2024',
+  'sun.spots.day.none': 'um Sol sem manchas',
+  'sun.spots.note':
+    'A posição e a área são medidas uma vez por dia, a partir da Terra: a face oculta do Sol não foi vista. Cada grupo é desenhado como uma única mancha redonda, porque sua forma não está no registro. Em luz visível o Sol é liso e mais escuro na borda; seu tom alaranjado é uma escolha de exibição, ele é branco. Desmarcar traz de volta a imagem do artista gráfico.',
   // ── Position à cette date (2026-12-26) : l'écart mesuré, sorti du démarrage avec son bloc ──
   'position.error':
     'Diferença média medida em relação ao JPL Horizons: {distance} ({from}–{to})',

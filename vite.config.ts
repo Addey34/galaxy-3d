@@ -1930,6 +1930,7 @@ export default defineConfig({
               // Le ciel réel (2026-11-03) : le catalogue d'étoiles, réécrit sous le même nom.
               url.pathname.startsWith('/assets/sky/') ||
               url.pathname.startsWith('/assets/tides/') ||
+              url.pathname.startsWith('/assets/sun/') ||
               // Lot 63 : l'index et les manifestes des bâtiments (les tuiles viennent du service
               // de données, une autre origine que ce motif ne voit pas).
               url.pathname.startsWith('/assets/buildings/'),
