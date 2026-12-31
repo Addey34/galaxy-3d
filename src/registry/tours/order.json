@@ -1,6 +1,9 @@
 {
   "order": [
     "eclipse",
+    "eclipse-2027",
+    "planets-2027",
+    "missions-2027",
     "seasons",
     "galileans",
     "kuiper",

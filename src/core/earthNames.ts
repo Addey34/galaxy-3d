@@ -84,7 +84,7 @@ export function earthNamesToLabel(
  * de la source, qui n'a pas de variante brésilienne (Wikidata `pt`).
  */
 export function earthNameIn(
-  entry: EarthName,
+  entry: Pick<EarthName, 'name' | 'names'>,
   locale: 'en' | 'fr' | 'es' | 'pt-BR'
 ): string {
   if (locale === 'en') return entry.name;

@@ -479,6 +479,21 @@ describe('les cinq fiches du lot 25 : ce que le corrigé affirme', () => {
     expect(Math.abs(mean('XMM') / 67_100 - 1)).toBeLessThan(0.01);
   });
 
+  it('éclipse : la largeur des deux disques, et le temps de nuit avec et sans la rotation du sol', () => {
+    const fr = read('eclipse-duration');
+    expect([fr('moonAug'), fr('sunAug')]).toEqual(['0,56', '0,53']);
+    expect([fr('moonFeb'), fr('sunFeb')]).toEqual(['0,49', '0,54']);
+    expect(fr('longest')).toBe('6 min 20 s');
+    expect(fr('still')).toBe('4 min 10 s');
+    expect(fr('cadiz')).toBe('2 min 50 s');
+    // La règle donnée à l'élève (largeur × 57,3 / distance) rend les mêmes nombres.
+    expect(((3475 * 57.3) / 357_375).toFixed(2)).toBe('0.56');
+    expect(((3475 * 57.3) / 402_696).toFixed(2)).toBe('0.49');
+    expect(((1_391_400 * 57.3) / 151.8e6).toFixed(2)).toBe('0.53');
+    expect(2 * readFact('sun', 'radiusKm')!).toBe(1_391_400);
+    expect(Math.round(2 * readFact('moon', 'radiusKm')!)).toBe(3475);
+  });
+
   it('une masse absente fait échouer la fiche, un grand nombre prend ses milliers selon la langue', () => {
     const noMass: FactReader = (body, fact) =>
       body === 'ryugu' && fact === 'massKg' ? undefined : readFact(body, fact);
@@ -496,6 +511,7 @@ describe('les cinq fiches du lot 25 : ce que le corrigé affirme', () => {
       'comet-hits-jupiter',
       'telescope-orbits',
       'ryugu-weak-gravity',
+      'eclipse-duration',
     ]) {
       const { tour, parts } = activity(id);
       const { title } = TOUR_SCRIPTS.find((s) => s.id === tour)!;

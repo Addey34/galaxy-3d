@@ -1,0 +1,154 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "missions-2027",
+  "title": {
+    "en": "2027: where the spacecraft are going",
+    "fr": "2027 : où vont les sondes",
+    "es": "2027: adónde van las sondas",
+    "pt-BR": "2027: para onde vão as sondas"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-10T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "didymos",
+      "from": "hera",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "January 2027, around Didymos and its small moon Dimorphos, 177 million km from the Earth. Hera, the European spacecraft, has been examining them since November. This month it is due to release two craft the size of a shoebox, Milani and Juventas, which will fly closer still.",
+        "fr": "Janvier 2027, autour de Didymos et de sa petite lune Dimorphos, à 177 millions de km de la Terre. Hera, la sonde européenne, les examine depuis novembre. Ce mois-ci, elle doit lâcher deux engins de la taille d’une boîte à chaussures, Milani et Juventas, qui voleront encore plus près.",
+        "es": "Enero de 2027, alrededor de Didymos y de su pequeña luna Dimorphos, a 177 millones de km de la Tierra. Hera, la sonda europea, los examina desde noviembre. Este mes debe soltar dos naves del tamaño de una caja de zapatos, Milani y Juventas, que volarán aún más cerca.",
+        "pt-BR": "Janeiro de 2027, em torno de Didymos e da sua pequena lua Dimorphos, a 177 milhões de km da Terra. A Hera, a sonda europeia, os examina desde novembro. Neste mês ela deve soltar duas naves do tamanho de uma caixa de sapatos, Milani e Juventas, que voarão ainda mais perto."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "osiris-rex",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 4
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "osiris-rex",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "16 March 2027, 03:29 UTC. A spacecraft brushes past us, 10,558 km from the centre of the Earth, about 4,200 km above the ground. It is OSIRIS-APEX, which brought back pieces of the asteroid Bennu in 2023. It borrows the Earth’s gravity to change course: it is on its way to Apophis, which it is due to join in 2029.",
+        "fr": "16 mars 2027, 03:29 UTC. Une sonde nous frôle, à 10 558 km du centre de la Terre, environ 4 200 km au-dessus du sol. C’est OSIRIS-APEX, qui a rapporté des morceaux de l’astéroïde Bennu en 2023. Elle emprunte la gravité de la Terre pour changer de cap : elle va vers Apophis, qu’elle doit rejoindre en 2029.",
+        "es": "16 de marzo de 2027, 03:29 UTC. Una sonda nos roza, a 10 558 km del centro de la Tierra, unos 4 200 km sobre el suelo. Es OSIRIS-APEX, que trajo trozos del asteroide Bennu en 2023. Toma prestada la gravedad de la Tierra para cambiar de rumbo: va hacia Apophis, al que debe unirse en 2029.",
+        "pt-BR": "16 de março de 2027, 03:29 UTC. Uma sonda passa raspando por nós, a 10.558 km do centro da Terra, cerca de 4.200 km acima do solo. É a OSIRIS-APEX, que trouxe pedaços do asteroide Bennu em 2023. Ela pega emprestada a gravidade da Terra para mudar de rumo: vai em direção a Apophis, que deve alcançar em 2029."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-04-06T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "from": "bepicolombo",
+      "distanceRadii": 2.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "6 April 2027. The day planned for the start of BepiColombo’s science at Mercury, after eight years of travel. The European orbiter goes round very low, between about 480 and 1,520 km above the ground. The Japanese one, Mio, went its own way in December: it studies the magnetic field from higher up.",
+        "fr": "6 avril 2027. Le jour prévu pour que BepiColombo commence son travail scientifique autour de Mercure, après huit ans de voyage. L’orbiteur européen tourne très bas, entre 480 et 1 520 km environ au-dessus du sol. Le japonais, Mio, est parti de son côté en décembre : il étudie le champ magnétique de plus haut.",
+        "es": "6 de abril de 2027. El día previsto para que BepiColombo empiece su trabajo científico en Mercurio, tras ocho años de viaje. El orbitador europeo gira muy bajo, entre unos 480 y 1 520 km sobre el suelo. El japonés, Mio, se separó en diciembre: estudia el campo magnético desde más arriba.",
+        "pt-BR": "6 de abril de 2027. O dia previsto para a BepiColombo começar o seu trabalho científico em Mercúrio, depois de oito anos de viagem. O orbitador europeu gira muito baixo, entre cerca de 480 e 1.520 km acima do solo. O japonês, Mio, seguiu o seu caminho em dezembro: estuda o campo magnético de mais alto."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "eurybates"
+    },
+    {
+      "kind": "flyTo",
+      "body": "eurybates",
+      "from": "lucy",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 August 2027, 19:41 UTC. Lucy is due to pass 750 km from Eurybates: no spacecraft has ever seen one of these Trojan asteroids, which share Jupiter’s orbit. Nobody knows its face, so Galaxy draws a smooth shape of the right size. Five weeks later, on 15 September, a second one: Polymele.",
+        "fr": "11 août 2027, 19:41 UTC. Lucy doit passer à 750 km d’Eurybate : aucune sonde n’a encore vu l’un de ces astéroïdes troyens, qui partagent l’orbite de Jupiter. Personne ne connaît son visage, Galaxy dessine donc une forme lisse, à la bonne taille. Cinq semaines plus tard, le 15 septembre, un deuxième : Polymele.",
+        "es": "11 de agosto de 2027, 19:41 UTC. Lucy debe pasar a 750 km de Euríbates: ninguna sonda ha visto aún uno de estos asteroides troyanos, que comparten la órbita de Júpiter. Nadie conoce su cara, así que Galaxy dibuja una forma lisa, del tamaño correcto. Cinco semanas después, el 15 de septiembre, un segundo: Polymele.",
+        "pt-BR": "11 de agosto de 2027, 19:41 UTC. A Lucy deve passar a 750 km de Euríbates: nenhuma sonda viu ainda um desses asteroides troianos, que partilham a órbita de Júpiter. Ninguém conhece o seu rosto, então o Galaxy desenha uma forma lisa, do tamanho certo. Cinco semanas depois, em 15 de setembro, um segundo: Polymele."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-09-05T12:56:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "voyager1"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "5 September 2027. Fifty years to the day since Voyager 1 left the Earth. It is 26.2 billion km away, farther than anything else we have ever launched. A radio message takes 24 h 17 min to reach it, and the answer as long to come back. Its twin, Voyager 2, turned fifty on 20 August.",
+        "fr": "5 septembre 2027. Il y a cinquante ans jour pour jour, Voyager 1 quittait la Terre. Elle est à 26,2 milliards de km, plus loin que tout ce que nous avons jamais lancé. Un message radio met 24 h 17 min à l’atteindre, et la réponse autant à revenir. Sa jumelle, Voyager 2, a eu cinquante ans le 20 août.",
+        "es": "5 de septiembre de 2027. Hace exactamente cincuenta años, la Voyager 1 dejaba la Tierra. Está a 26 200 millones de km, más lejos que todo lo que hemos lanzado. Un mensaje de radio tarda 24 h 17 min en llegar, y la respuesta otro tanto en volver. Su gemela, la Voyager 2, cumplió cincuenta años el 20 de agosto.",
+        "pt-BR": "5 de setembro de 2027. Há exatamente cinquenta anos, a Voyager 1 deixava a Terra. Está a 26,2 bilhões de km, mais longe do que tudo o que já lançamos. Uma mensagem de rádio leva 24 h 17 min para alcançá-la, e a resposta outro tanto para voltar. A sua gêmea, a Voyager 2, fez cinquenta anos em 20 de agosto."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-09-07T00:30:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "escapade-gold",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "7 September 2027. Gold, the first of the two ESCAPADE spacecraft, is due to go into orbit around Mars. Its twin, Blue, follows two days later. Together, these two small NASA craft are to measure at the same moment, in two places, how the wind of the Sun tears away the thin air of Mars.",
+        "fr": "7 septembre 2027. Gold, la première des deux sondes ESCAPADE, doit se mettre en orbite autour de Mars. Sa jumelle, Blue, la suit deux jours plus tard. Ensemble, ces deux petits engins de la NASA doivent mesurer au même moment, en deux endroits, comment le vent du Soleil arrache l’air mince de Mars.",
+        "es": "7 de septiembre de 2027. Gold, la primera de las dos sondas ESCAPADE, debe entrar en órbita alrededor de Marte. Su gemela, Blue, llega dos días después. Juntas, estas dos pequeñas naves de la NASA deben medir al mismo tiempo, en dos lugares, cómo el viento del Sol arranca el aire tenue de Marte.",
+        "pt-BR": "7 de setembro de 2027. A Gold, a primeira das duas sondas ESCAPADE, deve entrar em órbita de Marte. A sua gêmea, Blue, chega dois dias depois. Juntas, essas duas pequenas naves da NASA devem medir ao mesmo tempo, em dois lugares, como o vento do Sol arranca o ar rarefeito de Marte."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the positions come from the trajectories published by JPL Horizons, and those of 2027 are predictions. The programme was read on 31 December 2026 on the pages of ESA and of The Planetary Society. A space mission can be late, or change course: that is why these captions say what is due, not what happened.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les positions viennent des trajectoires publiées par JPL Horizons, et celles de 2027 sont des prédictions. Le programme a été lu le 31 décembre 2026 sur les pages de l’ESA et de la Planetary Society. Une mission spatiale peut prendre du retard ou changer de route : c’est pourquoi ces légendes disent ce qui est prévu, pas ce qui s’est passé.",
+        "es": "Qué midió esta visita y qué representó: las posiciones vienen de las trayectorias publicadas por JPL Horizons, y las de 2027 son predicciones. El programa se leyó el 31 de diciembre de 2026 en las páginas de la ESA y de The Planetary Society. Una misión espacial puede retrasarse o cambiar de ruta: por eso estos textos dicen lo que está previsto, no lo que ocurrió.",
+        "pt-BR": "O que esta visita mediu e o que representou: as posições vêm das trajetórias publicadas pelo JPL Horizons, e as de 2027 são previsões. O programa foi lido em 31 de dezembro de 2026 nas páginas da ESA e da Planetary Society. Uma missão espacial pode atrasar ou mudar de rota: por isso estas legendas dizem o que está previsto, não o que aconteceu."
+      }
+    }
+  ]
+}

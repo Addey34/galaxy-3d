@@ -1,0 +1,134 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "planets-2027",
+  "title": {
+    "en": "Planets to look for in 2027",
+    "fr": "Les planètes à chercher en 2027",
+    "es": "Los planetas que buscar en 2027",
+    "pt-BR": "Os planetas para procurar em 2027"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-03T18:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "earth",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 January 2027. Venus, the brightest of all, before sunrise in the east. It stands 47° from the Sun, as far as it goes in our sky. In a small telescope it is not round but cut in half, like the Moon at first quarter: this is the side we see.",
+        "fr": "3 janvier 2027. Vénus, la plus brillante de toutes, à l’est avant le lever du Soleil. Elle est à 47° du Soleil, le plus loin qu’elle puisse aller dans notre ciel. Dans une petite lunette, elle n’est pas ronde mais coupée en deux, comme la Lune en quartier : voici le côté que nous voyons.",
+        "es": "3 de enero de 2027. Venus, el más brillante de todos, al este antes de que salga el Sol. Está a 47° del Sol, lo más lejos que llega en nuestro cielo. En un telescopio pequeño no es redondo, sino cortado por la mitad, como la Luna en cuarto: este es el lado que vemos.",
+        "pt-BR": "3 de janeiro de 2027. Vênus, o mais brilhante de todos, a leste antes do nascer do Sol. Está a 47° do Sol, o mais longe que chega no nosso céu. Em uma luneta pequena ele não é redondo, mas cortado ao meio, como a Lua em quarto: este é o lado que vemos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-02-11T00:17:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "earth",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 February 2027. The Earth passes between the Sun and Jupiter. The planet rises when the Sun sets and shines all night, 652 million km away. This is its best moment of the year: ordinary binoculars are enough to see its four large moons, lined up beside it.",
+        "fr": "11 février 2027. La Terre passe entre le Soleil et Jupiter. La planète se lève quand le Soleil se couche et brille toute la nuit, à 652 millions de km. C’est son meilleur moment de l’année : de simples jumelles suffisent pour voir ses quatre grandes lunes, alignées à côté d’elle.",
+        "es": "11 de febrero de 2027. La Tierra pasa entre el Sol y Júpiter. El planeta sale cuando se pone el Sol y brilla toda la noche, a 652 millones de km. Es su mejor momento del año: bastan unos prismáticos sencillos para ver sus cuatro grandes lunas, alineadas a su lado.",
+        "pt-BR": "11 de fevereiro de 2027. A Terra passa entre o Sol e Júpiter. O planeta nasce quando o Sol se põe e brilha a noite toda, a 652 milhões de km. É o seu melhor momento do ano: um binóculo comum basta para ver as suas quatro grandes luas, alinhadas ao lado dele."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-02-19T15:44:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "earth",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "19 February 2027, eight days later: it is Mars’s turn. An orange point that shines all night, not far from Jupiter. But this is a distant meeting: 101.4 million km, against 57.6 in July 2018. The orbit of Mars is stretched, and this time we pass it on its far side.",
+        "fr": "19 février 2027, huit jours plus tard : c’est le tour de Mars. Un point orange qui brille toute la nuit, non loin de Jupiter. Mais c’est un rendez-vous lointain : 101,4 millions de km, contre 57,6 en juillet 2018. L’orbite de Mars est allongée, et cette fois nous la croisons de son côté le plus éloigné.",
+        "es": "19 de febrero de 2027, ocho días después: le toca a Marte. Un punto naranja que brilla toda la noche, no lejos de Júpiter. Pero es un encuentro lejano: 101,4 millones de km, frente a 57,6 en julio de 2018. La órbita de Marte es alargada y esta vez lo pasamos por su lado más alejado.",
+        "pt-BR": "19 de fevereiro de 2027, oito dias depois: é a vez de Marte. Um ponto laranja que brilha a noite toda, não longe de Júpiter. Mas é um encontro distante: 101,4 milhões de km, contra 57,6 em julho de 2018. A órbita de Marte é alongada, e desta vez passamos por ele no seu lado mais afastado."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-10-18T00:19:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "saturn",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "18 October 2027. Saturn’s turn, 1,246 million km away. In 2025 its rings were edge-on to us and had almost vanished. They are opening again: we now see them tilted by about 13°, and a small telescope is enough to make them out.",
+        "fr": "18 octobre 2027. Au tour de Saturne, à 1 246 millions de km. En 2025, ses anneaux se présentaient par la tranche et avaient presque disparu. Ils se rouvrent : nous les voyons maintenant inclinés d’environ 13°, et une petite lunette suffit pour les distinguer.",
+        "es": "18 de octubre de 2027. Le toca a Saturno, a 1 246 millones de km. En 2025 sus anillos se veían de canto y casi habían desaparecido. Se están abriendo otra vez: ahora los vemos inclinados unos 13°, y basta un telescopio pequeño para distinguirlos.",
+        "pt-BR": "18 de outubro de 2027. É a vez de Saturno, a 1.246 milhões de km. Em 2025 os seus anéis apareciam de perfil e quase tinham sumido. Estão se abrindo de novo: agora os vemos inclinados cerca de 13°, e uma luneta pequena basta para distingui-los."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-11-25T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "earth",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The night of 24 to 25 November 2027, just after sunset, low in the west: Venus and Mars almost touch, 0.3° apart, less than the width of the full Moon. It is only an effect of perspective. Venus is 218 million km from us, Mars 334 million: they are more than 100 million km from each other.",
+        "fr": "La nuit du 24 au 25 novembre 2027, juste après le coucher du Soleil, bas à l’ouest : Vénus et Mars se touchent presque, à 0,3° l’une de l’autre, moins que la largeur de la pleine Lune. Ce n’est qu’un effet de perspective. Vénus est à 218 millions de km de nous, Mars à 334 : plus de 100 millions de km les séparent.",
+        "es": "La noche del 24 al 25 de noviembre de 2027, justo después de ponerse el Sol, muy bajos al oeste: Venus y Marte casi se tocan, a 0,3° uno del otro, menos que el ancho de la luna llena. Es solo un efecto de perspectiva. Venus está a 218 millones de km de nosotros y Marte a 334: los separan más de 100 millones de km.",
+        "pt-BR": "Na noite de 24 para 25 de novembro de 2027, logo depois do pôr do Sol, baixos no oeste: Vênus e Marte quase se tocam, a 0,3° um do outro, menos que a largura da Lua cheia. É só um efeito de perspectiva. Vênus está a 218 milhões de km de nós e Marte a 334: mais de 100 milhões de km os separam."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the dates, the distances and the angles are calculated from the motions of the planets. Each planet is shown from the direction of the Earth, but far larger than in the sky, where all of them are only points to the naked eye. The hours are in UTC: depending on where you live, the best evening may be the one before or after.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les dates, les distances et les angles sont calculés d’après les mouvements des planètes. Chacune est montrée depuis la direction de la Terre, mais bien plus grande que dans le ciel, où toutes ne sont que des points à l’œil nu. Les heures sont en UTC : selon l’endroit où vous vivez, le meilleur soir peut être la veille ou le lendemain.",
+        "es": "Qué midió esta visita y qué representó: las fechas, las distancias y los ángulos están calculados a partir de los movimientos de los planetas. Cada uno se muestra desde la dirección de la Tierra, pero mucho mayor que en el cielo, donde todos son solo puntos a simple vista. Las horas están en UTC: según donde vivas, la mejor noche puede ser la anterior o la siguiente.",
+        "pt-BR": "O que esta visita mediu e o que representou: as datas, as distâncias e os ângulos são calculados a partir dos movimentos dos planetas. Cada um é mostrado da direção da Terra, mas bem maior do que no céu, onde todos são só pontos a olho nu. As horas estão em UTC: dependendo de onde você mora, a melhor noite pode ser a anterior ou a seguinte."
+      }
+    }
+  ]
+}

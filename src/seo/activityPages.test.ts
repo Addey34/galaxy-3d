@@ -28,6 +28,18 @@ const inputs = {
 describe.each(LOCALES)('pages des activités en %s', (locale) => {
   const pages = activityPages(inputs, locale);
 
+  it('chaque fiche nomme au moins une source et sa date de lecture', () => {
+    for (const page of pages.slice(1)) {
+      expect(page.updated, page.slug).toMatch(/^\d{4}-\d{2}-\d{2}/);
+      const note = page.body.indexOf('class="activity-note"');
+      expect(note, page.slug).toBeGreaterThan(0);
+      expect(
+        page.body.slice(note).split('</p>')[1],
+        `${page.slug} : « Sources : » suivi de rien`
+      ).toMatch(/^<ul[^>]*><li>\S/);
+    }
+  });
+
   it('rend l’index et une page par activité, aux chemins de la langue', () => {
     expect(pages.map((p) => p.slug)).toEqual([
       'activities',

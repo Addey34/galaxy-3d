@@ -29,6 +29,7 @@ import { G_SI } from '@/config/factSources';
 import { escapeSpeedMs } from './labGravityModel';
 import { KM_PER_AU } from './ScaleService';
 import type { MissionEventSelector } from './missionEvents';
+import { apparentWidth, totalitySeconds } from './eclipseStay';
 
 /** Les faits qu'une activité sait lire. */
 export type ActivityFact =
@@ -70,6 +71,8 @@ export type EvaluatedValue =
   /** Un grand nombre, écrit avec ses milliers séparés. */
   | { kind: 'count'; value: number; decimals: number }
   | { kind: 'hours'; value: number }
+  /** Une durée courte, en secondes, écrite « 6 min 20 s ». */
+  | { kind: 'seconds'; value: number }
   | { kind: 'date'; date: Date }
   /** Un mois et une année : la précision d'une mosaïque, qui décrit des mois de passages. */
   | { kind: 'month'; date: Date };
@@ -234,6 +237,32 @@ function spinQuantity(
   }
 }
 
+/** Ce qu'une activité tire d'une éclipse de Soleil datée. */
+function eclipseQuantity(
+  name: string,
+  value: Extract<ActivityValue, { kind: 'solarEclipse' }>
+): EvaluatedValue {
+  const at = new Date(value.at);
+  if (!value.place)
+    return {
+      kind: 'degrees',
+      value: apparentWidth(
+        value.quantity === 'moonWidthDeg' ? 'moon' : 'sun',
+        at
+      ).degrees,
+      decimals: value.decimals,
+    };
+  const seconds = totalitySeconds(
+    at,
+    value.place.latitude,
+    value.place.longitude,
+    value.quantity === 'totality'
+  );
+  if (seconds <= 0)
+    throw new Error(`valeur « ${name} » : ce lieu est hors de l'ombre`);
+  return { kind: 'seconds', value: roundedTo(seconds, value.roundTo) };
+}
+
 /**
  * Toutes les valeurs d'une fiche, évaluées et vérifiées. Lève sur un fait absent, une précision
  * non tenue ou un désaccord.
@@ -296,6 +325,9 @@ export function evaluateActivityValues(
         break;
       case 'spin':
         out[name] = spinQuantity(name, value, needFor(name));
+        break;
+      case 'solarEclipse':
+        out[name] = eclipseQuantity(name, value);
         break;
       case 'orbitRadius': {
         const gm = G_SI * needFor(name)(value.body, 'massKg');
@@ -459,6 +491,10 @@ function formatActivityValue(value: EvaluatedValue, locale: Locale): string {
       // Moins d'une heure : « 43 min », jamais « 0 h 43 min ».
       if (total < 60) return `${total} min`;
       return `${Math.floor(total / 60)} h ${String(total % 60).padStart(2, '0')} min`;
+    }
+    case 'seconds': {
+      const total = Math.round(value.value);
+      return `${Math.floor(total / 60)} min ${String(total % 60).padStart(2, '0')} s`;
     }
     case 'month':
       return formatDateText(
