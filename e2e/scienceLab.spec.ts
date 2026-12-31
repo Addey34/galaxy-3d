@@ -22,7 +22,10 @@ const CHUNK =
 const TRIGGER = '#lab-trigger';
 const PANEL = '#science-lab';
 
-async function boot(page: Page): Promise<{ requests: string[] }> {
+async function boot(
+  page: Page,
+  path = '/earth/'
+): Promise<{ requests: string[] }> {
   await blockExternalNetwork(page);
   const requests: string[] = [];
   page.on('request', (request) => {
@@ -33,7 +36,7 @@ async function boot(page: Page): Promise<{ requests: string[] }> {
     localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
     localStorage.setItem('ssv-locale', 'en');
   });
-  await page.goto('/earth/');
+  await page.goto(path);
   await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
   return { requests };
 }
@@ -79,6 +82,19 @@ test('rien n’est chargé au démarrage, le déclencheur est étiqueté', async
   const trigger = page.locator(TRIGGER);
   await expect(trigger).toHaveAttribute('aria-label', 'Science lab');
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('s’ouvre avec ses mondes et ses résultats même sans fiche ouverte avant', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await boot(page, '/');
+  await openLab(page);
+  const panel = page.locator(PANEL);
+  await expect(panel.locator('.lab-card')).toHaveCount(3);
+  await expect(panel.locator('.lab-card[data-body="moon"]')).toContainText(
+    /\d N/
+  );
 });
 
 test('ouvre la gravité, compare des mondes, laisse la scène intacte et se ferme', async ({

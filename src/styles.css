@@ -4389,15 +4389,39 @@ body.is-capturing #loader {
 .exo-explore[hidden] {
   display: none;
 }
-/* `.settings-button` : les boutons d'action des fiches (système d'une exoplanète, laboratoire, étoile voisine,
-   satellite). La classe n'a pas de règle propre : ce sont des boutons natifs de 23 px de haut. Sur écran tactile,
-   une cible de 24 px au moins (WCAG 2.2, 2.5.8), mesurée le 2026-12-08 (GAL-DEVICE-QUALIFICATION-001). */
-@media (pointer: coarse) {
-  .settings-button {
-    min-height: 24px;
-    box-sizing: border-box;
-    padding-block: 3px;
-  }
+/* `.settings-button` : les boutons d'action des fiches (système d'une exoplanète, ciel profond, étoile voisine, satellite), des couches
+   du ciel et des suites du laboratoire. La classe n'avait aucune règle : c'étaient des boutons gris du navigateur, de 23 px de haut
+   (2026-12-31). Cible de 24 px au moins sur écran tactile (WCAG 2.2, 2.5.8). */
+.settings-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  box-sizing: border-box;
+  padding: 3px var(--sp-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--control-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.settings-button:hover,
+.settings-button:focus-visible {
+  background: var(--control-bg-hover);
+}
+.settings-button:focus-visible {
+  outline: 2px solid rgba(var(--accent), 0.95);
+  outline-offset: 2px;
+}
+.settings-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.settings-button[hidden] {
+  display: none;
 }
 .exo-source {
   margin: var(--sp-3) 0 0;
@@ -4418,6 +4442,18 @@ body.is-capturing #loader {
   min-width: 0;
   box-sizing: border-box;
   width: 100%;
+  min-height: 2.25rem;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--control-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+}
+.exo-search input::placeholder {
+  color: var(--ink-dim);
+  opacity: 1;
 }
 
 /* ─── Inspecteur météo (ui/weatherInspector.ts, chargé au premier clic sur son bouton) ─── */

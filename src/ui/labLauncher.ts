@@ -16,6 +16,8 @@
  * Le laboratoire ne lit la scène que par `om` (date, positions) et ne la commande que par `showBody`, la
  * sélection partagée : il n'écrit ni l'horloge, ni la caméra.
  */
+import { loadCardText } from '@/config/cardText';
+import { getLocale } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import type { LabDeps, LabPanel, LabRequest } from './labPanel';
 import { announceLoadFailure } from './loadFailure';
@@ -31,7 +33,13 @@ export function setupLabOnDemand(deps: LabDeps): LabLauncher {
   let loading = false;
   let imported: Promise<typeof import('./labPanel')> | null = null;
   const fetchModule = (): Promise<typeof import('./labPanel')> =>
-    (imported ??= Promise.all([import('./labPanel'), loadDeferredMessages()])
+    (imported ??= Promise.all([
+      import('./labPanel'),
+      loadDeferredMessages(),
+      // Les faits du catalogue et leurs sources : sans eux, aucun monde n'est « publié » et le laboratoire s'ouvrait vide
+      // quand personne n'avait encore ouvert de fiche (défaut en ligne jusqu'au 2026-12-31).
+      loadCardText(getLocale()),
+    ])
       .then(([module]) => module)
       .catch((error: unknown) => {
         imported = null;

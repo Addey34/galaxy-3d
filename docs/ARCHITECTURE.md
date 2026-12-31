@@ -3040,6 +3040,10 @@ répertoire haché et la grille des tuiles DEMANDÉES.
 
 ### La descente regarde l'horizon : une bascule géométrique, et un quadtree de carreaux (lot 48, pas 5)
 
+**Le précache et ce qui demande le réseau (2026-12-31).** `ONLINE_ONLY_CHUNKS` (`seo/pwaRouting`) sort du précache la météo et les satellites
+en direct, les villes en 3D et les sondes de mise au point : le garde de `built-pwaServiceWorker` avait atteint son plafond d'entrées, et
+ces morceaux ne montrent rien hors ligne. Les visites y restent toutes.
+
 **Le ciel d'un lieu (lot 37, 2026-12-31).** Septième expérience du laboratoire (`ui/labSkyView`), et le bouton « Voir le ciel d'ici » des lieux
 de la fiche. `core/groundSky` ramène tout astre à une hauteur et une direction depuis le sol (parallaxe comprise), et ses tests relisent
 54 positions que JPL Horizons donne pour des lieux de huit mondes (`scripts/ground-sky-witnesses.json`), plus l'heure du lever du Soleil à
