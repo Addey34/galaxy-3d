@@ -35,7 +35,8 @@ const originOf = (path) =>
     : STATIC;
 const ROOT = process.env.DIST_DIR ?? 'dist';
 const DIRS = ['assets/textures', 'assets/models', 'assets/ephemerides'];
-const CONCURRENCY = 12;
+/** Loin de l'origine, chaque requête attend surtout l'aller-retour : 12 à la fois prenaient 110 s sur GitHub (2026-12-31). */
+const CONCURRENCY = 32;
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
