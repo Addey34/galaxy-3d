@@ -787,6 +787,16 @@ Science Data 13, 3869-3884 (<https://doi.org/10.5194/essd-13-3869-2021>). Change
 66 degrees south and north, values rounded to one byte, and a few estuary points with implausible
 solar constituents left out.
 
+**Sunspots** (`public/assets/sun/`). Two United States government records, in the public domain. From
+1874 to 1995: the daily photographic record of the Royal Observatory, Greenwich (until 1976) and then of
+the US Air Force and NOAA, put in one format by NASA, Marshall Space Flight Center
+(<https://solarscience.msfc.nasa.gov/greenwch.shtml>). Since 1996: the daily *Solar Region Summary* of the
+NOAA Space Weather Prediction Center (<https://www.swpc.noaa.gov/products/solar-region-summary>; terms:
+<https://www.weather.gov/disclaimer>). Read on 2026-12-31. Changes made by
+`scripts/generate-sun-spots.mjs`: one file per decade, positions rounded to a tenth of a degree, and the
+time of some days corrected by half a day where the published longitudes require it. Galaxy is not
+affiliated with NASA or NOAA.
+
 **Meteor showers.** The radiants come from the IAU Meteor Data Center, established meteor showers
 (<https://www.ta3.sk/IAUC22DB/MDC2022/index.php>, file `streamestablisheddata2026.txt`, last
 updated by the Data Center on 2026-10-23, read on 2026-11-03; SHA-256 sealed in

@@ -86,5 +86,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
         `relevé du ${file.retrieved}, vieux de ${age} jours : relancer « pnpm smallbodies:generate »`
       ).toBe(false);
     });
+
+    // Le relevé en ligne couvre les trente derniers jours, et ce contrôle passe chaque semaine : au-delà, des jours manqueraient.
+    it('les taches du Soleil ont moins de 21 jours', () => {
+      const { last } = JSON.parse(
+        readFileSync('public/assets/sun/spots.json', 'utf8')
+      ) as { last: string };
+      expect(
+        snapshotAgeDays(last, new Date()),
+        `dernier relevé du ${last} : relancer « pnpm sunspots:generate --refresh »`
+      ).toBeLessThan(21);
+    });
   }
 );

@@ -60,6 +60,12 @@ export type EventReader = (
   selector: MissionEventSelector
 ) => { distanceKm: number; speedKmS: number } | undefined;
 
+/** Lit le relevé d'un groupe de taches du Soleil le plus proche d'une date : son instant et son écart au milieu du disque. */
+export type SpotReader = (
+  group: number,
+  at: Date
+) => { ms: number; fromCentreDeg: number } | undefined;
+
 /** Une unité astronomique à la vitesse de la lumière, en secondes. */
 const LIGHT_SECONDS_PER_AU = KM_PER_AU / 299_792.458;
 
@@ -271,7 +277,8 @@ export function evaluateActivityValues(
   record: ActivityRecord,
   readFact: FactReader,
   readEdition: EditionReader,
-  readEvent: EventReader = () => undefined
+  readEvent: EventReader = () => undefined,
+  readSpot: SpotReader = () => undefined
 ): Record<string, EvaluatedValue> {
   const out: Record<string, EvaluatedValue> = {};
   const span = years(record);
@@ -390,6 +397,36 @@ export function evaluateActivityValues(
             (2 * Math.atan(radiusKm / (distanceAU * KM_PER_AU)) * 180) /
             Math.PI,
           decimals: value.decimals,
+        };
+        break;
+      }
+      case 'spotDrift': {
+        const [first, last] = [value.from, value.to].map((at) =>
+          readSpot(value.group, new Date(at))
+        );
+        if (!first || !last || last.ms <= first.ms)
+          throw new Error(
+            `valeur « ${name} » : le groupe ${value.group} n'est pas relevé à ces dates`
+          );
+        // Au degré entier, la finesse du relevé : l'élève additionne les deux angles qu'il a lus et doit tomber juste.
+        const [start, end] = [first, last].map((s) =>
+          Math.round(s.fromCentreDeg)
+        ) as [number, number];
+        const moved = end - start;
+        const turn = (360 / moved) * ((last.ms - first.ms) / 86_400_000);
+        const year = needFor(name)('earth', 'orbitPeriodDays');
+        const { quantity, decimals } = value;
+        out[name] = {
+          kind: quantity.endsWith('Deg') ? 'degrees' : 'ratio',
+          value: {
+            startDeg: Math.abs(start),
+            endDeg: Math.abs(end),
+            movedDeg: moved,
+            turnDays: turn,
+            // La Terre avance dans le même sens pendant ce temps : le tour devant les étoiles est plus court.
+            starTurnDays: 1 / (1 / turn + 1 / year),
+          }[quantity],
+          decimals,
         };
         break;
       }

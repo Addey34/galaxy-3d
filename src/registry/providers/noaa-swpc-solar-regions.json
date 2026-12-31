@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "noaa-swpc-solar-regions",
+  "role": "event-source",
+  "publisher": "NOAA Space Weather Prediction Center",
+  "title": "Solar Region Summary",
+  "url": "https://www.swpc.noaa.gov/products/solar-region-summary",
+  "kind": "measurement",
+  "host": "services.swpc.noaa.gov",
+  "license": "other",
+  "rights": "public-domain",
+  "licenseUrl": "https://www.weather.gov/disclaimer",
+  "attribution": "NOAA / National Weather Service, Space Weather Prediction Center",
+  "accessed": "2026-12-31",
+  "extent": {
+    "temporal": {
+      "interval": [
+        [
+          "1996-01-02T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "samplingStepSeconds": {
+    "min": 86400,
+    "max": 86400
+  },
+  "use": {
+    "en": "Daily position and area of each group of sunspots, on the Sun’s card. The bulletins since 1996 are delivered with Galaxy; the last thirty days are read from services.swpc.noaa.gov only if the Sun’s card has been opened and the scene is more recent than the delivered files.",
+    "fr": "Position et aire de chaque groupe de taches du Soleil, jour par jour, sur la fiche du Soleil. Les bulletins depuis 1996 sont livrés avec Galaxy ; les trente derniers jours sont lus sur services.swpc.noaa.gov seulement si la fiche du Soleil a été ouverte et que la scène est plus récente que les fichiers livrés.",
+    "es": "Posición y área diarias de cada grupo de manchas solares, en la ficha del Sol. Los boletines desde 1996 se entregan con Galaxy; los últimos treinta días se leen en services.swpc.noaa.gov solo si se ha abierto la ficha del Sol y la escena es más reciente que los archivos entregados.",
+    "pt-BR": "Posição e área diárias de cada grupo de manchas solares, na ficha do Sol. Os boletins desde 1996 são entregues com o Galaxy; os últimos trinta dias são lidos em services.swpc.noaa.gov somente se a ficha do Sol foi aberta e a cena é mais recente do que os arquivos entregues."
+  },
+  "terms": {
+    "en": "Information from the National Weather Service is in the public domain unless noted otherwise; it may not be presented as official once modified, nor used to imply an endorsement by NOAA. Galaxy draws each group as a single round spot and is not affiliated with NOAA. Read at the source on 2026-12-31.",
+    "fr": "Les informations du National Weather Service sont dans le domaine public sauf mention contraire ; elles ne peuvent pas être présentées comme officielles une fois modifiées, ni servir à laisser croire à un soutien de la NOAA. Galaxy dessine chaque groupe comme une seule tache ronde et n’est pas affilié à la NOAA. Conditions lues à la source le 2026-12-31.",
+    "es": "La información del National Weather Service es de dominio público salvo indicación contraria; no puede presentarse como oficial una vez modificada, ni usarse para sugerir un respaldo de la NOAA. Galaxy dibuja cada grupo como una sola mancha redonda y no está afiliado a la NOAA. Condiciones leídas en la fuente el 2026-12-31.",
+    "pt-BR": "As informações do National Weather Service estão em domínio público salvo indicação em contrário; não podem ser apresentadas como oficiais depois de modificadas, nem usadas para sugerir um apoio da NOAA. O Galaxy desenha cada grupo como uma única mancha redonda e não é afiliado à NOAA. Condições lidas na fonte em 2026-12-31."
+  }
+}

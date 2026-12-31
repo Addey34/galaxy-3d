@@ -6,6 +6,7 @@ import {
   catalogueFactReader,
 } from './activityFacts';
 import { catalogueEventReader } from '@/seo/activityEvents';
+import { catalogueSpotReader } from '@/seo/activitySpots';
 import { TOUR_ORDER } from '@/registry/tours';
 import { TOUR_SCRIPTS } from './tourScripts';
 import tourOrder from '@/registry/tours/order.json';
@@ -42,7 +43,8 @@ describe.each(activities.map((a) => [a.id, a] as const))(
       activity,
       readFact,
       catalogueEditionReader,
-      catalogueEventReader
+      catalogueEventReader,
+      catalogueSpotReader
     );
 
     it('chaque fait cité est sourcé dans le catalogue', () => {

@@ -1094,7 +1094,10 @@ describe('cohérence des sources publiées', () => {
     // publiée dans deux langues.
     for (const provider of Object.values(EVENT_PROVIDERS)) {
       expect(connectHosts, provider.id).toContain(provider.host);
-      const service = LIVE_DATA_SERVICES.find((s) => s.host === provider.host);
+      // Un hôte peut servir deux produits : les aurores et les taches du Soleil viennent du même.
+      const service = LIVE_DATA_SERVICES.find(
+        (s) => s.host === provider.host && s.use === provider.use
+      );
       expect(service, provider.id).toBeDefined();
       expect(service!.use).toBe(provider.use);
       expect(service!.terms).toBe(provider.terms);

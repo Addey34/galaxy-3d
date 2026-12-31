@@ -18,6 +18,7 @@
  * Module PUR : données en entrée, pages en sortie.
  */
 import TIDES from '@/config/tideModel.json';
+import SUN_SPOTS from '../../public/assets/sun/spots.json';
 import { TIDE_FROM_MS, TIDE_TO_MS } from '@/core/tides';
 import type { CelestialConfig } from '@/types';
 import { flattenBodies } from '@/config/catalog';
@@ -54,6 +55,7 @@ import {
 import { renderMarkdown } from './markdown';
 import type { PolarCapProvenance } from './polarSection';
 import FLYBY_PLAN from '@/config/flybyEncounters.json';
+import { INTL_LOCALE } from '@/i18n/locales';
 import METEORS from '../../public/assets/sky/meteors.json';
 import { citationSection, type CitationMetadata } from './citation';
 import { blockLabel, cardBlockSourceRows } from './cardBlockSources';
@@ -1970,6 +1972,47 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         es: 'Es la marea astronómica de mar abierto: sin viento, ni presión, ni variación estacional, ni detalle de bahías y puertos, donde la marea real puede ser mucho mayor y llegar a otra hora. No es una tabla de mareas y no debe usarse para navegar.',
         'pt-BR':
           'É a maré astronômica de mar aberto: sem vento, nem pressão, nem variação sazonal, nem detalhe de baías e portos, onde a maré real pode ser muito maior e chegar em outra hora. Não é uma tábua de marés e não deve ser usada para navegar.',
+      })}</p>`
+    )
+  );
+
+  const greenwich = link(
+    'https://solarscience.msfc.nasa.gov/greenwch.shtml',
+    'NASA Marshall Space Flight Center'
+  );
+  const regions = link(
+    'https://www.swpc.noaa.gov/products/solar-region-summary',
+    'NOAA'
+  );
+  const spotCount = (value: number): string =>
+    new Intl.NumberFormat(INTL_LOCALE[locale]).format(value);
+  const spotGroups = spotCount(SUN_SPOTS.groups);
+  const spotDays = spotCount(SUN_SPOTS.days);
+  const spotGaps = spotCount(SUN_SPOTS.daysWithoutRecord);
+  const spotRedated = spotCount(SUN_SPOTS.daysRedated);
+  const umbra = String(Math.round(SUN_SPOTS.umbraShare * 100));
+  const [spotFrom, spotSwitch] = [SUN_SPOTS.first, SUN_SPOTS.firstBulletin].map(
+    (iso) => iso.slice(0, 4)
+  );
+  sections.push(
+    docSection(
+      'sunspots',
+      L({
+        en: 'Sunspots',
+        fr: 'Les taches du Soleil',
+        es: 'Las manchas del Sol',
+        'pt-BR': 'As manchas do Sol',
+      }),
+      `<p>${L({
+        en: `The Sun’s card draws the spots recorded on the day of the scene, since ${spotFrom}: ${spotGroups} positions of groups over ${spotDays} days. Until ${spotSwitch} they come from the daily photographs of the Royal Observatory, Greenwich, then of the US Air Force and NOAA, gathered in one format by the ${greenwich}; since then, from the daily bulletin of the ${regions}. Both are United States government records in the public domain. For ${spotGaps} days nobody recorded the Sun, and the card says so.`,
+        fr: `La fiche du Soleil dessine les taches relevées le jour de la scène, depuis ${spotFrom} : ${spotGroups} positions de groupes sur ${spotDays} jours. Jusqu’en ${spotSwitch}, elles viennent des photographies quotidiennes de l’observatoire royal de Greenwich, puis de l’armée de l’air américaine et de la NOAA, réunies au même format par le ${greenwich} ; depuis, du bulletin quotidien de la ${regions}. Ce sont des relevés publics américains, dans le domaine public. Pour ${spotGaps} jours, personne n’a relevé le Soleil, et la fiche le dit.`,
+        es: `La ficha del Sol dibuja las manchas registradas el día de la escena, desde ${spotFrom}: ${spotGroups} posiciones de grupos en ${spotDays} días. Hasta ${spotSwitch} proceden de las fotografías diarias del Real Observatorio de Greenwich y después de la Fuerza Aérea de Estados Unidos y la NOAA, reunidas en un mismo formato por el ${greenwich}; desde entonces, del boletín diario de la ${regions}. Son registros del gobierno de Estados Unidos, de dominio público. En ${spotGaps} días nadie registró el Sol, y la ficha lo dice.`,
+        'pt-BR': `A ficha do Sol desenha as manchas registradas no dia da cena, desde ${spotFrom}: ${spotGroups} posições de grupos em ${spotDays} dias. Até ${spotSwitch} elas vêm das fotografias diárias do Observatório Real de Greenwich, depois da Força Aérea dos Estados Unidos e da NOAA, reunidas em um mesmo formato pelo ${greenwich}; desde então, do boletim diário da ${regions}. São registros do governo dos Estados Unidos, em domínio público. Em ${spotGaps} dias ninguém registrou o Sol, e a ficha diz isso.`,
+      })}</p><p>${L({
+        en: `The record gives the place and the area of a group, not its shape: Galaxy draws one round spot of the same area, with a dark core taking ${umbra}% of it when the core was not measured, the average share of the groups where it was. For ${spotRedated} days the published time is half a day or a day off, which the longitudes of that same day show; it was put right. Only the side facing the Earth is recorded. The plain disc, darker at the edge, follows the limb darkening of visible light given in Allen’s Astrophysical Quantities; its orange tint is a choice of display, as the Sun is white.`,
+        fr: `Le relevé donne la place et l’aire d’un groupe, pas sa forme : Galaxy dessine une seule tache ronde de même aire, dont le cœur sombre occupe ${umbra} % quand il n’a pas été mesuré, la part moyenne des groupes où il l’a été. Pour ${spotRedated} jours, l’heure publiée est fausse d’une demi-journée ou d’une journée, ce que montrent les longitudes du même jour ; elle a été rétablie. Seule la face tournée vers la Terre est relevée. Le disque uni, plus sombre au bord, suit l’assombrissement de la lumière visible que donne le livre Allen’s Astrophysical Quantities ; sa teinte orangée est un choix d’affichage, car le Soleil est blanc.`,
+        es: `El registro da el lugar y el área de un grupo, no su forma: Galaxy dibuja una sola mancha redonda de la misma área, con un núcleo oscuro que ocupa el ${umbra} % cuando no se midió, la parte media de los grupos en que sí se midió. En ${spotRedated} días la hora publicada está equivocada en medio día o un día, como muestran las longitudes del mismo día; se ha corregido. Solo se registra la cara vuelta hacia la Tierra. El disco uniforme, más oscuro en el borde, sigue el oscurecimiento de la luz visible que da el libro Allen’s Astrophysical Quantities; su tono anaranjado es una elección de presentación, pues el Sol es blanco.`,
+        'pt-BR': `O registro dá o lugar e a área de um grupo, não a sua forma: o Galaxy desenha uma única mancha redonda de mesma área, com um núcleo escuro que ocupa ${umbra}% quando não foi medido, a parte média dos grupos em que foi. Em ${spotRedated} dias a hora publicada está errada em meio dia ou um dia, como mostram as longitudes do mesmo dia; ela foi corrigida. Só a face voltada para a Terra é registrada. O disco uniforme, mais escuro na borda, segue o escurecimento da luz visível dado no livro Allen’s Astrophysical Quantities; seu tom alaranjado é uma escolha de exibição, pois o Sol é branco.`,
       })}</p>`
     )
   );

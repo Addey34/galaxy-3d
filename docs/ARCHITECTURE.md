@@ -11340,6 +11340,23 @@ Total des sept : 16,37 Mo vers 5,08 Mo. ExoMars : 51,8 vers 36,4 Mo alloués dan
 
 Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc déterministe (`scripts/qualify-craft-glb-harness.mjs`), pas dans l'application ; GPU réel seulement (ni rendu logiciel, ni mobile, ni navigateur sans WebP) ; réseau calculé et non rejoué ; mémoire GL du pilote, pas VRAM.
 
+## Le Soleil du jour : ses taches depuis 1874 (lot 29, 2026-12-31)
+
+**Ce que voit l'utilisateur.** La fiche du Soleil porte un bloc « Les taches à cette date » : combien de groupes, le plus grand comparé à la Terre, « Voir cette face », « Aller au plus grand », cinq jours célèbres. Le globe passe en lumière visible (disque uni au bord assombri) avec les taches à leur place et à leur taille ; une case rend l'image du graphiste. Une visite (`sunspots`) et une activité de classe (`sun-rotation`) s'en servent.
+
+**Les données** (`scripts/generate-sun-spots.mjs`, `public/assets/sun/`, un fichier par décennie). NASA/MSFC jusqu'en 1995 (Greenwich, puis US Air Force et NOAA), bulletins quotidiens de la NOAA ensuite, domaine public. L'application lit la décennie de la scène à la première ouverture de la fiche du Soleil, jamais avant ; `services.swpc.noaa.gov` seulement pour un jour plus récent que les fichiers (la source ne donne que trente jours : `pnpm smallbodies:age` rougit à vingt et un).
+
+**Trois pièges, mesurés.**
+- **L'heure publiée est fausse pour près de deux mille jours**, surtout 1992 à 1995. Longitude moins distance au méridien donne la longitude du centre du disque, donc l'instant réel : le générateur rétablit l'heure à la demi-journée, et la garde seulement si le jour ne tombe pas sur le suivant.
+- **Un jour sans tache n'est pas un jour sans relevé** : liste vide, ou `null`. La fiche dit lequel.
+- **La position du jour J de la NOAA vaut à la fin de J** (« Valid at J/2400Z ») : la lire à midi décale toutes les taches de 6,6°.
+
+**L'orientation.** `Body.Sun` est entré dans `DATED_ROTATION_BODIES` : son axe et sa phase viennent de la date. `core/sunFace.ts` dit la longitude du centre du disque (exemple de Meeus retrouvé à 0,05°), et `sunSpots.test.ts` vérifie que les 260 000 positions tombent sur la face tournée vers la Terre ; décalées de 15°, elles n'y tombent plus.
+
+**Ce qui est dessiné et ce qui ne l'est pas** (`components/celestial/SunSpots.ts`). La forme d'un groupe n'est pas dans le relevé : une tache ronde de même aire, cœur mesuré ou part moyenne. La face cachée reste vide, et la note de la fiche le dit. Le halo naît du disque visible (`markGlowSource`), sinon l'image couverte transparaît dans la lueur.
+
+**La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
+
 ## Vingt-quatre modèles d'engins de plus (2026-12-31)
 
 **Ce que voit l'utilisateur.** Vingt-huit engins de plus (Pioneer 10 et 11, Ulysses, Deep Impact, LRO, Mars Reconnaissance Orbiter, Kepler, TESS, Roman, SDO, MMS-1...) montrent leur modèle 3D dans la scène et dans l'inspection ; dix visites guidées s'en approchent. La liste est `registry/craft/models.json`, leur provenance `registry/craft/files.json`.

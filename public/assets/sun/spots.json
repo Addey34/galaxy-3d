@@ -1,0 +1,95 @@
+{
+  "epoch": "1874-01-01T00:00:00.000Z",
+  "first": "1874-05-01T12:00:00.000Z",
+  "last": "2026-12-31T00:00:00.000Z",
+  "firstBulletin": "1996-01-02T00:00:00.000Z",
+  "days": 55761,
+  "daysWithoutRecord": 176,
+  "spotlessDays": 8415,
+  "groups": 260151,
+  "daysRedated": 1950,
+  "umbraShare": 0.1662,
+  "umbraShareGroups": 95112,
+  "files": [
+    {
+      "decade": 1870,
+      "bytes": 27640,
+      "sha256": "72bd6d66d4a113a9cc5d4b0606d4d9413f8c2b43b41a150f24ddf36e0648ac02"
+    },
+    {
+      "decade": 1880,
+      "bytes": 130232,
+      "sha256": "a7d89a0142c6ebd555a143fb9c9413904dcc924843e3435e65165d7a44c6b69f"
+    },
+    {
+      "decade": 1890,
+      "bytes": 172156,
+      "sha256": "304085bffde6de5042ab89391adab63372bf5164c9b25b12c88df598f6ada924"
+    },
+    {
+      "decade": 1900,
+      "bytes": 136866,
+      "sha256": "7366c580cb85396b717afa21c4eb2b14748cce50391804bbb712ef7751914c77"
+    },
+    {
+      "decade": 1910,
+      "bytes": 167036,
+      "sha256": "47513a91162d119d6c512e63a16d0572280d7edff389a8f647d3d68a5dbd8175"
+    },
+    {
+      "decade": 1920,
+      "bytes": 172302,
+      "sha256": "9bbff57365e9626cb726c8ac871f094cbb835452f2ff6dab815d2accfe35c55b"
+    },
+    {
+      "decade": 1930,
+      "bytes": 193936,
+      "sha256": "a4022f87ca300f0cbe6c29c44d69d0addfdd675cb9298a418c4a68a2be11391a"
+    },
+    {
+      "decade": 1940,
+      "bytes": 236962,
+      "sha256": "8c0cb7e222ff07ca621b7de10c82f925c5d7170bb36829b71acf430c14b118e1"
+    },
+    {
+      "decade": 1950,
+      "bytes": 273336,
+      "sha256": "2424275df8aa5b732caa239b3589e399ac2f1d261c3b9a7f6a94a7c1cee68929"
+    },
+    {
+      "decade": 1960,
+      "bytes": 205622,
+      "sha256": "d8f0fcfd2b8e90e7f98398e3f60809698c2b08b67605319cc815a94c287ff067"
+    },
+    {
+      "decade": 1970,
+      "bytes": 236596,
+      "sha256": "7d2c8c6cb13477b6acd94f73dc790c9684b89118d2ff15329b351934621ce9d4"
+    },
+    {
+      "decade": 1980,
+      "bytes": 273452,
+      "sha256": "d3f29979d79ea29c0e43a0d562deb2476f384cc732136609d7d9015cae33f004"
+    },
+    {
+      "decade": 1990,
+      "bytes": 237110,
+      "sha256": "f326dcc9672f1d698006890d71d111c6f23ffd627c72226cfdd55362aa60bc80"
+    },
+    {
+      "decade": 2000,
+      "bytes": 183572,
+      "sha256": "a427e2e589ba74df28a7337cb17b608438e271a7ccc9d2bb0e7c598c2614e448"
+    },
+    {
+      "decade": 2010,
+      "bytes": 142006,
+      "sha256": "c1672495ede29d112f07c5afa2952c2791ac5fcd4dff92c000b5902e7ecc2dfb"
+    },
+    {
+      "decade": 2020,
+      "bytes": 147316,
+      "sha256": "177c2e47a799c9fed254c80d89fe81deb070075fc9e4d79a3b49dfe2c16f9749"
+    }
+  ]
+}

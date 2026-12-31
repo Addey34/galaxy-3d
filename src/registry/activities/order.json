@@ -16,6 +16,7 @@
     "comet-hits-jupiter",
     "telescope-orbits",
     "ryugu-weak-gravity",
-    "eclipse-duration"
+    "eclipse-duration",
+    "sun-rotation"
   ]
 }

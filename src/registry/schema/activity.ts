@@ -80,6 +80,15 @@ const ECLIPSE_QUANTITIES = [
   'totalityStill',
 ] as const;
 
+/** Ce qu'une activité sait tirer du trajet d'un groupe de taches sur le Soleil. */
+const SPOT_QUANTITIES = [
+  'startDeg',
+  'endDeg',
+  'movedDeg',
+  'turnDays',
+  'starTurnDays',
+] as const;
+
 const value = z.discriminatedUnion('kind', [
   z
     .object({
@@ -238,6 +247,20 @@ const value = z.discriminatedUnion('kind', [
   z
     .object({
       kind: z.enum(['apsisGapPercent', 'apsisFluxGainPercent']),
+      decimals,
+    })
+    .strict(),
+  /**
+   * Un groupe de taches suivi d'un jour à l'autre, lu dans les relevés livrés (`public/assets/sun/`) : son écart au milieu du disque au
+   * premier ou au dernier jour, l'angle parcouru, et la durée d'un tour qui s'en déduit, vue de la Terre puis devant les étoiles.
+   */
+  z
+    .object({
+      kind: z.literal('spotDrift'),
+      group: z.number().int().positive(),
+      from: z.iso.datetime(),
+      to: z.iso.datetime(),
+      quantity: z.enum(SPOT_QUANTITIES),
       decimals,
     })
     .strict(),

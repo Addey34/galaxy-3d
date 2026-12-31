@@ -702,9 +702,14 @@ export class OrbitalMechanics {
    */
   syncAxesFromEphemeris(date: Date): void {
     forEachBody(this.config, ({ name, config: cfg }) => {
-      if (!hasOrbit(cfg)) return;
-      const body = this.bodies[name];
       const rotationBody = cfg.rotationBody ?? cfg.astroBody;
+      // Le Soleil n'a pas d'orbite mais il a un axe daté : ses taches sont relevées dans ce repère (`core/sunSpots.ts`).
+      if (
+        !hasOrbit(cfg) &&
+        !(rotationBody && DATED_ROTATION_BODIES.has(rotationBody))
+      )
+        return;
+      const body = this.bodies[name];
       if (!body) return;
       // Un corps que astronomy-engine ne connaît pas, mais dont l'UAI publie le pôle (les lunes, Cérès, Vesta) : son
       // pôle à LUI, pas celui de sa planète, et le pôle NORD, celui du haut de sa carte. Sa phase vient de la date
@@ -797,7 +802,7 @@ export class OrbitalMechanics {
   }
 
   /**
-   * Pose la rotation propre des corps de `DATED_ROTATION_BODIES` (Lune, Mars, Mercure, Vénus) et de
+   * Pose la rotation propre des corps de `DATED_ROTATION_BODIES` (Soleil, Lune, Mars, Mercure, Vénus) et de
    * `PUBLISHED_ROTATIONS` (les lunes, Pluton, Cérès, Vesta) depuis la DATE :
    * le méridien origine du modèle IAU (pôle, angle de méridien W, libration comprise) est amené
    * sur sa vraie direction. Même principe que la Terre, autre grandeur de référence : la phase

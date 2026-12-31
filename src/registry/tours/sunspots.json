@@ -1,0 +1,167 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "sunspots",
+  "title": {
+    "en": "The spots of the Sun",
+    "fr": "Les taches du Soleil",
+    "es": "Las manchas del Sol",
+    "pt-BR": "As manchas do Sol"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1947-04-08T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "8 April 1947. The Sun as the eye would see it from the Earth, through a safe filter: a plain disc, darker towards the edge. The dark patch is the largest group of spots since daily records began in 1874. The face of the Earth would fit in it about 150 times. A spot is a cooler place, where a strong magnetic field keeps the heat from rising. Cooler, so darker.",
+        "fr": "8 avril 1947. Le Soleil tel que l’œil le verrait depuis la Terre, à travers un filtre sûr : un disque uni, plus sombre vers le bord. La marque sombre est le plus grand groupe de taches depuis le début des relevés quotidiens, en 1874. La face de la Terre y tiendrait environ 150 fois. Une tache est un endroit moins chaud, où un fort champ magnétique empêche la chaleur de monter. Moins chaud, donc plus sombre.",
+        "es": "8 de abril de 1947. El Sol tal como lo vería el ojo desde la Tierra, con un filtro seguro: un disco uniforme, más oscuro hacia el borde. La marca oscura es el mayor grupo de manchas desde que empezaron los registros diarios, en 1874. La cara de la Tierra cabría en él unas 150 veces. Una mancha es un lugar menos caliente, donde un fuerte campo magnético impide que suba el calor. Menos caliente, y por eso más oscuro.",
+        "pt-BR": "8 de abril de 1947. O Sol como o olho o veria da Terra, com um filtro seguro: um disco uniforme, mais escuro perto da borda. A marca escura é o maior grupo de manchas desde o início dos registros diários, em 1874. A face da Terra caberia nele cerca de 150 vezes. Uma mancha é um lugar menos quente, onde um forte campo magnético impede o calor de subir. Menos quente, por isso mais escuro."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1989-03-13T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "13 March 1989. The great group near the top would hold the face of the Earth 75 times. Three days earlier, a violent flare went off there and the Sun threw matter towards us. This morning the storm shakes the Earth’s magnetic field, and Quebec’s whole power grid goes down in less than two minutes.",
+        "fr": "13 mars 1989. Le grand groupe, vers le haut, contiendrait 75 fois la face de la Terre. Trois jours plus tôt, une violente éruption y a eu lieu et le Soleil a projeté de la matière vers nous. Ce matin, la tempête secoue le champ magnétique terrestre, et tout le réseau électrique du Québec tombe en moins de deux minutes.",
+        "es": "13 de marzo de 1989. En el gran grupo, hacia arriba, cabría 75 veces la cara de la Tierra. Tres días antes hubo allí una violenta erupción y el Sol lanzó materia hacia nosotros. Esta mañana, la tormenta sacude el campo magnético terrestre y toda la red eléctrica de Quebec cae en menos de dos minutos.",
+        "pt-BR": "13 de março de 1989. No grande grupo, mais acima, caberia 75 vezes a face da Terra. Três dias antes, houve ali uma violenta erupção e o Sol lançou matéria em nossa direção. Nesta manhã, a tempestade sacode o campo magnético da Terra, e toda a rede elétrica do Quebec cai em menos de dois minutos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2003-10-25T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 October 2003. Look near the left edge: a group numbered 10486 has just come round the Sun. It is 58° before the middle of the disc. Keep an eye on it: we are about to follow it for eight days.",
+        "fr": "25 octobre 2003. Regardez près du bord gauche : un groupe, le numéro 10486, vient d’apparaître au tournant du Soleil. Il est 58° avant le milieu du disque. Gardez-le à l’œil : nous allons le suivre huit jours.",
+        "es": "25 de octubre de 2003. Mire cerca del borde izquierdo: un grupo, el número 10486, acaba de asomar por el borde del Sol. Está 58° antes del centro del disco. No lo pierda de vista: vamos a seguirlo ocho días.",
+        "pt-BR": "25 de outubro de 2003. Olhe perto da borda esquerda: um grupo, o número 10486, acaba de surgir na borda do Sol. Está 58° antes do meio do disco. Fique de olho nele: vamos segui-lo por oito dias."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2003-10-30T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "30 October 2003. Five days later the group has passed the middle, just as another large one rides beside it. It has grown: 62 times the face of the Earth. These are the Halloween storms. The last one leaves homes without power in Sweden.",
+        "fr": "30 octobre 2003. Cinq jours plus tard, le groupe a passé le milieu, et un autre grand groupe l’accompagne. Il a grossi : 62 fois la face de la Terre. Ce sont les tempêtes d’Halloween. La dernière prive d’électricité une partie de la Suède.",
+        "es": "30 de octubre de 2003. Cinco días después, el grupo ha pasado el centro y otro grupo grande lo acompaña. Ha crecido: 62 veces la cara de la Tierra. Son las tormentas de Halloween. La última deja sin electricidad a una parte de Suecia.",
+        "pt-BR": "30 de outubro de 2003. Cinco dias depois, o grupo passou do meio, e outro grande grupo o acompanha. Ele cresceu: 62 vezes a face da Terra. São as tempestades de Halloween. A última deixa parte da Suécia sem eletricidade."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2003-11-02T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "2 November 2003. The group is heading for the right edge, 49° past the middle. It has hardly moved on the Sun: the Sun itself has turned, and carried it along. Galileo understood this in 1612, by drawing the spots day after day.",
+        "fr": "2 novembre 2003. Le groupe file vers le bord droit, 49° après le milieu. Il a à peine bougé sur le Soleil : c’est le Soleil qui a tourné, et qui l’a emporté. Galilée l’a compris en 1612, en dessinant les taches jour après jour.",
+        "es": "2 de noviembre de 2003. El grupo va hacia el borde derecho, 49° después del centro. Apenas se ha movido sobre el Sol: es el Sol el que ha girado y se lo ha llevado. Galileo lo entendió en 1612, dibujando las manchas día tras día.",
+        "pt-BR": "2 de novembro de 2003. O grupo segue para a borda direita, 49° depois do meio. Ele quase não se moveu sobre o Sol: foi o Sol que girou e o levou junto. Galileu entendeu isso em 1612, desenhando as manchas dia após dia."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2009-08-15T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 August 2009. Nothing. The Sun rests: its spots come and go over about eleven years, and that year they were missing on 261 days.",
+        "fr": "15 août 2009. Rien. Le Soleil se repose : ses taches vont et viennent sur environ onze ans, et cette année-là, elles ont manqué pendant 261 jours.",
+        "es": "15 de agosto de 2009. Nada. El Sol descansa: sus manchas van y vienen en unos once años, y ese año faltaron durante 261 días.",
+        "pt-BR": "15 de agosto de 2009. Nada. O Sol descansa: suas manchas vão e vêm em cerca de onze anos, e naquele ano faltaram em 261 dias."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2024-05-10T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 May 2024. They are back. The large group on the right, 26 times the face of the Earth, throws several clouds at us that arrive almost together. That night brings the strongest class of magnetic storm, the first since 2003, and auroras far from the poles. The Sun’s card shows the spots of any day, today’s included.",
+        "fr": "10 mai 2024. Elles sont revenues. Le grand groupe de droite, 26 fois la face de la Terre, nous envoie plusieurs nuages qui arrivent presque ensemble. Cette nuit-là apporte la classe la plus forte de tempête magnétique, la première depuis 2003, et des aurores loin des pôles. La fiche du Soleil montre les taches de n’importe quel jour, aujourd’hui compris.",
+        "es": "10 de mayo de 2024. Han vuelto. El gran grupo de la derecha, 26 veces la cara de la Tierra, nos lanza varias nubes que llegan casi juntas. Esa noche trae la clase más fuerte de tormenta magnética, la primera desde 2003, y auroras lejos de los polos. La ficha del Sol muestra las manchas de cualquier día, incluido hoy.",
+        "pt-BR": "10 de maio de 2024. Elas voltaram. O grande grupo à direita, 26 vezes a face da Terra, nos lança várias nuvens que chegam quase juntas. Aquela noite traz a classe mais forte de tempestade magnética, a primeira desde 2003, e auroras longe dos polos. A ficha do Sol mostra as manchas de qualquer dia, hoje inclusive."
+      }
+    }
+  ]
+}
