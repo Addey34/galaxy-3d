@@ -22,21 +22,11 @@ jobs:
     runs-on: ubuntu-24.04
     # Ce gate conditionne le deploiement : un blocage ne doit jamais l'immobiliser des heures.
     #
-    # ENVELOPPE MESUREE, 15 -> 25 MIN (GAL-CI-ROBUST-001, 2026-11-23). Sur les 60 derniers runs de ce
-    # job (`gh run view --json jobs`, durees des etapes) : 51 verts de 9,2 a 14,2 min, mediane 10,9
-    # (install 0, verify 2,1, build 0,8, pages 7,2) ; et CINQ coupes a 15,3 min par cette limite, dont
-    # un run de `main` (donc un deploiement perdu), toujours dans l'etape des pages generees, a
-    # 148 tests sur 151, sans un seul echec. Ces cinq-la sont sur les runners lents : `pnpm verify`
-    # y prend 3,0 a 3,3 min au lieu de 2,1 (x1,5), donc les pages 10,5 min au lieu de 7,2 et un total
-    # extrapole de 16 a 17 min. A 15 min la marge sur le runner ordinaire n'etait que de 38 %, et
-    # nulle sur le lent. La suite des pages a grandi de 2,4 min (lot 41) a 7 min (`built-*`, 151
-    # scenarios) et ne se recupere pas en la parallelisant : 827 s de tests sont deja sur deux workers
-    # (trois n'y gagnent que 5 %, voir `playwright.pages.config.ts`) et un job de plus ne ferait que
-    # deplacer le deploiement dans un troisieme job avec un artefact a transporter. 25 min = 1,5 fois
-    # le pire extrapole ; ce qui reste borne un blocage est le `timeout-minutes` PROPRE de l'etape des
-    # pages (15 min, au-dela du pire mesure x2) et celui de l'etape de verification de la production
-    # (4 min). `src/config/verifyGate.test.ts` garde l'ordre et la nature bloquante des etapes.
-    timeout-minutes: 25
+    # ENVELOPPE, 25 -> 20 MIN (lot 33, 2026-12-31). Les pages generees sont sorties dans le job `pages`, qui tourne EN MEME
+    # TEMPS. Mesure des etapes sur un runner lent (runs 53001520028 et 52996696188, 21,8 et 20,2 min sur 25) : verify 5,3,
+    # build 2,5, pages 10,4 a 11,6, le reste 2 ; il reste donc ici 10 min au pire, et 20 en fait le double.
+    # `src/config/verifyGate.test.ts` garde l'ordre et la nature bloquante des etapes.
+    timeout-minutes: 20
     outputs:
       tree: ${{ steps.provenance.outputs.tree }}
     steps:
@@ -91,36 +81,6 @@ jobs:
       # Blocking on purpose: an unbounded bundle is exactly the kind of growth nobody notices.
       - name: Verify the startup budget per family
         run: node scripts/check-startup-budget.mjs
-
-      # LES PAGES GENEREES, CHARGEES DANS UN NAVIGATEUR (ligne 39.1, lot 41).
-      #
-      # `/methodology`, `/sources` et les pages de corps ne naissent qu'au BUILD, et le serveur
-      # de developpement que joue le job e2e ne les sert pas : `e2e/bodyLanding.spec.ts` teste
-      # l'application ouverte sur un CHEMIN, jamais la page elle-meme. Personne ne les avait
-      # donc jamais ouvertes en CI, et la section que le lot 39 a ajoutee a `/methodology` a du
-      # etre verifiee A LA MAIN.
-      #
-      # ELLES TOURNENT ICI, ET PAS DANS LE JOB e2e, POUR UNE RAISON DE COUT MESUREE : le job
-      # e2e est shard sur SEIZE machines qui ne construisent pas, donc il faudrait seize
-      # `pnpm build`. Ce job-ci construit deja. (Lot 41 : 11 scenarios, 2,4 min du job. Mesure du
-      # 2026-11-23 : 151 scenarios, 6 a 7,5 min sur un runner ordinaire, jusqu'a 10,6 sur un lent ;
-      # c'est pourquoi l'enveloppe du job est de 25 min et l'etape porte son propre garde-fou.)
-      #
-      # Bloquant, parce qu'une page publiee illisible est un defaut visible par un visiteur.
-      # SANS `--with-deps` depuis le 2026-10-22. Mesure sur les journaux : le navigateur se
-      # telecharge en 8 s, et c'est l'`apt` de `--with-deps` qui traine sur le miroir tiers
-      # azure.archive.ubuntu.com ("Fetched 25.9 MB in 8min 39s (50.0 kB/s)" sur le shard 1 de
-      # `main`, run 39843244000), de 0 a 2 min le plus souvent et de 8 a 12 min par
-      # intermittence : trois jobs coupes ce jour-la, aux tests sains. Hypothese a confirmer par
-      # les runs : l'image ubuntu-24.04 porte deja les bibliotheques ; si une manquait, Chromium
-      # refuserait de demarrer, ce qui se voit tout de suite (voir la PR qui a fait ce retrait).
-      - run: pnpm exec playwright install chromium
-      - name: Check the generated pages in a browser
-        # Garde-fou PROPRE de l'etape : 7,2 min en mediane, 10,6 au pire mesure sur un runner lent.
-        # Un blocage (le navigateur qui ne rend plus la main) est coupe ici, et l'etape reste
-        # BLOQUANTE : un echec ou une coupure arrete le job avant toute etape de deploiement.
-        timeout-minutes: 15
-        run: pnpm test:pages
 
       # Informational measurement of the actual deploy payload after firebase.json exclusions,
       # so unexpected growth remains visible in deployment logs.
@@ -179,6 +139,73 @@ jobs:
           retention-days: 1
           compression-level: 1
 
+
+  # LES PAGES GENEREES, SUR LEUR PROPRE MACHINE (lot 33, 2026-12-31). Elles prenaient la moitie du job `verify`, 11 min sur un
+  # runner lent, et le poussaient a 22 min sur 25. Ce job reconstruit le site (2,5 min au pire) au lieu d'attendre celui de
+  # `verify` : les deux avancent ensemble. Ce que l'on teste ici est pourtant bien ce que l'on publie, et c'est PROUVE : la
+  # construction est deterministe, chacun des deux jobs calcule l'empreinte de TOUT son dossier `dist-pages`, et `release-gate`
+  # refuse la publication si elles different. Pire total mesure par etape : 15,5 min.
+  pages:
+    name: Generated pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    outputs:
+      tree: ${{ steps.provenance.outputs.tree }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, resolved 2026-09-19
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0, resolved 2026-10-23
+        with:
+          version: 10.34.5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0, resolved 2026-10-23
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Memes variables que le build de `verify` : une seule de differente, et les empreintes different.
+      - run: pnpm build
+        env:
+          VITE_ASSET_ORIGIN: https://galaxy-data.adrianguichard.dev
+          VITE_STATIC_ORIGIN: https://galaxy-static.galaxy-3d.workers.dev
+
+      # LES PAGES GENEREES, CHARGEES DANS UN NAVIGATEUR (ligne 39.1, lot 41).
+      #
+      # `/methodology`, `/sources` et les pages de corps ne naissent qu'au BUILD, et le serveur
+      # de developpement que joue le job e2e ne les sert pas : `e2e/bodyLanding.spec.ts` teste
+      # l'application ouverte sur un CHEMIN, jamais la page elle-meme. Personne ne les avait
+      # donc jamais ouvertes en CI, et la section que le lot 39 a ajoutee a `/methodology` a du
+      # etre verifiee A LA MAIN.
+      #
+      # ELLES NE TOURNENT PAS DANS LE JOB e2e, POUR UNE RAISON DE COUT MESUREE : il est shard sur des
+      # machines qui ne construisent pas, il faudrait un `pnpm build` par machine.
+      #
+      # Bloquant, parce qu'une page publiee illisible est un defaut visible par un visiteur.
+      # SANS `--with-deps` depuis le 2026-10-22. Mesure sur les journaux : le navigateur se
+      # telecharge en 8 s, et c'est l'`apt` de `--with-deps` qui traine sur le miroir tiers
+      # azure.archive.ubuntu.com ("Fetched 25.9 MB in 8min 39s (50.0 kB/s)" sur le shard 1 de
+      # `main`, run 39843244000), de 0 a 2 min le plus souvent et de 8 a 12 min par
+      # intermittence : trois jobs coupes ce jour-la, aux tests sains. Hypothese a confirmer par
+      # les runs : l'image ubuntu-24.04 porte deja les bibliotheques ; si une manquait, Chromium
+      # refuserait de demarrer, ce qui se voit tout de suite (voir la PR qui a fait ce retrait).
+      - run: pnpm exec playwright install chromium
+      - name: Check the generated pages in a browser
+        # Garde-fou PROPRE de l'etape : 7,2 min en mediane, 10,6 au pire mesure sur un runner lent.
+        # Un blocage (le navigateur qui ne rend plus la main) est coupe ici, et l'etape reste
+        # BLOQUANTE : un echec ou une coupure arrete le job avant toute etape de deploiement.
+        timeout-minutes: 15
+        run: pnpm test:pages
+
+      - name: Prepare the same Cloudflare Pages output
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        env:
+          VITE_ASSET_ORIGIN: https://galaxy-data.adrianguichard.dev
+          VITE_STATIC_ORIGIN: https://galaxy-static.galaxy-3d.workers.dev
+        run: node scripts/prepare-pages.mjs
+      - name: Fingerprint what was tested
+        id: provenance
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        run: node scripts/verify-build-provenance.mjs write --dir dist-pages --sha "$GITHUB_SHA" --out build-provenance.json --github-output
 
   secret-scan:
     name: Secret scan
@@ -377,7 +404,7 @@ jobs:
     # quinze autres entre 12,9 et 20,5 min ; les durees reelles de ce run, ramenees au 7763, font
     # 22,0 min par shard a seize, donc 24,4 sur ce processeur, et 20,7 a dix-sept (23,0). Le plan
     # nominal (`e2e/durations.json`, maxima conserves) passait a 23,9 min pour un seuil de 24.
-    # Jobs simultanes : 17 e2e + verify + secret scan = 19, sous la limite de 20 : un 18e shard
+    # Jobs simultanes : 17 e2e + verify + pages + secret scan = 20, la limite, depuis le lot 33 (2026-12-31 ; 19 avant) : un 18e shard
     # n'aurait plus de place. Seuils et garde-fous inchanges.
     #
     # Et la lecon de procedure, deja payee au lot 19 : ajouter des tests REDISTRIBUE les shards,
@@ -486,14 +513,14 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # LA DECISION DE PUBLICATION (GAL-RELEASE-RELIABILITY-001, axe D). Elle attend le build ET les seize shards (un
+  # LA DECISION DE PUBLICATION (GAL-RELEASE-RELIABILITY-001, axe D). Elle attend le build, les pages ET les shards (un
   # seul `needs`, donc aucune publication tant qu'un shard court), tourne MEME si l'un d'eux a echoue (`always()`),
   # et lit les resumes que chaque shard depose lui-meme : jamais `ci:health` ni « Main CI Watch », qui observent un
   # run termine et feraient attendre la decision la fin d'un run qui attend la decision (cycle). Regles et seuils :
   # `scripts/lib/release-gate.mjs`, testees dans `src/config/releaseGate.test.ts`.
   release-gate:
     name: Release gate
-    needs: [verify, secret-scan, rehearsal, e2e-full]
+    needs: [verify, pages, secret-scan, rehearsal, e2e-full]
     if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -516,7 +543,7 @@ jobs:
           run-id: ${{ needs.rehearsal.outputs.run || github.run_id }}
           github-token: ${{ github.token }}
       - name: Decide whether this exact commit may be published
-        run: node scripts/check-release-gate.mjs --dir summaries --total 17 --sha "$GITHUB_SHA" --verify "${{ needs.verify.result }}" --secrets "${{ needs.secret-scan.result }}" --e2e "${{ needs.e2e-full.result }}" --proof-run "${{ needs.rehearsal.outputs.run }}" --proof-sha "${{ needs.rehearsal.outputs.sha }}"
+        run: node scripts/check-release-gate.mjs --dir summaries --total 17 --sha "$GITHUB_SHA" --verify "${{ needs.verify.result }}" --pages "${{ needs.pages.result }}" --tree "${{ needs.verify.outputs.tree }}" --pages-tree "${{ needs.pages.outputs.tree }}" --secrets "${{ needs.secret-scan.result }}" --e2e "${{ needs.e2e-full.result }}" --proof-run "${{ needs.rehearsal.outputs.run }}" --proof-sha "${{ needs.rehearsal.outputs.sha }}"
 
   # LA PUBLICATION : le dossier EXACT qualifie par `verify`, apres `release-gate`, et rien d'autre. Permissions
   # minimales (lecture du contenu) ; le secret Cloudflare n'existe que dans l'etape de deploiement, et seulement

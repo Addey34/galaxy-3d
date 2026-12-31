@@ -245,7 +245,7 @@ const LAYERS = [
 
 /**
  * Une seule scène par configuration : le démarrage WebGL d'un runner en rendu logiciel coûte
- * 30 à 60 s, et `pnpm test:pages` tourne dans le job `verify` (garde-fou de 15 minutes). Les
+ * 30 à 60 s, et `pnpm test:pages` tourne dans le job `pages` (garde-fou de 15 minutes). Les
  * satellites d'abord, puis les trois couches de noms, sur la Terre à la date de la fixture.
  * Délais larges (démarrage 90 s, attentes 60 s) : sur ce runner l'image met plusieurs centaines de
  * millisecondes, et un marqueur ne se peint qu'à l'image suivante.

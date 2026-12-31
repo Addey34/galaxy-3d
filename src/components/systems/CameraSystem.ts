@@ -49,6 +49,8 @@ export interface CameraTarget {
   group: THREE.Group;
   cameraDistance?: CameraDistance;
   getFrameRadius?(mode: 'educ' | 'explo'): number;
+  /** Rayon AFFICHÉ en ce moment : il glisse d'une échelle à l'autre pendant un changement de mode. */
+  renderedRadius?(): number;
   /**
    * Aucune place dans la scène à cette date (Cassini aujourd'hui, ouverte par son adresse) : son groupe est resté au centre du repère. On le
    * regarde alors depuis la distance de la vue d'ensemble ; à celle d'un marqueur, la caméra se posait DANS le Soleil et l'écran devenait
@@ -145,6 +147,17 @@ export class CameraSystem {
   private _primaryCache: {
     of: string;
     primary: CameraTarget | undefined;
+  } | null = null;
+  /** Le changement de mode en cours, vu du monde suivi (`_holdFraming`). */
+  private _framing: {
+    of: string;
+    /** Rayon affiché au départ, à l'image précédente et à l'arrivée. */
+    from: number;
+    last: number;
+    to: number;
+    /** Distance en rayons du monde, au départ et à l'arrivée. */
+    ratioFrom: number;
+    ratioTo: number;
   } | null = null;
   private isAnimating = false;
   /** Actions différées jusqu'à la fin du vol en cours (cf. `whenSettled`). */
@@ -673,6 +686,7 @@ export class CameraSystem {
       this.currentTarget.group.getWorldPosition(this.targetWorldPosition);
       this.controls.target.copy(this.targetWorldPosition);
       this._coOffset.set(offsetX, offsetY, offsetZ);
+      const held = this._holdFraming(this._coOffset);
       this._followAskedView(this._coOffset);
       this._coRotate(this._coOffset);
       this._stayOutOfPrimary(this._coOffset);
@@ -681,6 +695,13 @@ export class CameraSystem {
       // Le dégagement dépend de la DIRECTION (ellipsoïde, sol mesuré sous la visée) : on le
       // repose à chaque image, sinon un pan vers l'équateur ferait passer la caméra sous le sol.
       this.refreshApproachBounds();
+      if (held) {
+        // Les bornes valent pour la taille FINALE : en cours de route elles repousseraient la caméra d'un coup.
+        const distance = this._coOffset.length();
+        const { controls } = this;
+        controls.minDistance = Math.min(controls.minDistance, distance);
+        controls.maxDistance = Math.max(controls.maxDistance, distance);
+      }
     }
 
     // Un autre corps, ou la vue globale, ne garde pas la visée à la verticale d'un lieu qu'il n'a pas.
@@ -693,6 +714,67 @@ export class CameraSystem {
     this._updateClipPlanes();
     this.controls.update();
     this._tiltTowardsHorizon();
+  }
+
+  /**
+   * PENDANT UN CHANGEMENT DE MODE, LE MONDE SUIVI GARDE SA TAILLE À L'ÉCRAN (lot 33, 2026-12-31) : la distance se tient en rayons
+   * affichés, plus en unités de scène. Un monde grossit jusqu'à mille fois en passant d'Explo à Éduc, et la caméra restée sur
+   * place se retrouvait collée à son sol (vu en ligne sur Jupiter, Mars et le Soleil). Le facteur s'applique d'une image à
+   * l'autre : un zoom fait pendant le glissement est gardé. Rend `true` tant que le glissement dure.
+   */
+  private _holdFraming(offset: THREE.Vector3): boolean {
+    const framing = this._framing;
+    if (!framing) return false;
+    const now =
+      framing.of === this.currentTarget?.name
+        ? this._target(framing.of)?.renderedRadius?.()
+        : undefined;
+    if (!now) {
+      this._framing = null;
+      return false;
+    }
+    const at = (radius: number): number => {
+      const share = THREE.MathUtils.clamp(
+        (radius - framing.from) / (framing.to - framing.from),
+        0,
+        1
+      );
+      return (
+        radius *
+        framing.ratioFrom *
+        (framing.ratioTo / framing.ratioFrom) ** share
+      );
+    };
+    offset.multiplyScalar(at(now) / at(framing.last));
+    framing.last = now;
+    if (Math.abs(now / framing.to - 1) > 1e-6) return true;
+    this._framing = null;
+    return false;
+  }
+
+  /** Prépare `_holdFraming` : lu AVANT que les bornes du nouveau mode ne déplacent la caméra. */
+  private _startFraming(mode: 'educ' | 'explo'): void {
+    this._framing = null;
+    const of = this.currentTarget?.name;
+    const target = of ? this._target(of) : undefined;
+    const from = target?.renderedRadius?.();
+    const to = target?.getFrameRadius?.(mode);
+    if (!of || !from || !to || Math.abs(from / to - 1) < 1e-6) return;
+    const ratio = this.camera.position.distanceTo(this.controls.target) / from;
+    if (!(ratio > 0)) return;
+    // Un vol interrompu est encore loin : il s'achève au cadrage d'arrivée du nouveau mode.
+    const arrival = Math.max(
+      this.getDefaultDistance(of) / to,
+      this.minDistanceMultiplier
+    );
+    this._framing = {
+      of,
+      from,
+      last: from,
+      to,
+      ratioFrom: ratio,
+      ratioTo: this.isAnimating ? Math.min(ratio, arrival) : ratio,
+    };
   }
 
   /**
@@ -1126,18 +1208,19 @@ export class CameraSystem {
   }
 
   /**
-   * Prépare la caméra pour le morph de mode sans modifier son cadrage.
-   *
-   * Le morph concerne uniquement les positions et tailles de la scène. La position, la cible
-   * OrbitControls et le FOV restent donc stables ; si un corps était sélectionné, sa sélection
-   * reste affichée mais son suivi automatique est suspendu jusqu'à une nouvelle sélection.
+   * Prépare la caméra pour le morph de mode. Sans monde choisi, la vue ne bouge pas : seules les
+   * positions et les tailles glissent. Avec un monde choisi, la caméra continue de le suivre et garde
+   * sa distance en RAYONS (`_holdFraming`), donc sa taille à l'écran.
    */
   transitionScaleMode(mode: 'educ' | 'explo'): void {
+    this._scaleMode = mode;
+    this._startFraming(mode);
     this._applyScaleModeBounds(mode);
     this.tweenGroup.removeAll();
     this.controls.enabled = true;
     this.trackingPaused = false;
-    this.controls.update();
+    // Les bornes globales du mode repousseraient la caméra avant que le monde ait changé de taille.
+    if (!this._framing) this.controls.update();
     this._settle();
   }
 

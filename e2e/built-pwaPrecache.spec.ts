@@ -13,7 +13,7 @@ import { NAVIGATE_FALLBACK_DENYLIST } from '../src/seo/pwaRouting';
  *   - le manifeste de précache lu dans `dist/sw.js`, tel que Workbox l'a produit ;
  *   - la liste de refus du repli SPA lue dans le même `dist/sw.js`, tel que le navigateur l'exécute.
  * Une famille de pages nouvelle, à n'importe quelle profondeur, fait donc échouer ceci au lieu de
- * passer inaperçue. Tourne dans `test:pages` (le job `verify` construit déjà).
+ * passer inaperçue. Tourne dans `test:pages` (le job `pages` construit le site).
  */
 const DIST = join(import.meta.dirname, '..', 'dist');
 const LANGS = ['', 'fr/', 'es/', 'pt-br/'] as const;

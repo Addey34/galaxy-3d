@@ -14,6 +14,9 @@ import { describe, expect, it } from 'vitest';
  * GAL-RELEASE-RELIABILITY-001 (axe D) : le déploiement n'est plus dans ce job. Il vit dans le job `publish`, derrière
  * `release-gate` (build ET seize shards). Ce job garde sa place de PORTE : tout ce qu'il contrôle est joué avant
  * l'étape qui prépare et dépose le dossier à publier, et il ne touche jamais à Cloudflare.
+ *
+ * Lot 33 (2026-12-31) : les pages générées ont leur propre job, `pages`, joué EN MÊME TEMPS (elles poussaient celui-ci à 22 min
+ * sur 25). Il reconstruit le site, et la porte exige que son dossier soit, octet pour octet, celui de `verify`.
  */
 const CI_YML = readFileSync(
   resolve(import.meta.dirname, '../../.github/workflows/ci.yml'),
@@ -21,17 +24,18 @@ const CI_YML = readFileSync(
 );
 
 const start = CI_YML.indexOf('\n  verify:');
-const end = CI_YML.indexOf('\n  secret-scan:');
+const end = CI_YML.indexOf('\n  # LES PAGES GENEREES, SUR LEUR PROPRE MACHINE');
 const VERIFY = CI_YML.slice(start, end);
+const PAGES = CI_YML.slice(end, CI_YML.indexOf('\n  secret-scan:'));
 
 /** Position d'une étape (par son nom ou sa commande) dans le job, ou -1. */
 const at = (needle: string): number => VERIFY.indexOf(needle);
 
 /** Le bloc d'une étape : de son marqueur jusqu'au marqueur d'étape suivant. */
-function stepBlock(needle: string): string {
-  const from = at(needle);
+function stepBlock(needle: string, job = VERIFY): string {
+  const from = job.indexOf(needle);
   expect(from, `étape introuvable : ${needle}`).toBeGreaterThan(0);
-  const rest = VERIFY.slice(from + needle.length);
+  const rest = job.slice(from + needle.length);
   const next = rest.search(/\n {6}- (name|run|uses):/);
   return next < 0 ? rest : rest.slice(0, next);
 }
@@ -68,29 +72,47 @@ describe('le job Verify and build, porte du déploiement', () => {
     expect(VERIFY).toContain('name: Verify and build');
   });
 
-  it('son enveloppe tient le pire runner lent mesuré, et l’étape des pages a la sienne, plus courte', () => {
-    const job = Number(/\n {4}timeout-minutes:\s*(\d+)/.exec(VERIFY)![1]);
-    const pages = Number(
+  it('chaque enveloppe tient le pire runner lent mesuré, et l’étape des pages a la sienne, plus courte', () => {
+    const minutes = (job: string): number =>
+      Number(/\n {4}timeout-minutes:\s*(\d+)/.exec(job)![1]);
+    const step = Number(
       /timeout-minutes:\s*(\d+)/.exec(
-        stepBlock('- name: Check the generated pages in a browser')
+        stepBlock('- name: Check the generated pages in a browser', PAGES)
       )![1]
     );
-    // Pire total extrapolé sur un runner lent : 16 à 17 min (pages 10,6 min mesurées, coupées à 15,3).
-    expect(job).toBeGreaterThanOrEqual(22);
+    // Pires totaux par étapes, runs 53001520028 et 52996696188 : 10 min pour `verify`, 15,5 pour `pages`.
+    expect(minutes(VERIFY)).toBeGreaterThanOrEqual(15);
+    expect(minutes(PAGES)).toBeGreaterThanOrEqual(20);
     // Une coupure ne doit pas pouvoir immobiliser la porte pendant des heures.
-    expect(job).toBeLessThanOrEqual(30);
-    // L'étape garde son propre garde-fou, au-dessus du pire mesuré (10,6 min) et sous l'enveloppe du job.
-    expect(pages).toBeGreaterThanOrEqual(12);
-    expect(pages).toBeLessThan(job);
+    expect(minutes(VERIFY)).toBeLessThanOrEqual(25);
+    expect(minutes(PAGES)).toBeLessThanOrEqual(25);
+    // L'étape garde son propre garde-fou, au-dessus du pire mesuré (11,6 min) et sous l'enveloppe du job.
+    expect(step).toBeGreaterThanOrEqual(13);
+    expect(step).toBeLessThan(minutes(PAGES));
   });
 
-  it('les pages générées, le budget et l’empreinte sont joués AVANT toute préparation du dossier à publier', () => {
+  it('teste le même site que celui que `verify` dépose : même construction, même empreinte', () => {
+    const build = stepBlock('- run: pnpm build');
+    expect(stepBlock('- run: pnpm build', PAGES).trim()).toContain(
+      /env:\n[^#]*/.exec(build)![0].trim()
+    );
+    const fingerprint = 'verify-build-provenance.mjs write --dir dist-pages';
+    expect(VERIFY).toContain(fingerprint);
+    expect(PAGES).toContain(fingerprint);
+    // Elles avancent ensemble : l'une n'attend pas l'autre.
+    expect(PAGES).not.toMatch(/\n {4}needs:/);
+    // L'empreinte vient APRÈS les tests : un dossier qui aurait échoué n'en a pas.
+    expect(PAGES.indexOf(fingerprint)).toBeGreaterThan(
+      PAGES.indexOf('run: pnpm test:pages')
+    );
+  });
+
+  it('le budget et l’empreinte sont joués AVANT toute préparation du dossier à publier', () => {
     const order = [
       '- run: pnpm verify',
       '- run: pnpm build',
       '- name: Verify generated documents are unchanged',
       '- name: Verify the startup budget per family',
-      '- name: Check the generated pages in a browser',
     ].map(at);
     for (const position of order) expect(position).toBeGreaterThan(0);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -102,9 +124,9 @@ describe('le job Verify and build, porte du déploiement', () => {
   });
 
   it('aucune de ces étapes ne peut échouer sans arrêter le job', () => {
-    expect(VERIFY).not.toContain('continue-on-error');
+    expect(VERIFY + PAGES).not.toContain('continue-on-error');
     expect(
-      stepBlock('- name: Check the generated pages in a browser')
+      stepBlock('- name: Check the generated pages in a browser', PAGES)
     ).toContain('run: pnpm test:pages');
   });
 
@@ -122,7 +144,7 @@ describe('le job Verify and build, porte du déploiement', () => {
       expect(block, step).not.toContain('workflow_dispatch');
     }
     // Aucune étape de `verify` ne touche à Cloudflare ni au jeton.
-    expect(VERIFY.replace(/^\s*#.*$/gm, '')).not.toMatch(
+    expect((VERIFY + PAGES).replace(/^\s*#.*$/gm, '')).not.toMatch(
       /wrangler|CLOUDFLARE_API_TOKEN/
     );
     // Le jeton n'existe qu'à l'étape de déploiement du job `publish`.
