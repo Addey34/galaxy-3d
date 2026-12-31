@@ -66,6 +66,24 @@ const timeoutMs = (() => {
 
 // ───────────────────────────── les marqueurs ─────────────────────────────
 
+/** Chaque page d'instruments, et un mot qu'elle doit porter. Le registre SPASE compte pour une seule fiche. */
+export function payloadPages() {
+  const { spacecraft } = JSON.parse(
+    readFileSync(join(ROOT, 'scripts/craft-payload-targets.json'), 'utf8')
+  );
+  const pages = new Map([
+    [
+      'https://raw.githubusercontent.com/hpde/SMWG/master/Instrument/ACE/CRIS.xml',
+      'Cosmic Ray Isotope Spectrometer',
+    ],
+  ]);
+  // Sans sigle, le nom moins sa première lettre : la fiche la met en capitale, pas toujours la page.
+  for (const { url, instruments } of Object.values(spacecraft))
+    if (url)
+      pages.set(url, instruments[0].short ?? instruments[0].name.slice(1));
+  return [...pages].map(([url, word]) => ({ url, word }));
+}
+
 /**
  * Ce qu'une réponse doit contenir pour que la source soit dite vivante.
  *
@@ -74,6 +92,15 @@ const timeoutMs = (() => {
  * préfixe qui correspond gagne.
  */
 const MARKERS = [
+  /**
+   * Les pages d'agence dont viennent les instruments (lot 32), DÉRIVÉES de leurs cibles : le marqueur est le
+   * premier instrument déclaré, celui que `pnpm payloads:generate` y cherche.
+   */
+  ...payloadPages().map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: "page d'instruments",
+  })),
   {
     prefix: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/',
     // Lu au lot 25 : c'est LA marque qui distingue une fiche servie d'une page « Errors and
@@ -560,6 +587,8 @@ export function derivedSources() {
   );
   if (typeof instruments.provider?.api === 'string')
     urls.add(instruments.provider.api);
+
+  for (const { url } of payloadPages()) urls.add(url);
 
   /**
    * Les sources de la découverte (lot 44), DÉRIVÉES de l'index : chaque affirmation cite l'adresse

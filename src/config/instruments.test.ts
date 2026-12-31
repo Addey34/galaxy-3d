@@ -255,7 +255,7 @@ describe('archive des sondes livrée', () => {
         ...archiveOf(id).investigations,
         ...archiveOf(id).instruments,
       ])
-        seen.add(item.lid.split(':').slice(0, 3).join(':'));
+        seen.add(item.lid!.split(':').slice(0, 3).join(':'));
     expect([...seen].sort()).toEqual([...index.provider.federates].sort());
   });
 

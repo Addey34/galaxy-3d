@@ -1629,6 +1629,11 @@ button {
 /* L'identifiant logique PDS EST la citation de la source. Il peut etre long : il doit donc pouvoir
    se couper, sinon il deborde la fiche a 390 px — exactement le defaut que la garde du lot 41 a
    trouve sur un DOI de huit caracteres de trop. */
+.bi-instruments-source {
+  color: inherit;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
 .bi-instruments-lid {
   display: block;
   color: var(--ink-faint);

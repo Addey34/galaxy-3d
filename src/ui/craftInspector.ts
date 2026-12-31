@@ -345,6 +345,7 @@ export async function setupCraftInspector(
 
     // ---- les textes, relus à chaque changement de langue
     let instrumentNames: string[] = [];
+    let instrumentPublisher: string | undefined;
     const render = (): void => {
       const name = localized(model.name);
       title.textContent = t('craft.title', { name });
@@ -369,7 +370,9 @@ export async function setupCraftInspector(
         parts.append(li);
       }
       instrumentsTitle.textContent = t('craft.instruments');
-      instrumentsNote.textContent = t('craft.instrumentsNote');
+      instrumentsNote.textContent = instrumentPublisher
+        ? t('craft.instrumentsNoteFrom', { publisher: instrumentPublisher })
+        : t('craft.instrumentsNote');
       instruments.replaceChildren(
         ...instrumentNames.map((n) => {
           const li = el('li');
@@ -472,7 +475,7 @@ export async function setupCraftInspector(
         getAnnouncer().announce(t('craft.failed'));
       });
 
-    // Les instruments DÉCLARÉS par l'archive PDS, quand la sonde en a une (jamais déduits du modèle).
+    // Les instruments DÉCLARÉS par l'archive PDS ou par son agence, quand la sonde en a une (jamais déduits du modèle).
     const target = model.targets[0];
     if (target && !isCraftSatelliteTarget(target))
       void import('@/config/instruments')
@@ -480,6 +483,7 @@ export async function setupCraftInspector(
           const archive = await m.loadSpacecraftArchive(target);
           if (!archive || archive === 'absent' || opened !== session) return;
           instrumentNames = archive.instruments.map((i) => i.name);
+          instrumentPublisher = archive.source?.publisher;
           instrumentsTitle.hidden = instrumentNames.length === 0;
           instrumentsNote.hidden = instrumentNames.length === 0;
           render();

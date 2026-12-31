@@ -13,8 +13,8 @@
  * `/voyager1/assets/instruments/…` et rendrait 404. Le lot 37 l'a payé dans un vrai navigateur, la
  * couche restant vide sans un mot, et le lot 40 a remis la même garde.
  */
-import type { SpacecraftArchive } from '@/core/instruments';
-import { sortInstruments } from '@/core/instruments';
+import type { CraftPayload, SpacecraftArchive } from '@/core/instruments';
+import { payloadArchive, sortInstruments } from '@/core/instruments';
 import { sortMissions } from '@/core/missions';
 import Logger from '@/utils/Logger';
 
@@ -86,7 +86,9 @@ const failed = new Set<string>();
  * L'archive d'une sonde. Trois réponses, et la distinction compte :
  *
  *   - une ARCHIVE : le registre déclare ce que porte cette sonde ;
- *   - `'absent'` : le registre n'en déclare RIEN, et c'est une mesure. La fiche le dit, au lieu de
+ *   - la LISTE DE SON AGENCE (`source` présent) : le PDS ne connaît pas l'engin, sa page officielle ou
+ *     le registre SPASE nomme ses instruments (`craftPayloadIndex.json`, lot 32) ;
+ *   - `'absent'` : ni l'un ni l'autre ; le registre n'en déclare RIEN, et c'est une mesure. La fiche le dit, au lieu de
  *     masquer un bloc, parce qu'un visiteur qui ouvre Parker Solar Probe après Cassini verrait
  *     sinon un bloc disparaître sans savoir pourquoi ;
  *   - `null` : soit l'index n'a pas répondu, soit **ce n'est pas une sonde**. La fiche s'ouvre
@@ -101,7 +103,20 @@ export async function loadSpacecraftArchive(
   if (failed.has(spacecraft)) return null;
   const loaded = await loadInstrumentIndex();
   if (!loaded) return null;
-  if (spacecraft in loaded.absent) return 'absent';
+  if (spacecraft in loaded.absent)
+    try {
+      const payloads = (await import('./craftPayloadIndex.json'))
+        .default as Record<string, CraftPayload>;
+      const payload = payloads[spacecraft];
+      if (!payload) return 'absent';
+      const archive = payloadArchive(payload);
+      archives.set(spacecraft, archive);
+      return archive;
+    } catch (error: unknown) {
+      // Passager : la prochaine ouverture redemande.
+      Logger.warn(`[Instruments] listes d'agence : ${String(error)}`);
+      return null;
+    }
   if (!(spacecraft in loaded.spacecraft)) return null;
   try {
     const res = await fetch(`/assets/instruments/${spacecraft}.json`);

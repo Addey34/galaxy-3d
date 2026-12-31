@@ -6386,6 +6386,18 @@ la note ordinaire promettait « ce que cette sonde embarque » et « l'identifia
 est la citation » sous un bloc qui venait de dire que l'archive ne déclare rien. La phrase elle-même
 ne NOMME ni ne GENRE rien, « cette mission » serait faux pour le JWST, qui est un observatoire.
 
+**SUPERSEDED EN PARTIE le 2026-12-31 (lot 32) : un engin que le PDS n'archive pas montre la liste de son
+AGENCE.** Le PDS ne tient que les sciences planétaires : un observatoire, une sonde du Soleil ou une
+mission indienne n'y seront jamais. `scripts/craft-payload-targets.json` déclare pour chacun sa page
+officielle et les noms qu'elle emploie, ou, pour l'héliophysique, la fiche de chaque instrument au
+registre SPASE ; `pnpm payloads:generate` ouvre la page et ÉCHOUE si un nom ou un sigle ne s'y trouve
+pas, puis écrit `src/config/craftPayloadIndex.json` avec le jour de lecture de chaque page. La façade
+en fait une archive ordinaire (`payloadArchive`) SANS porteur ni investigation, qui sont des notions du
+PDS, et avec `source` : la fiche, la page publique, le journal, l'inspection 3D, la recherche et
+`/sources` la lisent sans rien savoir d'autre. Un instrument sans identifiant publié n'en montre pas.
+Les engins sans liste nulle part gardent la phrase d'absence, et leur raison est dans `none` du même
+fichier de cibles ; un test exige que chaque engin absent du PDS ait l'une ou l'autre.
+
 **BEPICOLOMBO EST TROIS ENGINS** sous une seule investigation (MPO, MMO, MTM). Un porteur qui ne
 déclare AUCUN instrument garde sa place dans le rendu : c'est MMO, et le masquer ferait disparaître
 un tiers de la sonde. Le nom du porteur n'est montré que quand la sonde en a plusieurs.

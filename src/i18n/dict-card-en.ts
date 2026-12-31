@@ -550,6 +550,8 @@ export const cardEn = {
   'bi.instruments.absent':
     'The PDS archive declares no investigation here, and therefore no instrument.',
   'bi.instruments.absentNote': 'Read in the PDS archive on {date}.',
+  'bi.instruments.pageNote':
+    'Instrument names: {publisher}, page read on {date}. The PDS archive does not hold this spacecraft. To read:',
   'bi.instruments.note':
     'What the PDS archive declares this spacecraft carries, read on {date}. Each name is the one the archive publishes, and the identifier below it is its citation.',
   'place.marker.hint':
@@ -782,6 +784,8 @@ export const cardEn = {
   'craft.partsNone':
     'This model is a single block: its file does not name separate parts.',
   'craft.instruments': 'Instruments declared in the PDS archive',
+  'craft.instrumentsNoteFrom':
+    'Source of the list: {publisher}. The 3D model does not say where each instrument sits.',
   'craft.instrumentsNote':
     'The list comes from the PDS context registry, not from the 3D model: the model does not say where each instrument sits.',
   'craft.provenance': 'Provenance',

@@ -708,6 +708,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le registre des modèles d'engins (GAL-OBJECT-IMMERSION-001 : `config/craftModels`, `registry/craft/models.json` et `files.json`), partagé par le bloc de fiche et l'inspecteur, deux morceaux hors démarrage.",
   },
   {
+    chunk: 'craftPayloadIndex',
+    reason:
+      "les instruments des engins que le PDS n'archive pas (`config/craftPayloadIndex.json`, lot 32) : demandé par `config/instruments` seulement quand la fiche, le journal ou l'inspection d'un tel engin s'ouvre. Jamais au démarrage.",
+  },
+  {
     chunk: 'instruments',
     reason:
       "la lecture de l'archive PDS d'une sonde (`config/instruments`), importée par le bloc « Instruments » de la fiche et par l'inspection 3D d'un engin, deux morceaux hors démarrage : elle devient un morceau à part parce qu'ils sont deux à la partager.",

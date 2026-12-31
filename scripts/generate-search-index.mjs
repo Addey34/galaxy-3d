@@ -14,6 +14,7 @@
  *   - atterrissages src/config/landingSites.json                 (pnpm landings:generate)
  *   - missions     src/seo/missionCatalogue.json                 (pnpm missions:generate)
  *   - instruments  public/assets/instruments/{sonde}.json        (pnpm instruments:generate)
+ *                  et src/config/craftPayloadIndex.json              (pnpm payloads:generate)
  *   - survols      src/seo/flybyEvents.json                      (pnpm flybys:generate)
  *   - mises en orbite src/seo/orbitInsertions.json               (pnpm orbits:generate)
  *   - périhélies      src/seo/perihelia.json                     (pnpm perihelia:generate)
@@ -84,6 +85,11 @@ export function buildSearchIndex() {
       instruments.push([instrument.name, probe]);
     }
   }
+  // Les engins que le PDS n'archive pas : la liste de leur agence (`pnpm payloads:generate`).
+  for (const [probe, payload] of Object.entries(
+    read('src/config/craftPayloadIndex.json')
+  ))
+    for (const { name } of payload.instruments) instruments.push([name, probe]);
 
   // [nom, slug de sa page, sonde dessinée ou null, cible du catalogue si elle est UNIQUE]
   // Unique et non « la première » : la première cible de Cassini-Huygens est Masursky, un

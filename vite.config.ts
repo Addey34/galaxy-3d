@@ -963,8 +963,25 @@ function bodyLandingPages() {
               )
             ) as import('./src/core/instruments').SpacecraftArchive,
           });
-        for (const id of Object.keys(instrumentIndex.absent))
-          archives.set(id, { status: 'absent' });
+        // Un engin que le PDS n'archive pas : la liste de son agence, à défaut l'absence dite.
+        const craftPayloads = JSON.parse(
+          await readFile(
+            resolve(__dirname, 'src/config/craftPayloadIndex.json'),
+            'utf-8'
+          )
+        ) as Record<string, import('./src/core/instruments').CraftPayload>;
+        const { payloadArchive } = (await loader.ssrLoadModule(
+          '/src/core/instruments.ts'
+        )) as typeof import('./src/core/instruments');
+        for (const id of Object.keys(instrumentIndex.absent)) {
+          const payload = craftPayloads[id];
+          archives.set(
+            id,
+            payload
+              ? { status: 'declared', archive: payloadArchive(payload) }
+              : { status: 'absent' }
+          );
+        }
         // Couverture du fichier Horizons de chaque sonde : début et pas du MANIFESTE, jamais
         // recopiés. Jour julien (TDB) → jour civil ; la précision voulue est le jour.
         const ephemerisManifest = JSON.parse(
