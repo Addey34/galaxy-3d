@@ -721,7 +721,14 @@
     "pulcova": { "command": "762;", "expect": "pulcova" },
     "chiminigagua": { "command": "532037;", "expect": "chiminigagua" },
     "dziewanna": { "command": "471143;", "expect": "dziewanna" },
-    "shoemaker-levy-9": { "command": "DES=D/1993 F2-G;", "expect": "shoemaker-levy 9" }
+    "shoemaker-levy-9": { "command": "DES=D/1993 F2-G;", "expect": "shoemaker-levy 9" },
+    "iso": { "command": "-640", "expect": "infrared space observatory" },
+    "xmm-newton": { "command": "-125989", "expect": "xmm-newton" },
+    "iue": { "command": "-110637", "expect": "iue" },
+    "halca": { "command": "-124720", "expect": "halca" },
+    "sdo": { "command": "-136395", "expect": "solar dynamics observatory" },
+    "mms": { "command": "-140482", "expect": "mms-1" },
+    "smile": { "command": "-463", "expect": "smile" }
   },
   "centers": {
     "vesta": {

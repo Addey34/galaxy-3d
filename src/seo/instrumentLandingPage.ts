@@ -110,11 +110,13 @@ const TEXT = {
         '{name} vem de fora do Sistema Solar: a sua órbita é aberta (excentricidade maior que 1), por isso passa uma única vez perto do Sol e vai embora. A vista se abre sobre {name} e a sua trajetória; você pode viajar no tempo ao longo da sua passagem.',
     },
   },
+  // Ni « en direct » ni « en ce moment » : la moitié des engins suivis sont éteints, posés ou détruits (ISO, 2026-12-31).
   callToAction: {
-    en: 'See {name} in 3D, at its real position right now.',
-    fr: 'Voir {name} en 3D, à sa position réelle en ce moment.',
-    es: 'Ver {name} en 3D, en su posición real en este momento.',
-    'pt-BR': 'Veja {name} em 3D, na sua posição real neste momento.',
+    en: 'See {name} in 3D, at its real position on the date you choose.',
+    fr: 'Voir {name} en 3D, à sa position réelle, à la date de votre choix.',
+    es: 'Ver {name} en 3D, en su posición real, en la fecha que elija.',
+    'pt-BR':
+      'Veja {name} em 3D, na sua posição real, na data que você escolher.',
   },
   imageAlt: {
     en: '{name} shown as a point of light, the way Galaxy marks it',

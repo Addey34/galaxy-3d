@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "mms",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "MMS-1",
+    "fr": "MMS-1",
+    "es": "MMS-1",
+    "pt-BR": "MMS-1"
+  },
+  "description": {
+    "en": "The first of four identical NASA spacecraft, launched together in March 2015. They study how the magnetic fields of the Sun and the Earth break and join, which sets off the auroras. Their orbit takes them almost halfway to the Moon. The path of the first one is shown from October 2023: earlier positions, taken from public elements, jump at each manoeuvre.",
+    "fr": "Le premier de quatre engins identiques de la NASA, lancés ensemble en mars 2015. Ils étudient comment les champs magnétiques du Soleil et de la Terre se rompent et se rejoignent, ce qui déclenche les aurores. Leur orbite les emmène presque à mi-chemin de la Lune. La route du premier est montrée depuis octobre 2023 : les positions d’avant, tirées d’éléments publics, sautent à chaque manœuvre.",
+    "es": "La primera de cuatro naves idénticas de la NASA, lanzadas juntas en marzo de 2015. Estudian cómo los campos magnéticos del Sol y de la Tierra se rompen y se unen, lo que desencadena las auroras. Su órbita las lleva casi a mitad de camino de la Luna. La ruta de la primera se muestra desde octubre de 2023: las posiciones anteriores, tomadas de elementos públicos, saltan en cada maniobra.",
+    "pt-BR": "A primeira de quatro naves idênticas da NASA, lançadas juntas em março de 2015. Estudam como os campos magnéticos do Sol e da Terra se rompem e se unem, o que desencadeia as auroras. Sua órbita as leva quase à metade do caminho da Lua. A rota da primeira é mostrada desde outubro de 2023: as posições anteriores, tiradas de elementos públicos, saltam a cada manobra."
+  },
+  "launchDate": "2015-03-13",
+  "color": "0x7fe0c3",
+  "identifiers": {
+    "naif": -140482
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -140482: \"Launched: 2015-Mar-13 02:44 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Atlas V",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -140482: \"Atlas V, Cape Canaveral, USA\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, USA",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -140482: \"Atlas V, Cape Canaveral, USA\""
+    },
+    "massKg": {
+      "value": 1250,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -140482: \"Mass: 1250 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2023-10-28T00:00:00Z",
+      "to": "2027-01-29T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2023-10-28T00:00:00Z",
+          "2027-01-29T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

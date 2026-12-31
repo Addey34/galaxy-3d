@@ -77,6 +77,7 @@ import ye2020PonsBrooks from './ye-2020-pons-brooks.json';
 import jewitt2018311p from './jewitt-2018-311p.json';
 import moskovitz2020Duende from './moskovitz-2020-duende.json';
 import cneos2008Tc3 from './cneos-2008-tc3.json';
+import esaIso from './esa-iso.json';
 import sheppard2018Chiminigagua from './sheppard-2018-chiminigagua.json';
 import pal2012Dziewanna from './pal-2012-dziewanna.json';
 import rommel2023Mani from './rommel-2023-mani.json';
@@ -211,6 +212,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'jewitt-2018-311p': asFactSource(jewitt2018311p),
   'moskovitz-2020-duende': asFactSource(moskovitz2020Duende),
   'cneos-2008-tc3': asFactSource(cneos2008Tc3),
+  'esa-iso': asFactSource(esaIso),
   'sheppard-2018-chiminigagua': asFactSource(sheppard2018Chiminigagua),
   'pal-2012-dziewanna': asFactSource(pal2012Dziewanna),
   'rommel-2023-mani': asFactSource(rommel2023Mani),

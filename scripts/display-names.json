@@ -446,5 +446,12 @@
   "pulcova": { "en": "Pulcova", "fr": "Pulcova", "es": "Pulcova", "pt-BR": "Pulcova" },
   "chiminigagua": { "en": "Chiminigagua", "fr": "Chiminigagua", "es": "Chiminigagua", "pt-BR": "Chiminigagua" },
   "dziewanna": { "en": "Dziewanna", "fr": "Dziewanna", "es": "Dziewanna", "pt-BR": "Dziewanna" },
-  "shoemaker-levy-9": { "en": "Shoemaker-Levy 9", "fr": "Shoemaker-Levy 9", "es": "Shoemaker-Levy 9", "pt-BR": "Shoemaker-Levy 9" }
+  "shoemaker-levy-9": { "en": "Shoemaker-Levy 9", "fr": "Shoemaker-Levy 9", "es": "Shoemaker-Levy 9", "pt-BR": "Shoemaker-Levy 9" },
+  "iso": { "en": "ISO", "fr": "ISO", "es": "ISO", "pt-BR": "ISO" },
+  "xmm-newton": { "en": "XMM-Newton", "fr": "XMM-Newton", "es": "XMM-Newton", "pt-BR": "XMM-Newton" },
+  "iue": { "en": "IUE", "fr": "IUE", "es": "IUE", "pt-BR": "IUE" },
+  "halca": { "en": "HALCA", "fr": "HALCA", "es": "HALCA", "pt-BR": "HALCA" },
+  "sdo": { "en": "Solar Dynamics Observatory", "fr": "Solar Dynamics Observatory", "es": "Solar Dynamics Observatory", "pt-BR": "Solar Dynamics Observatory" },
+  "mms": { "en": "MMS-1", "fr": "MMS-1", "es": "MMS-1", "pt-BR": "MMS-1" },
+  "smile": { "en": "SMILE", "fr": "SMILE", "es": "SMILE", "pt-BR": "SMILE" }
 }

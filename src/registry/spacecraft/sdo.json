@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "sdo",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Solar Dynamics Observatory",
+    "fr": "Solar Dynamics Observatory",
+    "es": "Solar Dynamics Observatory",
+    "pt-BR": "Solar Dynamics Observatory"
+  },
+  "description": {
+    "en": "NASA’s observatory of the Sun, launched in February 2010. It watches the Sun almost without a break and has followed its spots, flares and eruptions for more than a full cycle of activity. It goes around the Earth in a day, about 36,000 kilometres up, on a tilted orbit that keeps it in view of its ground station.",
+    "fr": "L’observatoire du Soleil de la NASA, lancé en février 2010. Il regarde le Soleil presque sans interruption et en suit les taches et les éruptions depuis plus d’un cycle d’activité entier. Il fait le tour de la Terre en un jour, à environ 36 000 kilomètres d’altitude, sur une orbite inclinée qui le garde en vue de sa station au sol.",
+    "es": "El observatorio del Sol de la NASA, lanzado en febrero de 2010. Mira el Sol casi sin interrupción y sigue sus manchas y erupciones desde hace más de un ciclo de actividad completo. Da la vuelta a la Tierra en un día, a unos 36 000 kilómetros de altitud, en una órbita inclinada que lo mantiene a la vista de su estación en tierra.",
+    "pt-BR": "O observatório do Sol da NASA, lançado em fevereiro de 2010. Observa o Sol quase sem interrupção e acompanha suas manchas e erupções há mais de um ciclo de atividade completo. Dá a volta na Terra em um dia, a cerca de 36 000 quilômetros de altitude, em uma órbita inclinada que o mantém à vista de sua estação em terra."
+  },
+  "launchDate": "2010-02-11",
+  "color": "0xffe066",
+  "identifiers": {
+    "naif": -136395
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -136395: \"SDO launched February 11, 2010\""
+    },
+    "launchVehicle": {
+      "value": "Atlas V",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -136395: \"Atlas V\""
+    },
+    "launchSite": {
+      "value": "SLC 41 at Cape Canaveral",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -136395: \"SLC 41 at Cape Canaveral\""
+    },
+    "massKg": {
+      "value": 3000,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -136395: \"Total mass at launch was 3000 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2010-03-10T00:00:00Z",
+      "to": "2027-02-07T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2010-03-10T00:00:00Z",
+          "2027-02-07T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

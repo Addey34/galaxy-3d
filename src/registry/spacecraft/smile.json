@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "smile",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "SMILE",
+    "fr": "SMILE",
+    "es": "SMILE",
+    "pt-BR": "SMILE"
+  },
+  "description": {
+    "en": "A mission of ESA and the Chinese Academy of Sciences, launched in May 2026 for three years. It films in X-rays and ultraviolet the bubble that the Earth’s magnetic field digs in the solar wind, from an orbit that climbs a third of the way to the Moon high above the Arctic. Its positions are followed until 13 November 2026 and predicted afterwards.",
+    "fr": "Une mission de l’ESA et de l’Académie des sciences de Chine, lancée en mai 2026 pour trois ans. Elle filme en rayons X et en ultraviolet la bulle que le champ magnétique de la Terre creuse dans le vent solaire, depuis une orbite qui monte au tiers du chemin de la Lune très haut au-dessus de l’Arctique. Ses positions sont suivies jusqu’au 13 novembre 2026, et prévues ensuite.",
+    "es": "Una misión de la ESA y la Academia China de Ciencias, lanzada en mayo de 2026 para tres años. Filma en rayos X y ultravioleta la burbuja que el campo magnético de la Tierra abre en el viento solar, desde una órbita que sube a un tercio del camino a la Luna muy por encima del Ártico. Sus posiciones se siguen hasta el 13 de noviembre de 2026 y son previstas después.",
+    "pt-BR": "Uma missão da ESA e da Academia Chinesa de Ciências, lançada em maio de 2026 para três anos. Filma em raios X e ultravioleta a bolha que o campo magnético da Terra abre no vento solar, a partir de uma órbita que sobe a um terço do caminho até a Lua muito acima do Ártico. Suas posições são acompanhadas até 13 de novembro de 2026 e previstas depois."
+  },
+  "launchDate": "2026-05-19",
+  "color": "0xff8fc7",
+  "identifiers": {
+    "naif": -463
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -463: \"It launched on 2026-May-19\""
+    },
+    "launchVehicle": {
+      "value": "Vega C",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -463: \"using a Vega C rocket\""
+    },
+    "launchSite": {
+      "value": "Guiana Space Centre",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -463: \"the Guiana Space Centre in French Guiana\""
+    },
+    "massKg": {
+      "value": 2250,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -463: \"Launch mass : 2250 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2026-09-15T00:00:00Z",
+      "to": "2029-06-30T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2026-09-15T00:00:00Z",
+          "2029-06-30T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

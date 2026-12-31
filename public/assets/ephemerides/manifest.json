@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-31T09:35:48.567Z",
+  "generatedAt": "2026-12-31T10:33:25.354Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -13069,6 +13069,431 @@
       "sampleCount": 433,
       "segmentOf": "2024-yr4",
       "approach": true
+    },
+    "iso": {
+      "file": "iso.1c2317f7aefe.bin",
+      "target": "-640",
+      "center": "sun",
+      "startJdTdb": 2450039.5,
+      "stepDays": 1,
+      "sampleCount": 972
+    },
+    "xmm-newton": {
+      "file": "xmm-newton.82fdd62ce366.bin",
+      "target": "-125989",
+      "center": "sun",
+      "startJdTdb": 2457698.5,
+      "stepDays": 1,
+      "sampleCount": 3737
+    },
+    "iue": {
+      "file": "iue.cb8d8c51e519.bin",
+      "target": "-110637",
+      "center": "sun",
+      "startJdTdb": 2443536.5,
+      "stepDays": 1,
+      "sampleCount": 4426
+    },
+    "halca": {
+      "file": "halca.1a725f42261d.bin",
+      "target": "-124720",
+      "center": "sun",
+      "startJdTdb": 2450508.5,
+      "stepDays": 1,
+      "sampleCount": 3197
+    },
+    "sdo": {
+      "file": "sdo.0ed57941f9de.bin",
+      "target": "-136395",
+      "center": "sun",
+      "startJdTdb": 2455265.5,
+      "stepDays": 1,
+      "sampleCount": 6179
+    },
+    "mms": {
+      "file": "mms.51b61e842b62.bin",
+      "target": "-140482",
+      "center": "sun",
+      "startJdTdb": 2460245.5,
+      "stepDays": 1,
+      "sampleCount": 1190
+    },
+    "smile": {
+      "file": "smile.1011ec17eeeb.bin",
+      "target": "-463",
+      "center": "sun",
+      "startJdTdb": 2461298.5,
+      "stepDays": 1,
+      "sampleCount": 1020
+    },
+    "halca--earth-2005-02-04": {
+      "file": "halca--earth-2005-02-04.0e757bdbc358.bin",
+      "target": "-124720",
+      "center": "earth",
+      "startJdTdb": 2450508.5,
+      "stepDays": 0.25,
+      "sampleCount": 12785,
+      "segmentOf": "halca"
+    },
+    "halca--earth-2005-02-04-1997-04-22-13h14": {
+      "file": "halca--earth-2005-02-04-1997-04-22-13h14.3a45f73e1635.bin",
+      "target": "-124720",
+      "center": "earth",
+      "startJdTdb": 2450561.051388889,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 88,
+      "segmentOf": "halca",
+      "detail": true
+    },
+    "halca--earth-2005-02-04-1998-02-17-01h14": {
+      "file": "halca--earth-2005-02-04-1998-02-17-01h14.728e2c8afd33.bin",
+      "target": "-124720",
+      "center": "earth",
+      "startJdTdb": 2450861.551388889,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 52,
+      "segmentOf": "halca",
+      "detail": true
+    },
+    "halca--earth-2005-02-04-1998-02-17-14h14": {
+      "file": "halca--earth-2005-02-04-1998-02-17-14h14.911fcf3f9e93.bin",
+      "target": "-124720",
+      "center": "earth",
+      "startJdTdb": 2450862.093055556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 13,
+      "segmentOf": "halca",
+      "detail": true
+    },
+    "halca--earth-2005-02-04-1998-03-30-13h14": {
+      "file": "halca--earth-2005-02-04-1998-03-30-13h14.fb4e186c4ac4.bin",
+      "target": "-124720",
+      "center": "earth",
+      "startJdTdb": 2450903.051388889,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 59,
+      "segmentOf": "halca",
+      "detail": true
+    },
+    "halca--earth-2005-02-04-2001-04-02-02h14": {
+      "file": "halca--earth-2005-02-04-2001-04-02-02h14.19133190a3dc.bin",
+      "target": "-124720",
+      "center": "earth",
+      "startJdTdb": 2452001.593055556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 17,
+      "segmentOf": "halca",
+      "detail": true
+    },
+    "halca--earth-2005-02-04-2001-04-02-09h14": {
+      "file": "halca--earth-2005-02-04-2001-04-02-09h14.2c0baf627c25.bin",
+      "target": "-124720",
+      "center": "earth",
+      "startJdTdb": 2452001.884722222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "halca",
+      "detail": true
+    },
+    "iso--earth-1995-11-18": {
+      "file": "iso--earth-1995-11-18.bc7838d6e64d.bin",
+      "target": "-640",
+      "center": "earth",
+      "startJdTdb": 2450039.5,
+      "stepDays": 0.5,
+      "sampleCount": 1943,
+      "segmentOf": "iso"
+    },
+    "iue--earth-1979-07-25": {
+      "file": "iue--earth-1979-07-25.90310a339d1f.bin",
+      "target": "-110637",
+      "center": "earth",
+      "startJdTdb": 2443536.5,
+      "stepDays": 0.08333333333333333,
+      "sampleCount": 53101,
+      "segmentOf": "iue"
+    },
+    "iue--earth-1979-07-25-1984-08-14-13h44": {
+      "file": "iue--earth-1979-07-25-1984-08-14-13h44.8dce5677dfcd.bin",
+      "target": "-110637",
+      "center": "earth",
+      "startJdTdb": 2445927.072222222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "impulses": [
+        2445927.14131944
+      ],
+      "segmentOf": "iue",
+      "detail": true
+    },
+    "iue--earth-1979-07-25-1989-03-14-23h14": {
+      "file": "iue--earth-1979-07-25-1989-03-14-23h14.360069a1566b.bin",
+      "target": "-110637",
+      "center": "earth",
+      "startJdTdb": 2447600.468055556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 13,
+      "impulses": [
+        2447600.50868056
+      ],
+      "segmentOf": "iue",
+      "detail": true
+    },
+    "mms--earth-2024-03-02": {
+      "file": "mms--earth-2024-03-02.ebb37cc5b51f.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460245.5,
+      "stepDays": 0.25,
+      "sampleCount": 4757,
+      "segmentOf": "mms"
+    },
+    "mms--earth-2024-03-02-2023-11-21-02h14": {
+      "file": "mms--earth-2024-03-02-2023-11-21-02h14.bbb6d70529a1.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460269.593055556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 13,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-02-13-13h44": {
+      "file": "mms--earth-2024-03-02-2024-02-13-13h44.3da91e83f43c.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460354.072222222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-02-24-03h14": {
+      "file": "mms--earth-2024-03-02-2024-02-24-03h14.0afa0e98cd9d.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460364.634722222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-03-09-05h44": {
+      "file": "mms--earth-2024-03-02-2024-03-09-05h44.db9d48a69a6a.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460378.738888889,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-03-12-18h44": {
+      "file": "mms--earth-2024-03-02-2024-03-12-18h44.dc811652d7d0.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460382.280555556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 17,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-04-20-13h14": {
+      "file": "mms--earth-2024-03-02-2024-04-20-13h14.9eeaba9e95e6.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460421.051388889,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-06-01-19h44": {
+      "file": "mms--earth-2024-03-02-2024-06-01-19h44.d3291fcdda6d.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460463.322222222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-07-24-15h14": {
+      "file": "mms--earth-2024-03-02-2024-07-24-15h14.f55841cbb94c.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460516.134722222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-08-07-14h14": {
+      "file": "mms--earth-2024-03-02-2024-08-07-14h14.3d6b37755102.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460530.093055556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 22,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-08-21-19h14": {
+      "file": "mms--earth-2024-03-02-2024-08-21-19h14.bf522616b9c8.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460544.301388889,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 19,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-09-04-20h14": {
+      "file": "mms--earth-2024-03-02-2024-09-04-20h14.e67c5f657faa.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460558.343055556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 17,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-09-18-20h14": {
+      "file": "mms--earth-2024-03-02-2024-09-18-20h14.5ad88aee447d.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460572.343055556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 22,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-10-03-00h44": {
+      "file": "mms--earth-2024-03-02-2024-10-03-00h44.9749309ef6bb.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460586.530555556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 17,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2024-10-17-00h44": {
+      "file": "mms--earth-2024-03-02-2024-10-17-00h44.8540df074175.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460600.530555556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 17,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2025-01-19-18h44": {
+      "file": "mms--earth-2024-03-02-2025-01-19-18h44.ac3155bfcfb3.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460695.280555556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 17,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2025-02-02-19h44": {
+      "file": "mms--earth-2024-03-02-2025-02-02-19h44.16e8114c24ba.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460709.322222222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2025-09-08-14h14": {
+      "file": "mms--earth-2024-03-02-2025-09-08-14h14.8f3f12188b39.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2460927.093055556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 17,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "mms--earth-2024-03-02-2026-02-17-18h44": {
+      "file": "mms--earth-2024-03-02-2026-02-17-18h44.0b90116f5fe5.bin",
+      "target": "-140482",
+      "center": "earth",
+      "startJdTdb": 2461089.280555556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 19,
+      "segmentOf": "mms",
+      "detail": true
+    },
+    "sdo--earth-2010-03-11": {
+      "file": "sdo--earth-2010-03-11.d424d9227ad9.bin",
+      "target": "-136395",
+      "center": "earth",
+      "startJdTdb": 2455265.5,
+      "stepDays": 0.25,
+      "sampleCount": 24713,
+      "segmentOf": "sdo"
+    },
+    "smile--earth-2026-09-15": {
+      "file": "smile--earth-2026-09-15.7fbb65219f16.bin",
+      "target": "-463",
+      "center": "earth",
+      "startJdTdb": 2461298.5,
+      "stepDays": 0.5,
+      "sampleCount": 2039,
+      "segmentOf": "smile"
+    },
+    "xmm-newton--earth-2017-01-12": {
+      "file": "xmm-newton--earth-2017-01-12.1cf85d0bd369.bin",
+      "target": "-125989",
+      "center": "earth",
+      "startJdTdb": 2457698.5,
+      "stepDays": 0.5,
+      "sampleCount": 7473,
+      "segmentOf": "xmm-newton"
+    },
+    "xmm-newton--earth-2017-01-12-2016-11-27-05h14": {
+      "file": "xmm-newton--earth-2017-01-12-2016-11-27-05h14.27c05ab85785.bin",
+      "target": "-125989",
+      "center": "earth",
+      "startJdTdb": 2457719.718055556,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 13,
+      "segmentOf": "xmm-newton",
+      "detail": true
+    },
+    "xmm-newton--earth-2017-01-12-2016-12-07-04h44": {
+      "file": "xmm-newton--earth-2017-01-12-2016-12-07-04h44.4d759e1a0117.bin",
+      "target": "-125989",
+      "center": "earth",
+      "startJdTdb": 2457729.697222222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "xmm-newton",
+      "detail": true
+    },
+    "xmm-newton--earth-2017-01-12-2017-03-18-20h44": {
+      "file": "xmm-newton--earth-2017-01-12-2017-03-18-20h44.e580b43b8d75.bin",
+      "target": "-125989",
+      "center": "earth",
+      "startJdTdb": 2457831.363888889,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "xmm-newton",
+      "detail": true
+    },
+    "xmm-newton--earth-2017-01-12-2019-04-21-16h14": {
+      "file": "xmm-newton--earth-2017-01-12-2019-04-21-16h14.e262b9a6e90b.bin",
+      "target": "-125989",
+      "center": "earth",
+      "startJdTdb": 2458595.176388889,
+      "stepDays": 0.003472222222222222,
+      "sampleCount": 45,
+      "segmentOf": "xmm-newton",
+      "detail": true
     }
   }
 }

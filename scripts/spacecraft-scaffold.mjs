@@ -10,7 +10,8 @@
  *     "facts": { "launchDate": "nssdca", "launchVehicle": ["Delta II 7925", "phrase de l'en-tête d'Horizons"], "massKg": { "reason": { … } } },
  *     "pds": ["urn:…"] ou { "absent": "…" }, "names": { … } ou "nom", "description": { en, fr, es, pt-BR } }
  * `target` : ce que « Target body name » doit contenir ; `header` : ce que la première ligne de l'en-tête doit contenir. Un fait est lu au
- * NSSDCA (`"nssdca"`), cité de l'en-tête d'Horizons (valeur et phrase, qui doit s'y trouver mot pour mot), ou non publié (sa raison).
+ * NSSDCA (`"nssdca"`), cité de l'en-tête d'Horizons (valeur et phrase, qui doit s'y trouver mot pour mot), cité d'une page d'agence
+ * (`{ value, article, quote }`, page déclarée dans `ARTICLES` du relevé), ou non publié (sa raison).
  *
  * Dans l'ordre : les cibles des relevés, le relevé des faits, les positions, les fiches (TARDIVES), puis le plan des rencontres
  * (`measure-flybys.mjs`), leurs segments, les phases de satellite et les fichiers dérivés. Relancé, il reprend où il s'est arrêté :
@@ -129,6 +130,13 @@ const { nssdcaMasterCatalog, horizonsObjectData } = json(
 
 function fact(c, field, said) {
   if (said.reason) return { published: false, reason: said.reason };
+  if (said.article)
+    return {
+      ...(said.value === undefined ? {} : { value: said.value }),
+      source: said.article,
+      method: 'measured',
+      citation: said.quote,
+    };
   if (said === 'nssdca') {
     const row = nssdcaMasterCatalog[c.id];
     const value = row[field];
@@ -205,6 +213,7 @@ if (process.argv.includes('--no-plan')) process.exit(0);
 // ── Les rencontres, leurs segments et ce qui en dérive ────────────────────────────────────────
 
 const ids = recipe.map(({ id }) => id).join(',');
+let firstPlan = true;
 for (const argv of [
   ['scripts/measure-flybys.mjs', '--write', '--only', ids],
   [
@@ -218,7 +227,15 @@ for (const argv of [
   ['scripts/generate-search-index.mjs'],
 ]) {
   console.log(`── ${argv.slice(0, 2).join(' ')}`);
-  node(...argv);
+  // Le premier relevé sort en code 1 quand des rencontres n'ont pas encore leur segment : c'est son plan que l'étape suivante lit.
+  if (firstPlan) {
+    firstPlan = false;
+    try {
+      node(...argv);
+    } catch {
+      console.log('   (rencontres hors borne : leurs segments suivent)');
+    }
+  } else node(...argv);
 }
 console.log(
   'À faire : relire les fiches, `ENDED` de check-trajectory-coverage.mjs, les événements (`flybys:generate`, `orbits:generate`, `contacts:generate`), missions et instruments, `ephemeris:validate`, puis `pnpm build` et `pnpm fingerprint:generated --write`.'

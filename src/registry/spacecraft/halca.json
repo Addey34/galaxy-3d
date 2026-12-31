@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "halca",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "HALCA",
+    "fr": "HALCA",
+    "es": "HALCA",
+    "pt-BR": "HALCA"
+  },
+  "description": {
+    "en": "A Japanese radio telescope in orbit, launched in February 1997, also called Haruka. Its eight-metre wire-mesh dish worked together with antennas on the ground, as if they formed a single telescope wider than the Earth. It looked at the jets of quasars, and its operations ended in November 2005.",
+    "fr": "Un radiotélescope japonais en orbite, lancé en février 1997, aussi appelé Haruka. Son antenne de huit mètres en treillis de fils travaillait avec des antennes au sol, comme un seul télescope plus large que la Terre. Il a observé les jets des quasars, et ses opérations ont pris fin en novembre 2005.",
+    "es": "Un radiotelescopio japonés en órbita, lanzado en febrero de 1997, también llamado Haruka. Su antena de malla de ocho metros trabajaba junto con antenas en tierra, como un solo telescopio más ancho que la Tierra. Observó los chorros de los cuásares, y sus operaciones terminaron en noviembre de 2005.",
+    "pt-BR": "Um radiotelescópio japonês em órbita, lançado em fevereiro de 1997, também chamado Haruka. Sua antena de malha de oito metros trabalhava junto com antenas em terra, como um só telescópio mais largo que a Terra. Observou os jatos dos quasares, e suas operações terminaram em novembro de 2005."
+  },
+  "launchDate": "1997-02-12",
+  "color": "0xffd27a",
+  "identifiers": {
+    "naif": -124720
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -124720: \"Launch date: 1997-Feb-12 04:50 UTC\""
+    },
+    "launchVehicle": {
+      "value": "M-5",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -124720: \"M-5 launch veh.\""
+    },
+    "launchSite": {
+      "value": "Kagoshima Space Center",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -124720: \"Kagoshima Space Center\""
+    },
+    "massKg": {
+      "value": 830,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -124720: \"Mass: 830 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "1997-03-01T00:00:00Z",
+      "to": "2005-11-30T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1997-03-01T00:00:00Z",
+          "2005-11-30T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

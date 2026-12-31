@@ -298,14 +298,34 @@ const MONTHS = [
 function quotedDate(quote: string, published: string): string | null {
   const iso = /(\d{4})-([A-Z][a-z]{2})[a-z]*-(\d{1,2})/.exec(quote);
   const prose = /([A-Z][a-z]+)\.? (\d{1,2})(?:(?:th)?, (\d{4})| @)/.exec(quote);
+  const european = /(\d{1,2}) ([A-Z][a-z]+) (\d{4})/.exec(quote);
   const [year, month, day] = iso
     ? [iso[1], iso[2], iso[3]]
-    : prose
-      ? [prose[3] ?? published.slice(0, 4), prose[1]!.slice(0, 3), prose[2]]
-      : [];
+    : european
+      ? [european[3], european[2]!.slice(0, 3), european[1]]
+      : prose
+        ? [prose[3] ?? published.slice(0, 4), prose[1]!.slice(0, 3), prose[2]]
+        : [];
   const index = MONTHS.indexOf(month ?? '');
   if (index < 0) return null;
   return `${year}-${String(index + 1).padStart(2, '0')}-${day!.padStart(2, '0')}`;
+}
+
+/** Pages d'agence qui publient le lancement d'un engin, quand ni le NSSDCA ni l'en-tête d'Horizons ne le font (ISO, 2026-12-31). */
+const AGENCY_LAUNCHES: ReadonlySet<string> = new Set(['esa-iso']);
+function agencyQuote({
+  source,
+  citation,
+}: {
+  source: string;
+  citation?: string;
+}): string {
+  const { verifiedQuotes } = (
+    snapshot.articles as Record<string, { verifiedQuotes: string[] }>
+  )[source]!;
+  if (!citation || !verifiedQuotes.includes(citation))
+    throw new Error(`${source} : « ${citation} » n'est pas une citation lue`);
+  return citation;
 }
 
 const sbdbInterstellar = snapshot.sbdbInterstellar as Record<
@@ -2334,6 +2354,11 @@ describe('faits datés : confrontés à leur source', () => {
       expect(quotedDate(quote, iso), `${name}.launchDate`).toBe(iso);
       return;
     }
+    if (field === 'launchDate' && AGENCY_LAUNCHES.has(provenance.source)) {
+      const quote = agencyQuote(provenance);
+      expect(quotedDate(quote, iso), `${name}.launchDate`).toBe(iso);
+      return;
+    }
     if (field === 'launchDate') {
       const row = nssdcaMaster[name];
       expect(row, `${name} absente du relevé NSSDCA`).toBeDefined();
@@ -2400,6 +2425,10 @@ describe('faits nommés : recopiés de leur source', () => {
     if (provenance.source === 'jpl-horizons-object-data') {
       // La chaîne affichée est dans la phrase citée, telle quelle, casse comprise.
       expect(horizonsQuote(name, provenance.citation)).toContain(text);
+      return;
+    }
+    if (AGENCY_LAUNCHES.has(provenance.source)) {
+      expect(agencyQuote(provenance)).toContain(text);
       return;
     }
     const row = nssdcaMaster[name];

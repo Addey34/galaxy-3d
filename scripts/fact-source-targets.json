@@ -354,7 +354,14 @@
     "omotenashi": { "command": "-75", "expect": "OMOTENASHI" },
     "nea-scout": { "command": "-182", "expect": "NEA Scout" },
     "lunar-trailblazer": { "command": "-242", "expect": "Lunar Trailblazer" },
-    "odin": { "command": "-10001001", "expect": "Odin" }
+    "odin": { "command": "-10001001", "expect": "Odin" },
+    "iso": { "command": "-640", "expect": "Infrared Space Observatory (ISO)" },
+    "xmm-newton": { "command": "-125989", "expect": "XMM-Newton" },
+    "iue": { "command": "-110637", "expect": "IUE" },
+    "halca": { "command": "-124720", "expect": "HALCA" },
+    "sdo": { "command": "-136395", "expect": "Solar Dynamics Observatory" },
+    "mms": { "command": "-140482", "expect": "MMS-1" },
+    "smile": { "command": "-463", "expect": "SMILE Spacecraft" }
   },
   "sbdbInterstellar": {
     "oumuamua": {

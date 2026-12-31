@@ -187,6 +187,12 @@ const MARKERS = [
     what: 'page de l’ESA',
   },
   {
+    prefix:
+      'https://www.esa.int/Science_Exploration/Space_Science/ISO_overview',
+    marker: () => 'ISO was launched by an Ariane 44P launcher',
+    what: 'page de l’ESA',
+  },
+  {
     prefix: 'https://cneos.jpl.nasa.gov/news/2008tc3.html',
     marker: () => 'Richard Kowalski, at the Catalina Sky Survey',
     what: 'page du CNEOS (JPL)',

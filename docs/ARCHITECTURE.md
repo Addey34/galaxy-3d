@@ -5566,6 +5566,13 @@ ait bougé.
 
 **Une arrivée compte comme une phase** (`core/satellitePhases.ts`, `ARRIVAL_MIN_BOUND_DAYS`) : une sonde liée à un corps jusqu'à la fin de sa route publiée, depuis deux jours au moins, est en orbite autour de lui, pas en train de le survoler (ESCAPADE à Mars en septembre 2027).
 
+**Les observatoires de la Terre (2026-12-31).** Sept engins en orbite haute : ISO, XMM-Newton, IUE, HALCA, SDO, MMS-1 et SMILE.
+
+- **La source se mesure avant d'entrer.** Horizons sert ISO, SDO (depuis 2018) et SMILE sur des solutions de mission, les autres sur des éléments publics mis bout à bout. Chaque position a été propagée deux heures (gravité et J2 de la Terre) puis comparée à la suivante, sur toute la mission. D'ordinaire l'écart est de quelques kilomètres ; par endroits il se compte en millions (XMM en mai 2016, IUE en août 1990, MMS-1 en 2023, SDO en mars 2010, SMILE en juillet 2026). Chaque fichier couvre la plus longue suite sans rupture, et la fiche dit laquelle.
+- **Un petit saut se publie comme une poussée** : la dynamique propage alors chaque côté séparément. Le relevé (`measure-flybys.mjs`) savait le faire, mais un pas de 5 minutes ajouté pour les capsules passait avant : 175 Mo pour sept engins. Réservé aux arrivées, il laisse la place à la recherche des poussées : 6,2 Mo, et chaque engin reste à moins de 0,5 % de sa distance à la Terre.
+- **Une page d'agence peut sourcer un lancement** (`article` et `quote` dans la recette, `AGENCY_LAUNCHES` dans `factProvenance.test.ts`), quand ni le NSSDCA ni l'en-tête d'Horizons ne le donnent : ISO, par l'ESA. SUPERSEDED, « ISO : sa date de lancement n'est dans aucune des deux sources lues » (`horizons-spacecraft.json`, corrigé).
+- **Écartés** : Cluster (Horizons n'en sert plus que l'après août 2026), ASTRON (huit semaines de 2021, longtemps après la mission). Swift, NuSTAR, GALEX et SPHEREx sont en orbite basse, quinze tours par jour : leur place est la couche des satellites, dont le service ne relaie que deux groupes de CelesTrak.
+
 **Ce que la fiche d'un engin dit quand sa route est tronquée.** SLIM s'arrête à son arrivée autour de la Lune, parce que les positions servies ensuite sont fausses ; Chandrayaan-3 une demi-heure avant le sol, parce que sa descente n'est qu'une prévision ; Pioneer 6 et 8, ACE et Lunar Prospector n'ont que les années que le JPL publie. Chaque description le dit dans les quatre langues.
 
 ### 4. Le budget compte des groupes EXCLUSIFS
