@@ -211,3 +211,42 @@ describe('le comblement déclaré des trous', () => {
     });
   });
 });
+
+describe('la grille d’un relief local (Europe, lot 20)', () => {
+  /** Une fenêtre de 4 x 2 degrés dont le coin nord-ouest est à 178° E, 3° N, comptée depuis un méridien central de 180°. */
+  const localTags = (): Map<number, unknown> => {
+    const radius = 1560800;
+    const metresPerDegree = (radius * Math.PI) / 180;
+    const scale = metresPerDegree / 100;
+    const tags = mercuryTags(180);
+    tags.set(256, [400]);
+    tags.set(257, [200]);
+    tags.set(258, [32]);
+    tags.set(339, [3]);
+    tags.set(33550, [scale, scale, 0]);
+    tags.set(33922, [0, 0, 0, -2 * metresPerDegree, 3 * metresPerDegree, 0]);
+    tags.set(34736, [0, 180, 0, 0, 0, radius, radius, 0]);
+    return tags;
+  };
+
+  it('place la fenêtre par le méridien central et le point d’attache', async () => {
+    const { localEquirectangularGrid } = await load();
+    const grid = localEquirectangularGrid(localTags(), 'cilix');
+    expect(grid.westDeg).toBeCloseTo(178, 9);
+    expect(grid.northDeg).toBeCloseTo(3, 9);
+    expect(grid.pixelsPerDegree).toBeCloseTo(100, 9);
+    expect(grid.radiusKm).toBe(1560.8);
+  });
+
+  it('refuse des entiers, et des pixels qui ne sont pas carrés', async () => {
+    const { localEquirectangularGrid } = await load();
+    const integers = localTags();
+    integers.set(339, [2]);
+    expect(() => localEquirectangularGrid(integers, 'cilix')).toThrow(
+      /flottant/
+    );
+    const stretched = localTags();
+    stretched.set(33550, [270, 280, 0]);
+    expect(() => localEquirectangularGrid(stretched, 'cilix')).toThrow(/pas/);
+  });
+});

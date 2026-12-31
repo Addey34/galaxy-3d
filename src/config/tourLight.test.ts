@@ -123,6 +123,7 @@ describe('la lumière des visites qui fixent leur date', () => {
       'europa',
       'ganymede',
       'iapetus',
+      'io',
       'mars',
       'mercury',
       'mimas',

@@ -447,7 +447,7 @@ export const ptBR: Record<MessageKey, string> = {
   'surface.relief.filled':
     '{percent} % da superfície sem medição, preenchidos por interpolação',
   'surface.relief.coverage':
-    '{measured} % da superfície medida, {edge} % interpolados em {km} km na borda da área medida, {none} % sem medição (superfície de referência, sem relevo)',
+    '{measured} % da superfície medida, {edge} % interpolados em até {km} km na borda da área medida, {none} % sem medição (superfície de referência, sem relevo)',
   'surface.relief.here.none':
     'sem medição sob a visada: o solo desenhado é a superfície de referência, não uma superfície medida',
   'surface.relief.here.edge':

@@ -1,0 +1,110 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "europa-ice-up-close",
+  "title": {
+    "en": "Europa: the ice up close",
+    "fr": "Europe : la glace de près",
+    "es": "Europa: el hielo de cerca",
+    "pt-BR": "Europa: o gelo de perto"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-02-03T12:00:00.000Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "europa",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 February 2027, 12:00 UTC: a time chosen so that the Sun lights every place on this tour. Europa, a moon of Jupiter, is 3,122 km wide, a little less than our Moon. Look for craters: there are almost none. Dark lines run everywhere instead. The Galileo probe photographed a few strips of this ice from very close, and that is where we are going.",
+        "fr": "3 février 2027, 12:00 UTC : une heure choisie pour que le Soleil éclaire tous les lieux de cette visite. Europe, une lune de Jupiter, est large de 3 122 km, un peu moins que notre Lune. Cherchez des cratères : il n’y en a presque pas. À la place, des lignes sombres courent partout. La sonde Galileo a photographié de tout près quelques bandes de cette glace, et c’est là que nous allons.",
+        "es": "3 de febrero de 2027, 12:00 UTC: una hora elegida para que el Sol ilumine todos los lugares de esta visita. Europa, una luna de Júpiter, mide 3 122 km de ancho, un poco menos que nuestra Luna. Busca cráteres: casi no hay. En su lugar, líneas oscuras corren por todas partes. La sonda Galileo fotografió desde muy cerca algunas franjas de este hielo, y allí vamos.",
+        "pt-BR": "3 de fevereiro de 2027, 12:00 UTC: um horário escolhido para que o Sol ilumine todos os lugares desta visita. Europa, uma lua de Júpiter, tem 3 122 km de largura, um pouco menos que a nossa Lua. Procure crateras: quase não há. No lugar delas, linhas escuras correm por toda parte. A sonda Galileo fotografou bem de perto algumas faixas deste gelo, e é para lá que vamos."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Conamara Chaos",
+      "frameKm": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Conamara Chaos. It looks like a broken ice floe, and that is close to what it is. Blocks of ice have moved, turned and tipped over in something softer, and then everything froze again. You can follow a line on one block, lose it at the edge, and find it again on the next one, out of place. NASA sees in it a sign that the surface was reshaped fairly recently.",
+        "fr": "Conamara Chaos. On dirait une banquise brisée, et c’est presque cela. Des blocs de glace se sont déplacés, ont tourné, ont basculé dans une matière plus molle, puis tout a regelé. On peut suivre une ligne sur un bloc, la perdre au bord, et la retrouver sur le suivant, décalée. La NASA y voit le signe que la surface a été remodelée assez récemment.",
+        "es": "Conamara Chaos. Parece una banquisa rota, y es casi eso. Bloques de hielo se movieron, giraron y se inclinaron en una materia más blanda, y luego todo volvió a helarse. Se puede seguir una línea en un bloque, perderla en el borde y encontrarla en el siguiente, desplazada. La NASA ve en ello la señal de que la superficie se remodeló hace relativamente poco.",
+        "pt-BR": "Conamara Chaos. Parece uma banquisa quebrada, e é quase isso. Blocos de gelo se deslocaram, giraram e tombaram em uma matéria mais mole, e depois tudo congelou de novo. Dá para seguir uma linha em um bloco, perdê-la na borda e reencontrá-la no seguinte, fora do lugar. A NASA vê nisso o sinal de que a superfície foi remodelada há relativamente pouco tempo."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Cilix",
+      "frameKm": 45
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Cilix, a real crater, and a rare one. NASA gives it 20 km across, with a rim up to 500 m high. The middle has risen as high as the rim, and the floor seems to have bounced back into a dome after the impact. The ground is drawn in relief here, measured from pairs of Galileo pictures. Those heights only compare places with one another: no one has measured the height of the whole moon.",
+        "fr": "Cilix, un vrai cratère, et c’est rare ici. La NASA lui donne 20 km de large, avec un rebord haut de 500 m par endroits. Le milieu est monté aussi haut que le rebord, et le fond semble avoir rebondi en dôme après le choc. Le sol est ici dessiné en relief, mesuré sur des paires d’images de Galileo. Ces hauteurs comparent seulement les endroits entre eux : personne n’a mesuré celles de toute la lune.",
+        "es": "Cilix, un cráter de verdad, y aquí eso es raro. La NASA le da 20 km de ancho, con un borde de hasta 500 m de alto. El centro subió tanto como el borde, y el fondo parece haber rebotado en forma de domo tras el choque. El suelo se dibuja aquí en relieve, medido en pares de imágenes de Galileo. Esas alturas solo comparan unos lugares con otros: nadie ha medido las de toda la luna.",
+        "pt-BR": "Cilix, uma cratera de verdade, e isso é raro aqui. A NASA lhe dá 20 km de largura, com uma borda de até 500 m de altura. O centro subiu tanto quanto a borda, e o fundo parece ter ricocheteado em domo depois do choque. O solo aqui é desenhado em relevo, medido em pares de imagens da Galileo. Essas alturas só comparam os lugares entre si: ninguém mediu as de toda a lua."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Tyre",
+      "frameKm": 80
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Tyre, 149 km across (IAU), looks like a target. A large body struck here, but instead of a deep bowl it left rings, almost flat. One idea is that it punched through the ice into something softer below, perhaps liquid water. The blurred strips are not clouds: Galileo’s pictures have gaps there, filled with the general map.",
+        "fr": "Tyre, 149 km de large (UAI), ressemble à une cible. Un gros objet a frappé ici, mais au lieu d’une cuvette profonde, il a laissé des anneaux, presque plats. Une hypothèse : il aurait percé la glace jusqu’à une matière plus molle, peut-être de l’eau liquide. Les bandes floues ne sont pas des nuages : les images de Galileo ont là des trous, comblés avec la carte générale.",
+        "es": "Tyre, de 149 km de ancho (UAI), parece una diana. Un objeto grande chocó aquí, pero en vez de una cuenca profunda dejó anillos, casi planos. Una hipótesis: habría perforado el hielo hasta una materia más blanda, quizá agua líquida. Las franjas borrosas no son nubes: a las imágenes de Galileo les faltan partes ahí, rellenadas con el mapa general.",
+        "pt-BR": "Tyre, com 149 km de largura (UAI), parece um alvo. Um objeto grande bateu aqui, mas em vez de uma bacia funda deixou anéis, quase planos. Uma hipótese: ele teria furado o gelo até uma matéria mais mole, talvez água líquida. As faixas borradas não são nuvens: as imagens da Galileo têm falhas ali, preenchidas com o mapa geral."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Agenor Linea",
+      "frameKm": 44
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Agenor Linea. Most lines on Europa are dark; this one is bright. It is not a ridge but a nearly flat band, made of several long ribbons with fine stripes. To find out which came first, look at what cuts what: thin cracks cross the band, so they are younger than it. People had thought it was one of the youngest features on Europa. These pictures of September 1998 say probably not.",
+        "fr": "Agenor Linea. La plupart des lignes d’Europe sont sombres ; celle-ci est claire. Ce n’est pas une crête mais une bande presque plate, faite de plusieurs longs rubans finement rayés. Pour savoir qui est arrivé en premier, regardez qui coupe qui : de fines fissures traversent la bande, elles sont donc plus jeunes qu’elle. On la croyait parmi les traits les plus jeunes d’Europe. Ces images de septembre 1998 disent que non, sans doute.",
+        "es": "Agenor Linea. La mayoría de las líneas de Europa son oscuras; esta es clara. No es una cresta, sino una banda casi plana, hecha de varias cintas largas con rayas finas. Para saber qué llegó primero, mira qué corta a qué: finas grietas cruzan la banda, así que son más jóvenes que ella. Se creía que era uno de los rasgos más jóvenes de Europa. Estas imágenes de septiembre de 1998 dicen que probablemente no.",
+        "pt-BR": "Agenor Linea. A maioria das linhas de Europa é escura; esta é clara. Não é uma crista, e sim uma faixa quase plana, feita de várias fitas longas com listras finas. Para saber o que veio primeiro, veja o que corta o quê: fissuras finas atravessam a faixa, então são mais jovens que ela. Achava-se que ela estava entre os traços mais jovens de Europa. Estas imagens de setembro de 1998 dizem que provavelmente não."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "europa",
+      "distanceRadii": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Now you know why the rest of Europa looks blurred: only a few strips have been seen from this close. The Europa Clipper probe is on its way and should reach Jupiter in April 2030. It will pass close to Europa 49 times, with cameras and a radar to look inside the ice.",
+        "fr": "Vous savez maintenant pourquoi le reste d’Europe paraît flou : seules quelques bandes ont été vues d’aussi près. La sonde Europa Clipper est en route et doit atteindre Jupiter en avril 2030. Elle passera 49 fois tout près d’Europe, avec des caméras et un radar pour regarder dans la glace.",
+        "es": "Ahora ya sabes por qué el resto de Europa parece borroso: solo se han visto tan de cerca unas pocas franjas. La sonda Europa Clipper está en camino y debe llegar a Júpiter en abril de 2030. Pasará 49 veces muy cerca de Europa, con cámaras y un radar para mirar dentro del hielo.",
+        "pt-BR": "Agora você sabe por que o resto de Europa parece borrado: só algumas faixas foram vistas tão de perto. A sonda Europa Clipper está a caminho e deve chegar a Júpiter em abril de 2030. Ela vai passar 49 vezes bem perto de Europa, com câmeras e um radar para olhar dentro do gelo."
+      }
+    }
+  ]
+}

@@ -180,6 +180,17 @@ describe('ce que la mesure a le droit de dire', () => {
     );
   });
 
+  it('dit que des hauteurs relatives ne se comparent pas d’une aire à l’autre, et seulement alors (Europe)', () => {
+    const plain = build([sample(0, 100), sample(10, 350)], 10);
+    const relative = {
+      ...plain,
+      reference: { ...plain.reference, relative: true },
+    };
+    const sentence = cardEn['measure.ref.relative'];
+    expect(describeMeasure(relative, metric).reference).toContain(sentence);
+    expect(describeMeasure(plain, metric).reference).not.toContain(sentence);
+  });
+
   it("n'oublie aucune variable dans les phrases, en anglais comme en français", () => {
     const edge = build(
       [

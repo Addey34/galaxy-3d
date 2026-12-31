@@ -1,0 +1,82 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "io-mountains",
+  "title": {
+    "en": "Io: mountains that are not volcanoes",
+    "fr": "Io : des montagnes qui ne sont pas des volcans",
+    "es": "Ío: montañas que no son volcanes",
+    "pt-BR": "Io: montanhas que não são vulcões"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-02-03T04:00:00.000Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "io",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 February 2027, 04:00 UTC. Io, the moon of Jupiter with hundreds of volcanoes. You would expect its mountains to be volcanoes too. Almost none of them are. This tour visits two of them, in low sunlight, which brings out the relief. The heights drawn here were measured from pairs of Voyager 1 and Galileo pictures; they cover about half of Io, and the rest is drawn smooth.",
+        "fr": "3 février 2027, 04:00 UTC. Io, la lune de Jupiter aux centaines de volcans. On s’attendrait à ce que ses montagnes en soient aussi. Presque aucune n’en est un. Cette visite en montre deux, sous un Soleil assez bas, qui fait ressortir le relief. Les hauteurs dessinées ici ont été mesurées sur des paires d’images de Voyager 1 et de Galileo ; elles couvrent environ la moitié d’Io, et le reste est dessiné lisse.",
+        "es": "3 de febrero de 2027, 04:00 UTC. Ío, la luna de Júpiter con cientos de volcanes. Uno esperaría que sus montañas también lo fueran. Casi ninguna lo es. Esta visita muestra dos, con el Sol bastante bajo, que hace resaltar el relieve. Las alturas dibujadas aquí se midieron en pares de imágenes de la Voyager 1 y de Galileo; cubren cerca de la mitad de Ío, y el resto se dibuja liso.",
+        "pt-BR": "3 de fevereiro de 2027, 04:00 UTC. Io, a lua de Júpiter com centenas de vulcões. Seria de esperar que suas montanhas também fossem. Quase nenhuma é. Esta visita mostra duas, com o Sol bastante baixo, que realça o relevo. As alturas desenhadas aqui foram medidas em pares de imagens da Voyager 1 e da Galileo; elas cobrem cerca de metade de Io, e o resto é desenhado liso."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Boosaule Montes",
+      "frameKm": 240
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Boosaule Montes, 540 km from end to end (IAU). Its summit, about 18 km high according to NASA, is the highest known on Io: twice Everest, on a world barely larger than our Moon. In 2007 the New Horizons probe, on its way to Pluto, saw it stick out from the edge of Io like a tooth.",
+        "fr": "Boosaule Montes, 540 km d’un bout à l’autre (UAI). Son sommet, haut d’environ 18 km selon la NASA, est le plus élevé connu sur Io : deux fois l’Everest, sur un monde à peine plus grand que notre Lune. En 2007, la sonde New Horizons, en route vers Pluton, l’a vu dépasser du bord d’Io comme une dent.",
+        "es": "Boosaule Montes, 540 km de un extremo a otro (UAI). Su cumbre, de unos 18 km de altura según la NASA, es la más alta conocida en Ío: dos veces el Everest, en un mundo apenas mayor que nuestra Luna. En 2007 la sonda New Horizons, camino de Plutón, la vio sobresalir del borde de Ío como un diente.",
+        "pt-BR": "Boosaule Montes, 540 km de ponta a ponta (UAI). Seu cume, com cerca de 18 km de altura segundo a NASA, é o mais alto conhecido em Io: duas vezes o Everest, em um mundo pouco maior que a nossa Lua. Em 2007, a sonda New Horizons, a caminho de Plutão, o viu despontar na borda de Io como um dente."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Tohil Mons",
+      "frameKm": 300
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Tohil Mons, 5.4 km high, give or take 1.1 km. Two volcanic craters lie right beside it, to the north-east: the small one is Radegast Patera, the large one Tohil Patera. So a mountain and volcanoes can be neighbours here. Did one help the other to form? NASA says the question is still open.",
+        "fr": "Tohil Mons, 5,4 km de haut, à 1,1 km près. Deux cratères volcaniques sont juste à côté, au nord-est : le petit est Radegast Patera, le grand Tohil Patera. Ici, une montagne et des volcans peuvent donc être voisins. L’un a-t-il aidé l’autre à se former ? La NASA dit que la question reste ouverte.",
+        "es": "Tohil Mons, de 5,4 km de altura, con un margen de 1,1 km. Dos cráteres volcánicos están justo al lado, al noreste: el pequeño es Radegast Patera; el grande, Tohil Patera. Aquí, pues, una montaña y unos volcanes pueden ser vecinos. ¿Ayudó uno a formarse al otro? La NASA dice que la pregunta sigue abierta.",
+        "pt-BR": "Tohil Mons, com 5,4 km de altura, 1,1 km para mais ou para menos. Duas crateras vulcânicas ficam bem ao lado, a nordeste: a pequena é Radegast Patera, a grande, Tohil Patera. Aqui, portanto, uma montanha e vulcões podem ser vizinhos. Um ajudou o outro a se formar? A NASA diz que a pergunta continua em aberto."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "io",
+      "distanceRadii": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "If they are not volcanoes, what are they? The favourite answer: large blocks of the crust that have been squeezed until they broke and slid up over one another. They do not last for ever. On Galileo’s pictures, some mountains seem to be collapsing, with piles of debris at their feet.",
+        "fr": "Si ce ne sont pas des volcans, que sont-elles ? La réponse la plus admise : de grands blocs de croûte, comprimés jusqu’à casser et à monter les uns sur les autres. Elles ne durent pas toujours. Sur les images de Galileo, certaines semblent s’effondrer, avec des tas de débris à leur pied.",
+        "es": "Si no son volcanes, ¿qué son? La respuesta más aceptada: grandes bloques de corteza, comprimidos hasta romperse y montarse unos sobre otros. No duran para siempre. En las imágenes de Galileo, algunas parecen derrumbarse, con montones de escombros a sus pies.",
+        "pt-BR": "Se não são vulcões, o que são? A resposta mais aceita: grandes blocos de crosta, comprimidos até se quebrar e subir uns sobre os outros. Elas não duram para sempre. Nas imagens da Galileo, algumas parecem desmoronar, com montes de detritos aos seus pés."
+      }
+    }
+  ]
+}
