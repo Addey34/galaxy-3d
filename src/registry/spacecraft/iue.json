@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "iue",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "IUE",
+    "fr": "IUE",
+    "es": "IUE",
+    "pt-BR": "IUE"
+  },
+  "description": {
+    "en": "An ultraviolet telescope built by NASA, ESA and the United Kingdom, launched in January 1978 for three years. It worked until September 1996. It saw Halley’s Comet go by in 1986 and the great supernova of 1987, and stayed above the Atlantic so that astronomers could steer it live. Its path is shown until March 1990: later positions, taken from public elements, jump at times.",
+    "fr": "Un télescope ultraviolet de la NASA, de l’ESA et du Royaume-Uni, lancé en janvier 1978 pour trois ans. Il a servi jusqu’en septembre 1996. Il a vu passer la comète de Halley en 1986 et la grande supernova de 1987, et restait au-dessus de l’Atlantique pour que les astronomes le pilotent en direct. Sa route est montrée jusqu’en mars 1990 : les positions suivantes, tirées d’éléments publics, sautent par moments.",
+    "es": "Un telescopio ultravioleta de la NASA, la ESA y el Reino Unido, lanzado en enero de 1978 para tres años. Funcionó hasta septiembre de 1996. Vio pasar el cometa Halley en 1986 y la gran supernova de 1987, y permanecía sobre el Atlántico para que los astrónomos lo manejaran en directo. Su ruta se muestra hasta marzo de 1990: las posiciones posteriores, tomadas de elementos públicos, saltan a veces.",
+    "pt-BR": "Um telescópio ultravioleta da NASA, da ESA e do Reino Unido, lançado em janeiro de 1978 para três anos. Funcionou até setembro de 1996. Viu passar o cometa Halley em 1986 e a grande supernova de 1987, e ficava sobre o Atlântico para que os astrônomos o conduzissem ao vivo. Sua rota é mostrada até março de 1990: as posições seguintes, tiradas de elementos públicos, saltam às vezes."
+  },
+  "launchDate": "1978-01-26",
+  "color": "0xc79bff",
+  "identifiers": {
+    "naif": -110637
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -110637: \"January 26, 1978 @ 17:36 UTC by a Thor-Delta\""
+    },
+    "launchVehicle": {
+      "value": "Thor-Delta 2914",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -110637: \"Thor-Delta 2914\""
+    },
+    "launchSite": {
+      "value": "KSC/LC-17A",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -110637: \"Launched from KSC/LC-17A (USA)\""
+    },
+    "massKg": {
+      "value": 644,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -110637: \"Launch mass: 644 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "1978-01-28T00:00:00Z",
+      "to": "1990-03-11T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1978-01-28T00:00:00Z",
+          "1990-03-11T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "esa-iso",
+  "role": "fact-source",
+  "publisher": "ESA",
+  "title": "ISO overview",
+  "url": "https://www.esa.int/Science_Exploration/Space_Science/ISO_overview",
+  "kind": "agency",
+  "accessed": "2026-12-31"
+}

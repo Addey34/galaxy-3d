@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "iso",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "ISO",
+    "fr": "ISO",
+    "es": "ISO",
+    "pt-BR": "ISO"
+  },
+  "description": {
+    "en": "ESA’s infrared observatory, launched in November 1995. Its telescope was kept close to absolute zero by liquid helium, and it found water vapour almost everywhere it looked. The helium ran out in April 1998 and it was switched off on 16 May. Its elongated orbit took almost 24 hours and climbed to about 71,000 kilometres above the ground.",
+    "fr": "L’observatoire infrarouge de l’ESA, lancé en novembre 1995. De l’hélium liquide gardait son télescope près du zéro absolu, et il a trouvé de la vapeur d’eau presque partout où il a regardé. L’hélium s’est épuisé en avril 1998 et il a été éteint le 16 mai. Son orbite allongée durait presque 24 heures et montait à environ 71 000 kilomètres du sol.",
+    "es": "El observatorio infrarrojo de la ESA, lanzado en noviembre de 1995. El helio líquido mantenía su telescopio cerca del cero absoluto, y encontró vapor de agua casi en todas partes donde miró. El helio se agotó en abril de 1998 y se apagó el 16 de mayo. Su órbita alargada duraba casi 24 horas y subía a unos 71 000 kilómetros del suelo.",
+    "pt-BR": "O observatório infravermelho da ESA, lançado em novembro de 1995. O hélio líquido mantinha seu telescópio perto do zero absoluto, e ele encontrou vapor d’água em quase todo lugar para onde olhou. O hélio acabou em abril de 1998 e ele foi desligado em 16 de maio. Sua órbita alongada durava quase 24 horas e subia a cerca de 71 000 quilômetros do solo."
+  },
+  "launchDate": "1995-11-17",
+  "color": "0xff9a6b",
+  "identifiers": {
+    "naif": -640
+  },
+  "facts": {
+    "launchDate": {
+      "source": "esa-iso",
+      "method": "measured",
+      "citation": "spaceport in Kourou, French Guiana, on 17 November 1995"
+    },
+    "launchVehicle": {
+      "value": "Ariane 44P",
+      "source": "esa-iso",
+      "method": "measured",
+      "citation": "ISO was launched by an Ariane 44P launcher"
+    },
+    "launchSite": {
+      "value": "Kourou, French Guiana",
+      "source": "esa-iso",
+      "method": "measured",
+      "citation": "spaceport in Kourou, French Guiana, on 17 November 1995"
+    },
+    "massKg": {
+      "value": 2400,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -640: \"Launch mass: 2400 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "1995-11-18T00:00:00Z",
+      "to": "1998-07-16T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1995-11-18T00:00:00Z",
+          "1998-07-16T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

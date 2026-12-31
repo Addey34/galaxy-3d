@@ -105,6 +105,8 @@ export const ENDED = {
   snoopy: 'le JPL ne sert que cinq jours, reconstitués en 2012',
   integral:
     'éléments publics après janvier 2005, qui sautent (mesuré le 2026-12-31)',
+  iue: 'éléments publics qui sautent de plus d’un million de km en août 1990 (mesuré le 2026-12-31) ; éteinte en 1996',
+  halca: 'opérations closes le 2005-11-30',
 };
 
 /**

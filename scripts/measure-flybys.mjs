@@ -1684,9 +1684,11 @@ for (const enc of [
         (gridEnd(entry) - UNIX_EPOCH_JD) * MS_PER_DAY -
           msOfIso(stopOnGrid(stepMinutes)) >
           2 * 60_000;
-      const reaching = (smallBody ? [] : [...candidates, 5]).filter(
-        (step) => !leavesTail(step)
-      );
+      // Ce pas de 5 min ne vaut que pour une arrivée : sur une phase EN ORBITE il court-circuitait la recherche des poussées qui suit, et
+      // demandait 175 Mo pour sept observatoires de la Terre (2026-12-31).
+      const reaching = (
+        smallBody ? [] : orbital ? candidates : [...candidates, 5]
+      ).filter((step) => !leavesTail(step));
       for (const stepMinutes of reaching.length > 0 ? reaching : candidates) {
         const stopIso = stopOnGrid(stepMinutes);
         const states = await segmentStates(

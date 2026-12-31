@@ -1344,6 +1344,14 @@ const ARTICLES = {
       'ellipsoid 20 meters along its short axes and 40 meters along its major axis',
     ],
   },
+  // ISO (2026-12-31) : ni le NSSDCA ni l'en-tête d'Horizons ne donnent sa date de lancement, l'ESA si.
+  'esa-iso': {
+    url: 'https://www.esa.int/Science_Exploration/Space_Science/ISO_overview',
+    quotes: [
+      'ISO was launched by an Ariane 44P launcher',
+      'spaceport in Kourou, French Guiana, on 17 November 1995',
+    ],
+  },
   'cneos-2008-tc3': {
     url: 'https://cneos.jpl.nasa.gov/news/2008tc3.html',
     quotes: ['it was estimated to be in the range of 2-5 meters in diameter'],

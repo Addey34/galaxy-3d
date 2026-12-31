@@ -2134,6 +2134,12 @@
       "reason": "phase"
     },
     {
+      "probe": "halca",
+      "body": "earth",
+      "planAt": "2005-02-04T03:14:00.000Z",
+      "reason": "phase"
+    },
+    {
       "probe": "hayabusa",
       "body": "earth",
       "planAt": "2010-06-13T13:29:00.000Z",
@@ -2209,6 +2215,18 @@
       "probe": "integral",
       "body": "earth",
       "planAt": "2002-10-22T18:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "iso",
+      "body": "earth",
+      "planAt": "1995-11-18T01:44:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "iue",
+      "body": "earth",
+      "planAt": "1979-07-25T16:14:00.000Z",
       "reason": "phase"
     },
     {
@@ -2416,6 +2434,12 @@
       "reason": "phase"
     },
     {
+      "probe": "mms",
+      "body": "earth",
+      "planAt": "2024-03-02T05:44:00.000Z",
+      "reason": "phase"
+    },
+    {
       "probe": "mmx",
       "body": "earth",
       "planAt": "2026-10-20T00:14:00.000Z",
@@ -2620,6 +2644,12 @@
       "reason": "phase"
     },
     {
+      "probe": "sdo",
+      "body": "earth",
+      "planAt": "2010-03-11T11:44:00.000Z",
+      "reason": "phase"
+    },
+    {
       "probe": "slim",
       "body": "earth",
       "planAt": "2023-09-18T19:14:00.000Z",
@@ -2647,6 +2677,12 @@
       "probe": "slim",
       "body": "moon",
       "planAt": "2023-12-25T14:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "smile",
+      "body": "earth",
+      "planAt": "2026-09-15T02:14:00.000Z",
       "reason": "phase"
     },
     {
@@ -2911,6 +2947,12 @@
       "probe": "wmap",
       "body": "earth",
       "planAt": "2001-07-17T03:44:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "xmm-newton",
+      "body": "earth",
+      "planAt": "2017-01-12T03:14:00.000Z",
       "reason": "phase"
     }
   ]

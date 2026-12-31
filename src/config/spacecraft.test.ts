@@ -198,6 +198,12 @@ describe('launch dates agree with the ephemeris coverage', () => {
     'osiris-rex-capsule': '2023-08-25',
     snoopy: '1969-05-23',
     'stardust-capsule': '2005-12-28',
+    // Observatoires de la Terre (2026-12-31) : le début de la plus longue suite de positions sans rupture qu'Horizons serve d'eux.
+    halca: '1997-03-01',
+    mms: '2023-10-28',
+    sdo: '2010-03-10',
+    smile: '2026-09-15',
+    'xmm-newton': '2016-11-06',
   };
 
   it.each(SPACECRAFT_MISSIONS.map((m) => [m.name, m.launchDate] as const))(

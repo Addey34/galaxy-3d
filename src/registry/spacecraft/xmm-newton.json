@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "xmm-newton",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "XMM-Newton",
+    "fr": "XMM-Newton",
+    "es": "XMM-Newton",
+    "pt-BR": "XMM-Newton"
+  },
+  "description": {
+    "en": "ESA’s X-ray observatory, launched in December 1999 and still at work. It studies black holes, neutron stars and galaxy clusters, whose X-rays the air stops before they reach the ground. It goes around the Earth in 48 hours, far outside the radiation belts for most of the way. Its path is shown from November 2016: earlier positions, taken from public elements, jump at times.",
+    "fr": "L’observatoire des rayons X de l’ESA, lancé en décembre 1999 et toujours au travail. Il étudie les trous noirs, les étoiles à neutrons et les amas de galaxies, dont l’air arrête les rayons X avant le sol. Il fait le tour de la Terre en 48 heures, loin des ceintures de radiations la plupart du temps. Sa route est montrée depuis novembre 2016 : les positions d’avant, tirées d’éléments publics, sautent par moments.",
+    "es": "El observatorio de rayos X de la ESA, lanzado en diciembre de 1999 y todavía en servicio. Estudia agujeros negros, estrellas de neutrones y cúmulos de galaxias, cuyos rayos X detiene el aire antes del suelo. Da la vuelta a la Tierra en 48 horas, lejos de los cinturones de radiación la mayor parte del tiempo. Su ruta se muestra desde noviembre de 2016: las posiciones anteriores, tomadas de elementos públicos, saltan a veces.",
+    "pt-BR": "O observatório de raios X da ESA, lançado em dezembro de 1999 e ainda em atividade. Estuda buracos negros, estrelas de nêutrons e aglomerados de galáxias, cujos raios X o ar detém antes do solo. Dá a volta na Terra em 48 horas, longe dos cinturões de radiação na maior parte do tempo. Sua rota é mostrada desde novembro de 2016: as posições anteriores, tiradas de elementos públicos, saltam às vezes."
+  },
+  "launchDate": "1999-12-10",
+  "color": "0x8fb4ff",
+  "identifiers": {
+    "naif": -125989
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -125989: \"It launched December 10, 1999\""
+    },
+    "launchVehicle": {
+      "value": "Ariane 504",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -125989: \"an Ariane 504\""
+    },
+    "launchSite": {
+      "value": "Kourou, French Guiana",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -125989: \"the ESA base at Kourou, French Guiana\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Horizons notice, the source read for this spacecraft, does not give its mass.",
+        "fr": "La notice de JPL Horizons, la source lue pour cet engin, ne donne pas sa masse.",
+        "es": "La nota de JPL Horizons, la fuente leída para esta nave, no da su masa.",
+        "pt-BR": "A nota do JPL Horizons, a fonte lida para esta nave, não informa sua massa."
+      }
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2016-11-06T00:00:00Z",
+      "to": "2027-01-29T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2016-11-06T00:00:00Z",
+          "2027-01-29T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -369,6 +369,12 @@
    "investigations": 1,
    "instruments": 2,
    "bytes": 642
+  },
+  "iue": {
+   "hosts": 1,
+   "investigations": 2,
+   "instruments": 3,
+   "bytes": 1035
   }
  },
  "absent": {
@@ -424,6 +430,12 @@
   "stardust-capsule": true,
   "osiris-rex-capsule": true,
   "omotenashi": true,
-  "odin": true
+  "odin": true,
+  "iso": true,
+  "xmm-newton": true,
+  "halca": true,
+  "sdo": true,
+  "mms": true,
+  "smile": true
  }
 }

@@ -550,9 +550,12 @@ const BOLD_CHAR_WIDTH = 0.62;
  */
 function titleSvg(displayName: string, clean: (v: string) => string): string {
   const width = CARD_WIDTH - TEXT_LEFT - TEXT_RIGHT_MARGIN;
-  // Un sigle est plus large que des minuscules : une capitale qui en suit une autre compte pour 1,2 (OMOTENASHI, 2026-12-31).
+  // Un sigle est plus large que des minuscules : une capitale qui en suit une autre compte pour 1,2 (OMOTENASHI, 2026-12-31), un M qui en suit
+  // une autre pour 1,6 (XMM-Newton).
   const chars = (text: string): number =>
-    [...text].length + 0.2 * (text.match(/(?<=\p{Lu})\p{Lu}/gu)?.length ?? 0);
+    [...text].length +
+    0.2 * (text.match(/(?<=\p{Lu})\p{Lu}/gu)?.length ?? 0) +
+    0.4 * (text.match(/(?<=\p{Lu})M/gu)?.length ?? 0);
   const fits = (text: string, size: number): boolean =>
     chars(text) * size * BOLD_CHAR_WIDTH <= width;
   const line = (text: string, y: number, size: number): string =>
