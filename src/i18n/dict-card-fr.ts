@@ -25,6 +25,31 @@ export const cardFr: Record<CardMessageKey, string> = {
   'frontiers.view.oort': 'Le nuage d’Oort',
   'frontiers.about.oort':
     'Personne ne l’a jamais vu. Des comètes venues de très loin, de toutes les directions, font penser à un immense réservoir de corps glacés. Ses bords sont des estimations : il commencerait entre 2 000 et 5 000 fois la distance Terre-Soleil et finirait entre 10 000 et 100 000. On dessine les limites les plus larges.',
+  'shield.title': 'Boucliers magnétiques',
+  'shield.button': 'Voir son bouclier magnétique',
+  'shield.edge': 'Bord à {distance}',
+  'shield.squeezed': 'Serré, {distance}',
+  'shield.relaxed': 'Relâché, {distance}',
+  'shield.wind': 'Vent du Soleil',
+  'shield.spinAxis': 'Axe de rotation',
+  'shield.magneticAxis': 'Axe magnétique',
+  'shield.oneAxis': 'Rotation et magnétisme, même axe',
+  'shield.note.own':
+    'Distances comptées depuis le centre de la planète. La forme a été mesurée sur place. La queue continue bien au-delà du dessin.',
+  'shield.note.borrowed':
+    'Distances comptées depuis le centre de la planète. Seul le bord côté Soleil a été mesuré : la forme de la queue est celle qu’on a mesurée autour de la Terre. Elle continue bien au-delà du dessin.',
+  'frontiers.about.mercuryShield':
+    'Le champ magnétique de Mercure n’a qu’un centième de la force du nôtre. Il arrête tout de même le vent du Soleil, à 1 100 km du sol en moyenne. Les deux contours montrent le bouclier par vent fort et par vent plus faible.',
+  'frontiers.about.earthShield':
+    'Le vent du Soleil bute sur le champ magnétique de la Terre à environ 65 000 km, dix fois le rayon de la planète, puis l’étire en une longue queue de l’autre côté. Le bord bouge sans cesse : en janvier 1997, une tempête solaire l’a repoussé plus près que les satellites géostationnaires, qui tournent à 42 000 km. La Lune, elle, est six fois plus loin que le bord.',
+  'frontiers.about.jupiterShield':
+    'Selon la force du vent, le bord se tient le plus souvent vers 4,5 ou vers 6,6 millions de km : ce sont les deux contours. Le Soleil entier y passerait trois fois. Les quatre grandes lunes restent à l’abri, et la queue s’étire jusqu’à l’orbite de Saturne.',
+  'frontiers.about.saturnShield':
+    'Le bord se tient le plus souvent vers 1,3 ou vers 1,6 million de km. Titan tourne juste derrière et passe 95 % de son temps à l’abri. Le 1er décembre 2013, une tempête solaire a repoussé le bord plus près que Titan : la sonde Cassini l’a trouvé dehors, en plein vent.',
+  'frontiers.about.uranusShield':
+    'Un seul engin y est passé : Voyager 2, en janvier 1986, a trouvé le bord à 460 000 km. L’axe magnétique penche de 59° sur l’axe de rotation et ne passe même pas par le centre : le bouclier se tord à chaque tour. Le dessin respecte cet angle, pas le côté où il penche à une date donnée. En 2025, en suivant ses aurores, Hubble a mesuré la durée de son jour mille fois mieux qu’avant.',
+  'frontiers.about.neptuneShield':
+    'Un seul engin ici aussi : Voyager 2, le 25 août 1989, a repéré le bord vers 660 000 km. L’axe magnétique penche de 47° sur l’axe de rotation, et passe loin du centre. Le dessin respecte cet angle, pas le côté où il penche à une date donnée. Triton tourne bien à l’abri.',
   'interior.label': 'L’intérieur, en coupe',
   'interior.read': 'lu le {day}',
   'interior.scale':

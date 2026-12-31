@@ -67,25 +67,115 @@ const LAGRANGE = {
   url: 'https://www.esa.int/Enabling_Support/Operations/What_are_Lagrange_points',
 };
 
-/** La page lue pour chaque vue, le 31 décembre 2026. */
-export const FRONTIER_SOURCES: Record<
-  FrontierView,
-  { publisher: string; title: string; url: string }
-> = {
-  earthPoints: LAGRANGE,
-  jupiterPoints: {
-    publisher: 'NASA',
-    title: 'What are Lagrange Points?',
-    url: 'https://science.nasa.gov/solar-system/resources/faq/what-are-lagrange-points/',
-  },
-  heliosphere: {
-    publisher: 'NASA',
-    title: 'Voyager Interstellar Mission',
-    url: 'https://science.nasa.gov/mission/voyager/interstellar-mission/',
-  },
-  oort: {
-    publisher: 'NASA',
-    title: 'Oort Cloud: Facts',
-    url: 'https://science.nasa.gov/solar-system/oort-cloud/facts/',
-  },
-};
+const article = (
+  publisher: string,
+  title: string,
+  doi: string
+): FrontierSource => ({ publisher, title, url: `https://doi.org/${doi}` });
+/** Les inclinaisons des axes magnétiques, planète par planète. */
+const factSheet = (planet: string): FrontierSource => ({
+  publisher: 'NASA NSSDCA',
+  title: `${planet} Fact Sheet`,
+  url: `https://nssdc.gsfc.nasa.gov/planetary/factsheet/${planet.toLowerCase()}fact.html`,
+});
+
+export interface FrontierSource {
+  publisher: string;
+  title: string;
+  url: string;
+}
+
+/** Les pages lues pour chaque vue, le 31 décembre 2026. */
+export const FRONTIER_SOURCES: Record<FrontierView, readonly FrontierSource[]> =
+  {
+    earthPoints: [LAGRANGE],
+    jupiterPoints: [
+      {
+        publisher: 'NASA',
+        title: 'What are Lagrange Points?',
+        url: 'https://science.nasa.gov/solar-system/resources/faq/what-are-lagrange-points/',
+      },
+    ],
+    heliosphere: [
+      {
+        publisher: 'NASA',
+        title: 'Voyager Interstellar Mission',
+        url: 'https://science.nasa.gov/mission/voyager/interstellar-mission/',
+      },
+    ],
+    oort: [
+      {
+        publisher: 'NASA',
+        title: 'Oort Cloud: Facts',
+        url: 'https://science.nasa.gov/solar-system/oort-cloud/facts/',
+      },
+    ],
+    mercuryShield: [
+      article(
+        'Winslow et al. 2013',
+        'Mercury’s magnetopause and bow shock',
+        '10.1002/jgra.50237'
+      ),
+      factSheet('Mercury'),
+    ],
+    earthShield: [
+      article(
+        'Shue et al. 1997',
+        'Magnetopause size and shape',
+        '10.1029/97JA00196'
+      ),
+      article(
+        'Shue et al. 1998',
+        'Magnetopause location under extreme solar wind',
+        '10.1029/98JA01103'
+      ),
+      factSheet('Earth'),
+    ],
+    jupiterShield: [
+      article(
+        'Joy et al. 2002',
+        'Jovian magnetopause and bow shock locations',
+        '10.1029/2001JA009146'
+      ),
+      {
+        publisher: 'NASA',
+        title: 'Jupiter: Facts',
+        url: 'https://science.nasa.gov/jupiter/jupiter-facts/',
+      },
+      factSheet('Jupiter'),
+    ],
+    saturnShield: [
+      article(
+        'Achilleos et al. 2008',
+        'Large-scale dynamics of Saturn’s magnetopause',
+        '10.1029/2008JA013265'
+      ),
+      {
+        publisher: 'NASA',
+        title: 'Cassini Catches Titan Naked in the Solar Wind',
+        url: 'https://www.nasa.gov/solar-system/cassini-catches-titan-naked-in-the-solar-wind/',
+      },
+      factSheet('Saturn'),
+    ],
+    uranusShield: [
+      article(
+        'Ness et al. 1986',
+        'Magnetic Fields at Uranus',
+        '10.1126/science.233.4759.85'
+      ),
+      {
+        publisher: 'ESA/Hubble',
+        title: 'Uranus’s rotation rate',
+        url: 'https://esahubble.org/news/heic2503/',
+      },
+      factSheet('Uranus'),
+    ],
+    neptuneShield: [
+      article(
+        'Ness et al. 1989',
+        'Magnetic Fields at Neptune',
+        '10.1126/science.246.4936.1473'
+      ),
+      factSheet('Neptune'),
+    ],
+  };

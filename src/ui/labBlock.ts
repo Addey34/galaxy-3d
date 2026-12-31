@@ -19,6 +19,7 @@ import { perCatalogue } from '@/config/worldsOnDemand';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
+import { shieldView } from '@/core/frontierView';
 import type { ObservationActions } from './observationAccess';
 
 const KINDS = perCatalogue(
@@ -55,9 +56,14 @@ export function setupLabBlock(
   atmosphere.className = 'bi-lab-button';
   atmosphere.id = 'lab-atmosphere';
   atmosphere.hidden = true;
+  // Le bouclier magnétique (lot 40) : les six planètes qui en ont un à elles.
+  const shield = document.createElement('button');
+  shield.type = 'button';
+  shield.className = 'bi-lab-button';
+  shield.id = 'see-shield';
   const note = document.createElement('p');
   note.className = 'bi-lab-note';
-  buttons.append(compare, orbit, atmosphere);
+  buttons.append(compare, orbit, atmosphere, shield);
   box.append(buttons, note);
   anchor.before(box);
 
@@ -82,6 +88,8 @@ export function setupLabBlock(
     compare.textContent = t('lab.card.button');
     orbit.hidden = !inLaplace;
     orbit.textContent = t('lab.exp.orbit');
+    shield.hidden = !shieldView(current);
+    shield.textContent = t('shield.button');
     note.textContent =
       gravity || scale ? t('lab.card.note') : t('lab.card.unavailable');
     compare.dataset['experiment'] = gravity ? 'gravity' : 'scale';
@@ -104,6 +112,10 @@ export function setupLabBlock(
   orbit.addEventListener('click', () =>
     observation.openLab({ experiment: 'orbit' })
   );
+  shield.addEventListener('click', () => {
+    const view = shown && shieldView(shown);
+    if (view) observation.showFrontier(view);
+  });
   atmosphere.addEventListener('click', () => {
     if (shown) observation.openLab({ experiment: 'atmosphere', body: shown });
   });

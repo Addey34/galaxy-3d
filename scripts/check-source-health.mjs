@@ -102,6 +102,18 @@ export const FRONTIER_PAGES = [
     url: 'https://science.nasa.gov/solar-system/oort-cloud/facts/',
     word: '100,000',
   },
+  {
+    url: 'https://science.nasa.gov/jupiter/jupiter-facts/',
+    word: 'as far as Saturn',
+  },
+  {
+    url: 'https://www.nasa.gov/solar-system/cassini-catches-titan-naked-in-the-solar-wind/',
+    word: 'Titan spends about 95 percent',
+  },
+  {
+    url: 'https://esahubble.org/news/heic2503/',
+    word: '1000 times',
+  },
 ];
 
 /** Les pages dont viennent les coupes (lot 35), et un nombre que chacune doit porter : le premier que `interiors:generate` y cherche. */

@@ -1,3 +1,4 @@
+import type { FrontierView } from '@/core/frontierView';
 import type { LabRequest } from './labPanel';
 import type { MissionJournalRequest } from './missionJournal';
 
@@ -18,6 +19,8 @@ export interface ObservationActions {
   startTour(id: string): Promise<boolean>;
   /** Allume la couche des satellites en orbite, comme sa case. */
   showSatellites(): void;
+  /** Montre une vue des frontières et sa carte : le bouclier magnétique de la planète ouverte. */
+  showFrontier(view: FrontierView): void;
   /** Ouvre la vue du voisinage solaire. */
   openNeighbourhood(): void;
   /** Ouvre le laboratoire scientifique (GAL-SCIENCE-LAB-001), au besoin sur un monde ou une expérience. */

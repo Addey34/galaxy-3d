@@ -33,6 +33,31 @@ export const cardEn = {
   'frontiers.view.oort': 'The Oort cloud',
   'frontiers.about.oort':
     'Nobody has ever seen it. Comets that come from very far, from every direction, suggest a huge reservoir of icy bodies. Its edges are estimates: it would begin between 2,000 and 5,000 times the Earth-Sun distance and end between 10,000 and 100,000. The widest limits are drawn.',
+  'shield.title': 'Magnetic shields',
+  'shield.button': 'See its magnetic shield',
+  'shield.edge': 'Edge at {distance}',
+  'shield.squeezed': 'Squeezed, {distance}',
+  'shield.relaxed': 'Relaxed, {distance}',
+  'shield.wind': 'Solar wind',
+  'shield.spinAxis': 'Rotation axis',
+  'shield.magneticAxis': 'Magnetic axis',
+  'shield.oneAxis': 'Rotation and magnetism, same axis',
+  'shield.note.own':
+    'Distances are counted from the centre of the planet. The shape was measured on the spot. The tail goes on well beyond the drawing.',
+  'shield.note.borrowed':
+    'Distances are counted from the centre of the planet. Only the edge facing the Sun was measured: the shape of the tail is the one measured around the Earth. It goes on well beyond the drawing.',
+  'frontiers.about.mercuryShield':
+    'Mercury’s magnetic field is only one hundredth as strong as ours. It still stops the solar wind, 1,100 km above the ground on average. The two outlines show the shield in strong wind and in weaker wind.',
+  'frontiers.about.earthShield':
+    'The solar wind runs into the Earth’s magnetic field about 65,000 km away, ten times the radius of the planet, then stretches it into a long tail on the other side. The edge never stops moving: in January 1997, a solar storm pushed it closer than the geostationary satellites, which orbit at 42,000 km. The Moon is six times farther than the edge.',
+  'frontiers.about.jupiterShield':
+    'Depending on how hard the wind blows, the edge is most often near 4.5 or near 6.6 million km: these are the two outlines. The whole Sun would fit in there three times. The four large moons stay sheltered, and the tail stretches as far as the orbit of Saturn.',
+  'frontiers.about.saturnShield':
+    'The edge is most often near 1.3 or near 1.6 million km. Titan orbits just behind it and spends 95% of its time sheltered. On 1 December 2013, a solar storm pushed the edge closer than Titan: the Cassini probe found the moon outside, in the full wind.',
+  'frontiers.about.uranusShield':
+    'Only one spacecraft has been there: Voyager 2, in January 1986, found the edge at 460,000 km. The magnetic axis is tilted by 59° from the rotation axis and does not even pass through the centre: the shield twists with every turn. The drawing keeps this angle, not the side it leans to on a given date. In 2025, by following its auroras, Hubble measured the length of its day a thousand times better than before.',
+  'frontiers.about.neptuneShield':
+    'Only one spacecraft here too: Voyager 2, on 25 August 1989, spotted the edge near 660,000 km. The magnetic axis is tilted by 47° from the rotation axis, and passes far from the centre. The drawing keeps this angle, not the side it leans to on a given date. Triton orbits well inside.',
   'interior.label': 'Inside, in cross-section',
   'interior.read': 'read on {day}',
   'interior.scale':

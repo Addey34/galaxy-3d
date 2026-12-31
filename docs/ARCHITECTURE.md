@@ -3069,6 +3069,16 @@ si on est dehors et si elle se lit ; ronde parce que sa forme est inconnue, et l
 recul pour UNE vue : elle revient avec une autre cible, un autre mode ou la fermeture. L'étape de visite `showFrontiers` cadre les mêmes
 quatre vues (`core/frontierView`) et éteint la couche à la fin si c'est elle qui l'avait allumée.
 
+**Les boucliers magnétiques (lot 40, 2026-12-31).** Six vues de plus dans la couche des frontières (`<planète>Shield` de `core/frontierView`),
+offertes aussi par la fiche des six planètes (`#see-shield`) et par la visite `magnetic-shields`. `config/magneticShields` porte la distance
+publiée du bord côté Soleil, dans le rayon que chaque étude prend pour unité, et le pôle du dipôle (fiches du NSSDCA) ; `core/magnetopause` donne
+la forme, la loi de Shue et al. (1997). Elle a été mesurée autour de la Terre et de Mercure ; les géantes empruntent celle de la Terre, et la
+carte le dit. Témoins : le rayon de la queue de Mercure publié par MESSENGER, retrouvé par la formule, et Titan du côté du Soleil le
+1er décembre 2013. `ui/magneticShield` dessine à VRAIE ÉCHELLE seulement : choisir un bouclier en Éducatif passe en Explo, et revenir en
+Éducatif, choisir un autre monde ou fermer la carte l'efface et recentre l'objectif (`setLensShift`). Sur un téléphone la fiche se range, sinon
+elle et la carte couvraient tout le dessin. Pour Uranus et Neptune seul l'angle de l'axe est juste : la scène tourne avec la durée du jour
+mesurée par Voyager 2, trop peu fine pour dire de quel côté il penche à une date donnée (Hubble a corrigé celle d'Uranus de 28 s en 2025). L'axe est dessiné par le centre, alors que le dipôle est décalé.
+
 **L'intérieur des mondes, en coupe (lot 35, 2026-12-31).** `scripts/interior-targets.json` déclare, de la surface au centre, chaque couche
 avec sa mesure telle qu'elle est publiée (épaisseur, rayon, ou part du rayon) et la phrase qui la donne ; `pnpm interiors:generate` refuse une
 phrase absente de la page lue, un nombre absent de la phrase, une frontière que rien ne fixe et deux mesures qui se contredisent. Une couche

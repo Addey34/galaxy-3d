@@ -417,7 +417,13 @@
                   "earthPoints",
                   "jupiterPoints",
                   "heliosphere",
-                  "oort"
+                  "oort",
+                  "mercuryShield",
+                  "earthShield",
+                  "jupiterShield",
+                  "saturnShield",
+                  "uranusShield",
+                  "neptuneShield"
                 ]
               }
             },

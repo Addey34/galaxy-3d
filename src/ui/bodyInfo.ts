@@ -727,6 +727,8 @@ export interface BodyInfoPanel {
    * `ui/positionProvenance.ts` quand la date de la scène change. `null` masque le bloc.
    */
   updatePosition(text: PositionText | null): void;
+  /** Range la fiche sans désélectionner : ⓘ la rouvre. */
+  fold(): void;
   /** Corps dont la fiche est ouverte (ou repliée mais sélectionné), sinon `null`. */
   currentBody(): string | null;
 }
@@ -740,6 +742,7 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
       updateLive: () => {},
       updatePosition: () => {},
       currentBody: () => null,
+      fold: () => {},
     };
 
   const dot = panel.querySelector<HTMLElement>('.bi-dot')!;
@@ -1252,6 +1255,7 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
     hide,
     updateLive,
     updatePosition,
+    fold: collapse,
     currentBody: () => currentName,
   };
 }

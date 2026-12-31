@@ -44,6 +44,7 @@ import {
   OORT_OUTER_AU,
   SHOCK_AU,
 } from '@/config/frontiers';
+import { FRONTIER_VIEWS, shieldPlanet } from '@/core/frontierView';
 import { escapeHtml } from './bodyLandingPage';
 import {
   type DocText,
@@ -2088,11 +2089,18 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
     )
   );
 
-  const frontierLinks = [
-    ...new Map(Object.values(FRONTIER_SOURCES).map((s) => [s.url, s])).values(),
-  ]
-    .map((s) => link(s.url, `${s.publisher}, ${s.title}`))
-    .join(' ; ');
+  const linksOf = (shields: boolean): string =>
+    [
+      ...new Map(
+        FRONTIER_VIEWS.filter((v) => !!shieldPlanet(v) === shields)
+          .flatMap((v) => FRONTIER_SOURCES[v])
+          .map((s) => [s.url, s])
+      ).values(),
+    ]
+      .map((s) => link(s.url, `${s.publisher}, ${s.title}`))
+      .join(' ; ');
+  const frontierLinks = linksOf(false);
+  const shieldLinks = linksOf(true);
   const au = (n: number): string =>
     new Intl.NumberFormat(locale).format(Math.round(n));
   const [shock, heliopause, inner, outer] = [
@@ -2115,6 +2123,12 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Une couche facultative, éteinte par défaut. Les points de Lagrange sont calculés à partir de la position de la planète et des masses publiées ; comparés aux trajectoires réelles, le télescope James Webb tourne bien autour de L2 et l’observatoire SOHO autour de L1. La bulle du Soleil est dessinée d’après les quatre seuls passages jamais mesurés, ceux des deux sondes Voyager, à l’endroit que JPL Horizons donne pour la sonde ce jour-là. Le choc terminal est dessiné à ${shock} unités astronomiques et l’héliopause à ${heliopause}, la moyenne de deux passages chacun : leur vraie forme est inconnue. Le nuage d’Oort n’a jamais été observé ; les limites les plus larges que donne la NASA sont dessinées, ${inner} et ${outer} unités astronomiques. Sources : ${frontierLinks}.`,
         es: `Una capa opcional, apagada por defecto. Los puntos de Lagrange se calculan a partir de la posición del planeta y de las masas publicadas; comparados con las trayectorias reales, el telescopio James Webb gira en torno a L2 y el observatorio SOHO en torno a L1. La burbuja del Sol se dibuja a partir de los únicos cuatro cruces medidos, los de las dos sondas Voyager, en el lugar que JPL Horizons da para la sonda ese día. El choque de terminación se dibuja a ${shock} unidades astronómicas y la heliopausa a ${heliopause}, la media de dos cruces cada uno: su forma real se desconoce. La nube de Oort nunca se ha observado; se dibujan los límites más amplios que da la NASA, ${inner} y ${outer} unidades astronómicas. Fuentes: ${frontierLinks}.`,
         'pt-BR': `Uma camada opcional, desligada por padrão. Os pontos de Lagrange são calculados a partir da posição do planeta e das massas publicadas; comparados com as trajetórias reais, o telescópio James Webb gira em torno de L2 e o observatório SOHO em torno de L1. A bolha do Sol é desenhada a partir das únicas quatro travessias já medidas, as das duas sondas Voyager, no lugar que o JPL Horizons dá para a sonda naquele dia. O choque de terminação é desenhado a ${shock} unidades astronômicas e a heliopausa a ${heliopause}, a média de duas travessias cada: sua forma real é desconhecida. A nuvem de Oort nunca foi observada; são desenhados os limites mais amplos que a NASA dá, ${inner} e ${outer} unidades astronômicas. Fontes: ${frontierLinks}.`,
+      })}</p>
+<p>${L({
+        en: `The same layer draws the magnetic shields of the six planets that make their own magnetic field. The distance of the edge facing the Sun is the published one, measured by spacecraft: two outlines when the study gives two, because the solar wind squeezes or releases the shield. The shape towards the tail was measured around Mercury and around the Earth; the giant planets borrow that of the Earth. The angle between the magnetic axis and the rotation axis comes from NASA’s fact sheets. For Uranus and Neptune only the angle can be trusted, not the side it leans to on a given date. The axis is drawn through the centre, although it misses it. Sources: ${shieldLinks}.`,
+        fr: `La même couche dessine les boucliers magnétiques des six planètes qui fabriquent leur propre champ. La distance du bord côté Soleil est celle qui est publiée, mesurée par des sondes : deux contours quand l’étude en donne deux, parce que le vent solaire serre ou relâche le bouclier. La forme vers la queue a été mesurée autour de Mercure et de la Terre ; les planètes géantes empruntent celle de la Terre. L’angle entre l’axe magnétique et l’axe de rotation vient des fiches de la NASA. Pour Uranus et Neptune, seul l’angle est sûr, pas le côté où il penche à une date donnée. L’axe est dessiné par le centre, alors qu’il passe à côté. Sources : ${shieldLinks}.`,
+        es: `La misma capa dibuja los escudos magnéticos de los seis planetas que fabrican su propio campo. La distancia del borde del lado del Sol es la publicada, medida por sondas: dos contornos cuando el estudio da dos, porque el viento solar comprime o suelta el escudo. La forma hacia la cola se midió alrededor de Mercurio y de la Tierra; los planetas gigantes toman la de la Tierra. El ángulo entre el eje magnético y el eje de rotación viene de las fichas de la NASA. Para Urano y Neptuno solo el ángulo es seguro, no el lado hacia el que se inclina en una fecha dada. El eje se dibuja por el centro, aunque pasa al lado. Fuentes: ${shieldLinks}.`,
+        'pt-BR': `A mesma camada desenha os escudos magnéticos dos seis planetas que fabricam o próprio campo. A distância da borda do lado do Sol é a publicada, medida por sondas: dois contornos quando o estudo dá dois, porque o vento solar comprime ou solta o escudo. A forma em direção à cauda foi medida em volta de Mercúrio e da Terra; os planetas gigantes usam a da Terra. O ângulo entre o eixo magnético e o eixo de rotação vem das fichas da NASA. Para Urano e Netuno só o ângulo é seguro, não o lado para o qual ele se inclina em uma data qualquer. O eixo é desenhado pelo centro, embora passe ao lado. Fontes: ${shieldLinks}.`,
       })}</p>`
     )
   );

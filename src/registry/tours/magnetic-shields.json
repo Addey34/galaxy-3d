@@ -1,0 +1,134 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "magnetic-shields",
+  "title": {
+    "en": "The invisible shields of the planets",
+    "fr": "Les boucliers invisibles des planètes",
+    "es": "Los escudos invisibles de los planetas",
+    "pt-BR": "Os escudos invisíveis dos planetas"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-31T12:00:00Z"
+      }
+    },
+    {
+      "kind": "showFrontiers",
+      "view": "earthShield"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Sun never stops blowing a wind of particles, at more than a million kilometres per hour. The Earth is the small ball in the middle. Its magnetic field turns the wind aside about 65,000 km before it reaches us, and the wind stretches it into a long tail. You cannot see this shield: here it is drawn at its true size.",
+        "fr": "Le Soleil souffle sans arrêt un vent de particules, à plus d’un million de kilomètres par heure. La Terre est la petite boule du milieu. Son champ magnétique détourne ce vent environ 65 000 km avant nous, et le vent l’étire en une longue queue. Ce bouclier est invisible : il est dessiné ici à sa vraie taille.",
+        "es": "El Sol sopla sin parar un viento de partículas, a más de un millón de kilómetros por hora. La Tierra es la bolita del centro. Su campo magnético desvía ese viento unos 65 000 km antes de que nos alcance, y el viento lo estira en una larga cola. Este escudo es invisible: aquí se dibuja a su tamaño real.",
+        "pt-BR": "O Sol sopra sem parar um vento de partículas, a mais de um milhão de quilômetros por hora. A Terra é a bolinha do meio. Seu campo magnético desvia esse vento cerca de 65.000 km antes de nós, e o vento o estica em uma longa cauda. Este escudo é invisível: aqui ele é desenhado no tamanho real."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The edge is never still. When the Sun gets angry, the wind blows harder and pushes it closer. In January 1997, it was pushed nearer than the geostationary satellites, which orbit 42,000 km from the centre of the Earth.",
+        "fr": "Le bord n’est jamais immobile. Quand le Soleil se fâche, le vent souffle plus fort et le rapproche. En janvier 1997, il a été repoussé plus près que les satellites géostationnaires, qui tournent à 42 000 km du centre de la Terre.",
+        "es": "El borde nunca está quieto. Cuando el Sol se enfada, el viento sopla más fuerte y lo acerca. En enero de 1997 lo empujó más cerca que los satélites geoestacionarios, que giran a 42 000 km del centro de la Tierra.",
+        "pt-BR": "A borda nunca fica parada. Quando o Sol se zanga, o vento sopra mais forte e a aproxima. Em janeiro de 1997, ela foi empurrada para mais perto que os satélites geoestacionários, que giram a 42.000 km do centro da Terra."
+      }
+    },
+    {
+      "kind": "showFrontiers",
+      "view": "mercuryShield"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mercury, the smallest planet and the closest to the Sun, has a shield too. Its field is a hundred times weaker than ours, so the shield barely clears the ground: about 1,100 km on average. Sometimes the wind gets through and strikes the surface.",
+        "fr": "Mercure, la plus petite planète et la plus proche du Soleil, a aussi un bouclier. Son champ est cent fois plus faible que le nôtre : le bouclier dépasse à peine du sol, de 1 100 km en moyenne. Parfois le vent passe et frappe la surface.",
+        "es": "Mercurio, el planeta más pequeño y el más cercano al Sol, también tiene un escudo. Su campo es cien veces más débil que el nuestro: el escudo apenas sobresale del suelo, unos 1 100 km de media. A veces el viento lo atraviesa y golpea la superficie.",
+        "pt-BR": "Mercúrio, o menor planeta e o mais próximo do Sol, também tem um escudo. Seu campo é cem vezes mais fraco que o nosso: o escudo mal passa do chão, cerca de 1.100 km em média. Às vezes o vento atravessa e atinge a superfície."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mars no longer has one. Some of its old rocks are still magnetized: they remember a field from 4 billion years ago. Today nothing like our shield surrounds the whole planet. Venus makes no field of its own either.",
+        "fr": "Mars n’en a plus. Certaines de ses vieilles roches sont encore aimantées : elles gardent la trace d’un champ vieux de 4 milliards d’années. Aujourd’hui, rien de semblable à notre bouclier n’entoure la planète entière. Vénus ne fabrique pas de champ non plus.",
+        "es": "Marte ya no lo tiene. Algunas de sus rocas antiguas siguen imantadas: guardan la huella de un campo de hace 4000 millones de años. Hoy nada parecido a nuestro escudo rodea todo el planeta. Venus tampoco fabrica un campo propio.",
+        "pt-BR": "Marte não tem mais. Algumas de suas rochas antigas ainda estão magnetizadas: elas guardam a marca de um campo de 4 bilhões de anos atrás. Hoje nada parecido com o nosso escudo envolve o planeta inteiro. Vênus também não fabrica um campo próprio."
+      }
+    },
+    {
+      "kind": "showFrontiers",
+      "view": "jupiterShield"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Now the giant. Jupiter is only the dot in the middle, among its four large moons. Its shield stops the wind 4.5 million km away when it is squeezed, 6.6 million when it is relaxed. The tail stretches as far as the orbit of Saturn.",
+        "fr": "Voici le géant. Jupiter n’est que le point du milieu, parmi ses quatre grandes lunes. Son bouclier arrête le vent à 4,5 millions de km quand il est serré, à 6,6 millions quand il est relâché. La queue s’étire jusqu’à l’orbite de Saturne.",
+        "es": "Ahora el gigante. Júpiter es solo el punto del centro, entre sus cuatro lunas grandes. Su escudo detiene el viento a 4,5 millones de km cuando está comprimido, a 6,6 millones cuando está relajado. La cola se estira hasta la órbita de Saturno.",
+        "pt-BR": "Agora o gigante. Júpiter é só o ponto do meio, entre suas quatro grandes luas. Seu escudo detém o vento a 4,5 milhões de km quando está comprimido, a 6,6 milhões quando está relaxado. A cauda se estica até a órbita de Saturno."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-12-01T12:00:00Z"
+      }
+    },
+    {
+      "kind": "showFrontiers",
+      "view": "saturnShield"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Saturn, on 1 December 2013. Look at Titan, its largest moon: it is on the side of the Sun, just behind the edge. That day a solar storm pushed the edge even closer than Titan. The Cassini probe was flying past and found the moon outside the shield, in the full wind. It never saw that again.",
+        "fr": "Saturne, le 1er décembre 2013. Regardez Titan, sa plus grande lune : elle est du côté du Soleil, juste derrière le bord. Ce jour-là, une tempête solaire a repoussé le bord plus près encore que Titan. La sonde Cassini passait par là : elle a trouvé la lune hors du bouclier, en plein vent. Elle ne l’a jamais revue ainsi.",
+        "es": "Saturno, el 1 de diciembre de 2013. Mire Titán, su luna más grande: está del lado del Sol, justo detrás del borde. Ese día una tormenta solar empujó el borde aún más cerca que Titán. La sonda Cassini pasaba por allí: encontró la luna fuera del escudo, en pleno viento. Nunca volvió a verla así.",
+        "pt-BR": "Saturno, em 1º de dezembro de 2013. Olhe Titã, sua maior lua: ela está do lado do Sol, logo atrás da borda. Naquele dia, uma tempestade solar empurrou a borda para mais perto ainda que Titã. A sonda Cassini passava por ali: encontrou a lua fora do escudo, em pleno vento. Nunca mais a viu assim."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1986-01-24T18:00:00Z"
+      }
+    },
+    {
+      "kind": "showFrontiers",
+      "view": "uranusShield"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Uranus, on the day Voyager 2 flew past, in January 1986. The planet spins lying on its side, and its magnetic axis is tilted by another 59° from there. The shield twists like a corkscrew. No spacecraft has gone back. But in 2025, by following its auroras from afar, the Hubble telescope measured the length of its day a thousand times better than before.",
+        "fr": "Uranus, le jour où Voyager 2 est passée, en janvier 1986. La planète tourne couchée sur le côté, et son axe magnétique penche encore de 59° par rapport à elle. Le bouclier se tord comme un tire-bouchon. Aucun engin n’y est retourné. Mais en 2025, en suivant ses aurores de loin, le télescope Hubble a mesuré la durée de son jour mille fois mieux qu’avant.",
+        "es": "Urano, el día en que pasó la Voyager 2, en enero de 1986. El planeta gira tumbado de lado, y su eje magnético se inclina además 59° respecto a él. El escudo se retuerce como un sacacorchos. Ninguna nave ha vuelto. Pero en 2025, siguiendo sus auroras desde lejos, el telescopio Hubble midió la duración de su día mil veces mejor que antes.",
+        "pt-BR": "Urano, no dia em que a Voyager 2 passou, em janeiro de 1986. O planeta gira deitado de lado, e seu eixo magnético ainda se inclina 59° em relação a ele. O escudo se torce como um saca-rolhas. Nenhuma nave voltou lá. Mas em 2025, seguindo suas auroras de longe, o telescópio Hubble mediu a duração do seu dia mil vezes melhor que antes."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Six planets make their own shield. You can look at each of them at any time: open the card of the planet and choose “See its magnetic shield”.",
+        "fr": "Six planètes fabriquent leur propre bouclier. Vous pouvez les regarder quand vous voulez : ouvrez la fiche de la planète et choisissez « Voir son bouclier magnétique ».",
+        "es": "Seis planetas fabrican su propio escudo. Puede verlos cuando quiera: abra la ficha del planeta y elija «Ver su escudo magnético».",
+        "pt-BR": "Seis planetas fabricam o próprio escudo. Você pode vê-los quando quiser: abra a ficha do planeta e escolha “Ver seu escudo magnético”."
+      }
+    }
+  ]
+}
