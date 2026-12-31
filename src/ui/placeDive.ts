@@ -34,6 +34,10 @@ export type DivePlace = Pick<
    * caméra ne regarde jamais l'horizon.
    */
   arriveKm?: number;
+  /** Sans repère : le point visé n'est pas un lieu, mais le centre de ce qu'on cadre (la route d'un rover). */
+  unmarked?: boolean;
+  /** Décalage du centre de l'image, px : ce qu'on cadre tient dans la partie libre de l'écran. Rendu à la plongée suivante. */
+  lensShift?: readonly [number, number];
 };
 
 /** Durée du vol de la dernière approche, en ms (nulle sous `prefers-reduced-motion`). */
@@ -122,6 +126,8 @@ export function setupPlaceDive(
   let wanted = 0;
   /** Rayon du sol au lieu visé, dans la même unité : l'altitude se compte de là. */
   let wantedGround = 0;
+  /** La dernière plongée a décalé l'image : la suivante la remet au centre. */
+  let shifted = false;
   /**
    * L'INTENTION du repère (`core/markerIntent.ts`) : un repère dont le chargement finit APRÈS un
    * abandon (geste, Échap, autre corps) ne se pose pas, et une plongée rejouée ne le repose que
@@ -140,6 +146,17 @@ export function setupPlaceDive(
   // visite qui plonge vers un lieu ne se termine qu'une fois son repère posé (voir `diveToName`).
   let markerSettled: Promise<void> = Promise.resolve();
   const markTarget = (place: DivePlace, replay: boolean): void => {
+    if (place.unmarked) {
+      if (!replay) {
+        markerIntent.abandon();
+        // Un repère posé vient de ce module : il est donc déjà chargé.
+        if (document.getElementById(FORMATION_MARKER_ID))
+          void import('./formationMarker').then((m) =>
+            m.clearFormationMarker()
+          );
+      }
+      return;
+    }
     const key = `${place.body}|${place.name}`;
     const mine = markerIntent.request(
       key,
@@ -271,7 +288,12 @@ export function setupPlaceDive(
     if (!(distance > 0)) return false;
 
     // Une plongée rejouée ne change pas d'intention : elle ne doit pas invalider le repère en attente.
-    if (!replay) cancel();
+    if (!replay) {
+      cancel();
+      if (shifted || place.lensShift)
+        cameraSystem.setLensShift(...(place.lensShift ?? ([0, 0] as const)));
+      shifted = place.lensShift !== undefined;
+    }
     wanted = distance;
     wantedGround = sceneRadius * ground;
     // Le lieu visé reste au centre : sans cela le relevé vers l'horizon le rejette sous l'écran. À

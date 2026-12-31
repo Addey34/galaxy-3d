@@ -714,6 +714,10 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.notable.polar':
     'En esta estación el Sol apenas sale en este lugar: el suelo queda oscuro.',
   'bi.landing.label': 'Lugares de aterrizaje',
+  'bi.route.show': 'Ver su ruta',
+  'bi.route.state':
+    'Hasta el {day}: {distance} recorridos en {sols} días marcianos. Trazado:',
+  'bi.route.before': 'En esta fecha, {rover} aún no ha llegado a Marte.',
   'bi.landing.hint':
     'Dónde se posaron las naves, por orden de fecha. Elija una para descender hasta ella. La nave en sí no está dibujada.',
   'bi.landing.image':
@@ -1129,6 +1133,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'obs.seenFrom': 'Verla como {probe} el {date}',
   'obs.inspect': 'Inspeccionar {probe} en 3D',
   'obs.event': 'Próximo evento: {event}, el {date}',
+  'obs.route': 'Ver la ruta que siguió en Marte',
   'obs.satellites': 'Mostrar los satélites en órbita',
   'obs.neighbourhood': 'Ir al vecindario solar',
   'obs.back': 'Volver a {body}, {date}',

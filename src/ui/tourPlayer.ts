@@ -47,6 +47,8 @@ import { getAnnouncer } from './announcer';
 import { trapFocus } from './surfaceFocus';
 import type { SurfaceChoiceId } from './surfaceChoices';
 import type { SurfacePanelHandle } from './surfacePanel';
+import { ROVER_BODY } from '@/core/roverRoutes';
+import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import type { PlaybackControls } from './playback';
@@ -70,6 +72,8 @@ export interface TourExpeditionHost {
   openCraft: CraftOpener;
   /** Les frontières du Système solaire (lot 36) : la couche et ses vues, celles de sa case. */
   frontiers: Pick<FrontierToggle, 'show' | 'endTour'>;
+  /** Les routes des rovers sur Mars (lot 41), celles de leur case. */
+  roverRoutes: Pick<RoverRoutesToggle, 'show' | 'endTour'>;
   scene: { getBody(name: string): CelestialObject | undefined };
   /** La présence d'un engin dans la scène (GAL-MISSION-EXPLORATION-002) : la même que le bouton « Approcher » de sa fiche. */
   craft: TourCraftHost;
@@ -423,6 +427,7 @@ export function setupTourPlayer(
       case 'setSurface':
       case 'setEdition':
       case 'showFrontiers':
+      case 'showRoute':
       case 'inspectCraft':
       case 'approachCraft':
       case 'wait':
@@ -530,6 +535,7 @@ export function setupTourPlayer(
    */
   const restoreEditions = (): void => {
     expedition.frontiers.endTour();
+    expedition.roverRoutes.endTour();
     for (const body of editionBodies) {
       const cat = editionCatalogue?.[body];
       const object = expedition.scene.getBody(body);
@@ -723,6 +729,16 @@ export function setupTourPlayer(
         const body = camera.targetName;
         return body
           ? placeDive.diveToName(body, place, frameKm)
+          : Promise.resolve(false);
+      },
+      showRoute: (rover, again) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return Promise.resolve(false);
+        }
+        overlays.closeAll();
+        return camera.targetName === ROVER_BODY
+          ? expedition.roverRoutes.show(rover, again, placeDive.dive)
           : Promise.resolve(false);
       },
       isDiving: () => placeDive.isDiving(),

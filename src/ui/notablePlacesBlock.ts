@@ -31,6 +31,7 @@ import { hasGroundSky } from '@/config/groundSky';
 import { loadFormations } from '@/config/placeObservations';
 import { formatIsoDay } from '@/core/dateText';
 import type { NamedFeature } from '@/core/gazetteer';
+import { isRoverName, ROVER_BODY } from '@/core/roverRoutes';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
@@ -63,7 +64,7 @@ const OPEN_UP_TO = 8;
 export function setupNotablePlacesBlock(
   api: PublicAPI,
   bodyInfo: BodyInfoPanel,
-  observation: Pick<ObservationActions, 'openLab'>
+  observation: Pick<ObservationActions, 'openLab' | 'showRoute'>
 ): void {
   const panel = document.getElementById('body-info');
   const block = panel?.querySelector<HTMLDetailsElement>('.bi-notable');
@@ -221,6 +222,37 @@ export function setupNotablePlacesBlock(
           : t('bi.landing.within', { km: site.withinKm })
       }`;
     detail.append(title, note, sources);
+    if (!impact) renderRoute(site.name);
+  };
+
+  /** « Voir sa route » : un site dont l'engin a roulé (lot 41). */
+  const renderRoute = (rover: string): void => {
+    if (chosen?.body !== ROVER_BODY || !isRoverName(rover)) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bi-notable-place bi-notable-route';
+    button.textContent = t('bi.route.show');
+    const about = document.createElement('p');
+    about.className = 'bi-notable-note bi-notable-route-note';
+    about.hidden = true;
+    button.addEventListener('click', () => {
+      void observation.showRoute(rover).then((route) => {
+        if (route === undefined || !about.isConnected) return;
+        about.hidden = false;
+        about.textContent = route
+          ? t('bi.route.state', {
+              day: route.day,
+              distance: route.distance,
+              sols: new Intl.NumberFormat(intlLocale()).format(route.sols),
+            })
+          : t('bi.route.before', { rover });
+        getAnnouncer().announce(about.textContent);
+        if (!route) return;
+        about.append(' ');
+        appendLinks(about, [route.source]);
+      });
+    });
+    detail.append(button, about);
   };
 
   const appendLinks = (

@@ -167,6 +167,7 @@ export const ONLINE_ONLY_CHUNKS: readonly string[] = [
   'cloudComplement',
   'galaxyDataClient',
   'satelliteLayer',
+  'roverRoutesLayer',
   'buildingsOverlay',
   'debugProbes',
   'eclipseProbe',

@@ -668,6 +668,21 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'l’expérience « Le ciel d’un lieu » du laboratoire (lot 37), importée par `ui/labExperiments` à l’ouverture de son onglet ou depuis le bouton d’un lieu.',
   },
   {
+    chunk: 'roverRoutes',
+    reason:
+      'la lecture d’une route de rover (lot 41), partagée par sa couche `ui/roverRoutesLayer`, les blocs de la fiche et le lecteur de visites : aucun n’est du démarrage.',
+  },
+  {
+    chunk: 'heightSample',
+    reason:
+      'l’altitude d’un point du relief, partagée depuis le lot 41 par la mesure au sol `ui/surfaceMeasure` et la route d’un rover : toutes deux importées à la demande.',
+  },
+  {
+    chunk: 'roverRoutesLayer',
+    reason:
+      'les routes des rovers sur Mars (lot 41), dessinées en 2D, importées par `ui/roverRoutesToggle` à la première demande (la case, une fiche, une visite), éteintes au démarrage.',
+  },
+  {
     chunk: 'frontierView',
     reason:
       'les noms des vues de frontières et des six boucliers magnétiques (lots 36 et 40), partagés par la couche `ui/frontierLayer` et le bouton de la fiche `ui/labBlock` : aucun des deux n’est du démarrage.',

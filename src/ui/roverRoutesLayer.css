@@ -1,0 +1,14 @@
+/* Les routes des rovers (lot 41). Une couche d'instrument, comme les noms de la surface. */
+#rover-routes-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Sous la carte de provenance de l'image (5) : une route ne raye pas son texte. */
+  z-index: 4;
+  pointer-events: none;
+}
+#rover-routes-overlay[hidden],
+body.is-capturing #rover-routes-overlay {
+  display: none;
+}

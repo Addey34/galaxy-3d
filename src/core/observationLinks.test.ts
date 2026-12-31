@@ -111,6 +111,10 @@ describe('les relations, lues dans les fichiers livrés', () => {
       )
     ).toBe(true);
     expect(probeLinks('jwst', { ...data, phases })).toEqual([]);
+    expect(probeLinks('spirit', { ...data, phases })[0]).toEqual({
+      kind: 'route',
+      rover: 'Spirit',
+    });
   });
 
   it('une carte de survol → le jour où la sonde l’a photographiée, en premier, à l’instant du survol mesuré', () => {
