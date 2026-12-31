@@ -1,8 +1,8 @@
 /* global Buffer, fetch */
 /**
  * LES LUNES D'ASTÉROÏDES DONT UN ARTICLE PUBLIE L'ORBITE ET LES POSITIONS OBSERVÉES (2026-12-29) : Romulus et Rémus (Sylvia), Skamandrios
- * (Hector), Alexhélios et Cléosélène (Cléopâtre), Ilmarë (Varda), et depuis le 2026-12-30 Pénée (Daphné), Gǃòʼé ǃHú
- * (Gǃkúnǁʼhòmdímà) et la lune sans nom de Huya. Horizons n'en sert aucune.
+ * (Hector), Alexhélios et Cléosélène (Cléopâtre), Ilmarë (Varda), et depuis le 2026-12-30 Linus (Calliope), les deux lunes de Camille,
+ * Pénée (Daphné), Gǃòʼé ǃHú (Gǃkúnǁʼhòmdímà) et la lune sans nom de Huya. Horizons n'en sert aucune.
  *
  * L'orbite est celle de l'article, tournée dans l'écliptique J2000. Les positions que des télescopes ont relevées servent de témoins, par
  * le chemin de la scène (la Terre, le temps de lumière, `core/kepler.ts`) : leur écart moyen est celui que la fiche annonce. Sylvia et Varda
@@ -14,6 +14,10 @@
  *   - SKAMANDRIOS. Le tableau imprime un demi-grand axe de 623,5 km, que sa propre masse et sa propre période démentent (957 km) : à 623,5
  *     km, aucune des positions relevées n'est atteignable. Et son orbite tourne autour de l'axe d'Hector, qui est très aplati : ces deux
  *     vitesses de rotation et la période moyenne sont ajustées sur les treize positions, rien d'autre.
+ *
+ * La lune de PULCOVA n'est pas là : dans l'article qui la suit (arXiv 0804.1383), l'orbite imprimée (4,438 jours) et les dix positions
+ * imprimées (tableau 5d) se contredisent. La recherche n'a trouvé aucune orbite de cette période à moins de 120 km des positions, même en en écartant
+ * deux au choix, pour un demi-grand axe de 703 km.
  *
  * Les PDF sont lus par `pdftotext -raw`, qui garde une ligne de tableau sur une ligne.
  */
@@ -133,14 +137,14 @@ const grundyRows = (text) =>
       y: Number(y),
     }));
 
-/** « 45 Eugenia 06-Dec-03 12:42:32 -0.638 0.435 … » */
-const eugeniaRows = (text) =>
+/** « 45 Eugenia 06-Dec-03 12:42:32 -0.638 0.435 … » : un tableau par système, « 22 Kalliope », « 107 Camilla », « 762 Pulcova ». */
+const marchisRows = (name, from, to) => (text) =>
   [
     ...text
-      .slice(text.lastIndexOf('Table 5b:'), text.lastIndexOf('Table 5c:'))
+      .slice(text.lastIndexOf(from), text.lastIndexOf(to))
       .matchAll(
         new RegExp(
-          `^45 Eugenia (\\d+)-(\\w{3})-(\\d\\d) (\\d+):(\\d\\d):(\\d\\d) ${number} ${number} `,
+          `^${name} (\\d+)-(\\w{3})-(\\d\\d) (\\d+):(\\d\\d):(\\d\\d) ${number} ${number} `,
           'gm'
         )
       ),
@@ -157,6 +161,20 @@ const eugeniaRows = (text) =>
     ).toISOString(),
     x: Number(x),
     y: Number(y),
+  }));
+
+/** « 2001-03-01 05:48:13.0 HST ACS F439W -573 -84 … » : des millièmes de seconde d'arc. */
+const camillaRows = (from, to) => (text) =>
+  [
+    ...text
+      .slice(text.indexOf(from), text.indexOf(to))
+      .matchAll(
+        /^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)[.\d]* \S+ \S+ \S+ (-?\d+) (-?\d+) /gm
+      ),
+  ].map(([, day, time, x, y]) => ({
+    at: `${day}T${time}Z`,
+    x: Number(x) / 1000,
+    y: Number(y) / 1000,
   }));
 
 /**
@@ -258,7 +276,7 @@ export const ARTICLE_MOONS = {
   'petit-prince': {
     primary: 'eugenia',
     positions: { arxiv: '0804.1383v1', table: 'table 5b', count: 34 },
-    rows: eugeniaRows,
+    rows: marchisRows('45 Eugenia', 'Table 5b:', 'Table 5c:'),
     orbit: { arxiv: '1008.2164v1', table: 'table 3' },
     frame: 'equator',
     a: 1164.51,
@@ -282,6 +300,69 @@ export const ARTICLE_MOONS = {
         meanAnomalyDeg: 6,
         inclinationDeg: 130.6,
         ascendingNodeDeg: 210.7,
+      },
+    },
+  },
+  linus: {
+    primary: 'kalliope',
+    positions: { arxiv: '0804.1383v1', table: 'table 5a', count: 46 },
+    rows: marchisRows('22 Kalliope', 'Table 5a:', 'Table 5b:'),
+    orbit: { arxiv: '0804.1383v1', table: 'table 6' },
+    frame: 'equator',
+    a: 1095,
+    e: 0,
+    i: 99.6,
+    node: 284.5,
+    peri: 268,
+    epochJd: 2452183.997,
+    anomaly: 0,
+    period: 3.596,
+    // La période imprimée est arrondie au millième, ce qui fait 15 degrés en cinq ans. Elle s'ajuste, avec le plan et l'anomalie.
+    refit: {
+      start: {
+        periodDays: 3.596,
+        meanAnomalyDeg: 0,
+        inclinationDeg: 93.1,
+        ascendingNodeDeg: 287.1,
+      },
+    },
+  },
+  'camilla-s1': {
+    primary: 'camilla',
+    positions: { arxiv: '1803.02722v1', table: 'table A.5', count: 80 },
+    rows: camillaRows('Table A.5:', 'Table A.6:'),
+    orbit: { arxiv: '1803.02722v1', table: 'table 1' },
+    frame: 'equator',
+    a: 1247.8,
+    e: 0,
+    i: 16,
+    node: 140.1,
+    peri: 98.7,
+    epochJd: 2452835.902,
+    anomaly: 0,
+    period: 3.71234,
+  },
+  'camilla-s2': {
+    primary: 'camilla',
+    positions: { arxiv: '1803.02722v1', table: 'table A.6', count: 11 },
+    rows: camillaRows('Table A.6:', 'Figure B.1:'),
+    orbit: { arxiv: '1803.02722v1', table: 'table 1' },
+    frame: 'equator',
+    a: 643.8,
+    e: 0.18,
+    i: 27.7,
+    node: 219.9,
+    peri: 199.4,
+    epochJd: 2452835.31589,
+    anomaly: 0,
+    period: 1.376,
+    // Le passage au péricentre est imprimé douze ans avant la première photo, et la période au millième : l'anomalie se recale.
+    refit: {
+      start: {
+        periodDays: 1.376,
+        meanAnomalyDeg: 340,
+        inclinationDeg: 47.9,
+        ascendingNodeDeg: 203.7,
       },
     },
   },
@@ -520,11 +601,15 @@ export async function articleOrbitMoons({ sky }, options) {
       const { p } = fit(([days]) => misses(tuned(days)), [start], [1e-4]);
       elements.periodDays = round(p[0], 6);
     }
-    if (moon.precession) {
-      const { pole, poleEquator, apsidesPerNode, start } = moon.precession;
+    const adjusted = moon.precession ?? moon.refit;
+    if (adjusted) {
+      const { pole, poleEquator, apsidesPerNode, start } = adjusted;
       const [poleLongitudeDeg, poleLatitudeDeg] =
-        pole ?? equatorPoint(poleEquator);
-      const turning = { ...elements, poleLongitudeDeg, poleLatitudeDeg };
+        pole ?? (poleEquator ? equatorPoint(poleEquator) : []);
+      const turning = {
+        ...elements,
+        ...(moon.precession ? { poleLongitudeDeg, poleLatitudeDeg } : {}),
+      };
       const names = Object.keys(start);
       const tuned = (q) => {
         const next = {

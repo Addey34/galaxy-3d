@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "broz-2023-kalliope",
+  "role": "fact-source",
+  "publisher": "Brož et al.",
+  "title": "2021 occultations and transits of Linus orbiting (22) Kalliope: I. Polygonal and cliptracing algorithms",
+  "url": "https://arxiv.org/abs/2306.04768",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics",
+  "published": "2023",
+  "doi": "10.1051/0004-6361/202346326",
+  "accessed": "2026-12-30"
+}

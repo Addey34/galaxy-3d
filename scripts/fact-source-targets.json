@@ -94,7 +94,9 @@
     "huya": "38628",
     "chaos": "19521",
     "leleakuhonua": "541132",
-    "gkunhomdima": "229762"
+    "gkunhomdima": "229762",
+    "kalliope": "22",
+    "camilla": "107"
   },
   "nssdcaMasterCatalog": {
     "voyager1": {
@@ -364,7 +366,9 @@
         "interamnia": { "naifId": 2000704, "model": 4393, "expect": "(704) Interamnia" },
         "daphne": { "naifId": 2000041, "model": 1793, "expect": "(41) Daphne", "iau": "stored_files/open/231/IAUspin.txt" },
         "themis": { "naifId": 2000024, "model": 5916, "expect": "(24) Themis", "iau": "stored_files/open/63699/IAUspin" },
-        "apollo": { "naifId": 2001862, "model": 273, "expect": "(1862) Apollo" }
+        "apollo": { "naifId": 2001862, "model": 273, "expect": "(1862) Apollo" },
+        "kalliope": { "naifId": 2000022, "model": 16282, "expect": "(22) Kalliope", "iau": "stored_files/open/126504/IAUspin" },
+        "camilla": { "naifId": 2000107, "model": 1813, "expect": "(107) Camilla", "iau": "stored_files/open/355/IAUspin.txt" }
       }
     },
     "kernel": "pck00011.tpc",

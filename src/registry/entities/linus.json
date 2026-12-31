@@ -1,0 +1,162 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "linus",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Linus",
+      "fr": "Linus",
+      "es": "Linus",
+      "pt-BR": "Linus"
+    },
+    "radius": 0.035,
+    "rotationSpeed": {
+      "$spinPeriodDays": 3.5957
+    },
+    "orbitalColor": "0x9ec7a4",
+    "fallbackColor": "0x717171",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 1095
+      },
+      "eccentricity": 0,
+      "inclinationRad": {
+        "$deg": 88.0105
+      },
+      "ascendingNodeRad": {
+        "$deg": 284.9934
+      },
+      "argPerihelionRad": {
+        "$deg": 290.6864
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 4.1419
+      },
+      "epoch": {
+        "$date": "2001-10-01T11:55:41.000Z"
+      },
+      "periodDays": 3.595716
+    },
+    "publishedOrbit": {
+      "article": "Marchis et al. 2008",
+      "from": "2001-08-31",
+      "to": "2006-12-12",
+      "meanKm": 34
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The moon of Kalliope, about 28 kilometres wide, found in 2001: very large for the moon of an asteroid. It was probably born from the same collision as a whole family of asteroids, some 900 million years ago. In late 2021, it passed in front of Kalliope and behind it, seen from Earth. Its orbit is drawn from pictures taken from 2001 to 2006; an independent study of the 2021 eclipses puts it about 5 degrees further along.",
+        "fr": "La lune de Calliope, large d’environ 28 kilomètres, trouvée en 2001 : très grande pour la lune d’un astéroïde. Elle est sans doute née de la même collision que toute une famille d’astéroïdes, il y a environ 900 millions d’années. Fin 2021, elle est passée devant Calliope et derrière elle, vue de la Terre. Son orbite est tracée d’après des photos de 2001 à 2006 ; une autre étude, faite sur les éclipses de 2021, la place environ 5 degrés plus loin.",
+        "es": "La luna de Calíope, de unos 28 kilómetros de ancho, hallada en 2001: muy grande para ser la luna de un asteroide. Nació probablemente de la misma colisión que toda una familia de asteroides, hace unos 900 millones de años. A finales de 2021 pasó por delante y por detrás de Calíope, vista desde la Tierra. Su órbita se traza con fotos de 2001 a 2006; otro estudio, hecho con los eclipses de 2021, la sitúa unos 5 grados más adelante.",
+        "pt-BR": "A lua de Calíope, com cerca de 28 quilômetros de largura, encontrada em 2001: muito grande para a lua de um asteroide. Ela provavelmente nasceu da mesma colisão que toda uma família de asteroides, há cerca de 900 milhões de anos. No fim de 2021, passou na frente e atrás de Calíope, vista da Terra. A sua órbita é traçada com fotos de 2001 a 2006; outro estudo, feito com os eclipses de 2021, a situa cerca de 5 graus mais adiante."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Linus_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Linus_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Linus_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Linus_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 14.0
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 28
+      },
+      "source": "broz-2023-kalliope",
+      "method": "derived",
+      "uncertainty": 0.5,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Kalliope for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté de Calliope pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Calíope para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Calíope para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 1095
+      },
+      "source": "marchis-2008-binaries",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 11
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 3.5957,
+      "source": "marchis-2008-binaries",
+      "method": "derived",
+      "detail": "orbitRefitted"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Kalliope the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Calliope, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Calíope, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Calíope, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-30 (lot « La Lune et les villes, de plus près »).",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte aux positions publiées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

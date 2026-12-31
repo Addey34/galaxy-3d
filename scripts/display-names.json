@@ -404,5 +404,7 @@
   "huya": { "en": "Huya", "fr": "Huya", "es": "Huya", "pt-BR": "Huya" },
   "chaos": { "en": "Chaos", "fr": "Chaos", "es": "Chaos", "pt-BR": "Caos" },
   "leleakuhonua": { "en": "Leleākūhonua", "fr": "Leleākūhonua", "es": "Leleākūhonua", "pt-BR": "Leleākūhonua" },
-  "gkunhomdima": { "en": "Gǃkúnǁʼhòmdímà", "fr": "Gǃkúnǁʼhòmdímà", "es": "Gǃkúnǁʼhòmdímà", "pt-BR": "Gǃkúnǁʼhòmdímà" }
+  "gkunhomdima": { "en": "Gǃkúnǁʼhòmdímà", "fr": "Gǃkúnǁʼhòmdímà", "es": "Gǃkúnǁʼhòmdímà", "pt-BR": "Gǃkúnǁʼhòmdímà" },
+  "kalliope": { "en": "Kalliope", "fr": "Calliope", "es": "Calíope", "pt-BR": "Calíope" },
+  "camilla": { "en": "Camilla", "fr": "Camille", "es": "Camila", "pt-BR": "Camila" }
 }

@@ -1,5 +1,5 @@
 /**
- * LES SITES D'ATTERRISSAGE DE LA LUNE ET DE MARS (lot 6), ET LES POINTS D'IMPACT DE LA LUNE (lot 16) : `config/landingSites.json` (`pnpm landings:generate`) rendu sous la forme d'un
+ * LES SITES D'ATTERRISSAGE DE LA LUNE ET DE MARS (lot 6), ET LES POINTS D'IMPACT DE LA LUNE (lots 9 et 16) : `config/landingSites.json` (`pnpm landings:generate`) rendu sous la forme d'un
  * lieu nommé, pour passer par les mêmes chemins que les noms de l'UAI (recherche, `?place=`, noms au sol, visites). Aucun système parallèle :
  * les deux lecteurs du gazetteer (`config/placeObservations`, `ui/gazetteerOverlay`) appellent `withLandingSites`.
  *
@@ -24,6 +24,9 @@ export interface LandingSite {
 /** Le code de type d'un site ; l'UAI n'en a pas de tel. */
 export const LANDING_SITE_CODE = 'LANDING';
 
+/** Ce qui a frappé sans se poser : un autre type, la même façon d'y plonger. */
+export const IMPACT_POINT_CODE = 'IMPACT';
+
 /** Largeur de terrain cadrée autour d'un engin posé, km : lui-même ne mesure que quelques mètres. */
 export const LANDING_FRAME_KM = 2;
 /** Largeur cadrée autour d'un impact sous une image fine, km : un étage de Saturn V a creusé une trentaine de mètres. Sans image fine, celle d'un site. */
@@ -37,7 +40,7 @@ export const landingSitesOf = (body: string): readonly LandingSite[] =>
   BODIES[body] ?? [];
 
 /** Où des engins se sont écrasés, exprès ou non. */
-export const impactSitesOf = (body: string): readonly LandingSite[] =>
+export const impactPointsOf = (body: string): readonly LandingSite[] =>
   IMPACTS[body] ?? [];
 
 /** Les noms de l'UAI, les sites et les points d'impact, dans l'ordre que les lecteurs attendent : du plus grand au plus petit. */
@@ -47,11 +50,12 @@ export function withLandingSites(
 ): NamedFeature[] {
   const named = (
     site: LandingSite,
+    code: string,
     type: string,
     diameterKm: number
   ): NamedFeature => ({
     name: site.name,
-    code: LANDING_SITE_CODE,
+    code,
     type,
     lat: site.lat,
     lon: site.lon,
@@ -62,12 +66,13 @@ export function withLandingSites(
   });
   const sites = [
     ...landingSitesOf(body).map((site) =>
-      named(site, 'Landing site', LANDING_FRAME_KM)
+      named(site, LANDING_SITE_CODE, 'Landing site', LANDING_FRAME_KM)
     ),
-    ...impactSitesOf(body).map((site) =>
+    ...impactPointsOf(body).map((site) =>
       named(
         site,
-        'Impact site',
+        IMPACT_POINT_CODE,
+        'Impact point',
         site.imageM === null ? LANDING_FRAME_KM : IMPACT_FRAME_KM
       )
     ),

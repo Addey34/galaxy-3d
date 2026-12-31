@@ -84,6 +84,9 @@ import broz2022Kleopatra from './broz-2022-kleopatra.json';
 import descamps2011Kleopatra from './descamps-2011-kleopatra.json';
 import berthier2014Sylvia from './berthier-2014-sylvia.json';
 import marchis2010Eugenia from './marchis-2010-eugenia.json';
+import marchis2008Binaries from './marchis-2008-binaries.json';
+import broz2023Kalliope from './broz-2023-kalliope.json';
+import pajuelo2018Camilla from './pajuelo-2018-camilla.json';
 import marchis2014Hektor from './marchis-2014-hektor.json';
 import jplRadarToutatis from './jpl-radar-toutatis.json';
 import sickafoose2019Vanth from './sickafoose-2019-vanth.json';
@@ -202,6 +205,9 @@ export const FACT_SOURCE_PROVIDERS = {
   'descamps-2011-kleopatra': asFactSource(descamps2011Kleopatra),
   'berthier-2014-sylvia': asFactSource(berthier2014Sylvia),
   'marchis-2010-eugenia': asFactSource(marchis2010Eugenia),
+  'marchis-2008-binaries': asFactSource(marchis2008Binaries),
+  'broz-2023-kalliope': asFactSource(broz2023Kalliope),
+  'pajuelo-2018-camilla': asFactSource(pajuelo2018Camilla),
   'marchis-2014-hektor': asFactSource(marchis2014Hektor),
   'jpl-radar-toutatis': asFactSource(jplRadarToutatis),
   'sickafoose-2019-vanth': asFactSource(sickafoose2019Vanth),

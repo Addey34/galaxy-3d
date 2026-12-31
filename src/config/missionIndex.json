@@ -173,6 +173,18 @@
    "count": 2,
    "bytes": 245
   },
+  "camilla": {
+   "count": 0,
+   "bytes": 0
+  },
+  "camilla-s1": {
+   "count": 0,
+   "bytes": 0
+  },
+  "camilla-s2": {
+   "count": 0,
+   "bytes": 0
+  },
   "carme": {
    "count": 0,
    "bytes": 0
@@ -645,6 +657,10 @@
    "count": 0,
    "bytes": 0
   },
+  "kalliope": {
+   "count": 0,
+   "bytes": 0
+  },
   "kalyke": {
    "count": 0,
    "bytes": 0
@@ -692,6 +708,10 @@
   "leucus": {
    "count": 1,
    "bytes": 113
+  },
+  "linus": {
+   "count": 0,
+   "bytes": 0
   },
   "loge": {
    "count": 1,

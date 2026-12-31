@@ -444,6 +444,16 @@
       "path": "assets/models/moshup/moshup_shape_1k.glb",
       "bytes": 73312,
       "sha256": "450ba5d5f3610c91e636e103934997f756f85e75ab51cfb3f591f6b81bcf69f7"
+    },
+    {
+      "path": "assets/models/camilla/camilla_shape_1k.glb",
+      "bytes": 15692,
+      "sha256": "b9cacbdf4c74dd5cef2c1a3284097bbbbde679c01bced6bc88e1fd7d996bf608"
+    },
+    {
+      "path": "assets/models/kalliope/kalliope_shape_1k.glb",
+      "bytes": 40220,
+      "sha256": "b01a8874e6ea39bb702a246c9e711c7047009f320ea6efc93acf63ab9dd9481a"
     }
   ],
   "retain": [

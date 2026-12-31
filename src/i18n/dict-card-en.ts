@@ -537,6 +537,8 @@ export const cardEn = {
   'bi.notable.diving': 'Flying to {place}',
   'bi.notable.sources': 'Sources',
   'bi.notable.iau': 'IAU record',
+  'bi.cities.night':
+    'It is night here at the date shown: the ground is lit by the glow of the city alone.',
   'bi.notable.night':
     'It is night here at the date shown, so the ground stays dark.',
   'bi.notable.morning': 'Go to the next morning here',
@@ -549,12 +551,12 @@ export const cardEn = {
     'Here the ground image goes down to {metres} m per pixel. The source banner gives its date, which is not the landing date.',
   'bi.landing.noImage':
     'No fine image at this exact point: you are looking at the general map of this world.',
-  'bi.landing.position': 'Position',
-  'bi.impact.label': 'Landing and impact sites',
+  'bi.impact.label': 'Impact points',
   'bi.impact.hint':
-    'Where spacecraft crashed, on purpose or not, in date order. LRO has photographed their craters, except LCROSS, which fell into a shadow no camera can see into.',
+    'What fell on the Moon, where it has since been located: rocket stages crashed on purpose, probes at the end of their mission, landings that failed. LRO photographed their marks, except LCROSS, which fell into a shadow no camera can see into. In date order.',
   'bi.impact.image':
-    'Here the ground image goes down to {metres} m per pixel. The source banner gives its date, which is not the impact date.',
+    'Here the ground image goes down to {metres} m per pixel. The source banner gives its date, which is not the date of the impact.',
+  'bi.landing.position': 'Position',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',
@@ -591,6 +593,7 @@ export const cardEn = {
   'bi.cities.name.sanfrancisco-datasf': 'San Francisco',
   'bi.cities.name.boston-bpda': 'Boston',
   'bi.cities.name.toronto-massing': 'Toronto',
+  'bi.cities.name.buenosaires-tejido': 'Buenos Aires',
   'bi.cities.name.melbourne-footprints': 'Melbourne',
   'bi.cities.name.losangeles-overture': 'Los Angeles',
   'bi.cities.name.miami-overture': 'Miami',

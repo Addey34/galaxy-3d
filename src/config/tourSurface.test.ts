@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { impactSitesOf, landingSitesOf } from './landingSites';
+import { impactPointsOf, landingSitesOf } from './landingSites';
 import { TOUR_SCRIPTS } from './tourScripts';
 import type { TourScript } from '@/core/tourEngine';
 
@@ -27,7 +27,7 @@ function namesOf(body: string): Named[] {
   return [
     ...(JSON.parse(readFileSync(file, 'utf-8')) as Named[]),
     ...landingSitesOf(body),
-    ...impactSitesOf(body),
+    ...impactPointsOf(body),
   ];
 }
 

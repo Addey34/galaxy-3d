@@ -478,6 +478,21 @@
       "manifest": "assets/buildings/toronto-massing/manifest.json"
     },
     {
+      "id": "buenosaires-tejido",
+      "body": "earth",
+      "bboxLonLat": [
+        -58.44,
+        -34.64,
+        -58.35,
+        -34.565
+      ],
+      "centreLonLat": [
+        -58.3816,
+        -34.6037
+      ],
+      "manifest": "assets/buildings/buenosaires-tejido/manifest.json"
+    },
+    {
       "id": "melbourne-footprints",
       "body": "earth",
       "bboxLonLat": [

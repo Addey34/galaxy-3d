@@ -6,7 +6,7 @@ import { AU_KM } from '@/core/satellites';
 import type { TourStep } from '@/core/tourEngine';
 import { flattenBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
-import { impactSitesOf } from './landingSites';
+import { impactPointsOf } from './landingSites';
 import { numberPattern, sceneDateAt } from './missionTestSupport';
 import { TOUR_SCRIPTS } from './tourScripts';
 
@@ -174,7 +174,7 @@ describe('ce que les légendes racontent tient aux données', () => {
     // NSSDCA 1964-041A et 1965-023A : 13:25:48,82 et 14:08:19,994 UT.
     expect(Math.floor(minutes(1, '1964-07-31T13:25:48.820Z'))).toBe(25);
     expect(Math.floor(minutes(2, '1965-03-24T14:08:19.994Z'))).toBe(8);
-    const saturns = impactSitesOf('moon').filter((s) => /S-IVB/.test(s.name));
+    const saturns = impactPointsOf('moon').filter((s) => /S-IVB/.test(s.name));
     expect(saturns).toHaveLength(5);
   });
 });

@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "marchis-2008-binaries",
+  "role": "fact-source",
+  "publisher": "Marchis et al.",
+  "title": "Main Belt Binary Asteroidal Systems With Circular Mutual Orbits",
+  "url": "https://arxiv.org/abs/0804.1383",
+  "kind": "article",
+  "journal": "Icarus",
+  "published": "2008",
+  "doi": "10.1016/j.icarus.2008.03.007",
+  "accessed": "2026-12-30"
+}

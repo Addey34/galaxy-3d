@@ -5,8 +5,9 @@ import { describe, expect, it } from 'vitest';
 import type { NamedFeature } from '@/core/gazetteer';
 import {
   IMPACT_FRAME_KM,
+  IMPACT_POINT_CODE,
   LANDING_FRAME_KM,
-  impactSitesOf,
+  impactPointsOf,
   LANDING_SITE_CODE,
   landingSitesOf,
   withLandingSites,
@@ -60,7 +61,7 @@ function finestImage(body: string, lat: number, lon: number): number | null {
 
 describe.each([
   ['moon', 'atterrissages', landingSitesOf('moon')],
-  ['moon', 'impacts', impactSitesOf('moon')],
+  ['moon', 'impacts', impactPointsOf('moon')],
   ['mars', 'atterrissages', landingSitesOf('mars')],
 ] as const)('%s, %s', (body, _kind, sites) => {
   it('dans l’ordre des dates, sans doublon, dans les bornes', () => {
@@ -97,7 +98,7 @@ describe.each([
 });
 
 describe.each(BODIES)('%s : la liste des noms', (body) => {
-  const sites = [...landingSitesOf(body), ...impactSitesOf(body)];
+  const sites = [...landingSitesOf(body), ...impactPointsOf(body)];
 
   it('aucun atterrissage ne porte le nom d’un impact', () => {
     expect(new Set(sites.map((s) => s.name)).size).toBe(sites.length);
@@ -105,7 +106,7 @@ describe.each(BODIES)('%s : la liste des noms', (body) => {
 
   it('un impact sous une image fine se cadre de plus près', () => {
     const merged = withLandingSites(body, []);
-    for (const s of impactSitesOf(body))
+    for (const s of impactPointsOf(body))
       expect(merged.find((f) => f.name === s.name)?.diameterKm, s.name).toBe(
         s.imageM === null ? LANDING_FRAME_KM : IMPACT_FRAME_KM
       );
@@ -118,7 +119,10 @@ describe.each(BODIES)('%s : la liste des noms', (body) => {
     const merged = withLandingSites(body, features);
     expect(merged).toHaveLength(features.length + sites.length);
     expect(merged.filter((f) => f.code === LANDING_SITE_CODE)).toHaveLength(
-      sites.length
+      landingSitesOf(body).length
+    );
+    expect(merged.filter((f) => f.code === IMPACT_POINT_CODE)).toHaveLength(
+      impactPointsOf(body).length
     );
     for (let i = 1; i < merged.length; i++)
       expect(merged[i]!.diameterKm).toBeLessThanOrEqual(
