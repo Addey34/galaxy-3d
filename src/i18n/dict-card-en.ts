@@ -2048,6 +2048,128 @@ export const cardEn = {
     'Distance {distance}, elevation difference {delta}.',
   'measure.announce.cleared': 'Measurement cleared.',
   // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.trip': 'Leave for another planet',
+  'lab.exp.trip.blurb':
+    'When to leave for Mars, how long the trip lasts, and how fast to go.',
+  'lab.trip.intro':
+    'A spacecraft does not fly straight to a planet. It leaves with one push, then coasts around the Sun until it meets the planet, which has moved in the meantime. You can only leave when the two planets are well placed.',
+  'lab.trip.from': 'Leave from',
+  'lab.trip.to': 'Go to',
+  'lab.trip.probe': 'Or replay a real probe',
+  'lab.trip.probe.none': 'No probe',
+  'lab.trip.windows': 'Good days to leave',
+  'lab.trip.wait':
+    '{from} and {to} return to the same positions relative to each other every {n} months or so. Miss a good day, and you wait for the next one.',
+  'lab.trip.answer': 'Leave on {depart}, arrive on {arrive}: {days} of travel.',
+  'lab.trip.days': '{n} days',
+  'lab.trip.years': '{n} years',
+  'lab.trip.boost': 'From an orbit {km} km up, you must add {v} km/s.',
+  'lab.trip.best': 'This is the cheapest day of this meeting.',
+  'lab.trip.more': 'That is {p}% more speed to make up than on the best day.',
+  'lab.trip.never':
+    'That is {x} times the speed to make up on the best day: no rocket today can do it.',
+  'lab.trip.real.same':
+    '{name} really left that day: the very day this calculation prefers.',
+  'lab.trip.real.after':
+    '{name} really left that day, {n} days after the day this calculation prefers.',
+  'lab.trip.real.before':
+    '{name} really left that day, {n} days before the day this calculation prefers.',
+  'lab.trip.play': 'Play the trip',
+  'lab.trip.voyage': '{date}, day {n} of the trip',
+  'lab.trip.mapNote':
+    'Seen from above the planets’ orbits. The orbits and the path are to scale, the planets are drawn much larger.',
+  'lab.trip.mapAlt':
+    'The path from {from} to {to} around the Sun, seen from above: {days}.',
+  'lab.trip.mark.depart': '{world}, departure',
+  'lab.trip.mark.arrive': '{world}, arrival',
+  'lab.trip.chartTitle':
+    'Speed to make up depending on the day you leave, in km/s',
+  'lab.trip.chartNote':
+    'The low points are the good days. The line stops where it would take more than {x} times the best speed.',
+  'lab.trip.chartAlt':
+    'Curve of the speed to make up for each departure day. Low points: {dates}.',
+  'lab.trip.tip': '{date}: {v} km/s',
+  'lab.trip.departure': 'Departure: {date}',
+  'lab.trip.earlier': 'Earlier dates',
+  'lab.trip.later': 'Later dates',
+  'lab.trip.backTitle': 'And the way back?',
+  'lab.trip.searching': 'Looking for the way back…',
+  'lab.trip.back':
+    'The planets have to be well placed again: wait {wait} at the destination ({world}), leave on {depart}, get home on {arrive}. The whole expedition: {total}.',
+  'lab.trip.a.coast':
+    'One push at the start, then only the Sun’s pull. Real probes correct their course a few times on the way.',
+  'lab.trip.a.flyby':
+    'No help from another planet on the way. Going past Venus or Jupiter can save a lot of speed: Cassini and Galileo did so. That is why Uranus and Neptune are not offered here.',
+  'lab.trip.a.cost':
+    'The speed to make up is the difference with the first planet at the start plus the difference with the second on arrival. The best day is the one where this sum is smallest; a real mission also weighs the season, the landing site and the rocket.',
+  'lab.trip.a.landing':
+    'Leaving the ground and landing are not counted: only the journey between two orbits.',
+  'lab.trip.a.sizes':
+    'The planets’ positions are the real ones, day by day; the arrival dates of the real probes are those of their files in Galaxy.',
+  'lab.exp.sky': 'The sky from a place',
+  'lab.exp.sky.blurb':
+    'Stand on the ground of a world and look up: what is in the sky, where, and when the Sun rises.',
+  'lab.sky.intro':
+    'Choose a world and a place, then drag the view to turn your head. Everything is at its real place and its real size.',
+  'lab.sky.world': 'World',
+  'lab.sky.place': 'Place',
+  'lab.sky.custom': 'Another place…',
+  'lab.sky.lat': 'Latitude',
+  'lab.sky.lon': 'Longitude',
+  'lab.sky.time': 'Time, over one day of this place',
+  'lab.sky.now': 'Scene date',
+  'lab.sky.toRise': 'Sunrise',
+  'lab.sky.toSet': 'Sunset',
+  'lab.sky.at':
+    '{time}. Solar time of the place: {hour}:{minute}, noon when the Sun is highest.',
+  'lab.sky.direction': 'You are facing {wind}',
+  'lab.sky.height': 'Look up: {deg}',
+  'lab.sky.rise': 'Sunrise:',
+  'lab.sky.set': 'Sunset:',
+  'lab.sky.sunAt': '{time}, towards the {wind}',
+  'lab.sky.noRise': 'The Sun does not rise during this whole day: polar night.',
+  'lab.sky.noSet': 'The Sun does not set during this whole day: polar day.',
+  'lab.sky.dayHours': 'From one noon to the next: {v} hours.',
+  'lab.sky.dayDays': 'From one noon to the next: {v} Earth days.',
+  'lab.sky.up': 'Above the horizon',
+  'lab.sky.down': 'Below the horizon',
+  'lab.sky.none': 'Only the stars.',
+  'lab.sky.where': '{deg} up, towards the {wind}',
+  'lab.sky.moons': '{v} times as wide as our full Moon',
+  'lab.sky.drowned': 'hidden by daylight',
+  'lab.sky.chart': 'The sky towards the {wind}. Above the horizon: {list}.',
+  'lab.sky.air.none':
+    'No air here to speak of: the sky is black even in full daylight.',
+  'lab.sky.air.clear': 'By day, the air lit by the Sun hides the stars.',
+  'lab.sky.air.dust':
+    'By day, the dust in the air makes the sky ochre and hides the stars.',
+  'lab.sky.air.veiled':
+    'From this ground, haze or clouds hide everything: you would never see these bodies. The view shows the sky without them.',
+  'lab.sky.assume1':
+    'The ground is taken as flat and bare: no hill, no crater rim, no building.',
+  'lab.sky.assume2':
+    'The Sun rises when its upper edge crosses the horizon. On Earth, the air lifts it, and the usual almanac rule is applied; elsewhere this effect is left out.',
+  'lab.sky.assume3':
+    'Discs have their real width. Stars and distant planets are points: they are drawn larger so you can see them. The rings of Saturn are not drawn.',
+  'lab.sky.assume4':
+    'Only what the naked eye could see is listed. Brightness is worked out from the share of light each world reflects.',
+  'lab.sky.here': 'See the sky from here',
+  'lab.sky.wind.n': 'north',
+  'lab.sky.wind.ne': 'north-east',
+  'lab.sky.wind.e': 'east',
+  'lab.sky.wind.se': 'south-east',
+  'lab.sky.wind.s': 'south',
+  'lab.sky.wind.sw': 'south-west',
+  'lab.sky.wind.w': 'west',
+  'lab.sky.wind.nw': 'north-west',
+  'lab.sky.short.n': 'N',
+  'lab.sky.short.ne': 'NE',
+  'lab.sky.short.e': 'E',
+  'lab.sky.short.se': 'SE',
+  'lab.sky.short.s': 'S',
+  'lab.sky.short.sw': 'SW',
+  'lab.sky.short.w': 'W',
+  'lab.sky.short.nw': 'NW',
   'lab.exp.atmosphere': 'Atmospheric profiles',
   'lab.exp.atmosphere.blurb':
     'Follow the pressure and temperature measured by the Galileo probe in Jupiter and by the Huygens probe in Titan, one published sample at a time, then compare the two at the same pressure.',

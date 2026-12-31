@@ -6,25 +6,24 @@
 import * as THREE from 'three';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { forEachBody } from '@/config/catalog';
+import { solarDayOf } from '@/config/groundSky';
 import { perCatalogue } from '@/config/worldsOnDemand';
 import { iauLongitudeToSceneLongitude } from '@/core/gazetteer';
 import {
   DAYLIGHT_MIN_DEG,
   daysUntilMorning,
-  solarDayDays,
   sunAltitudeDeg,
 } from '@/core/localDaylight';
 import type { PublicAPI } from '@/SolarSystemApp';
 
-/** Le jour solaire d'un monde, en jours : sa rotation, et l'année de la planète qui le porte. */
+/** Le jour solaire d'un monde, en jours, signé (`solarDayOf`) : sa rotation, et l'année de la planète qui le porte. */
 const solarDays = perCatalogue(() => {
   const days = new Map<string, number>();
   forEachBody(CELESTIAL_CONFIG, ({ name, config, parentName }) => {
     const carrier = parentName ? CELESTIAL_CONFIG.bodies[parentName] : config;
     const year = carrier?.realData?.orbitPeriodDays;
-    if (!config.rotationSpeed || !year) return;
-    const rotation = (2 * Math.PI) / config.rotationSpeed / 86_400;
-    days.set(name, solarDayDays(rotation, year));
+    const day = year && solarDayOf(name, config, year, new Date());
+    if (day) days.set(name, day);
   });
   return days;
 });

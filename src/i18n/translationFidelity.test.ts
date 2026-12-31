@@ -66,6 +66,16 @@ const UNTRANSLATABLE = [
  * d'exceptions qui couvre autre chose que ce qu'elle dit.
  */
 const IDENTICAL_TO_ENGLISH: Record<string, string> = {
+  // « Le ciel d'un lieu » : coordonnées et rose des vents, les mêmes mots ou les mêmes lettres.
+  'lab.trip.tip': 'une date et une vitesse, sans mot',
+  'lab.sky.lat': '« latitude » est le même mot',
+  'lab.sky.lon': '« longitude » est le même mot',
+  ...Object.fromEntries(
+    ['n', 'ne', 'e', 'se', 's'].map((k) => [
+      `lab.sky.short.${k}`,
+      'l’initiale d’un point cardinal, la même dans ces langues',
+    ])
+  ),
   // Un repère de point de Lagrange et le nom de Jupiter, le même dans les deux langues.
   'frontiers.point.jupiter': '« Jupiter » s’écrit pareil en français',
   // Journal de mission : mots communs à l'anglais et au français, et le symbole d'unité « min ».

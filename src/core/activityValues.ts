@@ -33,6 +33,7 @@ import {
   planetSeasons,
   retrogradeLoop,
   sunlightRange,
+  halfEllipseTripDays,
   synodicDays,
 } from './activitySky';
 import { escapeSpeedMs } from './labGravityModel';
@@ -498,14 +499,25 @@ export function evaluateActivityValues(
       }
       case 'synodic': {
         const need = needFor(name);
-        const days = synodicDays(
-          need(value.inner, 'orbitPeriodDays'),
-          need(value.outer, 'orbitPeriodDays')
-        );
-        out[name] =
-          value.quantity === 'days'
-            ? { kind: 'count', value: days, decimals: value.decimals }
-            : { kind: 'hours', value: 24 / days };
+        const inner = need(value.inner, 'orbitPeriodDays');
+        const outer = need(value.outer, 'orbitPeriodDays');
+        const days = synodicDays(inner, outer);
+        if (value.quantity === 'dailyDelay') {
+          out[name] = { kind: 'hours', value: 24 / days };
+          break;
+        }
+        const trip = halfEllipseTripDays(inner, outer);
+        const swept = (360 * trip) / outer;
+        out[name] = {
+          kind: 'count',
+          value: {
+            days,
+            tripDays: trip,
+            sweptDegrees: swept,
+            aheadDegrees: 180 - swept,
+          }[value.quantity],
+          decimals: value.decimals,
+        };
         break;
       }
       case 'centralMass': {

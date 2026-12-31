@@ -6,6 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import {
   LANDING_PAGE_GLOB_IGNORES,
   NAVIGATE_FALLBACK_DENYLIST,
+  ONLINE_ONLY_GLOB_IGNORES,
 } from './src/seo/pwaRouting';
 import {
   stripGlslComments as stripGlslSource,
@@ -1853,7 +1854,11 @@ export default defineConfig({
         // les pages générées — la première version ignorait les pages à deux segments.
         // Les familles de mondes tardifs non plus : trois cents mondes que ce visiteur n'ouvrira pas. Une famille
         // ouverte reste sur l'appareil par la règle des morceaux, plus bas.
-        globIgnores: [...LANDING_PAGE_GLOB_IGNORES, 'assets/late-*.js'],
+        globIgnores: [
+          ...LANDING_PAGE_GLOB_IGNORES,
+          ...ONLINE_ONLY_GLOB_IGNORES,
+          'assets/late-*.js',
+        ],
         // SPA : toute navigation retombe sur index.html (déjà rewrité côté Firebase).
         navigateFallback: '/index.html',
         // …sauf les pages statiques autonomes (confidentialité) : elles doivent être

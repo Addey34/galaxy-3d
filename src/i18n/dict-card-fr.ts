@@ -2043,6 +2043,133 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Distance {distance}, différence d’altitude {delta}.',
   'measure.announce.cleared': 'Mesure effacée.',
   // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.trip': 'Partir vers une autre planète',
+  'lab.exp.trip.blurb':
+    'Quand partir vers Mars, combien de temps dure le voyage, à quelle vitesse s’élancer.',
+  'lab.trip.intro':
+    'Un engin ne va pas tout droit vers une planète. Il part d’un seul élan, puis glisse autour du Soleil jusqu’à croiser la planète, qui a bougé entre-temps. On ne peut partir que lorsque les deux planètes sont bien placées.',
+  'lab.trip.from': 'Partir de',
+  'lab.trip.to': 'Aller vers',
+  'lab.trip.probe': 'Ou refaire le trajet d’une vraie sonde',
+  'lab.trip.probe.none': 'Aucune',
+  'lab.trip.windows': 'Les bons jours pour partir',
+  'lab.trip.wait':
+    '{from} et {to} se retrouvent placées de la même façon tous les {n} mois environ. Un bon jour manqué, et il faut attendre le suivant.',
+  'lab.trip.answer':
+    'Départ le {depart}, arrivée le {arrive} : {days} de voyage.',
+  'lab.trip.days': '{n} jours',
+  'lab.trip.years': '{n} ans',
+  'lab.trip.boost':
+    'Depuis une orbite à {km} km de haut, il faut ajouter {v} km/s.',
+  'lab.trip.best': 'C’est le jour le moins coûteux de cette rencontre.',
+  'lab.trip.more':
+    'C’est {p} % de vitesse de plus à combler que le meilleur jour.',
+  'lab.trip.never':
+    'C’est {x} fois la vitesse à combler le meilleur jour : aucune fusée d’aujourd’hui n’y suffit.',
+  'lab.trip.real.same':
+    'C’est le vrai jour du départ de {name}, et le jour même que ce calcul préfère.',
+  'lab.trip.real.after':
+    'C’est le vrai jour du départ de {name}, {n} jours après le jour que ce calcul préfère.',
+  'lab.trip.real.before':
+    'C’est le vrai jour du départ de {name}, {n} jours avant le jour que ce calcul préfère.',
+  'lab.trip.play': 'Jouer le voyage',
+  'lab.trip.voyage': '{date}, jour {n} du voyage',
+  'lab.trip.mapNote':
+    'Vu de dessus. Les orbites et la route sont à l’échelle, les planètes sont dessinées bien plus grosses.',
+  'lab.trip.mapAlt':
+    'La route autour du Soleil, vue de dessus. Départ : {from}. Arrivée : {to}. Durée : {days}.',
+  'lab.trip.mark.depart': '{world}, départ',
+  'lab.trip.mark.arrive': '{world}, arrivée',
+  'lab.trip.chartTitle': 'Vitesse à combler selon le jour du départ, en km/s',
+  'lab.trip.chartNote':
+    'Les creux sont les bons jours. La courbe s’arrête là où il faudrait plus de {x} fois la vitesse du meilleur jour.',
+  'lab.trip.chartAlt':
+    'Courbe de la vitesse à combler pour chaque jour de départ. Creux : {dates}.',
+  'lab.trip.tip': '{date} : {v} km/s',
+  'lab.trip.departure': 'Départ : {date}',
+  'lab.trip.earlier': 'Dates d’avant',
+  'lab.trip.later': 'Dates d’après',
+  'lab.trip.backTitle': 'Et le retour ?',
+  'lab.trip.searching': 'Recherche du retour…',
+  'lab.trip.back':
+    'Il faut que les planètes soient de nouveau bien placées : {wait} d’attente sur place ({world}), départ le {depart}, retour le {arrive}. L’expédition entière : {total}.',
+  'lab.trip.a.coast':
+    'Un seul élan au départ, puis la seule attraction du Soleil. Les vraies sondes corrigent leur route quelques fois en chemin.',
+  'lab.trip.a.flyby':
+    'Aucune aide d’une autre planète en chemin. Passer près de Vénus ou de Jupiter peut épargner beaucoup de vitesse : Cassini et Galileo l’ont fait. C’est pourquoi Uranus et Neptune ne sont pas proposées ici.',
+  'lab.trip.a.cost':
+    'La vitesse à combler est l’écart avec la première planète au départ, plus l’écart avec la seconde à l’arrivée. Le meilleur jour est celui où cette somme est la plus petite ; une vraie mission pèse aussi la saison, le lieu d’arrivée et la fusée.',
+  'lab.trip.a.landing':
+    'Décoller du sol et se poser ne sont pas comptés : seulement le voyage, une fois en orbite.',
+  'lab.trip.a.sizes':
+    'Les positions des planètes sont les vraies, jour par jour ; les dates d’arrivée des vraies sondes sont celles de leurs fiches dans Galaxy.',
+  'lab.exp.sky': 'Le ciel d’un lieu',
+  'lab.exp.sky.blurb':
+    'Tenez-vous au sol d’un monde et levez les yeux : ce qu’il y a dans le ciel, où, et quand le Soleil se lève.',
+  'lab.sky.intro':
+    'Choisissez un monde et un lieu, puis faites glisser la vue pour tourner la tête. Tout est à sa vraie place et à sa vraie taille.',
+  'lab.sky.world': 'Monde',
+  'lab.sky.place': 'Lieu',
+  'lab.sky.custom': 'Un autre endroit…',
+  'lab.sky.lat': 'Latitude',
+  'lab.sky.lon': 'Longitude',
+  'lab.sky.time': 'Heure, sur une journée du lieu',
+  'lab.sky.now': 'Date de la scène',
+  'lab.sky.toRise': 'Lever du Soleil',
+  'lab.sky.toSet': 'Coucher du Soleil',
+  'lab.sky.at':
+    '{time}. Heure solaire du lieu : {hour} h {minute}, midi quand le Soleil est au plus haut.',
+  'lab.sky.direction': 'Vous regardez vers {wind}',
+  'lab.sky.height': 'Lever les yeux : {deg}',
+  'lab.sky.rise': 'Lever du Soleil :',
+  'lab.sky.set': 'Coucher du Soleil :',
+  'lab.sky.sunAt': '{time}, vers {wind}',
+  'lab.sky.noRise':
+    'Le Soleil ne se lève pas de toute cette journée : c’est la nuit polaire.',
+  'lab.sky.noSet':
+    'Le Soleil ne se couche pas de toute cette journée : c’est le jour polaire.',
+  'lab.sky.dayHours': 'D’un midi au suivant : {v} heures.',
+  'lab.sky.dayDays': 'D’un midi au suivant : {v} jours terrestres.',
+  'lab.sky.up': 'Au-dessus de l’horizon',
+  'lab.sky.down': 'Sous l’horizon',
+  'lab.sky.none': 'Seulement les étoiles.',
+  'lab.sky.where': 'à {deg} de haut, vers {wind}',
+  'lab.sky.moons': '{v} fois plus large que notre pleine Lune',
+  'lab.sky.drowned': 'invisible en plein jour',
+  'lab.sky.chart': 'Le ciel vers {wind}. Au-dessus de l’horizon : {list}.',
+  'lab.sky.air.none':
+    'Presque pas d’air ici : le ciel est noir même en plein jour.',
+  'lab.sky.air.clear':
+    'Le jour, l’air éclairé par le Soleil cache les étoiles.',
+  'lab.sky.air.dust':
+    'Le jour, la poussière de l’air rend le ciel ocre et cache les étoiles.',
+  'lab.sky.air.veiled':
+    'Depuis ce sol, la brume ou les nuages cachent tout : on ne verrait jamais ces astres. La vue montre le ciel sans eux.',
+  'lab.sky.assume1':
+    'Le sol est supposé plat et nu : ni colline, ni bord de cratère, ni immeuble.',
+  'lab.sky.assume2':
+    'Le Soleil se lève quand son bord supérieur passe l’horizon. Sur la Terre, l’air le relève, et la règle habituelle des almanachs est appliquée ; ailleurs, cet effet n’est pas compté.',
+  'lab.sky.assume3':
+    'Les disques ont leur vraie largeur. Les étoiles et les planètes lointaines sont des points : ils sont grossis pour être visibles. Les anneaux de Saturne ne sont pas dessinés.',
+  'lab.sky.assume4':
+    'Seul ce que l’œil nu pourrait voir est cité. L’éclat est calculé d’après la part de lumière que renvoie chaque monde.',
+  'lab.sky.here': 'Voir le ciel d’ici',
+  'lab.sky.wind.n': 'le nord',
+  'lab.sky.wind.ne': 'le nord-est',
+  'lab.sky.wind.e': 'l’est',
+  'lab.sky.wind.se': 'le sud-est',
+  'lab.sky.wind.s': 'le sud',
+  'lab.sky.wind.sw': 'le sud-ouest',
+  'lab.sky.wind.w': 'l’ouest',
+  'lab.sky.wind.nw': 'le nord-ouest',
+  'lab.sky.short.n': 'N',
+  'lab.sky.short.ne': 'NE',
+  'lab.sky.short.e': 'E',
+  'lab.sky.short.se': 'SE',
+  'lab.sky.short.s': 'S',
+  'lab.sky.short.sw': 'SO',
+  'lab.sky.short.w': 'O',
+  'lab.sky.short.nw': 'NO',
   'lab.exp.atmosphere': 'Profils atmosphériques',
   'lab.exp.atmosphere.blurb':
     'Suivez la pression et la température mesurées par la sonde Galileo dans Jupiter et par la sonde Huygens dans Titan, un échantillon publié après l’autre, puis comparez les deux à pression égale.',

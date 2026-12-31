@@ -283,13 +283,23 @@ const value = z.discriminatedUnion('kind', [
    * dans la fiche de tuiles de l'édition, jamais recopié : un mois et une année, parce que c'est
    * la précision d'une mosaïque (elle assemble des mois de passages, pas un jour).
    */
-  /** Deux mobiles qui se retrouvent alignés : la lunaison, ou le rendez-vous de deux planètes. `dailyDelay` : le retard d'un jour à l'autre. */
+  /**
+   * Deux mobiles qui se retrouvent alignés : la lunaison, ou le rendez-vous de deux planètes. `dailyDelay` : le retard d'un jour à l'autre.
+   * `tripDays` : la durée du voyage d'une demi-ellipse de l'une à l'autre ; `sweptDegrees` : le chemin que l'autre fait pendant ce temps ;
+   * `aheadDegrees` : l'avance qu'elle doit donc avoir au départ.
+   */
   z
     .object({
       kind: z.literal('synodic'),
       inner: kebab,
       outer: kebab,
-      quantity: z.enum(['days', 'dailyDelay']),
+      quantity: z.enum([
+        'days',
+        'dailyDelay',
+        'tripDays',
+        'sweptDegrees',
+        'aheadDegrees',
+      ]),
       decimals,
     })
     .strict(),

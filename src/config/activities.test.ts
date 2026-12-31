@@ -1,3 +1,4 @@
+import realTrips from './realTrips.json';
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from './bodies';
 import {
@@ -592,6 +593,24 @@ describe('les sept fiches du lot 31 : ce que le corrigé affirme', () => {
     expect(fr('degrees')).toMatch(/^19,5/);
     expect(fr('again')).toBe('780');
     expect(captions('planets-2027')).toContain('19 février 2027');
+  });
+
+  it('partir pour Mars : la durée, l’avance de Mars, l’attente, et les vrais voyages', () => {
+    const fr = read('mars-launch-window');
+    expect(fr('trip')).toBe('259');
+    expect(Number(fr('swept')) + Number(fr('ahead'))).toBe(180);
+    expect(fr('ahead')).toBe('44');
+    // Les deux cercles du dessin : 5 cm, et 5 fois la distance de Mars.
+    expect(5 * Number(fr('far').replace(',', '.'))).toBeCloseTo(7.6, 5);
+    expect(fr('again')).toBe(read('mars-backwards')('again'));
+    const mars = realTrips.filter((r) => r.to === 'mars');
+    const months = mars.map(
+      (r) => (Date.parse(r.arrive) - Date.parse(r.launch)) / 86_400_000 / 30.44
+    );
+    expect(Math.min(...months)).toBeGreaterThan(6.4);
+    expect(Math.max(...months)).toBeLessThan(11);
+    expect(Math.max(...months)).toBeGreaterThan(10.5);
+    expect(mars.filter((r) => r.launch.startsWith('2020-07'))).toHaveLength(3);
   });
 
   it('le saut : la hauteur suit la pesanteur', () => {

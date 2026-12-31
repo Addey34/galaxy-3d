@@ -153,3 +153,23 @@ export const NAVIGATE_FALLBACK_DENYLIST: RegExp[] = [
 ];
 
 export const ECLIPSE_SEGMENT_FOR_TESTS = ECLIPSE_SEGMENT;
+
+/**
+ * Les morceaux qui ne servent à rien sans réseau, hors du précache (2026-12-31) : la météo et les satellites lus en direct, les villes
+ * en 3D dont les tuiles viennent du service de données, les sondes de mise au point. Une couche ouverte une fois reste sur l'appareil par
+ * la règle des morceaux. Les visites, elles, y restent TOUTES : elles se jouent hors ligne.
+ */
+export const ONLINE_ONLY_CHUNKS: readonly string[] = [
+  'observedWeatherLayers',
+  'modelWeatherLayers',
+  'weatherInspector',
+  'WindParticles',
+  'cloudComplement',
+  'galaxyDataClient',
+  'satelliteLayer',
+  'buildingsOverlay',
+  'debugProbes',
+  'eclipseProbe',
+];
+export const ONLINE_ONLY_GLOB_IGNORES: readonly string[] =
+  ONLINE_ONLY_CHUNKS.map((name) => `assets/${name}-*.{js,css}`);

@@ -4,7 +4,10 @@ import {
   ECLIPSE_SEGMENT_FOR_TESTS,
   LANDING_PAGE_GLOB_IGNORES,
   NAVIGATE_FALLBACK_DENYLIST,
+  ONLINE_ONLY_CHUNKS,
+  ONLINE_ONLY_GLOB_IGNORES,
 } from './pwaRouting';
+import { NON_BOOT_CHUNKS } from '@/core/startupBudget';
 import { bodyLandingPages } from './bodyLandingPage';
 import { eclipseLandingPages } from './eclipseLandingPage';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
@@ -181,5 +184,21 @@ describe('routage du service worker pour les pages d’atterrissage', () => {
         NAVIGATE_FALLBACK_DENYLIST.some((rule) => rule.test(path)),
         `${path}`
       ).toBe(false);
+  });
+});
+
+describe('les morceaux inutiles sans réseau', () => {
+  it('existent, ne sont pas du démarrage, et ne touchent ni visite ni laboratoire', () => {
+    const known = new Set(NON_BOOT_CHUNKS.map((c) => c.chunk));
+    for (const name of ONLINE_ONLY_CHUNKS) expect(known, name).toContain(name);
+    const out = (file: string): boolean =>
+      ONLINE_ONLY_GLOB_IGNORES.some((glob) => matchesGlob(file, glob));
+    expect(out('assets/satelliteLayer-CoZBnxsh.css')).toBe(true);
+    for (const file of [
+      'assets/tour-seasons-CoZBnxsh.js',
+      'assets/labPanel-CoZBnxsh.js',
+      'assets/SolarSystemApp-CoZBnxsh.js',
+    ])
+      expect(out(file), file).toBe(false);
   });
 });

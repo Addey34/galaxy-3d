@@ -138,6 +138,8 @@
     "e2e/moonShadows.spec.ts": 60,
     "e2e/interior.spec.ts": 45,
     "e2e/frontiers.spec.ts": 60,
+    "e2e/labSky.spec.ts": 60,
+    "e2e/labTrip.spec.ts": 40,
     "e2e/surfaceApproach.spec.ts": 36,
     "e2e/surfaceEditions.spec.ts": 176,
     "e2e/surfaceImagery.spec.ts": 765,
