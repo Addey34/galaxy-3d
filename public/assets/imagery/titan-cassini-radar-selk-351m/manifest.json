@@ -1,0 +1,107 @@
+{
+  "id": "titan-cassini-radar-selk-351m",
+  "body": "titan",
+  "source": {
+    "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+    "bytes": 1061868159,
+    "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+    "width": 1536,
+    "height": 1280,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits",
+    "productId": "Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+    "productVersion": null,
+    "productCreated": null,
+    "productWidth": 46080,
+    "productHeight": 23040,
+    "window": {
+      "west": 155,
+      "east": 167,
+      "south": 2,
+      "north": 12
+    },
+    "stretch": {
+      "offset": 3.15,
+      "slope": 0.85
+    },
+    "pixelsPerDegree": 127.9999999985588,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 2575,
+    "georeferenceDeviationDeg": {}
+  },
+  "region": {
+    "bbox": [
+      154.6875,
+      0,
+      168.75,
+      14.0625
+    ],
+    "levels": [
+      6,
+      7
+    ],
+    "writtenLevels": [
+      6,
+      7
+    ],
+    "fill": {
+      "base": "titan-cassini-iss-702m",
+      "level": 5
+    },
+    "dnPerUnit": 1,
+    "toneMatch": {
+      "reference": "titan-cassini-iss-702m, niveau 5",
+      "method": "droite niveau = offset + slope x valeur, pente tenue à 0,85 : la carte générale est trop sombre ici pour que le radar y reste lisible à sa luminosité, il est donc plus clair qu'elle",
+      "baseMeanDn": 50.402,
+      "regionMean": 119.15,
+      "samples": 208763,
+      "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+    },
+    "photometry": {
+      "validSamples": 1647846,
+      "nullSamples": 318234,
+      "meanReflectance": 104.49594849541128,
+      "maxReflectance": 216.5,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "6": {
+        "written": 25,
+        "skipped": 0,
+        "filled": 19
+      },
+      "7": {
+        "written": 68,
+        "skipped": 4,
+        "filled": 39
+      }
+    },
+    "probes": [
+      {
+        "level": 6,
+        "row": 29,
+        "column": 121
+      },
+      {
+        "level": 7,
+        "row": 58,
+        "column": 242
+      }
+    ]
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 6,
+  "maxLevel": 7,
+  "format": "image/jpeg",
+  "jpegQuality": 80,
+  "path": "default/galaxy-eq2x1",
+  "hash": "cb3279b980f0",
+  "tileCount": 93,
+  "totalBytes": 792670
+}

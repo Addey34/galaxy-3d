@@ -1,5 +1,5 @@
 {
-  "$comment": "Lieux remarquables des lunes de Jupiter et de Saturne, offerts par le bloc de la fiche (ui/notablePlacesBlock). Un lieu est un NOM du gazetteer UAI : ses coordonnées, son type et sa taille sont lus dans public/assets/gazetteer/, jamais recopiés ici (src/config/notablePlaces.test.ts le vérifie). Ici ne vivent que la phrase, dans les quatre langues, et la ou les sources de cette phrase.",
+  "$comment": "Lieux remarquables des mondes dont le sol se regarde de près, offerts par le bloc de la fiche (ui/notablePlacesBlock). Un lieu est un NOM du gazetteer UAI : ses coordonnées, son type et sa taille sont lus dans public/assets/gazetteer/, jamais recopiés ici (src/config/notablePlaces.test.ts le vérifie), sauf `view`, le point précis montré à l'intérieur d'un grand nom. Ici ne vivent que la phrase, dans les quatre langues, et la ou les sources de cette phrase.",
   "bodies": {
     "io": [
       {
@@ -233,6 +233,107 @@
             "label": "NASA, Cassini science highlights 2013",
             "url": "https://science.nasa.gov/missions/cassini/cassini-top-10-science-highlights-2013/"
           }
+        ],
+        "frameKm": 240
+      },
+      {
+        "name": "Ontario Lacus",
+        "frameKm": 200,
+        "note": {
+          "en": "The largest lake of the southern hemisphere: about 15,000 square km of liquid methane, ethane and propane, a little smaller than Lake Ontario. Its smooth surface looks dark to the radar. The western shore carries the first well-developed delta seen on Titan.",
+          "fr": "Le plus grand lac de l’hémisphère sud : environ 15 000 km² de méthane, d’éthane et de propane liquides, un peu moins que le lac Ontario. Sa surface lisse paraît sombre au radar. La rive ouest porte le premier delta bien formé vu sur Titan.",
+          "es": "El mayor lago del hemisferio sur: unos 15 000 km² de metano, etano y propano líquidos, algo menos que el lago Ontario. Su superficie lisa se ve oscura en el radar. La orilla oeste tiene el primer delta bien formado visto en Titán.",
+          "pt-BR": "O maior lago do hemisfério sul: cerca de 15 000 km² de metano, etano e propano líquidos, um pouco menos que o lago Ontário. Sua superfície lisa parece escura ao radar. A margem oeste tem o primeiro delta bem formado visto em Titã."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Ontario Lacus",
+            "url": "https://science.nasa.gov/photojournal/footprint-of-ontario-lacus"
+          }
+        ]
+      },
+      {
+        "name": "Selk",
+        "frameKm": 130,
+        "note": {
+          "en": "An impact crater that NASA’s Dragonfly rotorcraft is planned to explore, along with the dunes around it. The radar strips cross here: the dark lines to the south are dunes.",
+          "fr": "Un cratère d’impact que le giravion Dragonfly de la NASA doit explorer, avec les dunes qui l’entourent. Plusieurs bandes du radar se croisent ici : les lignes sombres au sud sont des dunes.",
+          "es": "Un cráter de impacto que la aeronave de rotores Dragonfly de la NASA debe explorar, junto con las dunas que lo rodean. Aquí se cruzan varias franjas del radar: las líneas oscuras del sur son dunas.",
+          "pt-BR": "Uma cratera de impacto que a aeronave de rotores Dragonfly da NASA deve explorar, junto com as dunas ao redor. Várias faixas do radar se cruzam aqui: as linhas escuras ao sul são dunas."
+        },
+        "sources": [
+          {
+            "label": "NASA Science, Dragonfly",
+            "url": "https://science.nasa.gov/mission/dragonfly/"
+          }
+        ]
+      },
+      {
+        "name": "Sinlap",
+        "frameKm": 130,
+        "note": {
+          "en": "A crater about 80 km across that still looks fresh, a rare sight on Titan. Its depth compared with its width is close to what is seen on Ganymede. Cassini’s radar imaged it on 15 February 2005.",
+          "fr": "Un cratère d’environ 80 km encore bien frais, chose rare sur Titan. Sa profondeur, rapportée à sa largeur, est proche de celle des cratères de Ganymède. Le radar de Cassini l’a imagé le 15 février 2005.",
+          "es": "Un cráter de unos 80 km que aún se ve fresco, algo raro en Titán. Su profundidad en relación con su anchura se parece a la de los cráteres de Ganimedes. El radar de Cassini lo captó el 15 de febrero de 2005.",
+          "pt-BR": "Uma cratera de cerca de 80 km que ainda parece fresca, algo raro em Titã. Sua profundidade em relação à largura é próxima da das crateras de Ganimedes. O radar da Cassini a registrou em 15 de fevereiro de 2005."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Sinlap and Soi",
+            "url": "https://science.nasa.gov/photojournal/titan-craters-the-old-and-the-new"
+          }
+        ]
+      },
+      {
+        "name": "Menrva",
+        "frameKm": 230,
+        "note": {
+          "en": "A great impact crater, with a network of channels to its east. The radar strip that crosses it was taken on 26 March 2007, the wider and softer view around it on 21 June 2011, from farther away.",
+          "fr": "Un grand cratère d’impact, avec un réseau de chenaux à l’est. La bande de radar qui le traverse date du 26 mars 2007, la vue plus large et plus floue qui l’entoure du 21 juin 2011, prise de plus loin.",
+          "es": "Un gran cráter de impacto, con una red de canales al este. La franja de radar que lo cruza es del 26 de marzo de 2007; la vista más amplia y menos nítida que lo rodea, del 21 de junio de 2011, tomada desde más lejos.",
+          "pt-BR": "Uma grande cratera de impacto, com uma rede de canais a leste. A faixa de radar que a atravessa é de 26 de março de 2007; a vista mais ampla e menos nítida ao redor é de 21 de junho de 2011, feita de mais longe."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Menrva",
+            "url": "https://science.nasa.gov/photojournal/cassini-radar-zooms-out-on-menrva"
+          }
+        ]
+      },
+      {
+        "name": "Sotra Patera",
+        "frameKm": 100,
+        "note": {
+          "en": "A deep pit beside tall peaks and finger-like flows. NASA calls this area the best case for a cryovolcano on Titan: a volcano that would erupt ice instead of molten rock. This remains an interpretation.",
+          "fr": "Une fosse profonde, à côté de hauts sommets et de coulées en forme de doigts. La NASA y voit le meilleur candidat de Titan au titre de cryovolcan : un volcan qui cracherait de la glace au lieu de roche fondue. Cela reste une interprétation.",
+          "es": "Una fosa profunda junto a picos altos y coladas en forma de dedos. La NASA la considera la mejor candidata a criovolcán de Titán: un volcán que expulsaría hielo en lugar de roca fundida. Sigue siendo una interpretación.",
+          "pt-BR": "Uma fossa profunda ao lado de picos altos e fluxos em forma de dedos. A NASA a considera a melhor candidata a criovulcão de Titã: um vulcão que expeliria gelo em vez de rocha derretida. Isso continua sendo uma interpretação."
+        },
+        "sources": [
+          {
+            "label": "NASA, Sotra Facula",
+            "url": "https://www.nasa.gov/image-article/sotra-facula-titan/"
+          }
+        ]
+      },
+      {
+        "name": "Mithrim Montes",
+        "frameKm": 130,
+        "note": {
+          "en": "Three parallel ridges, home to the highest point found on Titan: 3,337 m. The mountain stands midway along the lower ridge.",
+          "fr": "Trois crêtes parallèles, où se trouve le point le plus haut connu de Titan : 3 337 m. Ce sommet se dresse au milieu de la crête du bas.",
+          "es": "Tres crestas paralelas, donde está el punto más alto conocido de Titán: 3337 m. La cima se alza a mitad de la cresta inferior.",
+          "pt-BR": "Três cristas paralelas, onde fica o ponto mais alto conhecido de Titã: 3 337 m. O pico fica no meio da crista de baixo."
+        },
+        "sources": [
+          {
+            "label": "NASA, Titan’s tallest peaks",
+            "url": "https://science.nasa.gov/missions/cassini/cassini-spies-titans-tallest-peaks/"
+          },
+          {
+            "label": "NASA Photojournal, Mithrim Montes",
+            "url": "https://science.nasa.gov/photojournal/radar-view-of-titans-tallest-mountains"
+          }
         ]
       }
     ],
@@ -375,6 +476,352 @@
           {
             "label": "NASA Photojournal, Tirawa",
             "url": "https://science.nasa.gov/photojournal/edge-of-tirawa/"
+          }
+        ]
+      }
+    ],
+    "mercury": [
+      {
+        "name": "Sander",
+        "note": {
+          "en": "The floor of this crater is eaten away by “hollows”: shallow, bright pits found on Mercury. They cover the floor and the central peak. How they form is not settled; the ground may lose a material that turns to gas.",
+          "fr": "Le fond de ce cratère est rongé par des « creux » : des cuvettes claires et peu profondes, propres à Mercure. Ils couvrent le fond et le pic central. Leur origine n’est pas tranchée : le sol perdrait une matière qui s’évapore.",
+          "es": "El fondo de este cráter está carcomido por “huecos”: depresiones claras y poco profundas, propias de Mercurio. Cubren el fondo y el pico central. Su origen no está resuelto: el suelo podría perder un material que se evapora.",
+          "pt-BR": "O fundo desta cratera é corroído por “cavidades”: depressões claras e rasas, próprias de Mercúrio. Elas cobrem o fundo e o pico central. Sua origem não está resolvida: o solo poderia perder um material que evapora."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Sander",
+            "url": "https://science.nasa.gov/photojournal/sanders-hollows"
+          },
+          {
+            "label": "NASA, Mercury’s strange hollows",
+            "url": "https://science.nasa.gov/missions/messenger/mercurys-strange-hollows/"
+          }
+        ]
+      },
+      {
+        "name": "Kertesz",
+        "note": {
+          "en": "A crater whose floor looks etched, like that of Sander: the same bright hollows. The fine image, 30 m per pixel, comes from MESSENGER.",
+          "fr": "Un cratère au fond comme gravé à l’acide, comme celui de Sander : ce sont les mêmes creux clairs. L’image fine, à 30 m par pixel, vient de MESSENGER.",
+          "es": "Un cráter cuyo fondo parece grabado, como el de Sander: son los mismos huecos claros. La imagen fina, de 30 m por píxel, es de MESSENGER.",
+          "pt-BR": "Uma cratera cujo fundo parece gravado, como o de Sander: são as mesmas cavidades claras. A imagem fina, de 30 m por pixel, é da MESSENGER."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Sander",
+            "url": "https://science.nasa.gov/photojournal/sanders-hollows"
+          }
+        ]
+      },
+      {
+        "name": "Degas",
+        "note": {
+          "en": "The central peaks are made of rock lifted from below by the impact, and fresh material shows bright on their slopes. The long cracks on the floor formed as the melted rock cooled and shrank.",
+          "fr": "Les pics du centre sont faits de roche soulevée des profondeurs par le choc, et la matière fraîche brille sur leurs pentes. Les longues fissures du fond sont nées quand la roche fondue a refroidi et s’est rétractée.",
+          "es": "Los picos centrales son de roca levantada desde el subsuelo por el impacto, y el material fresco brilla en sus laderas. Las largas grietas del fondo se formaron al enfriarse y encogerse la roca fundida.",
+          "pt-BR": "Os picos centrais são feitos de rocha erguida do subsolo pelo impacto, e o material fresco brilha em suas encostas. As longas rachaduras do fundo se formaram quando a rocha derretida esfriou e encolheu."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Degas’ impression",
+            "url": "https://science.nasa.gov/photojournal/degas-impression/"
+          },
+          {
+            "label": "NASA Photojournal, Degas floor",
+            "url": "https://science.nasa.gov/photojournal/what-happens-in-degas-stays-in-degas"
+          }
+        ]
+      },
+      {
+        "name": "Raditladi",
+        "note": {
+          "en": "A basin with an inner ring of peaks, relatively young: its floor is smooth and its ring well preserved. The bright patches around the ring are hollows. The fine image, 40 m per pixel, covers part of the ring, north-east of the centre.",
+          "fr": "Un bassin doté d’un anneau intérieur de montagnes, plutôt jeune : son fond est lisse et son anneau bien conservé. Les taches claires autour de l’anneau sont des creux. L’image fine, à 40 m par pixel, couvre une partie de l’anneau, au nord-est du centre.",
+          "es": "Una cuenca con un anillo interior de picos, relativamente joven: su fondo es liso y su anillo está bien conservado. Las manchas claras alrededor del anillo son huecos. La imagen fina, de 40 m por píxel, cubre parte del anillo, al noreste del centro.",
+          "pt-BR": "Uma bacia com um anel interno de picos, relativamente jovem: seu fundo é liso e o anel está bem preservado. As manchas claras ao redor do anel são cavidades. A imagem fina, de 40 m por pixel, cobre parte do anel, a nordeste do centro."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Raditladi",
+            "url": "https://science.nasa.gov/photojournal/raditladis-rings"
+          }
+        ]
+      },
+      {
+        "name": "Praxiteles",
+        "note": {
+          "en": "A crater with an inner ring of peaks. Odd-shaped pits on its floor, ringed by bright material, may be the sites of past volcanic activity.",
+          "fr": "Un cratère doté d’un anneau intérieur de montagnes. Sur son fond, des fosses aux formes irrégulières, entourées de matière claire, pourraient être d’anciens sites volcaniques.",
+          "es": "Un cráter con un anillo interior de picos. En su fondo, unas fosas de forma irregular rodeadas de material claro podrían ser antiguos focos volcánicos.",
+          "pt-BR": "Uma cratera com um anel interno de picos. Em seu fundo, fossas de forma irregular cercadas de material claro podem ser antigos locais vulcânicos."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Praxiteles",
+            "url": "https://science.nasa.gov/photojournal/the-palette-of-praxiteles/"
+          }
+        ]
+      }
+    ],
+    "vesta": [
+      {
+        "name": "Rheasilvia",
+        "note": {
+          "en": "A colossal impact basin, about 500 km wide on a world of about 525 km. Its central peak rises some 20 km or more. NASA estimates that about 6% of the meteorites found on Earth come from this impact.",
+          "fr": "Un bassin d’impact colossal, d’environ 500 km sur un monde d’environ 525 km. Son pic central s’élève à une vingtaine de kilomètres ou plus. La NASA estime qu’environ 6 % des météorites trouvées sur Terre viennent de ce choc.",
+          "es": "Una cuenca de impacto colosal, de unos 500 km en un mundo de unos 525 km. Su pico central se eleva unos 20 km o más. La NASA calcula que cerca del 6 % de los meteoritos hallados en la Tierra proceden de este impacto.",
+          "pt-BR": "Uma bacia de impacto colossal, com cerca de 500 km em um mundo de cerca de 525 km. Seu pico central se eleva cerca de 20 km ou mais. A NASA estima que cerca de 6% dos meteoritos encontrados na Terra vêm desse impacto."
+        },
+        "sources": [
+          {
+            "label": "NASA Science, Dawn at Vesta",
+            "url": "https://science.nasa.gov/mission/dawn/science/vesta/"
+          }
+        ]
+      },
+      {
+        "name": "Marcia",
+        "note": {
+          "en": "One of the youngest craters on Vesta, about 70 km across. Its floor holds the largest concentration of pits on this world, perhaps left by water that escaped as steam after an impact.",
+          "fr": "L’un des plus jeunes cratères de Vesta, d’environ 70 km. Son fond porte la plus forte concentration de petites fosses de ce monde, laissées peut-être par de l’eau partie en vapeur après un choc.",
+          "es": "Uno de los cráteres más jóvenes de Vesta, de unos 70 km. Su fondo reúne la mayor concentración de hoyos de este mundo, dejados quizá por agua que escapó en forma de vapor tras un impacto.",
+          "pt-BR": "Uma das crateras mais jovens de Vesta, com cerca de 70 km. Seu fundo tem a maior concentração de covas deste mundo, talvez deixadas por água que escapou como vapor após um impacto."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Marcia",
+            "url": "https://science.nasa.gov/photojournal/most-spectacularly-preserved-pitted-terrain-on-vesta"
+          }
+        ]
+      },
+      {
+        "name": "Cornelia",
+        "note": {
+          "en": "A crater 15 km across with curved gullies and fan-shaped deposits on its walls. A study based on Dawn images suggests that a little water, for a short time, set sand and rocks flowing.",
+          "fr": "Un cratère de 15 km dont les parois portent des ravines courbes et des dépôts en éventail. Une étude des images de Dawn suggère qu’un peu d’eau, pendant peu de temps, y a fait couler du sable et des pierres.",
+          "es": "Un cráter de 15 km con barrancos curvos y depósitos en abanico en sus paredes. Un estudio de las imágenes de Dawn sugiere que un poco de agua, durante poco tiempo, hizo fluir arena y rocas.",
+          "pt-BR": "Uma cratera de 15 km com ravinas curvas e depósitos em leque nas paredes. Um estudo das imagens da Dawn sugere que um pouco de água, por pouco tempo, fez escorrer areia e pedras."
+        },
+        "sources": [
+          {
+            "label": "NASA, Gullies on Vesta",
+            "url": "https://www.nasa.gov/solar-system/gullies-on-vesta-suggest-past-water-mobilized-flows/"
+          },
+          {
+            "label": "NASA Photojournal, Cornelia",
+            "url": "https://science.nasa.gov/photojournal/cornelia-is-the-pits"
+          }
+        ]
+      }
+    ],
+    "moon": [
+      {
+        "name": "Ina",
+        "frameKm": 3,
+        "note": {
+          "en": "A shallow hollow 3 km wide, dotted with smooth mounds. NASA lists it among the traces of small, late eruptions on the Moon. Crater counts suggest less than 50 million years, an age that is still debated.",
+          "fr": "Un creux peu profond de 3 km de large, semé de buttes lisses. La NASA le range parmi les traces de petites éruptions tardives de la Lune. Le compte des cratères suggère moins de 50 millions d’années, un âge encore discuté.",
+          "es": "Una hondonada poco profunda de 3 km de ancho, salpicada de montículos lisos. La NASA la cuenta entre las huellas de pequeñas erupciones tardías de la Luna. El recuento de cráteres sugiere menos de 50 millones de años, una edad aún debatida.",
+          "pt-BR": "Uma depressão rasa de 3 km de largura, pontilhada de montes lisos. A NASA a inclui entre os vestígios de pequenas erupções tardias na Lua. A contagem de crateras sugere menos de 50 milhões de anos, idade ainda debatida."
+        },
+        "sources": [
+          {
+            "label": "NASA Science, Evidence for Young Lunar Volcanism",
+            "url": "https://science.nasa.gov/science-research/planetary-science/13oct_moonvolcano/"
+          }
+        ]
+      },
+      {
+        "name": "Linne",
+        "note": {
+          "en": "A young impact crater, 2.2 km across and shaped like a bowl. Its age is unknown; NASA puts it below 10 million years. Its shape is so well preserved that it serves as a model of a simple crater.",
+          "fr": "Un jeune cratère d’impact de 2,2 km, en forme de bol. Son âge exact n’est pas connu ; la NASA l’estime à moins de 10 millions d’années. Sa forme est si bien conservée qu’il sert de modèle de cratère simple.",
+          "es": "Un joven cráter de impacto de 2,2 km, con forma de cuenco. Su edad exacta se desconoce; la NASA la estima en menos de 10 millones de años. Está tan bien conservado que sirve de modelo de cráter simple.",
+          "pt-BR": "Uma jovem cratera de impacto de 2,2 km, em forma de tigela. Sua idade exata é desconhecida; a NASA a estima em menos de 10 milhões de anos. Está tão bem preservada que serve de modelo de cratera simples."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Linné Crater",
+            "url": "https://science.nasa.gov/photojournal/linne-crater/"
+          }
+        ]
+      },
+      {
+        "name": "Messier",
+        "note": {
+          "en": "A crater longer than it is wide: the object that dug it struck the ground at a very low angle. Its shape keeps the trace of that grazing blow.",
+          "fr": "Un cratère plus long que large : l’objet qui l’a creusé a frappé le sol presque à l’horizontale. Sa forme garde la trace de ce choc rasant.",
+          "es": "Un cráter más largo que ancho: el objeto que lo excavó golpeó el suelo casi en horizontal. Su forma conserva la huella de ese choque rasante.",
+          "pt-BR": "Uma cratera mais longa do que larga: o objeto que a escavou atingiu o solo quase na horizontal. Sua forma guarda a marca desse choque rasante."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Slice of Mare",
+            "url": "https://science.nasa.gov/photojournal/slice-of-mare/"
+          }
+        ]
+      },
+      {
+        "name": "Reiner Gamma",
+        "frameKm": 16,
+        "note": {
+          "en": "A bright swirl drawn on flat ground, with no relief of its own. A weak local magnetic field lies beneath it. The leading idea: this field holds back the solar wind, which darkens the soil everywhere else.",
+          "fr": "Une volute claire dessinée sur un sol plat, sans relief à elle. Un faible champ magnétique local se trouve dessous. L’idée la plus suivie : ce champ retient le vent solaire, qui assombrit le sol partout ailleurs.",
+          "es": "Un remolino claro dibujado sobre un suelo llano, sin relieve propio. Debajo hay un débil campo magnético local. La idea más aceptada: ese campo frena el viento solar, que oscurece el suelo en todas las demás partes.",
+          "pt-BR": "Um redemoinho claro desenhado em solo plano, sem relevo próprio. Abaixo dele há um fraco campo magnético local. A ideia mais aceita: esse campo retém o vento solar, que escurece o solo em todos os outros lugares."
+        },
+        "sources": [
+          {
+            "label": "NASA Science, Reiner Gamma",
+            "url": "https://science.nasa.gov/image-detail/20100521/"
+          },
+          {
+            "label": "NASA, How the Moon got “inked”",
+            "url": "https://www.nasa.gov/solar-system/nasa-research-gives-new-insights-into-how-the-moon-got-inked/"
+          }
+        ]
+      }
+    ],
+    "mars": [
+      {
+        "name": "Eberswalde",
+        "frameKm": 5,
+        "view": {
+          "lat": -23.87,
+          "lon": 326.51
+        },
+        "note": {
+          "en": "A river once ended here, in a lake that filled the crater. It left a delta, one of the best preserved on Mars; the view goes to its eastern edge. The crater was one of the four finalists for the Curiosity landing.",
+          "fr": "Un fleuve se jetait ici, dans un lac qui remplissait le cratère. Il a laissé un delta, l’un des mieux conservés de Mars ; la vue en montre le bord est. Ce cratère a été l’un des quatre finalistes pour l’arrivée de Curiosity.",
+          "es": "Un río desembocaba aquí, en un lago que llenaba el cráter. Dejó un delta, uno de los mejor conservados de Marte; la vista muestra su borde este. El cráter fue uno de los cuatro finalistas para el aterrizaje de Curiosity.",
+          "pt-BR": "Um rio desaguava aqui, em um lago que enchia a cratera. Ele deixou um delta, um dos mais bem preservados de Marte; a vista mostra sua borda leste. A cratera foi uma das quatro finalistas para o pouso do Curiosity."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Delta in Eberswalde",
+            "url": "https://science.nasa.gov/photojournal/delta-in-eberswalde/"
+          },
+          {
+            "label": "NASA Photojournal, Eberswalde Crater Delta",
+            "url": "https://science.nasa.gov/photojournal/eberswalde-crater-delta-4/"
+          },
+          {
+            "label": "NASA Photojournal, a finalist not selected",
+            "url": "https://science.nasa.gov/photojournal/eberswalde-crater-a-finalist-not-selected-as-landing-site-for-curiosity/"
+          }
+        ]
+      },
+      {
+        "name": "Mawrth Vallis",
+        "frameKm": 5,
+        "view": {
+          "lat": 23.83,
+          "lon": 341.11
+        },
+        "note": {
+          "en": "The pale ground around this old valley is rich in clay, a mineral that forms in contact with water. Orbiters tell two kinds apart: one rich in iron and magnesium, the other in aluminum.",
+          "fr": "Le sol clair autour de cette vieille vallée est riche en argile, un minéral qui se forme au contact de l’eau. Les sondes en distinguent deux sortes : l’une riche en fer et en magnésium, l’autre en aluminium.",
+          "es": "El suelo claro alrededor de este antiguo valle es rico en arcilla, un mineral que se forma en contacto con el agua. Las sondas distinguen dos tipos: uno rico en hierro y magnesio, el otro en aluminio.",
+          "pt-BR": "O solo claro ao redor deste antigo vale é rico em argila, um mineral que se forma em contato com a água. As sondas distinguem dois tipos: um rico em ferro e magnésio, o outro em alumínio."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Clay Minerals in Mawrth Vallis",
+            "url": "https://science.nasa.gov/photojournal/clay-minerals-in-mawrth-vallis-region-of-mars/"
+          }
+        ]
+      },
+      {
+        "name": "Cerberus Fossae",
+        "frameKm": 6,
+        "view": {
+          "lat": 9.975,
+          "lon": 157.93
+        },
+        "note": {
+          "en": "Long cracks opened in young lava. The InSight lander traced several of the strongest marsquakes it felt to this region.",
+          "fr": "De longues fissures ouvertes dans une lave jeune. Le module InSight a situé dans cette région plusieurs des plus forts tremblements de Mars qu’il a ressentis.",
+          "es": "Largas grietas abiertas en una lava joven. El módulo InSight situó en esta región varios de los martemotos más fuertes que sintió.",
+          "pt-BR": "Longas fendas abertas em uma lava jovem. O módulo InSight situou nesta região vários dos martemotos mais fortes que sentiu."
+        },
+        "sources": [
+          {
+            "label": "NASA, InSight detects two sizable quakes",
+            "url": "https://www.nasa.gov/centers-and-facilities/jpl/nasas-insight-detects-two-sizable-quakes-on-mars/"
+          }
+        ]
+      },
+      {
+        "name": "Hale",
+        "frameKm": 5,
+        "view": {
+          "lat": -35.58,
+          "lon": 323.55
+        },
+        "note": {
+          "en": "The view goes to the mountains at the center of the crater. In the warm season, dark streaks lengthen down their slopes, then fade. In 2015 NASA saw salty water in them; others explain them by slides of dry sand.",
+          "fr": "La vue vise les montagnes du centre du cratère. À la saison chaude, des traînées sombres s’allongent sur leurs pentes, puis s’effacent. En 2015, la NASA y voyait de l’eau salée ; d’autres les expliquent par des coulées de sable sec.",
+          "es": "La vista va a las montañas del centro del cráter. En la estación cálida, unas vetas oscuras se alargan por sus laderas y luego se borran. En 2015 la NASA veía en ellas agua salada; otros las explican por deslizamientos de arena seca.",
+          "pt-BR": "A vista vai às montanhas do centro da cratera. Na estação quente, faixas escuras se alongam por suas encostas e depois somem. Em 2015, a NASA via nelas água salgada; outros as explicam por deslizamentos de areia seca."
+        },
+        "sources": [
+          {
+            "label": "NASA, Seasonal Flows in Hale Crater",
+            "url": "https://science.nasa.gov/resource/seasonal-flows-in-the-central-mountains-of-hale-crater-2/"
+          },
+          {
+            "label": "NASA, 2015 announcement",
+            "url": "https://www.nasa.gov/news-release/nasa-confirms-evidence-that-liquid-water-flows-on-todays-mars/"
+          },
+          {
+            "label": "NASA, Flowing Sand, Not Water?",
+            "url": "https://www.nasa.gov/missions/mars-reconnaissance-orbiter/recurring-martian-streaks-flowing-sand-not-water/"
+          }
+        ]
+      },
+      {
+        "name": "Becquerel",
+        "frameKm": 4.5,
+        "view": {
+          "lat": 21.37,
+          "lon": 351.825
+        },
+        "note": {
+          "en": "Rock layers pile up here in a steady rhythm, in bundles of ten. This beat could follow the slow swings of the tilt of Mars, which change its climate. Dark dunes cross the layers.",
+          "fr": "Des couches de roche s’empilent ici à un rythme régulier, par paquets de dix. Ce rythme pourrait suivre les lents balancements de l’axe de Mars, qui changent son climat. Des dunes sombres traversent les couches.",
+          "es": "Aquí las capas de roca se apilan con un ritmo regular, en grupos de diez. Ese compás podría seguir los lentos vaivenes del eje de Marte, que cambian su clima. Unas dunas oscuras cruzan las capas.",
+          "pt-BR": "Aqui as camadas de rocha se empilham em ritmo regular, em grupos de dez. Esse compasso poderia seguir as lentas oscilações do eixo de Marte, que mudam seu clima. Dunas escuras cruzam as camadas."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Periodic Layering in Becquerel Crater",
+            "url": "https://science.nasa.gov/photojournal/periodic-layering-in-becquerel-crater-mars/"
+          }
+        ]
+      },
+      {
+        "name": "Candor Chasma",
+        "frameKm": 4,
+        "view": {
+          "lat": -5.165,
+          "lon": 283.815
+        },
+        "note": {
+          "en": "The view goes to Ceti Mensa, a mountain of stacked layers inside this canyon of Valles Marineris. How the layers got there is still debated: ash, sand carried by the wind, or mud from a lake.",
+          "fr": "La vue vise Ceti Mensa, une montagne de couches empilées dans ce canyon de Valles Marineris. L’origine de ces couches est encore discutée : cendres, sable porté par le vent ou boue d’un lac.",
+          "es": "La vista va a Ceti Mensa, una montaña de capas apiladas dentro de este cañón de Valles Marineris. El origen de esas capas aún se debate: cenizas, arena llevada por el viento o lodo de un lago.",
+          "pt-BR": "A vista vai a Ceti Mensa, uma montanha de camadas empilhadas dentro deste cânion de Valles Marineris. A origem dessas camadas ainda é debatida: cinzas, areia levada pelo vento ou lama de um lago."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Wallrock and Light-toned Layering",
+            "url": "https://science.nasa.gov/photojournal/wallrock-and-light-toned-layering-in-candor-chasma/"
+          },
+          {
+            "label": "NASA Photojournal, Basin in West Candor Chasma",
+            "url": "https://science.nasa.gov/photojournal/basin-in-the-west-candor-chasma-layered-deposits/"
           }
         ]
       }

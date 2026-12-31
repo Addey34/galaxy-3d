@@ -30,6 +30,8 @@ const RECIPE = JSON.parse(
       /** Une source PDS3 qui ne couvre qu'une emprise : tuiles aux seuls `levels`, là où tout est valide. */
       region?: true;
       levels?: number[];
+      /** Perte mesurée d'une pyramide arrêtée sous la largeur de sa source. */
+      coarserThanSource?: { lostVariancePercent: number; note: string };
       source: {
         url: string;
         bytes: number;
@@ -221,6 +223,14 @@ describe('mosaïques cuites : recette, manifeste, fiche', () => {
       }
       const pyramidWidth =
         m.matrix.tileSizePx * m.matrix.columnsAtLevelZero * 2 ** m.maxLevel;
+      // Une source plus FLOUE que sa grille (Titan, vu à travers sa brume) peut s'arrêter un niveau plus tôt, si la
+      // perte est MESURÉE et sous un millième de la variance.
+      const coarser = RECIPE.targets[id]!.coarserThanSource;
+      if (coarser) {
+        expect(coarser.lostVariancePercent, id).toBeLessThan(0.1);
+        expect(pyramidWidth, id).toBeGreaterThan(m.source.width / 2);
+        continue;
+      }
       expect(pyramidWidth, id).toBeGreaterThanOrEqual(m.source.width);
       expect(pyramidWidth, id).toBeLessThan(m.source.width * 2);
     }

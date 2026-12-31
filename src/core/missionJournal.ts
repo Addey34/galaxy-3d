@@ -200,14 +200,21 @@ export function buildJournal(
     list.push(link);
     byProduct.set(link.product, list);
   }
-  for (const [product, links] of byProduct)
+  // Des images rapprochées du même instrument aux mêmes bornes (dix lieux de Mercure, neuf de Titan) feraient dix fois la même ligne,
+  // au même titre et à la même date : une seule les dit.
+  const shownRegions = new Set<string>();
+  for (const [product, links] of byProduct) {
+    const record = records.get(product)!;
+    if (record.regional) {
+      const same = [record.body, record.instrument, record.from, record.to];
+      const key = same.join('|');
+      if (shownRegions.has(key)) continue;
+      shownRegions.add(key);
+    }
     out.push(
-      fromProduct(
-        records.get(product)!,
-        links,
-        subject.type === 'craft' ? subject.name : null
-      )
+      fromProduct(record, links, subject.type === 'craft' ? subject.name : null)
     );
+  }
 
   // Les sondes atmosphériques : sur leur corps, et chez la sonde qui les a portées.
   for (const probe of sources.probes) {

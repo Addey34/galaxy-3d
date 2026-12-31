@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mercury-messenger-raditladi-40m",
+  "type": "tileset",
+  "body": "mercury",
+  "title": "MESSENGER orthoimage, peak ring of Raditladi basin, 40 m (MSGR_Raditladi_Crater_Ortho_40m), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      119.53125,
+      27.421875,
+      120.9375,
+      28.828125
+    ]
+  },
+  "mission": "MESSENGER",
+  "instrument": "Mercury Dual Imaging System (MDIS)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-raditladi-40m/edc8c84ff189/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 10
+  },
+  "publishedPixelsPerDegree": 998.37,
+  "acquired": {
+    "interval": [
+      [
+        "2011-04-04T20:40:00Z",
+        "2015-04-30T19:26:00Z"
+      ]
+    ],
+    "basis": "mission-phase"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mercury-messenger-raditladi-40m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Raditladi_Crater_Ortho_40m/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Raditladi_Crater_Ortho_40m"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA Solar System Treks (orthoimage)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://trek.nasa.gov/mercury/"
+    },
+    {
+      "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

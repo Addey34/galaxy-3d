@@ -163,7 +163,9 @@ test('« Look at » rallume la mosaïque optionnelle de Titan et s’approche as
   await boot(page, 'body=titan&mode=explo&date=2026-01-01');
   await openJournal(page);
   await page
-    .locator('#mission-journal .journal-item', { hasText: 'Imagery' })
+    .locator(
+      '#mission-journal .journal-item[data-entry="observation:titan-cassini-vims-colorratio-global-32ppd"]'
+    )
     .click();
   // Rien avant qu'on le demande : la mosaïque en fausses couleurs est éteinte par défaut.
   expect(requests.filter((r) => r.url().includes('trek.nasa.gov'))).toEqual([]);

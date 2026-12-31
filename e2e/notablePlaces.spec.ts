@@ -80,15 +80,22 @@ test('Lune : un site d’atterrissage dans la nuit propose le prochain matin, et
     })
     .toMatch(/^2026-10-0[6-9]/);
   // La seconde liste, ce qui a frappé la Lune : son propre titre, et sa propre phrase.
-  await expect(page.locator('.bi-impact-title')).toHaveText(
-    /^Impact points \(\d+\)$/
-  );
+  await expect(page.locator('.bi-impact-title')).toHaveText([
+    /^Impact points \(\d+\)$/,
+    /^Notable places \(\d+\)$/,
+  ]);
   await page
     .locator('.bi-impact-list .bi-notable-place[data-place="Ranger 7"]')
     .dispatchEvent('click');
   await expect(page.locator('.bi-notable-title')).toHaveText(
     /^Ranger 7 · .*1964/
   );
+  // La troisième, les lieux nommés par l'UAI, avec leur phrase.
+  await page
+    .locator('.bi-notable-list .bi-notable-place[data-place="Linne"]')
+    .last()
+    .dispatchEvent('click');
+  await expect(page.locator('.bi-notable-title')).toHaveText(/^Linne · /);
 });
 
 test('un corps sans lieu remarquable n’affiche pas le bloc', async ({

@@ -38,6 +38,8 @@ import { requestPlaceDive } from './placeDive';
 export interface NotablePlace {
   name: string;
   frameKm?: number;
+  /** Le point regardé, quand le nom couvre bien plus que ce qu'on montre (un puits dans une mer) : la phrase le dit. */
+  view?: { lat: number; lon: number };
   note: Record<string, string>;
   sources: { label: string; url: string }[];
 }
@@ -73,11 +75,20 @@ export function setupNotablePlacesBlock(
   let loading: string | null = null;
   let chosen: { body: string; name: string } | null = null;
 
+  const placeOf = (body: string, name: string): NotablePlace | undefined =>
+    NOTABLE_PLACES[body]?.find((p) => p.name === name);
+  const pointOf = (
+    body: string,
+    feature: NamedFeature
+  ): { lat: number; lon: number } =>
+    placeOf(body, feature.name)?.view ?? feature;
+
   /** L'attente jusqu'au matin du lieu choisi : `0` s'il y fait jour, `null` si le Soleil n'y monte pas. */
   const nightWait = (): number | null => {
     const feature = names?.find((f) => f.name === chosen?.name);
     if (!feature || !chosen) return 0;
-    return waitForMorning(api, chosen.body, feature.lat, feature.lon);
+    const { lat, lon } = pointOf(chosen.body, feature);
+    return waitForMorning(api, chosen.body, lat, lon);
   };
 
   const nightState = (): string => {
@@ -119,15 +130,14 @@ export function setupNotablePlacesBlock(
   const plunge = (): boolean => {
     const feature = names?.find((f) => f.name === chosen?.name);
     if (!feature || !chosen) return false;
-    const place = NOTABLE_PLACES[chosen.body]?.find(
-      (p) => p.name === feature.name
-    );
+    const { lat, lon } = pointOf(chosen.body, feature);
     return requestPlaceDive({
       body: chosen.body,
       name: feature.name,
-      lat: feature.lat,
-      lon: feature.lon,
-      diameterKm: place?.frameKm ?? feature.diameterKm,
+      lat,
+      lon,
+      diameterKm:
+        placeOf(chosen.body, feature.name)?.frameKm ?? feature.diameterKm,
     });
   };
 
@@ -138,9 +148,7 @@ export function setupNotablePlacesBlock(
     if (site) return renderLanding(site, false);
     const impact = impactPointsOf(body).find((s) => s.name === name);
     if (impact) return renderLanding(impact, true);
-    const place = NOTABLE_PLACES[chosen.body]?.find(
-      (p) => p.name === chosen!.name
-    );
+    const place = placeOf(body, name);
     const feature = names.find((f) => f.name === chosen!.name);
     if (!place || !feature) return;
     const title = document.createElement('p');

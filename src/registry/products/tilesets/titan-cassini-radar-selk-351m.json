@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "titan-cassini-radar-selk-351m",
+  "type": "tileset",
+  "body": "titan",
+  "title": "Titan radar mosaic, Selk crater, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      154.6875,
+      0,
+      168.75,
+      14.0625
+    ]
+  },
+  "mission": "Cassini-Huygens",
+  "instrument": "Cassini RADAR (synthetic aperture)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-selk-351m/cb3279b980f0/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 6,
+    "maxLevel": 7
+  },
+  "publishedPixelsPerDegree": 128,
+  "acquired": {
+    "interval": [
+      [
+        "2004-10-26T00:00:00Z",
+        "2014-08-21T23:59:59Z"
+      ]
+    ],
+    "basis": "mission-phase"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/titan-cassini-radar-selk-351m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd"
+    },
+    {
+      "rel": "via",
+      "href": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "USGS Astrogeology Science Center (radar mosaic)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://astrogeology.usgs.gov/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

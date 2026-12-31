@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mercury-messenger-praxiteles-20m",
+  "type": "tileset",
+  "body": "mercury",
+  "title": "MESSENGER orthoimage, peak ring of Praxiteles crater, 20 m (MSGR_Praxiteles_Peak_Ring_Ortho_20m), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      -59.765625,
+      26.015625,
+      -58.359375,
+      28.125
+    ]
+  },
+  "mission": "MESSENGER",
+  "instrument": "Mercury Dual Imaging System (MDIS)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-praxiteles-20m/0463d38f5306/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 11
+  },
+  "publishedPixelsPerDegree": 2008.14,
+  "acquired": {
+    "interval": [
+      [
+        "2011-04-04T20:40:00Z",
+        "2015-04-30T19:26:00Z"
+      ]
+    ],
+    "basis": "mission-phase"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mercury-messenger-praxiteles-20m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Praxiteles_Peak_Ring_Ortho_20m/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Praxiteles_Peak_Ring_Ortho_20m"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA Solar System Treks (orthoimage)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://trek.nasa.gov/mercury/"
+    },
+    {
+      "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

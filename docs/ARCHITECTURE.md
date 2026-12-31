@@ -2448,6 +2448,7 @@ présentée dès le deuxième groupe de corps : **un corps rendu à partir d'un 
 ne peut pas recevoir de tuiles sphériques**, puisque l'imagerie se poserait à côté de sa
 géométrie réelle. NASA Trek publie pourtant un portail pour Vesta, et sa mosaïque HAMO/LAMO est
 la plus fine de son groupe : elle est ÉCARTÉE pour cette seule raison, pas par manque de source.
+(SUPERSEDED pour Vesta : elle porte un jeu de tuiles depuis le 2026-10-21, et cette mosaïque depuis le lot 21.)
 
 Le critère est donc lisible sans juger à l'œil : un corps qui livre un fichier dans
 `public/assets/models/` est hors du périmètre du streaming d'imagerie tant que le moteur pose des
@@ -9979,6 +9980,27 @@ Les premiers sauts de A et de C (pic 6 contre 64) relèvent du mécanisme 2 (seu
 - Témoin : Cilix a un fond plus bas que son rebord, à sa place publiée et pas à son miroir (`src/config/icyWorlds.test.ts`).
 
 **Visites** `europa-ice-up-close` et `io-mountains`, activité `europa-young-ice`. Leur date est choisie pour que chaque lieu soit au Soleil (`tourLight.test.ts`), et leurs nombres sont relus dans les fiches et l'UAI (`worldTours.test.ts`).
+
+### Les autres mondes de plus près (lot 21, 2026-12-31)
+
+Paquet `closer-ground-021` : dix lieux de Mercure, neuf images radar de Titan, quatre lieux de la Lune, six de Mars. On y va par la fiche, « Lieux remarquables ».
+
+**Titan change de carte d'office** : la mosaïque contrôlée de l'USGS à 938 nm (`titan-cassini-iss-702m`, CC0), celle du globe, au lieu des fausses couleurs de VIMS.
+- **Les fausses couleurs deviennent un choix du corps** : `variant: "false-colour"` et `optIn` dans la fiche, troisième option de « Imagerie » dans les réglages, cachée pour un monde qui n'en a pas. Un jeu `optIn` posé en base éteignait aussi les régions du corps.
+- **La pyramide s'arrête un niveau sous la largeur de sa source**, parce que la brume floute le sol bien au-delà de la grille : perte MESURÉE dans la recette (`coarserThanSource`), et `imageryManifest.test.ts` refuse plus d'un millième de la variance. Le radar prend la suite un niveau plus tôt, donc aussi sur téléphone.
+- **Le radar** (`titan-cassini-radar-*`) n'est cuit qu'autour de lieux nommés : ailleurs la mosaïque a des trous et des bandes de grain inégal. Une image radar montre la rugosité, pas la lumière : son ton est une droite posée sur la carte, avec une pente plancher pour garder le contraste des dunes.
+
+**Vesta** passe à la mosaïque LAMO et HAMO de Dawn (`vesta-dawn-fc-lamo-hamo-blend-20m`), même calage que l'ancienne, plus fine.
+
+**Lire une image 8 bits placée** : `scripts/byte-ortho.mjs` (format `byte-ortho`), en degrés (ortho-images de MESSENGER) ou en mètres autour de 180° (radar de Titan), une fenêtre à la fois. Témoins sur fichiers synthétiques : `src/config/byteOrtho.test.ts`.
+
+**Un lieu dont le nom couvre bien plus que l'image** (Candor Chasma, Cerberus Fossae) porte `view`, le point montré ; la phrase le dit, et un test refuse un point hors de toute image fine.
+
+**Pas livrées, et pourquoi** (`src/config/surfaceGaps.ts`) :
+- les puits de la mer de la Tranquillité et des collines de Marius : l'ortho-image n'a aucune donnée DANS le puits, on n'y verrait qu'une tache grise ;
+- les dunes du cratère Russell : l'image s'écarte de son étiquette de neuf pixels ;
+- le cœur du delta d'Eberswalde : aucune date de prise de vue lisible. **Le STAC de l'USGS donne la même date à toutes les images HiRISE : c'est un bouche-trou, jamais une date.** Les dates viennent d'ODE ;
+- les reliefs MESSENGER des mêmes lieux de Mercure : servis en images étirées, sans échelle.
 
 ### Le laboratoire scientifique : trois expériences sur le catalogue (GAL-SCIENCE-LAB-001, 2026-12-02)
 

@@ -1,0 +1,108 @@
+{
+  "id": "mercury-messenger-aksakov-29m",
+  "body": "mercury",
+  "source": {
+    "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Aksakov_Crater_Peak_Ring_Ortho_29m",
+    "bytes": 329611,
+    "sha256": "bc5626d16e18317639df37dd778e15ab6a2c6d075445aab68e7ada1aab62c7e1",
+    "width": 1242,
+    "height": 1018,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits",
+    "productId": "MSGR_Aksakov_Crater_Peak_Ring_Ortho_29m",
+    "productVersion": null,
+    "productCreated": null,
+    "productWidth": 1242,
+    "productHeight": 1018,
+    "stretch": {
+      "offset": -1.2711,
+      "slope": 1.3178
+    },
+    "pixelsPerDegree": 1333.1102069051472,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 2439.7,
+    "georeferenceDeviationDeg": {}
+  },
+  "region": {
+    "bbox": [
+      -78.75,
+      33.75,
+      -77.34375,
+      35.15625
+    ],
+    "levels": [
+      8,
+      9,
+      10
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10
+    ],
+    "fill": {
+      "base": "mercury-messenger-mdis-bdr-global-166m",
+      "level": 7
+    },
+    "dnPerUnit": 1,
+    "toneMatch": {
+      "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+      "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+      "baseMeanDn": 57.462,
+      "regionMean": 44.57,
+      "samples": 10945,
+      "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+    },
+    "photometry": {
+      "validSamples": 584715,
+      "nullSamples": 679641,
+      "meanReflectance": 57.463755955316124,
+      "maxReflectance": 333.4501037597656,
+      "clippedHighFraction": 0.002717563257313392,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 4,
+        "skipped": 0,
+        "filled": 4
+      },
+      "9": {
+        "written": 8,
+        "skipped": 1,
+        "filled": 8
+      },
+      "10": {
+        "written": 20,
+        "skipped": 16,
+        "filled": 17
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 78,
+        "column": 144
+      },
+      {
+        "level": 10,
+        "row": 315,
+        "column": 579
+      }
+    ]
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 10,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "9441f62c8a82",
+  "tileCount": 32,
+  "totalBytes": 163711
+}

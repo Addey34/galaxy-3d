@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-becquerel-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045140_2015_ESP_044784_2015/ESP_045140_2015_RED_C_01_ORTHO.tif",
+    "bytes": 60490153,
+    "sha256": "20f7bb167e84f071272cb91d7cfb4a04b72583d90dc2d042742dc97c8758a955",
+    "width": 6260,
+    "height": 11955,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_045140_2015_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 6260,
+    "productHeight": 11955,
+    "window": {
+      "west": -8.236758,
+      "east": -8.128792,
+      "south": 21.265467,
+      "north": 21.471652
+    },
+    "pixelsPerDegree": 57975.21270241259,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.000006066401020632384,
+      "MINIMUM_LATITUDE": -0.000018256794646731578,
+      "EASTERNMOST_LONGITUDE": 0.000016504586518806263,
+      "WESTERNMOST_LONGITUDE": 0.000005614198515857538
+    }
+  },
+  "region": {
+    "bbox": [
+      -8.4375,
+      21.09375,
+      -7.734375,
+      21.796875
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.67249,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 84.931,
+      "regionMean": 126.293,
+      "samples": 510,
+      "correlation": 0.893,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 58123817,
+      "nullSamples": 16714483,
+      "meanReflectance": 122.95945538125963,
+      "maxReflectance": 257,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 1,
+        "skipped": 0,
+        "filled": 1
+      },
+      "9": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "10": {
+        "written": 2,
+        "skipped": 1,
+        "filled": 2
+      },
+      "11": {
+        "written": 7,
+        "skipped": 1,
+        "filled": 7
+      },
+      "12": {
+        "written": 16,
+        "skipped": 8,
+        "filled": 13
+      },
+      "13": {
+        "written": 49,
+        "skipped": 17,
+        "filled": 30
+      },
+      "14": {
+        "written": 172,
+        "skipped": 48,
+        "filled": 73
+      },
+      "15": {
+        "written": 631,
+        "skipped": 167,
+        "filled": 165
+      },
+      "16": {
+        "written": 2405,
+        "skipped": 635,
+        "filled": 345
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 97,
+        "column": 244
+      },
+      {
+        "level": 16,
+        "row": 24959,
+        "column": 62568
+      }
+    ],
+    "provenance": {
+      "site": "Becquerel crater",
+      "imageStart": "2016-03-13T19:24:27Z",
+      "imageStop": "2016-03-13T19:24:33Z",
+      "incidenceDeg": 42.78,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "fc754c32ebf4",
+  "tileCount": 3285,
+  "totalBytes": 19003708
+}

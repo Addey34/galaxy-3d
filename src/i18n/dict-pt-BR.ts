@@ -457,6 +457,7 @@ export const ptBR: Record<MessageKey, string> = {
   'settings.weatherLink': 'Camadas meteorológicas da Terra…',
   'settings.surfaceBody': 'Imagens de superfície deste corpo',
   'settings.surfaceBody.auto': 'Automática',
+  'settings.surfaceBody.falseColour': 'Cores falsas (composição do solo)',
   'settings.surfaceBody.off': 'Oculta',
   'surface.compare.badge':
     'à esquerda da linha: {title}, imagens de {from} a {to}',

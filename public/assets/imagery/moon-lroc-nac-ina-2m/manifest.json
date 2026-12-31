@@ -1,0 +1,136 @@
+{
+  "id": "moon-lroc-nac-ina-2m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/INACALDER2M/NAC_DTM_INACALDER2M_MOSAIC_2M.IMG",
+    "bytes": 234568964,
+    "sha256": "7dbc2c349cbc775e943b5354940d70be7854edf76a7da58236b5cb8e359f420e",
+    "width": 4039,
+    "height": 14518,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_DTM_INACALDER2M_MOSAIC_2M",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-13T08:26:43",
+    "productWidth": 4039,
+    "productHeight": 14518,
+    "pixelsPerDegree": 15161.67521207,
+    "standardParallel": 19,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -1.4474537124442577e-9,
+      "MINIMUM_LATITUDE": 1.3343992577574681e-10,
+      "WESTERNMOST_LONGITUDE": 0.000015644666087055725,
+      "EASTERNMOST_LONGITUDE": -0.00005332427524962213
+    }
+  },
+  "region": {
+    "bbox": [
+      4.921875,
+      17.9296875,
+      5.625,
+      19.3359375
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 0.025149,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 46.622,
+      "regionMean": 1853.82,
+      "samples": 32935,
+      "correlation": 0.881,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 54650180,
+      "nullSamples": 3988022,
+      "meanReflectance": 1854.634273761676,
+      "maxReflectance": 11887.853515625,
+      "clippedHighFraction": 2.37876618155695e-7,
+      "zeroFraction": 0.000004336673730992286
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 8,
+        "skipped": 0,
+        "filled": 8
+      },
+      "10": {
+        "written": 18,
+        "skipped": 0,
+        "filled": 14
+      },
+      "11": {
+        "written": 46,
+        "skipped": 2,
+        "filled": 28
+      },
+      "12": {
+        "written": 158,
+        "skipped": 26,
+        "filled": 56
+      },
+      "13": {
+        "written": 563,
+        "skipped": 53,
+        "filled": 107
+      },
+      "14": {
+        "written": 2152,
+        "skipped": 224,
+        "filled": 201
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 202,
+        "column": 526
+      },
+      {
+        "level": 14,
+        "row": 6495,
+        "column": 16863
+      }
+    ],
+    "provenance": {
+      "site": "Ina depression",
+      "imageStart": "2010-02-03T04:00:49",
+      "imageStop": "2011-01-24T04:56:54"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 14,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "a797ff98f799",
+  "tileCount": 2945,
+  "totalBytes": 16400564
+}

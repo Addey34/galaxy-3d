@@ -44,7 +44,8 @@ const { base, tileIndexAt, readTile } = await openBase(target.body);
 const file = await downloadSource(
   target.source.url,
   target.source.bytes,
-  SOURCE_CACHE
+  SOURCE_CACHE,
+  target.source.file
 );
 const src = await loadRegionSource(file, target.source);
 const { lonEast, latSouth } = regionExtent(src);

@@ -337,9 +337,12 @@ const imageryTileset = z
      * FOND DE RECHANGE d'un corps (lot 48) : le visiteur le choisit dans les réglages, à la place
      * de la mosaïque par défaut (la fiche sans variante et sans dimension de temps, une seule par
      * corps). Le vocabulaire est FERMÉ : le panneau, qui vit au démarrage, en porte le libellé
-     * en quatre langues, et `config/surfaceTilesets.test.ts` confronte les deux.
+     * en quatre langues, et `config/surfaceTilesets.test.ts` confronte les deux. `false-colour` se
+     * choisit corps par corps (« Imagerie de surface de ce corps »), les autres sont ceux de la Terre.
      */
-    variant: z.enum(['shaded-relief', 'night-lights', 'sentinel-2']).optional(),
+    variant: z
+      .enum(['shaded-relief', 'night-lights', 'sentinel-2', 'false-colour'])
+      .optional(),
     /**
      * ÉDITION ANNUELLE d'un fond de rechange (lot 50) : EOX publie une mosaïque Sentinel-2 par
      * année, chacune sa couche, sa licence et son attribution. Plusieurs fiches partagent alors

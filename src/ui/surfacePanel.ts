@@ -128,7 +128,7 @@ export interface SurfacePanelHandle {
     source: HeightMeasureSource;
   } | null;
   /** Rallume l'imagerie d'un corps (le réglage « automatique » de ce corps), comme le ferait le visiteur. */
-  showBodyImagery: (body: string) => void;
+  showBodyImagery: (body: string, falseColour?: boolean) => void;
 }
 
 export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
@@ -160,8 +160,8 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   // Le choix ne persiste pas, comme le reste du contenu de la scène ; il n'est proposé que pour un
   // corps qui a une mosaïque publiée (`refreshBodyControls`).
   const hiddenBodies = new Set<string>();
-  // Corps dont l'utilisateur a déjà choisi : une mosaïque `optIn` n'est masquée d'office qu'avant.
-  const chosenBodies = new Set<string>();
+  // Corps montrés en FAUSSES COULEURS (Titan) : le fond de rechange `false-colour`, jamais posé d'office.
+  const falseColourBodies = new Set<string>();
   const bodyWrapper = document.createElement('label');
   bodyWrapper.id = 'surface-body-imagery-wrapper';
   bodyWrapper.className = 'settings-switch';
@@ -170,12 +170,18 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   bodyLabel.className = 'settings-switch-label';
   const bodySelect = document.createElement('select');
   bodySelect.id = 'surface-body-imagery';
-  const bodyOptions = (['auto', 'off'] as const).map((mode) => {
+  const bodyOptions = (['auto', 'false-colour', 'off'] as const).map((mode) => {
     const option = document.createElement('option');
     option.value = mode;
     return option;
   });
   bodySelect.append(...bodyOptions);
+  const bodyMode = (name: string): string =>
+    hiddenBodies.has(name)
+      ? 'off'
+      : falseColourBodies.has(name)
+        ? 'false-colour'
+        : 'auto';
   bodyWrapper.append(bodyLabel, bodySelect);
   wrapper.after(bodyWrapper);
 
@@ -334,7 +340,8 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     weatherLink.textContent = t('settings.weatherLink');
     bodyLabel.textContent = t('settings.surfaceBody');
     bodyOptions[0]!.textContent = t('settings.surfaceBody.auto');
-    bodyOptions[1]!.textContent = t('settings.surfaceBody.off');
+    bodyOptions[1]!.textContent = t('settings.surfaceBody.falseColour');
+    bodyOptions[2]!.textContent = t('settings.surfaceBody.off');
     compareLabel.textContent = t('settings.surfaceCompare');
     noCompare.textContent = t('settings.surfaceCompare.none');
     renderBadge();
@@ -708,14 +715,21 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       return;
     }
     tilesetIndex ??= import('@/config/surfaceTilesets');
-    const { SURFACE_TILESETS } = await tilesetIndex.catch(() => ({
-      SURFACE_TILESETS: new Map<string, unknown>(),
-    }));
+    const { SURFACE_TILESETS, SURFACE_VARIANTS } = await tilesetIndex.catch(
+      () => ({
+        SURFACE_TILESETS: new Map<string, unknown>(),
+        SURFACE_VARIANTS: new Map<string, ReadonlyMap<string, unknown>>(),
+      })
+    );
     if (controlsFor !== name) return; // la cible a changé pendant le chargement
-    const tileset = SURFACE_TILESETS.get(name) as { optIn?: true } | undefined;
-    bodyWrapper.hidden = tileset === undefined;
-    if (tileset?.optIn && !chosenBodies.has(name)) hiddenBodies.add(name);
-    bodySelect.value = hiddenBodies.has(name) ? 'off' : 'auto';
+    bodyWrapper.hidden = !SURFACE_TILESETS.has(name);
+    const colours = (
+      SURFACE_VARIANTS as ReadonlyMap<string, ReadonlyMap<string, unknown>>
+    )
+      .get(name)
+      ?.has('false-colour');
+    bodyOptions[1]!.hidden = bodyOptions[1]!.disabled = !colours;
+    bodySelect.value = bodyMode(name);
   };
 
   // « Regarder le ciel » (GAL-EARTH-ATMOSPHERE-003) : chargée la première fois que la caméra arrive près du sol
@@ -806,7 +820,11 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       choice === 'sentinel-2' &&
       !regionalClouds &&
       showsFarBase(distance / renderedRadius, farBase, cloudsOnScreen.value);
-    const effective = farBase ? 'latest' : choice;
+    const effective = falseColourBodies.has(name)
+      ? 'false-colour'
+      : farBase
+        ? 'latest'
+        : choice;
     const tileset = chooseTileset?.(name, effective);
     if (!tileset) {
       if (engine.attachedBody) disable();
@@ -1282,9 +1300,10 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   bodySelect.addEventListener('change', () => {
     const name = controlsFor;
     if (!name) return;
-    chosenBodies.add(name);
     if (bodySelect.value === 'off') hiddenBodies.add(name);
     else hiddenBodies.delete(name);
+    if (bodySelect.value === 'false-colour') falseColourBodies.add(name);
+    else falseColourBodies.delete(name);
   });
   baseSelect.addEventListener('change', () => {
     choice = baseSelect.value as SurfaceChoiceId;
@@ -1344,10 +1363,11 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       baseWrapper.remove();
       compareWrapper.remove();
     },
-    showBodyImagery: (name) => {
-      chosenBodies.add(name);
+    showBodyImagery: (name, falseColour) => {
       hiddenBodies.delete(name);
-      if (controlsFor === name) bodySelect.value = 'auto';
+      if (falseColour) falseColourBodies.add(name);
+      else falseColourBodies.delete(name);
+      if (controlsFor === name) bodySelect.value = bodyMode(name);
     },
     base: () => choice,
     setBase: (id) => {

@@ -488,7 +488,8 @@ function wireChrome(): {
       getSelectedBody: () => planetNav.getSelectedBody(),
       isPaused: () => playback.isPaused(),
       resume: () => playback.resume(),
-      showImagery: (body) => surfacePanel.showBodyImagery(body),
+      showImagery: (body, falseColour) =>
+        surfacePanel.showBodyImagery(body, falseColour),
     };
     let cardBlocks: 'idle' | 'loading' | 'ready' = 'idle';
     let cardBlocksRetryAt = 0;

@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mercury-messenger-sholem-aleichem-8m",
+  "type": "tileset",
+  "body": "mercury",
+  "title": "MESSENGER orthoimage, wall of Sholem Aleichem crater, 8 m (MSGR_Sholem_Aleichem_Crater_Wall_Ortho_8m), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      -92.8125,
+      51.328125,
+      -92.109375,
+      52.03125
+    ]
+  },
+  "mission": "MESSENGER",
+  "instrument": "Mercury Dual Imaging System (MDIS)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-sholem-aleichem-8m/222e1898f9cd/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 12
+  },
+  "publishedPixelsPerDegree": 4196.8,
+  "acquired": {
+    "interval": [
+      [
+        "2011-04-04T20:40:00Z",
+        "2015-04-30T19:26:00Z"
+      ]
+    ],
+    "basis": "mission-phase"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mercury-messenger-sholem-aleichem-8m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Sholem_Aleichem_Crater_Wall_Ortho_8m/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Sholem_Aleichem_Crater_Wall_Ortho_8m"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA Solar System Treks (orthoimage)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://trek.nasa.gov/mercury/"
+    },
+    {
+      "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

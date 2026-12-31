@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "vesta-dawn-fc-lamo-hamo-blend-20m",
+  "type": "tileset",
+  "body": "vesta",
+  "title": "Vesta Dawn FC mosaic, LAMO and HAMO blended, 20 m (VestaHAMOLAMOBlend.eq)",
+  "providerId": "nasa-trek",
+  "mission": "Dawn",
+  "instrument": "Framing Camera (FC)",
+  "service": {
+    "template": "https://trek.nasa.gov/tiles/Vesta/EQ/VestaHAMOLAMOBlend.eq/1.0.0//{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png",
+    "style": "default",
+    "tileMatrixSet": "default028mm",
+    "format": "image/png",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 0,
+    "maxLevel": 7
+  },
+  "publishedPixelsPerDegree": 222.52,
+  "acquired": {
+    "interval": [
+      [
+        "2011-10-06T14:28:08Z",
+        "2012-05-01T23:59:59Z"
+      ]
+    ],
+    "basis": "mission-phase"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://trek.nasa.gov/tiles/Vesta/EQ/VestaHAMOLAMOBlend.eq/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "via",
+      "href": "https://sbnarchive.psi.edu/pds3/dawn/fc/DWNVFC2_2/"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.jpl.nasa.gov/news/dawn-obtains-first-low-altitude-images-of-vesta/"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.jpl.nasa.gov/blog/2012/5/dawn-goes-over-n-out"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA Solar System Treks (blend of the two mosaics)",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://trek.nasa.gov/vesta/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, Dawn Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

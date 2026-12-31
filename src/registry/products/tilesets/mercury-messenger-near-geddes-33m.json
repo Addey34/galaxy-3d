@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mercury-messenger-near-geddes-33m",
+  "type": "tileset",
+  "body": "mercury",
+  "title": "MESSENGER orthoimage, crater near Geddes, 33 m (MSGR_near_Geddes_Crater_Ortho_33m), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      -34.453125,
+      29.53125,
+      -32.34375,
+      31.640625
+    ]
+  },
+  "mission": "MESSENGER",
+  "instrument": "Mercury Dual Imaging System (MDIS)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-near-geddes-33m/985e26d2e44e/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 10
+  },
+  "publishedPixelsPerDegree": 1196.97,
+  "acquired": {
+    "interval": [
+      [
+        "2011-04-04T20:40:00Z",
+        "2015-04-30T19:26:00Z"
+      ]
+    ],
+    "basis": "mission-phase"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mercury-messenger-near-geddes-33m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_near_Geddes_Crater_Ortho_33m/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_near_Geddes_Crater_Ortho_33m"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA Solar System Treks (orthoimage)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://trek.nasa.gov/mercury/"
+    },
+    {
+      "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

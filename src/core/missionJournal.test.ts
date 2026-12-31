@@ -153,6 +153,24 @@ describe('la nature des bornes d’un produit, jusqu’au journal', () => {
   });
 });
 
+describe('images rapprochées', () => {
+  it('aux mêmes bornes et du même instrument, elles ne font qu’une ligne', () => {
+    for (const subject of [
+      { type: 'body', name: 'titan' },
+      { type: 'body', name: 'mercury' },
+      { type: 'craft', name: 'cassini' },
+      { type: 'craft', name: 'messenger' },
+    ] as const) {
+      const regional = buildJournal(subject, SOURCES).filter(
+        (e) => e.observation?.record.regional
+      );
+      expect(regional.length, subject.name).toBeGreaterThan(0);
+      const lines = regional.map((e) => `${e.body}|${e.atMs}|${e.endMs}`);
+      expect(new Set(lines).size, subject.name).toBe(lines.length);
+    }
+  });
+});
+
 describe('relevés d’observation', () => {
   it('lit les jours ISO écrits dans une résolution de source, triés', () => {
     expect(isoDaysIn('images 2018-07-12, 2018-06-28 et 1999')).toEqual([

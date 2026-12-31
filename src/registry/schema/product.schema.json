@@ -629,7 +629,8 @@
           "enum": [
             "shaded-relief",
             "night-lights",
-            "sentinel-2"
+            "sentinel-2",
+            "false-colour"
           ]
         },
         "edition": {

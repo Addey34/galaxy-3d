@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mercury-messenger-kertesz-30m",
+  "type": "tileset",
+  "body": "mercury",
+  "title": "MESSENGER orthoimage, Kertesz crater, 30 m (MSGR_Kertesz_Crater_Ortho_30m), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      145.546875,
+      26.71875,
+      146.953125,
+      28.125
+    ]
+  },
+  "mission": "MESSENGER",
+  "instrument": "Mercury Dual Imaging System (MDIS)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-kertesz-30m/9c2deccffd64/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 10
+  },
+  "publishedPixelsPerDegree": 1337.82,
+  "acquired": {
+    "interval": [
+      [
+        "2011-04-04T20:40:00Z",
+        "2015-04-30T19:26:00Z"
+      ]
+    ],
+    "basis": "mission-phase"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mercury-messenger-kertesz-30m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Kertesz_Crater_Ortho_30m/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "via",
+      "href": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Kertesz_Crater_Ortho_30m"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA Solar System Treks (orthoimage)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://trek.nasa.gov/mercury/"
+    },
+    {
+      "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

@@ -30,6 +30,6 @@ export interface ObservationActions {
   getSelectedBody(): string | null;
   isPaused(): boolean;
   resume(): void;
-  /** Rallume l'imagerie de surface d'un corps (réglage par corps) ; le choix global reste au visiteur. */
-  showImagery(body: string): void;
+  /** Rallume l'imagerie de surface d'un corps (réglage par corps), en fausses couleurs si le relevé en est ; le choix global reste au visiteur. */
+  showImagery(body: string, falseColour?: boolean): void;
 }

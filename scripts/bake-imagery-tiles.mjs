@@ -38,7 +38,11 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { readTiffTags } from './geotiff-grid.mjs';
-import { cropPadding, readFloat32Strips } from './icy-sources.mjs';
+import {
+  cropPadding,
+  fillMissingLean,
+  readFloat32Strips,
+} from './icy-sources.mjs';
 import { meanSeenTone, neverSeenMask, paintMask } from './lib/never-seen.mjs';
 import {
   photometryStats,
@@ -68,9 +72,9 @@ if (ids.length === 0) {
   process.exit(1);
 }
 
-async function download(url, bytes) {
+async function download(url, bytes, name) {
   mkdirSync(SOURCE_CACHE, { recursive: true });
-  const file = join(SOURCE_CACHE, basename(new URL(url).pathname));
+  const file = join(SOURCE_CACHE, name ?? basename(new URL(url).pathname));
   if (existsSync(file) && statSync(file).size === bytes) return file;
   console.log(`telechargement ${url}`);
   const response = await fetch(url);
@@ -191,6 +195,34 @@ function floatSourceToBytes(file, convert) {
   };
 }
 
+/**
+ * Une PETITE lacune (échantillons à 0) prend un fond lisse tendu entre ses bords, aucun détail ajouté (Titan : un coin de 0,02 % de la
+ * sphère). Une seule bande. Au-delà de 1 %, ce n'est plus une lacune mais une région jamais vue (`neverSeen`) : refusé.
+ */
+function fillGaps(id, raw, { width, height, channels }) {
+  if (channels !== 1) throw new Error(`${id} : fillGaps, une bande attendue`);
+  // Des boucles et des constructeurs, jamais `TypedArray.from` : 265 millions d'échantillons y font tomber Node.
+  const measured = new Uint8Array(raw.length);
+  for (let k = 0; k < raw.length; k += 1) measured[k] = raw[k] === 0 ? 0 : 1;
+  let area = 0;
+  let missing = 0;
+  for (let y = 0; y < height; y += 1) {
+    const w = Math.cos((0.5 - (y + 0.5) / height) * Math.PI);
+    let holes = 0;
+    for (let x = 0; x < width; x += 1) holes += 1 - measured[y * width + x];
+    area += w * width;
+    missing += w * holes;
+  }
+  const share = missing / area;
+  if (!(share > 0 && share < 0.01))
+    throw new Error(`${id} : fillGaps, part absente ${share}`);
+  const values = new Float32Array(raw);
+  fillMissingLean(values, measured, width, height);
+  for (let k = 0; k < raw.length; k += 1)
+    if (!measured[k]) raw[k] = Math.max(1, Math.round(values[k]));
+  return { areaShare: Number(share.toFixed(6)) };
+}
+
 async function bake(id, target) {
   const { source, tileSizePx, maxLevel, jpegQuality } = target;
   // Le demi-tour exige une largeur paire ; une source deja a l'orientation de l'application (Charon,
@@ -199,7 +231,7 @@ async function bake(id, target) {
     throw new Error(
       `${id} : largeur impaire, impossible de la rouler d'une demi-largeur`
     );
-  const file = await download(source.url, source.bytes);
+  const file = await download(source.url, source.bytes, source.file);
   const sourceSha256 = createHash('sha256')
     .update(readFileSync(file))
     .digest('hex');
@@ -243,6 +275,8 @@ async function bake(id, target) {
   const neverSeen = target.neverSeen
     ? await flattenNeverSeen(id, raw, source.width, source.height, ch)
     : null;
+
+  const filledGaps = target.fillGaps ? fillGaps(id, raw, source) : null;
 
   const staging = join(TILE_OUT, id, '.baking');
   rmSync(staging, { recursive: true, force: true });
@@ -323,6 +357,7 @@ async function bake(id, target) {
       ...(converted ? { stretch: converted.stretch } : {}),
     },
     ...(neverSeen ? { neverSeen } : {}),
+    ...(filledGaps ? { filledGaps } : {}),
     matrix: { columnsAtLevelZero: 2, rowsAtLevelZero: 1, tileSizePx },
     maxLevel,
     format: 'image/jpeg',
@@ -409,7 +444,12 @@ async function openFill(target, src) {
 
 async function bakeRegion(id, target) {
   const { source, tileSizePx, levels, jpegQuality, dnPerUnit } = target;
-  const file = await downloadSource(source.url, source.bytes, SOURCE_CACHE);
+  const file = await downloadSource(
+    source.url,
+    source.bytes,
+    SOURCE_CACHE,
+    source.file
+  );
   const src = await loadRegionSource(file, source);
   if (src.sha256 !== source.sha256)
     throw new Error(

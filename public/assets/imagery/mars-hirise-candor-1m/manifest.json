@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-candor-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_051986_1750_ESP_051841_1750/ESP_051986_1750_RED_C_01_ORTHO.tif",
+    "bytes": 36699175,
+    "sha256": "6eed03dd90b2b6974683fbe5fc407cc2c53fdc03eab269eb33b242d2171f7121",
+    "width": 5142,
+    "height": 14507,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_051986_1750_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 5142,
+    "productHeight": 14507,
+    "window": {
+      "west": -76.231029,
+      "east": -76.143232,
+      "south": -5.286697,
+      "north": -5.038991
+    },
+    "pixelsPerDegree": 58562.59629453013,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.0000015975754266150943,
+      "MINIMUM_LATITUDE": -0.000009918882922121952,
+      "EASTERNMOST_LONGITUDE": 0.000008471568051504619,
+      "WESTERNMOST_LONGITUDE": 0.0000024573417078954662
+    }
+  },
+  "region": {
+    "bbox": [
+      -76.640625,
+      -5.625,
+      -75.9375,
+      -4.921875
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 1.125,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 115.661,
+      "regionMean": 102.81,
+      "samples": 292,
+      "correlation": 0.213,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 36614010,
+      "nullSamples": 37980984,
+      "meanReflectance": 102.85276005004641,
+      "maxReflectance": 259,
+      "clippedHighFraction": 0.00405473205475172,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 1,
+        "skipped": 0,
+        "filled": 1
+      },
+      "9": {
+        "written": 1,
+        "skipped": 1,
+        "filled": 1
+      },
+      "10": {
+        "written": 3,
+        "skipped": 0,
+        "filled": 3
+      },
+      "11": {
+        "written": 7,
+        "skipped": 1,
+        "filled": 7
+      },
+      "12": {
+        "written": 15,
+        "skipped": 6,
+        "filled": 15
+      },
+      "13": {
+        "written": 38,
+        "skipped": 22,
+        "filled": 36
+      },
+      "14": {
+        "written": 118,
+        "skipped": 98,
+        "filled": 86
+      },
+      "15": {
+        "written": 410,
+        "skipped": 372,
+        "filled": 174
+      },
+      "16": {
+        "written": 1534,
+        "skipped": 1469,
+        "filled": 336
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 135,
+        "column": 147
+      },
+      {
+        "level": 16,
+        "row": 34675,
+        "column": 37792
+      }
+    ],
+    "provenance": {
+      "site": "Ceti Mensa, Candor Chasma",
+      "imageStart": "2017-08-29T06:33:32Z",
+      "imageStop": "2017-08-29T06:33:36Z",
+      "incidenceDeg": 46.92,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "dcb8eb8812fd",
+  "tileCount": 2127,
+  "totalBytes": 14933072
+}
