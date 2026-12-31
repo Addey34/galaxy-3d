@@ -198,7 +198,10 @@ async function waitForStylesheets(page: Page, path: string): Promise<void> {
       ];
       return {
         count: links.length,
-        missing: links.filter((l) => l.sheet === null).map((l) => l.href),
+        // Une feuille posée mais encore vide n'habille rien : vu une fois sur 344 le 2026-12-31.
+        missing: links
+          .filter((l) => !l.sheet || l.sheet.cssRules.length === 0)
+          .map((l) => l.href),
       };
     });
   await expect

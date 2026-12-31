@@ -23,6 +23,7 @@ import { setupCraftBlock } from './craftBlock';
 import { setupDiscoveryBlock } from './discoveryBlock';
 import { setupImaginedReliefBlock } from './imaginedReliefBlock';
 import { setupInstrumentsBlock } from './instrumentsBlock';
+import { setupInteriorBlock } from './interiorBlock';
 import { setupLabBlock } from './labBlock';
 import { setupLifespanBlock } from './lifespanBlock';
 import { setupMissionJournalBlock } from './missionJournalBlock';
@@ -57,6 +58,7 @@ export function setupCardBlocks(
   setupSunSpotsBlock(api, bodyInfo);
   setupCometTailsBlock(api, bodyInfo);
   setupMoonShadowsBlock(api, bodyInfo);
+  setupInteriorBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft, approachCraft);

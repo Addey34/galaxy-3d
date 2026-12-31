@@ -84,6 +84,22 @@ export function payloadPages() {
   return [...pages].map(([url, word]) => ({ url, word }));
 }
 
+/** Les pages dont viennent les coupes (lot 35), et un nombre que chacune doit porter : le premier que `interiors:generate` y cherche. */
+export function interiorPages() {
+  const { worlds } = JSON.parse(
+    readFileSync(join(ROOT, 'scripts/interior-targets.json'), 'utf8')
+  );
+  const pages = new Map();
+  for (const { sources, layers, noteQuotes = [] } of Object.values(worlds))
+    for (const { source, quote } of [
+      ...layers.flatMap(({ given }) => given ?? []),
+      ...noteQuotes,
+    ])
+      if (!pages.has(sources[source]))
+        pages.set(sources[source], quote.match(/[\d.,]{2,}|[A-Za-z]{5,}/)[0]);
+  return [...pages].map(([url, word]) => ({ url, word }));
+}
+
 /**
  * Ce qu'une réponse doit contenir pour que la source soit dite vivante.
  *
@@ -100,6 +116,12 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: "page d'instruments",
+  })),
+  /** Les pages des coupes (lot 35), dérivées de leurs cibles de la même façon. */
+  ...interiorPages().map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: "page d'intérieur",
   })),
   {
     prefix: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/',
@@ -589,6 +611,7 @@ export function derivedSources() {
     urls.add(instruments.provider.api);
 
   for (const { url } of payloadPages()) urls.add(url);
+  for (const { url } of interiorPages()) urls.add(url);
 
   /**
    * Les sources de la découverte (lot 44), DÉRIVÉES de l'index : chaque affirmation cite l'adresse

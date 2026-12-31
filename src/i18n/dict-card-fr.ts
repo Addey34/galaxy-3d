@@ -3,6 +3,89 @@ import type { CardMessageKey } from './dict-card-en';
 
 export const cardFr: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  // ── L’intérieur des mondes (lot 35) ──
+  'interior.label': 'L’intérieur, en coupe',
+  'interior.read': 'lu le {day}',
+  'interior.scale':
+    'Dessiné à l’échelle, de la surface en haut au centre en bas. Les couleurs sont choisies. Un trait en pointillés marque l’incertitude publiée.',
+  'interior.range': '{from} à {to}{unit}',
+  'interior.percentSign': ' %',
+  'interior.max': 'au plus {amount}',
+  'interior.thickness': 'épaisseur : {amount}',
+  'interior.radius': 'rayon : {amount}',
+  'interior.percent': 'rayon : {percent} du total, soit {amount}',
+  'interior.deducedThickness':
+    'épaisseur déduite des autres couches : environ {amount}',
+  'interior.deducedRadius':
+    'rayon déduit des autres couches : environ {amount}',
+  'interior.unmeasured':
+    'Pas de coupe : nous n’avons trouvé aucune mesure publiée de la taille de ses couches.',
+  'interior.basis.waves':
+    'Mesuré d’après les vibrations du Soleil, vues à sa surface.',
+  'interior.basis.quakes':
+    'Mesuré surtout grâce aux séismes, dont les ondes traversent ses couches.',
+  'interior.basis.spin':
+    'Calculé d’après sa masse et sa façon de tourner sur elle-même.',
+  'interior.basis.gravity':
+    'Calculé pour retrouver sa pesanteur, mesurée par des sondes. D’autres empilements restent possibles.',
+  'interior.basis.rings':
+    'Calculé d’après les ondes que Saturne soulève dans ses anneaux, et d’après sa pesanteur.',
+  'interior.basis.tides':
+    'Calculé d’après la façon dont Saturne déforme cette lune à chaque tour, mesurée par Cassini.',
+  'interior.basis.orbit':
+    'Calculé d’après la lente dérive de son orbite, suivie dans les données de Cassini.',
+  'interior.layer.convective': 'Zone qui bouillonne',
+  'interior.layer.radiative': 'Zone que la lumière traverse lentement',
+  'interior.layer.fusion': 'Cœur, où naît l’énergie',
+  'interior.layer.crust': 'Croûte de roche',
+  'interior.layer.mantle': 'Manteau de roche',
+  'interior.layer.rock': 'Roche : croûte et manteau',
+  'interior.layer.moltenRock': 'Roche fondue',
+  'interior.layer.liquidCore': 'Noyau de fer liquide',
+  'interior.layer.solidCore': 'Noyau de fer solide',
+  'interior.layer.metalCore': 'Noyau de métal',
+  'interior.layer.hydrogen': 'Hydrogène et hélium',
+  'interior.layer.diluteCore':
+    'Cœur étalé : éléments lourds mêlés à l’hydrogène',
+  'interior.layer.waterRich': 'Fluide riche en eau',
+  'interior.layer.carbonNitrogen': 'Fluide de carbone, d’azote et d’hydrogène',
+  'interior.layer.rockCore': 'Cœur de roche',
+  'interior.layer.iceOcean': 'Glace, et sans doute un océan dessous',
+  'interior.layer.ice': 'Glace',
+  'interior.layer.ocean': 'Océan d’eau liquide',
+  'interior.layer.iceThenRock':
+    'Glace sous pression, puis roche : limite non mesurée',
+  'interior.layer.iceRock': 'Glace et roche mêlées',
+  'interior.layer.rockMetalCore': 'Cœur de roche et de métal',
+  'interior.layer.pressureIce': 'Glace sous pression',
+  'interior.layer.oceanThenRock': 'Océan, puis roche : limite non mesurée',
+  'interior.layer.iceSaltCrust':
+    'Croûte de glace, de sels et de minéraux hydratés',
+  'interior.layer.hydratedRock': 'Roche hydratée, comme de l’argile',
+  'interior.note.venus': 'Une estimation grossière, disent ses auteurs.',
+  'interior.note.mars': 'Le noyau solide n’a été annoncé qu’en 2025.',
+  'interior.note.jupiter':
+    'Le cœur n’a pas de bord net. D’autres calculs de la même étude le trouvent bien plus petit.',
+  'interior.note.saturn':
+    'Le cœur n’a pas de bord net : sa roche et sa glace se raréfient peu à peu vers le haut.',
+  'interior.note.iceGiants':
+    'Un modèle parmi d’autres : Voyager 2 est la seule sonde passée près d’Uranus et de Neptune.',
+  'interior.note.io':
+    'La taille du noyau dépend de sa composition, inconnue. En 2025, les mesures de Juno ont écarté un océan de magma proche de la surface.',
+  'interior.note.europa':
+    'La pesanteur ne dit pas où finit la glace et où commence l’océan.',
+  'interior.note.ganymede':
+    'Les épaisseurs de la glace et de l’océan sont des estimations.',
+  'interior.note.callisto':
+    'Les mêmes données admettent aussi une Callisto sans couches, glace et roche mêlées jusqu’au centre.',
+  'interior.note.titan':
+    'On a longtemps prêté à Titan un océan sous sa glace. Cette étude de 2025, qui reprend les mesures de Cassini, l’écarte au profit d’une glace proche de fondre.',
+  'interior.note.dione':
+    'Une étude plus récente admet bien des solutions, et préfère une glace plus épaisse sur un océan plus mince.',
+  'interior.note.mimas':
+    'Un océan jeune : sans doute moins de 25 millions d’années, selon cette étude.',
+  'interior.note.ceres':
+    'Les mesures de la sonde Dawn ne vont pas plus bas que 100 km environ.',
   'shadow.label': 'Les ombres de ses lunes',
   'shadow.now': 'Ombre sur la planète à cette date : {moons}.',
   'shadow.none': 'Aucune ombre de lune sur la planète à cette date.',

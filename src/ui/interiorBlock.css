@@ -1,0 +1,37 @@
+/* La coupe d'un monde (lot 35) : une part de disque à l'échelle, puis une ligne par couche, de la surface au centre. */
+.bi-interior-figure {
+  display: block;
+  width: min(100%, 17rem);
+  height: auto;
+  margin: var(--sp-2) auto;
+}
+.bi-interior-layers {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-2);
+  padding: 0;
+  list-style: none;
+}
+.bi-interior-layers li {
+  display: grid;
+  grid-template-columns: 0.9rem minmax(0, 1fr);
+  column-gap: var(--sp-2);
+}
+.bi-interior-layers i {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-top: 0.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 3px;
+}
+.bi-interior-layers b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.bi-interior-layers span {
+  grid-column: 2;
+}
+.bi-interior p {
+  margin: var(--sp-1) 0;
+  overflow-wrap: anywhere;
+}

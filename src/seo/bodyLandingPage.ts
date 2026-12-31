@@ -58,6 +58,8 @@ import {
   temperatureLabelKey,
 } from '@/core/factQuantity';
 import { KM_PER_AU } from '@/core/ScaleService';
+import interiors from '@/config/interiorIndex.json';
+import { layerMeasure, type Interior } from '@/core/interior';
 import { distanceDecimals, radiusQuantity } from '@/core/units';
 import { CARD_HEIGHT, CARD_WIDTH } from './socialCard';
 import { messages } from '@/i18n/allDictionaries';
@@ -916,6 +918,39 @@ const nameInSentence = (
   displayName: string
 ): string => NAME_WITH_ARTICLE[body]?.[locale] ?? displayName;
 
+/** Les couches du monde, comme dans la coupe de la fiche (lot 35) : même titre, mêmes phrases, mêmes sources. */
+function interiorSection(body: string, locale: Locale): string {
+  const world = (interiors.worlds as unknown as Record<string, Interior>)[body];
+  if (!world) return '';
+  const dictionary = messages[locale] as Record<string, string>;
+  const text = (key: string, vars: Record<string, string> = {}): string =>
+    dictionary[key]!.replace(/\{(\w+)\}/g, (_, name: string) => vars[name]!);
+  const layers = world.layers.map(
+    (layer, index) =>
+      `<li><strong>${escapeHtml(text(`interior.layer.${layer.name}`))}</strong>, ${escapeHtml(
+        layerMeasure(
+          world,
+          index,
+          text,
+          (value) => ({ value, unit: 'km' }),
+          (n, digits) => formatNumber(n, digits, locale)
+        )
+      )}</li>`
+  );
+  const about = [
+    text(`interior.basis.${world.basis}`),
+    ...(world.note ? [text(`interior.note.${world.note}`)] : []),
+  ].join(' ');
+  const links = world.sources.map(
+    ({ publisher, title, url }) =>
+      `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(`${publisher}, ${title}`)}</a>`
+  );
+  return (
+    `<h2>${escapeHtml(text('interior.label'))}</h2><ol>${layers.join('')}</ol>` +
+    `<p>${escapeHtml(about)} ${links.join(' ; ')}</p>`
+  );
+}
+
 /** Une phrase de page, dans une langue, avec son `{name}` rempli. */
 function pageText(
   key: keyof typeof PAGE_TEXT,
@@ -1142,6 +1177,7 @@ function contentBlock(page: BodyPage): string {
         .join('')}</ul>`
     : '';
   const spoken = nameInSentence(page.body, page.locale, page.displayName);
+  const interior = interiorSection(page.body, page.locale);
   const placed = page.article
     ? pageText(
         page.photos ? 'placedByPhotos' : 'placedByArticle',
@@ -1156,6 +1192,7 @@ function contentBlock(page: BodyPage): string {
     summary +
     `<p>${escapeHtml(placed)} ${escapeHtml(pageText('intro', page.locale, spoken))}</p>` +
     (facts ? `<dl>${facts}</dl>` : '') +
+    interior +
     missions +
     page.events +
     sources

@@ -20,6 +20,7 @@ import gazetteerIndex from '@/config/gazetteerIndex.json';
 import earthNamesIndex from '@/config/earthNamesIndex.json';
 import gazetteerAdoptionIndex from '@/config/gazetteerAdoptionIndex.json';
 import missionIndex from '@/config/missionIndex.json';
+import interiors from '@/config/interiorIndex.json';
 import craftPayloads from '@/config/craftPayloadIndex.json';
 import instrumentIndex from '@/config/instrumentIndex.json';
 import placeObservationIndex from '@/config/placeObservationIndex.json';
@@ -219,6 +220,34 @@ function craftPayloadRows(): CardBlockSourceRow[] {
   });
 }
 
+/** Une ligne par étude : plusieurs mondes peuvent venir de la même. */
+function interiorRows(): CardBlockSourceRow[] {
+  const worlds = Object.values(interiors.worlds);
+  const byUrl = new Map(
+    worlds.flatMap((w) => w.sources.map((source) => [source.url, source]))
+  );
+  return [...byUrl.values()].map(({ publisher, title, url, retrieved }) => {
+    const used = worlds.filter((w) => w.sources.some((x) => x.url === url));
+    const n = used.length;
+    const s = n > 1 ? 's' : '';
+    return {
+      index: 'interiorIndex.json',
+      publisher,
+      title,
+      url,
+      usedBy: ['interior.label'],
+      coverage: (locale) =>
+        ({
+          en: `layers of ${count(n, locale)} world${s}`,
+          fr: `couches de ${count(n, locale)} monde${s}`,
+          es: `capas de ${count(n, locale)} mundo${s}`,
+          'pt-BR': `camadas de ${count(n, locale)} mundo${s}`,
+        })[locale],
+      asOf: retrieved,
+    };
+  });
+}
+
 function atmosphereProfileRows(): CardBlockSourceRow[] {
   const { providers, profiles, absent } = atmosphereProfileIndex;
   const none = Object.keys(absent).length;
@@ -373,6 +402,7 @@ export const CARD_BLOCK_INDEXES: Record<string, () => CardBlockSourceRow[]> = {
   'missionIndex.json': missionRows,
   'instrumentIndex.json': instrumentRows,
   'craftPayloadIndex.json': craftPayloadRows,
+  'interiorIndex.json': interiorRows,
   'placeObservationIndex.json': placeObservationRows,
   'discoveryIndex.json': discoveryRows,
   'atmosphereProfileIndex.json': atmosphereProfileRows,
