@@ -1,0 +1,228 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "weigh-jupiter",
+  "title": {
+    "en": "How do you weigh a planet?",
+    "fr": "Comment peser une planète ?",
+    "es": "¿Cómo se pesa un planeta?",
+    "pt-BR": "Como se pesa um planeta?"
+  },
+  "summary": {
+    "en": "No scales are needed: a moon’s distance and the time it takes are enough. Pupils weigh Jupiter with Io, then again with Callisto.",
+    "fr": "Pas besoin de balance : la distance d’une lune et la durée de son tour suffisent. Les élèves pèsent Jupiter avec Io, puis de nouveau avec Callisto.",
+    "es": "No hace falta una balanza: basta la distancia de una luna y lo que tarda en dar la vuelta. Los alumnos pesan Júpiter con Ío y otra vez con Calisto.",
+    "pt-BR": "Não é preciso balança: bastam a distância de uma lua e o tempo da sua volta. Os alunos pesam Júpiter com Io e de novo com Calisto."
+  },
+  "tour": "jupiter-moons",
+  "ages": {
+    "from": 15,
+    "to": 18
+  },
+  "durationMinutes": 50,
+  "difficulty": "hard",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Find the mass of a body from the motion of what turns around it.",
+      "fr": "Trouver la masse d’un astre d’après le mouvement de ce qui tourne autour.",
+      "es": "Hallar la masa de un astro a partir del movimiento de lo que gira a su alrededor.",
+      "pt-BR": "Encontrar a massa de um astro a partir do movimento do que gira ao seu redor."
+    },
+    {
+      "en": "Check a result by measuring it twice in two different ways.",
+      "fr": "Contrôler un résultat en le mesurant deux fois, de deux façons.",
+      "es": "Comprobar un resultado midiéndolo dos veces, de dos maneras.",
+      "pt-BR": "Conferir um resultado medindo-o duas vezes, de duas maneiras."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "io": {
+      "kind": "centralMass",
+      "planet": "jupiter",
+      "moon": "io",
+      "decimals": 0
+    },
+    "callisto": {
+      "kind": "centralMass",
+      "planet": "jupiter",
+      "moon": "callisto",
+      "decimals": 0
+    },
+    "card": {
+      "kind": "factRatio",
+      "fact": "massKg",
+      "outer": "jupiter",
+      "inner": "earth",
+      "decimals": 0
+    },
+    "titan": {
+      "kind": "centralMass",
+      "planet": "saturn",
+      "moon": "titan",
+      "decimals": 0
+    },
+    "saturn": {
+      "kind": "factRatio",
+      "fact": "massKg",
+      "outer": "saturn",
+      "inner": "earth",
+      "decimals": 0
+    },
+    "far": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "callisto",
+      "inner": "io",
+      "decimals": 1
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Weigh Jupiter with Io",
+        "fr": "Peser Jupiter avec Io",
+        "es": "Pesar Júpiter con Ío",
+        "pt-BR": "Pesar Júpiter com Io"
+      },
+      "teacher": {
+        "en": "Kepler’s law, as Newton completed it: mass = 4π² × distance³ ÷ (G × period²), in metres, seconds and kilograms, with G = 6.674 × 10⁻¹¹. Pupils read the distance and the period of Io on its card in the scene, where the sources are given, and convert them. Then they divide by the mass of the Earth, 5.97 × 10²⁴ kg.",
+        "fr": "La loi de Kepler, complétée par Newton : masse = 4π² × distance³ ÷ (G × durée²), en mètres, secondes et kilogrammes, avec G = 6,674 × 10⁻¹¹. Les élèves lisent la distance et la durée du tour d’Io sur sa fiche dans la scène, où les sources sont données, et les convertissent. Ils divisent ensuite par la masse de la Terre, 5,97 × 10²⁴ kg.",
+        "es": "La ley de Kepler, completada por Newton: masa = 4π² × distancia³ ÷ (G × período²), en metros, segundos y kilogramos, con G = 6,674 × 10⁻¹¹. Los alumnos leen la distancia y el período de Ío en su ficha de la escena, donde se dan las fuentes, y los convierten. Después dividen entre la masa de la Tierra, 5,97 × 10²⁴ kg.",
+        "pt-BR": "A lei de Kepler, completada por Newton: massa = 4π² × distância³ ÷ (G × período²), em metros, segundos e quilogramas, com G = 6,674 × 10⁻¹¹. Os alunos leem a distância e o período de Io na ficha dele na cena, onde as fontes são dadas, e os convertem. Depois dividem pela massa da Terra, 5,97 × 10²⁴ kg."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Open the card of Io. Note its mean distance and its orbital period, and convert them to metres and seconds.",
+          "fr": "Ouvrez la fiche d’Io. Notez sa distance moyenne et sa période orbitale, et convertissez-les en mètres et en secondes.",
+          "es": "Abre la ficha de Ío. Anota su distancia media y su período orbital, y conviértelos en metros y segundos.",
+          "pt-BR": "Abra a ficha de Io. Anote a distância média e o período orbital, e converta-os em metros e segundos."
+        }
+      ],
+      "questions": [
+        {
+          "id": "io",
+          "prompt": {
+            "en": "How many Earths does Jupiter weigh, according to Io?",
+            "fr": "Combien de Terres pèse Jupiter, d’après Io ?",
+            "es": "¿Cuántas Tierras pesa Júpiter, según Ío?",
+            "pt-BR": "Quantas Terras pesa Júpiter, de acordo com Io?"
+          },
+          "answer": {
+            "en": "{io} Earths. The card of Jupiter gives {card}.",
+            "fr": "{io} Terres. La fiche de Jupiter en donne {card}.",
+            "es": "{io} Tierras. La ficha de Júpiter da {card}.",
+            "pt-BR": "{io} Terras. A ficha de Júpiter dá {card}."
+          },
+          "evidence": [
+            "io",
+            "card"
+          ]
+        },
+        {
+          "id": "callisto",
+          "prompt": {
+            "en": "Callisto is {far} times farther away than Io. Does it find another mass?",
+            "fr": "Callisto est {far} fois plus loin qu’Io. Trouve-t-elle une autre masse ?",
+            "es": "Calisto está {far} veces más lejos que Ío. ¿Da otra masa?",
+            "pt-BR": "Calisto está {far} vezes mais longe do que Io. Ele dá outra massa?"
+          },
+          "answer": {
+            "en": "No: {callisto} Earths again. It is farther and slower, and the two effects balance exactly. Two moons that agree are a good check.",
+            "fr": "Non : {callisto} Terres de nouveau. Elle est plus loin et plus lente, et les deux effets se compensent exactement. Deux lunes d’accord font un bon contrôle.",
+            "es": "No: otra vez {callisto} Tierras. Está más lejos y es más lento, y los dos efectos se compensan exactamente. Dos lunas que coinciden son una buena comprobación.",
+            "pt-BR": "Não: {callisto} Terras de novo. Ele está mais longe e é mais lento, e os dois efeitos se compensam exatamente. Duas luas que concordam são uma boa conferência."
+          },
+          "evidence": [
+            "far",
+            "callisto"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "The same method everywhere",
+        "fr": "La même méthode partout",
+        "es": "El mismo método en todas partes",
+        "pt-BR": "O mesmo método em toda parte"
+      },
+      "teacher": {
+        "en": "This is how the masses of the Sun, of the planets with moons and even of galaxies are found: watch something turn around them. A body without a moon, such as Venus, had to wait for a probe to pass close by.",
+        "fr": "C’est ainsi qu’on trouve la masse du Soleil, des planètes qui ont des lunes et même des galaxies : en regardant quelque chose tourner autour. Un astre sans lune, comme Vénus, a dû attendre qu’une sonde passe tout près.",
+        "es": "Así se halla la masa del Sol, de los planetas con lunas e incluso de las galaxias: mirando cómo algo gira a su alrededor. Un astro sin luna, como Venus, tuvo que esperar a que una sonda pasara muy cerca.",
+        "pt-BR": "É assim que se encontra a massa do Sol, dos planetas com luas e até das galáxias: observando algo girar ao redor. Um astro sem lua, como Vênus, teve de esperar que uma sonda passasse bem perto."
+      },
+      "steps": [
+        {
+          "en": "Do the sum again with Titan and Saturn.",
+          "fr": "Refaites le calcul avec Titan et Saturne.",
+          "es": "Repite el cálculo con Titán y Saturno.",
+          "pt-BR": "Refaça a conta com Titã e Saturno."
+        }
+      ],
+      "questions": [
+        {
+          "id": "saturn",
+          "prompt": {
+            "en": "And Saturn, with Titan?",
+            "fr": "Et Saturne, avec Titan ?",
+            "es": "¿Y Saturno, con Titán?",
+            "pt-BR": "E Saturno, com Titã?"
+          },
+          "answer": {
+            "en": "{titan} Earths; its card gives {saturn}. Saturn is almost as wide as Jupiter but weighs more than three times less.",
+            "fr": "{titan} Terres ; sa fiche en donne {saturn}. Saturne est presque aussi large que Jupiter, mais pèse plus de trois fois moins.",
+            "es": "{titan} Tierras; su ficha da {saturn}. Saturno es casi tan ancho como Júpiter, pero pesa más de tres veces menos.",
+            "pt-BR": "{titan} Terras; a ficha dele dá {saturn}. Saturno é quase tão largo quanto Júpiter, mas pesa mais de três vezes menos."
+          },
+          "evidence": [
+            "titan",
+            "saturn"
+          ]
+        },
+        {
+          "id": "moon-itself",
+          "prompt": {
+            "en": "Can you find the mass of Io itself in this way?",
+            "fr": "Peut-on trouver ainsi la masse d’Io elle-même ?",
+            "es": "¿Se puede hallar así la masa de la propia Ío?",
+            "pt-BR": "Dá para encontrar assim a massa da própria Io?"
+          },
+          "answer": {
+            "en": "No. The mass of Io does not appear in the sum: a lighter or heavier moon at the same place would take the same time, and would still give {io} Earths for Jupiter. Something has to pass near Io: probes did.",
+            "fr": "Non. La masse d’Io n’entre pas dans le calcul : une lune plus légère ou plus lourde au même endroit mettrait le même temps, et donnerait encore {io} Terres pour Jupiter. Il faut que quelque chose passe près d’Io : des sondes l’ont fait.",
+            "es": "No. La masa de Ío no aparece en el cálculo: una luna más ligera o más pesada en el mismo lugar tardaría lo mismo y seguiría dando {io} Tierras para Júpiter. Algo tiene que pasar cerca de Ío: las sondas lo hicieron.",
+            "pt-BR": "Não. A massa de Io não aparece na conta: uma lua mais leve ou mais pesada no mesmo lugar levaria o mesmo tempo e ainda daria {io} Terras para Júpiter. Algo precisa passar perto de Io: sondas fizeram isso."
+          },
+          "evidence": [
+            "io"
+          ],
+          "level": "advanced"
+        }
+      ]
+    }
+  ]
+}

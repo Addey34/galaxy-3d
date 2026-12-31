@@ -1,0 +1,113 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mars-seasons",
+  "title": {
+    "en": "The seasons of Mars",
+    "fr": "Les saisons de Mars",
+    "es": "Las estaciones de Marte",
+    "pt-BR": "As estações de Marte"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-09-30T08:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "side": "sun",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "30 September 2026. Mars from the side, with the Sun to the right. Its axis is tilted by 25.2°, nearly like the Earth’s, 23.4°. So it has four seasons too. That day spring begins in the north: the Sun stands above the equator. A year lasts 687 days there, almost two of ours.",
+        "fr": "30 septembre 2026. Mars de profil, le Soleil à droite. Son axe est penché de 25,2°, presque comme celui de la Terre, 23,4°. Elle a donc quatre saisons, elle aussi. Ce jour-là, le printemps commence au nord : le Soleil est au-dessus de l’équateur. Une année y dure 687 jours, presque deux des nôtres.",
+        "es": "30 de septiembre de 2026. Marte de perfil, con el Sol a la derecha. Su eje está inclinado 25,2°, casi como el de la Tierra, 23,4°. Por eso también tiene cuatro estaciones. Ese día empieza la primavera en el norte: el Sol está sobre el ecuador. Allí un año dura 687 días, casi dos de los nuestros.",
+        "pt-BR": "30 de setembro de 2026. Marte de perfil, com o Sol à direita. O seu eixo é inclinado em 25,2°, quase como o da Terra, 23,4°. Por isso ele também tem quatro estações. Nesse dia começa a primavera no norte: o Sol está sobre o equador. Um ano lá dura 687 dias, quase dois dos nossos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-04-16T21:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "side": "sun",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "16 April 2027. Summer begins in the north. The north pole is turned towards the Sun and has no night. This northern summer is long, 184 days, and mild: Mars is on the far side of its orbit, a long way from the Sun.",
+        "fr": "16 avril 2027. L’été commence au nord. Le pôle nord est tourné vers le Soleil et ne connaît plus la nuit. Cet été du nord est long, 184 jours, et doux : Mars est du côté lointain de son orbite, à grande distance du Soleil.",
+        "es": "16 de abril de 2027. Empieza el verano en el norte. El polo norte está vuelto hacia el Sol y no tiene noche. Este verano del norte es largo, 184 días, y suave: Marte está en la parte lejana de su órbita, a gran distancia del Sol.",
+        "pt-BR": "16 de abril de 2027. Começa o verão no norte. O polo norte está voltado para o Sol e não tem noite. Esse verão do norte é longo, 184 dias, e ameno: Marte está no lado distante da sua órbita, bem longe do Sol."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-10-17T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "side": "sun",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "17 October 2027. Autumn begins in the north, spring in the south. Mars is coming closer to the Sun, and the closer it is, the faster it goes. So this season lasts only 147 days, while the northern spring lasted 199. On the Earth, the seasons differ by less than five days.",
+        "fr": "17 octobre 2027. L’automne commence au nord, le printemps au sud. Mars se rapproche du Soleil, et plus elle en est près, plus elle va vite. Cette saison ne dure donc que 147 jours, alors que le printemps du nord en a duré 199. Sur la Terre, les saisons diffèrent de moins de cinq jours.",
+        "es": "17 de octubre de 2027. Empieza el otoño en el norte y la primavera en el sur. Marte se acerca al Sol, y cuanto más cerca está, más rápido va. Por eso esta estación solo dura 147 días, mientras que la primavera del norte duró 199. En la Tierra, las estaciones se diferencian en menos de cinco días.",
+        "pt-BR": "17 de outubro de 2027. Começa o outono no norte e a primavera no sul. Marte se aproxima do Sol, e quanto mais perto está, mais rápido vai. Por isso esta estação dura só 147 dias, enquanto a primavera do norte durou 199. Na Terra, as estações diferem em menos de cinco dias."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2028-03-12T04:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "side": "sun",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 March 2028. Now it is summer in the south. Mars has just passed closest to the Sun, where it gets 45% more sunlight than at its farthest. The southern spring and summer are the season of the great dust storms: in 2018 one of them covered the whole planet.",
+        "fr": "12 mars 2028. C’est maintenant l’été au sud. Mars vient de passer au plus près du Soleil, où elle reçoit 45 % de lumière de plus qu’au plus loin. Le printemps et l’été du sud sont la saison des grandes tempêtes de poussière : en 2018, l’une d’elles a couvert toute la planète.",
+        "es": "12 de marzo de 2028. Ahora es verano en el sur. Marte acaba de pasar por su punto más cercano al Sol, donde recibe un 45 % más de luz que en el más lejano. La primavera y el verano del sur son la temporada de las grandes tormentas de polvo: en 2018 una de ellas cubrió todo el planeta.",
+        "pt-BR": "12 de março de 2028. Agora é verão no sul. Marte acaba de passar pelo ponto mais próximo do Sol, onde recebe 45% mais luz do que no mais distante. A primavera e o verão do sul são a época das grandes tempestades de poeira: em 2018, uma delas cobriu o planeta inteiro."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour calculated: the tilt of Mars, the place of the Sun and the length of the seasons, in Earth days. What it represented: the map is made of pictures from the Viking probes and never changes. In reality, the white polar caps grow in winter and shrink in summer.",
+        "fr": "Ce que cette visite a calculé : l’inclinaison de Mars, la place du Soleil et la durée des saisons, en jours terrestres. Ce qu’elle a représenté : la carte est faite d’images des sondes Viking et ne change jamais. En réalité, les calottes blanches des pôles grandissent en hiver et reculent en été.",
+        "es": "Lo que esta visita ha calculado: la inclinación de Marte, el lugar del Sol y la duración de las estaciones, en días terrestres. Lo que ha representado: el mapa está hecho con imágenes de las sondas Viking y no cambia nunca. En realidad, los casquetes blancos de los polos crecen en invierno y se reducen en verano.",
+        "pt-BR": "O que esta visita calculou: a inclinação de Marte, o lugar do Sol e a duração das estações, em dias terrestres. O que ela representou: o mapa é feito de imagens das sondas Viking e nunca muda. Na realidade, as calotas brancas dos polos crescem no inverno e diminuem no verão."
+      }
+    }
+  ]
+}

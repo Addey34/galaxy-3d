@@ -1,0 +1,254 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "mars-seasons",
+  "title": {
+    "en": "Are there seasons on Mars?",
+    "fr": "Y a-t-il des saisons sur Mars ?",
+    "es": "¿Hay estaciones en Marte?",
+    "pt-BR": "Há estações em Marte?"
+  },
+  "summary": {
+    "en": "Mars leans almost like the Earth, but its seasons are twice as long and very unequal. Pupils find out why.",
+    "fr": "Mars est penchée presque comme la Terre, mais ses saisons sont deux fois plus longues et très inégales. Les élèves cherchent pourquoi.",
+    "es": "Marte está inclinado casi como la Tierra, pero sus estaciones son el doble de largas y muy desiguales. Los alumnos averiguan por qué.",
+    "pt-BR": "Marte é inclinado quase como a Terra, mas as suas estações são duas vezes mais longas e muito desiguais. Os alunos descobrem por quê."
+  },
+  "tour": "mars-seasons",
+  "ages": {
+    "from": 12,
+    "to": 18
+  },
+  "durationMinutes": 50,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "geography",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Link the seasons to the tilt of an axis, on any planet.",
+      "fr": "Relier les saisons à l’inclinaison d’un axe, sur n’importe quelle planète.",
+      "es": "Relacionar las estaciones con la inclinación de un eje, en cualquier planeta.",
+      "pt-BR": "Relacionar as estações com a inclinação de um eixo, em qualquer planeta."
+    },
+    {
+      "en": "See that a planet goes faster when it is closer to the Sun.",
+      "fr": "Constater qu’une planète va plus vite quand elle est plus près du Soleil.",
+      "es": "Comprobar que un planeta va más rápido cuando está más cerca del Sol.",
+      "pt-BR": "Constatar que um planeta vai mais rápido quando está mais perto do Sol."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "tiltMars": {
+      "kind": "fact",
+      "body": "mars",
+      "fact": "axialTilt",
+      "decimals": 1
+    },
+    "tiltEarth": {
+      "kind": "fact",
+      "body": "earth",
+      "fact": "axialTilt",
+      "decimals": 1
+    },
+    "year": {
+      "kind": "fact",
+      "body": "mars",
+      "fact": "orbitPeriodDays",
+      "decimals": 0
+    },
+    "yearRatio": {
+      "kind": "factRatio",
+      "fact": "orbitPeriodDays",
+      "outer": "mars",
+      "inner": "earth",
+      "decimals": 1
+    },
+    "spring": {
+      "kind": "planetSeason",
+      "body": "mars",
+      "season": "spring",
+      "after": "2026-09-01T00:00:00Z",
+      "decimals": 1
+    },
+    "summer": {
+      "kind": "planetSeason",
+      "body": "mars",
+      "season": "summer",
+      "after": "2026-09-01T00:00:00Z",
+      "decimals": 1
+    },
+    "autumn": {
+      "kind": "planetSeason",
+      "body": "mars",
+      "season": "autumn",
+      "after": "2026-09-01T00:00:00Z",
+      "decimals": 1
+    },
+    "winter": {
+      "kind": "planetSeason",
+      "body": "mars",
+      "season": "winter",
+      "after": "2026-09-01T00:00:00Z",
+      "decimals": 1
+    },
+    "light": {
+      "kind": "sunlightRange",
+      "body": "mars",
+      "decimals": 2
+    },
+    "lightEarth": {
+      "kind": "sunlightRange",
+      "body": "earth",
+      "decimals": 2
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "The same tilt",
+        "fr": "La même inclinaison",
+        "es": "La misma inclinación",
+        "pt-BR": "A mesma inclinação"
+      },
+      "teacher": {
+        "en": "Play the tour. At each stop, pupils draw Mars from the side with its axis, the Sun on the right, and shade the night half. The drawing is the same as for the seasons of the Earth: comparing the two is the point of this part.",
+        "fr": "Jouez la visite. À chaque arrêt, les élèves dessinent Mars de profil avec son axe, le Soleil à droite, et grisent la moitié de nuit. Le dessin est le même que pour les saisons de la Terre : les comparer est le but de cette partie.",
+        "es": "Reproduzca la visita. En cada parada, los alumnos dibujan Marte de perfil con su eje, el Sol a la derecha, y sombrean la mitad de noche. El dibujo es el mismo que para las estaciones de la Tierra: compararlos es el objetivo de esta parte.",
+        "pt-BR": "Reproduza a visita. A cada parada, os alunos desenham Marte de perfil com o seu eixo, o Sol à direita, e sombreiam a metade da noite. O desenho é o mesmo das estações da Terra: compará-los é o objetivo desta parte."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "At each stop, draw Mars, its axis and its night half.",
+          "fr": "À chaque arrêt, dessinez Mars, son axe et sa moitié de nuit.",
+          "es": "En cada parada, dibuja Marte, su eje y su mitad de noche.",
+          "pt-BR": "A cada parada, desenhe Marte, o seu eixo e a sua metade de noite."
+        }
+      ],
+      "questions": [
+        {
+          "id": "why",
+          "prompt": {
+            "en": "Why does Mars have seasons, like the Earth?",
+            "fr": "Pourquoi Mars a-t-elle des saisons, comme la Terre ?",
+            "es": "¿Por qué Marte tiene estaciones, como la Tierra?",
+            "pt-BR": "Por que Marte tem estações, como a Terra?"
+          },
+          "answer": {
+            "en": "Because its axis is tilted: {tiltMars}°, against {tiltEarth}° for the Earth. Each pole is turned towards the Sun for half of the year, then away from it.",
+            "fr": "Parce que son axe est penché : de {tiltMars}°, contre {tiltEarth}° pour la Terre. Chaque pôle est tourné vers le Soleil pendant la moitié de l’année, puis à l’opposé.",
+            "es": "Porque su eje está inclinado: {tiltMars}°, frente a {tiltEarth}° en la Tierra. Cada polo está vuelto hacia el Sol durante la mitad del año, y luego en sentido contrario.",
+            "pt-BR": "Porque o seu eixo é inclinado: {tiltMars}°, contra {tiltEarth}° na Terra. Cada polo fica voltado para o Sol durante metade do ano e depois para o lado oposto."
+          },
+          "evidence": [
+            "tiltMars",
+            "tiltEarth"
+          ]
+        },
+        {
+          "id": "long",
+          "prompt": {
+            "en": "A year on Mars lasts {year} Earth days. How long is a season on average?",
+            "fr": "Une année de Mars dure {year} jours terrestres. Combien dure une saison en moyenne ?",
+            "es": "Un año en Marte dura {year} días terrestres. ¿Cuánto dura una estación de media?",
+            "pt-BR": "Um ano em Marte dura {year} dias terrestres. Quanto dura uma estação, em média?"
+          },
+          "answer": {
+            "en": "{year} divided by 4: nearly six months, against three on the Earth. The year is {yearRatio} times longer, and so are the seasons.",
+            "fr": "{year} divisé par 4 : presque six mois, contre trois sur la Terre. L’année est {yearRatio} fois plus longue, et les saisons aussi.",
+            "es": "{year} dividido entre 4: casi seis meses, frente a tres en la Tierra. El año es {yearRatio} veces más largo, y las estaciones también.",
+            "pt-BR": "{year} dividido por 4: quase seis meses, contra três na Terra. O ano é {yearRatio} vezes mais longo, e as estações também."
+          },
+          "evidence": [
+            "year",
+            "yearRatio"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Unequal seasons",
+        "fr": "Des saisons inégales",
+        "es": "Estaciones desiguales",
+        "pt-BR": "Estações desiguais"
+      },
+      "teacher": {
+        "en": "The orbit of Mars is a clearly stretched oval. Near the Sun the planet goes faster and crosses its quarter of a turn sooner. Pupils can draw a bar chart of the four seasons and mark on it where Mars is closest to the Sun: between the start of the northern autumn and that of winter.",
+        "fr": "L’orbite de Mars est un ovale nettement allongé. Près du Soleil, la planète va plus vite et franchit plus tôt son quart de tour. Les élèves peuvent tracer un diagramme en barres des quatre saisons et y marquer où Mars est au plus près du Soleil : entre le début de l’automne du nord et celui de l’hiver.",
+        "es": "La órbita de Marte es un óvalo claramente alargado. Cerca del Sol el planeta va más rápido y recorre antes su cuarto de vuelta. Los alumnos pueden hacer un gráfico de barras con las cuatro estaciones y marcar en él dónde está Marte más cerca del Sol: entre el principio del otoño del norte y el del invierno.",
+        "pt-BR": "A órbita de Marte é um oval claramente alongado. Perto do Sol o planeta vai mais rápido e percorre antes o seu quarto de volta. Os alunos podem fazer um gráfico de barras com as quatro estações e marcar nele onde Marte está mais perto do Sol: entre o começo do outono do norte e o do inverno."
+      },
+      "steps": [
+        {
+          "en": "Draw a bar chart of the four seasons: spring {spring} days, summer {summer}, autumn {autumn}, winter {winter}.",
+          "fr": "Tracez un diagramme en barres des quatre saisons : printemps {spring} jours, été {summer}, automne {autumn}, hiver {winter}.",
+          "es": "Haz un gráfico de barras con las cuatro estaciones: primavera {spring} días, verano {summer}, otoño {autumn}, invierno {winter}.",
+          "pt-BR": "Faça um gráfico de barras com as quatro estações: primavera {spring} dias, verão {summer}, outono {autumn}, inverno {winter}."
+        }
+      ],
+      "questions": [
+        {
+          "id": "unequal",
+          "prompt": {
+            "en": "In the north, spring lasts {spring} days and autumn only {autumn}. When does Mars go faster?",
+            "fr": "Au nord, le printemps dure {spring} jours et l’automne {autumn} seulement. Quand Mars va-t-elle le plus vite ?",
+            "es": "En el norte, la primavera dura {spring} días y el otoño solo {autumn}. ¿Cuándo va más rápido Marte?",
+            "pt-BR": "No norte, a primavera dura {spring} dias e o outono apenas {autumn}. Quando Marte vai mais rápido?"
+          },
+          "answer": {
+            "en": "In the northern autumn: it covers the same quarter of a turn in {autumn} days instead of {spring}. It is then on the side of its orbit that is closer to the Sun.",
+            "fr": "Pendant l’automne du nord : elle parcourt le même quart de tour en {autumn} jours au lieu de {spring}. Elle est alors du côté de son orbite le plus proche du Soleil.",
+            "es": "Durante el otoño del norte: recorre el mismo cuarto de vuelta en {autumn} días en lugar de {spring}. Está entonces en la parte de su órbita más cercana al Sol.",
+            "pt-BR": "Durante o outono do norte: percorre o mesmo quarto de volta em {autumn} dias em vez de {spring}. Está então no lado da sua órbita mais próximo do Sol."
+          },
+          "evidence": [
+            "spring",
+            "autumn"
+          ]
+        },
+        {
+          "id": "light",
+          "prompt": {
+            "en": "At its closest to the Sun, Mars gets {light} times as much light as at its farthest; the Earth, {lightEarth} times. In which half of Mars is summer hotter?",
+            "fr": "Au plus près du Soleil, Mars reçoit {light} fois plus de lumière qu’au plus loin ; la Terre, {lightEarth} fois. Dans quelle moitié de Mars l’été est-il le plus chaud ?",
+            "es": "En su punto más cercano al Sol, Marte recibe {light} veces más luz que en el más lejano; la Tierra, {lightEarth} veces. ¿En qué mitad de Marte es más caluroso el verano?",
+            "pt-BR": "No ponto mais próximo do Sol, Marte recebe {light} vezes mais luz do que no mais distante; a Terra, {lightEarth} vezes. Em que metade de Marte o verão é mais quente?"
+          },
+          "answer": {
+            "en": "In the south. The southern summer starts just after Mars passes closest to the Sun, with up to {light} times more light, but it is short. On the Earth the difference, {lightEarth}, is too small to matter: there, only the tilt counts.",
+            "fr": "Au sud. L’été du sud commence juste après le passage de Mars au plus près du Soleil, avec jusqu’à {light} fois plus de lumière, mais il est court. Sur la Terre, l’écart, {lightEarth}, est trop faible pour compter : seule l’inclinaison joue.",
+            "es": "En el sur. El verano del sur empieza justo después de que Marte pase más cerca del Sol, con hasta {light} veces más luz, pero es corto. En la Tierra la diferencia, {lightEarth}, es demasiado pequeña para notarse: solo cuenta la inclinación.",
+            "pt-BR": "No sul. O verão do sul começa logo depois que Marte passa mais perto do Sol, com até {light} vezes mais luz, mas é curto. Na Terra a diferença, {lightEarth}, é pequena demais para contar: só a inclinação importa."
+          },
+          "evidence": [
+            "light",
+            "lightEarth"
+          ],
+          "level": "high"
+        }
+      ]
+    }
+  ]
+}

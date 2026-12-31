@@ -30,9 +30,17 @@ import {
   editionTileset,
 } from '@/config/activityFacts';
 import { activityEvent, catalogueEventReader } from './activityEvents';
+import {
+  COMET_READINGS_ACCESSED,
+  RING_SOURCE_URL,
+  catalogueCometReader,
+  catalogueRingEdgeReader,
+} from './activitySky';
 import { catalogueSpotReader } from './activitySpots';
 import SPOT_SOURCE from '@/registry/providers/noaa-swpc-solar-regions.json';
+import COMET_TAILS from '@/config/cometTails.json';
 import { factSource } from '@/config/factSourceRegistry';
+import type { CometTailFacts } from '@/ui/cometTailsBlock';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { flattenBodies } from '@/config/catalog';
 import { bodyPagePath, escapeHtml, trimForMeta } from './bodyLandingPage';
@@ -265,6 +273,34 @@ const TEXT = {
     'pt-BR':
       'Cada valor das respostas é calculado pelo Galaxy a partir dos movimentos do Sol e da Lua, e não digitado. O método reencontra as durações das tabelas publicadas com precisão de um segundo. Fonte:',
   },
+  skyNote: {
+    en: 'Every figure of the answer key is calculated by Galaxy from the positions of the bodies in the scene and from the sourced facts of their cards, not typed. Sources:',
+    fr: 'Chaque valeur du corrigé est calculée par Galaxy d’après la position des corps dans la scène et les faits sourcés de leurs fiches, et non tapée. Sources :',
+    es: 'Cada valor de las respuestas lo calcula Galaxy a partir de la posición de los cuerpos en la escena y de los hechos con fuente de sus fichas, no se escribe a mano. Fuentes:',
+    'pt-BR':
+      'Cada valor das respostas é calculado pelo Galaxy a partir da posição dos corpos na cena e dos fatos com fonte das suas fichas, e não digitado. Fontes:',
+  },
+  motionLine: {
+    en: 'Positions of the planets: Astronomy Engine library, as in the scene.',
+    fr: 'Positions des planètes : bibliothèque Astronomy Engine, comme dans la scène.',
+    es: 'Posiciones de los planetas: biblioteca Astronomy Engine, como en la escena.',
+    'pt-BR':
+      'Posições dos planetas: biblioteca Astronomy Engine, como na cena.',
+  },
+  ringLine: {
+    en: 'Edge of the ring: Voyager 2, starlight seen through the rings on 25 August 1981 (PDS Ring-Moon Systems Node).',
+    fr: 'Bord de l’anneau : Voyager 2, lumière d’une étoile vue à travers les anneaux le 25 août 1981 (PDS Ring-Moon Systems Node).',
+    es: 'Borde del anillo: Voyager 2, luz de una estrella vista a través de los anillos el 25 de agosto de 1981 (PDS Ring-Moon Systems Node).',
+    'pt-BR':
+      'Borda do anel: Voyager 2, luz de uma estrela vista através dos anéis em 25 de agosto de 1981 (PDS Ring-Moon Systems Node).',
+  },
+  cometLine: {
+    en: 'Comet: position from JPL Horizons, tail length set by a dated reading ({label}), read on {date}.',
+    fr: 'Comète : position de JPL Horizons, longueur de queue réglée sur un relevé daté ({label}), lu le {date}.',
+    es: 'Cometa: posición de JPL Horizons, longitud de la cola ajustada a una medida fechada ({label}), consultada el {date}.',
+    'pt-BR':
+      'Cometa: posição do JPL Horizons, comprimento da cauda ajustado a uma medida datada ({label}), consultada em {date}.',
+  },
   eclipseLine: {
     en: '{publisher}, “{title}”, read on {date}.',
     fr: '{publisher}, « {title} », lu le {date}.',
@@ -380,6 +416,18 @@ export function activitySceneHref(
   return `/${bodyPagePath('earth', locale)}/?tour=${activity.tour}`;
 }
 
+/** Les valeurs que Galaxy calcule sur des positions, et celles qui viennent d'astronomy-engine. */
+const MOTION_KINDS: ReadonlySet<string> = new Set([
+  'retrograde',
+  'sunlightRange',
+  'planetSeason',
+]);
+const COMPUTED_KINDS: ReadonlySet<string> = new Set([
+  ...MOTION_KINDS,
+  'comet',
+  'ringEdge',
+]);
+
 const list = (items: readonly string[], ordered = false): string => {
   const tag = ordered ? 'ol' : 'ul';
   return `<${tag}>${items.map((item) => `<li>${item}</li>`).join('')}</${tag}>`;
@@ -389,8 +437,9 @@ function factLines(
   activity: ActivityRecord,
   config: CelestialConfig,
   locale: Locale
-): { lines: string[]; latest: string } {
+): { lines: string[]; latest: string; computed: boolean } {
   const seen = new Set<string>();
+  let computed = false;
   const lines: string[] = [];
   let latest = '';
   for (const value of Object.values(activity.values)) {
@@ -450,6 +499,37 @@ function factLines(
       );
       if (accessed > latest) latest = accessed;
     }
+    if (value.kind === 'ringEdge' && !seen.has(RING_SOURCE_URL)) {
+      seen.add(RING_SOURCE_URL);
+      lines.push(
+        `<a href="${escapeHtml(RING_SOURCE_URL)}" rel="noopener noreferrer">${escapeHtml(TEXT.ringLine[locale])}</a>`
+      );
+    }
+    if (value.kind === 'comet') {
+      const tail = (COMET_TAILS as Record<string, CometTailFacts>)[value.body];
+      const url = tail?.observed?.url;
+      if (!tail || !url)
+        throw new Error(
+          `activité ${activity.id} : ${value.body} sans longueur de queue relevée`
+        );
+      if (!seen.has(url)) {
+        seen.add(url);
+        lines.push(
+          `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(
+            fill(TEXT.cometLine[locale], {
+              label: tail.observed!.label,
+              date: longDay(COMET_READINGS_ACCESSED, locale),
+            })
+          )}</a>`
+        );
+      }
+      if (COMET_READINGS_ACCESSED > latest) latest = COMET_READINGS_ACCESSED;
+    }
+    if (COMPUTED_KINDS.has(value.kind)) computed = true;
+    if (MOTION_KINDS.has(value.kind) && !seen.has('motion')) {
+      seen.add('motion');
+      lines.push(escapeHtml(TEXT.motionLine[locale]));
+    }
     if (value.kind === 'solarEclipse' && !seen.has(ECLIPSE_TABLE_SOURCE.url)) {
       const { publisher, title, url, accessed } = ECLIPSE_TABLE_SOURCE;
       seen.add(url);
@@ -484,7 +564,8 @@ function factLines(
                 ? [
                     { body: value.body, fact: 'massKg' },
                     { body: value.body, fact: 'radiusKm' },
-                    ...(value.quantity === 'timesWeakerThanEarth'
+                    ...(value.quantity === 'timesWeakerThanEarth' ||
+                    value.quantity.startsWith('jump')
                       ? ([
                           { body: 'earth', fact: 'massKg' },
                           { body: 'earth', fact: 'radiusKm' },
@@ -501,12 +582,33 @@ function factLines(
                       ? [{ body: 'earth', fact: 'orbitPeriodDays' }]
                       : []
                     : value.kind === 'orbitRadius'
-                      ? [{ body: value.body, fact: 'massKg' }]
-                      : value.kind === 'missionEvent' &&
-                          value.body !== undefined &&
-                          value.quantity !== 'speedKmS'
-                        ? [{ body: value.body, fact: 'radiusKm' }]
-                        : [];
+                      ? [
+                          { body: value.body, fact: 'massKg' },
+                          ...(value.resonance
+                            ? ([
+                                {
+                                  body: value.resonance.moon,
+                                  fact: 'orbitPeriodDays',
+                                },
+                              ] as const)
+                            : []),
+                        ]
+                      : value.kind === 'synodic'
+                        ? [
+                            { body: value.inner, fact: 'orbitPeriodDays' },
+                            { body: value.outer, fact: 'orbitPeriodDays' },
+                          ]
+                        : value.kind === 'centralMass'
+                          ? [
+                              { body: value.moon, fact: 'distanceAU' },
+                              { body: value.moon, fact: 'orbitPeriodDays' },
+                              { body: 'earth', fact: 'massKg' },
+                            ]
+                          : value.kind === 'missionEvent' &&
+                              value.body !== undefined &&
+                              value.quantity !== 'speedKmS'
+                            ? [{ body: value.body, fact: 'radiusKm' }]
+                            : [];
     for (const { body: bodyId, fact } of read) {
       const key = `${bodyId}.${fact}`;
       if (seen.has(key)) continue;
@@ -540,7 +642,7 @@ function factLines(
       if (source.accessed > latest) latest = source.accessed;
     }
   }
-  return { lines, latest };
+  return { lines, latest, computed };
 }
 
 function activityPage(
@@ -554,7 +656,9 @@ function activityPage(
     catalogueFactReader(config),
     catalogueEditionReader,
     catalogueEventReader,
-    catalogueSpotReader
+    catalogueSpotReader,
+    catalogueCometReader,
+    catalogueRingEdgeReader
   );
   const text = (t: DocText | Record<Locale, string>): string =>
     escapeHtml(t[locale]);
@@ -629,7 +733,9 @@ function activityPage(
                   (v) => v.kind === 'solarEclipse'
                 )
               ? TEXT.eclipseNote[locale]
-              : TEXT.factsNote[locale]
+              : facts.computed
+                ? TEXT.skyNote[locale]
+                : TEXT.factsNote[locale]
     )}</p>` + list(facts.lines);
 
   const pupil =
@@ -639,7 +745,7 @@ function activityPage(
       .map(
         (part, index) =>
           `<h3>${index + 1}. ${text(part.title)}</h3>` +
-          list(part.steps.map(text), true) +
+          list(part.steps.map(slotted), true) +
           part.questions
             .map(
               (q) =>

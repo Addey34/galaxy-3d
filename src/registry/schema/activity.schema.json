@@ -222,7 +222,8 @@
               "fact": {
                 "type": "string",
                 "enum": [
-                  "axialTilt"
+                  "axialTilt",
+                  "orbitPeriodDays"
                 ]
               },
               "form": {
@@ -258,7 +259,8 @@
                 "enum": [
                   "orbitPeriodDays",
                   "radiusKm",
-                  "distanceAU"
+                  "distanceAU",
+                  "massKg"
                 ]
               },
               "outer": {
@@ -395,7 +397,9 @@
                 "enum": [
                   "timesWeakerThanEarth",
                   "escapeSpeedMs",
-                  "fallSeconds"
+                  "fallSeconds",
+                  "jumpCm",
+                  "jumpSeconds"
                 ]
               },
               "roundTo": {
@@ -526,6 +530,25 @@
                 "type": "number",
                 "exclusiveMinimum": 0
               },
+              "resonance": {
+                "type": "object",
+                "properties": {
+                  "moon": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  },
+                  "turns": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "moon",
+                  "turns"
+                ],
+                "additionalProperties": false
+              },
               "roundTo": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
@@ -540,7 +563,6 @@
             "required": [
               "kind",
               "body",
-              "periodHours",
               "decimals"
             ],
             "additionalProperties": false
@@ -757,6 +779,246 @@
               "from",
               "to",
               "quantity",
+              "decimals"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "synodic"
+              },
+              "inner": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "outer": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "quantity": {
+                "type": "string",
+                "enum": [
+                  "days",
+                  "dailyDelay"
+                ]
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "inner",
+              "outer",
+              "quantity",
+              "decimals"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "centralMass"
+              },
+              "planet": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "moon": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "planet",
+              "moon",
+              "decimals"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "retrograde"
+              },
+              "body": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "opposition": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "quantity": {
+                "type": "string",
+                "enum": [
+                  "start",
+                  "end",
+                  "days",
+                  "degrees"
+                ]
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "body",
+              "opposition",
+              "quantity",
+              "decimals"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "sunlightRange"
+              },
+              "body": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "body",
+              "decimals"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "planetSeason"
+              },
+              "body": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "season": {
+                "type": "string",
+                "enum": [
+                  "spring",
+                  "summer",
+                  "autumn",
+                  "winter"
+                ]
+              },
+              "after": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "body",
+              "season",
+              "after",
+              "decimals"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "comet"
+              },
+              "body": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "quantity": {
+                "type": "string",
+                "enum": [
+                  "sunMillionKm",
+                  "lengthMillionKm",
+                  "speedKmS",
+                  "windDays",
+                  "lagDeg"
+                ]
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "body",
+              "at",
+              "quantity",
+              "decimals"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "ringEdge"
+              },
+              "afterKm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "roundTo": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "afterKm",
               "decimals"
             ],
             "additionalProperties": false

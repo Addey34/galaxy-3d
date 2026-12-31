@@ -14,6 +14,7 @@
  * Les faits arrivent par un lecteur passé en argument, en degrés : ce module ne connaît pas le
  * catalogue, et un test peut lui en donner un faux pour le falsifier.
  */
+import { Body } from 'astronomy-engine';
 import { INTL_LOCALE, type Locale } from '@/i18n/locales';
 import type { ActivityRecord, ActivityValue } from '@/registry/schema/activity';
 import {
@@ -26,6 +27,13 @@ import {
 } from './activityMeasures';
 import { formatDateText } from './dateText';
 import { G_SI } from '@/config/factSources';
+import {
+  centralMassKg,
+  planetSeasons,
+  retrogradeLoop,
+  sunlightRange,
+  synodicDays,
+} from './activitySky';
 import { escapeSpeedMs } from './labGravityModel';
 import { KM_PER_AU } from './ScaleService';
 import type { MissionEventSelector } from './missionEvents';
@@ -65,6 +73,33 @@ export type SpotReader = (
   group: number,
   at: Date
 ) => { ms: number; fromCentreDeg: number } | undefined;
+
+/** Lit une comète à une date : distance au Soleil, longueur de queue, vitesse, retard de la queue de gaz, et la vitesse du vent employée. */
+export type CometReader = (
+  body: string,
+  at: Date
+) =>
+  | {
+      sunKm: number;
+      lengthKm: number;
+      speedKmS: number;
+      windKmS: number;
+      lagDeg: number;
+    }
+  | undefined;
+
+/** Lit le rayon (km) où un anneau de Saturne s'arrête après `afterKm`. */
+export type RingEdgeReader = (afterKm: number) => number | undefined;
+
+/** Les planètes dont une activité sait suivre la marche. */
+const PLANETS: Readonly<Record<string, Body>> = {
+  mercury: Body.Mercury,
+  venus: Body.Venus,
+  earth: Body.Earth,
+  mars: Body.Mars,
+  jupiter: Body.Jupiter,
+  saturn: Body.Saturn,
+};
 
 /** Une unité astronomique à la vitesse de la lumière, en secondes. */
 const LIGHT_SECONDS_PER_AU = KM_PER_AU / 299_792.458;
@@ -181,6 +216,12 @@ function missionQuantity(
 const roundedTo = (value: number, step: number | undefined): number =>
   step ? Math.round(value / step) * step : value;
 
+function planet(name: string, body: string): Body {
+  const found = PLANETS[body];
+  if (!found) throw new Error(`valeur « ${name} » : planète ${body} inconnue`);
+  return found;
+}
+
 /** Ce qu'une activité tire de la masse et du rayon d'un corps. */
 function gravityQuantity(
   value: Extract<ActivityValue, { kind: 'gravity' }>,
@@ -207,6 +248,24 @@ function gravityQuantity(
         value: roundedTo(escapeSpeedMs(massKg, radiusM), value.roundTo),
         decimals,
       };
+    // Un saut qui monte de 50 cm ici : la même poussée monte d'autant plus haut que la pesanteur est faible.
+    case 'jumpCm':
+    case 'jumpSeconds': {
+      const height =
+        (0.5 * (G_SI * need('earth', 'massKg'))) /
+        (need('earth', 'radiusKm') * 1000) ** 2 /
+        gravity;
+      return {
+        kind: 'count',
+        value: roundedTo(
+          value.quantity === 'jumpCm'
+            ? height * 100
+            : 2 * Math.sqrt((2 * height) / gravity),
+          value.roundTo
+        ),
+        decimals,
+      };
+    }
     case 'fallSeconds':
       return {
         kind: 'count',
@@ -278,7 +337,9 @@ export function evaluateActivityValues(
   readFact: FactReader,
   readEdition: EditionReader,
   readEvent: EventReader = () => undefined,
-  readSpot: SpotReader = () => undefined
+  readSpot: SpotReader = () => undefined,
+  readComet: CometReader = () => undefined,
+  readRingEdge: RingEdgeReader = () => undefined
 ): Record<string, EvaluatedValue> {
   const out: Record<string, EvaluatedValue> = {};
   const span = years(record);
@@ -303,7 +364,7 @@ export function evaluateActivityValues(
             `valeur « ${name} » : ${value.body}.${value.fact} n'est pas publié`
           );
         out[name] = {
-          kind: 'degrees',
+          kind: value.fact === 'axialTilt' ? 'degrees' : 'ratio',
           value: value.form === 'complement90' ? 90 - fact : fact,
           decimals: value.decimals,
         };
@@ -338,7 +399,11 @@ export function evaluateActivityValues(
         break;
       case 'orbitRadius': {
         const gm = G_SI * needFor(name)(value.body, 'massKg');
-        const seconds = value.periodHours * 3600;
+        const hours = value.resonance
+          ? (needFor(name)(value.resonance.moon, 'orbitPeriodDays') * 24) /
+            value.resonance.turns
+          : value.periodHours!;
+        const seconds = hours * 3600;
         out[name] = {
           kind: 'count',
           value: roundedTo(
@@ -427,6 +492,104 @@ export function evaluateActivityValues(
             starTurnDays: 1 / (1 / turn + 1 / year),
           }[quantity],
           decimals,
+        };
+        break;
+      }
+      case 'synodic': {
+        const need = needFor(name);
+        const days = synodicDays(
+          need(value.inner, 'orbitPeriodDays'),
+          need(value.outer, 'orbitPeriodDays')
+        );
+        out[name] =
+          value.quantity === 'days'
+            ? { kind: 'count', value: days, decimals: value.decimals }
+            : { kind: 'hours', value: 24 / days };
+        break;
+      }
+      case 'centralMass': {
+        const need = needFor(name);
+        out[name] = {
+          kind: 'count',
+          value:
+            centralMassKg(
+              need(value.moon, 'distanceAU'),
+              need(value.moon, 'orbitPeriodDays')
+            ) / need('earth', 'massKg'),
+          decimals: value.decimals,
+        };
+        break;
+      }
+      case 'retrograde': {
+        const loop = retrogradeLoop(
+          planet(name, value.body),
+          new Date(value.opposition)
+        );
+        out[name] =
+          value.quantity === 'start' || value.quantity === 'end'
+            ? { kind: 'date', date: loop[value.quantity] }
+            : value.quantity === 'days'
+              ? { kind: 'count', value: loop.days, decimals: value.decimals }
+              : {
+                  kind: 'degrees',
+                  value: loop.degrees,
+                  decimals: value.decimals,
+                };
+        break;
+      }
+      case 'sunlightRange':
+        out[name] = {
+          kind: 'ratio',
+          value: sunlightRange(
+            planet(name, value.body),
+            needFor(name)(value.body, 'orbitPeriodDays')
+          ),
+          decimals: value.decimals,
+        };
+        break;
+      case 'planetSeason':
+        out[name] = {
+          kind: 'count',
+          value: planetSeasons(
+            planet(name, value.body),
+            new Date(value.after),
+            needFor(name)(value.body, 'orbitPeriodDays')
+          )[value.season].days,
+          decimals: value.decimals,
+        };
+        break;
+      case 'comet': {
+        const seen = readComet(value.body, new Date(value.at));
+        if (!seen)
+          throw new Error(
+            `valeur « ${name} » : pas de position de ${value.body} à cette date`
+          );
+        const { decimals } = value;
+        out[name] =
+          value.quantity === 'lagDeg'
+            ? { kind: 'degrees', value: seen.lagDeg, decimals }
+            : {
+                kind: 'count',
+                value: {
+                  sunMillionKm: seen.sunKm / 1e6,
+                  lengthMillionKm: seen.lengthKm / 1e6,
+                  speedKmS: seen.speedKmS,
+                  windDays: seen.lengthKm / seen.windKmS / 86_400,
+                }[value.quantity],
+                decimals,
+              };
+        break;
+      }
+      case 'ringEdge': {
+        const edge = readRingEdge(value.afterKm);
+        if (edge === undefined)
+          throw new Error(
+            `valeur « ${name} » : aucun bord d'anneau après ${value.afterKm} km`
+          );
+        out[name] = {
+          kind: 'count',
+          value: roundedTo(edge, value.roundTo),
+          decimals: value.decimals,
         };
         break;
       }

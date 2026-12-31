@@ -1,0 +1,214 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "ring-gap",
+  "title": {
+    "en": "Who holds the edge of the rings?",
+    "fr": "Qui tient le bord des anneaux ?",
+    "es": "¿Quién sujeta el borde de los anillos?",
+    "pt-BR": "Quem segura a borda dos anéis?"
+  },
+  "summary": {
+    "en": "A small moon far outside the rings leaves its mark in them. Pupils use Kepler’s law to find where, then check it on a measurement by Voyager 2.",
+    "fr": "Une petite lune, loin des anneaux, y laisse sa marque. Les élèves trouvent où avec la loi de Kepler, puis vérifient sur une mesure de Voyager 2.",
+    "es": "Una pequeña luna, lejos de los anillos, deja en ellos su huella. Los alumnos hallan dónde con la ley de Kepler y lo comprueban con una medida de Voyager 2.",
+    "pt-BR": "Uma pequena lua, longe dos anéis, deixa neles a sua marca. Os alunos descobrem onde com a lei de Kepler e conferem em uma medida da Voyager 2."
+  },
+  "tour": "saturn-ring-moons",
+  "ages": {
+    "from": 15,
+    "to": 18
+  },
+  "durationMinutes": 60,
+  "difficulty": "hard",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Go from a period to a distance with Kepler’s third law.",
+      "fr": "Passer d’une durée à une distance avec la troisième loi de Kepler.",
+      "es": "Pasar de un período a una distancia con la tercera ley de Kepler.",
+      "pt-BR": "Passar de um período a uma distância com a terceira lei de Kepler."
+    },
+    {
+      "en": "Compare a prediction with a measurement and discuss the gap.",
+      "fr": "Comparer une prévision et une mesure, et discuter l’écart.",
+      "es": "Comparar una predicción con una medida y discutir la diferencia.",
+      "pt-BR": "Comparar uma previsão com uma medida e discutir a diferença."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "mimas": {
+      "kind": "orbitRadius",
+      "body": "saturn",
+      "resonance": {
+        "moon": "mimas",
+        "turns": 1
+      },
+      "roundTo": 100,
+      "decimals": 0
+    },
+    "twice": {
+      "kind": "orbitRadius",
+      "body": "saturn",
+      "resonance": {
+        "moon": "mimas",
+        "turns": 2
+      },
+      "roundTo": 100,
+      "decimals": 0
+    },
+    "edge": {
+      "kind": "ringEdge",
+      "afterKm": 117000,
+      "roundTo": 100,
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Two turns for one",
+        "fr": "Deux tours pour un",
+        "es": "Dos vueltas por una",
+        "pt-BR": "Duas voltas por uma"
+      },
+      "teacher": {
+        "en": "The rings are made of countless blocks of ice, each on its own orbit. Kepler’s law: the cube of the distance is proportional to the square of the period. A block that goes round twice while Mimas goes round once has half its period, so its distance is that of Mimas divided by the cube root of 4, about 1.587.",
+        "fr": "Les anneaux sont faits d’innombrables blocs de glace, chacun sur son orbite. Loi de Kepler : le cube de la distance est proportionnel au carré de la durée du tour. Un bloc qui fait deux tours pendant que Mimas en fait un met deux fois moins de temps ; sa distance est donc celle de Mimas divisée par la racine cubique de 4, environ 1,587.",
+        "es": "Los anillos están hechos de innumerables bloques de hielo, cada uno en su órbita. Ley de Kepler: el cubo de la distancia es proporcional al cuadrado del período. Un bloque que da dos vueltas mientras Mimas da una tarda la mitad; su distancia es, pues, la de Mimas dividida entre la raíz cúbica de 4, unos 1,587.",
+        "pt-BR": "Os anéis são feitos de incontáveis blocos de gelo, cada um na sua órbita. Lei de Kepler: o cubo da distância é proporcional ao quadrado do período. Um bloco que dá duas voltas enquanto Mimas dá uma leva metade do tempo; a sua distância é, portanto, a de Mimas dividida pela raiz cúbica de 4, cerca de 1,587."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Divide the distance of Mimas by 1.587.",
+          "fr": "Divisez la distance de Mimas par 1,587.",
+          "es": "Divide la distancia de Mimas entre 1,587.",
+          "pt-BR": "Divida a distância de Mimas por 1,587."
+        }
+      ],
+      "questions": [
+        {
+          "id": "where",
+          "prompt": {
+            "en": "Mimas turns about {mimas} km from the centre of Saturn. At what distance does a block of ice go round twice as fast?",
+            "fr": "Mimas tourne à environ {mimas} km du centre de Saturne. À quelle distance un bloc de glace fait-il deux tours pendant ce temps ?",
+            "es": "Mimas gira a unos {mimas} km del centro de Saturno. ¿A qué distancia da un bloque de hielo dos vueltas en ese tiempo?",
+            "pt-BR": "Mimas gira a cerca de {mimas} km do centro de Saturno. A que distância um bloco de gelo dá duas voltas nesse tempo?"
+          },
+          "answer": {
+            "en": "At about {twice} km: {mimas} divided by 1.587.",
+            "fr": "À environ {twice} km : {mimas} divisé par 1,587.",
+            "es": "A unos {twice} km: {mimas} dividido entre 1,587.",
+            "pt-BR": "A cerca de {twice} km: {mimas} dividido por 1,587."
+          },
+          "evidence": [
+            "mimas",
+            "twice"
+          ]
+        },
+        {
+          "id": "push",
+          "prompt": {
+            "en": "What happens to a block at that distance, every second turn?",
+            "fr": "Qu’arrive-t-il à un bloc situé là, tous les deux tours ?",
+            "es": "¿Qué le ocurre a un bloque situado ahí, cada dos vueltas?",
+            "pt-BR": "O que acontece com um bloco nesse lugar, a cada duas voltas?"
+          },
+          "answer": {
+            "en": "It passes Mimas at the same point of its path, and gets a small pull in the same direction each time. Like a swing pushed in rhythm, these small pulls add up. Anywhere else they fall at random and cancel out. At about {twice} km, no block can stay on a calm orbit.",
+            "fr": "Il croise Mimas au même point de son chemin, et reçoit chaque fois une petite traction dans le même sens. Comme une balançoire poussée en rythme, ces petites tractions s’ajoutent. Ailleurs, elles tombent au hasard et s’annulent. À environ {twice} km, aucun bloc ne garde une orbite tranquille.",
+            "es": "Pasa junto a Mimas en el mismo punto de su camino y recibe cada vez un pequeño tirón en el mismo sentido. Como un columpio empujado a compás, esos pequeños tirones se suman. En otros lugares caen al azar y se anulan. A unos {twice} km, ningún bloque puede mantener una órbita tranquila.",
+            "pt-BR": "Ele passa por Mimas no mesmo ponto do seu caminho e recebe a cada vez um pequeno puxão no mesmo sentido. Como um balanço empurrado no ritmo, esses pequenos puxões se somam. Em outros lugares eles caem ao acaso e se anulam. A cerca de {twice} km, nenhum bloco consegue manter uma órbita tranquila."
+          },
+          "evidence": [
+            "twice"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What Voyager 2 saw",
+        "fr": "Ce que Voyager 2 a vu",
+        "es": "Lo que vio Voyager 2",
+        "pt-BR": "O que a Voyager 2 viu"
+      },
+      "teacher": {
+        "en": "In August 1981 Voyager 2 watched a star pass behind the rings. Where there is ice the star fades; where there is none it shines. The scene draws its rings from this very record. The broad bright B ring stops at the place given below, and the dark Cassini Division begins.",
+        "fr": "En août 1981, Voyager 2 a regardé une étoile passer derrière les anneaux. Là où il y a de la glace, l’étoile faiblit ; là où il n’y en a pas, elle brille. La scène dessine ses anneaux d’après ce relevé même. Le large anneau brillant, l’anneau B, s’arrête à l’endroit donné ci-dessous, et la sombre division de Cassini commence.",
+        "es": "En agosto de 1981, Voyager 2 observó cómo una estrella pasaba por detrás de los anillos. Donde hay hielo, la estrella se debilita; donde no lo hay, brilla. La escena dibuja sus anillos a partir de ese mismo registro. El anillo B, ancho y brillante, se detiene en el lugar indicado abajo, y empieza la oscura división de Cassini.",
+        "pt-BR": "Em agosto de 1981, a Voyager 2 observou uma estrela passar atrás dos anéis. Onde há gelo, a estrela enfraquece; onde não há, ela brilha. A cena desenha os seus anéis a partir desse mesmo registro. O anel B, largo e brilhante, para no lugar indicado abaixo, e começa a escura divisão de Cassini."
+      },
+      "steps": [
+        {
+          "en": "Find the dark band between the two brightest rings of Saturn in the scene.",
+          "fr": "Repérez dans la scène la bande sombre entre les deux anneaux les plus brillants de Saturne.",
+          "es": "Localiza en la escena la banda oscura entre los dos anillos más brillantes de Saturno.",
+          "pt-BR": "Localize na cena a faixa escura entre os dois anéis mais brilhantes de Saturno."
+        }
+      ],
+      "questions": [
+        {
+          "id": "check",
+          "prompt": {
+            "en": "The B ring stops at {edge} km. Is your prediction right?",
+            "fr": "L’anneau B s’arrête à {edge} km. Votre prévision est-elle bonne ?",
+            "es": "El anillo B se detiene a {edge} km. ¿Es correcta tu predicción?",
+            "pt-BR": "O anel B para a {edge} km. A sua previsão está certa?"
+          },
+          "answer": {
+            "en": "Yes: {twice} km predicted, {edge} km measured, a gap of less than 1%. Most of it comes from Saturn itself: it is flattened by its fast spin, while this simple law treats it as a perfect ball.",
+            "fr": "Oui : {twice} km prévus, {edge} km mesurés, moins de 1 % d’écart. Il vient surtout de Saturne elle-même : sa rotation rapide l’aplatit, alors que cette loi simple la traite comme une boule parfaite.",
+            "es": "Sí: {twice} km previstos, {edge} km medidos, menos de un 1 % de diferencia. Viene sobre todo del propio Saturno: su rápida rotación lo achata, mientras que esta ley sencilla lo trata como una bola perfecta.",
+            "pt-BR": "Sim: {twice} km previstos, {edge} km medidos, menos de 1% de diferença. Ela vem sobretudo do próprio Saturno: a sua rotação rápida o achata, enquanto esta lei simples o trata como uma bola perfeita."
+          },
+          "evidence": [
+            "twice",
+            "edge"
+          ]
+        },
+        {
+          "id": "open",
+          "prompt": {
+            "en": "Does this explain the whole gap behind the edge?",
+            "fr": "Cela explique-t-il tout le vide derrière ce bord ?",
+            "es": "¿Explica esto todo el hueco que hay detrás del borde?",
+            "pt-BR": "Isso explica todo o vazio atrás dessa borda?"
+          },
+          "answer": {
+            "en": "Not by itself. Mimas holds the edge at {edge} km. How the division, thousands of kilometres wide, was emptied is still being studied. In science, one good explanation often opens the next question.",
+            "fr": "Pas à elle seule. Mimas tient le bord, à {edge} km. Comment la division, large de milliers de kilomètres, s’est vidée est encore étudié. En science, une bonne explication ouvre souvent la question suivante.",
+            "es": "No por sí sola. Mimas sujeta el borde, a {edge} km. Cómo se vació la división, de miles de kilómetros de ancho, todavía se estudia. En ciencia, una buena explicación abre a menudo la pregunta siguiente.",
+            "pt-BR": "Não sozinha. Mimas segura a borda, a {edge} km. Como a divisão, com milhares de quilômetros de largura, se esvaziou ainda é estudado. Na ciência, uma boa explicação muitas vezes abre a próxima pergunta."
+          },
+          "evidence": [
+            "edge"
+          ],
+          "level": "advanced"
+        }
+      ]
+    }
+  ]
+}
