@@ -152,6 +152,47 @@ export function projectedEquirectangularGrid(tags, source) {
   };
 }
 
+/**
+ * La grille d'un relief LOCAL (Europe, lot 20) : GeoTIFF flottant, équirectangulaire en mètres sur une sphère, une petite fenêtre du globe.
+ * Les pixels se lisent par `sharp` (comprimés) ; seule la place est rendue ici, bords extérieurs.
+ */
+export function localEquirectangularGrid(tags, source) {
+  const refuse = (why) => {
+    throw new Error(`${source} : ${why}`);
+  };
+  if (
+    (tags.get(TAG.samplesPerPixel) ?? [1])[0] !== 1 ||
+    (tags.get(TAG.bitsPerSample) ?? [])[0] !== 32 ||
+    (tags.get(TAG.sampleFormat) ?? [])[0] !== 3
+  )
+    refuse('attendu un seul canal flottant de 32 bits');
+  if (geoKey(tags, KEY.coordTrans) !== CT_EQUIRECTANGULAR)
+    refuse("projection autre qu'équirectangulaire");
+  if (geoKey(tags, KEY.rasterType) !== RASTER_PIXEL_IS_AREA)
+    refuse('registre autre que « cellule » (PixelIsArea)');
+  const radiusM = geoKey(tags, KEY.semiMajor);
+  if (!(radiusM > 0) || radiusM !== geoKey(tags, KEY.semiMinor))
+    refuse('attendu une sphère');
+  if (
+    (geoKey(tags, KEY.stdParallel1) ?? 0) !== 0 ||
+    (geoKey(tags, KEY.centerLat) ?? 0) !== 0
+  )
+    refuse('parallèle standard ou latitude centrale non nuls');
+  const [sx, sy] = tags.get(TAG.pixelScale) ?? [];
+  const [i, j, , x, y] = tags.get(TAG.tiepoint) ?? [];
+  if (!(sx > 0) || Math.abs(sx - sy) > 1e-9 || i !== 0 || j !== 0)
+    refuse("point d'attache ou pas inattendus");
+  const metresPerDegree = (radiusM * Math.PI) / 180;
+  return {
+    width: tags.get(TAG.width)[0],
+    height: tags.get(TAG.height)[0],
+    radiusKm: radiusM / 1000,
+    pixelsPerDegree: metresPerDegree / sx,
+    westDeg: (geoKey(tags, KEY.centerLong) ?? 0) + x / metresPerDegree,
+    northDeg: y / metresPerDegree,
+  };
+}
+
 /** Les entiers d'un GeoTIFF projeté, bande par bande (aucune bande n'est supposée contiguë). */
 export function readInt16Strips(bytes, grid, source) {
   const out = new Int16Array(grid.width * grid.height);

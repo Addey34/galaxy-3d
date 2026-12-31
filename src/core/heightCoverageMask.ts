@@ -27,6 +27,8 @@ export interface HeightCoverageMask {
   northDeg: number;
   /** Un état (0, 1, 2) par cellule, rangées du nord au sud, de l'ouest à l'est. */
   cells: Uint8Array;
+  /** Masques plus fins de petites aires (Europe, lot 20), lus AVANT le globe là où ils portent. */
+  locals?: readonly HeightCoverageMask[];
 }
 
 interface RawMask {
@@ -36,13 +38,17 @@ interface RawMask {
   westDeg?: unknown;
   northDeg?: unknown;
   data?: unknown;
+  locals?: unknown;
 }
 
 /**
  * Décode le masque du manifeste, ou lève : un masque à moitié lu dirait au visiteur qu'un sol est
  * mesuré quand il ne l'est pas, ce qui est pire qu'un relief absent.
  */
-export function decodeCoverageMask(raw: unknown): HeightCoverageMask {
+export function decodeCoverageMask(
+  raw: unknown,
+  local = false
+): HeightCoverageMask {
   const mask = (raw ?? {}) as RawMask;
   const positive = (value: unknown, name: string): number => {
     if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0)
@@ -55,8 +61,9 @@ export function decodeCoverageMask(raw: unknown): HeightCoverageMask {
   if (
     !Number.isInteger(columns) ||
     !Number.isInteger(rows) ||
-    Math.abs(columns * cellDeg - 360) > 1e-9 ||
-    Math.abs(rows * cellDeg - 180) > 1e-9
+    (!local &&
+      (Math.abs(columns * cellDeg - 360) > 1e-9 ||
+        Math.abs(rows * cellDeg - 180) > 1e-9))
   )
     throw new Error(
       'masque de couverture : les cellules ne couvrent pas le globe'
@@ -74,6 +81,11 @@ export function decodeCoverageMask(raw: unknown): HeightCoverageMask {
     if (state > 2) throw new Error('masque de couverture : état inconnu');
     cells[k] = state;
   }
+  if (
+    local &&
+    (typeof mask.westDeg !== 'number' || typeof mask.northDeg !== 'number')
+  )
+    throw new Error('masque de couverture : masque local sans coin');
   return {
     cellDeg,
     columns,
@@ -81,6 +93,9 @@ export function decodeCoverageMask(raw: unknown): HeightCoverageMask {
     westDeg: typeof mask.westDeg === 'number' ? mask.westDeg : -180,
     northDeg: typeof mask.northDeg === 'number' ? mask.northDeg : 90,
     cells,
+    ...(!local && Array.isArray(mask.locals)
+      ? { locals: mask.locals.map((entry) => decodeCoverageMask(entry, true)) }
+      : {}),
   };
 }
 
@@ -90,6 +105,15 @@ export function coverageAt(
   latitudeDeg: number,
   longitudeDeg: number
 ): CoverageState {
+  for (const area of mask.locals ?? []) {
+    const east =
+      ((((longitudeDeg - area.westDeg) % 360) + 360) % 360) / area.cellDeg;
+    const south = (area.northDeg - latitudeDeg) / area.cellDeg;
+    if (south >= 0 && south < area.rows && east < area.columns)
+      return STATES[
+        area.cells[Math.floor(south) * area.columns + Math.floor(east)]!
+      ]!;
+  }
   const wrapped =
     ((((longitudeDeg - mask.westDeg) % 360) + 360) % 360) + mask.westDeg;
   const column = Math.min(

@@ -260,6 +260,7 @@ export function describeMeasure(
             .join(' × '),
         }),
   ];
+  if (ref.relative) reference.push(t('measure.ref.relative'));
   if (ref.geoidUndulationM)
     reference.push(
       t('measure.ref.geoid', {

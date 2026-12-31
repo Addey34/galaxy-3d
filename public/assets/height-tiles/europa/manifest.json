@@ -1,0 +1,465 @@
+{
+  "$comment": "Écrit par pnpm surface:tiles. Ne pas éditer à la main : les tuiles portent le même quantum et le même offset dans leur propre en-tête.",
+  "id": "europa-galileo-local-dtms",
+  "body": "europa",
+  "directory": "assets/height-tiles/europa/d5713280ac58",
+  "format": {
+    "magic": "GXHT",
+    "version": 1,
+    "samples": 257
+  },
+  "quantumMetres": 1,
+  "offsetMetres": 0,
+  "datumRadiusKm": 1560.8,
+  "coordinateSystem": "Équirectangulaire, sphère de 1560.8 km, longitudes Est",
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "referenceLevel": 0,
+    "tileSizePx": 256
+  },
+  "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+  "baseLevel": 3,
+  "coverage": [
+    {
+      "level": 3,
+      "global": true,
+      "sourcePixelsPerDegree": 4,
+      "sourceProductId": "ellipsoïde de référence, aucune mesure",
+      "measurement": {
+        "measuredFraction": 0.000795,
+        "edgeFraction": 0.00089,
+        "noneFraction": 0.998315,
+        "transitionKm": 20,
+        "rule": "mesuré : la valeur du relief local, moins la médiane de l'aire ; transition : surface lisse tendue depuis le bord mesuré, ramenée à la surface de référence ; ailleurs : la surface de référence (aucun relief)",
+        "mask": {
+          "cellDeg": 5,
+          "westDeg": -180,
+          "northDeg": 90,
+          "columns": 72,
+          "rows": 36,
+          "encoding": "base64, 2 bits par cellule (0 mesuré, 1 bord, 2 sans mesure), lignes du nord au sud, ouest à est",
+          "data": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+          "locals": [
+            {
+              "cellDeg": 0.0367276859950215,
+              "westDeg": 177.20894153054275,
+              "northDeg": 3.391163487960174,
+              "columns": 56,
+              "rows": 52,
+              "data": "qqqqqqqqqqpWqqqqqqqqqqqqqqqqWlWlqqqqqqqqqqqqqqpVVVWqqqqqqqqqqqqqWlVVVamqqqqqqqqqqqpWVVVVpaqqqqqqqqqqalVVVVWVqqqqqqqqqqpWVVVVVZWqqqqqqqqqqlVVVVVVVaqqqqqqqqpaVVVVVVVVqqqqqqqqqlVVVVVBVVWpqqqqqqpqVVVVVUBVVamqqqqqqlZVVVUFAFVVpaqqqqpqVVVVVQAAVFWVqqqqqlpVVVUFAABUVVWqqqqqVVVVVQEAAFBVVaqqqlpVVVUVAAAAUFVVqaqqVlVVVQEAAABAVVWpqmpVVVVVAAAAAABVVaWqWlVVVQUAAAAAAFVVpapaVVVVAAAAAAAAVFWVqlpVVRUAAAAAAABQVVWqVlVVAQAAAAAAAFBVVapWVRUAAAAAAAAAQFVVqVVVBQAAAAAAAABAVVWpVlUFAAAAAAAAAABVVaVWVQUAAAAAAAAAAFRVpVZVFQAAAAAAAAAAVFWVWlVVAAAAAAAAAABQVZVaVVUAAAAAAAAAAFBVlWpVVQEAAAAAAAAAVVWValVVAQAAAAAAAFBVVZWqVVUFAAAAAAAAVFVVpapWVRUAAAAAAEBVVVWlqlZVFQAAAAAAVFVVVamqWlVVAAAAAABVVVVVqapaVVUBAAAAUFVVVZWqqmpVVQEAAABVVVVVqaqqqlVVBQAAQFVVVVWqqqqqVVUVAABUVVVVpaqqqqpWVRUAQFVVVVWqqqqqqlZVVQBQVVVVlaqqqqqqWlVVAFVVVVWpqqqqqqpqVVVRVVVVlaqqqqqqqmpVVVVVVVWpqqqqqqqqqlVVVVVVVaqqqqqqqqqqVlVVVVWlqqqqqqqqqqpWVVVVVamqqqqqqqqqqlpVVVWVqqqqqqqqqqqqalVVVamqqqqqqqqqqqpqVVWVqqqqqqqqqqqqqqpWVamqqqqqqqqqqqqqqqqVqqqqqqqqqqo="
+            },
+            {
+              "cellDeg": 0.11963120398494577,
+              "westDeg": 84.84407586210381,
+              "northDeg": -23.191317155093994,
+              "columns": 69,
+              "rows": 35,
+              "data": "qlpVVVVVVVVVVVVVlaqqqqqqVVVVVVVVVVVVVVVVlaqqqqpVVVVVVVVVVVVVVVVVpaqqqlZVVVVVVVVVVVVVVVWVqqqqVlVVVVVVVVVVVVVVVVWpqqpaVVVVVVVVVVVVVVVVVaWqqlpVVVVVVVVVVVVVVVVVVaqqqlUVAAAAAAAAAAAAAFRVqaqqVlUBAAAAAAAAAAAAQFWVqqpaVQUAAAAAAAAAAAAAVVWqqqpVFQAAAAAAAAAAAABQVaWqqlZVAQAAAAAAAAAAAEBVlaqqWlUFAAAAAAAAAAAAAFRVqaqqVVUAAAAAAAAAAAAAUFWlqqpWVQEAAAAAAAAAAAAAVVWqqmpVBQAAAAAAAAAAAABUVamqqlVVAAAAAAAAAAAAAEBVlaqqVlUBAAAAAAAAAAAAAFVVqqpqVRUAAAAAAAAAAAAAUFWlqqpVVQAAAAAAAAAAAABAVZWqqlpVAQAAAAAAAAAAAABUVamqalUVAAAAAAAAAAAAAFBVpaqqVVUAAAAAAAAAAAAAAFVVqqpaVQUAAAAAAAAAAAAAVFWpqmpVFQAAAAAAAAAAAABAVZWqqlZVAQAAAAAAAAAAAABVVaqqWlUFAAAAAAAAAAAAAFBVpaqqVVUAAAAAAAAAAAAAQFWVqqpWVVVVVVVVVVVVVVVVVVWqqmpVVVVVVVVVVVVVVVVVVamqqlVVVVVVVVVVVVVVVVVVqaqqWlVVVVVVVVVVVVVVVVWlqqpqVVVVVVVVVVVVVVVVVaWqqqpWVVVVVVVVVVVVVVVVpaqqqqpWVVVVVVVVVVVVVVWqKg=="
+            },
+            {
+              "cellDeg": 0.09015904915670833,
+              "westDeg": 133.5391549124062,
+              "northDeg": -41.33874117445768,
+              "columns": 184,
+              "rows": 50,
+              "data": "qqqqqqqqqqqqqqqqqqqqqqqqqlqlqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlpVVaWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqmpVVVVVqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpVVVVVVamqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpVVVVVVVWpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpVVVVVVVVVpaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpVVVVVVVVVVZWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpWVVVVVVVVVVVVqqqqqqqqqqqqqqqqqqqqqqqlqqqqqqqqqqqqqqqqqqqqqqpWVVVVVVVVVVVVVamqqlaVqqqqqqpWqqqqqqpVVaWqqqqqqqqqqqqqqqqqqqpaVVVVVVVVVRVVVVWlqlZVVZWqqqpWVVWqqqpWVVVVqaqqqqqqqqqqqqqqqqpaVVVVVVVVVRUAVFVVlVpVVVVVqqpWVVVVpapaVVVVVaWqqqqqqqqqqqqqqqpaVVVVVVVVVVUAAFBVVVVVVVVVValqVVVVVZWqVVVVVVWVqqqqqqqqqqqqqqpqVVVVVVVVVVUBAABAVVVVVVVVVVWlVVVVVVVVVlVVVVVVVaqqqqqqqqqqqqpqVVVVVVVVVVUFAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVWpqqqqqqqqqqqqVVVVVVVVVVUBAAAAAABUVVVVVVVVVVVVVVVVVVVVVVVVVVVVpaqqqqqqqqqqVVVVVVVVVVUBAAAAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVZWqqqqqqqqqVVVVVVVVVVUFAAAAAAAAAFBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVqqqqqqqqVVVVVVVVVVUVAAAAAAAAAAAAVVVVVQVUVVVVVVVBVVVVVVUFUFVVVamqqqpqVVVVVVVVVVUVAAAAAAAAAAAAAFVVVVUAUFVVVVUVQFVVVVVVAEBVVVWlqqpqVVVVVVVVVVUVAAAAAAAAAAAAAABUVVEBAEBVVVVVAABVVVVVAQAAVVVVlaqqVlVVVVVVVVVVAAAAAAAAAAAAAAAAUBUAAAAAVVVVBQAAVFVVFQAAAFRVVZWqqlVVVVVVVVVVAAAAAAAAAAAAAAAAAAAAAAAAAFRVBQAAAEBVVQAAAABQVVVVqmpVVVVVVVVVAQAAAAAAAAAAAAAAAAAAAAAAAABUVQAAAABAVQUAAAAAQFVVValqVVVVVVVVAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAEAAAAAABUAAAAAAABVVVWlWlVVVVVVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFVVpVZVVVVVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBVVZVWVVVVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAVVVVVVVVAQAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFVVlVZVVQUAAAAAAAAAAAAAAAAARFUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAQFVVVaVaVVUFAAAAAAAAAAAAAAAAVFVVBQAAAAAAAAAAAAAAAAAAAAAFAAAAAFVVVVWlalVVFQAAAAAAAAAAAAAAUFVVVRUAAAAAAAAAAAAVAAAAAABQFQAAAFBVVVVVqWpVVVUAAAAAAAAAAAAAQFVVVVUVAAAAAAAAAABUVQAAAAAAVVUAAABVVVVVVaqqVVVVAAAAAAAAAAAAQFVVVVVVVQAAAAAAAABQVVUBAAAAVFVVAQBUVVVVVVWqqlVVVQEAAAAAAAAAAFVVVVVVVVUBAAAAAABAVVVVAQAAUFVVVQVAVVVVVVWVqqpWVVUFAAAAAAAAAFBVVVVVVVVVBQAAAAAAVVVVVQUAQFVVVVUVVVVVVVVVqaqqWlVVFQAAAAAAAEBVVVVVVVVVVRUAAAAAUFVVVVUVAFRVVVVVVVVVVVVVlaqqqmpVVVUAAAAAAFBVVVVVVVVVVVVVAABAQVVVVVVVVVBVVVVVVVVVVVVVVaqqqqpqVVVVAAAAAEBVVVVVVVVVVVVVVRUAVVVVVVVVVVVVVVVVVVVVVVVVVaWqqqqqqlVVVQEAAEBVVVVVVVVVlapVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVWqqqqqqqpWVVUFAEBVVVVVVVVVVaqqVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVWpqqqqqqqqWlVVVUVVVVVVVVVVVaqqqlZVVVVVVVVVVVVVVVVVVVVVVVVVVVWVqqqqqqqqqlpVVVVVVVVVVVVVVaWqqqpaVVVVVVVVVVVVaVVVVVVVVWpVVVVVqqqqqqqqqqpqVVVVVVVVVVVVVZWqqqqqalVVVVVVVVVVpapVVVVVVamqVlVVqaqqqqqqqqqqqlVVVVVVVVVVVVWqqqqqqqpVVVVVVVVVlaqqVVVVVaWqqqpaqaqqqqqqqqqqqqpWVVVVVVVVVVWqqqqqqqqqalVVVVVVVaqqqlpVVVWqqqqqqqqqqqqqqqqqqqqqVlVVVVVVVVWqqqqqqqqqqqpaVVVVlaqqqqqqWpWqqqqqqqqqqqqqqqqqqqqqqlpVVVVVVVWqqqqqqqqqqqqqqlpVqaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqVVVVVVWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqmpVVVWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqalWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo="
+            },
+            {
+              "cellDeg": 0.03342757011037363,
+              "westDeg": 131.58503591098264,
+              "northDeg": 37.33023556121371,
+              "columns": 154,
+              "rows": 110,
+              "data": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqWqmqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpVVZWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqalVVVVWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpaVVVVVVWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlpVVVVVVZWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqWlVVVVVVVamqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqVVVVVVVVVaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqmpVVVVVVVVVlaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqalVVVVVVVVVVpaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqVVVVVVVVVVVVqaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqmpVVVVVVVVVVVVVqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqalVVVVVVVVVVVVWVqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqVVVVVVVVBVVVVVWlqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqmpVVVVVVVUFQFVVVVWpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqalVVVVVVVQUAUFVVVVWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqVVVVVVVVBQAAVFVVVZWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqmpVVVVVVVUFAAAAVVVVVamqqqqqqqqqqqqqqqqqqqqqqqqqqqqqalVVVVVVVRUAAABAVVVVVaqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqVVVVVVVVFQAAAABQVVVVlaqqqqqqqqqqqqqqqqqqqqqqqqqqqmpVVVVVVVUVAAAAAABVVVVVpaqqqqqqqqqqqqqqqqqqqqqqqqqqalVVVVVVVRUAAAAAAEBVVVVVqaqqqqqqqqqqqqqqqqqqqqqqqqpqVVVVVVVVFQAAAAAAAFBVVVVVqqqqqqqqqqqqqqqqqqqqqqqqqmpVVVVVVVUVAAAAAAAAAFRVVVWVqqqqqqqqqqqqqqqqqqqqqqqqalVVVVVVVRUAAAAAAAAAAFVVVVWlqqqqqqqqqqqqqqqqqqqqqqpqVVVVVVVVFQAAAAAAAAAAQFVVVVWqqqqqqqqqqqqqqqqqqqqqqmpVVVVVVVUVAAAAAAAAAAAAUFVVVZWqqqqqqqqqqqqqqqqqqqqqqlVVVVVVVRUAAAAAAAAAAAAAVFVVVaWqqqqqqqqqqqqqqqqqqqpqVVVVVVVVFQAAAAAAAAAAAAAAVVVVVamqqqqqqqqqqqqqqqqqqqpVVVVVVVUVAAAAAAAAAAAAAABQVVVVVaqqqqqqqqqqqqqqqqqqqlVVVVVVVQUAAAAAAAAAAAAAAABUVVVVlaqqqqqqqqqqqqqqqqqqVVVVVVVVBQAAAAAAAAAAAAAAAABUVVVVpaqqqqqqqqqqqqqqqqpVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVqaqqqqqqqqqqqqqqqlVVVVVVVRUAAAAAAAAAAAAAAAAAAFBVVVVVqqqqqqqqqqqqqqqqVlVVVVVVFQAAAAAAAAAAAAAAAAAAAFRVVVWVqqqqqqqqqqqqqqpVVVVVVVUVAAAAAAAAAAAAAAAAAAAAAFVVVVWpqqqqqqqqqqqqqlZVVVVVVRUAAAAAAAAAAAAAAAAAAAAAQFVVVVWqqqqqqqqqqqqqVlVVVVVVFQAAAAAAAAAAAAAAAAAAAAAAUFVVVZWqqqqqqqqqqqpWVVVVVVVVAAAAAAAAAAAAAAAAAAAAAAAAVVVVVaWqqqqqqqqqqlZVVVVVVVUAAAAAAAAAAAAAAAAAAAAAAAAAVVVVVamqqqqqqqqqVlVVVVVVFQAAAAAAAAAAAAAAAAAAAAAAAABQVVVVVaqqqqqqqqpWVVVVVVVVAAAAAAAAAAAAAAAAAAAAAAAAAABUVVVVlaqqqqqqqlZVVVVVVVUAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVpaqqqqqqWlVVVVVVVQAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVVVVVqqqqqqpaVVVVVVVVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBVVVWVqqqqqlpVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRVVVWlqqqqWlVVVVVVVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFVVVVWpqqpaVVVVVVVVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQFVVVVWqqmpVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUFVVVZWqqlZVVVVVVQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVVVVamqWlVVVVVVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAVVVVVapqVVVVVVUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQVVVVpapWVVVVVQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUVVVVqVpVVVVVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVqlVVVVUFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVVVWlVlVVVQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBVVVVpVVVVBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFVVVZVWVVVVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFVVValVVVUVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVpVpVVVUFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRVVVVVqlZVVVUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFVVVVWpqlVVVVUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVVaWqWlVVVRUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRVVVVVVaqqVlVVVQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVqapqVVVVVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVVVWVqqpaVVVVVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVWqqqpWVVVVBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVaqqqqpVVVVVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVqqqqqlpVVVVVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVWqqqqqqlZVVVUVAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVaqqqqqqqlVVVVUFAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVqqqqqqqqalVVVVUBAAAAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVWqqqqqqqqqWlVVVVUAAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVaqqqqqqqqqqVlVVVRUAAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVqqqqqqqqqqqqVVVVVQUAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVWqqqqqqqqqqqpqVVVVVQAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVaqqqqqqqqqqqqpaVVVVVQAAAAAAAAAAAAAAAAAAAABVVVVVVVVVqqqqqqqqqqqqqqpWVVVVFQAAAAAAAAAAAAAAAAAAAFVVVVVVVVWqqqqqqqqqqqqqqqpVVVVVAQAAAAAAAAAAAAAAAAAAVVVVVVVVVaqqqqqqqqqqqqqqqmpVVVVVAQAAAAAAAAAAAAAAAABVVVVVVVVVqqqqqqqqqqqqqqqqqlpVVVUVAAAAAAAAAAAAAAAAAFVVVVVVVVWqqqqqqqqqqqqqqqqqqlZVVVUFAAAAAAAAAAAAAAAAVVVVVVVVVaqqqqqqqqqqqqqqqqqqalVVVVUBAAAAAAAAAAAAAABUVVVVVVVVqqqqqqqqqqqqqqqqqqqqWlVVVVUAAAAAAAAAAAAAAFVVVVVVVVWqqqqqqqqqqqqqqqqqqqqqVlVVVRUAAAAAAAAAAAAAVFVVVVVVVaqqqqqqqqqqqqqqqqqqqqqqVVVVVQUAAAAAAAAAAABUVVVVVVWVqqqqqqqqqqqqqqqqqqqqqqpqVVVVVQEAAAAAAAAAAFRVVVVVVVWqqqqqqqqqqqqqqqqqqqqqqqpaVVVVVQAAAAAAAAAAVFVVVVVVVaqqqqqqqqqqqqqqqqqqqqqqqqpWVVVVFQAAAAAAAABUVVVVVVVVqqqqqqqqqqqqqqqqqqqqqqqqqqpVVVVVBQAAAAAAAFRVVVVVVVWqqqqqqqqqqqqqqqqqqqqqqqqqqmpVVVVVAQAAAAAAVFVVVVVVVaqqqqqqqqqqqqqqqqqqqqqqqqqqqlpVVVVVAAAAAABUVVVVVVVVqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlZVVVUVAAAAAFRVVVVVVVWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlVVVVUBAAAAVFVVVVVVVaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqalVVVVUBAABUVVVVVVVVqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqWlVVVVUAAFRVVVVVVVWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqVlVVVQUAVFVVVVVVVaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqVVVVVQFQVVVVVVVVqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqVVVVVVBVVVVVVVWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpaVVVVVVVVVVVVVamqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpVVVVVVVVVVVVVqaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpVVVVVVVVVVVWpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlpVVVVVVVVVVamqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlZVVVVVVVVVqaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlVVVVVVVVWpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqalVVVVVVVamqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqWlVVVVVVqaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqVlVVVVWpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqVlVVVamqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqWlWVqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqaqWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo="
+            },
+            {
+              "cellDeg": 0.009076689514174549,
+              "westDeg": 162.68737049826086,
+              "northDeg": -16.533548875394544,
+              "columns": 83,
+              "rows": 66,
+              "data": "qqqqqqqqqqqqqqqqqqqqqpWqqqqqqqqqqqqqqqqqWpWqqqpqVVWqqqqqqqqqqqqqqqpWVVWqqmpVVVWlqqqqqqqqqqqqqlZVVVWlWlVVVVVVqqqqqqqqqqqqVVVVVVVVVVVVVVVVqaqqqqqqqmpVVVVVVVVVVVVVVVVVqaqqqqqqalVVVVVVVVVVVVVVVVVVqqqqqqpWVVVVVVVVVVVVVVVVVVVVqqqqqlpVVVVVVVVVVVVVVVVVVVWVqqqqWlVVVVVVVVVVVVVVVVVVVVWVqqpqVVVVVVVVVVVVVVVVVVVVVVWlqmpVVVVVVVVVVVVVVVVVVVVVVVWlqlZVVVVVVVVVVVVVVVVVVVVVVVWpqlVVVVVVVVVVVVVVVVVVVVVVVVWqWlVVVVVVVVVVVVVVVVVVVVVVVVWqVlVVVVVVVVVVVVVVVVVVVVVVVZVqVVVVVVVVVVVVVVVVVVVVVVVVVZVaVVVVVVVVVVVVVVVVVVUVVVVVVaVVVVVVVVVVVVVBVVVVVQVAVVVVVWlVVVVVVVVVVQFQVVVVBQBQVVVVVVpVVVVVVVVVAABQVVUBAABUVVVVlVVVVVVVVRUAAABUFQAAAABVVVVVZVVVVVVVBQAAAAAVAAAAAEBVVVVVVVVVVVUFAAAAAAAAAAAAAFBVVVVVVVVVVQUAAAAAAAAAAAAAAFRVVVVVVVVVVQEAAAAAAAAAAAAAAFVVVVVZVVVVVQAAAAAAAAAAAAAAUFVVVVVWVVVVFQAAAAAAAAAAAAAAVFVVVZVVVVVVBQAAAAAAAAAAAAAAVVVVVWVVVVVVAQAAAAAAAAAAAABAVVVVVVlVVVVVAAAAAAAAAAAAAABUVVVVlVZVVVUVAAAAAAAAAAAAAABVVVVVpVVVVVUFAAAAAAAAAAAAAEBVVVVVaVVVVVUBAAAAAAAAAAAAAFBVVVWVWlVVVVUAAAAAAAAAAAAAAFVVVVWlVlVVVRUAAAAAAAAAAAAAQFVVVVWpVVVVVQUAAAAAAAAAAAAAUFVVVVVqVVVVVQEAAAAAAAAAAAAAVFVVVZVaVVVVVQAAAAAAAAAAAAAAVVVVValWVVVVFQAAAAAAAAAAAABQVVVVVapVVVVVBQAAAAAAAAAAAABUVVVVlWpVVVVVAQAAAAAAAAAAAABVVVVVpVpVVVVVAAAAAAAQAAAAAFBVVVVVqlZVVVUVAAAAAFAFAAAAUFVVVVWVqlVVVVUFAAAAUFUBAABQVVVVVVWpalVVVVUBAABVVVUAAFRVVVVVVVWqalVVVVUAQFVVVRUAVVVVVVVVVaWqWlVVVRVAVVVVVUVVVVVVVVVVVamqVlVVVVVVVVVVVVVVVVVVVVVVVaqqVVVVVVVVVVVVVVVVVVVVVVVVpapqVVVVVVVVVVVVVVVVVVVVVVVVqapqVVVVVVVVVVVVVVVVVVVVVVWVqqpaVVVVVVVVVVVVVVVVVVVVVVWlqqpaVVVVVVVVVVVVVVVVVVVVVVWqqqpWVVVVVVVVVVVVVVVVVVVVVZWqqqpWVVVVVVVVVVVVVVVVVVVVVaqqqqpVVVVVVVVVVVVVVVVVVVVVqaqqqqpVVVVVVVVVVVVVVVVVVVWpqqqqqmpVVVVVVVVVVVVVVVVVVaWqqqqqqlpVVVVVVVVVVVVVVVVVpaqqqqqqqlpVVVVVVVVVVVVVVVWlqqqqqqqqqmpVVVVVVVVVVVVVVamqqqqqqqqqqqpVVVVVlapVVVVVqqqqqqqqqqqqqqpaVVWlqqpaVZWqqqqqqqqqqqqqqqpqVaWqqqpqpaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgo="
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 5,
+      "levels": [
+        5
+      ],
+      "area": {
+        "id": "cilix",
+        "name": "Cilix",
+        "gazetteerFeatureId": 1216,
+        "centre": {
+          "latitudeDeg": 2.6,
+          "longitudeDeg": 178.1
+        },
+        "diameterKm": 15
+      },
+      "bounds": {
+        "west": 174.375,
+        "east": 180,
+        "south": 0,
+        "north": 5.625
+      },
+      "sourcePixelsPerDegree": 108.90966560055558,
+      "sourceProductId": "Cilix_Crater.tif"
+    },
+    {
+      "level": 6,
+      "levels": [
+        6
+      ],
+      "area": {
+        "id": "cilix",
+        "name": "Cilix",
+        "gazetteerFeatureId": 1216,
+        "centre": {
+          "latitudeDeg": 2.6,
+          "longitudeDeg": 178.1
+        },
+        "diameterKm": 15
+      },
+      "bounds": {
+        "west": 177.1875,
+        "east": 180,
+        "south": 0,
+        "north": 5.625
+      },
+      "sourcePixelsPerDegree": 108.90966560055558,
+      "sourceProductId": "Cilix_Crater.tif"
+    },
+    {
+      "level": 7,
+      "levels": [
+        7
+      ],
+      "area": {
+        "id": "cilix",
+        "name": "Cilix",
+        "gazetteerFeatureId": 1216,
+        "centre": {
+          "latitudeDeg": 2.6,
+          "longitudeDeg": 178.1
+        },
+        "diameterKm": 15
+      },
+      "bounds": {
+        "west": 177.1875,
+        "east": 180,
+        "south": 1.40625,
+        "north": 4.21875
+      },
+      "sourcePixelsPerDegree": 108.90966560055558,
+      "sourceProductId": "Cilix_Crater.tif"
+    },
+    {
+      "level": 5,
+      "levels": [
+        5
+      ],
+      "area": {
+        "id": "pwyll",
+        "name": "Pwyll",
+        "gazetteerFeatureId": 4878,
+        "centre": {
+          "latitudeDeg": -25.2,
+          "longitudeDeg": 88.6
+        },
+        "diameterKm": 45
+      },
+      "bounds": {
+        "west": 84.375,
+        "east": 95.625,
+        "south": -28.125,
+        "north": -22.5
+      },
+      "sourcePixelsPerDegree": 33.436092480548425,
+      "sourceProductId": "Pwyll_Crater.tif"
+    },
+    {
+      "level": 5,
+      "levels": [
+        5
+      ],
+      "area": {
+        "id": "agenor-linea",
+        "name": "Agenor Linea",
+        "gazetteerFeatureId": 84,
+        "centre": {
+          "latitudeDeg": -43.8,
+          "longitudeDeg": 146.5
+        },
+        "diameterKm": 1496
+      },
+      "bounds": {
+        "west": 129.375,
+        "east": 151.875,
+        "south": -50.625,
+        "north": -39.375
+      },
+      "sourcePixelsPerDegree": 44.366040207982586,
+      "sourceProductId": "Agenor.tif"
+    },
+    {
+      "level": 5,
+      "levels": [
+        5
+      ],
+      "area": {
+        "id": "rhadamanthys-linea",
+        "name": "Rhadamanthys Linea",
+        "gazetteerFeatureId": 5012,
+        "centre": {
+          "latitudeDeg": 19.3,
+          "longitudeDeg": 159.5
+        },
+        "diameterKm": 1747
+      },
+      "bounds": {
+        "west": 129.375,
+        "east": 140.625,
+        "south": 28.125,
+        "north": 39.375
+      },
+      "sourcePixelsPerDegree": 119.66170400039559,
+      "sourceProductId": "Rhadamanthys.tif"
+    },
+    {
+      "level": 6,
+      "levels": [
+        6
+      ],
+      "area": {
+        "id": "rhadamanthys-linea",
+        "name": "Rhadamanthys Linea",
+        "gazetteerFeatureId": 5012,
+        "centre": {
+          "latitudeDeg": 19.3,
+          "longitudeDeg": 159.5
+        },
+        "diameterKm": 1747
+      },
+      "bounds": {
+        "west": 129.375,
+        "east": 137.8125,
+        "south": 30.9375,
+        "north": 39.375
+      },
+      "sourcePixelsPerDegree": 119.66170400039559,
+      "sourceProductId": "Rhadamanthys.tif"
+    },
+    {
+      "level": 7,
+      "levels": [
+        7
+      ],
+      "area": {
+        "id": "rhadamanthys-linea",
+        "name": "Rhadamanthys Linea",
+        "gazetteerFeatureId": 5012,
+        "centre": {
+          "latitudeDeg": 19.3,
+          "longitudeDeg": 159.5
+        },
+        "diameterKm": 1747
+      },
+      "bounds": {
+        "west": 130.78125,
+        "east": 137.8125,
+        "south": 32.34375,
+        "north": 37.96875
+      },
+      "sourcePixelsPerDegree": 119.66170400039559,
+      "sourceProductId": "Rhadamanthys.tif"
+    },
+    {
+      "level": 5,
+      "levels": [
+        5
+      ],
+      "area": {
+        "id": "yelland-linea",
+        "name": "Yelland Linea",
+        "gazetteerFeatureId": 6651,
+        "centre": {
+          "latitudeDeg": -16.7,
+          "longitudeDeg": 164
+        },
+        "diameterKm": 186
+      },
+      "bounds": {
+        "west": 157.5,
+        "east": 168.75,
+        "south": -22.5,
+        "north": -11.25
+      },
+      "sourcePixelsPerDegree": 440.6893056938246,
+      "sourceProductId": "Yelland_Ridges.tif"
+    },
+    {
+      "level": 6,
+      "levels": [
+        6
+      ],
+      "area": {
+        "id": "yelland-linea",
+        "name": "Yelland Linea",
+        "gazetteerFeatureId": 6651,
+        "centre": {
+          "latitudeDeg": -16.7,
+          "longitudeDeg": 164
+        },
+        "diameterKm": 186
+      },
+      "bounds": {
+        "west": 160.3125,
+        "east": 165.9375,
+        "south": -19.6875,
+        "north": -14.0625
+      },
+      "sourcePixelsPerDegree": 440.6893056938246,
+      "sourceProductId": "Yelland_Ridges.tif"
+    },
+    {
+      "level": 7,
+      "levels": [
+        7
+      ],
+      "area": {
+        "id": "yelland-linea",
+        "name": "Yelland Linea",
+        "gazetteerFeatureId": 6651,
+        "centre": {
+          "latitudeDeg": -16.7,
+          "longitudeDeg": 164
+        },
+        "diameterKm": 186
+      },
+      "bounds": {
+        "west": 161.71875,
+        "east": 164.53125,
+        "south": -18.28125,
+        "north": -15.46875
+      },
+      "sourcePixelsPerDegree": 440.6893056938246,
+      "sourceProductId": "Yelland_Ridges.tif"
+    },
+    {
+      "level": 8,
+      "levels": [
+        8
+      ],
+      "area": {
+        "id": "yelland-linea",
+        "name": "Yelland Linea",
+        "gazetteerFeatureId": 6651,
+        "centre": {
+          "latitudeDeg": -16.7,
+          "longitudeDeg": 164
+        },
+        "diameterKm": 186
+      },
+      "bounds": {
+        "west": 162.421875,
+        "east": 163.828125,
+        "south": -17.578125,
+        "north": -16.171875
+      },
+      "sourcePixelsPerDegree": 440.6893056938246,
+      "sourceProductId": "Yelland_Ridges.tif"
+    },
+    {
+      "level": 9,
+      "levels": [
+        9
+      ],
+      "area": {
+        "id": "yelland-linea",
+        "name": "Yelland Linea",
+        "gazetteerFeatureId": 6651,
+        "centre": {
+          "latitudeDeg": -16.7,
+          "longitudeDeg": 164
+        },
+        "diameterKm": 186
+      },
+      "bounds": {
+        "west": 162.421875,
+        "east": 163.4765625,
+        "south": -17.2265625,
+        "north": -16.5234375
+      },
+      "sourcePixelsPerDegree": 440.6893056938246,
+      "sourceProductId": "Yelland_Ridges.tif"
+    }
+  ],
+  "elevationMetres": {
+    "minimum": -1300,
+    "maximum": 2158
+  },
+  "elevationReference": {
+    "kind": "triaxial-ellipsoid",
+    "radiiKm": [
+      1562.6,
+      1560.3,
+      1559.5
+    ],
+    "source": "Ellipsoïde du noyau PCK de NAIF, celui que l'application dessine ; la source dit ses altitudes relatives et ne nomme aucune surface globale",
+    "heightUnit": "1 m",
+    "relative": true,
+    "areas": [
+      {
+        "id": "cilix",
+        "medianMetres": 1796.7,
+        "minimumMetres": -178.9,
+        "maximumMetres": 375.3,
+        "transitionKm": 8
+      },
+      {
+        "id": "pwyll",
+        "medianMetres": -567.2,
+        "minimumMetres": -271.9,
+        "maximumMetres": 605.7,
+        "transitionKm": 20
+      },
+      {
+        "id": "agenor-linea",
+        "medianMetres": -152.4,
+        "minimumMetres": -489.5,
+        "maximumMetres": 370.9,
+        "transitionKm": 20
+      },
+      {
+        "id": "rhadamanthys-linea",
+        "medianMetres": -182.8,
+        "minimumMetres": -330.7,
+        "maximumMetres": 174.2,
+        "transitionKm": 10
+      },
+      {
+        "id": "yelland-linea",
+        "medianMetres": 1350.9,
+        "minimumMetres": -133.3,
+        "maximumMetres": 124.5,
+        "transitionKm": 4
+      }
+    ]
+  },
+  "figure": {
+    "source": "naif-pck",
+    "renderRadiusKm": 1560.8,
+    "radiiKm": [
+      1562.6,
+      1560.3,
+      1559.5
+    ]
+  },
+  "figureFloorRatio": 0.999691,
+  "tiles": 200,
+  "bytes": 26426000
+}

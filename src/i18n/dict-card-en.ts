@@ -1834,6 +1834,8 @@ export const cardEn = {
     'Heights are counted above a reference sphere of radius {radius}, the one the data are published against. It is not a sea level.',
   'measure.ref.ellipsoid':
     'Heights are counted above the reference ellipsoid of the body ({axes} km). It is neither a sea level nor a geoid.',
+  'measure.ref.relative':
+    'The source ties these heights to no global level: each relief area is set on its own median. Compare heights within one area, never between two.',
   'measure.ref.geoid':
     'The data also contain the geoid undulation ({low} to {high}): at sea level a height reads that value, not zero.',
   'measure.cov.transition':

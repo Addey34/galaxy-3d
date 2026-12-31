@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "europa-galileo-local-dtms",
+  "type": "heightfield",
+  "body": "europa",
+  "title": "Five local stereo digital terrain models of Europa from Galileo images, relative heights, no global model",
+  "mission": "Galileo",
+  "instrument": "Solid State Imaging (SSI)",
+  "manifest": "assets/height-tiles/europa/manifest.json",
+  "generatedBy": "scripts/bake-surface-height-tiles.mjs",
+  "acquired": {
+    "basis": "mission-phase",
+    "interval": [
+      [
+        "1995-12-07T00:00:00Z",
+        "2003-08-21T00:00:00Z"
+      ]
+    ]
+  },
+  "license": "CC0-1.0",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_dtms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater.json"
+    }
+  ],
+  "providers": [
+    {
+      "name": "USGS Astrogeology Science Center, CC0",
+      "roles": [
+        "producer",
+        "host"
+      ],
+      "url": "https://astrogeology.usgs.gov/"
+    },
+    {
+      "name": "NASA/JPL, Galileo SSI Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

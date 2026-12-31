@@ -211,6 +211,12 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
     'Solid State Imaging (Galileo)'
   ),
   link(
+    'europa-galileo-local-dtms',
+    'galileo',
+    GALILEO_SSI,
+    'Solid State Imaging (SSI)'
+  ),
+  link(
     'rhea-cassini-voyager-417m',
     'cassini',
     CASSINI_ISS,

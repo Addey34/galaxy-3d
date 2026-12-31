@@ -569,15 +569,18 @@ export function fillMissingLean(values, measured, width, height) {
  * distance par chanfrein à deux passes, où un pas vers l'est ou l'ouest vaut `cos(latitude)` fois un pas
  * vers le nord (la grille est équirectangulaire : près des pôles, les colonnes se resserrent).
  */
-export function distanceToMeasuredM(measured, width, height, metresPerRow) {
+export function distanceToMeasuredM(
+  measured,
+  width,
+  height,
+  metresPerRow,
+  latitudeOf = (row) => 90 - (row + 0.5) * (180 / height)
+) {
   const INF = 1e30;
   const d = new Float32Array(width * height);
   for (let k = 0; k < d.length; k += 1) d[k] = measured[k] ? 0 : INF;
   const cosOf = (row) =>
-    Math.max(
-      0,
-      Math.cos(((90 - (row + 0.5) * (180 / height)) * Math.PI) / 180)
-    );
+    Math.max(0, Math.cos((latitudeOf(row) * Math.PI) / 180));
   const forward = (row) => {
     const hx = metresPerRow * cosOf(row);
     const diag = Math.hypot(hx, metresPerRow);
@@ -626,21 +629,33 @@ export function transitionToReference(
   values,
   width,
   height,
-  { radiusKm, fadeKm }
+  { radiusKm, fadeKm, local = null }
 ) {
   const total = width * height;
   const measured = new Uint8Array(total);
   for (let k = 0; k < total; k += 1)
     if (!Number.isNaN(values[k])) measured[k] = 1;
     else values[k] = 0;
-  const metresPerRow = (radiusKm * 1000 * Math.PI) / height;
+  // Une grille LOCALE (`local` : latitude du bord nord et pixels par degré) ; sans elle, la grille est le globe.
+  const latitudeOf = local
+    ? (row) => local.northDeg - (row + 0.5) / local.pixelsPerDegree
+    : (row) => 90 - (row + 0.5) * (180 / height);
+  const metresPerRow = local
+    ? (radiusKm * 1000 * Math.PI) / 180 / local.pixelsPerDegree
+    : (radiusKm * 1000 * Math.PI) / height;
   const fadeM = fadeKm * 1000;
-  const d = distanceToMeasuredM(measured, width, height, metresPerRow);
+  const d = distanceToMeasuredM(
+    measured,
+    width,
+    height,
+    metresPerRow,
+    latitudeOf
+  );
   fillMissingLean(values, measured, width, height);
   const state = new Uint8Array(total);
   const area = { measured: 0, edge: 0, none: 0 };
   for (let row = 0; row < height; row += 1) {
-    const w = Math.cos(((90 - (row + 0.5) * (180 / height)) * Math.PI) / 180);
+    const w = Math.cos((latitudeOf(row) * Math.PI) / 180);
     for (let col = 0; col < width; col += 1) {
       const k = row * width + col;
       if (measured[k]) {
@@ -658,13 +673,55 @@ export function transitionToReference(
     }
   }
   const sum = area.measured + area.edge + area.none;
+  // L'aire d'une cellule, en km² à l'équateur : elle rapporte les parts d'une grille locale à celles du globe.
+  const cellKm2 = (metresPerRow / 1000) ** 2;
   return {
     state,
+    areaKm2: { measured: area.measured * cellKm2, edge: area.edge * cellKm2 },
     fractions: {
       measured: area.measured / sum,
       edge: area.edge / sum,
       none: area.none / sum,
     },
+  };
+}
+
+/** États en base64, 2 bits par cellule : l'écriture commune du masque du globe et des masques locaux. */
+function packStates(cells) {
+  const packed = Buffer.alloc(Math.ceil(cells.length / 4));
+  for (let k = 0; k < cells.length; k += 1)
+    packed[k >> 2] |= cells[k] << ((k & 3) * 2);
+  return packed.toString('base64');
+}
+
+/**
+ * LE MASQUE D'UNE AIRE LOCALE (lot 20, Europe) : une aire de treize kilomètres tient dans une cellule d'un degré, qui ne serait jamais
+ * « mesurée ». Même règle que `buildCoverageMask`, sur des blocs de `factor` échantillons de la grille de l'aire.
+ */
+export function buildLocalMask(state, width, height, { factor, ...grid }) {
+  const columns = Math.ceil(width / factor);
+  const rows = Math.ceil(height / factor);
+  const cells = new Uint8Array(columns * rows);
+  for (let r = 0; r < rows; r += 1)
+    for (let c = 0; c < columns; c += 1) {
+      const seen = [0, 0, 0];
+      for (let y = r * factor; y < Math.min(height, (r + 1) * factor); y += 1)
+        for (let x = c * factor; x < Math.min(width, (c + 1) * factor); x += 1)
+          seen[state[y * width + x]] += 1;
+      cells[r * columns + c] =
+        seen[1] === 0 && seen[2] === 0
+          ? COVERAGE.measured
+          : seen[0] === 0 && seen[1] === 0
+            ? COVERAGE.none
+            : COVERAGE.edge;
+    }
+  return {
+    cellDeg: factor / grid.pixelsPerDegree,
+    westDeg: grid.westDeg,
+    northDeg: grid.northDeg,
+    columns,
+    rows,
+    data: packStates(cells),
   };
 }
 
@@ -706,9 +763,6 @@ export function buildCoverageMask(state, width, height, { cellDeg, westDeg }) {
           ? COVERAGE.none
           : COVERAGE.edge;
   }
-  const packed = Buffer.alloc(Math.ceil(cells.length / 4));
-  for (let k = 0; k < cells.length; k += 1)
-    packed[k >> 2] |= cells[k] << ((k & 3) * 2);
   return {
     cellDeg,
     westDeg: -180,
@@ -717,7 +771,7 @@ export function buildCoverageMask(state, width, height, { cellDeg, westDeg }) {
     rows,
     encoding:
       'base64, 2 bits par cellule (0 mesuré, 1 bord, 2 sans mesure), lignes du nord au sud, ouest à est',
-    data: packed.toString('base64'),
+    data: packStates(cells),
     cells,
   };
 }

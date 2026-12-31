@@ -53,6 +53,7 @@ import { levelWater, WATER_RULE } from './earth-water-level.mjs';
 import { geoTiffGrid, readTiffTags } from './geotiff-grid.mjs';
 import {
   fillHoles,
+  localEquirectangularGrid,
   parseGtdrLabel,
   projectedEquirectangularGrid,
   readInt16Strips,
@@ -60,6 +61,7 @@ import {
 } from './height-sources.mjs';
 import {
   buildCoverageMask,
+  buildLocalMask,
   cropPadding,
   degreeFloatGrid,
   ellipsoidResidual,
@@ -1296,6 +1298,214 @@ function partlyMeasuredBase(
 }
 
 /**
+ * UN SOCLE SANS AUCUNE MESURE, ET DES RELIEFS LOCAUX (lot 20, Europe). Aucun modèle global n'existe : le socle est l'ellipsoïde que
+ * l'application dessine, et seules les aires qui portent un `dtm` ont un relief. Les altitudes de ces aires sont RELATIVES (la notice de
+ * l'USGS le dit : « not tied to a global elevation reference ») : chacune se pose sur sa propre médiane, écrite au manifeste. Autour de
+ * la mesure, la même transition que Pluton, sur la largeur que l'aire déclare.
+ */
+async function loadLocalDtms(set, cacheDir, grid) {
+  const src = set.base.localDtms;
+  const radii = src.reference.radiiKm;
+  const datumKm = ficheRadiusKm(set.body);
+  const aboveDatum = (latitude, longitude) =>
+    triaxialRadiusM(radii, latitude, longitude) - datumKm * 1000;
+  const labelOf = (productId, g) => ({
+    productId,
+    coordinateSystem: `Équirectangulaire, sphère de ${datumKm} km, longitudes Est`,
+    pixelsPerDegree: g.pixelsPerDegree,
+    westDeg: g.westDeg,
+    eastDeg: g.westDeg + g.samples / g.pixelsPerDegree,
+    northDeg: g.northDeg,
+    southDeg: g.northDeg - g.lines / g.pixelsPerDegree,
+    lines: g.lines,
+    lineSamples: g.samples,
+    quantumMetres: 1,
+    tileQuantumMetres: src.quantumMetres,
+    radiusKm: datumKm,
+  });
+  const demOf = (productId, g, heightAt) => {
+    const values = new Float32Array(g.samples * g.lines);
+    for (let row = 0; row < g.lines; row += 1) {
+      const latitude = g.northDeg - (row + 0.5) / g.pixelsPerDegree;
+      for (let col = 0; col < g.samples; col += 1)
+        values[row * g.samples + col] =
+          heightAt(row * g.samples + col) +
+          aboveDatum(latitude, g.westDeg + (col + 0.5) / g.pixelsPerDegree);
+    }
+    const label = labelOf(productId, g);
+    return { label, dem: new DemGrid(label, values), values };
+  };
+  const sphereKm2 = 4 * Math.PI * datumKm ** 2;
+  const share = { measured: 0, edge: 0 };
+  const relative = [];
+  const locals = [];
+  const areas = [];
+  for (const area of set.areas) {
+    const { url, sha256, fadeKm } = area.dtm;
+    const name = url.split('/').pop();
+    const file = await cachedFile(url, cacheDir);
+    const seen = createHash('sha256').update(file).digest('hex');
+    if (seen !== sha256)
+      throw new Error(`${name} : SHA-256 ${seen}, la cible attend ${sha256}`);
+    const own = localEquirectangularGrid(readTiffTags(file), name);
+    if (own.radiusKm !== datumKm)
+      throw new Error(
+        `${name} : sphère de ${own.radiusKm} km, la fiche dit ${datumKm} km`
+      );
+    const { data, info } = await sharp(join(cacheDir, name))
+      .extractChannel(0)
+      .raw({ depth: 'float' })
+      .toBuffer({ resolveWithObject: true });
+    if (info.width !== own.width || info.height !== own.height)
+      throw new Error(`${name} : dimensions lues et déclarées différentes`);
+    const source = new Float32Array(
+      data.buffer,
+      data.byteOffset,
+      own.width * own.height
+    );
+    const sorted = source.filter((v) => v > -1e30).sort();
+    if (sorted.length === 0) throw new Error(`${name} : aucune mesure`);
+    const median = sorted[sorted.length >> 1];
+    // L'emprise à cuire : la mesure et sa transition ; la grille locale couvre les tuiles du niveau le plus grossier, marge comprise.
+    const fadeLat = (fadeKm * 180) / Math.PI / datumKm;
+    const south = own.northDeg - own.height / own.pixelsPerDegree;
+    const fadeLon =
+      fadeLat /
+      Math.cos(
+        (Math.max(Math.abs(own.northDeg), Math.abs(south)) * Math.PI) / 180
+      );
+    const box = {
+      west: own.westDeg - fadeLon,
+      east: own.westDeg + own.width / own.pixelsPerDegree + fadeLon,
+      north: own.northDeg + fadeLat,
+      south: south - fadeLat,
+    };
+    if (box.east > 180)
+      throw new Error(`${name} : la transition passe l'antiméridien`);
+    const around = tilesForBox(grid, Math.min(...area.levels), box).map((t) =>
+      tileBounds(grid, t.level, t.row, t.column)
+    );
+    const ppd = own.pixelsPerDegree;
+    const left =
+      Math.ceil((own.westDeg - Math.min(...around.map((b) => b.west))) * ppd) +
+      1;
+    const top =
+      Math.ceil(
+        (Math.max(...around.map((b) => b.north)) - own.northDeg) * ppd
+      ) + 1;
+    const g = {
+      pixelsPerDegree: ppd,
+      westDeg: own.westDeg - left / ppd,
+      northDeg: own.northDeg + top / ppd,
+      samples:
+        left +
+        Math.ceil(
+          (Math.max(...around.map((b) => b.east)) - own.westDeg) * ppd
+        ) +
+        1,
+      lines:
+        top +
+        Math.ceil(
+          (own.northDeg - Math.min(...around.map((b) => b.south))) * ppd
+        ) +
+        1,
+    };
+    const heights = new Float32Array(g.samples * g.lines).fill(NaN);
+    for (let y = 0; y < own.height; y += 1)
+      for (let x = 0; x < own.width; x += 1) {
+        const v = source[y * own.width + x];
+        if (v > -1e30) heights[(y + top) * g.samples + x + left] = v - median;
+      }
+    const t = transitionToReference(heights, g.samples, g.lines, {
+      radiusKm: datumKm,
+      fadeKm,
+      local: { northDeg: g.northDeg, pixelsPerDegree: ppd },
+    });
+    share.measured += t.areaKm2.measured / sphereKm2;
+    share.edge += t.areaKm2.edge / sphereKm2;
+    // Le masque s'arrête à la transition : au-delà, le masque du globe répond déjà « sans mesure ».
+    const maskLeft = Math.max(0, Math.floor((box.west - g.westDeg) * ppd));
+    const maskTop = Math.max(0, Math.floor((g.northDeg - box.north) * ppd));
+    const maskWidth =
+      Math.min(g.samples, Math.ceil((box.east - g.westDeg) * ppd)) - maskLeft;
+    const maskHeight =
+      Math.min(g.lines, Math.ceil((g.northDeg - box.south) * ppd)) - maskTop;
+    const near = new Uint8Array(maskWidth * maskHeight);
+    for (let y = 0; y < maskHeight; y += 1)
+      near.set(
+        t.state.subarray(
+          (y + maskTop) * g.samples + maskLeft,
+          (y + maskTop) * g.samples + maskLeft + maskWidth
+        ),
+        y * maskWidth
+      );
+    locals.push(
+      buildLocalMask(near, maskWidth, maskHeight, {
+        factor: src.maskFactor,
+        pixelsPerDegree: ppd,
+        westDeg: g.westDeg + maskLeft / ppd,
+        northDeg: g.northDeg - maskTop / ppd,
+      })
+    );
+    relative.push({
+      id: area.id,
+      medianMetres: Number(median.toFixed(1)),
+      minimumMetres: Number((sorted[0] - median).toFixed(1)),
+      maximumMetres: Number((sorted.at(-1) - median).toFixed(1)),
+      transitionKm: fadeKm,
+    });
+    const local = demOf(name, g, (k) => heights[k]);
+    // Un niveau par entrée de couverture : l'emprise d'une entrée est celle de ses tuiles, plus large au niveau le plus grossier.
+    for (const level of area.levels)
+      areas.push({ ...area, levels: [level], local: { ...local, box } });
+    console.log(
+      `relief local ${name} : ${own.width} x ${own.height} à ${ppd.toFixed(2)} px/degré, médiane ${median.toFixed(1)} m ` +
+        `(${relative.at(-1).minimumMetres} à ${relative.at(-1).maximumMetres} m autour), ${Math.round(t.areaKm2.measured)} km² mesurés`
+    );
+  }
+  const base = demOf(
+    'ellipsoïde de référence, aucune mesure',
+    {
+      pixelsPerDegree: 4,
+      westDeg: -180,
+      northDeg: 90,
+      samples: 1440,
+      lines: 720,
+    },
+    () => 0
+  );
+  const flat = buildCoverageMask(new Uint8Array(360 * 180).fill(2), 360, 180, {
+    cellDeg: src.maskCellDeg,
+    westDeg: -180,
+  });
+  const { cells: _cells, ...mask } = flat;
+  return {
+    baseLabel: base.label,
+    baseDem: base.dem,
+    samples: base.values,
+    water: null,
+    geoid: null,
+    areas,
+    measurement: {
+      measuredFraction: Number(share.measured.toFixed(6)),
+      edgeFraction: Number(share.edge.toFixed(6)),
+      noneFraction: Number((1 - share.measured - share.edge).toFixed(6)),
+      transitionKm: Math.max(...set.areas.map((a) => a.dtm.fadeKm)),
+      rule: "mesuré : la valeur du relief local, moins la médiane de l'aire ; transition : surface lisse tendue depuis le bord mesuré, ramenée à la surface de référence ; ailleurs : la surface de référence (aucun relief)",
+      mask: { ...mask, locals },
+    },
+    reference: {
+      kind: 'triaxial-ellipsoid',
+      radiiKm: radii,
+      source: src.reference.source,
+      heightUnit: '1 m',
+      relative: true,
+      areas: relative,
+    },
+  };
+}
+
+/**
  * Un GeoTIFF flottant d'ETOPO, lu en entier : ses balises (emprise EXACTE attendue, le globe par
  * défaut) et ses valeurs. Une source à trous est refusée : on ne comble pas.
  */
@@ -1560,19 +1770,22 @@ async function bakeSet(set, { cacheDir, dryRun }) {
     filled,
     measurement,
     reference,
-  } = set.base.geotiff
-    ? await loadGeoTiffBase(set, cacheDir)
-    : set.base.projectedGeoTiff
-      ? await loadProjectedGeoTiffBase(set, cacheDir)
-      : set.base.gtdr
-        ? await loadGtdrBase(set, cacheDir)
-        : set.base.ellipsoidalGeoTiff
-          ? await loadEllipsoidalGeoTiffBase(set, cacheDir)
-          : set.base.pds4Dtm
-            ? await loadPds4DtmBase(set, cacheDir)
-            : set.base.partialGeoTiff
-              ? await loadPartialGeoTiffBase(set, cacheDir)
-              : await loadPdsBase(set, cacheDir);
+    areas: localAreas,
+  } = set.base.localDtms
+    ? await loadLocalDtms(set, cacheDir, grid)
+    : set.base.geotiff
+      ? await loadGeoTiffBase(set, cacheDir)
+      : set.base.projectedGeoTiff
+        ? await loadProjectedGeoTiffBase(set, cacheDir)
+        : set.base.gtdr
+          ? await loadGtdrBase(set, cacheDir)
+          : set.base.ellipsoidalGeoTiff
+            ? await loadEllipsoidalGeoTiffBase(set, cacheDir)
+            : set.base.pds4Dtm
+              ? await loadPds4DtmBase(set, cacheDir)
+              : set.base.partialGeoTiff
+                ? await loadPartialGeoTiffBase(set, cacheDir)
+                : await loadPdsBase(set, cacheDir);
   const poles = {
     north: baseDem.rowMean(0),
     south: baseDem.rowMean(baseLabel.lines - 1),
@@ -2027,15 +2240,17 @@ async function bakeSet(set, { cacheDir, dryRun }) {
   }
 
   // Aires nommées.
-  for (const area of set.areas ?? []) {
+  for (const area of localAreas ?? set.areas ?? []) {
     // Une aire « fromBase » (Mercure) relit la source du socle, plus fine que lui : même fichier, mêmes
     // échantillons, d'autres niveaux. Les autres ont leur propre étiquette PDS.
-    const label = area.fromBase
-      ? baseLabel
-      : parseLabel(
-          await fetchLabel(area.label, area.image),
-          area.label.split('/').pop()
-        );
+    const label = area.local
+      ? area.local.label
+      : area.fromBase
+        ? baseLabel
+        : parseLabel(
+            await fetchLabel(area.label, area.image),
+            area.label.split('/').pop()
+          );
     const span = areaSpanDeg(
       area.diameterKm,
       baseLabel.radiusKm,
@@ -2049,7 +2264,7 @@ async function bakeSet(set, { cacheDir, dryRun }) {
     // −180..180, ses deux bornes se confondent, et la boîte sortait VIDE. Avec des bornes
     // infinies, la fenêtre de lecture qui suit ne finissait jamais (1 h 40 figée, 2026-10-09).
     const globalSource = Math.abs(label.eastDeg - label.westDeg - 360) < 1e-9;
-    const box = {
+    const box = area.local?.box ?? {
       west: globalSource
         ? area.centre.longitudeDeg - span.longitude
         : Math.max(
@@ -2152,8 +2367,9 @@ async function bakeSet(set, { cacheDir, dryRun }) {
       // Une aire qui lit le MÊME fichier que le socle (Cérès : un seul modèle global à 60 px/degré)
       // reprend la grille déjà en mémoire. La lire par plages serait inutile, et l'archive de Dawn
       // refuse les requêtes multi-plages (HTTP 200, le fichier entier).
-      const dem =
-        area.fromBase || area.image === set.base.image
+      const dem = area.local
+        ? area.local.dem
+        : area.fromBase || area.image === set.base.image
           ? baseDem
           : new DemGrid(
               label,

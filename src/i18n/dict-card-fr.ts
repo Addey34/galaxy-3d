@@ -1825,6 +1825,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Les hauteurs sont comptées au-dessus d’une sphère de référence de rayon {radius}, celle par rapport à laquelle les données sont publiées. Ce n’est pas un niveau de la mer.',
   'measure.ref.ellipsoid':
     'Les hauteurs sont comptées au-dessus de l’ellipsoïde de référence du corps ({axes} km). Ce n’est ni un niveau de la mer ni un géoïde.',
+  'measure.ref.relative':
+    'La source ne rattache ces hauteurs à aucun niveau global : chaque aire de relief est posée sur sa propre médiane. Les hauteurs se comparent dans une même aire, jamais entre deux.',
   'measure.ref.geoid':
     'Les données contiennent aussi l’ondulation du géoïde ({low} à {high}) : au niveau de la mer, une hauteur lit cette valeur, pas zéro.',
   'measure.cov.transition':
