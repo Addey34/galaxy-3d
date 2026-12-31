@@ -37,6 +37,8 @@ function makeHost(overrides: Partial<TourRuntimeHost> = {}): TourRuntimeHost {
     viewFrom: vi.fn(),
     viewBeside: vi.fn(),
     viewDistance: vi.fn(),
+    viewTails: vi.fn(),
+    isTailsPending: vi.fn(() => false),
     jumpToDate: vi.fn(),
     jumpToEvent: vi.fn(),
     setTimeScale: vi.fn(),

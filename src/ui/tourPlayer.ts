@@ -10,6 +10,7 @@
  * fiche d'info et permalien restent cohérents.
  */
 import { TOUR_CLEARANCE_CHANGED } from './tourClearance';
+import { cometView } from './cometView';
 import './tourPlayer.css';
 import type { ModeSwitcher } from './modeSwitcher';
 import { onLocaleChange, t, getLocale, intlLocale } from '@/i18n';
@@ -684,6 +685,11 @@ export function setupTourPlayer(
         if (xrTourBridge.isPresenting()) xrTourBridge.requestFocus(body, radii);
         else camera.viewAtRadii(body, radii);
       },
+      viewTails: (view) => {
+        if (xrTourBridge.isPresenting()) limit('view');
+        else cometView.asked = view;
+      },
+      isTailsPending: () => cometView.asked !== null,
       jumpToDate: (date) => om.jumpToDate(date),
       // La date est résolue ICI, au moment où l'étape s'exécute, depuis la date courante de la
       // scène : c'est ce qui remplace l'exception `id === 'eclipse'` que ce module portait.

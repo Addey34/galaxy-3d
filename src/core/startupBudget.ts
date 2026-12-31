@@ -413,6 +413,11 @@ export interface BootDynamicChunk {
  */
 export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
+    chunk: 'cometView',
+    reason:
+      "le cadrage qu'une visite demande au bloc des queues de comètes (`ui/cometView`, un seul objet) : partagé par le lecteur de visites (`tourPlayer`) et les blocs de fiche (`cardBlocks`), donc sorti en morceau commun par le bundler. Chargé avec l'un d'eux, jamais au démarrage.",
+  },
+  {
     chunk: 'lateWorlds',
     reason:
       "l'index des mondes tardifs et ce qui les fait entrer au catalogue : demandé par `config/worldsOnDemand` à la première ouverture de la palette ou des Réglages, ou pour un nom que le démarrage ne connaît pas (lien direct, visite). Jamais au démarrage ordinaire ; le profil `late-link` le compte.",

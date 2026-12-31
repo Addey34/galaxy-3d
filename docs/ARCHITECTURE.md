@@ -11357,6 +11357,25 @@ Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc d�
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
 
+## Les queues des comètes (lot 30, 2026-12-31)
+
+**Ce que voit l'utilisateur.** La fiche d'une comète porte un bloc « Ses queues à cette date » : leur longueur et d'où elle vient, deux cadrages (entières, du côté de la Terre), le passage au plus près du Soleil, le jour du relevé, une case pour les retirer. Seule la comète choisie en porte. Une visite, `comet-tails`, les cadre par `flyTo` avec `tails: 'whole' | 'earth'` : une queue mesure des millions de rayons du noyau, aucun `distanceRadii` n'y suffit.
+
+**Le calcul** (`core/cometTails.ts`, pur ; dessin `components/celestial/CometTails.ts`, 1,3 ms par recalcul, un recalcul toutes les dix minutes de scène).
+- **Poussière** : chaque grain suit une orbite sous une gravité réduite de 1 - β, depuis l'endroit où la comète l'a quitté.
+- **Gaz** : vent solaire radial de 400 km/s moins la vitesse de la comète.
+- **Longueur** : la loi de Kammerer, lue dans l'éclat. L'éclat du JPL rend des queues dix fois trop courtes pour les grandes comètes : une seule longueur datée, relevée dans le ciel, le remplace.
+
+**Ce qui le prouve** (`cometTails.test.ts`). Angles publiés contre calculés, rien n'étant ajusté : gaz de Hale-Bopp 46° contre 46° (IAUC 6631), Swift-Tuttle 44° contre 43,5° (IAUC 5663), poussière de Tsuchinshan-ATLAS 255° contre 253 à 257° (BAA). L'antiqueue du 14 octobre 2024 sort seule du calcul, la Terre étant à moins d'un degré du plan de l'orbite. Longueurs jamais employées au calage : McNaught et 67P.
+
+**Quatre pièges, mesurés.**
+- **La date du plus près du Soleil ne se lit pas dans les éléments d'orbite** : ils manquaient Halley de cinq jours. Elle vient des trajectoires, par `pnpm comets:tails`.
+- **Un script qui relit les `.bin` doit donner au service la gravité du Soleil** (`dynamics`), comme l'application : sans elle, la cubique décalait ISON de huit heures.
+- **Un ordinateur additionne la lumière dans un tampon linéaire, un téléphone droit à l'écran** : sans correction (`linear`), la même queue est blanche sur l'un et orange sur l'autre.
+- **Dans la chevelure, tout s'efface** (`haze`) : les points voisins de la caméra faisaient un grand disque blanc à côté du noyau.
+
+**Ce qui n'est pas dessiné** : les sursauts (Holmes en 2007), les jets, les morceaux. Sans queue de gaz pour 67P, cherchée et jamais vue (`gas: false`). Une queue plus courte que la moitié de la chevelure ne l'est pas non plus (Encke).
+
 ## Vingt-quatre modèles d'engins de plus (2026-12-31)
 
 **Ce que voit l'utilisateur.** Vingt-huit engins de plus (Pioneer 10 et 11, Ulysses, Deep Impact, LRO, Mars Reconnaissance Orbiter, Kepler, TESS, Roman, SDO, MMS-1...) montrent leur modèle 3D dans la scène et dans l'inspection ; dix visites guidées s'en approchent. La liste est `registry/craft/models.json`, leur provenance `registry/craft/files.json`.

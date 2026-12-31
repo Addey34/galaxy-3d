@@ -25,6 +25,8 @@ export type TourStep =
       side?: string;
       /** Distance d'arrivée en rayons de la cible, posée APRÈS le cadrage (`TourRuntimeHost.viewDistance`). */
       distanceRadii?: number;
+      /** Une comète : cadrer ses queues entières, au-dessus de son orbite ou du côté de la Terre. */
+      tails?: 'whole' | 'earth';
     }
   | { kind: 'jumpToDate'; date: Date }
   /**
@@ -130,6 +132,10 @@ export interface TourRuntimeHost {
    * après `viewFrom`/`viewBeside`, jamais avant : ils posent la direction, celui-ci la distance.
    */
   viewDistance(body: string, radii: number): void;
+  /** Demande le cadrage des queues de la comète suivie ; il se fait dès qu'elles sont calculées. */
+  viewTails(view: 'whole' | 'earth'): void;
+  /** Vrai tant que ce cadrage est attendu. Même patron que `isFlying`. */
+  isTailsPending(): boolean;
   jumpToDate(date: Date): void;
   /** Résout l'événement à cet instant, puis saute : cf. l'étape `jumpToEvent`. */
   jumpToEvent(event: AstronomicalEventKind, body?: string): void;
@@ -258,6 +264,9 @@ export const SURFACE_SETTLE_TIMEOUT_MS = 25_000;
  * suspendue au réseau (les octets d'un saut en coûtent moins d'une seconde à 10 Mbit/s).
  */
 export const DATE_SETTLE_TIMEOUT_MS = 25_000;
+
+/** Plafond de l'attente des queues d'une comète : hors de portée du Soleil elle n'en a pas, et la visite continue. */
+export const TAILS_TIMEOUT_MS = 10_000;
 
 /**
  * Plafond de l'attente du modèle d'un engin approché : le téléchargement et le décodage sont bornés par
@@ -403,6 +412,14 @@ export async function runTour(
         else if (step.side !== undefined) host.viewBeside(step.side);
         if (step.distanceRadii !== undefined)
           host.viewDistance(step.body, step.distanceRadii);
+        if (step.tails !== undefined) {
+          host.viewTails(step.tails);
+          await waitUntil(
+            () => !host.isTailsPending(),
+            signal,
+            TAILS_TIMEOUT_MS
+          );
+        }
         break;
       case 'jumpToDate':
         host.jumpToDate(step.date);

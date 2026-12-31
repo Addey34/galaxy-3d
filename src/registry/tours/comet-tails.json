@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "comet-tails",
+  "title": {
+    "en": "The tails of comets",
+    "fr": "Les queues des comètes",
+    "es": "Las colas de los cometas",
+    "pt-BR": "As caudas dos cometas"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1997-04-01T03:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hale-bopp",
+      "tails": "whole"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 April 1997. Hale-Bopp is at its closest to the Sun, 137 million km away. It has two tails. The blue one is gas: the solar wind blows it almost straight away from the Sun. The ivory one is dust: sunlight pushes each grain, gently, and the grains fall behind the comet. So this tail is wide and curved.",
+        "fr": "1er avril 1997. Hale-Bopp est au plus près du Soleil, à 137 millions de km. Elle a deux queues. La bleue est du gaz : le vent solaire la souffle presque droit à l’opposé du Soleil. L’ivoire est de la poussière : la lumière du Soleil pousse chaque grain, doucement, et les grains prennent du retard sur la comète. Cette queue est donc large et courbe.",
+        "es": "1 de abril de 1997. Hale-Bopp está en su punto más cercano al Sol, a 137 millones de km. Tiene dos colas. La azul es gas: el viento solar la sopla casi en línea recta, en dirección opuesta al Sol. La de color marfil es polvo: la luz del Sol empuja cada grano, suavemente, y los granos se retrasan respecto al cometa. Por eso esta cola es ancha y curva.",
+        "pt-BR": "1º de abril de 1997. O Hale-Bopp está no ponto mais próximo do Sol, a 137 milhões de km. Ele tem duas caudas. A azul é gás: o vento solar a sopra quase em linha reta, para o lado oposto ao Sol. A cor de marfim é poeira: a luz do Sol empurra cada grão, de leve, e os grãos ficam para trás do cometa. Por isso esta cauda é larga e curva."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hale-bopp",
+      "tails": "earth"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same day, seen from the side of the Earth. The two tails still stand apart: millions of people saw them like this, with the naked eye. A tail does not trail behind a comet like smoke behind a train. When the comet moves away from the Sun, its gas tail goes in front.",
+        "fr": "Le même jour, vue du côté de la Terre. Les deux queues restent bien séparées : des millions de gens les ont vues ainsi, à l’œil nu. Une queue ne traîne pas derrière la comète comme la fumée derrière un train. Quand la comète s’éloigne du Soleil, sa queue de gaz passe devant.",
+        "es": "El mismo día, visto desde el lado de la Tierra. Las dos colas siguen bien separadas: millones de personas las vieron así, a simple vista. Una cola no va detrás del cometa como el humo detrás de un tren. Cuando el cometa se aleja del Sol, su cola de gas va por delante.",
+        "pt-BR": "No mesmo dia, visto do lado da Terra. As duas caudas continuam bem separadas: milhões de pessoas as viram assim, a olho nu. Uma cauda não fica atrás do cometa como a fumaça atrás de um trem. Quando o cometa se afasta do Sol, a sua cauda de gás vai na frente."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2007-01-19T10:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mcnaught",
+      "tails": "whole"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "19 January 2007. Six days ago McNaught passed only 26 million km from the Sun, much closer than Mercury. It turned around the Sun so fast that its dust could not follow: it is spread out like a fan. People in the southern hemisphere saw this fan fill the evening sky.",
+        "fr": "19 janvier 2007. Il y a six jours, McNaught passait à seulement 26 millions de km du Soleil, bien plus près que Mercure. Elle a tourné autour de lui si vite que sa poussière n’a pas suivi : elle s’est étalée en éventail. Dans l’hémisphère sud, on a vu cet éventail remplir le ciel du soir.",
+        "es": "19 de enero de 2007. Hace seis días, McNaught pasó a solo 26 millones de km del Sol, mucho más cerca que Mercurio. Giró a su alrededor tan rápido que su polvo no pudo seguirlo: se abrió en abanico. En el hemisferio sur se vio ese abanico llenar el cielo del anochecer.",
+        "pt-BR": "19 de janeiro de 2007. Há seis dias, o McNaught passou a apenas 26 milhões de km do Sol, bem mais perto do que Mercúrio. Ele deu a volta tão rápido que a sua poeira não conseguiu acompanhar: ela se abriu em leque. No hemisfério sul, as pessoas viram esse leque encher o céu do anoitecer."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2024-10-14T18:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "tsuchinshan-atlas",
+      "tails": "earth"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 October 2024. Tsuchinshan-ATLAS seems to have a tail that points towards the Sun. It is a trick of the view. That day the Earth crosses the plane of its orbit: we see the sheet of dust exactly from its edge. The heaviest grains, which lag far behind, show up on the other side of the head.",
+        "fr": "14 octobre 2024. Tsuchinshan-ATLAS semble avoir une queue qui pointe vers le Soleil. C’est un effet de vue. Ce jour-là, la Terre traverse le plan de son orbite : on voit la nappe de poussière exactement par la tranche. Les grains les plus lourds, restés loin en arrière, dépassent de l’autre côté de la tête.",
+        "es": "14 de octubre de 2024. Tsuchinshan-ATLAS parece tener una cola que apunta hacia el Sol. Es un efecto de la perspectiva. Ese día la Tierra cruza el plano de su órbita: vemos la capa de polvo exactamente de canto. Los granos más pesados, que se han quedado muy atrás, asoman al otro lado de la cabeza.",
+        "pt-BR": "14 de outubro de 2024. O Tsuchinshan-ATLAS parece ter uma cauda que aponta para o Sol. É um efeito da perspectiva. Nesse dia, a Terra atravessa o plano da órbita dele: vemos o lençol de poeira exatamente de lado. Os grãos mais pesados, que ficaram muito para trás, aparecem do outro lado da cabeça."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour calculated: the direction of the tails, from the motion of the comet, sunlight and an average solar wind. Checked against the angles astronomers published, it is right to within a few degrees. What it represented: the brightness and the exact colours. The length comes from one measurement made in the sky for each comet.",
+        "fr": "Ce que cette visite a calculé : la direction des queues, d’après le mouvement de la comète, la lumière du Soleil et un vent solaire moyen. Comparée aux angles publiés par les astronomes, elle est juste à quelques degrés près. Ce qu’elle a représenté : l’éclat et la couleur exacte. La longueur vient, pour chaque comète, d’un relevé fait dans le ciel.",
+        "es": "Lo que esta visita ha calculado: la dirección de las colas, a partir del movimiento del cometa, la luz del Sol y un viento solar medio. Comparada con los ángulos publicados por los astrónomos, es correcta con un margen de unos pocos grados. Lo que ha representado: el brillo y el color exacto. La longitud viene, para cada cometa, de una medida hecha en el cielo.",
+        "pt-BR": "O que esta visita calculou: a direção das caudas, a partir do movimento do cometa, da luz do Sol e de um vento solar médio. Comparada com os ângulos publicados pelos astrônomos, ela está certa com uma margem de poucos graus. O que ela representou: o brilho e a cor exata. O comprimento vem, para cada cometa, de uma medida feita no céu."
+      }
+    }
+  ]
+}
