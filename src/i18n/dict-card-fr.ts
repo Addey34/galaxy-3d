@@ -9,11 +9,10 @@ export const cardFr: Record<CardMessageKey, string> = {
   'interior.scale':
     'Dessiné à l’échelle, de la surface en haut au centre en bas. Les couleurs sont choisies. Un trait en pointillés marque l’incertitude publiée.',
   'interior.range': '{from} à {to}{unit}',
-  'interior.percentSign': ' %',
   'interior.max': 'au plus {amount}',
   'interior.thickness': 'épaisseur : {amount}',
   'interior.radius': 'rayon : {amount}',
-  'interior.percent': 'rayon : {percent} du total, soit {amount}',
+  'interior.percent': 'rayon : {percent} % du total, soit {amount}',
   'interior.deducedThickness':
     'épaisseur déduite des autres couches : environ {amount}',
   'interior.deducedRadius':

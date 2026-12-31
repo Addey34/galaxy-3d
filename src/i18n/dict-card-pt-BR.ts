@@ -9,11 +9,10 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'interior.scale':
     'Desenhado em escala, da superfície no alto ao centro embaixo. As cores foram escolhidas. Uma linha tracejada marca a incerteza publicada.',
   'interior.range': '{from} a {to}{unit}',
-  'interior.percentSign': '%',
   'interior.max': 'no máximo {amount}',
   'interior.thickness': 'espessura: {amount}',
   'interior.radius': 'raio: {amount}',
-  'interior.percent': 'raio: {percent} do total, ou seja, {amount}',
+  'interior.percent': 'raio: {percent}% do total, ou seja, {amount}',
   'interior.deducedThickness':
     'espessura deduzida das outras camadas: cerca de {amount}',
   'interior.deducedRadius':

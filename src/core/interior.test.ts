@@ -12,10 +12,8 @@ import {
 } from './interior';
 
 const worlds = interiors.worlds as unknown as Record<string, Interior>;
-const text: InteriorText = (key, vars = {}) =>
-  key === 'interior.percentSign'
-    ? '%'
-    : `${key.slice(9)} ${Object.values(vars).join(' ')}`;
+const text: InteriorText = (key, vars) =>
+  `${key.slice(9)} ${Object.values(vars).join(' ')}`;
 const km = (v: number) => ({ value: v, unit: 'km' });
 const plain = (n: number, d: number) => String(Number(n.toFixed(d)));
 const said = (id: string) =>
@@ -63,7 +61,7 @@ describe('l’intérieur des mondes', () => {
     expect(said('titan')[1]).toBe('thickness 378 (−150, +151) km');
     expect(said('callisto')[0]).toBe('thickness max 350 km');
     expect(said('enceladus')[2]).toBe('deducedRadius 191 km');
-    expect(said('saturn')[1]).toBe('percent 60% 36200 km');
+    expect(said('saturn')[1]).toBe('percent 60 36200 km');
   });
 
   it('donne au guetteur des sources un mot à chercher sur chaque page', () => {

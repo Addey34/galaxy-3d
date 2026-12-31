@@ -44,10 +44,9 @@ export type InteriorText = (
     | 'interior.thickness'
     | 'interior.radius'
     | 'interior.percent'
-    | 'interior.percentSign'
     | 'interior.deducedThickness'
     | 'interior.deducedRadius',
-  vars?: Record<string, string>
+  vars: Record<string, string>
 ) => string;
 
 /** Trois chiffres significatifs : une couche déduite n'en sait pas plus que ses voisines. */
@@ -105,10 +104,7 @@ export function layerMeasure(
   const amount = amountOf((n) => number(km(n), !percent), ` ${unit}`);
   return percent
     ? text('interior.percent', {
-        percent: amountOf(
-          (n) => format(n, Number.isInteger(n) ? 0 : 1),
-          text('interior.percentSign')
-        ),
+        percent: amountOf((n) => format(n, Number.isInteger(n) ? 0 : 1), ''),
         // Une conversion n'a pas la précision de la mesure : sans son incertitude.
         amount: amountOf((n) => number(km(n), false), ` ${unit}`, true),
       })

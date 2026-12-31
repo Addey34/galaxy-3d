@@ -17,11 +17,10 @@ export const cardEn = {
   'interior.scale':
     'Drawn to scale, from the surface at the top to the centre at the bottom. The colours are chosen. A dashed line marks the published uncertainty.',
   'interior.range': '{from} to {to}{unit}',
-  'interior.percentSign': '%',
   'interior.max': 'at most {amount}',
   'interior.thickness': 'thickness: {amount}',
   'interior.radius': 'radius: {amount}',
-  'interior.percent': 'radius: {percent} of the whole, or {amount}',
+  'interior.percent': 'radius: {percent}% of the whole, or {amount}',
   'interior.deducedThickness':
     'thickness worked out from the other layers: about {amount}',
   'interior.deducedRadius':
