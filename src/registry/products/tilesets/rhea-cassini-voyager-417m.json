@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "rhea-cassini-voyager-417m",
+  "type": "tileset",
+  "body": "rhea",
+  "title": "Rhea Cassini - Voyager global mosaic, 417 m (Rhea_Cassini_Voyager_mosaic_global_417m, PIA14928)",
+  "providerId": "galaxy-data-tiles",
+  "mission": "Cassini-Huygens, Voyager 1, Voyager 2",
+  "instrument": "Imaging Science Subsystem (Cassini) and ISS (Voyager)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/rhea-cassini-voyager-417m/df3ad43a1e8b/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 0,
+    "maxLevel": 5
+  },
+  "publishedPixelsPerDegree": 32,
+  "acquired": {
+    "interval": [
+      [
+        "1980-08-27T00:38:57Z",
+        "2012-05-13T11:32:06Z"
+      ]
+    ],
+    "basis": "candidate-envelope"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/rhea-cassini-voyager-417m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeology.usgs.gov/search/map/rhea_cassini_voyager_global_mosaic_417m"
+    },
+    {
+      "rel": "via",
+      "href": "https://opus.pds-rings.seti.org/opus/api/data.json?target=RHEA&instrument=Voyager+ISS&cols=opusid,instrument,time1,time2&limit=1&order=time1"
+    },
+    {
+      "rel": "via",
+      "href": "https://opus.pds-rings.seti.org/opus/api/data.json?target=RHEA&instrument=Cassini+ISS&time2=2012-08-16&cols=opusid,instrument,time1,time2&limit=1&order=-time1"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/Space Science Institute, Cassini ISS Team; NASA Voyager Imaging Team",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "USGS Astrogeology Science Center",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://astrogeology.usgs.gov/search/map/rhea_cassini_voyager_global_mosaic_417m"
+    }
+  ],
+  "verified": "2026-12-31"
+}

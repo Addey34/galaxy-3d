@@ -1,0 +1,119 @@
+{
+  "id": "europa-galileo-thrace-macula-44m",
+  "body": "europa",
+  "source": {
+    "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESTHRACE01/17ESTHRACE01_GalileoSSI_Equi.tif",
+    "bytes": 11131026,
+    "sha256": "8d33b42f5b898ac60d6d515edfa9cd935703f0f756fdb058bd0e2e556c2feebb",
+    "width": 3449,
+    "height": 1944,
+    "channels": 1,
+    "format": "GeoTIFF flottant 32 bits (USGS, I/F)",
+    "productId": "17ESTHRACE01_GalileoSSI_Equi",
+    "productVersion": null,
+    "productCreated": null,
+    "productWidth": 3449,
+    "productHeight": 1944,
+    "stretch": {
+      "offset": -28.51,
+      "slope": 352.309
+    },
+    "pixelsPerDegree": 619.1158855710795,
+    "standardParallel": 0,
+    "centerLongitude": 180,
+    "radiusKm": 1560.8,
+    "georeferenceDeviationDeg": {
+      "MaximumLatitude": 0.0007324361414760006,
+      "MinimumLatitude": -0.0005921928057617265,
+      "MinimumLongitude": -0.0015457461664993843,
+      "MaximumLongitude": 0.00034377027517962233
+    }
+  },
+  "region": {
+    "bbox": [
+      -175.78125,
+      -49.21875,
+      -168.75,
+      -45
+    ],
+    "levels": [
+      7,
+      8,
+      9
+    ],
+    "writtenLevels": [
+      7,
+      8,
+      9
+    ],
+    "fill": {
+      "base": "europa-voyager-galileossi-global-500m",
+      "level": 5
+    },
+    "dnPerUnit": 1,
+    "toneMatch": {
+      "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+      "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+      "baseMeanDn": 141.13,
+      "regionMean": 0.48151,
+      "samples": 108443,
+      "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+    },
+    "photometry": {
+      "validSamples": 2710822,
+      "nullSamples": 3994034,
+      "meanReflectance": 141.1299384857976,
+      "maxReflectance": 314.9817199707031,
+      "clippedHighFraction": 0.0019278285331903017,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "7": {
+        "written": 9,
+        "skipped": 11,
+        "filled": 9
+      },
+      "8": {
+        "written": 24,
+        "skipped": 30,
+        "filled": 20
+      },
+      "9": {
+        "written": 81,
+        "skipped": 89,
+        "filled": 43
+      }
+    },
+    "probes": [
+      {
+        "level": 7,
+        "row": 97,
+        "column": 5
+      },
+      {
+        "level": 9,
+        "row": 389,
+        "column": 21
+      }
+    ],
+    "provenance": {
+      "sequence": "17ESTHRACE01",
+      "imageStart": "1998-09-26T03:46:15Z",
+      "imageStop": "1998-09-26T03:46:32Z",
+      "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 7,
+  "maxLevel": 9,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "7dc744610743",
+  "tileCount": 114,
+  "totalBytes": 958707
+}

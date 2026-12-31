@@ -186,6 +186,65 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
     ['dawn.fc1', 'dawn.fc2'],
     'Framing Camera (FC)'
   ),
+  link(
+    'io-galileo-voyager-colour-1km',
+    'voyager1',
+    VOYAGER1_ISS,
+    'ISS (Voyager)'
+  ),
+  link(
+    'io-galileo-voyager-colour-1km',
+    'galileo',
+    GALILEO_SSI,
+    'Solid State Imaging (Galileo)'
+  ),
+  link(
+    'io-galileo-voyager-stereo-dem',
+    'voyager1',
+    VOYAGER1_ISS,
+    'ISS (Voyager)'
+  ),
+  link(
+    'io-galileo-voyager-stereo-dem',
+    'galileo',
+    GALILEO_SSI,
+    'Solid State Imaging (Galileo)'
+  ),
+  link(
+    'rhea-cassini-voyager-417m',
+    'cassini',
+    CASSINI_ISS,
+    'Imaging Science Subsystem (Cassini)'
+  ),
+  link('rhea-cassini-voyager-417m', 'voyager1', VOYAGER1_ISS, 'ISS (Voyager)'),
+  link('rhea-cassini-voyager-417m', 'voyager2', VOYAGER2_ISS, 'ISS (Voyager)'),
+  link(
+    'tethys-cassini-293m',
+    'cassini',
+    CASSINI_ISS,
+    'Imaging Science Subsystem (ISS)'
+  ),
+  // Les images de Galileo posées sur la carte d'Europe : une séquence de prises de vues chacune.
+  ...[
+    'europa-galileo-conamara-chaos-9m',
+    'europa-galileo-bright-plains-20m',
+    'europa-galileo-castalia-macula-19m',
+    'europa-galileo-manannan-20m',
+    'europa-galileo-yelland-linea-25m',
+    'europa-galileo-mottled-terrain-12m',
+    'europa-galileo-tyre-169m',
+    'europa-galileo-northern-ridges-32m',
+    'europa-galileo-libya-linea-42m',
+    'europa-galileo-thrace-macula-44m',
+    'europa-galileo-agenor-linea-west-46m',
+    'europa-galileo-agenor-linea-east-46m',
+    'europa-galileo-disrupted-terrain-55m',
+    'europa-galileo-cilix-62m',
+    'europa-galileo-rhadamanthys-linea-63m',
+    'europa-galileo-niamh-67m',
+    'europa-galileo-northern-plains-165m',
+    'europa-galileo-dark-material-25m',
+  ].map((id) => link(id, 'galileo', GALILEO_SSI, 'Solid State Imaging (SSI)')),
   // Textures de base : la preuve est dans le nom du fournisseur ou la résolution de la source.
   link(
     'ariel-surface',

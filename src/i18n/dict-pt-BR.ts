@@ -447,11 +447,11 @@ export const ptBR: Record<MessageKey, string> = {
   'surface.relief.filled':
     '{percent} % da superfície sem medição, preenchidos por interpolação',
   'surface.relief.coverage':
-    '{measured} % da superfície medida, {edge} % interpolados em {km} km na borda da área medida, {none} % sem medição (esfera de referência, sem relevo)',
+    '{measured} % da superfície medida, {edge} % interpolados em {km} km na borda da área medida, {none} % sem medição (superfície de referência, sem relevo)',
   'surface.relief.here.none':
-    'sem medição sob a visada: o solo desenhado é a esfera de referência, não uma superfície medida',
+    'sem medição sob a visada: o solo desenhado é a superfície de referência, não uma superfície medida',
   'surface.relief.here.edge':
-    'borda da área medida: relevo interpolado em direção à esfera de referência',
+    'borda da área medida: relevo interpolado em direção à superfície de referência',
   'settings.surfaceCompare': 'Comparar com o ano',
   'settings.surfaceCompare.none': 'Sem comparação',
   'settings.weatherLink': 'Camadas meteorológicas da Terra…',

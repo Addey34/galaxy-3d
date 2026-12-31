@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "europa-galileo-northern-plains-165m",
+  "type": "tileset",
+  "body": "europa",
+  "title": "Galileo controlled mosaic, the northern plains near 60° N, 143° E, 165 m (19ESNORPLN01), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      135,
+      56.25,
+      149.0625,
+      64.6875
+    ]
+  },
+  "mission": "Galileo",
+  "instrument": "Solid State Imaging (SSI)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-northern-plains-165m/b129b7254769/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 6,
+    "maxLevel": 7
+  },
+  "publishedPixelsPerDegree": 165.1,
+  "acquired": {
+    "interval": [
+      [
+        "1999-02-01T01:54:40Z",
+        "1999-02-01T01:55:15Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/europa-galileo-northern-plains-165m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/19ESNORPLN01/19ESNORPLN01_GalileoSSI_Equi.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "name": "NASA/JPL, Galileo SSI Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

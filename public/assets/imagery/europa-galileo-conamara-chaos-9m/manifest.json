@@ -1,0 +1,151 @@
+{
+  "id": "europa-galileo-conamara-chaos-9m",
+  "body": "europa",
+  "source": {
+    "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E6ESBRTPLN01/E6ESBRTPLN01_GalileoSSI_Equi.tif",
+    "bytes": 9056496,
+    "sha256": "7c4b2f6e488784a4a661168261cb0bedfbc5a3cb87f8c3db6823c4de946f1828",
+    "width": 3682,
+    "height": 966,
+    "channels": 1,
+    "format": "GeoTIFF flottant 32 bits (USGS, I/F)",
+    "productId": "E6ESBRTPLN01_GalileoSSI_Equi",
+    "productVersion": null,
+    "productCreated": null,
+    "productWidth": 3682,
+    "productHeight": 966,
+    "stretch": {
+      "offset": 46.9538,
+      "slope": 431.089
+    },
+    "inset": {
+      "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESCHAOS_01/12ESCHAOS_01_GalileoSSI_Equi.tif",
+      "bytes": 18922202,
+      "sha256": "4b97ae10d3162fd69b8d86691712a01291f188d46a48cb3b23060ab4e1d9d598",
+      "productId": "12ESCHAOS_01_GalileoSSI_Equi",
+      "pixelsPerDegree": 3026.7887739030552,
+      "stretch": {
+        "offset": -5.53409,
+        "slope": 282.668
+      }
+    },
+    "pixelsPerDegree": 513.9829993420283,
+    "standardParallel": 0,
+    "centerLongitude": 180,
+    "radiusKm": 1560.8,
+    "georeferenceDeviationDeg": {
+      "MaximumLatitude": 0.0016617692672173945,
+      "MinimumLatitude": 0.0006058148965060184,
+      "MinimumLongitude": -0.0017615233506802497,
+      "MaximumLongitude": -0.0006526457385547246
+    }
+  },
+  "region": {
+    "bbox": [
+      81.5625,
+      8.4375,
+      90,
+      11.25
+    ],
+    "levels": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "writtenLevels": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "fill": {
+      "base": "europa-voyager-galileossi-global-500m",
+      "level": 5
+    },
+    "dnPerUnit": 1,
+    "toneMatch": {
+      "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+      "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+      "baseMeanDn": 111.066,
+      "regionMean": 0.148722,
+      "samples": 230927,
+      "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+    },
+    "photometry": {
+      "validSamples": 2078370,
+      "nullSamples": 1478442,
+      "meanReflectance": 111.06156089740794,
+      "maxReflectance": 348.6311340332031,
+      "clippedHighFraction": 0.002501479524819931,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "6": {
+        "written": 3,
+        "skipped": 5,
+        "filled": 3
+      },
+      "7": {
+        "written": 5,
+        "skipped": 16,
+        "filled": 5
+      },
+      "8": {
+        "written": 21,
+        "skipped": 27,
+        "filled": 21
+      },
+      "9": {
+        "written": 78,
+        "skipped": 76,
+        "filled": 51
+      },
+      "10": {
+        "written": 295,
+        "skipped": 209,
+        "filled": 123
+      },
+      "11": {
+        "written": 1110,
+        "skipped": 776,
+        "filled": 246
+      }
+    },
+    "probes": [
+      {
+        "level": 6,
+        "row": 28,
+        "column": 94
+      },
+      {
+        "level": 11,
+        "row": 912,
+        "column": 3023
+      }
+    ],
+    "provenance": {
+      "sequence": "E6ESBRTPLN01, 12ESCHAOS_01",
+      "imageStart": "1997-02-20T16:47:07Z",
+      "imageStop": "1997-12-16T11:59:42Z",
+      "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 6,
+  "maxLevel": 11,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "08e7f749b101",
+  "tileCount": 1512,
+  "totalBytes": 8611020
+}

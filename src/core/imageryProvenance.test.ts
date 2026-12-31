@@ -100,14 +100,18 @@ describe('ce que les fiches déclarent', () => {
    * Encelade n'y est PAS : sa fiche déclare la phase orbitale de Cassini (2004-07-01 à
    * 2017-09-15, règle de Mercure et de MESSENGER), une borne de mission et non une enveloppe
    * d'images candidates, et la dire « images candidates » serait inexact. Ajouter un corps à
-   * cette liste exige sa dérivation ; l'en retirer exige de dire pourquoi.
+   * cette liste exige sa dérivation ; l'en retirer exige de dire pourquoi. Io, Rhéa et Téthys
+   * (2026-12-31) : première et dernière image de la lune à l'index OPUS des anneaux du PDS, missions de la mosaïque.
    */
   const QUALIFIED_ENVELOPE_BODIES = [
     'callisto',
     'charon',
     'dione',
     'ganymede',
+    'io',
     'pluto',
+    'rhea',
+    'tethys',
     'triton',
   ];
 

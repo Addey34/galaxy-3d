@@ -16,6 +16,48 @@
       "maxLevel": 6,
       "jpegQuality": 85
     },
+    "io-galileo-voyager-colour-1km": {
+      "_doc": "Lot 19. La mosaique en couleur de l'USGS (11 445 px), que NASA Trek ne sert qu'a 8 192 px. Orientation tranchee par recouvrement avec la texture du globe : decalage 0, correlation 0,9996.",
+      "body": "io",
+      "source": {
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km.tif",
+        "bytes": 196637696,
+        "width": 11445,
+        "height": 5723,
+        "channels": 3
+      },
+      "tileSizePx": 256,
+      "maxLevel": 5,
+      "jpegQuality": 85
+    },
+    "rhea-cassini-voyager-417m": {
+      "_doc": "Lot 19. Mosaique de l'USGS (11 520 px), que NASA Trek ne sert qu'a 8 192 px. Son etiquette annonce un centre a 180 degres : faux pour l'orientation, tranchee par recouvrement avec la texture du globe (decalage 0, correlation 0,998 ; demi-tour, -0,14).",
+      "body": "rhea",
+      "source": {
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Rhea_Cassini_Voyager_mosaic_global_417m.tif",
+        "bytes": 66401915,
+        "width": 11520,
+        "height": 5760,
+        "channels": 1
+      },
+      "tileSizePx": 256,
+      "maxLevel": 5,
+      "jpegQuality": 85
+    },
+    "tethys-cassini-293m": {
+      "_doc": "Lot 19. Mosaique de l'USGS (11 520 px), que NASA Trek ne sert qu'a 8 192 px. Orientation tranchee par recouvrement avec la texture du globe : decalage 0, correlation 0,9994.",
+      "body": "tethys",
+      "source": {
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Tethys_Cassini_mosaic_global_293m.tif",
+        "bytes": 66401923,
+        "width": 11520,
+        "height": 5760,
+        "channels": 1
+      },
+      "tileSizePx": 256,
+      "maxLevel": 5,
+      "jpegQuality": 85
+    },
     "enceladus-cassini-schenk-mosaic-100m": {
       "body": "enceladus",
       "_doc": "GAL-ICY-WORLDS-001. Mosaique globale de Schenk et McKinnon (2024), de la MEME controle photogrammetrique que le MNT servi : le MNT vu contre elle est aligne a 0,2 km pres (mesure), contre une mediane de 1,6 km et jusqu'a 3 km pour la mosaique Trek de 110 m. GeoTIFF flottant, grille 16 098 x 8 049 a 100 m dont la premiere et la derniere ligne sont du remplissage (valeur absente, verifie) ; etirement lineaire entre les percentiles 0,5 et 99,5, ecrit au manifeste.",
@@ -5519,6 +5561,1390 @@
         "providers": [
           {
             "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-conamara-chaos-9m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E6ESBRTPLN01/E6ESBRTPLN01_GalileoSSI_Equi.tif",
+        "bytes": 9056496,
+        "sha256": "7c4b2f6e488784a4a661168261cb0bedfbc5a3cb87f8c3db6823c4de946f1828",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E6ESBRTPLN01/E6ESBRTPLN01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1512
+        },
+        "stretch": {
+          "offset": 46.9538,
+          "slope": 431.089
+        },
+        "inset": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESCHAOS_01/12ESCHAOS_01_GalileoSSI_Equi.tif",
+          "bytes": 18922202,
+          "sha256": "4b97ae10d3162fd69b8d86691712a01291f188d46a48cb3b23060ab4e1d9d598",
+          "label": {
+            "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESCHAOS_01/12ESCHAOS_01_GalileoSSI_Equi.isis.lbl",
+            "bytes": 1512
+          },
+          "stretch": {
+            "offset": -5.53409,
+            "slope": 282.668
+          }
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "E6ESBRTPLN01, 12ESCHAOS_01",
+        "imageStart": "1997-02-20T16:47:07Z",
+        "imageStop": "1997-12-16T11:59:42Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 111.066,
+        "regionMean": 0.148722,
+        "samples": 230927,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Conamara Chaos, 9 m and 53 m (E6ESBRTPLN01, 12ESCHAOS_01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "publishedPixelsPerDegree": 3026.79,
+        "acquired": [
+          [
+            "1997-02-20T16:47:07Z",
+            "1997-02-20T16:47:33Z"
+          ],
+          [
+            "1997-12-16T11:59:07Z",
+            "1997-12-16T11:59:42Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E6ESBRTPLN01/E6ESBRTPLN01_GalileoSSI_Equi.tif",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESCHAOS_01/12ESCHAOS_01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-bright-plains-20m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E6ESBRTPLN02/E6ESBRTPLN02_GalileoSSI_Equi.tif",
+        "bytes": 18573369,
+        "sha256": "ada6a7907245d5353e55479894a3e73e298372f6dea9815fd6aebcd0e3b0fc6d",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E6ESBRTPLN02/E6ESBRTPLN02_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1510
+        },
+        "stretch": {
+          "offset": 75.9985,
+          "slope": 391.18
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "E6ESBRTPLN02",
+        "imageStart": "1997-02-20T16:58:15Z",
+        "imageStop": "1997-02-20T16:58:49Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 130.316,
+        "regionMean": 0.138855,
+        "samples": 268412,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, the ridged plains north of Conamara Chaos, 20 m (E6ESBRTPLN02), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1997-02-20T16:58:15Z",
+            "1997-02-20T16:58:49Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E6ESBRTPLN02/E6ESBRTPLN02_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-castalia-macula-19m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESDRKSPT01/14ESDRKSPT01_GalileoSSI_Equi.tif",
+        "bytes": 20119844,
+        "sha256": "8ec35807f677a51eb83aeb3482ff0352dd5a3582ba0de8e57ee3ba13afb61687",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESDRKSPT01/14ESDRKSPT01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1511
+        },
+        "stretch": {
+          "offset": -111.872,
+          "slope": 403.366
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "14ESDRKSPT01",
+        "imageStart": "1998-03-29T13:18:39Z",
+        "imageStop": "1998-03-29T13:19:22Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 103.117,
+        "regionMean": 0.532987,
+        "samples": 99873,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Castalia Macula, 19 m (14ESDRKSPT01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-03-29T13:18:39Z",
+            "1998-03-29T13:19:22Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESDRKSPT01/14ESDRKSPT01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-manannan-20m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESCRATER02/14ESCRATER02_GalileoSSI_Equi.tif",
+        "bytes": 14823532,
+        "sha256": "9ea2e5d5ca0988e2d22385c5af17f235a9f517f9596a04e6e117349a036b474b",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESCRATER02/14ESCRATER02_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1512
+        },
+        "stretch": {
+          "offset": -138.371,
+          "slope": 452.714
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "14ESCRATER02",
+        "imageStart": "1998-03-29T13:17:12Z",
+        "imageStop": "1998-03-29T13:17:47Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 128.373,
+        "regionMean": 0.58921,
+        "samples": 226145,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Manannán crater, 20 m (14ESCRATER02), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-03-29T13:17:12Z",
+            "1998-03-29T13:17:47Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESCRATER02/14ESCRATER02_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-yelland-linea-25m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESWEDGE_02/12ESWEDGE_02_GalileoSSI_Equi.tif",
+        "bytes": 13088856,
+        "sha256": "8fbd6a500e90cd638072d38a3c1a05fc3d02fb7c199e3e9a63009f471496c61a",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESWEDGE_02/12ESWEDGE_02_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1518
+        },
+        "stretch": {
+          "offset": -41.2902,
+          "slope": 309.697
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "12ESWEDGE_02",
+        "imageStart": "1997-12-16T12:08:19Z",
+        "imageStop": "1997-12-16T12:08:49Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 139.447,
+        "regionMean": 0.583593,
+        "samples": 31138,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Yelland Linea, 25 m (12ESWEDGE_02), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1997-12-16T12:08:19Z",
+            "1997-12-16T12:08:49Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESWEDGE_02/12ESWEDGE_02_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-mottled-terrain-12m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESMOTTLE02/12ESMOTTLE02_GalileoSSI_Equi.tif",
+        "bytes": 18492839,
+        "sha256": "05b4f8bd4e271bc9d85dab50b58714222807e61b5928002b400dec358520e1d4",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESMOTTLE02/12ESMOTTLE02_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1518
+        },
+        "stretch": {
+          "offset": -117.042,
+          "slope": 342.054
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "12ESMOTTLE02",
+        "imageStart": "1997-12-16T12:04:09Z",
+        "imageStop": "1997-12-16T12:04:26Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 124.353,
+        "regionMean": 0.705724,
+        "samples": 135353,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, the mottled terrain near 13° S, 127° E, 12 m (12ESMOTTLE02), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1997-12-16T12:04:09Z",
+            "1997-12-16T12:04:26Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESMOTTLE02/12ESMOTTLE02_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-tyre-169m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESTYREHR01/14ESTYREHR01_GalileoSSI_Equi.tif",
+        "bytes": 31769499,
+        "sha256": "d00d3c5e58488bef4aa4d23700bdeb7f2fdcb347b328dcb759f3277398a86a22",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESTYREHR01/14ESTYREHR01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1513
+        },
+        "stretch": {
+          "offset": 93.5566,
+          "slope": 428.899
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "14ESTYREHR01",
+        "imageStart": "1998-03-29T14:07:11Z",
+        "imageStop": "1998-03-29T14:08:20Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 158.965,
+        "regionMean": 0.152504,
+        "samples": 208446,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Tyre, 169 m (14ESTYREHR01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-03-29T14:07:11Z",
+            "1998-03-29T14:08:20Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESTYREHR01/14ESTYREHR01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-northern-ridges-32m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/11ESMORPHY01/11ESMORPHY01_GalileoSSI_Equi.tif",
+        "bytes": 21835783,
+        "sha256": "5e065ab4be991305b1c0cc0c5318f8f22461e3176a0d619324053299d3d9342e",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/11ESMORPHY01/11ESMORPHY01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1512
+        },
+        "stretch": {
+          "offset": 133.748,
+          "slope": 206.9
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "11ESMORPHY01",
+        "imageStart": "1997-11-06T20:39:54Z",
+        "imageStop": "1997-11-06T20:40:55Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 167.46,
+        "regionMean": 0.162936,
+        "samples": 139974,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, the ridged and chaotic terrain near 36° N, 87° W, 32 m (11ESMORPHY01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1997-11-06T20:39:54Z",
+            "1997-11-06T20:40:55Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/11ESMORPHY01/11ESMORPHY01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-libya-linea-42m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESLIBLIN01/17ESLIBLIN01_GalileoSSI_Equi.tif",
+        "bytes": 7803783,
+        "sha256": "b61e292a05d7c81b5c487c3e08337a93f8ed9bc324e4308a140bac7f7ac86087",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESLIBLIN01/17ESLIBLIN01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1511
+        },
+        "stretch": {
+          "offset": 18.7625,
+          "slope": 288.113
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "17ESLIBLIN01",
+        "imageStart": "1998-09-26T03:47:50Z",
+        "imageStop": "1998-09-26T03:47:59Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 150.275,
+        "regionMean": 0.456461,
+        "samples": 213230,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Libya Linea, 42 m (17ESLIBLIN01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-09-26T03:47:50Z",
+            "1998-09-26T03:47:59Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESLIBLIN01/17ESLIBLIN01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-thrace-macula-44m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESTHRACE01/17ESTHRACE01_GalileoSSI_Equi.tif",
+        "bytes": 11131026,
+        "sha256": "8d33b42f5b898ac60d6d515edfa9cd935703f0f756fdb058bd0e2e556c2feebb",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESTHRACE01/17ESTHRACE01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1515
+        },
+        "stretch": {
+          "offset": -28.51,
+          "slope": 352.309
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "17ESTHRACE01",
+        "imageStart": "1998-09-26T03:46:15Z",
+        "imageStop": "1998-09-26T03:46:32Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 141.13,
+        "regionMean": 0.48151,
+        "samples": 108443,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Thrace Macula, 44 m (17ESTHRACE01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-09-26T03:46:15Z",
+            "1998-09-26T03:46:32Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESTHRACE01/17ESTHRACE01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-agenor-linea-west-46m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESAGENOR03/17ESAGENOR03_GalileoSSI_Equi_1.tif",
+        "bytes": 30923467,
+        "sha256": "71e17255f03b8f2f8c65d8fff3b4f664c8ca3a0460af3ea1099427aa88e26454",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESAGENOR03/17ESAGENOR03_GalileoSSI_Equi_1.isis.lbl",
+          "bytes": 6064
+        },
+        "stretch": {
+          "offset": 73.07,
+          "slope": 324.9
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "17ESAGENOR03",
+        "imageStart": "1998-09-26T03:43:30Z",
+        "imageStop": "1998-09-26T03:45:05Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 149.899,
+        "regionMean": 0.236469,
+        "samples": 117941,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, western Agenor Linea, 46 m (17ESAGENOR03), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-09-26T03:43:30Z",
+            "1998-09-26T03:45:05Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESAGENOR03/17ESAGENOR03_GalileoSSI_Equi_1.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-agenor-linea-east-46m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESAGENOR03/17ESAGENOR03_GalileoSSI_Equi_2.tif",
+        "bytes": 10288966,
+        "sha256": "14c0d0ed7c47f3acc3b9fe19631cb9829c3e853c9d004df209e3416e9cc65e51",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESAGENOR03/17ESAGENOR03_GalileoSSI_Equi_2.isis.lbl",
+          "bytes": 6064
+        },
+        "stretch": {
+          "offset": 24.2448,
+          "slope": 297.504
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "17ESAGENOR03",
+        "imageStart": "1998-09-26T03:43:30Z",
+        "imageStop": "1998-09-26T03:45:05Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 164.205,
+        "regionMean": 0.470449,
+        "samples": 153361,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, eastern Agenor Linea, 46 m (17ESAGENOR03), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-09-26T03:43:30Z",
+            "1998-09-26T03:45:05Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESAGENOR03/17ESAGENOR03_GalileoSSI_Equi_2.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-disrupted-terrain-55m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESDISSTR01/17ESDISSTR01_GalileoSSI_Equi.tif",
+        "bytes": 6831106,
+        "sha256": "7e38e5804b1735f7bde9fcf3137de725d2a76f92095ef6974e5765ef0edd9563",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESDISSTR01/17ESDISSTR01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1515
+        },
+        "stretch": {
+          "offset": 32.5422,
+          "slope": 408.96
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "17ESDISSTR01",
+        "imageStart": "1998-09-26T03:41:55Z",
+        "imageStop": "1998-09-26T03:42:03Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 133.612,
+        "regionMean": 0.247138,
+        "samples": 181562,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, the disrupted terrain near 29° S, 142° E, 55 m (17ESDISSTR01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-09-26T03:41:55Z",
+            "1998-09-26T03:42:03Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESDISSTR01/17ESDISSTR01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-cilix-62m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/15ESCILIXS02/15ESCILIXS02_GalileoSSI_Equi.tif",
+        "bytes": 11135859,
+        "sha256": "d02338706aa6bb5cec01acc2bcfd0f87867c97cd5fac4786c4343739269af311",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/15ESCILIXS02/15ESCILIXS02_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1512
+        },
+        "window": {
+          "west": 170,
+          "east": 179.995,
+          "south": -5,
+          "north": 8
+        },
+        "stretch": {
+          "offset": -106.753,
+          "slope": 326.928
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "15ESCILIXS02",
+        "imageStart": "1998-05-31T21:07:15Z",
+        "imageStop": "1998-05-31T21:08:47Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 129.295,
+        "regionMean": 0.722018,
+        "samples": 248409,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Cilix crater, 62 m (15ESCILIXS02), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-05-31T21:07:15Z",
+            "1998-05-31T21:08:47Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/15ESCILIXS02/15ESCILIXS02_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-rhadamanthys-linea-63m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/19ESRHADAM01/19ESRHADAM01_GalileoSSI_Equi.tif",
+        "bytes": 18803449,
+        "sha256": "c882c6f2ef3ea6f1d558b385ecd3fd2db664f1550ac13a55641d696b81e71fd8",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/19ESRHADAM01/19ESRHADAM01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1514
+        },
+        "stretch": {
+          "offset": 83.4835,
+          "slope": 686.704
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "19ESRHADAM01",
+        "imageStart": "1999-02-01T01:59:44Z",
+        "imageStop": "1999-02-01T02:00:10Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 150.602,
+        "regionMean": 0.0977407,
+        "samples": 121588,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Rhadamanthys Linea, 63 m (19ESRHADAM01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1999-02-01T01:59:44Z",
+            "1999-02-01T02:00:10Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/19ESRHADAM01/19ESRHADAM01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-niamh-67m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESTRPBND01/14ESTRPBND01_GalileoSSI_Equi.tif",
+        "bytes": 7229363,
+        "sha256": "ab312015d0398d70db0c53112c7c13a257f7b9a90b97c97a22892c2042eb2b0e",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESTRPBND01/14ESTRPBND01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1509
+        },
+        "stretch": {
+          "offset": -138.187,
+          "slope": 400.84
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "14ESTRPBND01",
+        "imageStart": "1998-03-29T13:29:21Z",
+        "imageStop": "1998-03-29T13:29:52Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 132.895,
+        "regionMean": 0.676287,
+        "samples": 200138,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, Niamh crater and a triple band, 67 m (14ESTRPBND01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1998-03-29T13:29:21Z",
+            "1998-03-29T13:29:52Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESTRPBND01/14ESTRPBND01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-northern-plains-165m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/19ESNORPLN01/19ESNORPLN01_GalileoSSI_Equi.tif",
+        "bytes": 3511080,
+        "sha256": "490a31e62c18e7d99d2736ce0e35853006c91e74128e17e72c619aa06c1c17ff",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/19ESNORPLN01/19ESNORPLN01_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1514
+        },
+        "stretch": {
+          "offset": 90.4002,
+          "slope": 594.356
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "19ESNORPLN01",
+        "imageStart": "1999-02-01T01:54:40Z",
+        "imageStop": "1999-02-01T01:55:15Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 169.273,
+        "regionMean": 0.132702,
+        "samples": 208803,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, the northern plains near 60° N, 143° E, 165 m (19ESNORPLN01), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1999-02-01T01:54:40Z",
+            "1999-02-01T01:55:15Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/19ESNORPLN01/19ESNORPLN01_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "europa-galileo-dark-material-25m": {
+      "body": "europa",
+      "region": true,
+      "publication": "europa-galileo-005",
+      "source": {
+        "format": "usgs-isis-ortho",
+        "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E4ESDRKMAT02/E4ESDRKMAT02_GalileoSSI_Equi.tif",
+        "bytes": 6317736,
+        "sha256": "2255ae819ada477391bf175a0100ba36701225664a4808965cf8a006faa0bad9",
+        "label": {
+          "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E4ESDRKMAT02/E4ESDRKMAT02_GalileoSSI_Equi.isis.lbl",
+          "bytes": 1513
+        },
+        "stretch": {
+          "offset": 85.903,
+          "slope": 389.782
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "provenance": {
+        "sequence": "E4ESDRKMAT02",
+        "imageStart": "1996-12-19T06:42:45Z",
+        "imageStop": "1996-12-19T06:43:11Z",
+        "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+      },
+      "toneMatch": {
+        "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+        "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 129.58,
+        "regionMean": 0.112055,
+        "samples": 159667,
+        "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "Galileo controlled mosaic, the ridged plains near 5° N, 33° E, 25 m (E4ESDRKMAT02), tile edges completed with the global mosaic",
+        "mission": "Galileo",
+        "instrument": "Solid State Imaging (SSI)",
+        "acquired": [
+          [
+            "1996-12-19T06:42:45Z",
+            "1996-12-19T06:43:11Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics",
+        "via": [
+          "https://doi.org/10.5066/P9VKKK7C",
+          "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E4ESDRKMAT02/E4ESDRKMAT02_GalileoSSI_Equi.tif"
+        ],
+        "providers": [
+          {
+            "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://doi.org/10.5066/P9VKKK7C"
+          },
+          {
+            "name": "NASA/JPL, Galileo SSI Team",
             "roles": [
               "producer"
             ]

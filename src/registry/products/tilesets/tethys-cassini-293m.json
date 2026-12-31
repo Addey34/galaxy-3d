@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "tethys-cassini-293m",
+  "type": "tileset",
+  "body": "tethys",
+  "title": "Tethys Cassini global mosaic, 293 m (Tethys_Cassini_mosaic_global_293m, PIA14931)",
+  "providerId": "galaxy-data-tiles",
+  "mission": "Cassini-Huygens",
+  "instrument": "Imaging Science Subsystem (ISS)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/tethys-cassini-293m/8a2d800103fe/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 0,
+    "maxLevel": 5
+  },
+  "publishedPixelsPerDegree": 32,
+  "acquired": {
+    "interval": [
+      [
+        "2004-02-16T20:24:06Z",
+        "2012-06-28T22:04:53Z"
+      ]
+    ],
+    "basis": "candidate-envelope"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/tethys-cassini-293m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeology.usgs.gov/search/map/tethys_cassini_global_mosaic_293m"
+    },
+    {
+      "rel": "via",
+      "href": "https://opus.pds-rings.seti.org/opus/api/data.json?target=TETHYS&instrument=Cassini+ISS&cols=opusid,instrument,time1,time2&limit=1&order=time1"
+    },
+    {
+      "rel": "via",
+      "href": "https://opus.pds-rings.seti.org/opus/api/data.json?target=TETHYS&instrument=Cassini+ISS&time2=2012-06-30&cols=opusid,instrument,time1,time2&limit=1&order=-time1"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/Space Science Institute, Cassini ISS Team",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "USGS Astrogeology Science Center",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://astrogeology.usgs.gov/search/map/tethys_cassini_global_mosaic_293m"
+    }
+  ],
+  "verified": "2026-12-31"
+}

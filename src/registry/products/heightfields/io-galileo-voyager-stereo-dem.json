@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "io-galileo-voyager-stereo-dem",
+  "type": "heightfield",
+  "body": "io",
+  "title": "Global stereo digital elevation model of Io from Voyager 1 and Galileo images (IoDEM), 1 km grid, heights measured over part of the surface only",
+  "mission": "Voyager 1, Galileo",
+  "instrument": "ISS (Voyager) and Solid State Imaging (Galileo)",
+  "manifest": "assets/height-tiles/io/manifest.json",
+  "generatedBy": "scripts/bake-surface-height-tiles.mjs",
+  "acquired": {
+    "basis": "candidate-envelope",
+    "interval": [
+      [
+        "1979-01-10T08:37:22Z",
+        "2001-10-16T19:23:17Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://trek.nasa.gov/io/TrekWS/rest/cat/metadata/fgdc/html?label=IoDEM"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.1002/2013JE004591"
+    }
+  ],
+  "providers": [
+    {
+      "name": "O. L. White, P. M. Schenk, F. Nimmo and T. Hoogenboom",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "NASA Solar System Treks",
+      "roles": [
+        "host"
+      ],
+      "url": "https://trek.nasa.gov/io/"
+    }
+  ],
+  "verified": "2026-12-31"
+}

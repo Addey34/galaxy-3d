@@ -1828,7 +1828,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'measure.ref.geoid':
     'Les données contiennent aussi l’ondulation du géoïde ({low} à {high}) : au niveau de la mer, une hauteur lit cette valeur, pas zéro.',
   'measure.cov.transition':
-    '{count} échantillons sont dans une transition vers la sphère de référence : interpolés, non mesurés.',
+    '{count} échantillons sont dans une transition vers la surface de référence : interpolés, non mesurés.',
   'measure.cov.none':
     '{count} échantillons n’ont aucune mesure : aucune hauteur n’est donnée pour eux.',
   'measure.cov.unavailable': '{count} échantillons n’ont pas pu être lus.',

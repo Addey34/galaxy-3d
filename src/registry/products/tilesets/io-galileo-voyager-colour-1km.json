@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "io-galileo-voyager-colour-1km",
+  "type": "tileset",
+  "body": "io",
+  "title": "Io Voyager - Galileo SSI colour merged global mosaic, 1 km (Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km)",
+  "providerId": "galaxy-data-tiles",
+  "mission": "Voyager 1, Galileo",
+  "instrument": "ISS (Voyager) and Solid State Imaging (Galileo)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/io-galileo-voyager-colour-1km/2aca338f61f0/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 0,
+    "maxLevel": 5
+  },
+  "publishedPixelsPerDegree": 31.79,
+  "acquired": {
+    "interval": [
+      [
+        "1979-01-10T08:37:22Z",
+        "2001-10-16T19:23:17Z"
+      ]
+    ],
+    "basis": "candidate-envelope"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/io-galileo-voyager-colour-1km/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeology.usgs.gov/search/map/io_voyager_galileo_ssi_false_color_global_mosaic_1km"
+    },
+    {
+      "rel": "via",
+      "href": "https://opus.pds-rings.seti.org/opus/api/data.json?target=IO&instrument=Voyager+ISS&cols=opusid,instrument,time1,time2&limit=1&order=time1"
+    },
+    {
+      "rel": "via",
+      "href": "https://opus.pds-rings.seti.org/opus/api/data.json?target=IO&instrument=Galileo+SSI&cols=opusid,instrument,time1,time2&limit=1&order=-time1"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA Voyager Imaging Science and Galileo SSI Teams",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "USGS Astrogeology Science Center",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://astrogeology.usgs.gov/search/map/io_voyager_galileo_ssi_false_color_global_mosaic_1km"
+    }
+  ],
+  "verified": "2026-12-31"
+}

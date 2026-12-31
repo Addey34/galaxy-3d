@@ -380,8 +380,9 @@ async function openFill(target, src) {
   const { lonEast, latSouth } = regionExtent(src);
   const margin = 180 / 2 ** Math.min(...target.levels);
   const around = {
-    west: src.lonWest - margin,
-    east: lonEast + margin,
+    // La matrice s'arrête à l'antiméridien (Libya Linea, Cilix) : au-delà, aucune tuile à lire.
+    west: Math.max(-180, src.lonWest - margin),
+    east: Math.min(180, lonEast + margin),
     south: Math.max(-90, latSouth - margin),
     north: Math.min(90, src.latTop + margin),
   };
@@ -389,7 +390,11 @@ async function openFill(target, src) {
   return {
     base,
     colour: target.body !== 'moon',
-    colourAt: await sampler(around),
+    // Le bord est EXCLU de la lecture : 180° y désignerait la colonne d'après la dernière.
+    colourAt: await sampler({
+      ...around,
+      east: Math.min(180 - 1e-6, around.east),
+    }),
     allows(level, row, column) {
       const deg = 180 / 2 ** level;
       return (
@@ -510,6 +515,19 @@ async function bakeRegion(id, target) {
         : {}),
       ...(source.window ? { window: source.window } : {}),
       ...(source.quad ? { quad: source.quad } : {}),
+      ...(source.stretch ? { stretch: source.stretch } : {}),
+      ...(src.inset
+        ? {
+            inset: {
+              url: source.inset.url,
+              bytes: src.inset.bytes,
+              sha256: src.inset.sha256,
+              productId: src.inset.label.productId,
+              pixelsPerDegree: src.inset.pixelsPerDegree,
+              stretch: source.inset.stretch,
+            },
+          }
+        : {}),
       pixelsPerDegree: src.pixelsPerDegree,
       standardParallel: src.label.standardParallel,
       centerLongitude: src.label.centerLongitude,

@@ -1,0 +1,435 @@
+{
+  "id": "europa-galileo-005",
+  "additive": true,
+  "note": "Un seul jeu de répertoires hachés immuables, additif : aucun fichier publié n’est remplacé ni supprimé. Rien n’est publié par ce fichier.",
+  "totals": {
+    "regions": 18,
+    "objects": 4585,
+    "bytes": 34125634
+  },
+  "regions": [
+    {
+      "id": "europa-galileo-agenor-linea-east-46m",
+      "body": "europa",
+      "hash": "228517489330",
+      "destination": "assets/imagery/europa-galileo-agenor-linea-east-46m/228517489330/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-agenor-linea-east-46m/228517489330/",
+      "mime": "image/jpeg",
+      "count": 121,
+      "totalBytes": 948205,
+      "tilesPerLevel": {
+        "7": 10,
+        "8": 26,
+        "9": 85
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-agenor-linea-east-46m/objects.json",
+      "inventorySha256": "aa064a6a88d3f1af82cfaac949db9f1c2f139fda12d2d013f4fcb4c81d5f4250"
+    },
+    {
+      "id": "europa-galileo-agenor-linea-west-46m",
+      "body": "europa",
+      "hash": "5f0a42da5df0",
+      "destination": "assets/imagery/europa-galileo-agenor-linea-west-46m/5f0a42da5df0/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-agenor-linea-west-46m/5f0a42da5df0/",
+      "mime": "image/jpeg",
+      "count": 334,
+      "totalBytes": 2737060,
+      "tilesPerLevel": {
+        "7": 25,
+        "8": 75,
+        "9": 234
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-agenor-linea-west-46m/objects.json",
+      "inventorySha256": "f2984789cf180ad1b654cfa1e62173bc4622554cf762074821a6f1012631fcf6"
+    },
+    {
+      "id": "europa-galileo-bright-plains-20m",
+      "body": "europa",
+      "hash": "b4b80286e60b",
+      "destination": "assets/imagery/europa-galileo-bright-plains-20m/b4b80286e60b/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-bright-plains-20m/b4b80286e60b/",
+      "mime": "image/jpeg",
+      "count": 142,
+      "totalBytes": 1294233,
+      "tilesPerLevel": {
+        "7": 5,
+        "8": 11,
+        "9": 33,
+        "10": 93
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-bright-plains-20m/objects.json",
+      "inventorySha256": "5b3af0201e0b3005c2254759b34016733f7992ff4eb9e6497ccd94726dcb971d"
+    },
+    {
+      "id": "europa-galileo-castalia-macula-19m",
+      "body": "europa",
+      "hash": "bc137f16da44",
+      "destination": "assets/imagery/europa-galileo-castalia-macula-19m/bc137f16da44/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-castalia-macula-19m/bc137f16da44/",
+      "mime": "image/jpeg",
+      "count": 160,
+      "totalBytes": 1559181,
+      "tilesPerLevel": {
+        "7": 5,
+        "8": 12,
+        "9": 35,
+        "10": 108
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-castalia-macula-19m/objects.json",
+      "inventorySha256": "e2d088ff3c8130a7bbbc277ba486884f7833f700c5765bdc6b8c5f040227ba73"
+    },
+    {
+      "id": "europa-galileo-cilix-62m",
+      "body": "europa",
+      "hash": "1ab8499b7f98",
+      "destination": "assets/imagery/europa-galileo-cilix-62m/1ab8499b7f98/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-cilix-62m/1ab8499b7f98/",
+      "mime": "image/jpeg",
+      "count": 171,
+      "totalBytes": 1678829,
+      "tilesPerLevel": {
+        "7": 11,
+        "8": 36,
+        "9": 124
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-cilix-62m/objects.json",
+      "inventorySha256": "e6efd3a3353253451123e2555706b28983fb54b1081e5ecdf4c4f55277bd757f"
+    },
+    {
+      "id": "europa-galileo-conamara-chaos-9m",
+      "body": "europa",
+      "hash": "08e7f749b101",
+      "destination": "assets/imagery/europa-galileo-conamara-chaos-9m/08e7f749b101/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-conamara-chaos-9m/08e7f749b101/",
+      "mime": "image/jpeg",
+      "count": 1512,
+      "totalBytes": 8611020,
+      "tilesPerLevel": {
+        "6": 3,
+        "7": 5,
+        "8": 21,
+        "9": 78,
+        "10": 295,
+        "11": 1110
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-conamara-chaos-9m/objects.json",
+      "inventorySha256": "eba8bb1a871d8a69572280883ae286c7ec5a4b18a4566c7ee71061f3545cba40"
+    },
+    {
+      "id": "europa-galileo-dark-material-25m",
+      "body": "europa",
+      "hash": "9a82a2d8ce1c",
+      "destination": "assets/imagery/europa-galileo-dark-material-25m/9a82a2d8ce1c/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-dark-material-25m/9a82a2d8ce1c/",
+      "mime": "image/jpeg",
+      "count": 93,
+      "totalBytes": 720662,
+      "tilesPerLevel": {
+        "7": 4,
+        "8": 6,
+        "9": 20,
+        "10": 63
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-dark-material-25m/objects.json",
+      "inventorySha256": "c045f3369b6f2db0e928de1b823feeef839a4024e02dde5d5d3e173c1bcb904d"
+    },
+    {
+      "id": "europa-galileo-disrupted-terrain-55m",
+      "body": "europa",
+      "hash": "dac97363341b",
+      "destination": "assets/imagery/europa-galileo-disrupted-terrain-55m/dac97363341b/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-disrupted-terrain-55m/dac97363341b/",
+      "mime": "image/jpeg",
+      "count": 109,
+      "totalBytes": 1002983,
+      "tilesPerLevel": {
+        "7": 9,
+        "8": 25,
+        "9": 75
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-disrupted-terrain-55m/objects.json",
+      "inventorySha256": "0bca088758521c1f0a2433517af28935d161547fb3d6806228089207dc7b0ccb"
+    },
+    {
+      "id": "europa-galileo-libya-linea-42m",
+      "body": "europa",
+      "hash": "6d71d991fdbe",
+      "destination": "assets/imagery/europa-galileo-libya-linea-42m/6d71d991fdbe/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-libya-linea-42m/6d71d991fdbe/",
+      "mime": "image/jpeg",
+      "count": 76,
+      "totalBytes": 523603,
+      "tilesPerLevel": {
+        "7": 6,
+        "8": 17,
+        "9": 53
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-libya-linea-42m/objects.json",
+      "inventorySha256": "1308eadc14337039f0c54a24f163db437ffc71d0d7a14f11516d40889b43554c"
+    },
+    {
+      "id": "europa-galileo-manannan-20m",
+      "body": "europa",
+      "hash": "060c289d712e",
+      "destination": "assets/imagery/europa-galileo-manannan-20m/060c289d712e/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-manannan-20m/060c289d712e/",
+      "mime": "image/jpeg",
+      "count": 140,
+      "totalBytes": 1278660,
+      "tilesPerLevel": {
+        "7": 3,
+        "8": 12,
+        "9": 32,
+        "10": 93
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-manannan-20m/objects.json",
+      "inventorySha256": "f9ebcb806bf5af8d9892d49fadd090f434686a3cd6ecd62c82fbd8ab5edd49da"
+    },
+    {
+      "id": "europa-galileo-mottled-terrain-12m",
+      "body": "europa",
+      "hash": "45c0979ac8e9",
+      "destination": "assets/imagery/europa-galileo-mottled-terrain-12m/45c0979ac8e9/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-mottled-terrain-12m/45c0979ac8e9/",
+      "mime": "image/jpeg",
+      "count": 297,
+      "totalBytes": 1881344,
+      "tilesPerLevel": {
+        "7": 4,
+        "8": 7,
+        "9": 26,
+        "10": 70,
+        "11": 190
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-mottled-terrain-12m/objects.json",
+      "inventorySha256": "2c7ed9e9bd97c1481cbe42415400018a3b0b785a1734b0f6f11beac945e80235"
+    },
+    {
+      "id": "europa-galileo-niamh-67m",
+      "body": "europa",
+      "hash": "6957857a3e8c",
+      "destination": "assets/imagery/europa-galileo-niamh-67m/6957857a3e8c/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-niamh-67m/6957857a3e8c/",
+      "mime": "image/jpeg",
+      "count": 155,
+      "totalBytes": 1418678,
+      "tilesPerLevel": {
+        "7": 11,
+        "8": 30,
+        "9": 114
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-niamh-67m/objects.json",
+      "inventorySha256": "1a4054b67596b3bac838b342d3e2364bcea380a4aabe69219bc85309fe3b0b23"
+    },
+    {
+      "id": "europa-galileo-northern-plains-165m",
+      "body": "europa",
+      "hash": "b129b7254769",
+      "destination": "assets/imagery/europa-galileo-northern-plains-165m/b129b7254769/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-northern-plains-165m/b129b7254769/",
+      "mime": "image/jpeg",
+      "count": 40,
+      "totalBytes": 316511,
+      "tilesPerLevel": {
+        "6": 11,
+        "7": 29
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-northern-plains-165m/objects.json",
+      "inventorySha256": "abc34212cbc03ec474811d21e18b795289baf4475643f5f9d34711a9658a761d"
+    },
+    {
+      "id": "europa-galileo-northern-ridges-32m",
+      "body": "europa",
+      "hash": "4c79fdf4fac1",
+      "destination": "assets/imagery/europa-galileo-northern-ridges-32m/4c79fdf4fac1/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-northern-ridges-32m/4c79fdf4fac1/",
+      "mime": "image/jpeg",
+      "count": 366,
+      "totalBytes": 2581734,
+      "tilesPerLevel": {
+        "7": 9,
+        "8": 25,
+        "9": 76,
+        "10": 256
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-northern-ridges-32m/objects.json",
+      "inventorySha256": "b541a5505d352de8847d8e9577d71b1d2537bd3129a4de6443dd51b4fbc3e437"
+    },
+    {
+      "id": "europa-galileo-rhadamanthys-linea-63m",
+      "body": "europa",
+      "hash": "44d3f57b0343",
+      "destination": "assets/imagery/europa-galileo-rhadamanthys-linea-63m/44d3f57b0343/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-rhadamanthys-linea-63m/44d3f57b0343/",
+      "mime": "image/jpeg",
+      "count": 331,
+      "totalBytes": 2747060,
+      "tilesPerLevel": {
+        "7": 23,
+        "8": 72,
+        "9": 236
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-rhadamanthys-linea-63m/objects.json",
+      "inventorySha256": "2a3396a2a397e3aa2abbb1114fc6ab054362bbda948123f55104e46585c55b49"
+    },
+    {
+      "id": "europa-galileo-thrace-macula-44m",
+      "body": "europa",
+      "hash": "7dc744610743",
+      "destination": "assets/imagery/europa-galileo-thrace-macula-44m/7dc744610743/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-thrace-macula-44m/7dc744610743/",
+      "mime": "image/jpeg",
+      "count": 114,
+      "totalBytes": 958707,
+      "tilesPerLevel": {
+        "7": 9,
+        "8": 24,
+        "9": 81
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-thrace-macula-44m/objects.json",
+      "inventorySha256": "ebcd710409e01154b465ec217b6bd7dd37e95f19df4fa3467e101dd1380f3a2f"
+    },
+    {
+      "id": "europa-galileo-tyre-169m",
+      "body": "europa",
+      "hash": "548e6fc34870",
+      "destination": "assets/imagery/europa-galileo-tyre-169m/548e6fc34870/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-tyre-169m/548e6fc34870/",
+      "mime": "image/jpeg",
+      "count": 212,
+      "totalBytes": 2232058,
+      "tilesPerLevel": {
+        "6": 44,
+        "7": 168
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-tyre-169m/objects.json",
+      "inventorySha256": "10a159255781740f6e95770862972a1842d609da6bcc91bdd56f135a5c5ebb90"
+    },
+    {
+      "id": "europa-galileo-yelland-linea-25m",
+      "body": "europa",
+      "hash": "fc04c7aa6816",
+      "destination": "assets/imagery/europa-galileo-yelland-linea-25m/fc04c7aa6816/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-yelland-linea-25m/fc04c7aa6816/",
+      "mime": "image/jpeg",
+      "count": 212,
+      "totalBytes": 1635106,
+      "tilesPerLevel": {
+        "7": 8,
+        "8": 18,
+        "9": 49,
+        "10": 137
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+        "NASA/JPL, Galileo SSI Team"
+      ],
+      "inventory": "scripts/pending-publication/europa-galileo-yelland-linea-25m/objects.json",
+      "inventorySha256": "2bf146b6eea4c0b031a74fc3d369bf5899f7199a1d840c62639b8d50dc7cf3b3"
+    }
+  ]
+}

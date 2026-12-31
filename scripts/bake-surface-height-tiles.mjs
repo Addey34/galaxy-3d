@@ -61,6 +61,7 @@ import {
 import {
   buildCoverageMask,
   cropPadding,
+  degreeFloatGrid,
   ellipsoidResidual,
   float32EquirectangularGrid,
   parsePds4Dtm,
@@ -376,8 +377,7 @@ async function fetchText(url) {
 }
 
 /** Télécharge (ou relit du cache) un fichier entier. */
-async function cachedFile(url, cacheDir) {
-  const name = url.split('/').pop();
+async function cachedFile(url, cacheDir, name = url.split('/').pop()) {
   const path = join(cacheDir, name);
   if (existsSync(path)) return readFileSync(path);
   process.stdout.write(`  téléchargement ${name}…\n`);
@@ -1136,6 +1136,99 @@ async function loadPds4DtmBase(set, cacheDir) {
   );
   const bytes = await cachedFile(src.image, cacheDir);
   const { values, minimum, maximum } = readFloat32Raw(bytes, label, imageName);
+  return partlyMeasuredBase(
+    imageName,
+    label,
+    { values, minimum, maximum },
+    src
+  );
+}
+
+/**
+ * LE MÊME SOCLE À TROUS, DEPUIS UN GEOTIFF EN DEGRÉS (lot 19, Io) : la NASA sert le MNT stéréo de White et al. 2014 en flottants, en mètres
+ * au-dessus de la sphère que ses balises déclarent, « sans donnée » là où la stéréo manque. Sphère, pas et emprise sont lus et confrontés
+ * au globe ; le registre « point » de ce fichier attache pourtant son coin (-180, 90) : à une demi-cellule près (500 m), la grille est le globe.
+ */
+async function loadPartialGeoTiffBase(set, cacheDir) {
+  const src = set.base.partialGeoTiff;
+  const file = await cachedFile(src.url, cacheDir, src.file);
+  const sha256 = createHash('sha256').update(file).digest('hex');
+  if (sha256 !== src.sha256)
+    throw new Error(
+      `${src.file} : SHA-256 ${sha256}, la cible attend ${src.sha256}`
+    );
+  const grid = degreeFloatGrid(readTiffTags(file), src.file);
+  const { data } = await sharp(join(cacheDir, src.file), {
+    limitInputPixels: false,
+  })
+    .extractChannel(0)
+    .raw({ depth: 'float' })
+    .toBuffer({ resolveWithObject: true });
+  const values = new Float32Array(
+    data.buffer,
+    data.byteOffset,
+    grid.samples * grid.lines
+  );
+  let minimum = Infinity;
+  let maximum = -Infinity;
+  for (let k = 0; k < values.length; k += 1) {
+    if (!(values[k] > -1e30)) {
+      values[k] = NaN;
+      continue;
+    }
+    if (values[k] < minimum) minimum = values[k];
+    if (values[k] > maximum) maximum = values[k];
+  }
+  // La source ne dit pas à quelle surface ses hauteurs se rapportent ; les octets le disent. Rapportées à la sphère de leurs balises, elles
+  // porteraient les 13,7 km d'écart entre les demi-axes d'Io : elles n'en portent rien. Elles se posent donc sur l'ellipsoïde.
+  const radii = src.reference.radiiKm;
+  const residual = ellipsoidResidual(values, grid.samples, grid.lines);
+  const worst = Math.max(...residual.deltaM.map(Math.abs));
+  if (worst > src.maxAxisResidualMetres)
+    throw new Error(
+      `${src.file} : résidu à trois axes de ${worst.toFixed(1)} m, au-delà de ${src.maxAxisResidualMetres} m : ` +
+        `les hauteurs ne sont pas relatives à l'ellipsoïde ${radii.join(' x ')} km`
+    );
+  const base = partlyMeasuredBase(
+    src.file,
+    grid,
+    { values, minimum, maximum },
+    src
+  );
+  for (let row = 0; row < grid.lines; row += 1) {
+    const latitude = 90 - (row + 0.5) / grid.pixelsPerDegree;
+    for (let col = 0; col < grid.samples; col += 1)
+      values[row * grid.samples + col] +=
+        triaxialRadiusM(
+          radii,
+          latitude,
+          grid.westDeg + (col + 0.5) / grid.pixelsPerDegree
+        ) -
+        grid.radiusKm * 1000;
+  }
+  return {
+    ...base,
+    reference: {
+      kind: 'triaxial-ellipsoid',
+      radiiKm: radii,
+      source: src.reference.source,
+      heightUnit: '1 m',
+      sourceElevationMetres: {
+        minimum: Number(minimum.toFixed(1)),
+        maximum: Number(maximum.toFixed(1)),
+      },
+      axisResidualMetres: residual.deltaM.map((d) => Number(d.toFixed(1))),
+    },
+  };
+}
+
+/** Ce que deux MNT à trous partagent : la transition vers la sphère, le masque de couverture, les parts écrites au manifeste. */
+function partlyMeasuredBase(
+  imageName,
+  label,
+  { values, minimum, maximum },
+  src
+) {
   let measuredSamples = 0;
   for (let k = 0; k < values.length; k += 1)
     if (!Number.isNaN(values[k])) measuredSamples += 1;
@@ -1477,7 +1570,9 @@ async function bakeSet(set, { cacheDir, dryRun }) {
           ? await loadEllipsoidalGeoTiffBase(set, cacheDir)
           : set.base.pds4Dtm
             ? await loadPds4DtmBase(set, cacheDir)
-            : await loadPdsBase(set, cacheDir);
+            : set.base.partialGeoTiff
+              ? await loadPartialGeoTiffBase(set, cacheDir)
+              : await loadPdsBase(set, cacheDir);
   const poles = {
     north: baseDem.rowMean(0),
     south: baseDem.rowMean(baseLabel.lines - 1),

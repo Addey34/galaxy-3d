@@ -7,6 +7,7 @@ import { pipeline } from 'node:stream/promises';
 
 import { readCtxWindow, sha256File } from './ctx-zip.mjs';
 import { readHiriseWindow } from './hirise-ortho.mjs';
+import { readIsisOrtho } from './isis-ortho.mjs';
 import { readRegionSource } from './pds-region.mjs';
 
 /**
@@ -14,12 +15,14 @@ import { readRegionSource } from './pds-region.mjs';
  * cuiseur (`bake-imagery-tiles.mjs`) et pour les mesures qui lisent la même source
  * (`region-tone-match.mjs`, `measure-region-relief.mjs`).
  *
- * Trois familles, une seule forme rendue (celle que lit `pds-region.resampleTile`) :
+ * Quatre familles, une seule forme rendue (celle que lit `pds-region.resampleTile`) :
  *   - `format` absent ou `pds3-float32` : un produit PDS3 ISIS flottant 32 bits (mosaïque ROI de LROC) ;
  *   - `format: 'murray-ctx-zip'` : un quad ZIP du Murray Lab, fenêtre `source.window` lue dans le
  *     GeoTIFF 8 bits sans l'extraire (`ctx-zip.mjs`) ;
  *   - `format: 'hirise-ortho-cog'` : une ortho-image HiRISE de l'USGS (GeoTIFF à tuiles, 1 m par pixel) et son étiquette PDS3
- *     (`source.label`), qui tranche la géoréférence (`hirise-ortho.mjs`).
+ *     (`source.label`), qui tranche la géoréférence (`hirise-ortho.mjs`) ;
+ *   - `format: 'usgs-isis-ortho'` : une mosaïque contrôlée de l'USGS (GeoTIFF flottant, étiquette ISIS, `isis-ortho.mjs`), avec une image plus
+ *     fine posée dessus si la recette en déclare une (`source.inset`) : deux régions d'un même monde ne peuvent pas se recouvrir.
  *
  * Le téléchargement est REPRENABLE (plage `Range` depuis la taille déjà reçue), en flux (un quad pèse
  * 1,8 Go) et sa taille est CONFRONTÉE à la recette : un fichier remplacé chez l'éditeur ne se cuit pas
@@ -29,6 +32,7 @@ export const SOURCE_FORMATS = [
   'pds3-float32',
   'murray-ctx-zip',
   'hirise-ortho-cog',
+  'usgs-isis-ortho',
 ];
 
 export async function downloadSource(url, bytes, cacheDir) {
@@ -95,8 +99,44 @@ export async function loadRegionSource(file, source) {
       bytes: statSync(file).size,
     };
   }
+  if (source.format === 'usgs-isis-ortho') {
+    const src = await loadIsisOrtho(file, source);
+    if (!source.inset) return src;
+    const inset = await downloadSource(
+      source.inset.url,
+      source.inset.bytes,
+      dirname(file)
+    );
+    return { ...src, inset: await loadIsisOrtho(inset, source.inset) };
+  }
   const src = readRegionSource(file, source);
   return src;
+}
+
+async function loadIsisOrtho(file, source) {
+  const label = await downloadSource(
+    source.label.url,
+    source.label.bytes,
+    dirname(file)
+  );
+  const src = await readIsisOrtho(file, label, source);
+  const sha256 = await sha256File(file);
+  if (sha256 !== source.sha256)
+    throw new Error(
+      `${basename(file)} : SHA-256 ${sha256}, la recette attend ${source.sha256}`
+    );
+  return {
+    ...src,
+    sha256,
+    bytes: statSync(file).size,
+    label: {
+      productId: basename(file, '.tif'),
+      version: null,
+      created: null,
+      standardParallel: src.standardParallel,
+      centerLongitude: src.centerLongitude,
+    },
+  };
 }
 
 export const hashHex = (data) =>

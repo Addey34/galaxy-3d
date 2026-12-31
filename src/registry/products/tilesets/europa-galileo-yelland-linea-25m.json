@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "europa-galileo-yelland-linea-25m",
+  "type": "tileset",
+  "body": "europa",
+  "title": "Galileo controlled mosaic, Yelland Linea, 25 m (12ESWEDGE_02), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      161.71875,
+      -18.28125,
+      167.34375,
+      -12.65625
+    ]
+  },
+  "mission": "Galileo",
+  "instrument": "Solid State Imaging (SSI)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-yelland-linea-25m/fc04c7aa6816/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 7,
+    "maxLevel": 10
+  },
+  "publishedPixelsPerDegree": 1089.64,
+  "acquired": {
+    "interval": [
+      [
+        "1997-12-16T12:08:19Z",
+        "1997-12-16T12:08:49Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/europa-galileo-yelland-linea-25m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESWEDGE_02/12ESWEDGE_02_GalileoSSI_Equi.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "name": "NASA/JPL, Galileo SSI Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

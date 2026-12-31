@@ -484,8 +484,21 @@ function subSamples(src, step, most) {
   return Math.max(3, Math.min(most, Math.ceil(footprint / 2)));
 }
 
-/** La valeur de l'image dans un pixel de tuile, moyennée ; NaN si un seul échantillon manque. */
+/** La valeur de l'image dans un pixel de tuile, moyennée ; NaN si un seul échantillon manque. L'image incrustée, plus fine, passe devant. */
 function regionValue(src, west, north, step, sub, px, py) {
+  if (src.inset) {
+    const finer = src.inset;
+    const value = regionValue(
+      finer,
+      west,
+      north,
+      step,
+      subSamples(finer, step, 12),
+      px,
+      py
+    );
+    if (!Number.isNaN(value)) return value;
+  }
   let sum = 0;
   for (let sy = 0; sy < sub; sy++)
     for (let sx = 0; sx < sub; sx++) {
