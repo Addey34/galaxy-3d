@@ -16,7 +16,7 @@
     "rhea": 2.15022,
     "tethys": 1.95946,
     "triton": 1.08268,
-    "vesta": 2.23552
+    "vesta": 2.11351
   },
   "rows": [
     {
@@ -189,14 +189,14 @@
     },
     {
       "body": "vesta",
-      "tileset": "vesta-dawn-fc-hamo-global-74ppd",
+      "tileset": "vesta-dawn-fc-lamo-hamo-blend-20m",
       "albedo": 0.4228,
       "level": 2,
       "tiles": 32,
       "missingTiles": 0,
-      "blackFraction": 0.0051,
-      "tileMeanLuminance": 0.09456,
-      "gain": 2.23552,
+      "blackFraction": 0.0123,
+      "tileMeanLuminance": 0.10002,
+      "gain": 2.11351,
       "baseGain": 2.26157
     }
   ]

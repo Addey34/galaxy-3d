@@ -858,7 +858,8 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
             () =>
               leaveTo(() => {
                 actions.selectBody(target);
-                if (obs.record.type === 'tileset') actions.showImagery(target);
+                if (obs.record.type === 'tileset')
+                  actions.showImagery(target, obs.record.optIn === true);
                 actions.sync();
                 approach(target);
               })

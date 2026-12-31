@@ -471,6 +471,7 @@ export const en = {
   'settings.weatherLink': 'Earth weather layers…',
   'settings.surfaceBody': 'Surface imagery of this body',
   'settings.surfaceBody.auto': 'Automatic',
+  'settings.surfaceBody.falseColour': 'False colours (surface composition)',
   'settings.surfaceBody.off': 'Hidden',
   'surface.compare.badge':
     'left of the line: {title}, images from {from} to {to}',

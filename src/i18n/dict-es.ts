@@ -462,6 +462,7 @@ export const es: Record<MessageKey, string> = {
   'settings.weatherLink': 'Capas meteorológicas de la Tierra…',
   'settings.surfaceBody': 'Imágenes de superficie de este cuerpo',
   'settings.surfaceBody.auto': 'Automática',
+  'settings.surfaceBody.falseColour': 'Colores falsos (composición del suelo)',
   'settings.surfaceBody.off': 'Oculta',
   'surface.compare.badge':
     'a la izquierda de la línea: {title}, imágenes de {from} a {to}',

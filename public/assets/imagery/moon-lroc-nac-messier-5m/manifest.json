@@ -1,0 +1,122 @@
+{
+  "id": "moon-lroc-nac-messier-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MESSIER/NAC_DTM_MESSIER_MOSAIC_5M.IMG",
+    "bytes": 108800054,
+    "sha256": "6aecde8de0e9520b5b646ec3aa920cb48fc9e23be1356d0b8a6272bd9c5033f6",
+    "width": 4609,
+    "height": 11802,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_MESSIER_MOSAIC_5M",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-13T09:47:29",
+    "productWidth": 4609,
+    "productHeight": 11802,
+    "pixelsPerDegree": 6064.67008483,
+    "standardParallel": -2,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -6.741709412949604e-10,
+      "MINIMUM_LATITUDE": -0.00016488689689708735,
+      "WESTERNMOST_LONGITUDE": -0.00004259218567881362,
+      "EASTERNMOST_LONGITUDE": -0.00003429559293266493
+    }
+  },
+  "region": {
+    "bbox": [
+      47.109375,
+      -3.1640625,
+      48.1640625,
+      -0.703125
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 1724,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 51.198,
+      "regionMean": 0.0296969,
+      "samples": 146121,
+      "correlation": 0.79,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 40758914,
+      "nullSamples": 13636504,
+      "meanReflectance": 0.02968630956525798,
+      "maxReflectance": 0.19607631862163544,
+      "clippedHighFraction": 0.000002134502406025833,
+      "zeroFraction": 0.000009274044936526032
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 19,
+        "skipped": 2,
+        "filled": 16
+      },
+      "10": {
+        "written": 54,
+        "skipped": 6,
+        "filled": 30
+      },
+      "11": {
+        "written": 175,
+        "skipped": 32,
+        "filled": 59
+      },
+      "12": {
+        "written": 625,
+        "skipped": 203,
+        "filled": 118
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 261,
+        "column": 647
+      },
+      {
+        "level": 12,
+        "row": 2091,
+        "column": 5179
+      }
+    ],
+    "provenance": {
+      "site": "Messier crater",
+      "imageStart": "2011-07-17T08:31:20",
+      "imageStop": "2013-01-26T18:46:09"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "531433dd7e19",
+  "tileCount": 873,
+  "totalBytes": 4827051
+}

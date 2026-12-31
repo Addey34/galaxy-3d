@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "titan-cassini-iss-702m",
+  "type": "tileset",
+  "body": "titan",
+  "title": "Titan Cassini ISS controlled global mosaic, 938 nm, 702 m (Titan_Controlled_GlobalEqui_V6NoArcEdgesClouds_702M)",
+  "providerId": "galaxy-data-tiles",
+  "mission": "Cassini-Huygens",
+  "instrument": "Imaging Science Subsystem (ISS)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-iss-702m/d58b701dabc0/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 0,
+    "maxLevel": 5
+  },
+  "publishedPixelsPerDegree": 64.02,
+  "acquired": {
+    "interval": [
+      [
+        "2004-07-02T00:00:00Z",
+        "2017-09-13T23:59:59Z"
+      ]
+    ],
+    "basis": "candidate-envelope"
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/titan-cassini-iss-702m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.5066/P14FAEKS"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.sciencebase.gov/catalog/item/68a5107ad4be02198e361c35"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/Space Science Institute, Cassini ISS Team",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "USGS Astrogeology Science Center",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://doi.org/10.5066/P14FAEKS"
+    }
+  ],
+  "verified": "2026-12-31"
+}

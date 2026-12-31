@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-mawrth-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_015985_2040_ESP_016262_2040/ESP_015985_2040_RED_C_01_ORTHO.tif",
+    "bytes": 96996395,
+    "sha256": "f22fec1517e9bf24e78edc184bc12b8e5b58976e1b77f5e6e8f8e1f71bbbc161",
+    "width": 8348,
+    "height": 16489,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_015985_2040_RED_C_01_ORTHO",
+    "productVersion": "1.0",
+    "productCreated": null,
+    "productWidth": 8348,
+    "productHeight": 16489,
+    "window": {
+      "west": -18.965097,
+      "east": -18.821285,
+      "south": 23.687206,
+      "north": 23.971257
+    },
+    "pixelsPerDegree": 58045.936884490395,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.000019117899341836164,
+      "MINIMUM_LATITUDE": 0.000002370260858697293,
+      "EASTERNMOST_LONGITUDE": -0.000033781760137685524,
+      "WESTERNMOST_LONGITUDE": 0.00006101711313277747
+    }
+  },
+  "region": {
+    "bbox": [
+      -18.984375,
+      23.203125,
+      -18.28125,
+      24.609375
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 1.0429,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 91.281,
+      "regionMean": 87.5288,
+      "samples": 907,
+      "correlation": 0.558,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 100517725,
+      "nullSamples": 37132447,
+      "meanReflectance": 86.92924439943303,
+      "maxReflectance": 257,
+      "clippedHighFraction": 0.0007699736539003444,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "9": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "10": {
+        "written": 3,
+        "skipped": 0,
+        "filled": 3
+      },
+      "11": {
+        "written": 8,
+        "skipped": 0,
+        "filled": 8
+      },
+      "12": {
+        "written": 26,
+        "skipped": 2,
+        "filled": 25
+      },
+      "13": {
+        "written": 79,
+        "skipped": 25,
+        "filled": 61
+      },
+      "14": {
+        "written": 283,
+        "skipped": 81,
+        "filled": 144
+      },
+      "15": {
+        "written": 1064,
+        "skipped": 340,
+        "filled": 330
+      },
+      "16": {
+        "written": 4101,
+        "skipped": 1411,
+        "filled": 682
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 93,
+        "column": 229
+      },
+      {
+        "level": 16,
+        "row": 24077,
+        "column": 58675
+      }
+    ],
+    "provenance": {
+      "site": "Mawrth Vallis",
+      "imageStart": "2009-12-24T01:35:53Z",
+      "imageStop": "2009-12-24T01:35:58Z",
+      "incidenceDeg": 38.37,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "9b9f1b43500a",
+  "tileCount": 5568,
+  "totalBytes": 39662194
+}

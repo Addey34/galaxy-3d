@@ -42,7 +42,11 @@ const iauNames = (body: string): NamedFeature[] =>
     : read<NamedFeature[]>(`public/assets/gazetteer/${body}.json`);
 
 const regions = readdirSync(resolve(ROOT, 'public/assets/imagery'))
-  .filter((id) => /^(moon-lroc-nac|mars-(hirise|ctx))-/.test(id))
+  .filter((id) =>
+    /^(moon-lroc-nac|mars-(hirise|ctx)|mercury-messenger|titan-cassini-radar)-.*\d+m$/.test(
+      id
+    )
+  )
   .map((id) => ({
     id,
     body: id.split('-')[0]!,

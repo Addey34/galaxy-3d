@@ -16,6 +16,27 @@
       "maxLevel": 6,
       "jpegQuality": 85
     },
+    "titan-cassini-iss-702m": {
+      "_doc": "Lot 21. La mosaique camera controlee de l'USGS (23 048 px, 938 nm), calee sur le radar de Cassini. Centree sur 180 (etiquette ISIS).",
+      "body": "titan",
+      "fillGaps": true,
+      "source": {
+        "url": "https://www.sciencebase.gov/catalog/file/get/68a5107ad4be02198e361c35?f=__disk__40%2Ffc%2F6b%2F40fc6b3d12f9356149245c46522fc4aca6cb9d5f",
+        "file": "titan_controlled_global_702m.png",
+        "bytes": 73480116,
+        "width": 23048,
+        "height": 11524,
+        "channels": 1
+      },
+      "centerLongitude": 180,
+      "tileSizePx": 256,
+      "maxLevel": 5,
+      "coarserThanSource": {
+        "lostVariancePercent": 0.047,
+        "note": "Mesure le 2026-12-31 : reduite a 16 384 px puis ragrandie, la mosaique ne perd que 0,047 % de sa variance (1,3 niveau sur 255, du grain) ; l'atmosphere floute le sol bien au-dela de 702 m. Le radar prend la suite au niveau 6."
+      },
+      "jpegQuality": 85
+    },
     "io-galileo-voyager-colour-1km": {
       "_doc": "Lot 19. La mosaique en couleur de l'USGS (11 445 px), que NASA Trek ne sert qu'a 8 192 px. Orientation tranchee par recouvrement avec la texture du globe : decalage 0, correlation 0,9996.",
       "body": "io",
@@ -6948,6 +6969,2054 @@
             "roles": [
               "producer"
             ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-sholem-aleichem-8m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Sholem_Aleichem_Crater_Wall_Ortho_8m",
+        "file": "MSGR_Sholem_Aleichem_Crater_Wall_Ortho_8m.tif",
+        "bytes": 541769,
+        "sha256": "8dd7be0297d46c3fa3827e9e2db4b04a5c3a40dea4890b3e779f615c42573f4c",
+        "stretch": {
+          "offset": 0.9424,
+          "slope": 1.1748
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 78.427,
+        "regionMean": 65.955,
+        "samples": 1294,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, wall of Sholem Aleichem crater, 8 m (MSGR_Sholem_Aleichem_Crater_Wall_Ortho_8m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Sholem_Aleichem_Crater_Wall_Ortho_8m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Sholem_Aleichem_Crater_Wall_Ortho_8m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-praxiteles-20m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Praxiteles_Peak_Ring_Ortho_20m",
+        "file": "MSGR_Praxiteles_Peak_Ring_Ortho_20m.tif",
+        "bytes": 1376159,
+        "sha256": "70afd3872d2e72d4f7135ef0f3bb0b256ea883fc84b45e036d67acc7d0ae7a34",
+        "stretch": {
+          "offset": -2.2066,
+          "slope": 1.2413
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 101.355,
+        "regionMean": 83.428,
+        "samples": 16891,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, peak ring of Praxiteles crater, 20 m (MSGR_Praxiteles_Peak_Ring_Ortho_20m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Praxiteles_Peak_Ring_Ortho_20m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Praxiteles_Peak_Ring_Ortho_20m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-near-dali-20m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_near_Dali_Crater_Ortho_20m",
+        "file": "MSGR_near_Dali_Crater_Ortho_20m.tif",
+        "bytes": 449949,
+        "sha256": "2839f04016c1b1783fc24cd7d7e399b15903350ea5ec4eb4fddb367e01d507ef",
+        "stretch": {
+          "offset": 17.4298,
+          "slope": 1.129
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 64.972,
+        "regionMean": 42.111,
+        "samples": 7901,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, crater near Dali, 20 m (MSGR_near_Dali_Crater_Ortho_20m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_near_Dali_Crater_Ortho_20m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_near_Dali_Crater_Ortho_20m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-sander-22m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Sander_Crater_Ortho_22m",
+        "file": "MSGR_Sander_Crater_Ortho_22m.tif",
+        "bytes": 939245,
+        "sha256": "d57bae301f2ad9e54ebfd6bcc1220685f68dc1ab29ed686ac8df35a763151503",
+        "stretch": {
+          "offset": -2.262,
+          "slope": 0.8946
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 74.523,
+        "regionMean": 85.834,
+        "samples": 14973,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, Sander crater, 22 m (MSGR_Sander_Crater_Ortho_22m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Sander_Crater_Ortho_22m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Sander_Crater_Ortho_22m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-northwest-of-degas-26m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_nw_Degas_Crater_Ortho_26m",
+        "file": "MSGR_nw_Degas_Crater_Ortho_26m.tif",
+        "bytes": 536501,
+        "sha256": "2e11df243a42103d60c731af1ca0550fd4485b13400867b8a4b2e623eb8beb0e",
+        "stretch": {
+          "offset": -4.8449,
+          "slope": 1.1056
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 73.825,
+        "regionMean": 71.155,
+        "samples": 13610,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, crater north-west of Degas, 26 m (MSGR_nw_Degas_Crater_Ortho_26m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_nw_Degas_Crater_Ortho_26m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_nw_Degas_Crater_Ortho_26m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-aksakov-29m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Aksakov_Crater_Peak_Ring_Ortho_29m",
+        "file": "MSGR_Aksakov_Crater_Peak_Ring_Ortho_29m.tif",
+        "bytes": 329611,
+        "sha256": "bc5626d16e18317639df37dd778e15ab6a2c6d075445aab68e7ada1aab62c7e1",
+        "stretch": {
+          "offset": -1.2711,
+          "slope": 1.3178
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 57.462,
+        "regionMean": 44.57,
+        "samples": 10945,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, peak ring of Aksakov crater, 29 m (MSGR_Aksakov_Crater_Peak_Ring_Ortho_29m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Aksakov_Crater_Peak_Ring_Ortho_29m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Aksakov_Crater_Peak_Ring_Ortho_29m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-kertesz-30m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Kertesz_Crater_Ortho_30m",
+        "file": "MSGR_Kertesz_Crater_Ortho_30m.tif",
+        "bytes": 765803,
+        "sha256": "1846364b48f60ce29030cf8578fa2863940b8ae2d78598cf10f81b10d7de341d",
+        "stretch": {
+          "offset": -3.2351,
+          "slope": 1.1058
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 90.223,
+        "regionMean": 84.514,
+        "samples": 20240,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, Kertesz crater, 30 m (MSGR_Kertesz_Crater_Ortho_30m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Kertesz_Crater_Ortho_30m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Kertesz_Crater_Ortho_30m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-degas-30m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Degas_Crater_Ortho_30m",
+        "file": "MSGR_Degas_Crater_Ortho_30m.tif",
+        "bytes": 590540,
+        "sha256": "ff3a81b8607e4d5abc9710120dfb5ce887d4d46ae8b5e6024fa1e9e171c1be90",
+        "stretch": {
+          "offset": 26.9929,
+          "slope": 1.1436
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 82.031,
+        "regionMean": 48.126,
+        "samples": 21051,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, Degas crater, 30 m (MSGR_Degas_Crater_Ortho_30m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Degas_Crater_Ortho_30m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Degas_Crater_Ortho_30m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-near-geddes-33m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_near_Geddes_Crater_Ortho_33m",
+        "file": "MSGR_near_Geddes_Crater_Ortho_33m.tif",
+        "bytes": 543782,
+        "sha256": "89b94ca9a70bf3227106f38096a0cd9a0854330784149e154100aa3cb58e5e9e",
+        "stretch": {
+          "offset": 15.6808,
+          "slope": 1.0949
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 78.739,
+        "regionMean": 57.59,
+        "samples": 20187,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, crater near Geddes, 33 m (MSGR_near_Geddes_Crater_Ortho_33m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_near_Geddes_Crater_Ortho_33m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_near_Geddes_Crater_Ortho_33m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mercury-messenger-raditladi-40m": {
+      "body": "mercury",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Raditladi_Crater_Ortho_40m",
+        "file": "MSGR_Raditladi_Crater_Ortho_40m.tif",
+        "bytes": 336821,
+        "sha256": "e86d68f95c21225e385d4fe12b4b94132e555130b37b25b24aea286dcb31de58",
+        "stretch": {
+          "offset": 35.9611,
+          "slope": 0.9388
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 85,
+      "toneMatch": {
+        "reference": "mercury-messenger-mdis-bdr-global-166m, niveau 7",
+        "method": "droite niveau = offset + slope x valeur : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+        "baseMeanDn": 92.73,
+        "regionMean": 60.472,
+        "samples": 16358,
+        "note": "Continuité avec la carte générale (éclairage souvent opposé), pas un étalonnage radiométrique."
+      },
+      "fiche": {
+        "title": "MESSENGER orthoimage, peak ring of Raditladi basin, 40 m (MSGR_Raditladi_Crater_Ortho_40m), tile edges completed with the global mosaic",
+        "mission": "MESSENGER",
+        "instrument": "Mercury Dual Imaging System (MDIS)",
+        "acquired": [
+          [
+            "2011-04-04T20:40:00Z",
+            "2015-04-30T19:26:00Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "via": [
+          "https://trek.nasa.gov/tiles/Mercury/EQ/MSGR_Raditladi_Crater_Ortho_40m/1.0.0/WMTSCapabilities.xml",
+          "https://trek.nasa.gov/mercury/TrekWS/rest/cat/data/stream?label=MSGR_Raditladi_Crater_Ortho_40m"
+        ],
+        "providers": [
+          {
+            "name": "NASA Solar System Treks (orthoimage)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://trek.nasa.gov/mercury/"
+          },
+          {
+            "name": "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "titan-cassini-radar-northern-seas-351m": {
+      "body": "titan",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+        "bytes": 1061868159,
+        "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+        "window": {
+          "west": 0,
+          "east": 145,
+          "south": 58,
+          "north": 84
+        },
+        "stretch": {
+          "offset": 79.4274,
+          "slope": 0.922
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 80,
+      "toneMatch": {
+        "reference": "titan-cassini-iss-702m, niveau 5",
+        "method": "droite niveau = offset + slope x valeur : la moyenne du radar va sur celle de la carte générale au même endroit, et 3 % des échantillons au plus sont écrêtés de chaque côté (le grain du radar)",
+        "baseMeanDn": 170.131,
+        "regionMean": 98.376,
+        "samples": 7730414,
+        "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+      },
+      "fiche": {
+        "title": "Titan radar mosaic, northern seas, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+        "mission": "Cassini-Huygens",
+        "instrument": "Cassini RADAR (synthetic aperture)",
+        "acquired": [
+          [
+            "2004-10-26T00:00:00Z",
+            "2014-08-21T23:59:59Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "via": [
+          "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+        ],
+        "providers": [
+          {
+            "name": "USGS Astrogeology Science Center (radar mosaic)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://astrogeology.usgs.gov/"
+          },
+          {
+            "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "titan-cassini-radar-selk-351m": {
+      "body": "titan",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+        "bytes": 1061868159,
+        "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+        "window": {
+          "west": 155,
+          "east": 167,
+          "south": 2,
+          "north": 12
+        },
+        "stretch": {
+          "offset": 3.15,
+          "slope": 0.85
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 80,
+      "toneMatch": {
+        "reference": "titan-cassini-iss-702m, niveau 5",
+        "method": "droite niveau = offset + slope x valeur, pente tenue à 0,85 : la carte générale est trop sombre ici pour que le radar y reste lisible à sa luminosité, il est donc plus clair qu'elle",
+        "baseMeanDn": 50.402,
+        "regionMean": 119.15,
+        "samples": 208763,
+        "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+      },
+      "fiche": {
+        "title": "Titan radar mosaic, Selk crater, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+        "mission": "Cassini-Huygens",
+        "instrument": "Cassini RADAR (synthetic aperture)",
+        "acquired": [
+          [
+            "2004-10-26T00:00:00Z",
+            "2014-08-21T23:59:59Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "via": [
+          "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+        ],
+        "providers": [
+          {
+            "name": "USGS Astrogeology Science Center (radar mosaic)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://astrogeology.usgs.gov/"
+          },
+          {
+            "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "titan-cassini-radar-huygens-351m": {
+      "body": "titan",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+        "bytes": 1061868159,
+        "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+        "window": {
+          "west": 162,
+          "east": 173,
+          "south": -16,
+          "north": -5
+        },
+        "stretch": {
+          "offset": -59.7838,
+          "slope": 0.8859
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 80,
+      "toneMatch": {
+        "reference": "titan-cassini-iss-702m, niveau 5",
+        "method": "droite niveau = offset + slope x valeur : la moyenne du radar va sur celle de la carte générale au même endroit, et 3 % des échantillons au plus sont écrêtés de chaque côté (le grain du radar)",
+        "baseMeanDn": 60.008,
+        "regionMean": 135.222,
+        "samples": 236377,
+        "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+      },
+      "fiche": {
+        "title": "Titan radar mosaic, Huygens landing area, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+        "mission": "Cassini-Huygens",
+        "instrument": "Cassini RADAR (synthetic aperture)",
+        "acquired": [
+          [
+            "2004-10-26T00:00:00Z",
+            "2014-08-21T23:59:59Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "via": [
+          "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+        ],
+        "providers": [
+          {
+            "name": "USGS Astrogeology Science Center (radar mosaic)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://astrogeology.usgs.gov/"
+          },
+          {
+            "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "titan-cassini-radar-sinlap-351m": {
+      "body": "titan",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+        "bytes": 1061868159,
+        "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+        "window": {
+          "west": -22,
+          "east": -10,
+          "south": 6,
+          "north": 17
+        },
+        "stretch": {
+          "offset": -56.1029,
+          "slope": 0.954
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 80,
+      "toneMatch": {
+        "reference": "titan-cassini-iss-702m, niveau 5",
+        "method": "droite niveau = offset + slope x valeur : la moyenne du radar va sur celle de la carte générale au même endroit, et 3 % des échantillons au plus sont écrêtés de chaque côté (le grain du radar)",
+        "baseMeanDn": 99.788,
+        "regionMean": 163.405,
+        "samples": 217426,
+        "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+      },
+      "fiche": {
+        "title": "Titan radar mosaic, Sinlap crater, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+        "mission": "Cassini-Huygens",
+        "instrument": "Cassini RADAR (synthetic aperture)",
+        "acquired": [
+          [
+            "2004-10-26T00:00:00Z",
+            "2014-08-21T23:59:59Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "via": [
+          "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+        ],
+        "providers": [
+          {
+            "name": "USGS Astrogeology Science Center (radar mosaic)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://astrogeology.usgs.gov/"
+          },
+          {
+            "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "titan-cassini-radar-menrva-351m": {
+      "body": "titan",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+        "bytes": 1061868159,
+        "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+        "window": {
+          "west": -97,
+          "east": -77,
+          "south": 11,
+          "north": 29
+        },
+        "stretch": {
+          "offset": -73.0429,
+          "slope": 1.4
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 80,
+      "toneMatch": {
+        "reference": "titan-cassini-iss-702m, niveau 5",
+        "method": "droite niveau = offset + slope x valeur : la moyenne du radar va sur celle de la carte générale au même endroit, et 3 % des échantillons au plus sont écrêtés de chaque côté (le grain du radar)",
+        "baseMeanDn": 159.143,
+        "regionMean": 165.847,
+        "samples": 544766,
+        "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+      },
+      "fiche": {
+        "title": "Titan radar mosaic, Menrva crater, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+        "mission": "Cassini-Huygens",
+        "instrument": "Cassini RADAR (synthetic aperture)",
+        "acquired": [
+          [
+            "2004-10-26T00:00:00Z",
+            "2014-08-21T23:59:59Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "via": [
+          "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+        ],
+        "providers": [
+          {
+            "name": "USGS Astrogeology Science Center (radar mosaic)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://astrogeology.usgs.gov/"
+          },
+          {
+            "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "titan-cassini-radar-sotra-351m": {
+      "body": "titan",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+        "bytes": 1061868159,
+        "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+        "window": {
+          "west": -46,
+          "east": -34,
+          "south": -20,
+          "north": -9
+        },
+        "stretch": {
+          "offset": 3.15,
+          "slope": 0.85
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 80,
+      "toneMatch": {
+        "reference": "titan-cassini-iss-702m, niveau 5",
+        "method": "droite niveau = offset + slope x valeur, pente tenue à 0,85 : la carte générale est trop sombre ici pour que le radar y reste lisible à sa luminosité, il est donc plus clair qu'elle",
+        "baseMeanDn": 93.005,
+        "regionMean": 115.528,
+        "samples": 251936,
+        "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+      },
+      "fiche": {
+        "title": "Titan radar mosaic, Sotra Patera and Doom Mons, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+        "mission": "Cassini-Huygens",
+        "instrument": "Cassini RADAR (synthetic aperture)",
+        "acquired": [
+          [
+            "2004-10-26T00:00:00Z",
+            "2014-08-21T23:59:59Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "via": [
+          "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+        ],
+        "providers": [
+          {
+            "name": "USGS Astrogeology Science Center (radar mosaic)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://astrogeology.usgs.gov/"
+          },
+          {
+            "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "titan-cassini-radar-mithrim-351m": {
+      "body": "titan",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+        "bytes": 1061868159,
+        "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+        "window": {
+          "west": -134,
+          "east": -121,
+          "south": -8,
+          "north": 4
+        },
+        "stretch": {
+          "offset": -27.6774,
+          "slope": 1.2565
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 80,
+      "toneMatch": {
+        "reference": "titan-cassini-iss-702m, niveau 5",
+        "method": "droite niveau = offset + slope x valeur : la moyenne du radar va sur celle de la carte générale au même endroit, et 3 % des échantillons au plus sont écrêtés de chaque côté (le grain du radar)",
+        "baseMeanDn": 194.436,
+        "regionMean": 176.778,
+        "samples": 294537,
+        "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+      },
+      "fiche": {
+        "title": "Titan radar mosaic, Mithrim Montes, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+        "mission": "Cassini-Huygens",
+        "instrument": "Cassini RADAR (synthetic aperture)",
+        "acquired": [
+          [
+            "2004-10-26T00:00:00Z",
+            "2014-08-21T23:59:59Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "via": [
+          "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+        ],
+        "providers": [
+          {
+            "name": "USGS Astrogeology Science Center (radar mosaic)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://astrogeology.usgs.gov/"
+          },
+          {
+            "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "titan-cassini-radar-ontario-west-351m": {
+      "body": "titan",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+        "bytes": 1061868159,
+        "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+        "window": {
+          "west": 160,
+          "east": 180,
+          "south": -77,
+          "north": -67
+        },
+        "stretch": {
+          "offset": 1.45,
+          "slope": 0.85
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 80,
+      "toneMatch": {
+        "reference": "titan-cassini-iss-702m, niveau 5",
+        "method": "droite niveau = offset + slope x valeur, pente tenue à 0,85 : la carte générale est trop sombre ici pour que le radar y reste lisible à sa luminosité, il est donc plus clair qu'elle",
+        "baseMeanDn": 27.678,
+        "regionMean": 116.224,
+        "samples": 414044,
+        "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+      },
+      "fiche": {
+        "title": "Titan radar mosaic, Ontario Lacus, west, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+        "mission": "Cassini-Huygens",
+        "instrument": "Cassini RADAR (synthetic aperture)",
+        "acquired": [
+          [
+            "2004-10-26T00:00:00Z",
+            "2014-08-21T23:59:59Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "via": [
+          "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+        ],
+        "providers": [
+          {
+            "name": "USGS Astrogeology Science Center (radar mosaic)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://astrogeology.usgs.gov/"
+          },
+          {
+            "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "titan-cassini-radar-ontario-east-351m": {
+      "body": "titan",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "byte-ortho",
+        "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif",
+        "bytes": 1061868159,
+        "sha256": "fde8a97ad85d5711a8070b491cccc0cc93a963ed9ddef753c517ba6874742773",
+        "window": {
+          "west": -180,
+          "east": -168,
+          "south": -77,
+          "north": -67
+        },
+        "stretch": {
+          "offset": 0.6,
+          "slope": 0.85
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        6,
+        7
+      ],
+      "dnPerUnit": 1,
+      "jpegQuality": 80,
+      "toneMatch": {
+        "reference": "titan-cassini-iss-702m, niveau 5",
+        "method": "droite niveau = offset + slope x valeur, pente tenue à 0,85 : la carte générale est trop sombre ici pour que le radar y reste lisible à sa luminosité, il est donc plus clair qu'elle",
+        "baseMeanDn": 31.541,
+        "regionMean": 108.184,
+        "samples": 248430,
+        "note": "Un écho radar n'est pas une couleur : clair = sol rugueux ou en pente, sombre = lisse. Seul le ton moyen est rapproché."
+      },
+      "fiche": {
+        "title": "Titan radar mosaic, Ontario Lacus, east, 351 m (Cassini SAR and HiSAR through flyby T104), gaps completed with the global mosaic",
+        "mission": "Cassini-Huygens",
+        "instrument": "Cassini RADAR (synthetic aperture)",
+        "acquired": [
+          [
+            "2004-10-26T00:00:00Z",
+            "2014-08-21T23:59:59Z"
+          ]
+        ],
+        "acquiredBasis": "mission-phase",
+        "rights": "public-domain",
+        "licenseHref": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "via": [
+          "https://astrogeology.usgs.gov/search/map/Titan/Cassini/Global-Mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd",
+          "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif"
+        ],
+        "providers": [
+          {
+            "name": "USGS Astrogeology Science Center (radar mosaic)",
+            "roles": [
+              "processor"
+            ],
+            "url": "https://astrogeology.usgs.gov/"
+          },
+          {
+            "name": "NASA/JPL-Caltech/ASI, Cassini RADAR Team",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "moon-lroc-nac-ina-2m": {
+      "body": "moon",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/INACALDER2M/NAC_DTM_INACALDER2M_MOSAIC_2M.IMG",
+        "bytes": 234568964,
+        "sha256": "7dbc2c349cbc775e943b5354940d70be7854edf76a7da58236b5cb8e359f420e",
+        "productId": "NAC_DTM_INACALDER2M_MOSAIC_2M",
+        "productVersion": "v1.9"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "dnPerUnit": 0.025149,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Ina depression",
+        "imageStart": "2010-02-03T04:00:49",
+        "imageStop": "2011-01-24T04:56:54"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 46.622,
+        "regionMean": 1853.82,
+        "samples": 32935,
+        "correlation": 0.881,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage mosaic, Ina depression, 2 m (NAC_DTM_INACALDER2M_MOSAIC_2M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2010-02-03T04:00:49Z",
+            "2011-01-24T04:56:54Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_INACALDER2M_MOSAIC_2M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/INACALDER2M/NAC_DTM_INACALDER2M_MOSAIC_2M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "moon-lroc-nac-linne-2m": {
+      "body": "moon",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/LINNECRATER/NAC_DTM_LINNECRATER_M139829261_2M.IMG",
+        "bytes": 35084345,
+        "sha256": "7e846dfc5cab6f82d6aa88ea1d7a2d63bf6c385bdbfe03bbbba2f6fee39f94ff",
+        "productId": "NAC_DTM_LINNECRATER_M139829261_2M",
+        "productVersion": "v1.9"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "dnPerUnit": 1.1026,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Linne crater",
+        "imageStart": "2010-09-22T21:13:13",
+        "imageStop": "2010-09-22T21:13:31"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 60.624,
+        "regionMean": 54.9815,
+        "samples": 21696,
+        "correlation": 0.784,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Linne crater, 2 m (NAC_DTM_LINNECRATER_M139829261_2M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2010-09-22T21:13:13Z",
+            "2010-09-22T21:13:31Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_LINNECRATER_M139829261_2M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/LINNECRATER/NAC_DTM_LINNECRATER_M139829261_2M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "moon-lroc-nac-messier-5m": {
+      "body": "moon",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MESSIER/NAC_DTM_MESSIER_MOSAIC_5M.IMG",
+        "bytes": 108800054,
+        "sha256": "6aecde8de0e9520b5b646ec3aa920cb48fc9e23be1356d0b8a6272bd9c5033f6",
+        "productId": "NAC_DTM_MESSIER_MOSAIC_5M",
+        "productVersion": "v1.9"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dnPerUnit": 1724,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Messier crater",
+        "imageStart": "2011-07-17T08:31:20",
+        "imageStop": "2013-01-26T18:46:09"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 51.198,
+        "regionMean": 0.0296969,
+        "samples": 146121,
+        "correlation": 0.79,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage mosaic, Messier crater, 5 m (NAC_DTM_MESSIER_MOSAIC_5M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "publishedPixelsPerDegree": 6064.67,
+        "acquired": [
+          [
+            "2011-07-17T08:31:20Z",
+            "2013-01-26T18:46:09Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_MESSIER_MOSAIC_5M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MESSIER/NAC_DTM_MESSIER_MOSAIC_5M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "moon-lroc-nac-reiner-gamma-5m": {
+      "body": "moon",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/REINERPHOT/NAC_DTM_REINERPHOT_M1167547085_5M.IMG",
+        "bytes": 65847816,
+        "sha256": "62f550dd288f72737b1a9696eef49d44dc3e356c8e55168677794189f7eb2785",
+        "productId": "NAC_DTM_REINERPHOT_M1167547085_5M",
+        "productVersion": "v1.9"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dnPerUnit": 998.45,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Reiner Gamma",
+        "imageStart": "2014-10-10T02:23:37",
+        "imageStop": "2014-10-10T02:24:13"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 56.096,
+        "regionMean": 0.0561829,
+        "samples": 84462,
+        "correlation": 0.896,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Reiner Gamma, 5 m (NAC_DTM_REINERPHOT_M1167547085_5M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "publishedPixelsPerDegree": 6064.67,
+        "acquired": [
+          [
+            "2014-10-10T02:23:37Z",
+            "2014-10-10T02:24:13Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_REINERPHOT_M1167547085_5M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/REINERPHOT/NAC_DTM_REINERPHOT_M1167547085_5M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mars-hirise-eberswalde-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_019757_1560_ESP_020034_1560/ESP_019757_1560_RED_C_01_ORTHO.tif",
+        "bytes": 105881381,
+        "sha256": "d729e08952c3b78b3aff0bc32c00251a41d76a5e85912fa7e7e12e5b8d60ffda",
+        "productId": "ESP_019757_1560_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_019757_1560_ESP_020034_1560/ESP_019757_1560_RED_C_01_ORTHO.LBL",
+          "bytes": 5347
+        },
+        "window": {
+          "west": -33.557795,
+          "east": -33.417971,
+          "south": -24.055881,
+          "north": -23.694366
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.72569,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "eastern edge of the Eberswalde delta",
+        "imageStart": "2010-10-13T23:25:47Z",
+        "imageStop": "2010-10-13T23:25:54Z",
+        "incidenceDeg": 61.64,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 97.273,
+        "regionMean": 134.043,
+        "samples": 1039,
+        "correlation": 0.255,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, eastern edge of the Eberswalde delta, 1 m (ESP_019757_1560), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2010-10-13T23:25:47Z",
+            "2010-10-13T23:25:54Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_019757_1560_ESP_020034_1560/ESP_019757_1560_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mars-hirise-mawrth-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_015985_2040_ESP_016262_2040/ESP_015985_2040_RED_C_01_ORTHO.tif",
+        "bytes": 96996395,
+        "sha256": "f22fec1517e9bf24e78edc184bc12b8e5b58976e1b77f5e6e8f8e1f71bbbc161",
+        "productId": "ESP_015985_2040_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_015985_2040_ESP_016262_2040/ESP_015985_2040_RED_C_01_ORTHO.LBL",
+          "bytes": 5312
+        },
+        "window": {
+          "west": -18.965097,
+          "east": -18.821285,
+          "south": 23.687206,
+          "north": 23.971257
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 1.0429,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "Mawrth Vallis",
+        "imageStart": "2009-12-24T01:35:53Z",
+        "imageStop": "2009-12-24T01:35:58Z",
+        "incidenceDeg": 38.37,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 91.281,
+        "regionMean": 87.5288,
+        "samples": 907,
+        "correlation": 0.558,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, Mawrth Vallis, 1 m (ESP_015985_2040), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2009-12-24T01:35:53Z",
+            "2009-12-24T01:35:58Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_015985_2040_ESP_016262_2040/ESP_015985_2040_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mars-hirise-cerberus-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018985_1900_ESP_019618_1900/ESP_018985_1900_RED_C_01_ORTHO.tif",
+        "bytes": 138682367,
+        "sha256": "b917b719f113d9fdfcdcf5b9b066ee31c06b001e40a406d9cc1bcbbf5ff7a2c5",
+        "productId": "ESP_018985_1900_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018985_1900_ESP_019618_1900/ESP_018985_1900_RED_C_01_ORTHO.LBL",
+          "bytes": 5402
+        },
+        "window": {
+          "west": 157.861001,
+          "east": 158.001776,
+          "south": 9.748881,
+          "north": 10.172222
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.52038,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "Cerberus Fossae",
+        "imageStart": "2010-08-14T19:53:25Z",
+        "imageStop": "2010-08-14T19:53:33Z",
+        "incidenceDeg": 49.22,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 87.029,
+        "regionMean": 167.242,
+        "samples": 1134,
+        "correlation": 0.418,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, Cerberus Fossae, 1 m (ESP_018985_1900), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2010-08-14T19:53:25Z",
+            "2010-08-14T19:53:33Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018985_1900_ESP_019618_1900/ESP_018985_1900_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mars-hirise-hale-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012241_1440_ESP_012663_1440/ESP_012241_1440_RED_C_01_ORTHO.tif",
+        "bytes": 61161990,
+        "sha256": "ed7122e44c3dbf7a0552b5133da8c4965f310fe3a7771ded10f1199e3254e437",
+        "productId": "ESP_012241_1440_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012241_1440_ESP_012663_1440/ESP_012241_1440_RED_C_01_ORTHO.LBL",
+          "bytes": 5404
+        },
+        "window": {
+          "west": -36.508313,
+          "east": -36.37883,
+          "south": -35.69592,
+          "north": -35.473188
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.51071,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "central peak of Hale crater",
+        "imageStart": "2009-03-07T07:44:51Z",
+        "imageStop": "2009-03-07T07:44:55Z",
+        "incidenceDeg": 53.0,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 68.716,
+        "regionMean": 134.55,
+        "samples": 666,
+        "correlation": -0.557,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, central peak of Hale crater, 1 m (ESP_012241_1440), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2009-03-07T07:44:51Z",
+            "2009-03-07T07:44:55Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012241_1440_ESP_012663_1440/ESP_012241_1440_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mars-hirise-becquerel-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045140_2015_ESP_044784_2015/ESP_045140_2015_RED_C_01_ORTHO.tif",
+        "bytes": 60490153,
+        "sha256": "20f7bb167e84f071272cb91d7cfb4a04b72583d90dc2d042742dc97c8758a955",
+        "productId": "ESP_045140_2015_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045140_2015_ESP_044784_2015/ESP_045140_2015_RED_C_01_ORTHO.LBL",
+          "bytes": 5390
+        },
+        "window": {
+          "west": -8.236758,
+          "east": -8.128792,
+          "south": 21.265467,
+          "north": 21.471652
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.67249,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "Becquerel crater",
+        "imageStart": "2016-03-13T19:24:27Z",
+        "imageStop": "2016-03-13T19:24:33Z",
+        "incidenceDeg": 42.78,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 84.931,
+        "regionMean": 126.293,
+        "samples": 510,
+        "correlation": 0.893,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, Becquerel crater, 1 m (ESP_045140_2015), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2016-03-13T19:24:27Z",
+            "2016-03-13T19:24:33Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045140_2015_ESP_044784_2015/ESP_045140_2015_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "mars-hirise-candor-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "closer-ground-021",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_051986_1750_ESP_051841_1750/ESP_051986_1750_RED_C_01_ORTHO.tif",
+        "bytes": 36699175,
+        "sha256": "6eed03dd90b2b6974683fbe5fc407cc2c53fdc03eab269eb33b242d2171f7121",
+        "productId": "ESP_051986_1750_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_051986_1750_ESP_051841_1750/ESP_051986_1750_RED_C_01_ORTHO.LBL",
+          "bytes": 5396
+        },
+        "window": {
+          "west": -76.231029,
+          "east": -76.143232,
+          "south": -5.286697,
+          "north": -5.038991
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 1.125,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "Ceti Mensa, Candor Chasma",
+        "imageStart": "2017-08-29T06:33:32Z",
+        "imageStop": "2017-08-29T06:33:36Z",
+        "incidenceDeg": 46.92,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 115.661,
+        "regionMean": 102.81,
+        "samples": 292,
+        "correlation": 0.213,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, Ceti Mensa, Candor Chasma, 1 m (ESP_051986_1750), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2017-08-29T06:33:32Z",
+            "2017-08-29T06:33:36Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_051986_1750_ESP_051841_1750/ESP_051986_1750_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
           }
         ],
         "verified": "2026-12-31"

@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-cerberus-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018985_1900_ESP_019618_1900/ESP_018985_1900_RED_C_01_ORTHO.tif",
+    "bytes": 138682367,
+    "sha256": "b917b719f113d9fdfcdcf5b9b066ee31c06b001e40a406d9cc1bcbbf5ff7a2c5",
+    "width": 8239,
+    "height": 24776,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_018985_1900_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 8239,
+    "productHeight": 24776,
+    "window": {
+      "west": 157.861001,
+      "east": 158.001776,
+      "south": 9.748881,
+      "north": 10.172222
+    },
+    "pixelsPerDegree": 58522.541675729655,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -7.61366951707032e-8,
+      "MINIMUM_LATITUDE": -0.00001764944996551776,
+      "EASTERNMOST_LONGITUDE": 0.00001899324476539732,
+      "WESTERNMOST_LONGITUDE": 0.000010854147831196315
+    }
+  },
+  "region": {
+    "bbox": [
+      157.5,
+      9.140625,
+      158.203125,
+      10.546875
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.52038,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 87.029,
+      "regionMean": 167.242,
+      "samples": 1134,
+      "correlation": 0.418,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 128999097,
+      "nullSamples": 75130367,
+      "meanReflectance": 166.29649664911994,
+      "maxReflectance": 256,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "9": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "10": {
+        "written": 3,
+        "skipped": 0,
+        "filled": 3
+      },
+      "11": {
+        "written": 12,
+        "skipped": 0,
+        "filled": 12
+      },
+      "12": {
+        "written": 33,
+        "skipped": 11,
+        "filled": 28
+      },
+      "13": {
+        "written": 102,
+        "skipped": 38,
+        "filled": 60
+      },
+      "14": {
+        "written": 360,
+        "skipped": 186,
+        "filled": 131
+      },
+      "15": {
+        "written": 1348,
+        "skipped": 758,
+        "filled": 291
+      },
+      "16": {
+        "written": 5194,
+        "skipped": 2866,
+        "filled": 597
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 113,
+        "column": 480
+      },
+      {
+        "level": 16,
+        "row": 29178,
+        "column": 123024
+      }
+    ],
+    "provenance": {
+      "site": "Cerberus Fossae",
+      "imageStart": "2010-08-14T19:53:25Z",
+      "imageStop": "2010-08-14T19:53:33Z",
+      "incidenceDeg": 49.22,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "c452938de4a7",
+  "tileCount": 7056,
+  "totalBytes": 33571610
+}

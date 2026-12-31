@@ -5,6 +5,7 @@ import { cardEn } from '@/i18n/dict-card-en';
 import { cardEs } from '@/i18n/dict-card-es';
 import { cardFr } from '@/i18n/dict-card-fr';
 import { cardPtBR } from '@/i18n/dict-card-pt-BR';
+import { REGIONAL_TILESETS } from './surfaceTilesets';
 import { iauUrl, NOTABLE_PLACES } from '@/ui/notablePlacesBlock';
 
 /**
@@ -49,6 +50,23 @@ describe('lieux remarquables', () => {
           place.note[locale]?.length,
           `${place.name} : phrase ${locale}`
         ).toBeGreaterThan(20);
+      // Un point de vue choisi à l'intérieur d'un grand nom ne sert qu'à montrer une image fine : il doit tomber dedans.
+      if (place.view) {
+        const { lat, lon } = place.view;
+        const inside = (REGIONAL_TILESETS.get(body) ?? []).some(
+          ({ source }) => {
+            const [west, south, east, north] = (
+              source.coverage as { bbox: readonly number[] }
+            ).bbox;
+            return (
+              lat > south &&
+              lat < north &&
+              (lon - west + 720) % 360 < (east - west + 360) % 360
+            );
+          }
+        );
+        expect(inside, `${place.name} : hors de toute image fine`).toBe(true);
+      }
       expect(place.sources.length).toBeGreaterThan(0);
       for (const s of place.sources)
         expect(s.url).toMatch(

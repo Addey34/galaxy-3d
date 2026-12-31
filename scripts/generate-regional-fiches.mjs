@@ -61,7 +61,10 @@ export function buildFiche(id, target, manifest) {
     publishedPixelsPerDegree:
       fiche.publishedPixelsPerDegree ??
       round(manifest.source.pixelsPerDegree, 2),
-    acquired: { interval: fiche.acquired },
+    acquired: {
+      interval: fiche.acquired,
+      ...(fiche.acquiredBasis ? { basis: fiche.acquiredBasis } : {}),
+    },
     license: 'other',
     rights: fiche.rights,
     links: [

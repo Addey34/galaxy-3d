@@ -511,8 +511,8 @@ const IMPORTS = [
     // https://www.sciencebase.gov/catalog/item/68a5107ad4be02198e361c35
     src: `${V1}/titan/titan_controlled_global_702m.png`,
     // 2k et 1k : le 4k ne porte que 0,24 % de variance de plus que le 2k, sous le plancher de
-    // 0,25 % de `textureLadder.test.ts` (mesure du 2026-10-31), et la couche de tuiles VIMS de
-    // Titan (8192 px) doit rester plus fine que la base (`surfaceTilesets.test.ts`).
+    // 0,25 % de `textureLadder.test.ts` (mesure du 2026-10-31), et de près ce sont les tuiles
+    // de la même mosaïque (`titan-cassini-iss-702m`) qui prennent la suite.
     resolutions: ['2k', '1k'],
     fillHoles: true, // 0,2 % de pixels noirs, surtout au pôle sud
     // Centrée sur 180° Est (étiquette ISIS) : livrée tournée d'un demi-tour. Voir

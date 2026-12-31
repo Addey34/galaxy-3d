@@ -126,4 +126,70 @@ export const REGION_GAPS: readonly RegionGap[] = [
     detail:
       'juste hors du bord de l’ortho-image HiRISE du cratere Victoria, seule publiee dans le secteur',
   },
+  {
+    body: 'io',
+    place: 'tout le globe',
+    detail:
+      'la mosaique Galileo et Voyager de 1 km est la plus fine PLACEE au catalogue de Trek ; les vues rapprochees de Galileo n’y sont pas (cherche le 2026-12-31)',
+  },
+  {
+    body: 'ganymede',
+    place: 'tout le globe',
+    detail:
+      'une mosaique de 359 m existe au catalogue de Trek, ses droits ne sont pas ecrits comme libres : non reprise',
+  },
+  {
+    body: 'callisto',
+    place: 'tout le globe',
+    detail:
+      'rien de plus fin que la mosaique de 1 km au catalogue de Trek ni au STAC de l’USGS (cherche le 2026-12-31)',
+  },
+  {
+    body: 'enceladus',
+    place: 'tout le globe',
+    detail:
+      'la mosaique de 100 m servie ici est la plus fine de son catalogue Trek (cherche le 2026-12-31)',
+  },
+  {
+    body: 'ceres',
+    place: 'tout le globe',
+    detail:
+      'la mosaique LAMO servie ici est la plus fine de son catalogue Trek (cherche le 2026-12-31)',
+  },
+  {
+    body: 'pluto',
+    place: 'lieux de Pluton et de Charon',
+    detail:
+      'aucun catalogue Trek pour ces deux mondes ; les mosaiques de 300 m de l’USGS sont les plus fines placees (cherche le 2026-12-31)',
+  },
+  {
+    body: 'mercury',
+    place: 'relief des dix lieux vus de pres',
+    detail:
+      'leurs modeles de terrain ne sont servis qu’en images etirees sur 8 bits, sans echelle ; seul « near Dali » a des metres (60 m), jeu isole non repris',
+  },
+  {
+    body: 'titan',
+    place: 'le reste du globe au radar',
+    detail:
+      'la mosaique radar laisse des trous et des bandes de grain tres inegal : cuite sur sept lieux nommes, la carte de la camera ailleurs',
+  },
+  {
+    body: 'moon',
+    place: 'puits de la mer de la Tranquillite et des collines de Marius',
+    detail:
+      'l’ortho-image du LROC existe (2 m et 4 m) mais ne porte aucune donnee DANS le puits : on n’y verrait qu’une tache grise (cuite puis retiree le 2026-12-31)',
+  },
+  {
+    body: 'mars',
+    place: 'dunes du cratere Russell',
+    detail:
+      'les deux ortho-images HiRISE du site s’ecartent de neuf pixels de leur etiquette en longitude : refusees par la garde de placement',
+  },
+  {
+    body: 'mars',
+    place: 'coeur du delta d’Eberswalde',
+    detail:
+      'ortho-image de 2006 (PSP_001336_1560) sans date de prise de vue lisible a ce jour : l’archive ne la sert plus, le STAC y met une date bouche-trou ; livre : le bord est',
+  },
 ];

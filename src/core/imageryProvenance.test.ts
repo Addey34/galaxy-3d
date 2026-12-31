@@ -102,6 +102,7 @@ describe('ce que les fiches déclarent', () => {
    * d'images candidates, et la dire « images candidates » serait inexact. Ajouter un corps à
    * cette liste exige sa dérivation ; l'en retirer exige de dire pourquoi. Io, Rhéa et Téthys
    * (2026-12-31) : première et dernière image de la lune à l'index OPUS des anneaux du PDS, missions de la mosaïque.
+   * Titan (même jour) : la période que l'USGS publie pour les images de son réseau, dont la mosaïque n'emploie qu'une partie.
    */
   const QUALIFIED_ENVELOPE_BODIES = [
     'callisto',
@@ -112,23 +113,24 @@ describe('ce que les fiches déclarent', () => {
     'pluto',
     'rhea',
     'tethys',
+    'titan',
     'triton',
   ];
 
   it('seuls les produits qualifiés déclarent une nature de dates, et la bonne', () => {
     const declaring = (basis: string): string[] =>
       fiches
-        .filter((f) => f.acquired.basis === basis)
+        .filter((f) => f.acquired.basis === basis && !f.regional)
         .map((f) => f.body)
         .sort();
     expect(declaring('candidate-envelope')).toEqual(QUALIFIED_ENVELOPE_BODIES);
-    // Encelade : la phase orbitale de Cassini, la source ne datant pas ses images.
-    expect(declaring('mission-phase')).toEqual(['enceladus']);
+    // Encelade : la phase orbitale de Cassini ; Vesta : les deux orbites de cartographie de Dawn. Les sources ne datent pas leurs images.
+    expect(declaring('mission-phase')).toEqual(['enceladus', 'vesta']);
     for (const [body, tileset] of SURFACE_TILESETS) {
       expect(tileset.acquiredBasis, body).toBe(
         QUALIFIED_ENVELOPE_BODIES.includes(body)
           ? 'candidate-envelope'
-          : body === 'enceladus'
+          : body === 'enceladus' || body === 'vesta'
             ? 'mission-phase'
             : undefined
       );
@@ -147,9 +149,13 @@ describe('ce que les fiches déclarent', () => {
 
   it('une fiche régionale ne déclare pas une enveloppe : son intervalle est celui de ses images', () => {
     // Moon et Mars regionaux ont une provenance image par image (README du produit, carte des
-    // raccords du mosaïque) : l'intervalle est DÉMONTRÉ, la nature « candidate » serait fausse.
+    // raccords du mosaïque) : l'intervalle est DÉMONTRÉ, la nature « candidate » serait fausse. Deux sources ne
+    // datent pas leurs images (ortho-images de MESSENGER, radar de Titan) : la phase de mission, et elle le dit.
+    const undated = /^(mercury-messenger|titan-cassini-radar)-/;
     for (const fiche of fiches.filter((f) => f.regional))
-      expect(fiche.acquired.basis, fiche.id).toBeUndefined();
+      expect(fiche.acquired.basis, fiche.id).toBe(
+        undated.test(fiche.id) ? 'mission-phase' : undefined
+      );
   });
 });
 
@@ -190,7 +196,7 @@ describe('la phrase d’un produit, mosaïque ou relief', () => {
   it('une période établie garde sa phrase', () => {
     for (const body of ['moon', 'mars', 'ceres', 'mercury', 'venus'])
       expect(relief(body), body).toBe('surface.relief.acquired');
-    for (const body of ['moon', 'mars', 'mercury', 'europa', 'titan'])
+    for (const body of ['moon', 'mars', 'mercury', 'europa'])
       expect(imagery(body), body).toBe('surface.imagery.acquired');
   });
 

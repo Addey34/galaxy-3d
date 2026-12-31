@@ -22,6 +22,7 @@
   },
   "publishedPixelsPerDegree": 32,
   "optIn": true,
+  "variant": "false-colour",
   "acquired": {
     "interval": [["2004-07-01T00:00:00Z", "2017-04-30T23:59:59Z"]]
   },

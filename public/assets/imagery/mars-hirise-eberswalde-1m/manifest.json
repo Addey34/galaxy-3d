@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-eberswalde-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_019757_1560_ESP_020034_1560/ESP_019757_1560_RED_C_01_ORTHO.tif",
+    "bytes": 105881381,
+    "sha256": "d729e08952c3b78b3aff0bc32c00251a41d76a5e85912fa7e7e12e5b8d60ffda",
+    "width": 8153,
+    "height": 21079,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_019757_1560_RED_C_01_ORTHO",
+    "productVersion": "1.0",
+    "productCreated": null,
+    "productWidth": 8153,
+    "productHeight": 21079,
+    "window": {
+      "west": -33.557795,
+      "east": -33.417971,
+      "south": -24.055881,
+      "north": -23.694366
+    },
+    "pixelsPerDegree": 58302.42240221481,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00001480031805911608,
+      "MINIMUM_LATITUDE": -0.00004484132264792606,
+      "EASTERNMOST_LONGITUDE": -0.000027817972892307807,
+      "WESTERNMOST_LONGITUDE": 0.00005342056469714862
+    }
+  },
+  "region": {
+    "bbox": [
+      -33.75,
+      -24.609375,
+      -33.046875,
+      -23.203125
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.72569,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 97.273,
+      "regionMean": 134.043,
+      "samples": 1039,
+      "correlation": 0.255,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 116298497,
+      "nullSamples": 55558590,
+      "meanReflectance": 133.13599954778437,
+      "maxReflectance": 256,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "9": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "10": {
+        "written": 3,
+        "skipped": 0,
+        "filled": 3
+      },
+      "11": {
+        "written": 10,
+        "skipped": 0,
+        "filled": 10
+      },
+      "12": {
+        "written": 29,
+        "skipped": 7,
+        "filled": 24
+      },
+      "13": {
+        "written": 94,
+        "skipped": 42,
+        "filled": 57
+      },
+      "14": {
+        "written": 325,
+        "skipped": 151,
+        "filled": 124
+      },
+      "15": {
+        "written": 1219,
+        "skipped": 523,
+        "filled": 256
+      },
+      "16": {
+        "written": 4703,
+        "skipped": 2080,
+        "filled": 508
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 161,
+        "column": 208
+      },
+      {
+        "level": 16,
+        "row": 41476,
+        "column": 53363
+      }
+    ],
+    "provenance": {
+      "site": "eastern edge of the Eberswalde delta",
+      "imageStart": "2010-10-13T23:25:47Z",
+      "imageStop": "2010-10-13T23:25:54Z",
+      "incidenceDeg": 61.64,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "aa88716e565d",
+  "tileCount": 6387,
+  "totalBytes": 30769380
+}

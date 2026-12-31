@@ -1,0 +1,136 @@
+{
+  "id": "moon-lroc-nac-linne-2m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/LINNECRATER/NAC_DTM_LINNECRATER_M139829261_2M.IMG",
+    "bytes": 35084345,
+    "sha256": "7e846dfc5cab6f82d6aa88ea1d7a2d63bf6c385bdbfe03bbbba2f6fee39f94ff",
+    "width": 2465,
+    "height": 14231,
+    "channels": 1,
+    "format": "PDS3 MSB_UNSIGNED_INTEGER 8 bits",
+    "productId": "NAC_DTM_LINNECRATER_M139829261_2M",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-10T02:32:31",
+    "productWidth": 2465,
+    "productHeight": 14231,
+    "pixelsPerDegree": 15161.67521207,
+    "standardParallel": 28,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -4.449837831543846e-9,
+      "MINIMUM_LATITUDE": 3.819511817937382e-9,
+      "WESTERNMOST_LONGITUDE": -0.000027360214277294403,
+      "EASTERNMOST_LONGITUDE": -0.000027352064302377244
+    }
+  },
+  "region": {
+    "bbox": [
+      11.6015625,
+      27.0703125,
+      11.953125,
+      28.125
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 1.1026,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 60.624,
+      "regionMean": 54.9815,
+      "samples": 21696,
+      "correlation": 0.784,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 33757766,
+      "nullSamples": 1321649,
+      "meanReflectance": 54.820083206927855,
+      "maxReflectance": 254,
+      "clippedHighFraction": 0.00025336392224532866,
+      "zeroFraction": 0.000019551056784978012
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 3,
+        "skipped": 1,
+        "filled": 3
+      },
+      "10": {
+        "written": 14,
+        "skipped": 0,
+        "filled": 14
+      },
+      "11": {
+        "written": 32,
+        "skipped": 4,
+        "filled": 23
+      },
+      "12": {
+        "written": 111,
+        "skipped": 4,
+        "filled": 49
+      },
+      "13": {
+        "written": 390,
+        "skipped": 6,
+        "filled": 98
+      },
+      "14": {
+        "written": 1455,
+        "skipped": 7,
+        "filled": 199
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 177,
+        "column": 545
+      },
+      {
+        "level": 14,
+        "row": 5679,
+        "column": 17455
+      }
+    ],
+    "provenance": {
+      "site": "Linne crater",
+      "imageStart": "2010-09-22T21:13:13",
+      "imageStop": "2010-09-22T21:13:31"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 14,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "5bb77ef1377f",
+  "tileCount": 2005,
+  "totalBytes": 12526567
+}

@@ -1,4 +1,4 @@
-/* global fetch, Buffer */
+/* global fetch, Buffer, URL */
 /**
  * LA CARTE GÉNÉRALE D'UN MONDE, LUE COMME LE NAVIGATEUR LA MONTRE : les tuiles du jeu de base au niveau le plus fin qu'il sert, en cache.
  *
@@ -39,6 +39,14 @@ export async function openBase(body) {
     const url = tileUrl(base.service, index);
     const file = join(CACHE, createHash('sha1').update(url).digest('hex'));
     if (existsSync(file)) return readFileSync(file);
+    // Une base cuite ici et pas encore téléversée se lit dans le dossier du cuiseur : mêmes octets, même chemin.
+    const baked = join(
+      ROOT,
+      '.cache',
+      'galaxy-data',
+      decodeURIComponent(new URL(url).pathname)
+    );
+    if (existsSync(baked)) return readFileSync(baked);
     const response = await fetch(url);
     if (!response.ok) throw new Error(`${url} : HTTP ${response.status}`);
     const bytes = Buffer.from(await response.arrayBuffer());

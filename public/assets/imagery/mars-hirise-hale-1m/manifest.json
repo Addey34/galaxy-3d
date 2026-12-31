@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-hale-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012241_1440_ESP_012663_1440/ESP_012241_1440_RED_C_01_ORTHO.tif",
+    "bytes": 61161990,
+    "sha256": "ed7122e44c3dbf7a0552b5133da8c4965f310fe3a7771ded10f1199e3254e437",
+    "width": 7307,
+    "height": 12570,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_012241_1440_RED_C_01_ORTHO",
+    "productVersion": "1.0",
+    "productCreated": null,
+    "productWidth": 7307,
+    "productHeight": 12570,
+    "window": {
+      "west": -36.508313,
+      "east": -36.37883,
+      "south": -35.69592,
+      "north": -35.473188
+    },
+    "pixelsPerDegree": 56433.325365036195,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -5.668063352004538e-7,
+      "MINIMUM_LATITUDE": -0.000009726884563576732,
+      "EASTERNMOST_LONGITUDE": 0.000006097443915109579,
+      "WESTERNMOST_LONGITUDE": 0.000008706521207102469
+    }
+  },
+  "region": {
+    "bbox": [
+      -36.5625,
+      -35.859375,
+      -35.859375,
+      -35.15625
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.51071,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 68.716,
+      "regionMean": 134.55,
+      "samples": 666,
+      "correlation": -0.557,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 70531454,
+      "nullSamples": 21317536,
+      "meanReflectance": 134.4020964745743,
+      "maxReflectance": 254,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 1,
+        "skipped": 0,
+        "filled": 1
+      },
+      "9": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "10": {
+        "written": 4,
+        "skipped": 2,
+        "filled": 4
+      },
+      "11": {
+        "written": 10,
+        "skipped": 2,
+        "filled": 10
+      },
+      "12": {
+        "written": 21,
+        "skipped": 3,
+        "filled": 21
+      },
+      "13": {
+        "written": 64,
+        "skipped": 13,
+        "filled": 45
+      },
+      "14": {
+        "written": 213,
+        "skipped": 73,
+        "filled": 91
+      },
+      "15": {
+        "written": 794,
+        "skipped": 256,
+        "filled": 181
+      },
+      "16": {
+        "written": 3059,
+        "skipped": 877,
+        "filled": 355
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 178,
+        "column": 204
+      },
+      {
+        "level": 16,
+        "row": 45702,
+        "column": 52284
+      }
+    ],
+    "provenance": {
+      "site": "central peak of Hale crater",
+      "imageStart": "2009-03-07T07:44:51Z",
+      "imageStop": "2009-03-07T07:44:55Z",
+      "incidenceDeg": 53,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "efe4e60e1d99",
+  "tileCount": 4168,
+  "totalBytes": 15441217
+}

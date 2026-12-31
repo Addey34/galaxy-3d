@@ -181,7 +181,7 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
   link('ceres-dawn-hamo-dtm', 'dawn', ['dawn.fc2'], 'Framing Camera 2'),
   // La fiche de Vesta dit « Framing Camera (FC) » sans numéro : les deux exemplaires de l'archive.
   link(
-    'vesta-dawn-fc-hamo-global-74ppd',
+    'vesta-dawn-fc-lamo-hamo-blend-20m',
     'dawn',
     ['dawn.fc1', 'dawn.fc2'],
     'Framing Camera (FC)'
@@ -225,6 +225,12 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
   link('rhea-cassini-voyager-417m', 'voyager1', VOYAGER1_ISS, 'ISS (Voyager)'),
   link('rhea-cassini-voyager-417m', 'voyager2', VOYAGER2_ISS, 'ISS (Voyager)'),
   link(
+    'titan-cassini-iss-702m',
+    'cassini',
+    CASSINI_ISS,
+    'Imaging Science Subsystem (ISS)'
+  ),
+  link(
     'tethys-cassini-293m',
     'cassini',
     CASSINI_ISS,
@@ -251,6 +257,33 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
     'europa-galileo-northern-plains-165m',
     'europa-galileo-dark-material-25m',
   ].map((id) => link(id, 'galileo', GALILEO_SSI, 'Solid State Imaging (SSI)')),
+  // Les ortho-images de MESSENGER : deux caméras, le produit ne dit pas laquelle.
+  ...[
+    'mercury-messenger-sholem-aleichem-8m',
+    'mercury-messenger-praxiteles-20m',
+    'mercury-messenger-near-dali-20m',
+    'mercury-messenger-sander-22m',
+    'mercury-messenger-northwest-of-degas-26m',
+    'mercury-messenger-aksakov-29m',
+    'mercury-messenger-kertesz-30m',
+    'mercury-messenger-degas-30m',
+    'mercury-messenger-near-geddes-33m',
+    'mercury-messenger-raditladi-40m',
+  ].map((id) =>
+    link(id, 'messenger', MESSENGER_MDIS, 'Mercury Dual Imaging System')
+  ),
+  // Les fenêtres de la mosaïque radar de Titan.
+  ...[
+    'titan-cassini-radar-northern-seas-351m',
+    'titan-cassini-radar-selk-351m',
+    'titan-cassini-radar-huygens-351m',
+    'titan-cassini-radar-sinlap-351m',
+    'titan-cassini-radar-menrva-351m',
+    'titan-cassini-radar-sotra-351m',
+    'titan-cassini-radar-mithrim-351m',
+    'titan-cassini-radar-ontario-west-351m',
+    'titan-cassini-radar-ontario-east-351m',
+  ].map((id) => link(id, 'cassini', ['radar.co'], 'Cassini RADAR')),
   // Textures de base : la preuve est dans le nom du fournisseur ou la résolution de la source.
   link(
     'ariel-surface',

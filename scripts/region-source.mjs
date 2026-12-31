@@ -5,6 +5,7 @@ import { basename, dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
+import { readByteOrtho } from './byte-ortho.mjs';
 import { readCtxWindow, sha256File } from './ctx-zip.mjs';
 import { readHiriseWindow } from './hirise-ortho.mjs';
 import { readIsisOrtho } from './isis-ortho.mjs';
@@ -15,14 +16,15 @@ import { readRegionSource } from './pds-region.mjs';
  * cuiseur (`bake-imagery-tiles.mjs`) et pour les mesures qui lisent la même source
  * (`region-tone-match.mjs`, `measure-region-relief.mjs`).
  *
- * Quatre familles, une seule forme rendue (celle que lit `pds-region.resampleTile`) :
+ * Cinq familles, une seule forme rendue (celle que lit `pds-region.resampleTile`) :
  *   - `format` absent ou `pds3-float32` : un produit PDS3 ISIS flottant 32 bits (mosaïque ROI de LROC) ;
  *   - `format: 'murray-ctx-zip'` : un quad ZIP du Murray Lab, fenêtre `source.window` lue dans le
  *     GeoTIFF 8 bits sans l'extraire (`ctx-zip.mjs`) ;
  *   - `format: 'hirise-ortho-cog'` : une ortho-image HiRISE de l'USGS (GeoTIFF à tuiles, 1 m par pixel) et son étiquette PDS3
  *     (`source.label`), qui tranche la géoréférence (`hirise-ortho.mjs`) ;
  *   - `format: 'usgs-isis-ortho'` : une mosaïque contrôlée de l'USGS (GeoTIFF flottant, étiquette ISIS, `isis-ortho.mjs`), avec une image plus
- *     fine posée dessus si la recette en déclare une (`source.inset`) : deux régions d'un même monde ne peuvent pas se recouvrir.
+ *     fine posée dessus si la recette en déclare une (`source.inset`) : deux régions d'un même monde ne peuvent pas se recouvrir ;
+ *   - `format: 'byte-ortho'` : un GeoTIFF 8 bits déjà placé (ortho-images de MESSENGER, radar de Titan, `byte-ortho.mjs`).
  *
  * Le téléchargement est REPRENABLE (plage `Range` depuis la taille déjà reçue), en flux (un quad pèse
  * 1,8 Go) et sa taille est CONFRONTÉE à la recette : un fichier remplacé chez l'éditeur ne se cuit pas
@@ -33,11 +35,13 @@ export const SOURCE_FORMATS = [
   'murray-ctx-zip',
   'hirise-ortho-cog',
   'usgs-isis-ortho',
+  'byte-ortho',
 ];
 
-export async function downloadSource(url, bytes, cacheDir) {
+/** `name` : le nom du fichier en cache, quand l'adresse ne le porte pas (un service qui répond à `stream?label=…`). */
+export async function downloadSource(url, bytes, cacheDir, name) {
   mkdirSync(cacheDir, { recursive: true });
-  const file = join(cacheDir, basename(new URL(url).pathname));
+  const file = join(cacheDir, name ?? basename(new URL(url).pathname));
   const have = existsSync(file) ? statSync(file).size : 0;
   if (have === bytes) return file;
   if (have > bytes)
@@ -109,6 +113,19 @@ export async function loadRegionSource(file, source) {
     );
     return { ...src, inset: await loadIsisOrtho(inset, source.inset) };
   }
+  if (source.format === 'byte-ortho')
+    return {
+      ...(await readByteOrtho(file, source)),
+      sha256: await sha256File(file),
+      bytes: statSync(file).size,
+      label: {
+        productId: basename(file, '.tif'),
+        version: null,
+        created: null,
+        standardParallel: 0,
+        centerLongitude: 0,
+      },
+    };
   const src = readRegionSource(file, source);
   return src;
 }

@@ -1,0 +1,122 @@
+{
+  "id": "moon-lroc-nac-reiner-gamma-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/REINERPHOT/NAC_DTM_REINERPHOT_M1167547085_5M.IMG",
+    "bytes": 65847816,
+    "sha256": "62f550dd288f72737b1a9696eef49d44dc3e356c8e55168677794189f7eb2785",
+    "width": 2979,
+    "height": 11051,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_REINERPHOT_M1167547085_5M",
+    "productVersion": "v1.9",
+    "productCreated": "2021-05-30T04:59:52",
+    "productWidth": 2979,
+    "productHeight": 11051,
+    "pixelsPerDegree": 6064.67008483,
+    "standardParallel": 7,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 1.392134407751655e-9,
+      "MINIMUM_LATITUDE": 0.00016488791352120558,
+      "WESTERNMOST_LONGITUDE": -0.000004500741681567888,
+      "EASTERNMOST_LONGITUDE": -0.00010932482973657898
+    }
+  },
+  "region": {
+    "bbox": [
+      -59.4140625,
+      6.328125,
+      -58.7109375,
+      8.4375
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 998.45,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 56.096,
+      "regionMean": 0.0561829,
+      "samples": 84462,
+      "correlation": 0.896,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 23454123,
+      "nullSamples": 9466806,
+      "meanReflectance": 0.056157992744489224,
+      "maxReflectance": 0.12361808866262436,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 12,
+        "skipped": 0,
+        "filled": 12
+      },
+      "10": {
+        "written": 35,
+        "skipped": 13,
+        "filled": 26
+      },
+      "11": {
+        "written": 109,
+        "skipped": 45,
+        "filled": 51
+      },
+      "12": {
+        "written": 380,
+        "skipped": 179,
+        "filled": 98
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 234,
+        "column": 343
+      },
+      {
+        "level": 12,
+        "row": 1879,
+        "column": 2751
+      }
+    ],
+    "provenance": {
+      "site": "Reiner Gamma",
+      "imageStart": "2014-10-10T02:23:37",
+      "imageStop": "2014-10-10T02:24:13"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "82314b848531",
+  "tileCount": 536,
+  "totalBytes": 1626145
+}

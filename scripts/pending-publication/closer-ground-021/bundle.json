@@ -1,0 +1,709 @@
+{
+  "id": "closer-ground-021",
+  "additive": true,
+  "note": "Un seul jeu de répertoires hachés immuables, additif : aucun fichier publié n’est remplacé ni supprimé. Rien n’est publié par ce fichier.",
+  "totals": {
+    "regions": 29,
+    "objects": 39054,
+    "bytes": 219867330
+  },
+  "regions": [
+    {
+      "id": "mars-hirise-becquerel-1m",
+      "body": "mars",
+      "hash": "fc754c32ebf4",
+      "destination": "assets/imagery/mars-hirise-becquerel-1m/fc754c32ebf4/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-becquerel-1m/fc754c32ebf4/",
+      "mime": "image/jpeg",
+      "count": 3285,
+      "totalBytes": 19003708,
+      "tilesPerLevel": {
+        "8": 1,
+        "9": 2,
+        "10": 2,
+        "11": 7,
+        "12": 16,
+        "13": 49,
+        "14": 172,
+        "15": 631,
+        "16": 2405
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-becquerel-1m/objects.json",
+      "inventorySha256": "7b81a062caf46132e6366bab5b579f92bb80f45cb607aaab2d02e20c1903fca7"
+    },
+    {
+      "id": "mars-hirise-candor-1m",
+      "body": "mars",
+      "hash": "dcb8eb8812fd",
+      "destination": "assets/imagery/mars-hirise-candor-1m/dcb8eb8812fd/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-candor-1m/dcb8eb8812fd/",
+      "mime": "image/jpeg",
+      "count": 2127,
+      "totalBytes": 14933072,
+      "tilesPerLevel": {
+        "8": 1,
+        "9": 1,
+        "10": 3,
+        "11": 7,
+        "12": 15,
+        "13": 38,
+        "14": 118,
+        "15": 410,
+        "16": 1534
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-candor-1m/objects.json",
+      "inventorySha256": "cc6c043d1f4ea35ddd2d7c5046d06c844b0556831671bb95ce2af0385e8190e3"
+    },
+    {
+      "id": "mars-hirise-cerberus-1m",
+      "body": "mars",
+      "hash": "c452938de4a7",
+      "destination": "assets/imagery/mars-hirise-cerberus-1m/c452938de4a7/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-cerberus-1m/c452938de4a7/",
+      "mime": "image/jpeg",
+      "count": 7056,
+      "totalBytes": 33571610,
+      "tilesPerLevel": {
+        "8": 2,
+        "9": 2,
+        "10": 3,
+        "11": 12,
+        "12": 33,
+        "13": 102,
+        "14": 360,
+        "15": 1348,
+        "16": 5194
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-cerberus-1m/objects.json",
+      "inventorySha256": "3c0aabd724e20dc40c79253620304f4f01e872dff1205bdec7f41acb3a1eebb2"
+    },
+    {
+      "id": "mars-hirise-eberswalde-1m",
+      "body": "mars",
+      "hash": "aa88716e565d",
+      "destination": "assets/imagery/mars-hirise-eberswalde-1m/aa88716e565d/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-eberswalde-1m/aa88716e565d/",
+      "mime": "image/jpeg",
+      "count": 6387,
+      "totalBytes": 30769380,
+      "tilesPerLevel": {
+        "8": 2,
+        "9": 2,
+        "10": 3,
+        "11": 10,
+        "12": 29,
+        "13": 94,
+        "14": 325,
+        "15": 1219,
+        "16": 4703
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-eberswalde-1m/objects.json",
+      "inventorySha256": "1bfd861cfda919d276a27b2edb87416c0c6b991d618e77c57dd9d5ffceab567b"
+    },
+    {
+      "id": "mars-hirise-hale-1m",
+      "body": "mars",
+      "hash": "efe4e60e1d99",
+      "destination": "assets/imagery/mars-hirise-hale-1m/efe4e60e1d99/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-hale-1m/efe4e60e1d99/",
+      "mime": "image/jpeg",
+      "count": 4168,
+      "totalBytes": 15441217,
+      "tilesPerLevel": {
+        "8": 1,
+        "9": 2,
+        "10": 4,
+        "11": 10,
+        "12": 21,
+        "13": 64,
+        "14": 213,
+        "15": 794,
+        "16": 3059
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-hale-1m/objects.json",
+      "inventorySha256": "e36d6bd044b5f4fe6a8205c8b74240e4d0b0283398cfa7342d167dacea561b17"
+    },
+    {
+      "id": "mars-hirise-mawrth-1m",
+      "body": "mars",
+      "hash": "9b9f1b43500a",
+      "destination": "assets/imagery/mars-hirise-mawrth-1m/9b9f1b43500a/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-mawrth-1m/9b9f1b43500a/",
+      "mime": "image/jpeg",
+      "count": 5568,
+      "totalBytes": 39662194,
+      "tilesPerLevel": {
+        "8": 2,
+        "9": 2,
+        "10": 3,
+        "11": 8,
+        "12": 26,
+        "13": 79,
+        "14": 283,
+        "15": 1064,
+        "16": 4101
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-mawrth-1m/objects.json",
+      "inventorySha256": "895cda001e9143e1e072e71722c823b072389e90a1807a0f860c672ec0783104"
+    },
+    {
+      "id": "mercury-messenger-aksakov-29m",
+      "body": "mercury",
+      "hash": "9441f62c8a82",
+      "destination": "assets/imagery/mercury-messenger-aksakov-29m/9441f62c8a82/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-aksakov-29m/9441f62c8a82/",
+      "mime": "image/jpeg",
+      "count": 32,
+      "totalBytes": 163711,
+      "tilesPerLevel": {
+        "8": 4,
+        "9": 8,
+        "10": 20
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-aksakov-29m/objects.json",
+      "inventorySha256": "eb35fa397555d3a7819f602d7feadcaf42247e3fbff61ea71f009bc1edecf251"
+    },
+    {
+      "id": "mercury-messenger-degas-30m",
+      "body": "mercury",
+      "hash": "e0c73cb298aa",
+      "destination": "assets/imagery/mercury-messenger-degas-30m/e0c73cb298aa/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-degas-30m/e0c73cb298aa/",
+      "mime": "image/jpeg",
+      "count": 50,
+      "totalBytes": 226910,
+      "tilesPerLevel": {
+        "8": 6,
+        "9": 12,
+        "10": 32
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-degas-30m/objects.json",
+      "inventorySha256": "28b4b64af5f13a84f42fcd96204bef537b222b9f503999c35ec8dee6e21ab449"
+    },
+    {
+      "id": "mercury-messenger-kertesz-30m",
+      "body": "mercury",
+      "hash": "9c2deccffd64",
+      "destination": "assets/imagery/mercury-messenger-kertesz-30m/9c2deccffd64/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-kertesz-30m/9c2deccffd64/",
+      "mime": "image/jpeg",
+      "count": 46,
+      "totalBytes": 259166,
+      "tilesPerLevel": {
+        "8": 4,
+        "9": 11,
+        "10": 31
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-kertesz-30m/objects.json",
+      "inventorySha256": "d560c2553e11d1d44e10601114538205df79aa33193b11da2084640350b1ad47"
+    },
+    {
+      "id": "mercury-messenger-near-dali-20m",
+      "body": "mercury",
+      "hash": "84620c976803",
+      "destination": "assets/imagery/mercury-messenger-near-dali-20m/84620c976803/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-near-dali-20m/84620c976803/",
+      "mime": "image/jpeg",
+      "count": 71,
+      "totalBytes": 251102,
+      "tilesPerLevel": {
+        "8": 4,
+        "9": 6,
+        "10": 15,
+        "11": 46
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-near-dali-20m/objects.json",
+      "inventorySha256": "d61984eb3b32533a418002df280805e16dc5cb122cc9681f956487bee5574e98"
+    },
+    {
+      "id": "mercury-messenger-near-geddes-33m",
+      "body": "mercury",
+      "hash": "985e26d2e44e",
+      "destination": "assets/imagery/mercury-messenger-near-geddes-33m/985e26d2e44e/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-near-geddes-33m/985e26d2e44e/",
+      "mime": "image/jpeg",
+      "count": 48,
+      "totalBytes": 230581,
+      "tilesPerLevel": {
+        "8": 5,
+        "9": 12,
+        "10": 31
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-near-geddes-33m/objects.json",
+      "inventorySha256": "6daa85bfcff37b85026742a11434f1471dede1496f0974d188a0b622cd515767"
+    },
+    {
+      "id": "mercury-messenger-northwest-of-degas-26m",
+      "body": "mercury",
+      "hash": "fd0468f1ccd8",
+      "destination": "assets/imagery/mercury-messenger-northwest-of-degas-26m/fd0468f1ccd8/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-northwest-of-degas-26m/fd0468f1ccd8/",
+      "mime": "image/jpeg",
+      "count": 37,
+      "totalBytes": 177206,
+      "tilesPerLevel": {
+        "8": 4,
+        "9": 9,
+        "10": 24
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-northwest-of-degas-26m/objects.json",
+      "inventorySha256": "71324857a6e8215ab183b77c67cb2500ba950c959a3330a155ac746297977e00"
+    },
+    {
+      "id": "mercury-messenger-praxiteles-20m",
+      "body": "mercury",
+      "hash": "0463d38f5306",
+      "destination": "assets/imagery/mercury-messenger-praxiteles-20m/0463d38f5306/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-praxiteles-20m/0463d38f5306/",
+      "mime": "image/jpeg",
+      "count": 140,
+      "totalBytes": 633432,
+      "tilesPerLevel": {
+        "8": 6,
+        "9": 11,
+        "10": 29,
+        "11": 94
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-praxiteles-20m/objects.json",
+      "inventorySha256": "1f0abd8039a245262c470d005a23be0da1130a76254b41ea41d10770d3128e6a"
+    },
+    {
+      "id": "mercury-messenger-raditladi-40m",
+      "body": "mercury",
+      "hash": "edc8c84ff189",
+      "destination": "assets/imagery/mercury-messenger-raditladi-40m/edc8c84ff189/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-raditladi-40m/edc8c84ff189/",
+      "mime": "image/jpeg",
+      "count": 38,
+      "totalBytes": 151218,
+      "tilesPerLevel": {
+        "8": 3,
+        "9": 9,
+        "10": 26
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-raditladi-40m/objects.json",
+      "inventorySha256": "bfeac5faed6ec4062e34eead310a3deb9a78a3325b7f32755a991ee73794fdfa"
+    },
+    {
+      "id": "mercury-messenger-sander-22m",
+      "body": "mercury",
+      "hash": "c7c7fc31d7c6",
+      "destination": "assets/imagery/mercury-messenger-sander-22m/c7c7fc31d7c6/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-sander-22m/c7c7fc31d7c6/",
+      "mime": "image/jpeg",
+      "count": 120,
+      "totalBytes": 529209,
+      "tilesPerLevel": {
+        "8": 4,
+        "9": 9,
+        "10": 26,
+        "11": 81
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-sander-22m/objects.json",
+      "inventorySha256": "40d2c2ba64e3edaeef897c8fb4de806da743e77e84222b305fdba5e5d8f8edbd"
+    },
+    {
+      "id": "mercury-messenger-sholem-aleichem-8m",
+      "body": "mercury",
+      "hash": "222e1898f9cd",
+      "destination": "assets/imagery/mercury-messenger-sholem-aleichem-8m/222e1898f9cd/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mercury-messenger-sholem-aleichem-8m/222e1898f9cd/",
+      "mime": "image/jpeg",
+      "count": 54,
+      "totalBytes": 251659,
+      "tilesPerLevel": {
+        "8": 1,
+        "9": 2,
+        "10": 5,
+        "11": 12,
+        "12": 34
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA Solar System Treks (orthoimage)",
+        "NASA/JHUAPL/Carnegie Institution of Washington, MESSENGER Team"
+      ],
+      "inventory": "scripts/pending-publication/mercury-messenger-sholem-aleichem-8m/objects.json",
+      "inventorySha256": "92b2b3dddb5e3654f4bb39de4e8282ca67a13b51ab751d49678ba8b6727fb681"
+    },
+    {
+      "id": "moon-lroc-nac-ina-2m",
+      "body": "moon",
+      "hash": "a797ff98f799",
+      "destination": "assets/imagery/moon-lroc-nac-ina-2m/a797ff98f799/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-ina-2m/a797ff98f799/",
+      "mime": "image/jpeg",
+      "count": 2945,
+      "totalBytes": 16400564,
+      "tilesPerLevel": {
+        "9": 8,
+        "10": 18,
+        "11": 46,
+        "12": 158,
+        "13": 563,
+        "14": 2152
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-ina-2m/objects.json",
+      "inventorySha256": "48faf05cf80f6fb860e967810ef48283a2c502c7d640a774ec68f50c940683e4"
+    },
+    {
+      "id": "moon-lroc-nac-linne-2m",
+      "body": "moon",
+      "hash": "5bb77ef1377f",
+      "destination": "assets/imagery/moon-lroc-nac-linne-2m/5bb77ef1377f/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-linne-2m/5bb77ef1377f/",
+      "mime": "image/jpeg",
+      "count": 2005,
+      "totalBytes": 12526567,
+      "tilesPerLevel": {
+        "9": 3,
+        "10": 14,
+        "11": 32,
+        "12": 111,
+        "13": 390,
+        "14": 1455
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-linne-2m/objects.json",
+      "inventorySha256": "16fa352dcc3a8b63f8742183c9073d70d145b603b919e0687ec1757b6b5f980b"
+    },
+    {
+      "id": "moon-lroc-nac-messier-5m",
+      "body": "moon",
+      "hash": "531433dd7e19",
+      "destination": "assets/imagery/moon-lroc-nac-messier-5m/531433dd7e19/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-messier-5m/531433dd7e19/",
+      "mime": "image/jpeg",
+      "count": 873,
+      "totalBytes": 4827051,
+      "tilesPerLevel": {
+        "9": 19,
+        "10": 54,
+        "11": 175,
+        "12": 625
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-messier-5m/objects.json",
+      "inventorySha256": "d3e4c5720576489638513967af12aa3a8347b4e52e5e322394a17063f8c3db2e"
+    },
+    {
+      "id": "moon-lroc-nac-reiner-gamma-5m",
+      "body": "moon",
+      "hash": "82314b848531",
+      "destination": "assets/imagery/moon-lroc-nac-reiner-gamma-5m/82314b848531/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-reiner-gamma-5m/82314b848531/",
+      "mime": "image/jpeg",
+      "count": 536,
+      "totalBytes": 1626145,
+      "tilesPerLevel": {
+        "9": 12,
+        "10": 35,
+        "11": 109,
+        "12": 380
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-reiner-gamma-5m/objects.json",
+      "inventorySha256": "dcade7ac270a4f03bf5653222502c4605993fa0bc2f878c9c90c38677dd1d6b2"
+    },
+    {
+      "id": "titan-cassini-radar-huygens-351m",
+      "body": "titan",
+      "hash": "015c08a1ec92",
+      "destination": "assets/imagery/titan-cassini-radar-huygens-351m/015c08a1ec92/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-huygens-351m/015c08a1ec92/",
+      "mime": "image/jpeg",
+      "count": 94,
+      "totalBytes": 730778,
+      "tilesPerLevel": {
+        "6": 25,
+        "7": 69
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "USGS Astrogeology Science Center (radar mosaic)",
+        "NASA/JPL-Caltech/ASI, Cassini RADAR Team"
+      ],
+      "inventory": "scripts/pending-publication/titan-cassini-radar-huygens-351m/objects.json",
+      "inventorySha256": "369b15e37da33339a67d502dce2c1fa933b257ebcd86c58942ccc2c03a79dbe7"
+    },
+    {
+      "id": "titan-cassini-radar-menrva-351m",
+      "body": "titan",
+      "hash": "de64a5c43e73",
+      "destination": "assets/imagery/titan-cassini-radar-menrva-351m/de64a5c43e73/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-menrva-351m/de64a5c43e73/",
+      "mime": "image/jpeg",
+      "count": 228,
+      "totalBytes": 1738333,
+      "tilesPerLevel": {
+        "6": 56,
+        "7": 172
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "USGS Astrogeology Science Center (radar mosaic)",
+        "NASA/JPL-Caltech/ASI, Cassini RADAR Team"
+      ],
+      "inventory": "scripts/pending-publication/titan-cassini-radar-menrva-351m/objects.json",
+      "inventorySha256": "d9533c99449a8b4d8e07638d5bba8ce5765273f205a1640ea052cc041c13683e"
+    },
+    {
+      "id": "titan-cassini-radar-mithrim-351m",
+      "body": "titan",
+      "hash": "ebc71b4737eb",
+      "destination": "assets/imagery/titan-cassini-radar-mithrim-351m/ebc71b4737eb/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-mithrim-351m/ebc71b4737eb/",
+      "mime": "image/jpeg",
+      "count": 115,
+      "totalBytes": 1080543,
+      "tilesPerLevel": {
+        "6": 25,
+        "7": 90
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "USGS Astrogeology Science Center (radar mosaic)",
+        "NASA/JPL-Caltech/ASI, Cassini RADAR Team"
+      ],
+      "inventory": "scripts/pending-publication/titan-cassini-radar-mithrim-351m/objects.json",
+      "inventorySha256": "d39f99ead40780808cb9c7814ddfe0d441b862b49fc859a881d9cb05c38592ff"
+    },
+    {
+      "id": "titan-cassini-radar-northern-seas-351m",
+      "body": "titan",
+      "hash": "7e2708e5f834",
+      "destination": "assets/imagery/titan-cassini-radar-northern-seas-351m/7e2708e5f834/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-northern-seas-351m/7e2708e5f834/",
+      "mime": "image/jpeg",
+      "count": 2494,
+      "totalBytes": 20143552,
+      "tilesPerLevel": {
+        "6": 520,
+        "7": 1974
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "USGS Astrogeology Science Center (radar mosaic)",
+        "NASA/JPL-Caltech/ASI, Cassini RADAR Team"
+      ],
+      "inventory": "scripts/pending-publication/titan-cassini-radar-northern-seas-351m/objects.json",
+      "inventorySha256": "15d051201f070898d861903ee27088db8ba324d371fd0061462eea72920a16b7"
+    },
+    {
+      "id": "titan-cassini-radar-ontario-east-351m",
+      "body": "titan",
+      "hash": "17cb04a5fed2",
+      "destination": "assets/imagery/titan-cassini-radar-ontario-east-351m/17cb04a5fed2/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-ontario-east-351m/17cb04a5fed2/",
+      "mime": "image/jpeg",
+      "count": 97,
+      "totalBytes": 804382,
+      "tilesPerLevel": {
+        "6": 25,
+        "7": 72
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "USGS Astrogeology Science Center (radar mosaic)",
+        "NASA/JPL-Caltech/ASI, Cassini RADAR Team"
+      ],
+      "inventory": "scripts/pending-publication/titan-cassini-radar-ontario-east-351m/objects.json",
+      "inventorySha256": "5d9bbf1556f952e4606b7dd215a0d420f809488535b358546875585e020b9596"
+    },
+    {
+      "id": "titan-cassini-radar-ontario-west-351m",
+      "body": "titan",
+      "hash": "2e0f7a8877ea",
+      "destination": "assets/imagery/titan-cassini-radar-ontario-west-351m/2e0f7a8877ea/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-ontario-west-351m/2e0f7a8877ea/",
+      "mime": "image/jpeg",
+      "count": 160,
+      "totalBytes": 1248243,
+      "tilesPerLevel": {
+        "6": 40,
+        "7": 120
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "USGS Astrogeology Science Center (radar mosaic)",
+        "NASA/JPL-Caltech/ASI, Cassini RADAR Team"
+      ],
+      "inventory": "scripts/pending-publication/titan-cassini-radar-ontario-west-351m/objects.json",
+      "inventorySha256": "78e56e46d0bfc508afe4455a07b5ea4c97aaa5b4fe533b1dd5d9f104672d0626"
+    },
+    {
+      "id": "titan-cassini-radar-selk-351m",
+      "body": "titan",
+      "hash": "cb3279b980f0",
+      "destination": "assets/imagery/titan-cassini-radar-selk-351m/cb3279b980f0/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-selk-351m/cb3279b980f0/",
+      "mime": "image/jpeg",
+      "count": 93,
+      "totalBytes": 792670,
+      "tilesPerLevel": {
+        "6": 25,
+        "7": 68
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "USGS Astrogeology Science Center (radar mosaic)",
+        "NASA/JPL-Caltech/ASI, Cassini RADAR Team"
+      ],
+      "inventory": "scripts/pending-publication/titan-cassini-radar-selk-351m/objects.json",
+      "inventorySha256": "7495f566f7c961786dda6c23904586fe647cfaf74e2dd9d401f43550e1c56d5f"
+    },
+    {
+      "id": "titan-cassini-radar-sinlap-351m",
+      "body": "titan",
+      "hash": "32d30bfe9dd4",
+      "destination": "assets/imagery/titan-cassini-radar-sinlap-351m/32d30bfe9dd4/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-sinlap-351m/32d30bfe9dd4/",
+      "mime": "image/jpeg",
+      "count": 86,
+      "totalBytes": 713782,
+      "tilesPerLevel": {
+        "6": 20,
+        "7": 66
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "USGS Astrogeology Science Center (radar mosaic)",
+        "NASA/JPL-Caltech/ASI, Cassini RADAR Team"
+      ],
+      "inventory": "scripts/pending-publication/titan-cassini-radar-sinlap-351m/objects.json",
+      "inventorySha256": "0c84b994af5075eb58deae357e2101fd6a420b93a980491062e5f0dd21ca81c1"
+    },
+    {
+      "id": "titan-cassini-radar-sotra-351m",
+      "body": "titan",
+      "hash": "1f0663a16579",
+      "destination": "assets/imagery/titan-cassini-radar-sotra-351m/1f0663a16579/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/titan-cassini-radar-sotra-351m/1f0663a16579/",
+      "mime": "image/jpeg",
+      "count": 101,
+      "totalBytes": 979345,
+      "tilesPerLevel": {
+        "6": 24,
+        "7": 77
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "USGS Astrogeology Science Center (radar mosaic)",
+        "NASA/JPL-Caltech/ASI, Cassini RADAR Team"
+      ],
+      "inventory": "scripts/pending-publication/titan-cassini-radar-sotra-351m/objects.json",
+      "inventorySha256": "36b180642bdb8c9c7ad8f10c7225141999c01f9c442c6ffe64ee817fb34af669"
+    }
+  ]
+}

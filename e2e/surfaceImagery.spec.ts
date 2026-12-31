@@ -570,6 +570,13 @@ for (const { body, layer, extension, optIn, urlPart } of [
     extension: 'jpg',
   },
   {
+    // La carte de la caméra d'office (lot 21) ; les fausses couleurs, seulement une fois choisies.
+    body: 'titan',
+    layer: 'titan-cassini-iss-702m',
+    extension: 'jpg',
+    urlPart: '/assets/imagery/titan-cassini-',
+  },
+  {
     body: 'titan',
     layer: 'Titan_global_32ppd_ColorRatio_v2',
     extension: 'png',
@@ -592,8 +599,8 @@ for (const { body, layer, extension, optIn, urlPart } of [
   },
   {
     body: 'vesta',
-    layer: 'Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd',
-    extension: 'jpg',
+    layer: 'VestaHAMOLAMOBlend.eq',
+    extension: 'png',
   },
   {
     // GAL-ICY-WORLDS-001 : la mosaïque Trek (décalée de 1,6 km du MNT) est remplacée par la mosaïque de 2024 CUITE,
@@ -610,7 +617,9 @@ for (const { body, layer, extension, optIn, urlPart } of [
     extension: 'jpg',
   },
 ])
-  test(`paints ${body} from its tile set record alone`, async ({ page }) => {
+  test(`paints ${body} from its tile set record alone${optIn ? ' (false colours chosen)' : ''}`, async ({
+    page,
+  }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     const seen = await serveTiles(page);
@@ -624,8 +633,7 @@ for (const { body, layer, extension, optIn, urlPart } of [
     if (optIn) {
       await page.locator('#settings-trigger').click();
       await openSettingsTab(page, 'image');
-      await page.locator('#surface-body-imagery').selectOption('off');
-      await page.locator('#surface-body-imagery').selectOption('auto');
+      await page.locator('#surface-body-imagery').selectOption('false-colour');
       await page.locator('#orbit-options .surface-close').click();
     }
 
@@ -972,30 +980,42 @@ test('hides the imagery of one body only, and offers the choice only where a mos
   await expect(page.locator('#surface-body-imagery-wrapper')).toBeHidden();
 });
 
-test('keeps an opt-in mosaic (Titan false colours) off until it is chosen', async ({
+test('shows Titan as the camera saw it, and its false colours only once chosen', async ({
   page,
 }) => {
   await prepareSurfacePage(page);
   const requests = await serveTiles(page);
+  const asked = (part: string) =>
+    requests.filter((r) => r.url().includes(part)).length;
   await boot(page, '?mode=explo&body=titan');
   await zoomIn(page);
-  await page.waitForTimeout(3000);
-  expect(requests.filter((r) => r.url().includes('trek.nasa.gov'))).toEqual([]);
+  await expect
+    .poll(() => asked('/assets/imagery/titan-cassini-iss'), { timeout: 30_000 })
+    .toBeGreaterThan(0);
+  expect(asked('trek.nasa.gov')).toBe(0);
 
   await page.locator('#settings-trigger').click();
   await openSettingsTab(page, 'image');
   const select = page.locator('#surface-body-imagery');
-  await expect(select).toHaveValue('off');
-  await select.selectOption('auto');
+  await expect(select).toHaveValue('auto');
+  await select.selectOption('false-colour');
   await page.locator('#orbit-options .surface-close').click();
   await expect
-    .poll(
-      () => requests.filter((r) => r.url().includes('trek.nasa.gov')).length,
-      {
-        timeout: 30_000,
-      }
-    )
+    .poll(() => asked('Titan_global_32ppd_ColorRatio_v2'), { timeout: 30_000 })
     .toBeGreaterThan(0);
+
+  // Un monde sans fausses couleurs ne propose pas ce choix.
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('#orbit-mercury')?.click();
+  });
+  await page.locator('#settings-trigger').click();
+  await openSettingsTab(page, 'image');
+  await expect(select).toHaveValue('auto');
+  expect(
+    await select
+      .locator('option[value="false-colour"]')
+      .evaluate((option: HTMLOptionElement) => option.hidden)
+  ).toBe(true);
 });
 
 /**
