@@ -87,6 +87,7 @@ export function readRegionSource(file, source) {
       pixelsPerDegree,
       standardParallel,
       centerLongitude,
+      held,
       window: source.window,
       enclosedShadows: source.enclosedShadows,
     });
@@ -247,12 +248,15 @@ export function fillShadows(data, width, shadow) {
   return data;
 }
 
+/** Jusqu'à cette taille, un trou entouré d'image prend la valeur sombre de son bord, quel que soit ce bord. */
+const PEBBLE_PX = 9;
+
 /**
  * Les trous ENTOURÉS d'image d'une ortho-image rasante (Odysseus, 80° sud) : le relief stéréo n'a pas de valeur au fond des cratères à
  * l'ombre, et la carte générale y mettait des taches claires. Chaque trou qui ne touche pas l'extérieur de la bande prend la valeur du quart
  * le plus sombre de son bord ; le reste demeure sans donnée. À ne demander (`source.enclosedShadows`) que si `rims` montre des bords sombres.
  */
-export function fillEnclosedShadows(data, width) {
+export function fillEnclosedShadows(data, width, darkestRim = Infinity) {
   const height = data.length / width;
   const seen = new Uint8Array(data.length);
   const stack = [];
@@ -292,6 +296,9 @@ export function fillEnclosedShadows(data, width) {
     push(start);
     flood(rim, found);
     rim.sort((a, b) => a - b);
+    // Un bord clair : une vraie absence d'image, laissée telle quelle. Quelques pixels : l'ombre d'une pierre, sans bord sombre.
+    if (found.length > PEBBLE_PX && !(rim[rim.length >> 1] <= darkestRim))
+      continue;
     const dark = rim[rim.length >> 2];
     for (const i of found) data[i] = dark;
     filled += found.length;
@@ -305,7 +312,8 @@ export function fillEnclosedShadows(data, width) {
  * centrale est verticale. L'emprise à cuire est son cadre.
  */
 function readPolar(source) {
-  const { buffer, label, sample, offset, width, height, radiusKm } = source;
+  const { buffer, label, sample, offset, width, height, radiusKm, held } =
+    source;
   const { pixelsPerDegree, standardParallel, centerLongitude } = source;
   const scaleM = label.number('MAP_SCALE');
   const polar = {
@@ -376,7 +384,9 @@ function readPolar(source) {
     south: Math.min(...edge.map((e) => e.lat)),
     north: Math.max(...edge.map((e) => e.lat)),
   };
-  const data = new Float32Array(width * height);
+  // Un EXTRAIT : le cadre vient d'être confronté à l'étiquette du produit entier, l'origine descend à sa première ligne.
+  polar.originY -= held.first * scaleM;
+  const data = new Float32Array(width * held.count);
   for (let i = 0; i < data.length; i++)
     data[i] = sample.read(buffer, offset + i * sample.bytes);
   if (source.enclosedShadows) fillEnclosedShadows(data, width);
@@ -384,7 +394,7 @@ function readPolar(source) {
     sha256: createHash('sha256').update(buffer).digest('hex'),
     bytes: buffer.length,
     width,
-    height,
+    height: held.count,
     productWidth: width,
     productHeight: height,
     radiusKm,

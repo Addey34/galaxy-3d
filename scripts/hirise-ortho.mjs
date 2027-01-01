@@ -2,6 +2,8 @@ import { Buffer } from 'node:buffer';
 import { closeSync, openSync, readFileSync, readSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 
+import { fillEnclosedShadows } from './pds-region.mjs';
+
 /**
  * ORTHO-IMAGE HiRISE D'UN SITE D'ATTERRISSAGE (lot 6, 2026-12-30) : 1 m par pixel, publiée par l'USGS (« Analysis Ready Data », CC0) à partir
  * des modèles de terrain de l'université d'Arizona. Un GeoTIFF à tuiles de 512, deflate, prédicteur horizontal, 16 bits par échantillon (dont
@@ -136,6 +138,12 @@ export function validExtent(data, width, height, at) {
   }
   return e;
 }
+
+/**
+ * Une ombre tout à fait noire vaut 0, le code de « sans donnée » : la carte générale y collait un bout clair, au fond des cratères et sur
+ * l'ombre même de Phoenix (lot 48). Mesuré sur dix-sept images : le bord d'une ombre vaut de 2 à 10, celui d'une vraie absence 20 ou plus.
+ */
+export const SHADOW_RIM_DN = 12;
 
 /**
  * La fenêtre `window` (degrés, longitudes de -180 à 180) au format de `pds-region.resampleTile` : `data` flottant, NaN sans donnée. Les 0
@@ -273,6 +281,7 @@ export function readHiriseWindow(file, labelFile, { window }) {
         );
     }
 
+    fillEnclosedShadows(data, outWidth, SHADOW_RIM_DN);
     return {
       width: outWidth,
       height: outHeight,

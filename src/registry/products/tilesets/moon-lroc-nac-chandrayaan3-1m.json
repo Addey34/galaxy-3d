@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "moon-lroc-nac-chandrayaan3-1m",
+  "type": "tileset",
+  "body": "moon",
+  "title": "LROC NAC orthoimage, Chandrayaan-3 landing site before landing,  (NAC_DTM_VIKRAMSITE1_M1442997156_100CM v1.9), tile edges completed with the 3 m mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      32.124023438,
+      -69.43359375,
+      32.51953125,
+      -69.301757813
+    ]
+  },
+  "mission": "Lunar Reconnaissance Orbiter",
+  "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-chandrayaan3-1m/3c11e91ae658/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 14,
+    "maxLevel": 15
+  },
+  "publishedPixelsPerDegree": 30323.35,
+  "acquired": {
+    "interval": [
+      [
+        "2023-07-03T04:18:08Z",
+        "2023-07-03T04:18:38Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://lroc.im-ldi.com/about/terms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/moon-lroc-nac-chandrayaan3-1m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_VIKRAMSITE1_M1442997156_100CM"
+    },
+    {
+      "rel": "via",
+      "href": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/VIKRAMSITE1/NAC_DTM_VIKRAMSITE1_M1442997156_100CM.IMG"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2027-01-01"
+}

@@ -19,6 +19,8 @@ export interface LandingSite {
   readonly source: { readonly label: string; readonly url: string };
   /** Finesse, en mètres par pixel, de l'image régionale qui montre le point ; `null` : la carte de la planète seule. */
   readonly imageM: number | null;
+  /** Position lue sur l'image livrée, où l'engin se voit : l'écart au point que publie la table, en mètres. Absent ailleurs. */
+  readonly movedM?: number;
   /** Vénus : rayon, en km, du cercle où la source situe l'engin ; `null` : elle ne donne aucune marge. Absent ailleurs. */
   readonly withinKm?: number | null;
   /** Largeur de terrain à cadrer, km, quand `LANDING_FRAME_KM` ne va pas : un petit monde, un cercle de 150 km. */
@@ -33,8 +35,8 @@ export const IMPACT_POINT_CODE = 'IMPACT';
 
 /** Largeur de terrain cadrée autour d'un engin posé, km : lui-même ne mesure que quelques mètres. */
 export const LANDING_FRAME_KM = 2;
-/** La même, quand une image à 50 cm montre l'engin lui-même (Apollo, lot 44), km. */
-export const LANDER_FRAME_KM = 0.2;
+/** La même, quand une image plus fine que 2 m montre l'engin lui-même (lots 44 et 48), km. La vue montre quatre fois plus large. */
+export const LANDER_FRAME_KM = 0.1;
 /** Largeur cadrée autour d'un impact sous une image fine, km : un étage de Saturn V a creusé une trentaine de mètres. Sans image fine, celle d'un site. */
 export const IMPACT_FRAME_KM = 0.25;
 
@@ -77,9 +79,9 @@ export function withLandingSites(
         LANDING_SITE_CODE,
         'Landing site',
         site.frameKm ??
-          (site.imageM !== null && site.imageM < 1
-            ? LANDER_FRAME_KM
-            : LANDING_FRAME_KM)
+          (site.imageM === null || site.imageM >= 2
+            ? LANDING_FRAME_KM
+            : LANDER_FRAME_KM)
       )
     ),
     ...impactPointsOf(body).map((site) =>

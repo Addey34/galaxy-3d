@@ -47,7 +47,8 @@ export function sampleReader(label: {
 };
 export function fillEnclosedShadows(
   data: Float32Array,
-  width: number
+  width: number,
+  darkestRim?: number
 ): {
   filled: number;
   rims: { pixels: number; median: number; dark: number }[];

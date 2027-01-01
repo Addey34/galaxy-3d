@@ -1,0 +1,158 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "spot-the-landers",
+  "title": {
+    "en": "Spot the robots left on the Moon and Mars",
+    "fr": "Retrouver les robots restés sur la Lune et sur Mars",
+    "es": "Encontrar los robots que se quedaron en la Luna y en Marte",
+    "pt-BR": "Encontrar os robôs que ficaram na Lua e em Marte"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-01-03T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What becomes of a robot that lands on another world? It stays there. Two probes in orbit, LRO around the Moon and MRO around Mars, have photographed many of them from above. Galaxy draws nothing on top: look for a bright spot with a black shadow beside it, at the centre of the screen. Let’s go down.",
+        "fr": "Que devient un robot posé sur un autre monde ? Il y reste. Deux sondes en orbite, LRO autour de la Lune et MRO autour de Mars, en ont photographié beaucoup d’en haut. Galaxy ne dessine rien par-dessus : cherchez un point clair avec une ombre noire à côté, au centre de l’écran. Descendons.",
+        "es": "¿Qué pasa con un robot que se posa en otro mundo? Se queda allí. Dos sondas en órbita, LRO alrededor de la Luna y MRO alrededor de Marte, han fotografiado muchos desde arriba. Galaxy no dibuja nada encima: busque un punto claro con una sombra negra al lado, en el centro de la pantalla. Bajemos.",
+        "pt-BR": "O que acontece com um robô que pousa em outro mundo? Ele fica lá. Duas sondas em órbita, a LRO em volta da Lua e a MRO em volta de Marte, fotografaram muitos deles de cima. O Galaxy não desenha nada por cima: procure um ponto claro com uma sombra preta ao lado, no centro da tela. Vamos descer."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Luna 16",
+      "frameKm": 0.06
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Luna 16, September 1970. This Soviet robot drilled into the ground, and a small rocket set off from its roof with 101 grams of Moon dust: the first samples ever brought back by a machine alone. The lower half stayed here. The ground is a little brighter all around it.",
+        "fr": "Luna 16, septembre 1970. Ce robot soviétique a percé le sol, puis une petite fusée est partie de son toit avec 101 grammes de poussière de Lune : les premiers échantillons rapportés par une machine toute seule. Sa moitié basse est restée ici. Le sol est un peu plus clair tout autour.",
+        "es": "Luna 16, septiembre de 1970. Este robot soviético perforó el suelo, y un pequeño cohete partió de su techo con 101 gramos de polvo lunar: las primeras muestras traídas por una máquina sola. Su mitad inferior se quedó aquí. El suelo es un poco más claro a su alrededor.",
+        "pt-BR": "Luna 16, setembro de 1970. Este robô soviético perfurou o solo, e um pequeno foguete partiu do seu teto com 101 gramas de poeira da Lua: as primeiras amostras trazidas por uma máquina sozinha. A metade de baixo ficou aqui. O solo é um pouco mais claro em volta."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Luna 24",
+      "frameKm": 0.08
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Luna 24, August 1976, came down right at the edge of a small crater and drilled down to two metres. See the white dots scattered around it: they may be scraps torn off the lander when its rocket left for the Earth, with 170 grams of soil.",
+        "fr": "Luna 24, août 1976, s’est posée tout au bord d’un petit cratère et a foré jusqu’à deux mètres. Voyez les points blancs semés autour : ce sont peut-être des morceaux arrachés à l’engin quand sa fusée est repartie vers la Terre, avec 170 grammes de sol.",
+        "es": "Luna 24, agosto de 1976, se posó justo al borde de un pequeño cráter y perforó hasta dos metros. Vea los puntos blancos esparcidos alrededor: quizá sean trozos arrancados a la nave cuando su cohete partió hacia la Tierra, con 170 gramos de suelo.",
+        "pt-BR": "Luna 24, agosto de 1976, pousou bem na beira de uma pequena cratera e perfurou até dois metros. Veja os pontos brancos espalhados em volta: talvez sejam pedaços arrancados da nave quando o foguete partiu para a Terra, com 170 gramas de solo."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Luna 17",
+      "frameKm": 0.06
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Luna 17, November 1970. Here the lander was only a means of transport: the rover Lunokhod 1 rolled down its ramps and drove away. The lander is the white dot, with its shadow to the right.",
+        "fr": "Luna 17, novembre 1970. Ici, l’engin n’était qu’un moyen de transport : le rover Lunokhod 1 est descendu par ses rampes et s’en est allé. L’engin est le point blanc, avec son ombre à droite.",
+        "es": "Luna 17, noviembre de 1970. Aquí, la nave era solo un medio de transporte: el róver Lunokhod 1 bajó por sus rampas y se marchó. La nave es el punto blanco, con su sombra a la derecha.",
+        "pt-BR": "Luna 17, novembro de 1970. Aqui, a nave era só um meio de transporte: o rover Lunokhod 1 desceu pelas suas rampas e foi embora. A nave é o ponto branco, com a sombra à direita."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Chang'e 5",
+      "frameKm": 0.07
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Chang’e 5, from China, December 2020. The picture was taken on 2 December, the day after it landed: the rocket that will carry 1.7 kilograms of Moon rock away is still on its roof. It leaves the next day.",
+        "fr": "Chang’e 5, une sonde chinoise, décembre 2020. La photo date du 2 décembre, le lendemain de son arrivée : la fusée qui va emporter 1,7 kilo de roches lunaires est encore sur son toit. Elle part le jour suivant.",
+        "es": "Chang’e 5, una sonda china, diciembre de 2020. La foto es del 2 de diciembre, el día después de su llegada: el cohete que se llevará 1,7 kilos de rocas lunares sigue sobre su techo. Parte al día siguiente.",
+        "pt-BR": "Chang’e 5, uma sonda chinesa, dezembro de 2020. A foto é de 2 de dezembro, o dia seguinte à chegada: o foguete que vai levar 1,7 quilo de rochas lunares ainda está no teto. Ele parte no dia seguinte."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-01-16T12:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Chang'e 6",
+      "frameKm": 0.07
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Chang’e 6, June 2024, on the side of the Moon that never faces the Earth. No one had ever brought samples back from there. The bright patch is the work of its engines: on the way down they swept the ground.",
+        "fr": "Chang’e 6, juin 2024, sur la face de la Lune qu’on ne voit jamais depuis la Terre. Personne n’avait encore rapporté d’échantillons de là. La tache claire est l’œuvre de ses moteurs : en descendant, ils ont balayé le sol.",
+        "es": "Chang’e 6, junio de 2024, en la cara de la Luna que nunca se ve desde la Tierra. Nadie había traído aún muestras de allí. La mancha clara es obra de sus motores: al bajar, barrieron el suelo.",
+        "pt-BR": "Chang’e 6, junho de 2024, no lado da Lua que nunca se vê da Terra. Ninguém ainda tinha trazido amostras de lá. A mancha clara é obra dos seus motores: na descida, eles varreram o solo."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-04-17T07:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Phoenix",
+      "frameKm": 0.07
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mars now. Phoenix, May 2008, photographed 22 hours after it landed near the north pole. Here the patch is dark: its arrival probably blew away a thin coat of pale dust. The tiny bright dot in the middle is the lander.",
+        "fr": "Sur Mars, maintenant. Phoenix, mai 2008, photographié 22 heures après s’être posé près du pôle Nord. Ici la tache est sombre : son arrivée a sans doute chassé une fine couche de poussière claire. Le tout petit point brillant au milieu, c’est l’engin.",
+        "es": "Ahora, Marte. Phoenix, mayo de 2008, fotografiado 22 horas después de posarse cerca del polo norte. Aquí la mancha es oscura: su llegada probablemente apartó una fina capa de polvo claro. El puntito brillante del centro es la nave.",
+        "pt-BR": "Agora, Marte. Phoenix, maio de 2008, fotografada 22 horas depois de pousar perto do polo norte. Aqui a mancha é escura: a chegada provavelmente soprou uma fina camada de poeira clara. O pontinho brilhante no meio é a nave."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Viking 1",
+      "frameKm": 0.04
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The hardest one. Viking 1, July 1976, photographed thirty years later: no patch is left around it. Just one pale grain and its shadow, at the centre, among the bumps and the stones.",
+        "fr": "Le plus difficile. Viking 1, juillet 1976, photographié trente ans plus tard : il ne reste aucune tache autour de lui. Juste un grain clair et son ombre, au centre, parmi les bosses et les pierres.",
+        "es": "El más difícil. Viking 1, julio de 1976, fotografiado treinta años después: no queda ninguna mancha a su alrededor. Solo un grano claro y su sombra, en el centro, entre bultos y piedras.",
+        "pt-BR": "O mais difícil. Viking 1, julho de 1976, fotografado trinta anos depois: não resta nenhuma mancha em volta. Só um grão claro e a sua sombra, no centro, entre saliências e pedras."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The others are waiting for you: open the card of the Moon or of Mars, then “Landing sites”. Some pictures were taken before the robot arrived, and the source line gives their date: no point in looking for it there.",
+        "fr": "Les autres vous attendent : ouvrez la fiche de la Lune ou de Mars, puis « Sites d’atterrissage ». Certaines photos ont été prises avant l’arrivée du robot, le bandeau de la source donne leur date : inutile de l’y chercher.",
+        "es": "Los demás le esperan: abra la ficha de la Luna o de Marte y luego «Lugares de aterrizaje». Algunas fotos se tomaron antes de que llegara el robot, y la línea de la fuente da su fecha: allí no vale la pena buscarlo.",
+        "pt-BR": "Os outros esperam por você: abra a ficha da Lua ou de Marte e depois “Locais de pouso”. Algumas fotos foram feitas antes da chegada do robô, e a linha da fonte dá a data: nem adianta procurá-lo lá."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "moon-lroc-nac-change4-140cm",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/CHANGE4_LOA/NAC_ROI_CHANGE4_LOA_E458S1776.IMG",
+    "bytes": 163898472,
+    "sha256": "0598d7799215944705cf43102bdc8024c162058dde2ba370c8c69c384dcb368e",
+    "width": 2660,
+    "height": 2863,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_CHANGE4_LOA_E458S1776",
+    "productVersion": "v1.3",
+    "productCreated": "2019-04-24T18:32:24",
+    "productWidth": 14257,
+    "productHeight": 54183,
+    "window": {
+      "west": 177.4949325,
+      "east": 177.6710831,
+      "south": -45.5275284,
+      "north": -45.3953231
+    },
+    "rows": {
+      "first": 19351,
+      "count": 2873
+    },
+    "pixelsPerDegree": 21659.53601725,
+    "standardParallel": -45.8,
+    "centerLongitude": 177.6,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.000004709993454810046,
+      "MINIMUM_LATITUDE": -0.000013659936236365411,
+      "WESTERNMOST_LONGITUDE": -0.000020436604501128386,
+      "EASTERNMOST_LONGITUDE": 0.00006374427775313052
+    }
+  },
+  "region": {
+    "bbox": [
+      177.4951171875,
+      -45.52734375,
+      177.6708984375,
+      -45.3955078125
+    ],
+    "levels": [
+      13,
+      14
+    ],
+    "writtenLevels": [
+      13,
+      14
+    ],
+    "fill": {
+      "base": "moon-lroc-nac-change4-5m",
+      "level": 12
+    },
+    "dnPerUnit": 1010.6,
+    "toneMatch": {
+      "reference": "moon-lroc-nac-change4-5m, niveau 12",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 66.714,
+      "regionMean": 0.0660112,
+      "samples": 786418,
+      "correlation": 0.937,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 7615580,
+      "nullSamples": 0,
+      "meanReflectance": 0.06601190765554357,
+      "maxReflectance": 0.2900802493095398,
+      "clippedHighFraction": 0.000015494551957959865,
+      "zeroFraction": 0.000005252390494223684
+    },
+    "tilesPerLevel": {
+      "13": {
+        "written": 48,
+        "skipped": 0
+      },
+      "14": {
+        "written": 192,
+        "skipped": 0
+      }
+    },
+    "probes": [
+      {
+        "level": 13,
+        "row": 6164,
+        "column": 16273
+      },
+      {
+        "level": 14,
+        "row": 12329,
+        "column": 32547
+      }
+    ],
+    "provenance": {
+      "site": "Chang'e 4 landing site",
+      "imageStart": "2019-04-10T11:12:59",
+      "imageStop": "2019-04-10T13:10:51"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 13,
+  "maxLevel": 14,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "935bdc1b80b8",
+  "tileCount": 240,
+  "totalBytes": 2249418
+}

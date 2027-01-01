@@ -71,6 +71,7 @@ import METEORS from '../../public/assets/sky/meteors.json';
 import { FIREBALL_FILE } from './activityFireballs';
 import ROUTES from '../../public/assets/routes/mars.json';
 import WALKS from '../../public/assets/routes/moon.json';
+import { landingSitesOf } from '@/config/landingSites';
 import { WALK_MPS } from '@/core/moonWalks';
 import { citationSection, type CitationMetadata } from './citation';
 import { blockLabel, cardBlockSourceRows } from './cardBlockSources';
@@ -2163,6 +2164,39 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Sur la Lune, la même couche montre où se tenaient les astronautes des six missions Apollo qui se sont posées, et quand, et où roulaient les voitures d’Apollo 15, 16 et 17 : ${walkLinks}. L’équipe de la caméra LROC l’a établi d’après les photos, les films et les paroles des missions (Gonzales et al., 2019, Lunar and Planetary Science Conference 50, résumé 3089). Les heures de Jim Irwin pendant sa deuxième sortie manquent dans ce qu’elle a publié. La voiture a un point toutes les quelques secondes, et Galaxy garde ceux qu’il faut pour la retrouver à 1,5 m près. Quand un astronaute est à bord, seule la voiture est montrée. Les Lunokhod soviétiques et les Yutu chinois ont aussi roulé sur la Lune ; nous n’avons trouvé aucun tableau daté et utilisable de leurs positions, seulement des cartes. Les heures de mission deviennent des dates grâce aux chronologies d’« Apollo by the Numbers » de la NASA (SP-4029). Entre deux endroits, Galaxy trace une ligne droite et suppose que chaque astronaute part le plus tard possible, à ${walkSpeed} m par seconde : le vrai chemin n’est pas connu. Lu le ${walksRead}.`,
         es: `En la Luna, la misma capa muestra dónde estaban los astronautas de los seis alunizajes del Apolo, y cuándo, y por dónde rodaron los coches de Apolo 15, 16 y 17: ${walkLinks}. El equipo de la cámara LROC lo estableció a partir de las fotos, las películas y las palabras de las misiones (Gonzales et al., 2019, Lunar and Planetary Science Conference 50, resumen 3089). Las horas de Jim Irwin en su segunda salida faltan en lo que publicó. El coche tiene un punto cada pocos segundos, y Galaxy conserva los necesarios para volver a situarlo con 1,5 m de margen. Cuando un astronauta va a bordo, solo se muestra el coche. Los Lunokhod soviéticos y los Yutu chinos también rodaron por la Luna; no hemos encontrado ninguna tabla fechada y utilizable de sus posiciones, solo mapas. Las horas de misión se convierten en fechas con las cronologías de «Apollo by the Numbers» de la NASA (SP-4029). Entre dos lugares, Galaxy traza una línea recta y supone que cada astronauta sale lo más tarde posible, a ${walkSpeed} m por segundo: el camino real no se conoce. Leído el ${walksRead}.`,
         'pt-BR': `Na Lua, a mesma camada mostra onde estavam os astronautas dos seis pousos da Apollo, e quando, e por onde andaram os carros da Apollo 15, 16 e 17: ${walkLinks}. A equipe da câmera LROC estabeleceu isso a partir das fotos, dos filmes e das falas das missões (Gonzales et al., 2019, Lunar and Planetary Science Conference 50, resumo 3089). Os horários de Jim Irwin na segunda saída faltam no que ela publicou. O carro tem um ponto a cada poucos segundos, e o Galaxy guarda os necessários para reencontrá-lo com 1,5 m de margem. Quando um astronauta está a bordo, só o carro é mostrado. Os Lunokhod soviéticos e os Yutu chineses também andaram na Lua; não encontramos nenhuma tabela datada e utilizável das posições deles, só mapas. Os horários da missão viram datas com as cronologias de “Apollo by the Numbers” da NASA (SP-4029). Entre dois lugares, o Galaxy traça uma linha reta e supõe que cada astronauta sai o mais tarde possível, a ${walkSpeed} m por segundo: o caminho real não é conhecido. Lido em ${walksRead}.`,
+      })}</p>`
+    )
+  );
+
+  // Viking 2 est à part : l'image livrée est voilée, l'engin ne s'y reconnaît pas.
+  const moved = (['moon', 'mars'] as const).flatMap((world) =>
+    landingSitesOf(world).filter((s) => s.movedM && s.name !== 'Viking 2')
+  );
+  const metres = (n: number): string => new Intl.NumberFormat(locale).format(n);
+  const [nearest, farthest] = [
+    Math.min(...moved.map((s) => s.movedM!)),
+    Math.max(...moved.map((s) => s.movedM!)),
+  ].map(metres);
+  const movedNames = escapeHtml(moved.map((s) => s.name).join(', '));
+  const landerLinks = [
+    ...new Map(
+      moved.map((s) => [s.source.url, link(s.source.url, s.source.label)])
+    ).values(),
+  ].join(' ; ');
+  sections.push(
+    docSection(
+      'landers',
+      L({
+        en: 'Where the landers stand',
+        fr: 'Où sont les engins posés',
+        es: 'Dónde están las naves posadas',
+        'pt-BR': 'Onde estão as naves pousadas',
+      }),
+      `<p>${L({
+        en: `The landing sites of the Moon and Mars come from tables published by NASA, from the routes of the rovers and from studies; each site names its source on its card. A published point can miss the lander you see in the picture, because the picture was not positioned in quite the same way. For ${moved.length} of them (${movedNames}), we therefore read the position on the picture itself, where a pale body and its shadow stand out, from ${nearest} to ${farthest} m from the published point: ${landerLinks}. For Viking 1 and Mars Pathfinder, a view in which the camera team points to the lander was first matched to our picture. Viking 2 cannot be made out in the hazy picture we show: its place comes from that matching alone, to within about thirty metres. The other landers keep their published point, and some pictures were taken before the landing.`,
+        fr: `Les sites d’atterrissage de la Lune et de Mars viennent de tableaux publiés par la NASA, des routes des rovers et d’études ; la fiche de chaque site nomme sa source. Un point publié peut tomber à côté de l’engin qu’on voit sur la photo, parce que la photo n’a pas été calée tout à fait de la même façon. Pour ${moved.length} d’entre eux (${movedNames}), nous avons donc lu la position sur la photo elle-même, où un corps clair et son ombre ressortent, de ${nearest} à ${farthest} m du point publié : ${landerLinks}. Pour Viking 1 et Mars Pathfinder, une vue où l’équipe de la caméra désigne l’engin a d’abord été recalée sur notre photo. Viking 2 ne se distingue pas sur la photo voilée que nous montrons : sa place vient de ce seul recalage, à une trentaine de mètres près. Les autres engins gardent leur point publié, et certaines photos datent d’avant l’atterrissage.`,
+        es: `Los lugares de aterrizaje de la Luna y de Marte proceden de tablas publicadas por la NASA, de las rutas de los róveres y de estudios; la ficha de cada lugar nombra su fuente. Un punto publicado puede caer al lado de la nave que se ve en la foto, porque la foto no se situó exactamente de la misma manera. Para ${moved.length} de ellos (${movedNames}), leímos pues la posición en la propia foto, donde destacan un cuerpo claro y su sombra, entre ${nearest} y ${farthest} m del punto publicado: ${landerLinks}. Para Viking 1 y Mars Pathfinder, una vista en la que el equipo de la cámara señala la nave se ajustó primero a nuestra foto. Viking 2 no se distingue en la foto velada que mostramos: su lugar procede solo de ese ajuste, con unos treinta metros de margen. Las demás naves conservan su punto publicado, y algunas fotos son anteriores al aterrizaje.`,
+        'pt-BR': `Os locais de pouso da Lua e de Marte vêm de tabelas publicadas pela NASA, das rotas dos rovers e de estudos; a ficha de cada local indica a fonte. Um ponto publicado pode cair ao lado da nave que se vê na foto, porque a foto não foi posicionada exatamente do mesmo modo. Para ${moved.length} deles (${movedNames}), lemos então a posição na própria foto, onde se destacam um corpo claro e a sua sombra, entre ${nearest} e ${farthest} m do ponto publicado: ${landerLinks}. Para a Viking 1 e a Mars Pathfinder, uma vista em que a equipe da câmera aponta a nave foi primeiro ajustada à nossa foto. A Viking 2 não se distingue na foto enevoada que mostramos: o seu lugar vem só desse ajuste, com uns trinta metros de margem. As outras naves mantêm o ponto publicado, e algumas fotos são anteriores ao pouso.`,
       })}</p>`
     )
   );

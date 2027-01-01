@@ -1068,6 +1068,21 @@ describe('imageries régionales (lot 53, pas 4)', () => {
     expect(wms).toBeGreaterThan(0);
   });
 
+  /** Les images posées dans une région plus large, qui complète leurs bords : lues dans les recettes du cuiseur. */
+  const NESTED = new Set(
+    Object.entries(
+      (
+        JSON.parse(
+          readFileSync('scripts/imagery-tile-targets.json', 'utf8')
+        ) as {
+          targets: Record<string, { fillFromBase?: { region?: string } }>;
+        }
+      ).targets
+    )
+      .filter(([, target]) => target.fillFromBase?.region)
+      .map(([id]) => id)
+  );
+
   it('deux couvertures d’un même corps sont séparées, ou emboîtées sur la grille de la plus large', () => {
     let nested = 0;
     for (const [body, entries] of REGIONAL_TILESETS)
@@ -1097,13 +1112,13 @@ describe('imageries régionales (lot 53, pas 4)', () => {
               pair
             ).toBeLessThan(1e-5);
         }
-    expect(nested).toBe(6);
+    expect(nested).toBe(NESTED.size);
   });
 
   it('une image posée dans une région a TOUTES ses tuiles : aucune demande ne tombe dans le vide', () => {
     for (const entries of REGIONAL_TILESETS.values())
       for (const { tileset, source } of entries) {
-        if (!/apollo\d\d-\d{2,3}cm$/.test(tileset.id)) continue;
+        if (!NESTED.has(tileset.id)) continue;
         const { region } = JSON.parse(
           readFileSync(
             `public/assets/imagery/${tileset.id}/manifest.json`,

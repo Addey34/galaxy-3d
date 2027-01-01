@@ -43,6 +43,14 @@ const KM_PER_DEGREE = {
   mars: (3396.19 * Math.PI) / 180,
 };
 
+const metresBetween = (body, a, b) =>
+  1000 *
+  KM_PER_DEGREE[body] *
+  Math.hypot(
+    a.lat - b.lat,
+    (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)
+  );
+
 const NSSDCA = {
   label: 'NASA NSSDCA',
   url: 'https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html',
@@ -126,11 +134,71 @@ const epmc = (doi) =>
 const NUMBER = '(-?\\d+(?:\\.\\d+)?)';
 const ode = (heading, extra = '') =>
   new RegExp(`${heading}${extra}\\s*${NUMBER}° ([NS])\\s*${NUMBER}° E`);
+/**
+ * DES ENGINS VUS SUR L'IMAGE LIVRÉE (lot 48, 2027-01-01). La position publiée tombait à côté de l'engin que l'image montre, jusqu'à 1,3 km
+ * (Pathfinder, dans un autre calage) : celle-ci est MESURÉE sur nos tuiles, en y recalant par corrélation les vues où l'équipe de HiRISE
+ * désigne l'engin (Viking 1 : 0,64 ; Pathfinder : 0,82), puis lue sur l'engin et son ombre. Viking 2 : l'image livrée est voilée, l'engin ne
+ * s'y reconnaît pas ; seule la vue d'ensemble s'y recale, à une trentaine de mètres près. `quote` : la page qui montre ou situe l'engin le
+ * dit encore ; `awayM` : l'écart à la position de la table, recalculé, sinon le script échoue.
+ */
+const hirise = (id) => `HiRISE ${id}, NASA/JPL-Caltech/University of Arizona`;
+const PHOTOJOURNAL = 'https://science.nasa.gov/photojournal/';
+const CONFIRMED =
+  'The lander location has been confirmed by overlaying the lander-derived topographic contours';
+const seenOnImage = (lat, lon, awayM, quote, table) => ({
+  lat,
+  lon,
+  awayM,
+  quote,
+  table,
+});
 /** Mars : nom, jour de l'atterrissage (UTC ; Zhurong : le jour PUBLIÉ, heure de Pékin, 14 mai en UTC), page et motif de la position. */
 const MARS = [
-  ['Viking 1', '1976-07-20', ODE, ode('Viking Lander 1 Landing Site')],
-  ['Viking 2', '1976-09-03', ODE, ode('Viking Lander 2 Landing Site')],
-  ['Mars Pathfinder', '1997-07-04', ODE, ode('Pathfinder Landing Site')],
+  [
+    'Viking 1',
+    '1976-07-20',
+    {
+      label: hirise('PSP_001521_2025'),
+      url: `${PHOTOJOURNAL}viking-lander-1-thomas-a-mutch-memorial-station-imaged-from-orbit/`,
+    },
+    seenOnImage(
+      22.27293,
+      312.04856,
+      234,
+      CONFIRMED,
+      ode('Viking Lander 1 Landing Site')
+    ),
+  ],
+  [
+    'Viking 2',
+    '1976-09-03',
+    {
+      label: hirise('PSP_001501_2280'),
+      url: `${PHOTOJOURNAL}viking-lander-2-gerald-a-soffen-memorial-station-imaged-from-orbit/`,
+    },
+    seenOnImage(
+      47.669,
+      134.2802,
+      60,
+      CONFIRMED,
+      ode('Viking Lander 2 Landing Site')
+    ),
+  ],
+  [
+    'Mars Pathfinder',
+    '1997-07-04',
+    {
+      label: hirise('PSP_001890_1995'),
+      url: `${PHOTOJOURNAL}mars-pathfinder-landing-site-and-surroundings/`,
+    },
+    seenOnImage(
+      19.07387,
+      326.74138,
+      1292,
+      'Mars Pathfinder Landing Site and Surroundings',
+      ode('Pathfinder Landing Site')
+    ),
+  ],
   [
     'Beagle 2',
     '2003-12-25',
@@ -143,7 +211,23 @@ const MARS = [
   ],
   ['Spirit', '2004-01-04', ROUTES, 'route-start'],
   ['Opportunity', '2004-01-25', ROUTES, 'route-start'],
-  ['Phoenix', '2008-05-25', ODE, ode('Phoenix Landing Site')],
+  [
+    'Phoenix',
+    '2008-05-25',
+    {
+      label: hirise('PSP_008591_2485'),
+      url: 'https://www.uahirise.org/dtm/',
+      // Le suivi radio, à une soixantaine de mètres de l'engin visible.
+      read: 'https://an.rsl.wustl.edu/phx2008/help/landing_site.htm',
+    },
+    seenOnImage(
+      68.21782,
+      234.25009,
+      129,
+      '68.2188 N, 234.2508 E',
+      ode('Phoenix Landing Site')
+    ),
+  ],
   [
     'Curiosity',
     '2012-08-06',
@@ -605,6 +689,33 @@ const LANDED = {
 };
 const CRASHED = { kind: /^Impact$/, names: MOON_IMPACTS, notes: ['d', 'y'] };
 
+/**
+ * L'engin LU SUR L'IMAGE LIVRÉE (lot 48) : latitude, longitude, puis l'écart en mètres au point du NSSDCA, recalculé à chaque passage. Ces
+ * images sont recalées sur un modèle de terrain, ou posées telles quelles : l'engin y tombe de quelques mètres à quelques dizaines de mètres
+ * du point publié. N'y entrent que les engins qu'on y reconnaît, un corps clair et son ombre, seuls de leur espèce autour du point.
+ */
+const SEEN_ON_LROC = {
+  'Luna 16': [-0.51259, 56.36385, 34],
+  'Luna 17': [38.23681, 325.00055, 58],
+  'Surveyor 1': [-2.47471, 316.65999, 9],
+  "Chang'e 3": [44.12105, 340.48879, 15],
+  "Chang'e 5": [43.05864, 308.08523, 43],
+  "Chang'e 6": [-41.6383, 206.01441, 11],
+};
+const LROC_NAC = {
+  label: 'NASA NSSDCA, LROC NAC (NASA/GSFC/Arizona State University)',
+  url: NSSDCA.url,
+};
+function readOnImage(site) {
+  const seen = SEEN_ON_LROC[site.name];
+  if (!seen) return site;
+  const [lat, lon, awayM] = seen;
+  const away = metresBetween('moon', { lat, lon }, site);
+  if (Math.abs(away - awayM) > 1)
+    throw new Error(`${site.name} : ${away.toFixed(1)} m du point du NSSDCA`);
+  return { ...site, lat, lon, movedM: awayM, source: LROC_NAC };
+}
+
 /** Les engins posés, ou écrasés, de la table du NSSDCA dont la position est mesurée (photo de LRO : note « d »). */
 export function moonSites(html, { kind, names, notes } = LANDED) {
   const sites = [];
@@ -621,13 +732,15 @@ export function moonSites(html, { kind, names, notes } = LANDED) {
       console.log(`Lune : ${source} écarté (note « ${cells[at + 4]} »)`);
       continue;
     }
-    sites.push({
-      name,
-      lat: Number(position[1]),
-      lon: Number(position[2]),
-      date: isoDay(cells[at + 1]),
-      source: NSSDCA,
-    });
+    sites.push(
+      readOnImage({
+        name,
+        lat: Number(position[1]),
+        lon: Number(position[2]),
+        date: isoDay(cells[at + 1]),
+        source: NSSDCA,
+      })
+    );
   }
   const missing = Object.values(names).filter(
     (n) => !sites.some((s) => s.name === n)
@@ -654,6 +767,17 @@ async function marsSites() {
       ({ lat, lon } = first.properties);
       if (first.properties.dist_total_m !== 0)
         throw new Error(`${name} : le premier point n'est pas le départ`);
+    } else if (pattern.quote) {
+      ({ lat, lon } = pattern);
+      if (!pageText(raw).includes(pattern.quote))
+        throw new Error(`${name} : « ${pattern.quote} » n'est plus publié`);
+      const m = pattern.table.exec(pageText(await page(ODE.url)));
+      const away = metresBetween('mars', pattern, {
+        lat: Number(m[1]) * (m[2] === 'S' ? -1 : 1),
+        lon: Number(m[3]),
+      });
+      if (Math.abs(away - pattern.awayM) > 2)
+        throw new Error(`${name} : ${away.toFixed(0)} m de la table de l'ODE`);
     } else {
       const m = pattern.exec(pageText(raw));
       if (!m) throw new Error(`${name} : position introuvable à ${source.url}`);
@@ -668,6 +792,7 @@ async function marsSites() {
       lat: Number(lat.toFixed(5)),
       lon: Number(lon.toFixed(5)),
       date,
+      ...(pattern.awayM ? { movedM: pattern.awayM } : {}),
       source: { label: source.label, url: source.url },
     });
   }

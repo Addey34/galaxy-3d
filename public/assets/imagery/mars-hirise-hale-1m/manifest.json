@@ -75,9 +75,9 @@
       "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
     },
     "photometry": {
-      "validSamples": 70531454,
-      "nullSamples": 21317536,
-      "meanReflectance": 134.4020964745743,
+      "validSamples": 70549188,
+      "nullSamples": 21299802,
+      "meanReflectance": 134.3691038088206,
       "maxReflectance": 254,
       "clippedHighFraction": 0,
       "zeroFraction": 0
@@ -106,27 +106,27 @@
       "12": {
         "written": 21,
         "skipped": 3,
-        "filled": 21
+        "filled": 17
       },
       "13": {
         "written": 64,
         "skipped": 13,
-        "filled": 45
+        "filled": 34
       },
       "14": {
         "written": 213,
         "skipped": 73,
-        "filled": 91
+        "filled": 64
       },
       "15": {
         "written": 794,
         "skipped": 256,
-        "filled": 181
+        "filled": 124
       },
       "16": {
         "written": 3059,
         "skipped": 877,
-        "filled": 355
+        "filled": 250
       }
     },
     "probes": [
@@ -159,7 +159,7 @@
   "format": "image/jpeg",
   "jpegQuality": 85,
   "path": "default/galaxy-eq2x1",
-  "hash": "efe4e60e1d99",
+  "hash": "e4ec90bbedd0",
   "tileCount": 4168,
-  "totalBytes": 15441217
+  "totalBytes": 15322680
 }

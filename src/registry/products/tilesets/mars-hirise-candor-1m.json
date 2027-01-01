@@ -18,7 +18,7 @@
   "mission": "Mars Reconnaissance Orbiter",
   "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
   "service": {
-    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-candor-1m/dcb8eb8812fd/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-candor-1m/40f353e68c2d/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
     "style": "default",
     "tileMatrixSet": "galaxy-eq2x1",
     "format": "image/jpeg",

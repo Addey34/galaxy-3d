@@ -1,0 +1,116 @@
+{
+  "id": "moon-lroc-nac-slim-90cm",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/THEOPHILUS/NAC_DTM_THEOPHILUS_MOSAIC_90CM.IMG",
+    "bytes": 161354370,
+    "sha256": "ecf5e3efefa2d8e75b18718f2b93525bad3fdf6346dec108abc4884e7ff8d11d",
+    "width": 4336,
+    "height": 4450,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_THEOPHILUS_MOSAIC_90CM",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-13T08:12:14",
+    "productWidth": 18085,
+    "productHeight": 48492,
+    "window": {
+      "west": 25.1805453,
+      "east": 25.3126187,
+      "south": -13.403439,
+      "north": -13.2713657
+    },
+    "rows": {
+      "first": 23231,
+      "count": 4460
+    },
+    "pixelsPerDegree": 33692.61158239,
+    "standardParallel": -13,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.000004948303844898305,
+      "MINIMUM_LATITUDE": -0.00002473418139992134,
+      "WESTERNMOST_LONGITUDE": -0.000010688829522820242,
+      "EASTERNMOST_LONGITUDE": 0.000006798349886594224
+    }
+  },
+  "region": {
+    "bbox": [
+      25.1806640625,
+      -13.4033203125,
+      25.3125,
+      -13.271484375
+    ],
+    "levels": [
+      14,
+      15
+    ],
+    "writtenLevels": [
+      14,
+      15
+    ],
+    "fill": {
+      "base": "moon-lroc-nac-slim-3m",
+      "level": 13
+    },
+    "dnPerUnit": 1713.2,
+    "toneMatch": {
+      "reference": "moon-lroc-nac-slim-3m, niveau 13",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 94.166,
+      "regionMean": 0.0549648,
+      "samples": 2359296,
+      "correlation": 0.991,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 19295200,
+      "nullSamples": 0,
+      "meanReflectance": 0.054965320392791735,
+      "maxReflectance": 0.20395445823669434,
+      "clippedHighFraction": 0.00006312450764957087,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "14": {
+        "written": 144,
+        "skipped": 0
+      },
+      "15": {
+        "written": 576,
+        "skipped": 0
+      }
+    },
+    "probes": [
+      {
+        "level": 14,
+        "row": 9405,
+        "column": 18681
+      },
+      {
+        "level": 15,
+        "row": 18811,
+        "column": 37363
+      }
+    ],
+    "provenance": {
+      "site": "SLIM landing site before landing",
+      "imageStart": "2016-12-15T08:31:18",
+      "imageStop": "2018-02-23T21:38:12"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 14,
+  "maxLevel": 15,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "4716ce0d5862",
+  "tileCount": 720,
+  "totalBytes": 3796326
+}

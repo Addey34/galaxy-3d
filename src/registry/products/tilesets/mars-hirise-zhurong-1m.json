@@ -18,7 +18,7 @@
   "mission": "Mars Reconnaissance Orbiter",
   "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
   "service": {
-    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-zhurong-1m/f5e3bf795319/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-zhurong-1m/ad6e1df57a5f/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
     "style": "default",
     "tileMatrixSet": "galaxy-eq2x1",
     "format": "image/jpeg",

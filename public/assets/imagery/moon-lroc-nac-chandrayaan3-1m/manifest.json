@@ -1,0 +1,118 @@
+{
+  "id": "moon-lroc-nac-chandrayaan3-1m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/VIKRAMSITE1/NAC_DTM_VIKRAMSITE1_M1442997156_100CM.IMG",
+    "bytes": 184944120,
+    "sha256": "717318e5c885c604949f1a79383a79ef73919631bed89d61de82c7ed8818d06d",
+    "width": 23003,
+    "height": 4019,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_VIKRAMSITE1_M1442997156_100CM",
+    "productVersion": "v1.9",
+    "productCreated": "2023-11-09T01:13:00",
+    "productWidth": 23003,
+    "productHeight": 47683,
+    "window": {
+      "west": 32.1238915,
+      "east": 32.5196632,
+      "south": -69.4337257,
+      "north": -69.3016259
+    },
+    "rows": {
+      "first": 24176,
+      "count": 4019
+    },
+    "pixelsPerDegree": 30323.35042415,
+    "standardParallel": -69.3,
+    "centerLongitude": 32.3,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00004392715612766551,
+      "MINIMUM_LATITUDE": 0,
+      "WESTERNMOST_LONGITUDE": 0,
+      "EASTERNMOST_LONGITUDE": 0
+    }
+  },
+  "region": {
+    "bbox": [
+      32.1240234375,
+      -69.43359375,
+      32.51953125,
+      -69.3017578125
+    ],
+    "levels": [
+      14,
+      15
+    ],
+    "writtenLevels": [
+      14,
+      15
+    ],
+    "fill": {
+      "base": "moon-lroc-nac-chandrayaan3-3m",
+      "level": 13
+    },
+    "dnPerUnit": 4027.2,
+    "toneMatch": {
+      "reference": "moon-lroc-nac-chandrayaan3-3m, niveau 13",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 98.139,
+      "regionMean": 0.0243691,
+      "samples": 7043005,
+      "correlation": 0.809,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 35024516,
+      "nullSamples": 57424541,
+      "meanReflectance": 0.02455797084122262,
+      "maxReflectance": 0.10363132506608963,
+      "clippedHighFraction": 0.00005713141046688554,
+      "zeroFraction": 0.000006338417353147721
+    },
+    "tilesPerLevel": {
+      "14": {
+        "written": 432,
+        "skipped": 0,
+        "filled": 30
+      },
+      "15": {
+        "written": 1728,
+        "skipped": 0,
+        "filled": 40
+      }
+    },
+    "probes": [
+      {
+        "level": 14,
+        "row": 14505,
+        "column": 19325
+      },
+      {
+        "level": 15,
+        "row": 29011,
+        "column": 38651
+      }
+    ],
+    "provenance": {
+      "site": "Chandrayaan-3 landing site before landing",
+      "imageStart": "2023-07-03T04:18:08",
+      "imageStop": "2023-07-03T04:18:38"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 14,
+  "maxLevel": 15,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "3c11e91ae658",
+  "tileCount": 2160,
+  "totalBytes": 15995939
+}
