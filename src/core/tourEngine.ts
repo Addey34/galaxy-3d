@@ -72,6 +72,7 @@ export type TourStep =
   /** Montre une observation datée de la surface d'un corps ; l'hôte rend l'édition par défaut à la fin. */
   | { kind: 'setEdition'; body: string; edition: string }
   | { kind: 'showFrontiers'; view: FrontierView }
+  | { kind: 'showFireballs'; dive?: boolean }
   | { kind: 'showRoute'; rover: RoverName }
   /**
    * Saute à un événement de mission NOMMÉ par un sélecteur (GAL-MISSION-EXPLORATION-002) : survol, mise en
@@ -113,6 +114,7 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
       for (const name of ['earth', 'jupiter'])
         if (step.view.startsWith(name)) names.add(name);
     if (step.kind === 'showRoute') names.add(ROVER_BODY);
+    if (step.kind === 'showFireballs') names.add('earth');
   }
   names.delete('overview');
   return [...names];
@@ -185,6 +187,8 @@ export interface TourRuntimeHost {
   setEdition(body: string, edition: string): Promise<boolean>;
   /** Allume les frontières et cadre cette vue ; résout une fois la caméra arrivée, ou la couche non chargée. */
   showFrontiers(view: FrontierView): Promise<void>;
+  /** Allume les boules de feu (lot 42) ; `dive` : plonge sur celle de la date. Faux si aucune plongée n'est partie. */
+  showFireballs(dive: boolean): Promise<boolean>;
   /**
    * Allume la route de ce rover et plonge dessus ; résout comme `diveTo`. `again` : la caméra n'était pas arrivée, on la relance sans
    * redessiner la route depuis le début.
@@ -462,13 +466,24 @@ export async function runTour(
         break;
       case 'diveTo':
       case 'showRoute':
+      case 'showFireballs':
+        if (step.kind === 'showFireballs' && !step.dive) {
+          await untilSettledOrCancelled(
+            host.showFireballs(false),
+            signal,
+            false
+          );
+          break;
+        }
         surfaceInUse = true;
         for (let attempt = 0; attempt < DIVE_ATTEMPTS; attempt++) {
           if (
             signal.cancelled ||
             !(await (step.kind === 'diveTo'
               ? host.diveTo(step.place, step.frameKm)
-              : host.showRoute(step.rover, attempt > 0)))
+              : step.kind === 'showRoute'
+                ? host.showRoute(step.rover, attempt > 0)
+                : host.showFireballs(true)))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

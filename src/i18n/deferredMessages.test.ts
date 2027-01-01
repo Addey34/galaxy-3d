@@ -44,6 +44,9 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/interiorBlock.ts': 'cardBlocks',
   'core/interior.ts': 'cardBlocks',
   'ui/frontierLayer.ts': 'frontierLayer',
+  // Les boules de feu (lot 42) : le lanceur des événements terrestres attend `loadDeferredMessages()` avec le module.
+  'core/earthEventLayers.ts': 'earthEventsModule',
+  'ui/earthEventVisit.ts': 'earthEventsModule',
   'ui/magneticShield.ts': 'frontierLayer',
   'ui/labSkyView.ts': 'labSkyView',
   'ui/labTripView.ts': 'labTripView',

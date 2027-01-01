@@ -455,6 +455,23 @@
               "rover"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "showFireballs"
+              },
+              "dive": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
           }
         ]
       }

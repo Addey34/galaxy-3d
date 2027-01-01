@@ -1,5 +1,5 @@
 /**
- * Les deux couches d'événements terrestres, déclarées sur la forme commune d'`earthEvents.ts`.
+ * Les trois couches d'événements terrestres, déclarées sur la forme commune d'`earthEvents.ts`.
  *
  * Un fichier par fournisseur aurait dupliqué quatre lignes de déclaration ; ce module est le
  * point où les deux clients bruts (`usgsEarthquakes`, `nasaEonet`) deviennent des couches que
@@ -28,6 +28,15 @@ import {
   EONET_WINDOW_DAYS,
   type NaturalEvent,
 } from './nasaEonet';
+import {
+  fireballsIn,
+  fireballWeight,
+  fireballWindow,
+  FIREBALLS_START,
+  FIREBALL_WINDOW_DAYS,
+  type Fireball,
+  type FireballFile,
+} from './fireballs';
 import { PROVIDER_NAMES } from './providerNames';
 
 /** Magnitude au-delà de laquelle un marqueur atteint son poids maximal. */
@@ -58,6 +67,9 @@ const EONET_CATEGORY_COLORS: Readonly<Record<string, number>> = {
   wildfires: 0xff4d2e,
 };
 const EONET_FALLBACK_COLOR = 0xc8d4e6;
+
+/** Un jaune clair, loin du rouge des séismes et des incendies. */
+const FIREBALL_COLOR = 0xffe98a;
 
 /** Longueur maximale d'un titre peint à côté d'un marqueur. */
 const MAX_LABEL_CHARS = 28;
@@ -194,6 +206,79 @@ export function naturalEventLayer(
           approx: false,
           product: {
             kind: 'report',
+            validTime: { from: window.from, to: window.to },
+            offsetToleranceMs: DAY_MS,
+          },
+        },
+      };
+    },
+  };
+}
+
+/** Une boule de feu → un événement peint. `label` est le nom de secours : l'interface écrit l'énergie dans la langue du visiteur. */
+export function fireballToEvent(ball: Fireball): EarthEvent {
+  return {
+    id: `fireball-${ball.timeMs}`,
+    latitudeDeg: ball.latitudeDeg,
+    longitudeDeg: ball.longitudeDeg,
+    label: `${ball.energyKt} kt`,
+    weight: fireballWeight(ball.energyKt),
+    color: FIREBALL_COLOR,
+    product: {
+      kind: 'measurement',
+      validTime: { from: ball.timeMs, to: ball.timeMs },
+    },
+    fireball: ball,
+  };
+}
+
+/**
+ * Couche des boules de feu (CNEOS, JPL) : un INSTANTANÉ livré, lu une fois. La source n'est pas interrogée par l'application (pas de CORS),
+ * et le fichier s'arrête au jour de sa lecture : une scène plus tardive reçoit la dernière année connue, avec son écart.
+ */
+export function fireballLayer(
+  fetchImpl: typeof fetch = fetch
+): EarthEventLayer {
+  let file: Promise<FireballFile> | null = null;
+  const load = (): Promise<FireballFile> =>
+    (file ??= fetchImpl('/assets/fireballs/events.json').then(
+      async (response) => {
+        if (!response.ok) throw new Error(`boules de feu : ${response.status}`);
+        return (await response.json()) as FireballFile;
+      }
+    ));
+  return {
+    id: 'fireballs',
+    labelKey: 'earthEvents.fireballs.label',
+    noteKey: 'earthEvents.fireballs.note',
+    noteVars: { days: FIREBALL_WINDOW_DAYS },
+    minEarthRadiusPx: 40,
+    priority: 2,
+    maxMarkers: 120,
+    keyForDate: (simulationTime) =>
+      simulationTime.getTime() < FIREBALLS_START
+        ? null
+        : simulationTime.toISOString().slice(0, 10),
+    async fetch(simulationTime): Promise<EarthEventBatch> {
+      let known: FireballFile;
+      try {
+        known = await load();
+      } catch {
+        file = null;
+        return emptyBatch(PROVIDER_NAMES.cneos);
+      }
+      const window = fireballWindow(known, simulationTime);
+      if (!window) return emptyBatch(PROVIDER_NAMES.cneos);
+      return {
+        events: fireballsIn(known, window).map(fireballToEvent),
+        candidate: {
+          id: `cneos-${window.to}`,
+          label: PROVIDER_NAMES.cneos,
+          url: '',
+          realDate: new Date(window.to).toISOString(),
+          approx: false,
+          product: {
+            kind: 'measurement',
             validTime: { from: window.from, to: window.to },
             offsetToleranceMs: DAY_MS,
           },

@@ -20,6 +20,8 @@
  * moins d'un pixel ; y empiler des centaines de marqueurs masquerait la planète pour ne rien
  * dire. La face cachée est écartée de la même façon, par le signe du produit scalaire.
  */
+import { entryPoint, ENTRY_ALTITUDE_KM } from '@/core/fireballs';
+import { eventName } from './earthEventVisit';
 import * as THREE from 'three';
 import {
   MARKER_LABEL_HEIGHT,
@@ -36,6 +38,9 @@ import {
 import type CelestialObject from '@/components/celestial/CelestialObject';
 
 /** Rayon du marqueur (px) : du plus léger au plus lourd. Taille ÉCRAN, jamais une taille scène. */
+/** Longueur à l'écran sous laquelle l'arrivée d'une boule de feu ne se lit pas (px). */
+const MIN_ARRIVAL_PX = 24;
+const EARTH_RADIUS_KM = 6371;
 const MARKER_MIN_RADIUS_PX = 2;
 const MARKER_MAX_RADIUS_PX = 7;
 
@@ -184,10 +189,12 @@ export class EarthEventsOverlay {
         this.ctx.beginPath();
         this.ctx.arc(x, y, radius, 0, Math.PI * 2);
         this.ctx.stroke();
+        this._drawArrival(event, earth, camera, x, y, color, w, h);
 
+        const name = eventName(event);
         if (!this.labelsOn || labelled >= MAX_LABELS_PER_LAYER) continue;
         this.ctx.font = '11px sans-serif';
-        const textWidth = this.ctx.measureText(event.label).width;
+        const textWidth = this.ctx.measureText(name).width;
         // Même règle que les sondes : un nom ne s'écrit que s'il trouve une place libre dans
         // la place commune à toutes les couches (cf. `core/labelSpace.ts`).
         const placed = space
@@ -213,13 +220,75 @@ export class EarthEventsOverlay {
         if (placed.rect) space?.add(placed.rect);
         this.ctx.fillStyle = 'rgba(225, 238, 255, 0.9)';
         this.ctx.fillText(
-          event.label,
+          name,
           x + placed.dx - textWidth / 2,
           y + placed.dy + 4
         );
         labelled++;
       }
     }
+  }
+
+  /**
+   * L'ARRIVÉE d'une boule de feu : le trait va du point où le rocher a franchi 100 km d'altitude jusqu'à celui où il a le plus brillé, aux
+   * vraies altitudes. Dessiné seulement quand il se lit (vu de loin il serait plus court que son repère), et pour celles dont la source
+   * donne la direction et l'altitude.
+   */
+  private _drawArrival(
+    event: EarthEvent,
+    earth: CelestialObject,
+    camera: THREE.PerspectiveCamera,
+    x: number,
+    y: number,
+    color: string,
+    w: number,
+    h: number
+  ): void {
+    const ball = event.fireball;
+    const entry = ball && entryPoint(ball);
+    if (!this.ctx || !ball || !entry) return;
+    const at = (
+      latitudeDeg: number,
+      longitudeDeg: number,
+      altitudeKm: number
+    ): [number, number] | null => {
+      earth.surfacePointToWorld(latitudeDeg, longitudeDeg, this._point);
+      this._point
+        .sub(this._earth)
+        .multiplyScalar(1 + altitudeKm / EARTH_RADIUS_KM)
+        .add(this._earth)
+        .project(camera);
+      if (this._point.z < -1 || this._point.z > 1) return null;
+      return [
+        (this._point.x * 0.5 + 0.5) * w,
+        (-this._point.y * 0.5 + 0.5) * h,
+      ];
+    };
+    const start = at(entry.latitudeDeg, entry.longitudeDeg, ENTRY_ALTITUDE_KM);
+    const end = at(ball.latitudeDeg, ball.longitudeDeg, ball.altitudeKm!);
+    if (!start || !end) return;
+    if (Math.hypot(end[0] - start[0], end[1] - start[1]) < MIN_ARRIVAL_PX)
+      return;
+    const fade = this.ctx.createLinearGradient(...start, ...end);
+    fade.addColorStop(0, `${color}00`);
+    fade.addColorStop(1, color);
+    this.ctx.strokeStyle = fade;
+    this.ctx.lineWidth = 2.5;
+    this.ctx.beginPath();
+    this.ctx.moveTo(...start);
+    this.ctx.lineTo(...end);
+    this.ctx.stroke();
+    this.ctx.fillStyle = color;
+    this.ctx.beginPath();
+    this.ctx.arc(end[0], end[1], 3, 0, Math.PI * 2);
+    this.ctx.fill();
+    // Du point d'éclat au sol, à la verticale.
+    this.ctx.strokeStyle = `${color}80`;
+    this.ctx.lineWidth = 1;
+    this.ctx.beginPath();
+    this.ctx.moveTo(...end);
+    this.ctx.lineTo(x, y);
+    this.ctx.stroke();
   }
 
   private _clear(): void {

@@ -3090,6 +3090,15 @@ boucle de `diveTo` et éteint la couche à la fin si c'est elle qui l'avait allu
 d'Ingenuity, et la route de deux rovers vieillit (`pnpm smallbodies:age` prévient). Opportunity sort de l'image à 1 m après le cratère Victoria :
 la suite se lit sur la mosaïque générale.
 
+**Les boules de feu (lot 42, 2027-01-01).** Troisième couche des événements terrestres (`core/earthEventLayers.fireballLayer`), la seule qui ne
+demande rien à un service : `pnpm fireballs:generate` livre un instantané du CNEOS (`public/assets/fireballs/events.json`), parce que l'API du JPL
+n'envoie pas l'en-tête CORS. Sont comptés dans le fichier les événements sans lieu, et ceux dont le vecteur vitesse contredit la vitesse
+publiée de plus de 1 km/s ou monte : ceux-là gardent leur vitesse, pas leur trajectoire. `core/fireballs` (pur) choisit l'année qui finit au soir du
+jour de la scène, calcule la masse (2E/v² ; 11 000 t pour Tcheliabinsk, comme la NASA) et le point où le rocher a franchi 100 km. Le trait est
+dessiné aux vraies altitudes, s'il dépasse 24 px. Chaque ligne de la liste du panneau, séismes et événements naturels compris, est désormais un
+bouton (`ui/earthEventVisit`) : date de l'événement, lecture figée, plongée. L'étape de visite `showFireballs` monte le module sans ouvrir le
+panneau ; avec `dive`, elle plonge sur l'événement le plus proche de la date de la scène, par la boucle de `diveTo`.
+
 **L'intérieur des mondes, en coupe (lot 35, 2026-12-31).** `scripts/interior-targets.json` déclare, de la surface au centre, chaque couche
 avec sa mesure telle qu'elle est publiée (épaisseur, rayon, ou part du rayon) et la phrase qui la donne ; `pnpm interiors:generate` refuse une
 phrase absente de la page lue, un nombre absent de la phrase, une frontière que rien ne fixe et deux mesures qui se contredisent. Une couche

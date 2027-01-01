@@ -68,6 +68,7 @@ import type { PolarCapProvenance } from './polarSection';
 import FLYBY_PLAN from '@/config/flybyEncounters.json';
 import { INTL_LOCALE } from '@/i18n/locales';
 import METEORS from '../../public/assets/sky/meteors.json';
+import { FIREBALL_FILE } from './activityFireballs';
 import ROUTES from '../../public/assets/routes/mars.json';
 import { citationSection, type CitationMetadata } from './citation';
 import { blockLabel, cardBlockSourceRows } from './cardBlockSources';
@@ -2086,6 +2087,37 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `La couche optionnelle des satellites (éteinte par défaut) dessine les stations spatiales et les satellites les plus brillants listés par ${celestrak} (les groupes <code>stations</code> et <code>visual</code>), sous forme de points : un satellite mesure de quelques mètres à une centaine de mètres, bien moins qu’un pixel à toute distance où l’on voit la Terre, donc aucune taille n’est jamais ajoutée. Les éléments orbitaux sont les données GP de CelesTrak (format OMM), que CelesTrak construit à partir des données du 18th Space Defense Squadron diffusées par Space-Track. CelesTrak indique les mettre à jour une fois toutes les 2 heures et demande de ne pas les lire plus souvent : le service de données de Galaxy les lit à un rythme plus lent et sert le même fichier à tous, si bien que votre navigateur ne contacte jamais CelesTrak. CelesTrak ne publie aucun texte de licence sur les pages lues le 2026-11-03 ; la source est créditée dans la fenêtre d’aide et dans les mentions tierces plus bas. Les positions sont calculées avec le modèle SGP4 (bibliothèque satellite.js, licence MIT). Des éléments moyens ne valent qu’autour de leur époque : un jeu d’éléments sert à ${satelliteDays} jours de part et d’autre et n’est jamais extrapolé plus loin, si bien qu’à une date au-delà aucun satellite n’est dessiné et que le panneau Réglages le dit, au lieu d’en montrer un au mauvais endroit. Les satellites ne sont pas cliquables et n’ont pas de fiche.`,
         es: `La capa opcional de satélites (apagada por defecto) dibuja las estaciones espaciales y los satélites más brillantes listados por ${celestrak} (los grupos <code>stations</code> y <code>visual</code>), como puntos: un satélite mide de unos metros a un centenar de metros, mucho menos que un píxel a cualquier distancia desde la que se ve la Tierra, así que nunca se añade ningún tamaño. Los elementos orbitales son los datos GP de CelesTrak (formato OMM), que CelesTrak construye a partir de los datos del 18th Space Defense Squadron distribuidos por Space-Track. CelesTrak indica que los actualiza una vez cada 2 horas y pide no leerlos con más frecuencia: el servicio de datos de Galaxy los lee a un ritmo más lento y sirve el mismo archivo a todos, de modo que su navegador nunca contacta con CelesTrak. CelesTrak no publica ningún texto de licencia en las páginas leídas el 2026-11-03; la fuente se acredita en la ventana de ayuda y en los avisos de terceros más abajo. Las posiciones se calculan con el modelo SGP4 (biblioteca satellite.js, licencia MIT). Los elementos medios solo valen en torno a su época: un juego de elementos se usa hasta ${satelliteDays} días a cada lado y nunca se extrapola más allá, de modo que en una fecha posterior no se dibuja ningún satélite y el panel de Ajustes lo dice, en lugar de mostrar uno en el sitio equivocado. Los satélites no se pueden pulsar y no tienen ficha.`,
         'pt-BR': `A camada opcional de satélites (desligada por padrão) desenha as estações espaciais e os satélites mais brilhantes listados pela ${celestrak} (os grupos <code>stations</code> e <code>visual</code>), como pontos: um satélite mede de alguns metros a uma centena de metros, muito menos que um pixel em qualquer distância de onde se vê a Terra, então nenhum tamanho é jamais acrescentado. Os elementos orbitais são os dados GP da CelesTrak (formato OMM), que a CelesTrak constrói a partir dos dados do 18th Space Defense Squadron distribuídos pelo Space-Track. A CelesTrak indica atualizá-los uma vez a cada 2 horas e pede para não lê-los com mais frequência: o serviço de dados da Galaxy os lê num ritmo mais lento e serve o mesmo arquivo a todos, de modo que o seu navegador nunca contata a CelesTrak. A CelesTrak não publica nenhum texto de licença nas páginas lidas em 2026-11-03; a fonte é creditada na janela de ajuda e nos avisos de terceiros abaixo. As posições são calculadas com o modelo SGP4 (biblioteca satellite.js, licença MIT). Elementos médios só valem em torno da sua época: um conjunto de elementos é usado até ${satelliteDays} dias de cada lado e nunca é extrapolado além, de modo que numa data posterior nenhum satélite é desenhado e o painel de Ajustes diz isso, em vez de mostrar um no lugar errado. Os satélites não são clicáveis e não têm ficha.`,
+      })}</p>`
+    )
+  );
+
+  const fireballCount = (n: number): string =>
+    new Intl.NumberFormat(locale).format(n);
+  const [fireballAll, fireballPlaced, fireballPaths] = [
+    FIREBALL_FILE.records,
+    FIREBALL_FILE.events.length,
+    FIREBALL_FILE.events.filter((row) => row.length > 6 && row[4] !== null)
+      .length,
+  ].map(fireballCount);
+  const fireballLink = link(
+    FIREBALL_FILE.source.url,
+    escapeHtml(FIREBALL_FILE.source.publisher)
+  );
+  const fireballRead = escapeHtml(FIREBALL_FILE.retrieved);
+  sections.push(
+    docSection(
+      'fireballs',
+      L({
+        en: 'Fireballs',
+        fr: 'Les boules de feu',
+        es: 'Las bolas de fuego',
+        'pt-BR': 'As bolas de fogo',
+      }),
+      `<p>${L({
+        en: `An optional layer of the Earth events, off by default. The meteors come from ${fireballLink}, which publishes what US government sensors detected since 1988: ${fireballAll} events read on ${fireballRead}, of which the ${fireballPlaced} with a known place are kept. The centre warns that it does not verify these events itself and that not all fireballs are reported. The layer draws those of the year before the date of the scene; after the day of our reading, it shows the last known year. The energy is the one the source works out from the light received. The mass is worked out by Galaxy from the energy and the speed. For ${fireballPaths} events the source also gives the direction and the altitude: the line then goes, in a straight line, from 100 km up to the brightest point.`,
+        fr: `Une couche facultative des événements terrestres, éteinte par défaut. Les météores viennent de ${fireballLink}, qui publie ce que les capteurs du gouvernement américain ont détecté depuis 1988 : ${fireballAll} événements lus le ${fireballRead}, dont les ${fireballPlaced} au lieu connu sont gardés. Le centre prévient qu’il ne vérifie pas lui-même ces événements et que toutes les boules de feu ne sont pas signalées. La couche dessine celles de l’année qui précède la date de la scène ; après le jour de notre lecture, elle montre la dernière année connue. L’énergie est celle que la source calcule d’après la lumière reçue. La masse est calculée par Galaxy d’après l’énergie et la vitesse. Pour ${fireballPaths} événements, la source donne aussi la direction et l’altitude : le trait va alors, en ligne droite, de 100 km de haut au point le plus brillant.`,
+        es: `Una capa opcional de los eventos terrestres, apagada por defecto. Los meteoros proceden de ${fireballLink}, que publica lo que los sensores del gobierno de Estados Unidos han detectado desde 1988: ${fireballAll} sucesos leídos el ${fireballRead}, de los que se conservan los ${fireballPlaced} con lugar conocido. El centro advierte de que no verifica él mismo estos sucesos y de que no se comunican todas las bolas de fuego. La capa dibuja las del año anterior a la fecha de la escena; después del día de nuestra lectura, muestra el último año conocido. La energía es la que la fuente calcula a partir de la luz recibida. La masa la calcula Galaxy a partir de la energía y la velocidad. Para ${fireballPaths} sucesos la fuente da también la dirección y la altitud: la línea va entonces, recta, desde 100 km de altura hasta el punto más brillante.`,
+        'pt-BR': `Uma camada opcional dos eventos terrestres, desligada por padrão. Os meteoros vêm de ${fireballLink}, que publica o que os sensores do governo dos Estados Unidos detectaram desde 1988: ${fireballAll} eventos lidos em ${fireballRead}, dos quais são mantidos os ${fireballPlaced} com lugar conhecido. O centro avisa que não verifica ele mesmo esses eventos e que nem todas as bolas de fogo são informadas. A camada desenha as do ano anterior à data da cena; depois do dia da nossa leitura, mostra o último ano conhecido. A energia é a que a fonte calcula a partir da luz recebida. A massa é calculada pelo Galaxy a partir da energia e da velocidade. Para ${fireballPaths} eventos a fonte também dá a direção e a altitude: a linha vai então, reta, de 100 km de altura até o ponto mais brilhante.`,
       })}</p>`
     )
   );

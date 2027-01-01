@@ -48,6 +48,7 @@ import { trapFocus } from './surfaceFocus';
 import type { SurfaceChoiceId } from './surfaceChoices';
 import type { SurfacePanelHandle } from './surfacePanel';
 import { ROVER_BODY } from '@/core/roverRoutes';
+import type { EarthEventsLauncher } from './earthEventsLauncher';
 import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
@@ -74,6 +75,8 @@ export interface TourExpeditionHost {
   frontiers: Pick<FrontierToggle, 'show' | 'endTour'>;
   /** Les routes des rovers sur Mars (lot 41), celles de leur case. */
   roverRoutes: Pick<RoverRoutesToggle, 'show' | 'endTour'>;
+  /** Les boules de feu (lot 42) : montrées par une visite, rendues à la fin. */
+  earthEvents: Pick<EarthEventsLauncher, 'showFireballs' | 'endTour'>;
   scene: { getBody(name: string): CelestialObject | undefined };
   /** La présence d'un engin dans la scène (GAL-MISSION-EXPLORATION-002) : la même que le bouton « Approcher » de sa fiche. */
   craft: TourCraftHost;
@@ -428,6 +431,7 @@ export function setupTourPlayer(
       case 'setEdition':
       case 'showFrontiers':
       case 'showRoute':
+      case 'showFireballs':
       case 'inspectCraft':
       case 'approachCraft':
       case 'wait':
@@ -536,6 +540,7 @@ export function setupTourPlayer(
   const restoreEditions = (): void => {
     expedition.frontiers.endTour();
     expedition.roverRoutes.endTour();
+    expedition.earthEvents.endTour();
     for (const body of editionBodies) {
       const cat = editionCatalogue?.[body];
       const object = expedition.scene.getBody(body);
@@ -781,6 +786,16 @@ export function setupTourPlayer(
         // Une vue peinte à plat sur l'écran : un casque ne la montre pas, la visite le dit.
         if (xrTourBridge.isPresenting()) limit('view');
         else await expedition.frontiers.show(view);
+      },
+      showFireballs: (dive) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return Promise.resolve(false);
+        }
+        overlays.closeAll();
+        return expedition.earthEvents.showFireballs(
+          dive && camera.targetName === 'earth' ? placeDive.dive : undefined
+        );
       },
       setEdition: async (body, edition) => {
         // La visite qui demande : une réponse tardive n'agit jamais sur une visite fermée ou remplacée.

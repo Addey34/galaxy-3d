@@ -1,0 +1,278 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "fireball-weight",
+  "title": {
+    "en": "How heavy was the Chelyabinsk rock?",
+    "fr": "Combien pesait le rocher de Tcheliabinsk ?",
+    "es": "¿Cuánto pesaba la roca de Cheliábinsk?",
+    "pt-BR": "Quanto pesava a rocha de Tcheliabinsk?"
+  },
+  "summary": {
+    "en": "Nobody could weigh the rock that exploded over Russia in 2013. Pupils find its mass, then its width, from two measurements: its energy and its speed.",
+    "fr": "Personne n’a pu peser le rocher qui a explosé au-dessus de la Russie en 2013. Les élèves trouvent sa masse, puis sa largeur, à partir de deux mesures : son énergie et sa vitesse.",
+    "es": "Nadie pudo pesar la roca que explotó sobre Rusia en 2013. Los alumnos hallan su masa y luego su anchura a partir de dos medidas: su energía y su velocidad.",
+    "pt-BR": "Ninguém conseguiu pesar a rocha que explodiu sobre a Rússia em 2013. Os alunos encontram sua massa e depois sua largura a partir de duas medidas: a energia e a velocidade."
+  },
+  "tour": "fireballs",
+  "ages": {
+    "from": 14,
+    "to": 18
+  },
+  "durationMinutes": 45,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Use the formula for kinetic energy in both directions.",
+      "fr": "Se servir de la formule de l’énergie cinétique dans les deux sens.",
+      "es": "Usar la fórmula de la energía cinética en los dos sentidos.",
+      "pt-BR": "Usar a fórmula da energia cinética nos dois sentidos."
+    },
+    {
+      "en": "See why speed counts more than mass.",
+      "fr": "Voir pourquoi la vitesse compte plus que la masse.",
+      "es": "Ver por qué la velocidad cuenta más que la masa.",
+      "pt-BR": "Ver por que a velocidade conta mais do que a massa."
+    },
+    {
+      "en": "Go from a mass to a size with a density.",
+      "fr": "Passer d’une masse à une taille grâce à une masse volumique.",
+      "es": "Pasar de una masa a un tamaño gracias a una densidad.",
+      "pt-BR": "Passar de uma massa a um tamanho com uma densidade."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator with powers of ten, and the printed pupil sheet below.",
+      "fr": "Une calculatrice avec les puissances de dix, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora con potencias de diez, y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora com potências de dez, e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "energy": {
+      "kind": "fireball",
+      "at": "2013-02-15T03:20:26Z",
+      "quantity": "energyKt",
+      "decimals": 0
+    },
+    "speed": {
+      "kind": "fireball",
+      "at": "2013-02-15T03:20:26Z",
+      "quantity": "speedKmS",
+      "decimals": 1
+    },
+    "tnt": {
+      "kind": "fireball",
+      "at": "2013-02-15T03:20:26Z",
+      "quantity": "timesTnt",
+      "decimals": 0
+    },
+    "mass": {
+      "kind": "fireball",
+      "at": "2013-02-15T03:20:26Z",
+      "quantity": "massTonnes",
+      "roundTo": 1000,
+      "decimals": 0
+    },
+    "width": {
+      "kind": "fireball",
+      "at": "2013-02-15T03:20:26Z",
+      "quantity": "widthM",
+      "densityKgM3": 3600,
+      "decimals": 0
+    },
+    "seaEnergy": {
+      "kind": "fireball",
+      "at": "2018-12-18T23:48:18Z",
+      "quantity": "energyKt",
+      "decimals": 0
+    },
+    "seaSpeed": {
+      "kind": "fireball",
+      "at": "2018-12-18T23:48:18Z",
+      "quantity": "speedKmS",
+      "decimals": 1
+    },
+    "seaMass": {
+      "kind": "fireball",
+      "at": "2018-12-18T23:48:18Z",
+      "quantity": "massTonnes",
+      "roundTo": 100,
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Speed is an explosive",
+        "fr": "La vitesse est un explosif",
+        "es": "La velocidad es un explosivo",
+        "pt-BR": "A velocidade é um explosivo"
+      },
+      "teacher": {
+        "en": "Start with the tour, up to Chelyabinsk. Then ask what exploded: there was no powder in the rock. Everything came from its speed. One kilogram of TNT releases about 4.2 million joules. Remind pupils to turn km/s into m/s before squaring.",
+        "fr": "Commencez par la visite, jusqu’à Tcheliabinsk. Demandez ensuite ce qui a explosé : le rocher ne contenait pas de poudre. Tout venait de sa vitesse. Un kilogramme de TNT libère environ 4,2 millions de joules. Rappelez aux élèves de passer des km/s aux m/s avant d’élever au carré.",
+        "es": "Empiece por la visita, hasta Cheliábinsk. Pregunte después qué explotó: la roca no contenía pólvora. Todo venía de su velocidad. Un kilogramo de TNT libera unos 4,2 millones de julios. Recuerde a los alumnos que pasen de km/s a m/s antes de elevar al cuadrado.",
+        "pt-BR": "Comece pela visita, até Tcheliabinsk. Depois pergunte o que explodiu: não havia pólvora na rocha. Tudo vinha da velocidade. Um quilograma de TNT libera cerca de 4,2 milhões de joules. Lembre os alunos de passar de km/s para m/s antes de elevar ao quadrado."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and follow it to Chelyabinsk.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’à Tcheliabinsk.",
+          "es": "Abra la visita con el enlace de esta ficha y sígala hasta Cheliábinsk.",
+          "pt-BR": "Abra a visita com o link desta ficha e siga até Tcheliabinsk."
+        },
+        {
+          "en": "Write down the speed of the rock, in kilometres per second, then in metres per second.",
+          "fr": "Notez la vitesse du rocher, en kilomètres par seconde, puis en mètres par seconde.",
+          "es": "Anote la velocidad de la roca, en kilómetros por segundo y luego en metros por segundo.",
+          "pt-BR": "Anote a velocidade da rocha, em quilômetros por segundo e depois em metros por segundo."
+        }
+      ],
+      "questions": [
+        {
+          "id": "kilogram",
+          "prompt": {
+            "en": "The energy of a moving object is half its mass times its speed squared. How much energy does one kilogram of this rock carry, and how many kilograms of TNT is that?",
+            "fr": "L’énergie d’un objet qui bouge est la moitié de sa masse multipliée par sa vitesse au carré. Quelle énergie porte un kilogramme de ce rocher, et combien de kilogrammes de TNT cela fait-il ?",
+            "es": "La energía de un objeto en movimiento es la mitad de su masa por su velocidad al cuadrado. ¿Qué energía lleva un kilogramo de esta roca, y cuántos kilogramos de TNT son?",
+            "pt-BR": "A energia de um objeto em movimento é a metade da massa vezes a velocidade ao quadrado. Que energia carrega um quilograma desta rocha, e quantos quilogramas de TNT isso representa?"
+          },
+          "answer": {
+            "en": "At {speed} km/s, one kilogram carries about 173 million joules. That is {tnt} times the energy of one kilogram of TNT.",
+            "fr": "À {speed} km/s, un kilogramme porte environ 173 millions de joules. C’est {tnt} fois l’énergie d’un kilogramme de TNT.",
+            "es": "A {speed} km/s, un kilogramo lleva unos 173 millones de julios. Es {tnt} veces la energía de un kilogramo de TNT.",
+            "pt-BR": "A {speed} km/s, um quilograma carrega cerca de 173 milhões de joules. São {tnt} vezes a energia de um quilograma de TNT."
+          },
+          "evidence": [
+            "speed",
+            "tnt"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Weigh it without a scale",
+        "fr": "Le peser sans balance",
+        "es": "Pesarla sin balanza",
+        "pt-BR": "Pesar sem balança"
+      },
+      "teacher": {
+        "en": "A kiloton of TNT is 1,000 tonnes of TNT. The pupils can divide the energy by the result of the first question, or use the formula with joules (1 kiloton is about 4.185 × 10¹² joules). The rock found on the ground has a density of about 3,600 kg per cubic metre. NASA finds the same two results and warns that they are very approximate.",
+        "fr": "Une kilotonne de TNT, c’est 1 000 tonnes de TNT. Les élèves peuvent diviser l’énergie par le résultat de la première question, ou reprendre la formule en joules (1 kilotonne vaut environ 4,185 × 10¹² joules). La roche retrouvée au sol pèse environ 3 600 kg par mètre cube. La NASA trouve les deux mêmes résultats, et prévient qu’ils sont très approximatifs.",
+        "es": "Un kilotón de TNT son 1000 toneladas de TNT. Los alumnos pueden dividir la energía por el resultado de la primera pregunta, o usar la fórmula en julios (1 kilotón equivale a unos 4,185 × 10¹² julios). La roca hallada en el suelo pesa unos 3600 kg por metro cúbico. La NASA obtiene los mismos dos resultados y advierte que son muy aproximados.",
+        "pt-BR": "Um quiloton de TNT são 1.000 toneladas de TNT. Os alunos podem dividir a energia pelo resultado da primeira pergunta, ou usar a fórmula em joules (1 quiloton vale cerca de 4,185 × 10¹² joules). A rocha encontrada no solo pesa cerca de 3.600 kg por metro cúbico. A NASA chega aos mesmos dois resultados e avisa que são muito aproximados."
+      },
+      "steps": [
+        {
+          "en": "Write down the energy given by the tour, in kilotons.",
+          "fr": "Notez l’énergie donnée par la visite, en kilotonnes.",
+          "es": "Anote la energía que da la visita, en kilotones.",
+          "pt-BR": "Anote a energia dada pela visita, em quilotons."
+        },
+        {
+          "en": "Work out the mass first, then the volume, then the width of a ball of that volume.",
+          "fr": "Calculez d’abord la masse, puis le volume, puis la largeur d’une boule de ce volume.",
+          "es": "Calcule primero la masa, luego el volumen y después la anchura de una bola de ese volumen.",
+          "pt-BR": "Calcule primeiro a massa, depois o volume, depois a largura de uma bola com esse volume."
+        }
+      ],
+      "questions": [
+        {
+          "id": "mass",
+          "prompt": {
+            "en": "The energy was {energy} kilotons. What was the mass of the rock?",
+            "fr": "L’énergie était de {energy} kilotonnes. Quelle était la masse du rocher ?",
+            "es": "La energía fue de {energy} kilotones. ¿Cuál era la masa de la roca?",
+            "pt-BR": "A energia foi de {energy} quilotons. Qual era a massa da rocha?"
+          },
+          "answer": {
+            "en": "About {mass} tonnes: 441,000 tonnes of TNT divided by {tnt}.",
+            "fr": "Environ {mass} tonnes : 441 000 tonnes de TNT divisées par {tnt}.",
+            "es": "Unas {mass} toneladas: 441 000 toneladas de TNT divididas entre {tnt}.",
+            "pt-BR": "Cerca de {mass} toneladas: 441.000 toneladas de TNT divididas por {tnt}."
+          },
+          "evidence": [
+            "energy",
+            "tnt",
+            "mass"
+          ]
+        },
+        {
+          "id": "width",
+          "prompt": {
+            "en": "If it was a ball of this rock, how wide was it?",
+            "fr": "Si c’était une boule de cette roche, quelle était sa largeur ?",
+            "es": "Si era una bola de esta roca, ¿qué anchura tenía?",
+            "pt-BR": "Se fosse uma bola desta rocha, qual era a largura?"
+          },
+          "answer": {
+            "en": "About {width} metres. The volume is the mass divided by 3,600, and the width is twice the radius of a ball of that volume.",
+            "fr": "Environ {width} mètres. Le volume est la masse divisée par 3 600, et la largeur vaut deux fois le rayon d’une boule de ce volume.",
+            "es": "Unos {width} metros. El volumen es la masa dividida entre 3600, y la anchura es el doble del radio de una bola de ese volumen.",
+            "pt-BR": "Cerca de {width} metros. O volume é a massa dividida por 3.600, e a largura é o dobro do raio de uma bola com esse volume."
+          },
+          "evidence": [
+            "mass",
+            "width"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Compare with another",
+        "fr": "Comparer avec un autre",
+        "es": "Comparar con otra",
+        "pt-BR": "Comparar com outra"
+      },
+      "teacher": {
+        "en": "Go on with the tour to the Bering Sea. The point to bring out: the energy is nine times smaller, but the mass only five times, because this rock was slower and the speed counts squared.",
+        "fr": "Poursuivez la visite jusqu’à la mer de Béring. Le point à faire ressortir : l’énergie est neuf fois plus petite, mais la masse seulement cinq fois, parce que ce rocher était plus lent et que la vitesse compte au carré.",
+        "es": "Siga la visita hasta el mar de Bering. El punto que hay que destacar: la energía es nueve veces menor, pero la masa solo cinco veces, porque esta roca era más lenta y la velocidad cuenta al cuadrado.",
+        "pt-BR": "Continue a visita até o mar de Bering. O ponto a destacar: a energia é nove vezes menor, mas a massa só cinco vezes, porque esta rocha era mais lenta e a velocidade conta ao quadrado."
+      },
+      "steps": [
+        {
+          "en": "Do the same calculation for the fireball of 18 December 2018.",
+          "fr": "Refaites le même calcul pour la boule de feu du 18 décembre 2018.",
+          "es": "Haga el mismo cálculo con la bola de fuego del 18 de diciembre de 2018.",
+          "pt-BR": "Faça o mesmo cálculo para a bola de fogo de 18 de dezembro de 2018."
+        }
+      ],
+      "questions": [
+        {
+          "id": "sea",
+          "prompt": {
+            "en": "It carried {seaEnergy} kilotons at {seaSpeed} km/s. What was its mass? Compare the two rocks.",
+            "fr": "Elle portait {seaEnergy} kilotonnes à {seaSpeed} km/s. Quelle était sa masse ? Comparez les deux rochers.",
+            "es": "Llevaba {seaEnergy} kilotones a {seaSpeed} km/s. ¿Cuál era su masa? Compare las dos rocas.",
+            "pt-BR": "Ela carregava {seaEnergy} quilotons a {seaSpeed} km/s. Qual era a sua massa? Compare as duas rochas."
+          },
+          "answer": {
+            "en": "About {seaMass} tonnes. The energy is nine times smaller, the mass only five times: at a lower speed, it takes more rock to make the same energy.",
+            "fr": "Environ {seaMass} tonnes. L’énergie est neuf fois plus petite, la masse seulement cinq fois : à une vitesse plus faible, il faut plus de roche pour la même énergie.",
+            "es": "Unas {seaMass} toneladas. La energía es nueve veces menor, la masa solo cinco veces: a menor velocidad hace falta más roca para la misma energía.",
+            "pt-BR": "Cerca de {seaMass} toneladas. A energia é nove vezes menor, a massa só cinco vezes: com velocidade menor, é preciso mais rocha para a mesma energia."
+          },
+          "evidence": [
+            "seaEnergy",
+            "seaSpeed",
+            "seaMass"
+          ]
+        }
+      ]
+    }
+  ]
+}

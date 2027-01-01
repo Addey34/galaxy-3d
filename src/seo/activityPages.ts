@@ -37,6 +37,7 @@ import {
   catalogueRingEdgeReader,
 } from './activitySky';
 import { catalogueSpotReader } from './activitySpots';
+import { catalogueFireballReader, FIREBALL_FILE } from './activityFireballs';
 import SPOT_SOURCE from '@/registry/providers/noaa-swpc-solar-regions.json';
 import COMET_TAILS from '@/config/cometTails.json';
 import { factSource } from '@/config/factSourceRegistry';
@@ -252,6 +253,13 @@ const TEXT = {
     'pt-BR':
       'Sol, posições dos grupos de manchas: {publisher}, {title}, consultado em {date}.',
   },
+  fireballLine: {
+    en: 'Fireballs, energy and speed: {publisher}, read on {date}.',
+    fr: 'Boules de feu, énergie et vitesse : {publisher}, lu le {date}.',
+    es: 'Bolas de fuego, energía y velocidad: {publisher}, consultado el {date}.',
+    'pt-BR':
+      'Bolas de fogo, energia e velocidade: {publisher}, consultado em {date}.',
+  },
   eventNote: {
     en: 'Every figure of the answer key is calculated from the trajectory of the mission and the sourced facts of the body cards, not typed. Sources:',
     fr: 'Chaque valeur du corrigé est calculée d’après la trajectoire de la mission et les faits sourcés des fiches des corps, et non tapée. Sources :',
@@ -265,6 +273,13 @@ const TEXT = {
     es: 'Cada valor de las respuestas se lee de los hechos con fuente de las fichas de los cuerpos, no se escribe a mano. Fuentes:',
     'pt-BR':
       'Cada valor das respostas é lido dos fatos com fonte das fichas dos corpos, e não digitado. Fontes:',
+  },
+  fireballNote: {
+    en: 'The measurements and results of the answer key are read from the published record of the fireballs or calculated from it. Source:',
+    fr: 'Les mesures et les résultats du corrigé sont lus dans le relevé publié des boules de feu ou calculés d’après lui. Source :',
+    es: 'Las medidas y los resultados de las respuestas se leen en el registro publicado de las bolas de fuego o se calculan a partir de él. Fuente:',
+    'pt-BR':
+      'As medidas e os resultados das respostas são lidos no registro publicado das bolas de fogo ou calculados a partir dele. Fonte:',
   },
   eclipseNote: {
     en: 'Every figure of the answer key is calculated by Galaxy from the motions of the Sun and the Moon, not typed. The method finds the durations of published tables to the second. Source:',
@@ -485,6 +500,19 @@ function factLines(
       }
       if (detail.retrieved > latest) latest = detail.retrieved;
     }
+    if (value.kind === 'fireball' && !seen.has(FIREBALL_FILE.source.url)) {
+      const { publisher, url } = FIREBALL_FILE.source;
+      seen.add(url);
+      lines.push(
+        `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(
+          fill(TEXT.fireballLine[locale], {
+            publisher,
+            date: longDay(FIREBALL_FILE.retrieved, locale),
+          })
+        )}</a>`
+      );
+      if (FIREBALL_FILE.retrieved > latest) latest = FIREBALL_FILE.retrieved;
+    }
     if (value.kind === 'spotDrift' && !seen.has(SPOT_SOURCE.url)) {
       const { publisher, title, url, accessed } = SPOT_SOURCE;
       seen.add(url);
@@ -577,38 +605,40 @@ function factLines(
                       { body: value.body, fact: 'rotationPeriod' },
                       { body: value.body, fact: 'orbitPeriodDays' },
                     ]
-                  : value.kind === 'spotDrift'
-                    ? value.quantity === 'starTurnDays'
-                      ? [{ body: 'earth', fact: 'orbitPeriodDays' }]
-                      : []
-                    : value.kind === 'orbitRadius'
-                      ? [
-                          { body: value.body, fact: 'massKg' },
-                          ...(value.resonance
-                            ? ([
-                                {
-                                  body: value.resonance.moon,
-                                  fact: 'orbitPeriodDays',
-                                },
-                              ] as const)
-                            : []),
-                        ]
-                      : value.kind === 'synodic'
+                  : value.kind === 'fireball'
+                    ? []
+                    : value.kind === 'spotDrift'
+                      ? value.quantity === 'starTurnDays'
+                        ? [{ body: 'earth', fact: 'orbitPeriodDays' }]
+                        : []
+                      : value.kind === 'orbitRadius'
                         ? [
-                            { body: value.inner, fact: 'orbitPeriodDays' },
-                            { body: value.outer, fact: 'orbitPeriodDays' },
+                            { body: value.body, fact: 'massKg' },
+                            ...(value.resonance
+                              ? ([
+                                  {
+                                    body: value.resonance.moon,
+                                    fact: 'orbitPeriodDays',
+                                  },
+                                ] as const)
+                              : []),
                           ]
-                        : value.kind === 'centralMass'
+                        : value.kind === 'synodic'
                           ? [
-                              { body: value.moon, fact: 'distanceAU' },
-                              { body: value.moon, fact: 'orbitPeriodDays' },
-                              { body: 'earth', fact: 'massKg' },
+                              { body: value.inner, fact: 'orbitPeriodDays' },
+                              { body: value.outer, fact: 'orbitPeriodDays' },
                             ]
-                          : value.kind === 'missionEvent' &&
-                              value.body !== undefined &&
-                              value.quantity !== 'speedKmS'
-                            ? [{ body: value.body, fact: 'radiusKm' }]
-                            : [];
+                          : value.kind === 'centralMass'
+                            ? [
+                                { body: value.moon, fact: 'distanceAU' },
+                                { body: value.moon, fact: 'orbitPeriodDays' },
+                                { body: 'earth', fact: 'massKg' },
+                              ]
+                            : value.kind === 'missionEvent' &&
+                                value.body !== undefined &&
+                                value.quantity !== 'speedKmS'
+                              ? [{ body: value.body, fact: 'radiusKm' }]
+                              : [];
     for (const { body: bodyId, fact } of read) {
       const key = `${bodyId}.${fact}`;
       if (seen.has(key)) continue;
@@ -658,7 +688,8 @@ function activityPage(
     catalogueEventReader,
     catalogueSpotReader,
     catalogueCometReader,
-    catalogueRingEdgeReader
+    catalogueRingEdgeReader,
+    catalogueFireballReader
   );
   const text = (t: DocText | Record<Locale, string>): string =>
     escapeHtml(t[locale]);
@@ -733,9 +764,13 @@ function activityPage(
                   (v) => v.kind === 'solarEclipse'
                 )
               ? TEXT.eclipseNote[locale]
-              : facts.computed
-                ? TEXT.skyNote[locale]
-                : TEXT.factsNote[locale]
+              : Object.values(activity.values).some(
+                    (v) => v.kind === 'fireball'
+                  )
+                ? TEXT.fireballNote[locale]
+                : facts.computed
+                  ? TEXT.skyNote[locale]
+                  : TEXT.factsNote[locale]
     )}</p>` + list(facts.lines);
 
   const pupil =

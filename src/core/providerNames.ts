@@ -14,6 +14,7 @@ export const PROVIDER_NAMES = {
   openMeteo: 'Open-Meteo',
   usgs: 'USGS',
   eonet: 'NASA EONET',
+  cneos: 'NASA/JPL CNEOS',
 } as const;
 
 export type ProviderId = keyof typeof PROVIDER_NAMES;

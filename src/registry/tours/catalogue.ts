@@ -32,7 +32,11 @@ export function tourXRLimits(steps: readonly unknown[]): StaticXRLimit[] {
       step.kind === 'showFrontiers'
     )
       found.add('view');
-    else if (step.kind === 'diveTo' || step.kind === 'showRoute')
+    else if (
+      step.kind === 'diveTo' ||
+      step.kind === 'showRoute' ||
+      step.kind === 'showFireballs'
+    )
       found.add('dive');
   }
   return [...found];

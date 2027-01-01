@@ -219,6 +219,17 @@ const step = z.discriminatedUnion('kind', [
   z
     .object({ kind: z.literal('showRoute'), rover: z.enum(ROVER_NAMES) })
     .strict(),
+  /**
+   * `showFireballs` (lot 42) allume les boules de feu de l'année qui précède la date de la scène. La Terre est déjà la cible. `dive` : la
+   * caméra plonge sur celle dont l'instant est le plus proche de la scène ; sinon elle ne bouge pas. L'hôte rend la couche éteinte à la
+   * fin si la visite l'a allumée.
+   */
+  z
+    .object({
+      kind: z.literal('showFireballs'),
+      dive: z.literal(true).optional(),
+    })
+    .strict(),
 ]);
 
 /** Les deux formes d'événement qui dépendent d'un corps, cf. `AstronomicalEvent.body`. */

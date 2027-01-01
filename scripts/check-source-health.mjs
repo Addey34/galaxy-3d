@@ -164,6 +164,11 @@ const MARKERS = [
     marker: () => word,
     what: "page d'intérieur",
   })),
+  {
+    prefix: 'https://cneos.jpl.nasa.gov/fireballs/',
+    marker: () => 'U.S. Government sensor',
+    what: 'boules de feu du CNEOS',
+  },
   ...routePages().map((url) => ({
     prefix: url,
     marker: () =>
@@ -667,6 +672,7 @@ export function derivedSources() {
   for (const { url } of payloadPages()) urls.add(url);
   for (const { url } of [...interiorPages(), ...FRONTIER_PAGES]) urls.add(url);
   for (const url of routePages()) urls.add(url);
+  urls.add('https://cneos.jpl.nasa.gov/fireballs/');
 
   /**
    * Les sources de la découverte (lot 44), DÉRIVÉES de l'index : chaque affirmation cite l'adresse

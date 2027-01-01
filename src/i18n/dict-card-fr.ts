@@ -1137,6 +1137,12 @@ export const cardFr: Record<CardMessageKey, string> = {
   'obs.seenFrom': 'La voir comme {probe} le {date}',
   'obs.inspect': 'Inspecter {probe} en 3D',
   'obs.event': 'Prochain événement : {event}, le {date}',
+  'earthEvents.fireballs.label': 'Boules de feu (NASA/JPL)',
+  'earthEvents.fireballs.note':
+    'Les plus gros météores vus par les capteurs du gouvernement américain pendant les {days} jours qui précèdent la date de la scène. Le cercle grandit avec l’énergie, en kilotonnes de TNT (kt). La liste n’est pas complète, et la NASA n’a pas vérifié chaque événement. La masse est calculée d’après l’énergie et la vitesse.',
+  'earthEvents.fireballs.altitude': 'éclat à {altitude} d’altitude',
+  'earthEvents.fireballs.speed': '{speed} km/s',
+  'earthEvents.fireballs.mass': 'environ {mass} t',
   'obs.route': 'Voir la route suivie sur Mars',
   'obs.satellites': 'Montrer les satellites en orbite',
   'obs.neighbourhood': 'Partir vers le voisinage solaire',

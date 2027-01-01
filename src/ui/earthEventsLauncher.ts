@@ -24,8 +24,11 @@ import type * as THREE from 'three';
 import type CelestialObject from '@/components/celestial/CelestialObject';
 import type { LabelSpace } from '@/core/labelSpace';
 import type { PublicAPI } from '@/SolarSystemApp';
+import { loadDeferredMessages } from '@/i18n/deferredMessages';
+import type { EarthEventActions } from './earthEventVisit';
 import type { MountedEarthEvents } from './earthEventsModule';
 import { announceLoadFailure } from './loadFailure';
+import type { DivePlace } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
 
 export interface EarthEventsLauncher {
@@ -35,30 +38,70 @@ export interface EarthEventsLauncher {
     earth: CelestialObject | null,
     space?: LabelSpace | null
   ): void;
+  /**
+   * Une visite montre les boules de feu : le module se monte s'il ne l'est pas, sans ouvrir le panneau. `dive` : plonger sur celle dont
+   * l'instant est le plus proche de la scène. Vrai si une plongée est partie.
+   */
+  showFireballs(dive?: (place: DivePlace) => boolean): Promise<boolean>;
+  /** La visite est finie : la couche s'éteint si c'est elle qui l'avait allumée. */
+  endTour(): void;
 }
 
 type EarthEventsModule = typeof import('./earthEventsModule');
 
 export function setupEarthEventsOnDemand(
   api: PublicAPI,
-  coordinator?: OverlayCoordinator
+  coordinator?: OverlayCoordinator,
+  actions?: EarthEventActions
 ): EarthEventsLauncher {
   let mounted: MountedEarthEvents | null = null;
+  let borrowed = false;
   const launcher: EarthEventsLauncher = {
     update(camera, earth, space = null) {
       mounted?.overlay.update(camera, earth, space);
     },
+    async showFireballs(dive) {
+      try {
+        const module = await fetchModule();
+        if (!mounted) mount(module);
+      } catch {
+        return false;
+      }
+      if (!mounted) return false;
+      if (!mounted.isOn('fireballs')) {
+        borrowed = true;
+        mounted.setLayer('fireballs', true);
+      }
+      const place =
+        dive &&
+        (await mounted.fireballPlace(api.orbitalMechanics.simulationDate));
+      return place ? dive(place) : false;
+    },
+    endTour() {
+      if (borrowed) mounted?.setLayer('fireballs', false);
+      borrowed = false;
+    },
   };
   const trigger = document.getElementById('earth-events-trigger');
-  if (!trigger) return launcher;
-
   let loading = false;
   let imported: Promise<EarthEventsModule> | null = null;
+  // Ses phrases sur les boules de feu arrivent avec lui (`i18n/deferredMessages`).
   const fetchModule = (): Promise<EarthEventsModule> =>
-    (imported ??= import('./earthEventsModule').catch((error: unknown) => {
-      imported = null;
-      throw error;
-    }));
+    (imported ??= Promise.all([
+      import('./earthEventsModule'),
+      loadDeferredMessages(),
+    ])
+      .then(([module]) => module)
+      .catch((error: unknown) => {
+        imported = null;
+        throw error;
+      }));
+  const mount = (module: EarthEventsModule): void => {
+    mounted = module.mountEarthEvents(api, coordinator, actions);
+    trigger?.removeEventListener('click', onClick);
+    trigger?.removeEventListener('pointerenter', warm);
+    trigger?.removeEventListener('focus', warm);
+  };
   const warm = (): void => {
     fetchModule().catch(() => undefined);
   };
@@ -106,7 +149,7 @@ export function setupEarthEventsOnDemand(
     loading = true;
     wanted = true;
     const focusAtClick = document.activeElement;
-    trigger.setAttribute('aria-busy', 'true');
+    trigger?.setAttribute('aria-busy', 'true');
     releaseGuards = watchIntent();
     void fetchModule()
       .then(
@@ -115,16 +158,13 @@ export function setupEarthEventsOnDemand(
           const open = wanted && focusStayed(focusAtClick);
           release();
           try {
-            mounted = module.mountEarthEvents(api, coordinator);
+            if (!mounted) mount(module);
           } catch {
             // Le module a défait son montage ; les écouteurs restent, le clic suivant réessaie.
             if (wanted) announceLoadFailure('earthEventsMount');
             return;
           }
-          trigger.removeEventListener('click', onClick);
-          trigger.removeEventListener('pointerenter', warm);
-          trigger.removeEventListener('focus', warm);
-          if (open) {
+          if (open && mounted) {
             try {
               mounted.open();
             } catch {
@@ -143,11 +183,11 @@ export function setupEarthEventsOnDemand(
       .finally(() => {
         loading = false;
         wanted = false;
-        trigger.removeAttribute('aria-busy');
+        trigger?.removeAttribute('aria-busy');
       });
   };
-  trigger.addEventListener('click', onClick);
-  trigger.addEventListener('pointerenter', warm);
-  trigger.addEventListener('focus', warm);
+  trigger?.addEventListener('click', onClick);
+  trigger?.addEventListener('pointerenter', warm);
+  trigger?.addEventListener('focus', warm);
   return launcher;
 }

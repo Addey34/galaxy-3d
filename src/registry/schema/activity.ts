@@ -98,6 +98,15 @@ const SPOT_QUANTITIES = [
   'starTurnDays',
 ] as const;
 
+/** Ce qu'une activité sait tirer d'une boule de feu. */
+const FIREBALL_QUANTITIES = [
+  'energyKt',
+  'speedKmS',
+  'timesTnt',
+  'massTonnes',
+  'widthM',
+] as const;
+
 const value = z.discriminatedUnion('kind', [
   z
     .object({
@@ -268,6 +277,20 @@ const value = z.discriminatedUnion('kind', [
    * Un groupe de taches suivi d'un jour à l'autre, lu dans les relevés livrés (`public/assets/sun/`) : son écart au milieu du disque au
    * premier ou au dernier jour, l'angle parcouru, et la durée d'un tour qui s'en déduit, vue de la Terre puis devant les étoiles.
    */
+  /**
+   * Une boule de feu (lot 42), désignée par son instant exact : ses mesures, et ce qu'on en tire. `timesTnt` : l'énergie d'un kilogramme à
+   * cette vitesse, en kilogrammes de TNT ; `widthM` : le diamètre d'une boule de cette masse, d'où `densityKgM3`.
+   */
+  z
+    .object({
+      kind: z.literal('fireball'),
+      at: z.iso.datetime(),
+      quantity: z.enum(FIREBALL_QUANTITIES),
+      densityKgM3: z.number().positive().optional(),
+      roundTo: z.number().positive().optional(),
+      decimals,
+    })
+    .strict(),
   z
     .object({
       kind: z.literal('spotDrift'),

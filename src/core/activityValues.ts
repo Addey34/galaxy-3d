@@ -14,6 +14,7 @@
  * Les faits arrivent par un lecteur passé en argument, en degrés : ce module ne connaît pas le
  * catalogue, et un test peut lui en donner un faux pour le falsifier.
  */
+import { KILOTON_J, massTonnes, type Fireball } from './fireballs';
 import './timeScale';
 import { Body, GeoVector } from 'astronomy-engine';
 import { INTL_LOCALE, type Locale } from '@/i18n/locales';
@@ -75,6 +76,9 @@ export type SpotReader = (
   group: number,
   at: Date
 ) => { ms: number; fromCentreDeg: number } | undefined;
+
+/** Lit la boule de feu de cet instant exact dans le relevé livré. */
+export type FireballReader = (at: Date) => Fireball | undefined;
 
 /** Lit une comète à une date : distance au Soleil, longueur de queue, vitesse, retard de la queue de gaz, et la vitesse du vent employée. */
 export type CometReader = (
@@ -341,7 +345,8 @@ export function evaluateActivityValues(
   readEvent: EventReader = () => undefined,
   readSpot: SpotReader = () => undefined,
   readComet: CometReader = () => undefined,
-  readRingEdge: RingEdgeReader = () => undefined
+  readRingEdge: RingEdgeReader = () => undefined,
+  readFireball: FireballReader = () => undefined
 ): Record<string, EvaluatedValue> {
   const out: Record<string, EvaluatedValue> = {};
   const span = years(record);
@@ -464,6 +469,33 @@ export function evaluateActivityValues(
             (2 * Math.atan(radiusKm / (distanceAU * KM_PER_AU)) * 180) /
             Math.PI,
           decimals: value.decimals,
+        };
+        break;
+      }
+      case 'fireball': {
+        const ball = readFireball(new Date(value.at));
+        const mass = ball && massTonnes(ball);
+        if (!ball || !mass || !ball.speedKmS)
+          throw new Error(
+            `valeur « ${name} » : pas de boule de feu mesurée le ${value.at}`
+          );
+        const { quantity, densityKgM3, roundTo, decimals } = value;
+        if ((quantity === 'widthM') !== (densityKgM3 !== undefined))
+          throw new Error(
+            `valeur « ${name} » : une largeur se calcule avec une masse volumique, et rien d'autre`
+          );
+        const exact = {
+          energyKt: ball.energyKt,
+          speedKmS: ball.speedKmS,
+          timesTnt: (ball.speedKmS * 1000) ** 2 / 2 / (KILOTON_J / 1e6),
+          massTonnes: mass,
+          widthM: Math.cbrt((6 * mass * 1000) / (densityKgM3 ?? 1) / Math.PI),
+        }[quantity];
+        out[name] = {
+          // Des milliers de tonnes : le nombre se lit par groupes de trois chiffres.
+          kind: 'count',
+          value: roundedTo(exact, roundTo),
+          decimals,
         };
         break;
       }
