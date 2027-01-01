@@ -109,6 +109,8 @@ const LIMITS = {
   'Cambro-Ordovician Boundary': ['Cambrian', 'Ordovician'],
   'Jurassic/Cretaceous Boundary': ['Jurassic', 'Cretaceous'],
   'Cambrian/Precambrian boundary': ['Cambrian'],
+  // Entre le dernier étage du Trias et le premier du Jurassique, 201,3 : c'est leur frontière, sans le mot.
+  'Late Triassic (Rhaetian/Hettangian': ['Triassic', 'Jurassic'],
 };
 
 /** Un point au cœur de chaque morceau de continent dont le nom se lit sur la carte. */

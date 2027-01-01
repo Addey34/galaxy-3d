@@ -59,6 +59,7 @@ describe('la Terre d’autrefois', () => {
     const at = (age: number) =>
       file.periods[age / file.step]!.map((i) => GEOLOGIC_PERIODS[i]);
     expect(at(250)).toEqual(['permian', 'triassic']);
+    expect(at(200)).toEqual(['triassic', 'jurassic']);
     expect(at(65)).toEqual(['cretaceous', 'paleogene']);
     expect(at(150)).toEqual(['jurassic']);
   });
