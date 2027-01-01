@@ -1,7 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { unfoldBodyCard } from './bodyCard';
 import { blockExternalNetwork } from './netBlock';
+
+/** Autant d'onglets que d'entrées du registre, lu dans sa source : recopié ici, ce nombre a fait échouer la publication du neuvième. */
+const EXPERIMENT_COUNT = readFileSync('src/ui/labExperiments.ts', 'utf8').match(
+  /titleKey: 'lab\.exp\./g
+)!.length;
 
 /**
  * GAL-SCIENCE-LAB-001 : le laboratoire scientifique est un module chargé AU PREMIER CLIC
@@ -111,7 +117,7 @@ test('ouvre la gravité, compare des mondes, laisse la scène intacte et se ferm
   ).toBeGreaterThan(0);
   const panel = page.locator(PANEL);
   await expect(page.locator(TRIGGER)).toHaveAttribute('aria-expanded', 'true');
-  await expect(panel.getByRole('tab')).toHaveCount(8);
+  await expect(panel.getByRole('tab')).toHaveCount(EXPERIMENT_COUNT);
   await expect(panel.getByRole('tab', { name: 'Gravity' })).toHaveAttribute(
     'aria-selected',
     'true'
@@ -386,7 +392,7 @@ test('la chute s’anime sans le mouvement réduit, et sa boucle s’arrête à 
  * donc une mesure globale ne verrait pas un nom rogné.
  */
 for (const locale of ['en', 'fr', 'es', 'pt-BR'] as const) {
-  test(`axe et débordement à 390 px en ${locale}, sur les six expériences`, async ({
+  test(`axe et débordement à 390 px en ${locale}, sur chaque expérience`, async ({
     page,
   }) => {
     test.setTimeout(240_000);
@@ -402,7 +408,7 @@ for (const locale of ['en', 'fr', 'es', 'pt-BR'] as const) {
     await openLab(page);
     const panel = page.locator(PANEL);
     const tabs = panel.getByRole('tab');
-    for (let index = 0; index < 6; index++) {
+    for (let index = 0; index < EXPERIMENT_COUNT; index++) {
       await tabs.nth(index).click();
       await expect(tabs.nth(index)).toHaveAttribute('aria-selected', 'true');
       await expect(

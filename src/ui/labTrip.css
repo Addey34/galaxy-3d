@@ -26,6 +26,7 @@
   font-size: 0.9rem;
 }
 .lab-trip-map {
+  box-sizing: border-box;
   display: block;
   width: min(100%, 420px);
   margin: 0 auto;
