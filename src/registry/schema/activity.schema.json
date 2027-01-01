@@ -785,6 +785,41 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "transit1769"
+              },
+              "quantity": {
+                "type": "string",
+                "enum": [
+                  "gap",
+                  "millionKm",
+                  "trueMillionKm"
+                ]
+              },
+              "which": {
+                "type": "string",
+                "enum": [
+                  "whole",
+                  "inside"
+                ]
+              },
+              "atMillionKm": {
+                "type": "number",
+                "minimum": 100,
+                "maximum": 200
+              }
+            },
+            "required": [
+              "kind",
+              "quantity",
+              "which"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "meteorites"
               },
               "box": {

@@ -658,6 +658,26 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'les commandes des couches du ciel (lot 36) : ce que font les cases et les boutons de `ui/skyLayerToggles`, importées au premier geste sur l’un d’eux ou par une adresse `view=`.',
   },
   {
+    chunk: 'labTransitView',
+    reason:
+      'l’expérience « Devant le Soleil » du laboratoire (lot 65), importée par `ui/labExperiments` à l’ouverture de son onglet.',
+  },
+  {
+    chunk: 'transitStage',
+    reason:
+      'le cadre où une visite rejoue un passage devant le Soleil (lot 65), importé par l’étape `showTransit`.',
+  },
+  {
+    chunk: 'sunTransitView',
+    reason:
+      'le dessin du disque du Soleil et de la planète (lot 65), partagé par le laboratoire et la visite.',
+  },
+  {
+    chunk: 'sunSpots',
+    reason:
+      'la lecture du relevé des taches du Soleil, partagée depuis le lot 65 par les blocs de la fiche, une visite et « Devant le Soleil ».',
+  },
+  {
     chunk: 'labTripView',
     reason:
       'l’expérience « Partir vers une autre planète » du laboratoire (lot 39), importée par `ui/labExperiments` à l’ouverture de son onglet.',
@@ -706,6 +726,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
     chunk: 'ancientEarthLayer',
     reason:
       'la Terre d’autrefois et les bords des plaques (lot 63), importés par les blocs de la fiche et par une visite qui les montre.',
+  },
+  {
+    chunk: 'iceJetLayer',
+    reason:
+      'les jets des mondes glacés (lot 66), peints en 2D, importés par les blocs de la fiche et par les visites qui les montrent.',
   },
   {
     chunk: 'newCraterLayer',

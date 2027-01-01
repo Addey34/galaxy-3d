@@ -1,5 +1,6 @@
 /* « Le ciel d'un lieu » (lot 37) : la vue, l'heure, et ce qui est levé. */
 .lab-sky-canvas {
+  box-sizing: border-box;
   display: block;
   width: 100%;
   margin-top: var(--sp-3);

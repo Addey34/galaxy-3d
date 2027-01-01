@@ -3044,6 +3044,21 @@ répertoire haché et la grille des tuiles DEMANDÉES.
 en direct, les villes en 3D et les sondes de mise au point : le garde de `built-pwaServiceWorker` avait atteint son plafond d'entrées, et
 ces morceaux ne montrent rien hors ligne. Les visites y restent toutes.
 
+**Devant le Soleil (lot 65, 2027-01-01).** Neuvième expérience (`ui/labTransitView`) : chaque passage de Mercure et de Vénus de 1600 à 2200,
+celui de la Terre vue de Mars, depuis un lieu choisi. `core/sunTransits` est pur (disque vu d'un point du sol, cinq contacts, écart des durées
+entre deux lieux selon la distance du Soleil) ; `config/sunTransits` porte la liste ; `ui/sunTransitView` dessine, pour le laboratoire et pour
+l'étape de visite `showTransit` (`ui/transitStage`, un cadre au-dessus de la scène, refusé en VR). La scène en 3D ne peut pas le montrer : son
+zoom s'arrête à 8° et le Soleil en fait un demi.
+
+La théorie abrégée d'astronomy-engine se trompe de 12″ au pire : assez pour perdre le passage de Vénus de 1631, qui rase le bord.
+`pnpm transits:generate` demande donc à JPL Horizons la vraie position à chaque passage (30 dates par requête au plus) et n'en garde que
+l'écart. Le calcul retrouve alors les deux catalogues de la NASA à moins de deux minutes jusqu'en 2060 ; après, l'écart grandit avec la rotation
+future de la Terre, que personne ne sait prévoir. Témoins dans `config/sunTransits.test.ts` : sept passages contact par contact, et 1769.
+
+La mesure de 1769 part des durées PUBLIÉES par les observateurs (Hell à Vardø, Cook et Green à Tahiti). D'un bord à l'autre elles donnent
+140 millions de km, Vénus tout entière sur le Soleil 156 : la vraie valeur est entre les deux, et l'écran le dit au lieu de choisir la bonne.
+Les taches dessinées sont celles du jour (`ui/sunSpotRecord`, depuis 1874), jamais inventées.
+
 **Partir vers une autre planète (lot 39, 2026-12-31).** Huitième expérience du laboratoire (`ui/labTripView`). `core/launchWindow` résout le
 problème de Lambert (un élan, puis le Soleil seul) entre les positions réelles des deux planètes, et cherche pour chaque jour de départ la
 durée qui rend la plus petite la somme des deux écarts de vitesse, au départ et à l'arrivée ; les creux de cette courbe sont les fenêtres.
@@ -10752,7 +10767,7 @@ Quatre points, chacun avec sa mesure ; ce qui n'a pas été démontré n'a pas �
 
 **Deux visites** (`uranus-sideways-system`, `neptune-triton-system`) complètent `voyager2-giants` sans la dupliquer : celle-ci raconte le passage, celles-là regardent ce qu'il a laissé. Uranus : inclinaison de 97,77 degrés et rotation rétrograde (NASA), disque = carte Hubble OPAL (observation, pas image en direct), scène réglée sur l'instant du plus près de Voyager 2 (`jumpToMissionEvent`), Miranda (Verona Rupes), Ariel (Kachina Chasmata), Titania (Messina Chasmata), puis la limite : TOUS les noms de l'UAI de Miranda (18), Ariel (26), Titania (18), Umbriel (13) et Obéron (10) sont au sud de l'équateur (dérivé du gazetteer, vérifié par script), donc aucune carte complète n'est prétendue. Neptune : vents, anneaux (NASA), Triton rétrograde, hypothèse de capture dite hypothèse, Hili.
 
-**Ce que la scène ne simule pas, dit dans les légendes** : SUPERSEDED 2026-12-06 pour les anneaux, dessinés depuis GAL-PLANETARY-RINGS-001 (§ ci-dessous) ; restent non simulés les saisons, la météo, les panaches de Triton. Aucun anneau ni trajectoire n'a été inventé. Le décompte des lunes n'est PAS cité : les pages NASA se contredisent (28/29 pour Uranus, 13/16 pour Neptune) ; la fiche de la planète porte déjà le sien, daté. La hauteur de Verona Rupes est une estimation (APOD, environ 20 km), dite telle. Une page NASA sur Uranus attribue une Grande Tache sombre à Voyager 2 : non reprise (cette tache est neptunienne).
+**Ce que la scène ne simule pas, dit dans les légendes** : SUPERSEDED 2026-12-06 pour les anneaux, dessinés depuis GAL-PLANETARY-RINGS-001 (§ ci-dessous) ; restent non simulés les saisons et la météo (les deux panaches confirmés de Triton sont dessinés depuis le 2027-01-01, lot 66). Aucun anneau ni trajectoire n'a été inventé. Le décompte des lunes n'est PAS cité : les pages NASA se contredisent (28/29 pour Uranus, 13/16 pour Neptune) ; la fiche de la planète porte déjà le sien, daté. La hauteur de Verona Rupes est une estimation (APOD, environ 20 km), dite telle. Une page NASA sur Uranus attribue une Grande Tache sombre à Voyager 2 : non reprise (cette tache est neptunienne).
 
 **Lieux remarquables** (`config/notablePlaces.json`, bloc de GAL-MOONS-DEPTH-001, aucun code) : Verona Rupes (Miranda), Kachina Chasmata (Ariel), Messina Chasmata (Titania), Hili (Triton) : 14 lieux sur 12 lunes. Un temps-lapse de Triton a été essayé puis retiré : à l'échelle vraie Triton est sous le pixel à 14 rayons, la scène ne montrait rien.
 
@@ -11604,6 +11619,20 @@ qui a lieu à l'heure de la scène.
 **Le dessin.** `components/celestial/AncientEarth` est une coque opaque au-dessus des nuages, sous l'atmosphère ; elle fond une carte dans la suivante, garde la nuit lisible (c'est une carte), et s'efface sous 300 km environ. Tant qu'elle est à l'écran, `group.userData.otherAge` fait taire les noms et les marqueurs d'aujourd'hui (`globeMarks`, `gazetteerOverlay`, `earthEventsOverlay`). Une couche neuve posée sur la Terre doit le lire aussi.
 
 **Limites.** Ce sont des reconstitutions. Aux âges anciens la longitude est un choix du modèle : la fiche ne donne que la latitude. Un sol plus jeune que l'âge montré n'a pas de place (`born`), et la fiche le dit.
+
+## Les jets des mondes glacés (lot 66, 2027-01-01)
+
+**Ce que voit l'utilisateur.** Un bloc « Geysers » dans la fiche d'Encelade, de Triton et d'Europe. Encelade : un trait de lumière par geyser, posé dans le cercle où se trouve sa source, et la distance à Saturne à la date affichée (bouton vers le moment le plus fort). Triton : les deux panaches confirmés, à leur vraie hauteur. Europe : deux points d'interrogation, aucun jet. La visite `ice-geysers` et les visites d'Encelade et de Neptune s'en servent (étape `showIceJets`, `world`, `place` : un endroit du relevé, ou une vue de `JET_VIEWS`).
+
+**D'où viennent les places.** La table des jets (Porco, DiNino et Nimmo 2014) est sous droits réservés : elle n'est NI lue NI recopiée. La NASA publie la carte PIA17188, dans le domaine public, où chaque jet est un cercle centré sur sa source, large comme son incertitude. `icejets:generate` (`scripts/generate-ice-jets.mjs`) y trouve les cercles (pixels d'une même teinte réunis, cercle par trois points tirés au hasard, puis ajusté), et refuse d'écrire si le compte de la légende ne tombe pas : 100 geysers, dont cinq pointillés et deux croix.
+
+**Le calage.** Cette carte et la mosaïque de Galaxy n'ont pas été assemblées ensemble : au même point nommé, elles s'écartent de 1 à 9 km. Le script compare leur relief par zones et en tire une déformation douce (polynôme du troisième degré) ; l'écart médian qui reste est écrit dans le fichier (`alignmentKm`). Longitudes OUEST sur la carte, EST dans le fichier ; le test joue la carte retournée, qui échoue.
+
+**Ce qui est un choix de dessin, dit dans la fiche.** La hauteur (`DRAWN_JET_KM`) et la verticalité des traits : la carte ne donne pas les inclinaisons. Leur éclat suit la distance à Saturne, de un à quatre, d'après « environ quatre fois plus de grains au plus loin » ; ce n'est pas une mesure du jour. Les croix et les pointillés (`0` au quatrième champ) sont des jets vus peu de temps.
+
+**Le profil.** Les jets sont au pôle sud, presque toujours hors de vue : allumer la couche fait tourner la caméra (`view`, 55° à côté du point sous le Soleil, calculé à la date de la scène). Une visite y ajoute un décalage de l'image (`lensShift`), sinon la légende couvre les jets ; la couche le rend en s'éteignant ou quand la cible change.
+
+**Une partie cachée.** Un jet planté derrière le bord dépasse du globe : `core/iceJets.firstSeen` donne la part visible, par géométrie, puisque le dessin est à plat et ne connaît pas la profondeur.
 
 ## Les cratères neufs de Mars (lot 64, 2027-01-01)
 

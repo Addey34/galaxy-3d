@@ -20,7 +20,7 @@ Galaxy est une plateforme scientifique interactive qui couvre plusieurs échelle
 | Espace profond | Des objets du ciel profond (amas ouverts et globulaires, nébuleuses, Nuage de Magellan, galaxies jusqu'à l'amas de la Vierge) placés dans l'espace à quatre échelles (0,5 kpc, 15 kpc, 1 Mpc, 20 Mpc), à partir d'une distance PUBLIÉE par un article cité, avec son incertitude, sa nature et sa méthode ; les bras spiraux de la Voie lactée là où des étoiles ont été mesurées ; un parcours guidé du ciel à la longueur | Un objet sans distance publiée reste une direction ; la longueur affichée est la conversion d'un angle, jamais la forme ni la vraie taille ; aucune morphologie n'est inventée d'après une photographie ; Galaxy n'importe aucune donnée de Gaia dans cet espace : les distances viennent d'articles cités, et certains de ces articles s'appuient eux-mêmes sur Gaia (la méthode et la référence de chaque distance sont dites) |
 | Exoplanètes | Systèmes de l'archive NASA Exoplanet Archive (instantané daté), zone habitable, rapports de périodes, transits et phases | Rien n'est dessiné d'après une image : ce sont des entrées de catalogue ; un rayon calculé n'est jamais dit mesuré |
 | Visites scénarisées | Des visites de données (corps, missions, lunes, géantes de glace) qui pilotent caméra et temps, dans les quatre langues ; la liste est dans `src/registry/tours/order.json` | Les visites de mission sans modèle 3D ne proposent ni approche ni inspection |
-| Laboratoire et activités | Des expériences interactives (gravité, échelles, orbites, lumière et éclipses, énergie stellaire et habitabilité, profils atmosphériques de Jupiter et de Titan) et des activités pour la classe liées à une visite | Les textes en français, espagnol et portugais du Brésil n'ont pas tous été relus sur captures |
+| Laboratoire et activités | Des expériences interactives (gravité, échelles, orbites, lumière et éclipses, énergie stellaire et habitabilité, profils atmosphériques de Jupiter et de Titan, ciel d'un lieu, trajets vers une autre planète, passages devant le Soleil) et des activités pour la classe liées à une visite | Les textes en français, espagnol et portugais du Brésil n'ont pas tous été relus sur captures |
 | Immersion (WebXR) | Navigation, menu des destinations, visites et vitesse du temps en session immersive, à la manette ou à la main | Qualifié seulement dans un casque ÉMULÉ ; casque, manettes, mains et confort réels non vérifiés |
 
 Tout se trouve par la recherche (`/`) : corps, lieux, missions, survols, mais aussi les visites, les expériences du laboratoire et la vue du voisinage solaire.
@@ -81,6 +81,10 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
 - **Volcans de Io** : ses 343 sources de chaleur sur son globe, avec la puissance et la température de chacune.
 - **Éclairs d'impact** : la fiche de la Lune montre les cailloux vus frapper sa nuit depuis la Terre, et mène à trois
   cratères neufs, photographiés depuis l'orbite.
+- **Devant le Soleil** : le laboratoire rejoue chaque passage de Mercure et de Vénus de 1600 à 2200 depuis le lieu de son
+  choix, celui de la Terre vue de Mars, et refait la mesure de 1769 qui a donné la distance du Soleil.
+- **Geysers des mondes glacés** : la fiche d'Encelade dresse un trait de lumière sur chacun des 100 geysers placés grâce à
+  Cassini, plus vif quand la lune est loin de Saturne ; Triton montre ses deux panaches, Europe ses points d'interrogation.
 - **Cratères neufs de Mars** : la fiche de Mars place les trous nés entre deux photos prises depuis l'orbite, avec leurs
   dates et leur largeur ; cinq se voient de près, dont celui du 24 décembre 2021.
 - **La Terre d'autrefois** : la fiche de la Terre remonte 540 millions d'années, la Pangée comprise, suit une ville

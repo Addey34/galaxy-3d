@@ -37,6 +37,7 @@ import {
   catalogueRingEdgeReader,
 } from './activitySky';
 import { catalogueSpotReader } from './activitySpots';
+import { SOURCES_1769, TRANSITS_READ } from '@/config/sunTransits';
 import { catalogueFireballReader, FIREBALL_FILE } from './activityFireballs';
 import { METEORITE_FILE } from './activityMeteorites';
 import returnedSamples from '@/config/returnedSampleIndex.json';
@@ -317,6 +318,19 @@ const TEXT = {
     'pt-BR':
       'As quedas são contadas no catálogo publicado; as áreas, as densidades e a estimativa são calculadas a partir delas.',
   },
+  transitLine: {
+    en: 'Durations of 1769: {who}.',
+    fr: 'Durées de 1769 : {who}.',
+    es: 'Duraciones de 1769: {who}.',
+    'pt-BR': 'Durações de 1769: {who}.',
+  },
+  transitNote: {
+    en: 'The measurements of 1769 are those of the observers, as published; the distances are calculated by Galaxy from the true positions of Venus (NASA/JPL Horizons). Sources:',
+    fr: 'Les mesures de 1769 sont celles des observateurs, telles que publiées ; les distances sont calculées par Galaxy d’après la vraie position de Vénus (NASA/JPL Horizons). Sources :',
+    es: 'Las medidas de 1769 son las de los observadores, tal como se publicaron; las distancias las calcula Galaxy a partir de la posición verdadera de Venus (NASA/JPL Horizons). Fuentes:',
+    'pt-BR':
+      'As medidas de 1769 são as dos observadores, como publicadas; as distâncias são calculadas pelo Galaxy a partir da posição verdadeira de Vênus (NASA/JPL Horizons). Fontes:',
+  },
   fireballNote: {
     en: 'The measurements and results of the answer key are read from the published record of the fireballs or calculated from it. Source:',
     fr: 'Les mesures et les résultats du corrigé sont lus dans le relevé publié des boules de feu ou calculés d’après lui. Source :',
@@ -549,6 +563,16 @@ function factLines(
       }
       if (detail.retrieved > latest) latest = detail.retrieved;
     }
+    if (value.kind === 'transit1769' && !seen.has('1769')) {
+      seen.add('1769');
+      for (const { by, title, url } of Object.values(SOURCES_1769))
+        lines.push(
+          `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(
+            fill(TEXT.transitLine[locale], { who: `${by}, ${title}` })
+          )}</a>`
+        );
+      if (TRANSITS_READ > latest) latest = TRANSITS_READ;
+    }
     if (value.kind === 'fireball' && !seen.has(FIREBALL_FILE.source.url)) {
       const { publisher, url } = FIREBALL_FILE.source;
       seen.add(url);
@@ -706,6 +730,7 @@ function factLines(
                     ]
                   : value.kind === 'fireball' ||
                       value.kind === 'route' ||
+                      value.kind === 'transit1769' ||
                       value.kind === 'meteorites' ||
                       value.kind === 'sample'
                     ? []
@@ -873,20 +898,24 @@ function activityPage(
                   )
                 ? TEXT.fireballNote[locale]
                 : Object.values(activity.values).some(
-                      (v) => v.kind === 'meteorites'
+                      (v) => v.kind === 'transit1769'
                     )
-                  ? TEXT.meteoriteNote[locale]
+                  ? TEXT.transitNote[locale]
                   : Object.values(activity.values).some(
-                        (v) => v.kind === 'sample'
+                        (v) => v.kind === 'meteorites'
                       )
-                    ? TEXT.sampleNote[locale]
+                    ? TEXT.meteoriteNote[locale]
                     : Object.values(activity.values).some(
-                          (v) => v.kind === 'route'
+                          (v) => v.kind === 'sample'
                         )
-                      ? TEXT.routeNote[locale]
-                      : facts.computed
-                        ? TEXT.skyNote[locale]
-                        : TEXT.factsNote[locale]
+                      ? TEXT.sampleNote[locale]
+                      : Object.values(activity.values).some(
+                            (v) => v.kind === 'route'
+                          )
+                        ? TEXT.routeNote[locale]
+                        : facts.computed
+                          ? TEXT.skyNote[locale]
+                          : TEXT.factsNote[locale]
     )}</p>` + list(facts.lines);
 
   const pupil =

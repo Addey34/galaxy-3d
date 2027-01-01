@@ -41,17 +41,17 @@
       }
     },
     {
-      "kind": "diveTo",
-      "place": "Alexandria Sulcus",
-      "frameKm": 500
+      "kind": "showIceJets",
+      "world": "enceladus",
+      "place": "profile"
     },
     {
       "kind": "caption",
       "text": {
-        "en": "Jets of icy particles rise from these fractures. Observation: Cassini imaged the plumes in January 2005, and a survey of its images published in 2014 (Astronomical Journal, via NASA) located 101 geysers, 100 of them on the stripes. NASA says these results, with other Cassini instruments, strongly suggest the geysers originate in the sea beneath the south polar ice. Galaxy does not draw the plumes: only the surface and the names are shown.",
-        "fr": "Des jets de particules de glace jaillissent de ces fractures. Observation : Cassini a photographié les panaches en janvier 2005, et un relevé de ses images publié en 2014 (Astronomical Journal, via la NASA) a localisé 101 geysers, dont 100 sur les rayures. La NASA indique que ces résultats, avec d’autres instruments de Cassini, suggèrent fortement que les geysers proviennent de la mer sous la glace du pôle sud. Galaxy ne dessine pas les panaches : seuls la surface et les noms sont montrés.",
-        "es": "Chorros de partículas de hielo salen de estas fracturas. Observación: Cassini fotografió las plumas en enero de 2005, y un estudio de sus imágenes publicado en 2014 (Astronomical Journal, vía la NASA) localizó 101 géiseres, 100 de ellos en las rayas. La NASA indica que estos resultados, junto con otros instrumentos de Cassini, sugieren con fuerza que los géiseres proceden del mar bajo el hielo del polo sur. Galaxy no dibuja las plumas: solo se muestran la superficie y los nombres.",
-        "pt-BR": "Jatos de partículas de gelo saem dessas fraturas. Observação: a Cassini fotografou as plumas em janeiro de 2005, e um levantamento de suas imagens publicado em 2014 (Astronomical Journal, via NASA) localizou 101 gêiseres, 100 deles nas listras. A NASA diz que esses resultados, com outros instrumentos da Cassini, sugerem fortemente que os gêiseres vêm do mar sob o gelo do polo sul. O Galaxy não desenha as plumas: apenas a superfície e os nomes são mostrados."
+        "en": "Jets of icy particles rise from these fractures. Observation: Cassini imaged the plumes in January 2005, and a survey of its images published in 2014 (Astronomical Journal, via NASA) located 101 geysers, 100 of them on the stripes. NASA says these results, with other Cassini instruments, strongly suggest the geysers originate in the sea beneath the south polar ice. Galaxy draws one ray of light for each of the 100 geysers whose place is known; the height of the rays is a choice.",
+        "fr": "Des jets de particules de glace jaillissent de ces fractures. Observation : Cassini a photographié les panaches en janvier 2005, et un relevé de ses images publié en 2014 (Astronomical Journal, via la NASA) a localisé 101 geysers, dont 100 sur les rayures. La NASA indique que ces résultats, avec d’autres instruments de Cassini, suggèrent fortement que les geysers proviennent de la mer sous la glace du pôle sud. Galaxy dessine un trait de lumière pour chacun des 100 geysers dont on connaît la place ; la hauteur des traits est un choix.",
+        "es": "Chorros de partículas de hielo salen de estas fracturas. Observación: Cassini fotografió las plumas en enero de 2005, y un estudio de sus imágenes publicado en 2014 (Astronomical Journal, vía la NASA) localizó 101 géiseres, 100 de ellos en las rayas. La NASA indica que estos resultados, junto con otros instrumentos de Cassini, sugieren con fuerza que los géiseres proceden del mar bajo el hielo del polo sur. Galaxy dibuja un rayo de luz por cada uno de los 100 géiseres cuyo lugar se conoce; la altura de los rayos es una elección.",
+        "pt-BR": "Jatos de partículas de gelo saem dessas fraturas. Observação: a Cassini fotografou as plumas em janeiro de 2005, e um levantamento de suas imagens publicado em 2014 (Astronomical Journal, via NASA) localizou 101 gêiseres, 100 deles nas listras. A NASA diz que esses resultados, com outros instrumentos da Cassini, sugerem fortemente que os gêiseres vêm do mar sob o gelo do polo sul. O Galaxy desenha um raio de luz para cada um dos 100 gêiseres cujo lugar é conhecido; a altura dos raios é uma escolha."
       }
     },
     {

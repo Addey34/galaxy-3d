@@ -55,6 +55,8 @@ import type { FlareLayer } from './sunFlareLayer';
 import type { AncientEarthLayer } from './ancientEarthLayer';
 import type { MoonFlashLayer } from './moonFlashLayer';
 import type { NewCraterLayer } from './newCraterLayer';
+import type { IceJetLayer } from './iceJetLayer';
+import type { TransitStage } from './transitStage';
 import type { VolcanoLayer } from './volcanoLayer';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
@@ -302,11 +304,15 @@ export function setupTourPlayer(
     body: (name: string) => expedition.scene.getBody(name),
     onFrame: expedition.onFrame,
     now: () => om.simulationDate,
+    positionAU: (name: string, date: Date) => om.heliocentricAU(name, date),
+    recentre: () => camera.setLensShift(0, 0),
   };
   let quakes: QuakeLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
   let moonFlashes: MoonFlashLayer | undefined;
   let newCraters: NewCraterLayer | undefined;
+  let iceJets: IceJetLayer | undefined;
+  let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
@@ -480,6 +486,8 @@ export function setupTourPlayer(
       case 'showVolcanoes':
       case 'showMoonFlashes':
       case 'showNewCraters':
+      case 'showIceJets':
+      case 'showTransit':
       case 'showAncientEarth':
       case 'showPlates':
       case 'showFlares':
@@ -598,6 +606,8 @@ export function setupTourPlayer(
     volcanoes?.hide();
     moonFlashes?.hide();
     newCraters?.hide();
+    iceJets?.hide();
+    transitStage?.hide();
     ancientEarth?.hide();
     ancientEarth?.hidePlates();
     flares?.hide();
@@ -721,6 +731,7 @@ export function setupTourPlayer(
 
     const host: TourRuntimeHost = {
       flyTo: (body) => {
+        transitStage?.hide();
         // Le signalement d'une observation manquante vaut pour la légende qui la suivait, pas pour la suite.
         editionFailure = null;
         craftNotShown = null;
@@ -847,6 +858,34 @@ export function setupTourPlayer(
         const mark = chunk.pickMark(file, id);
         moonFlashes!.show(file, mark);
         return !!mark && placeDive.dive(chunk.flashPlace(mark));
+      },
+      showTransit: async (view) => {
+        // Un cadre plat n'a pas de place dans un casque.
+        if (xrTourBridge.isPresenting()) {
+          limit('view');
+          return;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./transitStage').catch(() => null);
+        if (!chunk || run.cancelled) return;
+        transitStage ??= chunk.createTransitStage();
+        transitStage.show(view);
+      },
+      showIceJets: async (world, id) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./iceJetLayer').catch(() => null);
+        iceJets ??= chunk?.iceJetLayer(globeEnvironment);
+        const file = await iceJets?.load().catch(() => null);
+        if (!chunk || !file || run.cancelled) return false;
+        iceJets!.show(file, world, chunk.jetPlaceNamed(file, world, id));
+        const view = id && iceJets!.view(file, world, id, true);
+        return !!view && placeDive.dive(view);
       },
       showNewCraters: async (id) => {
         if (xrTourBridge.isPresenting()) {

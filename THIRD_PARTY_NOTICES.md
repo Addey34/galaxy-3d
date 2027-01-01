@@ -819,6 +819,19 @@ by `scripts/generate-moon-flashes.mjs`: only the validated flashes of NELIOTA ar
 and crater sizes; the nearest named crater is added. The three new craters, their photographs and the height of their
 ground are products of the Lunar Reconnaissance Orbiter Camera (NASA/GSFC/Arizona State University), public domain.
 
+**Transits across the Sun** (`src/config/sunTransits.json`). Positions of Venus, Mercury, the Earth and the Sun asked of
+NASA/JPL Horizons (<https://ssd.jpl.nasa.gov/horizons/>) on 2027-01-01 by `scripts/generate-sun-transits.mjs`, which keeps
+only their difference with the Astronomy Engine library. The dates and contact times are checked against the transit
+catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
+(2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
+
+**Geysers of icy worlds** (`public/assets/ice-jets/jets.json`). The places of the geysers of Enceladus are read by
+`scripts/generate-ice-jets.mjs` on the NASA map PIA17188, "Surveyor's Map of Enceladus' Geyser Basin"
+(NASA/JPL-Caltech/Space Science Institute), <https://science.nasa.gov/resource/surveyors-map-of-enceladus-geyser-basin/>,
+on 2027-01-01, then fitted to the mosaic Galaxy shows; the map itself is not shipped. Facts quoted from open papers:
+H. Sharma et al. (2023), <https://arxiv.org/abs/2305.13489>, CC BY 4.0; J. D. Hofgartner et al. (2022),
+<https://arxiv.org/abs/2112.04627>, CC BY 4.0; M. A. McGrath and W. B. Sparks (2017), <https://arxiv.org/abs/1711.03628>.
+
 **New craters on Mars** (`public/assets/mars-new-craters/craters.json`). Adapted from "New Craters on Mars: An Updated
 Catalog" by I. J. Daubar et al. (2022), <https://doi.org/10.5281/zenodo.6604912>, CC BY 4.0
 (<https://creativecommons.org/licenses/by/4.0/>), read on 2027-01-01. Changes made by

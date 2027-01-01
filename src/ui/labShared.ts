@@ -15,6 +15,7 @@ import { bodyDisplayName } from '@/i18n/bodyText';
 import { localizedOrKey } from '@/i18n/localizedOrKey';
 import type { CelestialBodyConfig } from '@/types';
 import type { SkyPlace } from './labSkyView';
+import type { TransitPlanet } from '@/config/sunTransits';
 
 export const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -27,7 +28,9 @@ export interface LabContext {
   >;
   config(name: string): CelestialBodyConfig | undefined;
   /** Le lieu demandé par une fiche (« Le ciel d'ici ») ; lu au montage de l'expérience du ciel. */
-  readonly place?: SkyPlace;
+  readonly place?: SkyPlace | undefined;
+  /** La planète dont la fiche demande les passages devant le Soleil ; lue au montage de l'expérience. */
+  readonly transits?: TransitPlanet | undefined;
   /** Le parent d'un satellite du catalogue, ou `null`. */
   parentOf(name: string): string | null;
   /** La sélection partagée de l'application (`planetNav.selectBody`) : ferme le laboratoire. */

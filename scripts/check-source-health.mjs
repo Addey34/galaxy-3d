@@ -207,6 +207,26 @@ export const FLASH_PAGES = [
   { url: 'https://lroc.im-ldi.com/images/1501', word: 'McGetchin' },
 ];
 
+/** Ce que `icejets:generate` lit (lot 66) : les pages qui portent les nombres cités, et la carte des geysers. */
+export const ICE_JET_PAGES = [
+  {
+    url: 'https://science.nasa.gov/resource/surveyors-map-of-enceladus-geyser-basin/',
+    word: 'all 100 geysers have been plotted',
+  },
+  {
+    url: 'https://science.nasa.gov/photojournal/tritons-dark-plume/',
+    word: 'rises vertically nearly eight kilometers',
+  },
+  {
+    url: 'https://science.nasa.gov/photojournal/hubble-sees-recurring-plume-erupting-from-europa/',
+    word: 'rises about 62 miles (100 kilometers)',
+  },
+  {
+    url: 'https://www.eurekalert.org/news-releases/1128508',
+    word: 'less than 90% confidence',
+  },
+];
+
 /** Ce que `marscraters:generate` lit (lot 64) : la fiche du catalogue, les deux pages de la NASA, et le résumé de l'article sur le rythme. */
 export const NEW_CRATER_PAGES = [
   {
@@ -224,6 +244,18 @@ export const NEW_CRATER_PAGES = [
   {
     url: 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41550-024-02301-z&format=json&resultType=core',
     word: '280-360 craters',
+  },
+];
+
+/** Les passages devant le Soleil (lot 65) : les deux catalogues de la NASA que le calcul retrouve. */
+export const TRANSIT_PAGES = [
+  {
+    url: 'https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html',
+    word: '1769 Jun 03',
+  },
+  {
+    url: 'https://eclipse.gsfc.nasa.gov/transit/catalog/MercuryCatalog.html',
+    word: '2032 Nov 13',
   },
 ];
 
@@ -324,10 +356,20 @@ const MARKERS = [
     marker: () => word,
     what: 'page des éclairs de la Lune',
   })),
+  ...ICE_JET_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'jets des mondes glacés',
+  })),
   ...NEW_CRATER_PAGES.map(({ url, word }) => ({
     prefix: url,
     marker: () => word,
     what: 'cratères neufs de Mars',
+  })),
+  ...TRANSIT_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'passages devant le Soleil',
   })),
   ...CRATER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -860,7 +902,9 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...ICE_JET_PAGES,
     ...NEW_CRATER_PAGES,
+    ...TRANSIT_PAGES,
     ...FRONTIER_PAGES,
   ])
     urls.add(url);

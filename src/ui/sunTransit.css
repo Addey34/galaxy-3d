@@ -1,0 +1,7 @@
+/* Le disque du Soleil et sa planète (lot 65), au laboratoire comme en visite : la taille vient de la page, jamais de l'image. */
+.transit-canvas {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  background: #05070d;
+}

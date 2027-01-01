@@ -2289,6 +2289,105 @@ export const cardEn = {
     'Leaving the ground and landing are not counted: only the journey between two orbits.',
   'lab.trip.a.sizes':
     'The planets’ positions are the real ones, day by day; the arrival dates of the real probes are those of their files in Galaxy.',
+  // ── devant le Soleil (lot 65) ──
+  'lab.exp.transit': 'In front of the Sun',
+  'lab.exp.transit.blurb':
+    'A planet sometimes crosses the face of the Sun. Replay any crossing from 1600 to 2200, from the place you choose.',
+  'lab.card.transits': 'In front of the Sun',
+  'transit.safety':
+    'Never look at the real Sun without a filter made for it, not even for a second: it burns the eye without hurting. Here there is no danger.',
+  'transit.which': 'Which crossing',
+  'transit.group.earth': 'The Earth seen from Mars',
+  'transit.theEarth': 'The Earth',
+  'transit.from': 'Seen from',
+  'transit.centre': 'The centre of the Earth',
+  'transit.compare': 'Compare with',
+  'transit.compare.none': 'No other place',
+  'transit.places.history': 'Places with a story',
+  'transit.places.cities': 'Cities',
+  'transit.place.tahiti': 'Tahiti, Point Venus',
+  'transit.place.vardo': 'Vardø, north of Norway',
+  'transit.place.hoole': 'Much Hoole, England',
+  'transit.place.paris': 'Paris',
+  'transit.north': 'North',
+  'transit.skyTop': 'up in the sky',
+  'transit.nowAt': '{place}, {day}, {time} local time.',
+  'transit.nowCentre':
+    '{day}, {time}, as if seen from the centre of the Earth.',
+  'transit.nowMars': '{day}, {time}, seen from Mars.',
+  'transit.sunUp': 'The Sun stands {deg}° above the horizon.',
+  'transit.sunLow': 'The Sun is on the horizon.',
+  'transit.sunDown': 'The Sun is below the horizon: nothing can be seen.',
+  'transit.where.on': '{planet} is in front of the Sun.',
+  'transit.where.edge': '{planet} is crossing the edge.',
+  'transit.where.off': '{planet} is beside the Sun.',
+  'transit.play': 'Play the crossing',
+  'transit.time': 'Time: {time}',
+  'transit.steps': 'Step by step',
+  'transit.step.first': 'the planet touches the edge',
+  'transit.step.second': 'it is wholly on the Sun',
+  'transit.step.middle': 'the middle',
+  'transit.step.third': 'it touches the other edge',
+  'transit.step.fourth': 'it has left the Sun',
+  'transit.step.night': 'Sun below the horizon',
+  'transit.span': '{m} min {s} s',
+  'transit.spanH': '{h} h {m} min {s} s',
+  'transit.spanOne': 'From one edge to the other: {span}.',
+  'transit.spanBoth':
+    'From one edge to the other: {span} from {place}, {span2} from {other}. The two places do not see the planet at the same spot on the Sun.',
+  'transit.missed':
+    'From here, the planet passes just beside the Sun without touching it.',
+  'transit.story.1631m':
+    'The first crossing anyone ever saw. Kepler had predicted it, but he had died the year before. In Paris, Pierre Gassendi was watching.',
+  'transit.story.1631v':
+    'One month after Mercury, Gassendi looked for Venus and saw nothing: in Paris the Sun was not up. Choose Paris to check.',
+  'transit.story.1639':
+    'A young Englishman, Jeremiah Horrocks, had worked out this crossing a month before. He and his friend William Crabtree seem to be the only two people who saw it. Look from Much Hoole: the Sun sets in the middle of it.',
+  'transit.story.1761':
+    'Scholars travelled across the world to time it. Edmond Halley had explained why: two distant places do not see Venus cross the Sun in the same time, and the difference gives the distance to the Sun.',
+  'transit.story.1769':
+    'James Cook sailed to Tahiti for these six hours. “Not a cloud was to be seen the whole day”, he wrote. At the same time Maximilian Hell was watching from the far north of Norway, under the midnight Sun.',
+  'transit.story.2012':
+    'The last time Venus crossed the Sun. The next one is in December 2117: almost nobody alive in 2012 will see it.',
+  'transit.story.earth':
+    'From Mars, it is the Earth that crosses the Sun, and sometimes the Moon beside it, four times narrower. Nobody has seen it yet.',
+  'transit.story.past':
+    '{planet} crossed the Sun on {day}. Choose a place to know whether the Sun was up there.',
+  'transit.story.ahead':
+    '{planet} will cross the Sun on {day}. Choose a place to know whether it will be seen there.',
+  'transit.method.title': 'Measure the distance to the Sun, as in 1769',
+  'transit.method.intro':
+    'Venus took longer to cross the Sun seen from Norway than seen from Tahiti. The closer the Sun, the bigger this difference. Move the slider until the calculation gives what the observers measured.',
+  'transit.method.slider': 'If the Sun were {n} million km away',
+  'transit.method.col.what': 'Norway’s extra time',
+  'transit.method.col.measured': 'Measured in 1769',
+  'transit.method.col.computed': 'At this distance',
+  'transit.method.whole': 'From edge to edge',
+  'transit.method.inside': 'Venus wholly on the Sun',
+  'transit.method.tooNear':
+    'The calculated differences are too big: the Sun must be farther.',
+  'transit.method.tooFar':
+    'The calculated differences are too small: the Sun must be closer.',
+  'transit.method.between':
+    'One difference is too big, the other too small: the answer is around here.',
+  'transit.method.hit':
+    '{n} million km: this is what the measurement “{what}” gives.',
+  'transit.method.note':
+    'The two measurements disagree: about {a} and {b} million km. The true distance, {real} million km, lies between them. The edge of Venus seems to stick to the edge of the Sun, and nobody knew exactly when to stop the clock. By combining several places, the astronomers of the time found from 150 to 156 million km.',
+  'transit.a.times':
+    'The times are calculated, with the positions of the planets given by NASA’s JPL. They match NASA’s own lists to within two minutes up to 2060.',
+  'transit.a.future':
+    'After 2060 the time may be off by several minutes: nobody can predict exactly how the Earth’s rotation will slow down.',
+  'transit.a.size':
+    'The planet is drawn at its true size. Mercury is only a dot: a circle helps you find it.',
+  'transit.a.spots':
+    'The sunspots are those counted that day, from 1874 on. Before that, and for the future, the disk is left bare.',
+  'transit.a.air':
+    'The picture does not show clouds, nor the air that flattens the Sun near the horizon.',
+  'transit.sources':
+    'Sources: positions from JPL Horizons; lists of crossings from',
+  'transit.sources1769': 'Times of 1769:',
+  // ── fin devant le Soleil ──
   'lab.exp.sky': 'The sky from a place',
   'lab.exp.sky.blurb':
     'Stand on the ground of a world and look up: what is in the sky, where, and when the Sun rises.',
@@ -2614,6 +2713,55 @@ export const cardEn = {
   'journal.sources':
     'Events come from Galaxy’s derived records (flybys, orbit insertions, contacts, perihelia, perijoves); observations come from its product records and atmosphere profiles.',
   'journal.back': 'Back to the journal',
+  // ── les jets des mondes glacés (lot 66) ──
+  'icejets.label.enceladus': 'Geysers',
+  'icejets.label.triton': 'Geysers seen in 1989',
+  'icejets.label.europa': 'Geysers? Nobody knows',
+  'icejets.lead.enceladus':
+    '{count} geysers of ice and vapour, located one by one on photos from the Cassini probe. Almost all rise from four long cracks, the tiger stripes. They probably come from the sea hidden under the ice.',
+  'icejets.lead.triton':
+    'In 1989 the Voyager 2 probe saw two dark plumes on Triton. One rose straight up to about {height}, then the wind carried it away. The probe also saw about 120 dark streaks on the ground, perhaps left by other plumes.',
+  'icejets.lead.europa':
+    'Does Europa have geysers? Nobody knows. The Hubble telescope thought it saw some several times, at the limit of what it can measure. Here are two of the places.',
+  'icejets.legend.enceladus':
+    'One ray of light per geyser; its source is somewhere in the circle. A dashed circle: a geyser seen only for a short time. The rays are drawn {height} tall and straight up: that is a choice. The real spray rises much higher, and many jets lean.',
+  'icejets.legend.triton':
+    'A dark line rises to the real height, and the trail drifts west. It is small: come closer to see it.',
+  'icejets.legend.europa':
+    'A question mark shows each suspected place. Galaxy draws no jet there.',
+  'icejets.orbit':
+    'On the date shown, Enceladus is {now} from Saturn. It swings between {near} and {far}.',
+  'icejets.orbit.now':
+    'It is at its farthest: the cracks throw out about four times more ice than elsewhere on its orbit.',
+  'icejets.orbit.wait':
+    'It will be at its farthest in {hours} h: the cracks then throw out about four times more ice than elsewhere on its orbit.',
+  'icejets.peak': 'Go to the strongest moment',
+  'icejets.pick': 'Choose a place',
+  'icejets.none': 'None',
+  'icejets.place.damascus': 'Damascus stripe',
+  'icejets.place.baghdad': 'Baghdad stripe',
+  'icejets.place.cairo': 'Cairo stripe',
+  'icejets.place.alexandria': 'Alexandria stripe',
+  'icejets.place.mahilani': 'Mahilani',
+  'icejets.place.hili': 'Hili',
+  'icejets.place.hubble-2012': 'Suspected in 2012',
+  'icejets.place.hubble-2014': 'Suspected in 2014 and 2016',
+  'icejets.story.stripe': '{count} of the {all} geysers are on this stripe.',
+  'icejets.story.mahilani':
+    'A plume confirmed by Voyager 2. Its trail stretched more than {trail} west.',
+  'icejets.story.hili':
+    'The other plume confirmed by Voyager 2. It too had a trail drifting west.',
+  'icejets.story.hubble-2012':
+    'In 2012 Hubble saw a faint glow above the south of Europa, between 55 and 75° south. Its discoverers were 99.9% sure it was water vapour. In 2026 they redid their calculation with fourteen years of observations: less than 90%. For them, that is no longer proof.',
+  'icejets.story.hubble-2014':
+    'In March 2014, then in February 2016, Hubble saw a dark patch at the same place, on the edge of Europa as it passed in front of Jupiter. If it was a jet, it was about {low}, then {high} high. At night, the ground there is also a little warmer than elsewhere.',
+  'icejets.margin.enceladus':
+    'Galaxy read these places on NASA’s map, then fitted that map to its own image of Enceladus, to within about {width}.',
+  'icejets.margin.triton':
+    'No probe has been back since: nobody knows whether these plumes still rise.',
+  'icejets.margin.europa':
+    'In 1997 the Galileo probe may have flown through a jet: its instruments felt a brief jolt in the magnetic field. The Webb telescope, for its part, saw nothing. The Europa Clipper probe will look up close from 2030.',
+  // ── fin des jets ──
   'newcraters.label': 'New craters',
   'newcraters.lead':
     '{count} holes found by comparing photos taken from orbit: in the first one the ground is untouched, in the next one a stone has fallen. From the tremors felt by the InSight probe, {least} to {most} holes more than {width} wide are dug each year across the whole planet.',

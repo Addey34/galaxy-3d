@@ -1,0 +1,131 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "planets-across-the-sun",
+  "title": {
+    "en": "A planet in front of the Sun",
+    "fr": "Une planète devant le Soleil",
+    "es": "Un planeta delante del Sol",
+    "pt-BR": "Um planeta na frente do Sol"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "sun"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Sometimes a planet passes exactly between us and the Sun. A small black disk then crosses it in a few hours. Here you can watch safely. Never look at the real Sun without a filter made for it.",
+        "fr": "Parfois, une planète passe exactement entre nous et le Soleil. Un petit rond noir le traverse alors en quelques heures. Ici, on peut regarder sans danger. Ne regardez jamais le vrai Soleil sans un filtre fait pour cela.",
+        "es": "A veces un planeta pasa justo entre nosotros y el Sol. Un pequeño disco negro lo cruza entonces en unas horas. Aquí se puede mirar sin peligro. Nunca mire el Sol de verdad sin un filtro hecho para ello.",
+        "pt-BR": "Às vezes um planeta passa exatamente entre nós e o Sol. Um pequeno disco preto o cruza então em poucas horas. Aqui dá para olhar sem perigo. Nunca olhe para o Sol de verdade sem um filtro próprio."
+      }
+    },
+    {
+      "kind": "showTransit",
+      "transit": "mercury-1631-11-07",
+      "place": "paris"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Paris, November 1631. Pierre Gassendi sees Mercury in front of the Sun: nobody had ever seen such a thing. The black dot in the circle is its true size. Kepler had predicted this day, but he had died the year before.",
+        "fr": "Paris, novembre 1631. Pierre Gassendi voit Mercure devant le Soleil : personne n’avait jamais vu cela. Le point noir dans le cercle est à sa vraie taille. Kepler avait prédit ce jour, mais il était mort l’année d’avant.",
+        "es": "París, noviembre de 1631. Pierre Gassendi ve a Mercurio delante del Sol: nadie había visto nunca algo así. El punto negro dentro del círculo tiene su tamaño real. Kepler había predicho este día, pero había muerto el año anterior.",
+        "pt-BR": "Paris, novembro de 1631. Pierre Gassendi vê Mercúrio na frente do Sol: ninguém jamais tinha visto isso. O ponto preto dentro do círculo está no tamanho real. Kepler tinha previsto esse dia, mas morrera no ano anterior."
+      }
+    },
+    {
+      "kind": "showTransit",
+      "transit": "venus-1639-12-04",
+      "place": "hoole"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "England, December 1639. Venus is much bigger, and its crossings are much rarer. Jeremiah Horrocks had worked this one out a month before. He and his friend William Crabtree seem to be the only ones who saw it, just before sunset.",
+        "fr": "Angleterre, décembre 1639. Vénus est bien plus grosse, et ses passages sont bien plus rares. Jeremiah Horrocks avait calculé celui-ci un mois plus tôt. Son ami William Crabtree et lui semblent être les seuls à l’avoir vu, juste avant le coucher du Soleil.",
+        "es": "Inglaterra, diciembre de 1639. Venus es mucho más grande, y sus pasos son mucho más raros. Jeremiah Horrocks había calculado este un mes antes. Él y su amigo William Crabtree parecen ser los únicos que lo vieron, justo antes de la puesta del Sol.",
+        "pt-BR": "Inglaterra, dezembro de 1639. Vênus é bem maior, e suas passagens são bem mais raras. Jeremiah Horrocks tinha calculado esta um mês antes. Ele e seu amigo William Crabtree parecem ser os únicos que a viram, pouco antes do pôr do sol."
+      }
+    },
+    {
+      "kind": "showTransit",
+      "transit": "venus-1769-06-03",
+      "place": "tahiti"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Tahiti, 3 June 1769. James Cook sailed across the world for these six hours. “Not a cloud was to be seen the whole day”, he wrote. Why come so far? To measure the distance to the Sun.",
+        "fr": "Tahiti, 3 juin 1769. James Cook a traversé le monde en bateau pour ces six heures. « Pas un nuage de toute la journée », écrit-il. Pourquoi venir si loin ? Pour mesurer la distance du Soleil.",
+        "es": "Tahití, 3 de junio de 1769. James Cook cruzó el mundo en barco para estas seis horas. «Ni una nube en todo el día», escribió. ¿Por qué venir tan lejos? Para medir la distancia al Sol.",
+        "pt-BR": "Taiti, 3 de junho de 1769. James Cook cruzou o mundo de navio para estas seis horas. “Nem uma nuvem o dia todo”, escreveu. Por que vir tão longe? Para medir a distância do Sol."
+      }
+    },
+    {
+      "kind": "showTransit",
+      "transit": "venus-1769-06-03",
+      "place": "tahiti",
+      "compare": "vardo"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The dashed line is what Maximilian Hell sees at the same time in the far north of Norway. Venus passes a little lower there, and takes over twenty minutes longer. The closer the Sun, the bigger that difference. That is how its distance was worked out.",
+        "fr": "La ligne pointillée, c’est ce que Maximilian Hell voit au même moment, tout au nord de la Norvège. Vénus y passe un peu plus bas et met plus de vingt minutes de plus. Plus le Soleil est proche, plus cet écart est grand. C’est ainsi qu’on a trouvé sa distance.",
+        "es": "La línea discontinua es lo que Maximilian Hell ve al mismo tiempo en el extremo norte de Noruega. Allí Venus pasa un poco más abajo y tarda más de veinte minutos más. Cuanto más cerca está el Sol, mayor es esa diferencia. Así se halló su distancia.",
+        "pt-BR": "A linha tracejada é o que Maximilian Hell vê ao mesmo tempo, no extremo norte da Noruega. Lá Vênus passa um pouco mais baixo e leva mais de vinte minutos a mais. Quanto mais perto o Sol, maior essa diferença. Foi assim que se encontrou sua distância."
+      }
+    },
+    {
+      "kind": "showTransit",
+      "transit": "venus-2012-06-06"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "June 2012, the last crossing of Venus. The dark marks are the sunspots counted that day. The next crossing is in December 2117.",
+        "fr": "Juin 2012, le dernier passage de Vénus. Les marques sombres sont les taches du Soleil comptées ce jour-là. Le prochain passage sera en décembre 2117.",
+        "es": "Junio de 2012, el último paso de Venus. Las marcas oscuras son las manchas del Sol contadas ese día. El próximo paso será en diciembre de 2117.",
+        "pt-BR": "Junho de 2012, a última passagem de Vênus. As marcas escuras são as manchas do Sol contadas naquele dia. A próxima passagem será em dezembro de 2117."
+      }
+    },
+    {
+      "kind": "showTransit",
+      "transit": "mercury-2032-11-13",
+      "place": "paris"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "No need to wait that long for Mercury: it crosses the Sun thirteen or fourteen times a century. The next time is 13 November 2032. This is what Paris will see.",
+        "fr": "Pour Mercure, pas besoin d’attendre aussi longtemps : elle traverse le Soleil treize ou quatorze fois par siècle. La prochaine fois, ce sera le 13 novembre 2032. Voici ce que Paris verra.",
+        "es": "Para Mercurio no hace falta esperar tanto: cruza el Sol trece o catorce veces por siglo. La próxima vez será el 13 de noviembre de 2032. Esto es lo que verá París.",
+        "pt-BR": "Para Mercúrio não é preciso esperar tanto: ele cruza o Sol treze ou catorze vezes por século. A próxima vez será em 13 de novembro de 2032. É isto que Paris verá."
+      }
+    },
+    {
+      "kind": "showTransit",
+      "transit": "earth-2084-11-10"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "And from Mars? On 10 November 2084 the Earth will cross the Sun, and the Moon will follow. Nobody has ever seen this. Perhaps someone will be there.",
+        "fr": "Et depuis Mars ? Le 10 novembre 2084, la Terre traversera le Soleil, et la Lune la suivra. Personne n’a jamais vu cela. Il y aura peut-être quelqu’un là-bas.",
+        "es": "¿Y desde Marte? El 10 de noviembre de 2084 la Tierra cruzará el Sol, y la Luna la seguirá. Nadie ha visto esto nunca. Quizá haya alguien allí.",
+        "pt-BR": "E de Marte? Em 10 de novembro de 2084 a Terra cruzará o Sol, e a Lua a seguirá. Ninguém jamais viu isso. Talvez haja alguém lá."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In the science lab, under “In front of the Sun”, replay any crossing from your city, and measure the distance to the Sun yourself.",
+        "fr": "Dans le laboratoire, « Devant le Soleil », rejouez n’importe quel passage depuis votre ville, et mesurez vous-même la distance du Soleil.",
+        "es": "En el laboratorio, en «Delante del Sol», repita cualquier paso desde su ciudad y mida usted mismo la distancia al Sol.",
+        "pt-BR": "No laboratório, em “Na frente do Sol”, reveja qualquer passagem da sua cidade e meça você mesmo a distância do Sol."
+      }
+    }
+  ]
+}

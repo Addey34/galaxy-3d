@@ -1,0 +1,166 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "ice-geysers",
+  "title": {
+    "en": "The geysers of the icy worlds",
+    "fr": "Les geysers des mondes glacés",
+    "es": "Los géiseres de los mundos helados",
+    "pt-BR": "Os gêiseres dos mundos gelados"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-02T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "enceladus"
+    },
+    {
+      "kind": "showIceJets",
+      "world": "enceladus",
+      "place": "profile"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Enceladus, a small moon of Saturn: 504 km wide, and covered in ice. It looks asleep. Yet at its south pole it throws ice and vapour into space, all the time.",
+        "fr": "Encelade, une petite lune de Saturne : 504 km de large, toute couverte de glace. Elle a l’air endormie. Pourtant, à son pôle sud, elle crache sans arrêt de la glace et de la vapeur dans l’espace.",
+        "es": "Encélado, una pequeña luna de Saturno: 504 km de ancho, toda cubierta de hielo. Parece dormida. Sin embargo, en su polo sur lanza sin parar hielo y vapor al espacio.",
+        "pt-BR": "Encélado, uma pequena lua de Saturno: 504 km de largura, toda coberta de gelo. Parece adormecida. No entanto, em seu polo sul ela lança sem parar gelo e vapor no espaço."
+      }
+    },
+    {
+      "kind": "showIceJets",
+      "world": "enceladus",
+      "place": "pole"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The south pole, seen from above. Each point of light is a geyser: the Cassini probe photographed them for more than six years, and scientists placed 100 of them one by one. They draw four lines.",
+        "fr": "Le pôle sud, vu d’au-dessus. Chaque point de lumière est un geyser : la sonde Cassini les a photographiés pendant plus de six ans, et des scientifiques en ont placé 100, un par un. Ils dessinent quatre lignes.",
+        "es": "El polo sur, visto desde arriba. Cada punto de luz es un géiser: la sonda Cassini los fotografió durante más de seis años, y los científicos situaron 100 de ellos, uno por uno. Dibujan cuatro líneas.",
+        "pt-BR": "O polo sul, visto de cima. Cada ponto de luz é um gêiser: a sonda Cassini os fotografou por mais de seis anos, e cientistas localizaram 100 deles, um a um. Eles desenham quatro linhas."
+      }
+    },
+    {
+      "kind": "showIceJets",
+      "world": "enceladus",
+      "place": "damascus"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "These lines are cracks in the ice, the tiger stripes. This one is called Damascus. The spray probably comes from a sea hidden far below: that is why this little moon interests those who look for life.",
+        "fr": "Ces lignes sont des fissures dans la glace, les rayures de tigre. Celle-ci s’appelle Damascus. Ce qui en sort vient sans doute d’une mer cachée loin dessous : voilà pourquoi cette petite lune intéresse ceux qui cherchent la vie.",
+        "es": "Estas líneas son grietas en el hielo, las rayas de tigre. Esta se llama Damascus. Lo que sale de ella viene probablemente de un mar oculto muy por debajo: por eso esta pequeña luna interesa a quienes buscan vida.",
+        "pt-BR": "Essas linhas são fendas no gelo, as listras de tigre. Esta se chama Damascus. O que sai dela provavelmente vem de um mar escondido bem abaixo: por isso esta pequena lua interessa a quem procura vida."
+      }
+    },
+    {
+      "kind": "showIceJets",
+      "world": "enceladus",
+      "place": "profile"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 7200
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Time now runs fast. Watch the jets: they weaken, then grow. When Enceladus is farthest from Saturn, its cracks throw out about four times more ice. Saturn’s pull squeezes and stretches the moon at every turn, in 33 hours.",
+        "fr": "Le temps passe maintenant très vite. Regardez les jets : ils faiblissent, puis grandissent. Quand Encelade est au plus loin de Saturne, ses fissures crachent environ quatre fois plus de glace. La force de Saturne serre et étire la lune à chaque tour, en 33 heures.",
+        "es": "El tiempo pasa ahora muy deprisa. Mire los chorros: se debilitan y luego crecen. Cuando Encélado está más lejos de Saturno, sus grietas lanzan unas cuatro veces más hielo. La fuerza de Saturno aprieta y estira la luna en cada vuelta, en 33 horas.",
+        "pt-BR": "O tempo agora passa bem depressa. Observe os jatos: eles enfraquecem e depois crescem. Quando Encélado está mais longe de Saturno, suas fendas lançam cerca de quatro vezes mais gelo. A força de Saturno aperta e estica a lua a cada volta, em 33 horas."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1989-08-25T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "triton",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "showIceJets",
+      "world": "triton"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "August 1989, Triton, the big moon of Neptune. It is about minus 235 °C here. The Voyager 2 probe flies past, and photographs something nobody expected.",
+        "fr": "Août 1989, Triton, la grande lune de Neptune. Il y fait environ moins 235 °C. La sonde Voyager 2 passe tout près, et photographie ce que personne n’attendait.",
+        "es": "Agosto de 1989, Tritón, la gran luna de Neptuno. Aquí hace unos 235 °C bajo cero. La sonda Voyager 2 pasa muy cerca y fotografía algo que nadie esperaba.",
+        "pt-BR": "Agosto de 1989, Tritão, a grande lua de Netuno. Aqui faz cerca de 235 °C negativos. A sonda Voyager 2 passa bem perto e fotografa algo que ninguém esperava."
+      }
+    },
+    {
+      "kind": "showIceJets",
+      "world": "triton",
+      "place": "mahilani"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Dark smoke rises straight up to about 8 km, then the wind carries it west for more than 100 km. It is perhaps nitrogen gas, escaping from under the ice with dust. No probe has been back since.",
+        "fr": "Une fumée sombre monte tout droit, jusqu’à 8 km environ, puis le vent l’emporte vers l’ouest sur plus de 100 km. C’est peut-être de l’azote qui s’échappe de sous la glace avec des poussières. Aucune sonde n’y est retournée depuis.",
+        "es": "Un humo oscuro sube recto hasta unos 8 km, y luego el viento lo arrastra hacia el oeste durante más de 100 km. Quizá sea nitrógeno que escapa de debajo del hielo con polvo. Ninguna sonda ha vuelto desde entonces.",
+        "pt-BR": "Uma fumaça escura sobe reta até cerca de 8 km, e depois o vento a leva para oeste por mais de 100 km. Talvez seja nitrogênio que escapa de baixo do gelo com poeira. Nenhuma sonda voltou lá desde então."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-02T18:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "europa"
+    },
+    {
+      "kind": "showIceJets",
+      "world": "europa",
+      "place": "hubble-2014"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Europa, a moon of Jupiter, also hides a sea under its ice. Does it have geysers? In 2014, then in 2016, the Hubble telescope thought it saw one here. But in 2026, the team that had announced the very first one said its own proof was too weak.",
+        "fr": "Europe, une lune de Jupiter, cache elle aussi une mer sous sa glace. A-t-elle des geysers ? En 2014, puis en 2016, le télescope Hubble a cru en voir un ici. Mais en 2026, l’équipe qui avait annoncé le tout premier a dit que sa propre preuve était trop faible.",
+        "es": "Europa, una luna de Júpiter, también esconde un mar bajo su hielo. ¿Tiene géiseres? En 2014, y luego en 2016, el telescopio Hubble creyó ver uno aquí. Pero en 2026, el equipo que había anunciado el primero de todos dijo que su propia prueba era demasiado débil.",
+        "pt-BR": "Europa, uma lua de Júpiter, também esconde um mar sob o gelo. Ela tem gêiseres? Em 2014, e depois em 2016, o telescópio Hubble achou que viu um aqui. Mas em 2026, a equipe que tinha anunciado o primeiro de todos disse que sua própria prova era fraca demais."
+      }
+    },
+    {
+      "kind": "showIceJets",
+      "world": "europa",
+      "place": "all"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "So we do not know. Galaxy only puts question marks. The Europa Clipper probe is on its way and will look up close from 2030. To see all the places, open the Geysers section in the card of each of these moons.",
+        "fr": "Alors on ne sait pas. Galaxy ne met que des points d’interrogation. La sonde Europa Clipper est en route, et cherchera de près à partir de 2030. Pour voir tous les endroits, ouvrez la partie sur les geysers dans la fiche de chacune de ces lunes.",
+        "es": "Así que no se sabe. Galaxy solo pone signos de interrogación. La sonda Europa Clipper está en camino y buscará de cerca a partir de 2030. Para ver todos los lugares, abra la parte sobre los géiseres en la ficha de cada una de estas lunas.",
+        "pt-BR": "Então não se sabe. O Galaxy só coloca pontos de interrogação. A sonda Europa Clipper está a caminho e vai procurar de perto a partir de 2030. Para ver todos os lugares, abra a parte sobre os gêiseres na ficha de cada uma dessas luas."
+      }
+    }
+  ]
+}

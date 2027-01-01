@@ -31,6 +31,7 @@ export function tourXRLimits(steps: readonly unknown[]): StaticXRLimit[] {
       (step.kind === 'flyTo' && (step.from || step.side)) ||
       step.kind === 'showFrontiers' ||
       step.kind === 'showFlares' ||
+      step.kind === 'showTransit' ||
       step.kind === 'showStoneOrbit'
     )
       found.add('view');
@@ -41,6 +42,7 @@ export function tourXRLimits(steps: readonly unknown[]): StaticXRLimit[] {
       step.kind === 'showVolcanoes' ||
       step.kind === 'showMoonFlashes' ||
       step.kind === 'showNewCraters' ||
+      step.kind === 'showIceJets' ||
       step.kind === 'showAncientEarth' ||
       step.kind === 'showPlates' ||
       step.kind === 'showFireballs' ||

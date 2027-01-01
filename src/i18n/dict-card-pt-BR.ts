@@ -2280,6 +2280,101 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Decolar do solo e pousar não são contados: só a viagem, uma vez em órbita.',
   'lab.trip.a.sizes':
     'As posições dos planetas são as reais, dia a dia; as datas de chegada das sondas reais são as de suas fichas no Galaxy.',
+  // ── devant le Soleil (lot 65) ──
+  'lab.exp.transit': 'Na frente do Sol',
+  'lab.exp.transit.blurb':
+    'Às vezes um planeta cruza o disco do Sol. Reveja qualquer passagem de 1600 a 2200, do lugar que você escolher.',
+  'lab.card.transits': 'Na frente do Sol',
+  'transit.safety':
+    'Nunca olhe para o Sol de verdade sem um filtro próprio, nem por um segundo: ele queima o olho sem doer. Aqui não há perigo.',
+  'transit.which': 'Qual passagem',
+  'transit.group.earth': 'A Terra vista de Marte',
+  'transit.theEarth': 'A Terra',
+  'transit.from': 'Visto de',
+  'transit.centre': 'O centro da Terra',
+  'transit.compare': 'Comparar com',
+  'transit.compare.none': 'Nenhum outro lugar',
+  'transit.places.history': 'Lugares com história',
+  'transit.places.cities': 'Cidades',
+  'transit.place.tahiti': 'Taiti, ponta Vênus',
+  'transit.place.vardo': 'Vardø, norte da Noruega',
+  'transit.place.hoole': 'Much Hoole, Inglaterra',
+  'transit.place.paris': 'Paris',
+  'transit.north': 'Norte',
+  'transit.skyTop': 'alto do céu',
+  'transit.nowAt': '{place}, {day}, {time} na hora do lugar.',
+  'transit.nowCentre': '{day}, {time}, como visto do centro da Terra.',
+  'transit.nowMars': '{day}, {time}, visto de Marte.',
+  'transit.sunUp': 'O Sol está a {deg}° acima do horizonte.',
+  'transit.sunLow': 'O Sol toca o horizonte.',
+  'transit.sunDown': 'O Sol está abaixo do horizonte: não se vê nada.',
+  'transit.where.on': '{planet} está na frente do Sol.',
+  'transit.where.edge': '{planet} está cruzando a borda.',
+  'transit.where.off': '{planet} está ao lado do Sol.',
+  'transit.play': 'Ver a passagem',
+  'transit.time': 'Hora: {time}',
+  'transit.steps': 'Passo a passo',
+  'transit.step.first': 'o planeta toca a borda',
+  'transit.step.second': 'está inteiro sobre o Sol',
+  'transit.step.middle': 'o meio',
+  'transit.step.third': 'toca a outra borda',
+  'transit.step.fourth': 'deixou o Sol',
+  'transit.step.night': 'Sol abaixo do horizonte',
+  'transit.span': '{m} min {s} s',
+  'transit.spanH': '{h} h {m} min {s} s',
+  'transit.spanOne': 'De uma borda à outra: {span}.',
+  'transit.spanBoth':
+    'De uma borda à outra: {span} de {place}, {span2} de {other}. Os dois lugares não veem o planeta no mesmo ponto do Sol.',
+  'transit.missed': 'Daqui, o planeta passa bem ao lado do Sol sem tocá-lo.',
+  'transit.story.1631m':
+    'A primeira passagem que alguém viu. Kepler a tinha previsto, mas morrera no ano anterior. Em Paris, Pierre Gassendi olhava.',
+  'transit.story.1631v':
+    'Um mês depois de Mercúrio, Gassendi procurou Vênus e não viu nada: em Paris o Sol não tinha nascido. Escolha Paris para conferir.',
+  'transit.story.1639':
+    'Um jovem inglês, Jeremiah Horrocks, tinha calculado esta passagem um mês antes. Ele e seu amigo William Crabtree parecem ser as duas únicas pessoas que a viram. Veja de Much Hoole: o Sol se põe no meio da passagem.',
+  'transit.story.1761':
+    'Estudiosos cruzaram o mundo para cronometrá-la. Edmond Halley tinha explicado por quê: dois lugares distantes não veem Vênus cruzar o Sol no mesmo tempo, e a diferença dá a distância do Sol.',
+  'transit.story.1769':
+    'James Cook navegou até o Taiti para estas seis horas. “Nem uma nuvem o dia todo”, escreveu. Ao mesmo tempo, Maximilian Hell olhava do norte da Noruega, sob o Sol da meia-noite.',
+  'transit.story.2012':
+    'A última vez que Vênus cruzou o Sol. A próxima será em dezembro de 2117: quase ninguém que vivia em 2012 a verá.',
+  'transit.story.earth':
+    'De Marte, é a Terra que cruza o Sol, e às vezes a Lua ao lado dela, quatro vezes mais estreita. Ninguém viu isso ainda.',
+  'transit.story.past':
+    '{planet} cruzou o Sol: {day}. Escolha um lugar para saber se o Sol estava visível lá.',
+  'transit.story.ahead':
+    '{planet} cruzará o Sol: {day}. Escolha um lugar para saber se será vista de lá.',
+  'transit.method.title': 'Medir a distância do Sol, como em 1769',
+  'transit.method.intro':
+    'Vênus levou mais tempo para cruzar o Sol vista da Noruega do que do Taiti. Quanto mais perto o Sol, maior essa diferença. Mova o cursor até o cálculo dar o que os observadores mediram.',
+  'transit.method.slider': 'Se o Sol estivesse a {n} milhões de km',
+  'transit.method.col.what': 'Tempo a mais na Noruega',
+  'transit.method.col.measured': 'Medido em 1769',
+  'transit.method.col.computed': 'A esta distância',
+  'transit.method.whole': 'De borda a borda',
+  'transit.method.inside': 'Vênus inteira sobre o Sol',
+  'transit.method.tooNear':
+    'As diferenças calculadas são grandes demais: o Sol deve estar mais longe.',
+  'transit.method.tooFar':
+    'As diferenças calculadas são pequenas demais: o Sol deve estar mais perto.',
+  'transit.method.between':
+    'Uma diferença é grande demais, a outra pequena demais: a resposta está por aqui.',
+  'transit.method.hit': '{n} milhões de km: é o que dá a medida “{what}”.',
+  'transit.method.note':
+    'As duas medidas não concordam: cerca de {a} e {b} milhões de km. A distância verdadeira, {real} milhões de km, está entre elas. A borda de Vênus parece grudar na borda do Sol, e ninguém sabia em que instante parar o relógio. Reunindo vários lugares, os astrônomos da época acharam de 150 a 156 milhões de km.',
+  'transit.a.times':
+    'As horas são calculadas, com a posição dos planetas dada pelo JPL da NASA. Coincidem com as listas da NASA com menos de dois minutos de diferença até 2060.',
+  'transit.a.future':
+    'Depois de 2060 a hora pode errar por vários minutos: ninguém consegue prever exatamente como a rotação da Terra vai desacelerar.',
+  'transit.a.size':
+    'O planeta está desenhado no seu tamanho real. Mercúrio é só um ponto: um círculo ajuda a encontrá-lo.',
+  'transit.a.spots':
+    'As manchas do Sol são as contadas naquele dia, a partir de 1874. Antes, e para o futuro, o disco fica limpo.',
+  'transit.a.air':
+    'A imagem não mostra as nuvens nem o ar que achata o Sol perto do horizonte.',
+  'transit.sources': 'Fontes: posições do JPL Horizons; listas de passagens da',
+  'transit.sources1769': 'Tempos de 1769:',
+  // ── fin devant le Soleil ──
   'lab.exp.sky': 'O céu de um lugar',
   'lab.exp.sky.blurb':
     'Fique no chão de um mundo e olhe para cima: o que há no céu, onde, e quando o Sol nasce.',
@@ -2606,6 +2701,55 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.sources':
     'Os eventos vêm dos registros derivados do Galaxy (sobrevoos, entradas em órbita, contatos, periélios, perijovos); as observações vêm de suas fichas de produtos e perfis atmosféricos.',
   'journal.back': 'Voltar ao diário',
+  // ── les jets des mondes glacés (lot 66) ──
+  'icejets.label.enceladus': 'Gêiseres',
+  'icejets.label.triton': 'Gêiseres vistos em 1989',
+  'icejets.label.europa': 'Gêiseres? Não se sabe',
+  'icejets.lead.enceladus':
+    '{count} gêiseres de gelo e vapor, localizados um a um nas fotos da sonda Cassini. Quase todos saem de quatro longas fendas, as listras de tigre. Provavelmente vêm do mar escondido sob o gelo.',
+  'icejets.lead.triton':
+    'Em 1989, a sonda Voyager 2 viu duas plumas escuras em Tritão. Uma subia reta até cerca de {height}, e depois o vento a levava. A sonda viu também cerca de 120 rastros escuros no solo, talvez deixados por outras plumas.',
+  'icejets.lead.europa':
+    'Europa tem gêiseres? Não se sabe. O telescópio Hubble achou que os viu várias vezes, no limite do que consegue medir. Aqui estão dois desses lugares.',
+  'icejets.legend.enceladus':
+    'Um raio de luz por gêiser; sua fonte está em algum ponto do círculo. Círculo tracejado: um gêiser visto por pouco tempo. Os raios têm {height} de altura e são retos: é uma escolha de desenho. A nuvem real sobe muito mais, e muitos jatos são inclinados.',
+  'icejets.legend.triton':
+    'Uma linha escura sobe até a altura real, e o rastro segue para oeste. É pequeno: aproxime-se para ver.',
+  'icejets.legend.europa':
+    'Um ponto de interrogação mostra cada lugar suspeito. O Galaxy não desenha nenhum jato ali.',
+  'icejets.orbit':
+    'Na data mostrada, Encélado está a {now} de Saturno. Essa distância vai de {near} a {far}.',
+  'icejets.orbit.now':
+    'Está no ponto mais distante: as fendas lançam cerca de quatro vezes mais gelo do que no resto da órbita.',
+  'icejets.orbit.wait':
+    'Estará no ponto mais distante em {hours} h: as fendas lançam então cerca de quatro vezes mais gelo do que no resto da órbita.',
+  'icejets.peak': 'Ir ao momento mais forte',
+  'icejets.pick': 'Escolher um lugar',
+  'icejets.none': 'Nenhum',
+  'icejets.place.damascus': 'Listra Damascus',
+  'icejets.place.baghdad': 'Listra Baghdad',
+  'icejets.place.cairo': 'Listra Cairo',
+  'icejets.place.alexandria': 'Listra Alexandria',
+  'icejets.place.mahilani': 'Mahilani',
+  'icejets.place.hili': 'Hili',
+  'icejets.place.hubble-2012': 'Suspeito em 2012',
+  'icejets.place.hubble-2014': 'Suspeito em 2014 e 2016',
+  'icejets.story.stripe': '{count} dos {all} gêiseres estão nesta listra.',
+  'icejets.story.mahilani':
+    'Uma pluma confirmada pela Voyager 2. Seu rastro se estendia por mais de {trail} para oeste.',
+  'icejets.story.hili':
+    'A outra pluma confirmada pela Voyager 2. Ela também tinha um rastro para oeste.',
+  'icejets.story.hubble-2012':
+    'Em 2012, o Hubble viu um brilho fraco sobre o sul de Europa, entre 55 e 75° sul. Seus descobridores tinham 99,9% de certeza de que era vapor de água. Em 2026, refizeram o cálculo com catorze anos de observações: menos de 90%. Para eles, já não é uma prova.',
+  'icejets.story.hubble-2014':
+    'Em março de 2014, e depois em fevereiro de 2016, o Hubble viu uma mancha escura no mesmo lugar, na borda de Europa quando ela passava na frente de Júpiter. Se era um jato, tinha cerca de {low}, e depois {high} de altura. À noite, o solo ali também é um pouco mais quente do que em outros lugares.',
+  'icejets.margin.enceladus':
+    'O Galaxy leu esses lugares no mapa da NASA e depois ajustou esse mapa à sua própria imagem de Encélado, com margem de cerca de {width}.',
+  'icejets.margin.triton':
+    'Nenhuma sonda voltou lá desde então: não se sabe se essas plumas ainda jorram.',
+  'icejets.margin.europa':
+    'Em 1997, a sonda Galileo talvez tenha atravessado um jato: seus instrumentos sentiram um breve solavanco do campo magnético. Já o telescópio Webb não viu nada. A sonda Europa Clipper vai procurar de perto a partir de 2030.',
+  // ── fin des jets ──
   'newcraters.label': 'Crateras novas',
   'newcraters.lead':
     '{count} buracos encontrados ao comparar fotos tiradas da órbita: na primeira, o solo está intacto; na seguinte, uma pedra caiu. Pelos tremores que a sonda InSight sentiu, abrem-se a cada ano, em todo o planeta, de {least} a {most} buracos com mais de {width} de largura.',

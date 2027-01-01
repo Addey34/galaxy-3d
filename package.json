@@ -83,6 +83,8 @@
     "marssky:generate": "node scripts/generate-mars-sky.mjs",
     "ancientearth:generate": "node scripts/generate-ancient-earth.mjs",
     "flashes:generate": "node scripts/generate-moon-flashes.mjs",
+    "transits:generate": "node scripts/generate-sun-transits.mjs",
+    "icejets:generate": "node scripts/generate-ice-jets.mjs",
     "marscraters:generate": "node scripts/generate-mars-new-craters.mjs",
     "volcanoes:generate": "node scripts/generate-io-volcanoes.mjs",
     "quakes:generate": "node scripts/generate-quakes.mjs",

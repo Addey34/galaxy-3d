@@ -15,6 +15,8 @@
  * catalogue, et un test peut lui en donner un faux pour le falsifier.
  */
 import returnedSamples from '@/config/returnedSampleIndex.json';
+import { gapOf1769, MEASURED_1769 } from '@/config/sunTransits';
+import { auFromGap, AU_KM } from './sunTransits';
 import { KILOTON_J, massTonnes, type Fireball } from './fireballs';
 import { fallsInBox, type MeteoriteFile } from './meteorites';
 import type { ReturnedSample } from './returnedSamples';
@@ -485,6 +487,23 @@ export function evaluateActivityValues(
             Math.PI,
           decimals: value.decimals,
         };
+        break;
+      }
+      case 'transit1769': {
+        const { quantity, which, atMillionKm } = value;
+        const { vardo, tahiti } = MEASURED_1769[which];
+        const exact =
+          quantity === 'gap'
+            ? atMillionKm === undefined
+              ? vardo - tahiti
+              : gapOf1769(which)(atMillionKm * 1e6)
+            : (quantity === 'millionKm'
+                ? auFromGap(gapOf1769(which), vardo - tahiti)
+                : AU_KM) / 1e6;
+        out[name] =
+          quantity === 'gap'
+            ? { kind: 'seconds', value: exact }
+            : { kind: 'count', value: Math.round(exact), decimals: 0 };
         break;
       }
       case 'fireball': {
