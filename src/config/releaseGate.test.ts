@@ -350,7 +350,7 @@ describe('release gate: the decision', () => {
         },
         suites: [
           {
-            file: 'tourRegistryEven.spec.ts',
+            file: 'tourRegistry1.spec.ts',
             specs: [],
             suites: [
               {
@@ -365,8 +365,8 @@ describe('release gate: the decision', () => {
       },
       ctxRun
     );
-    expect(s.covered).toEqual(['e2e/tourRegistryEven.spec.ts']);
-    expect(Object.keys(s.perFile)).toEqual(['e2e/tourRegistryEven.spec.ts']);
+    expect(s.covered).toEqual(['e2e/tourRegistry1.spec.ts']);
+    expect(Object.keys(s.perFile)).toEqual(['e2e/tourRegistry1.spec.ts']);
   });
 
   it('counts a test that has no result and was not declared skipped as NOT RUN', () => {

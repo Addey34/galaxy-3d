@@ -220,11 +220,11 @@ describe('e2e durations, read from CI logs', () => {
 
   it('attribue les tests hébergés par un fichier d’aides au spec qui les lance', () => {
     const seconds = fileSeconds([
-      '  ✓   5 [chromium] › e2e/tourPlayerSupport.ts:156:7 › every tour of the registry (even positions) › eclipse runs and can be closed (40.2s)',
-      '  ✓   6 [chromium] › e2e/tourPlayerSupport.ts:156:7 › every tour of the registry (odd positions) › seasons runs and can be closed (26.4s)',
+      '  ✓   5 [chromium] › e2e/tourPlayerSupport.ts:156:7 › every tour of the registry (group 1 of 4) › eclipse runs and can be closed (40.2s)',
+      '  ✓   6 [chromium] › e2e/tourPlayerSupport.ts:156:7 › every tour of the registry (group 2 of 4) › seasons runs and can be closed (26.4s)',
     ]);
-    expect(seconds['e2e/tourRegistryEven.spec.ts']).toBeCloseTo(40.2);
-    expect(seconds['e2e/tourRegistryOdd.spec.ts']).toBeCloseTo(26.4);
+    expect(seconds['e2e/tourRegistry1.spec.ts']).toBeCloseTo(40.2);
+    expect(seconds['e2e/tourRegistry2.spec.ts']).toBeCloseTo(26.4);
     expect(seconds['e2e/tourPlayerSupport.ts']).toBeUndefined();
   });
 

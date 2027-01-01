@@ -19,6 +19,8 @@ export interface ObservationActions {
   pause(): void;
   /** Lance une visite par le lecteur de visites (chargé à la demande). */
   startTour(id: string): Promise<boolean>;
+  /** Allume les nuages photographiés par les satellites ; rend de quoi les remettre comme ils étaient. */
+  showClouds(): () => void;
   /** Allume la couche des satellites en orbite, comme sa case. */
   showSatellites(): void;
   /** Montre une vue des frontières et sa carte : le bouclier magnétique de la planète ouverte. */

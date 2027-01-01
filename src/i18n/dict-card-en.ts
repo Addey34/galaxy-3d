@@ -243,6 +243,32 @@ export const cardEn = {
   'mars.dust.day.storm2007': 'the other great storm, in 2007',
   'mars.dust.note':
     'One map per Martian day, rebuilt by a computer model fed with the readings of a probe in orbit. Each point covers about 300 km, so the thickest clouds are smoothed: on the ground, the air can be darker. Close to the surface the veil fades out. Its colour is our choice.',
+  'sun.flares.reading': 'Reading the list of flares…',
+  'sun.flares.failed': 'The list of flares cannot be read at the moment.',
+  'sun.flares.label': 'Strong flares on this date',
+  'sun.flares.count':
+    '{day}: {count} strong flare(s), the strongest {best}. Choose one to see it at its hour.',
+  'sun.flares.many':
+    '{day}: {count} strong flares, the strongest {best}. Here are the {listed} strongest.',
+  'sun.flares.none': '{day}: no strong flare.',
+  'sun.flares.before': 'This list starts on {day}.',
+  'sun.flares.after': 'This list stops on {day}.',
+  'sun.flares.show': 'Mark them on the Sun',
+  'sun.flares.best': 'The strongest since 1995',
+  'sun.flares.atLeast': 'at least {size}',
+  'sun.flares.at': '{size}, at its peak on {day} at {time} UTC.',
+  'sun.flares.saturated':
+    'Too strong for the satellite, which could only measure a minimum.',
+  'sun.flares.lasted': 'It lasted {minutes} minutes.',
+  'sun.flares.place.ground':
+    'Its place was seen from the ground, to the nearest degree.',
+  'sun.flares.place.group':
+    'Its exact place was not recorded: the mark is on its group of spots, NOAA {region}.',
+  'sun.flares.place.satellite':
+    'Its place comes from the satellite, to about 6 degrees.',
+  'sun.flares.place.none': 'Nobody recorded where on the Sun it happened.',
+  'sun.flares.note':
+    'A flare is a sudden burst of light, mostly X-rays. An X is ten times stronger than an M, and an X2 is twice as strong as an X1. The hour is that of its arrival at the Earth, about 8 minutes after it happened. With the older satellites, the published classes were too low by nearly a third: here they are corrected, so a famous flare can have a higher number than in the books. The mark tells the strength, not the size.',
   'sun.spots.label': 'Sunspots at this date',
   'sun.spots.reading': 'Reading the record…',
   'sun.spots.failed': 'The sunspot record cannot be read right now.',
@@ -1246,6 +1272,20 @@ export const cardEn = {
   'earthEvents.meteorites.mars': 'from Mars',
   'earthEvents.meteorites.vesta': 'probably from Vesta',
   'earthEvents.meteorites.unweighed': 'weight not published',
+  'earthEvents.cyclones.label': 'Hurricanes, typhoons, cyclones',
+  'earthEvents.cyclones.note':
+    'One phenomenon, three names: it changes with the ocean. First those of the date shown, then the strongest since 2000. Their route reddens with the wind, on the same American scale everywhere.',
+  'earthEvents.cyclones.none':
+    'No storm of this strength on this date. The strongest since 2000:',
+  'earthEvents.cyclones.search': 'Find a storm by name',
+  'earthEvents.cyclones.unnamed': 'Unnamed',
+  'earthEvents.cyclones.hurricane': 'category {category} hurricane',
+  'earthEvents.cyclones.typhoon': 'category {category} typhoon',
+  'earthEvents.cyclones.cyclone': 'category {category} cyclone',
+  'earthEvents.cyclones.wind': 'wind up to {wind}',
+  'earthEvents.cyclones.land': 'up to {wind} over land',
+  'earthEvents.cyclones.days': '{days} days long',
+  'earthEvents.cyclones.provisional': 'provisional record',
   'earthEvents.craters.label': 'Impact craters',
   'earthEvents.craters.note':
     'The 200 craters proven to be the work of a rock from space. From afar, a mark; up close, the circle has the published size of the crater, even when nothing shows on the ground. Their ages run from a few years to two billion years, so they are drawn at any date. Most are worn away or buried.',

@@ -698,6 +698,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'les points, les cercles et les noms peints sur un globe, partagés par `ui/quakeLayer` et `ui/volcanoLayer` : aucune des deux n’est du démarrage.',
   },
   {
+    chunk: 'sunFlareLayer',
+    reason:
+      'les éruptions du jour marquées sur le Soleil (lot 60), importées par le bloc de la fiche et par une visite qui les montre.',
+  },
+  {
     chunk: 'volcanoLayer',
     reason:
       'les volcans actifs de Io (lot 56), peints en 2D, importés par les blocs de la fiche et par une visite qui les montre.',

@@ -244,6 +244,11 @@ const step = z.discriminatedUnion('kind', [
     })
     .strict(),
   /**
+   * `showFlares` (lot 60) marque sur le Soleil les éruptions fortes du jour de la scène, et entoure celle qui a lieu à cette heure. Le Soleil
+   * est déjà la cible. L'hôte efface la couche à la fin.
+   */
+  z.object({ kind: z.literal('showFlares') }).strict(),
+  /**
    * `showRoute` (lot 41) allume les routes des rovers sur Mars, cadre celle d'un rover à la date de la scène et la dessine depuis son
    * arrivée. Mars est déjà la cible. L'hôte rend la couche éteinte à la fin si la visite l'a allumée.
    */
@@ -270,6 +275,17 @@ const step = z.discriminatedUnion('kind', [
       kind: z.literal('showMeteorites'),
       dive: z.string().min(1).optional(),
       /** Largeur du cadrage en km, quand le sol montre quelque chose (le cratère de Canyon Diablo). */
+      frameKm: z.number().positive().optional(),
+    })
+    .strict(),
+  /**
+   * `showCyclones` (lot 59) allume les cyclones du jour de la scène, leur route et les nuages photographiés ce jour-là. La Terre est déjà la
+   * cible. `dive` : la caméra plonge sur celui de ce nom, « Katrina (2005) », où il est à cet instant ; il doit exister ce jour-là (un test).
+   */
+  z
+    .object({
+      kind: z.literal('showCyclones'),
+      dive: z.string().min(1).optional(),
       frameKm: z.number().positive().optional(),
     })
     .strict(),

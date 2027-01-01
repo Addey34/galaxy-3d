@@ -499,6 +499,19 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showFlares"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showRoute"
               },
               "route": {
@@ -548,6 +561,27 @@
               "kind": {
                 "type": "string",
                 "const": "showMeteorites"
+              },
+              "dive": {
+                "type": "string",
+                "minLength": 1
+              },
+              "frameKm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "showCyclones"
               },
               "dive": {
                 "type": "string",

@@ -1,0 +1,140 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "solar-flares",
+  "title": {
+    "en": "Solar flares",
+    "fr": "Les éruptions du Soleil",
+    "es": "Las erupciones del Sol",
+    "pt-BR": "As erupções do Sol"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2024-05-10T06:54:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "showFlares"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 May 2024, 06:54 UTC. The circle marks a solar flare: a sudden burst of light, mostly X-rays, above the great group of spots. Its class is X3.9. The same group sent out ten other strong flares that day. That night, auroras were seen far from the poles.",
+        "fr": "10 mai 2024, 6 h 54 UTC. Le cercle marque une éruption solaire : une bouffée soudaine de lumière, surtout des rayons X, au-dessus du grand groupe de taches. Sa classe est X3.9. Le même groupe a lancé dix autres éruptions fortes ce jour-là. Cette nuit-là, on a vu des aurores loin des pôles.",
+        "es": "10 de mayo de 2024, 06:54 UTC. El círculo marca una erupción solar: un estallido repentino de luz, sobre todo de rayos X, sobre el gran grupo de manchas. Su clase es X3.9. El mismo grupo lanzó otras diez erupciones fuertes ese día. Esa noche se vieron auroras lejos de los polos.",
+        "pt-BR": "10 de maio de 2024, 06:54 UTC. O círculo marca uma erupção solar: um clarão repentino de luz, sobretudo de raios X, acima do grande grupo de manchas. Sua classe é X3.9. O mesmo grupo lançou outras dez erupções fortes naquele dia. Naquela noite, auroras foram vistas longe dos polos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2024-10-03T12:18:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "showFlares"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 October 2024. X8.9. Each letter is ten times stronger than the one before, so an X is worth ten M. The year 2024 counts 938 strong flares, more than any other since this list began, in 1995.",
+        "fr": "3 octobre 2024. X8.9. Chaque lettre est dix fois plus forte que la précédente : une X vaut dix M. L’année 2024 compte 938 éruptions fortes, plus que toute autre depuis le début de cette liste, en 1995.",
+        "es": "3 de octubre de 2024. X8.9. Cada letra es diez veces más fuerte que la anterior: una X vale diez M. El año 2024 cuenta 938 erupciones fuertes, más que ningún otro desde el comienzo de esta lista, en 1995.",
+        "pt-BR": "3 de outubro de 2024. X8.9. Cada letra é dez vezes mais forte que a anterior: uma X vale dez M. O ano de 2024 tem 938 erupções fortes, mais que qualquer outro desde o começo desta lista, em 1995."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2003-10-28T11:10:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "showFlares"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "28 October 2003. This flare was so strong that the satellites could not measure its peak: at least X24.6. It happened almost facing us. Its light took eight minutes to arrive; the cloud of matter thrown out with it reached the Earth the next day.",
+        "fr": "28 octobre 2003. Cette éruption était si forte que les satellites n’ont pas pu en mesurer le maximum : au moins X24.6. Elle a eu lieu presque en face de nous. Sa lumière a mis huit minutes à arriver ; le nuage de matière lancé avec elle a atteint la Terre le lendemain.",
+        "es": "28 de octubre de 2003. Esta erupción fue tan fuerte que los satélites no pudieron medir su máximo: al menos X24.6. Ocurrió casi de frente a nosotros. Su luz tardó ocho minutos en llegar; la nube de materia lanzada con ella alcanzó la Tierra al día siguiente.",
+        "pt-BR": "28 de outubro de 2003. Esta erupção foi tão forte que os satélites não puderam medir o seu máximo: pelo menos X24.6. Aconteceu quase de frente para nós. Sua luz levou oito minutos para chegar; a nuvem de matéria lançada com ela atingiu a Terra no dia seguinte."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2003-11-04T19:52:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "showFlares"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 November 2003. The same group, a week later. The Sun has turned and carried it to the edge. It sends out the strongest flare of the whole list: at least X24.8, again beyond what the satellites could measure. In old books it is an X28: the scale has since been corrected.",
+        "fr": "4 novembre 2003. Le même groupe, une semaine plus tard. Le Soleil a tourné et l’a emporté au bord. Il lance la plus forte éruption de toute la liste : au moins X24.8, là encore au-delà de ce que les satellites pouvaient mesurer. Dans les livres, c’est une X28 : l’échelle a été corrigée depuis.",
+        "es": "4 de noviembre de 2003. El mismo grupo, una semana después. El Sol ha girado y lo ha llevado al borde. Lanza la erupción más fuerte de toda la lista: al menos X24.8, de nuevo más de lo que los satélites podían medir. En los libros es una X28: la escala se ha corregido desde entonces.",
+        "pt-BR": "4 de novembro de 2003. O mesmo grupo, uma semana depois. O Sol girou e o levou até a borda. Ele lança a erupção mais forte de toda a lista: pelo menos X24.8, de novo além do que os satélites podiam medir. Nos livros é uma X28: a escala foi corrigida desde então."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2009-08-15T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "showFlares"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 August 2009. No spots, no flares. From March 2008 to December 2009, 632 days went by without a single strong one. Flares follow the spots, which come and go over about eleven years. The Sun’s card gives the flares of any day since 1995.",
+        "fr": "15 août 2009. Pas de taches, pas d’éruptions. De mars 2008 à décembre 2009, 632 jours ont passé sans une seule forte. Les éruptions suivent les taches, qui vont et viennent sur environ onze ans. La fiche du Soleil donne les éruptions de n’importe quel jour depuis 1995.",
+        "es": "15 de agosto de 2009. Ni manchas ni erupciones. De marzo de 2008 a diciembre de 2009 pasaron 632 días sin una sola fuerte. Las erupciones siguen a las manchas, que van y vienen en unos once años. La ficha del Sol da las erupciones de cualquier día desde 1995.",
+        "pt-BR": "15 de agosto de 2009. Sem manchas, sem erupções. De março de 2008 a dezembro de 2009, passaram 632 dias sem uma única forte. As erupções acompanham as manchas, que vão e vêm em cerca de onze anos. A ficha do Sol dá as erupções de qualquer dia desde 1995."
+      }
+    }
+  ]
+}

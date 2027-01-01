@@ -239,6 +239,33 @@ export const cardFr: Record<CardMessageKey, string> = {
   'mars.dust.day.storm2007': 'l’autre grande tempête, en 2007',
   'mars.dust.note':
     'Une carte par jour martien, reconstituée par un modèle informatique nourri des relevés d’une sonde en orbite. Chaque point couvre environ 300 km, donc les nuages les plus épais sont adoucis : au sol, l’air peut être plus sombre. Tout près de la surface, le voile s’efface. Sa couleur est notre choix.',
+  'sun.flares.reading': 'Lecture de la liste des éruptions…',
+  'sun.flares.failed':
+    'La liste des éruptions ne peut pas être lue pour le moment.',
+  'sun.flares.label': 'Les éruptions fortes à cette date',
+  'sun.flares.count':
+    '{day} : {count} éruption(s) forte(s), la plus forte {best}. Choisissez-en une pour la voir à son heure.',
+  'sun.flares.many':
+    '{day} : {count} éruptions fortes, la plus forte {best}. Voici les {listed} plus fortes.',
+  'sun.flares.none': '{day} : aucune éruption forte.',
+  'sun.flares.before': 'Cette liste commence le {day}.',
+  'sun.flares.after': 'Cette liste s’arrête le {day}.',
+  'sun.flares.show': 'Les marquer sur le Soleil',
+  'sun.flares.best': 'Les plus fortes depuis 1995',
+  'sun.flares.atLeast': 'au moins {size}',
+  'sun.flares.at': '{size}, à son maximum le {day} à {time} UTC.',
+  'sun.flares.saturated':
+    'Trop forte pour le satellite, qui n’a pu mesurer qu’un minimum.',
+  'sun.flares.lasted': 'Elle a duré {minutes} minutes.',
+  'sun.flares.place.ground': 'Sa place a été vue depuis le sol, au degré près.',
+  'sun.flares.place.group':
+    'Sa place exacte n’a pas été relevée : le repère est sur son groupe de taches, NOAA {region}.',
+  'sun.flares.place.satellite':
+    'Sa place vient du satellite, à 6 degrés près environ.',
+  'sun.flares.place.none':
+    'Personne n’a relevé à quel endroit du Soleil elle a eu lieu.',
+  'sun.flares.note':
+    'Une éruption est une bouffée soudaine de lumière, surtout des rayons X. Une X est dix fois plus forte qu’une M, et une X2 deux fois plus qu’une X1. L’heure est celle de son arrivée à la Terre, 8 minutes environ après qu’elle a eu lieu. Avec les anciens satellites, les classes publiées étaient trop basses de près d’un tiers : elles sont corrigées ici, et une éruption célèbre peut donc porter un nombre plus grand que dans les livres. Le repère dit la force, pas la taille.',
   'sun.spots.label': 'Les taches à cette date',
   'sun.spots.reading': 'Lecture du relevé…',
   'sun.spots.failed':
@@ -1235,6 +1262,20 @@ export const cardFr: Record<CardMessageKey, string> = {
   'earthEvents.meteorites.mars': 'venue de Mars',
   'earthEvents.meteorites.vesta': 'venue sans doute de Vesta',
   'earthEvents.meteorites.unweighed': 'poids non publié',
+  'earthEvents.cyclones.label': 'Ouragans, typhons, cyclones',
+  'earthEvents.cyclones.note':
+    'Un seul phénomène, trois noms : il change avec l’océan. D’abord ceux de la date affichée, puis les plus forts depuis 2000. Leur route rougit avec le vent, sur la même échelle américaine partout.',
+  'earthEvents.cyclones.none':
+    'Aucune tempête de cette force à cette date. Les plus fortes depuis 2000 :',
+  'earthEvents.cyclones.search': 'Chercher une tempête par son nom',
+  'earthEvents.cyclones.unnamed': 'Sans nom',
+  'earthEvents.cyclones.hurricane': 'ouragan de catégorie {category}',
+  'earthEvents.cyclones.typhoon': 'typhon de catégorie {category}',
+  'earthEvents.cyclones.cyclone': 'cyclone de catégorie {category}',
+  'earthEvents.cyclones.wind': 'vent jusqu’à {wind}',
+  'earthEvents.cyclones.land': 'jusqu’à {wind} au-dessus d’une terre',
+  'earthEvents.cyclones.days': '{days} jours de vie',
+  'earthEvents.cyclones.provisional': 'relevé provisoire',
   'earthEvents.craters.label': 'Cratères d’impact',
   'earthEvents.craters.note':
     'Les 200 cratères dont on a prouvé qu’ils sont l’œuvre d’un rocher venu de l’espace. De loin, un repère ; de près, le cercle a la taille publiée du cratère, même quand rien ne se voit au sol. Leur âge va de quelques années à deux milliards d’années : ils sont donc dessinés à toute date. La plupart sont usés ou enterrés.',

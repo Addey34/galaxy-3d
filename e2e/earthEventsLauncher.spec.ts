@@ -155,7 +155,7 @@ test('le premier clic ouvre le panneau sans second clic, sans requête scientifi
   await page.locator(TRIGGER).click();
   await expect(page.locator(PANEL)).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(TRIGGER)).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator(ROWS)).toHaveCount(5);
+  await expect(page.locator(ROWS)).toHaveCount(6);
   await expect(canvases(page)).toHaveCount(1);
   await expect(page.locator(TOGGLE)).toHaveCount(1);
   // Monté mais éteint : ouvrir le panneau ne demande RIEN à un service public.
@@ -242,7 +242,7 @@ test('des clics répétés pendant l’import : une charge, une instance, une ou
   await expect(page.locator(PANEL)).toBeVisible({ timeout: 20_000 });
   await expect(canvases(page)).toHaveCount(1);
   await expect(page.locator(TOGGLE)).toHaveCount(1);
-  await expect(page.locator(ROWS)).toHaveCount(5);
+  await expect(page.locator(ROWS)).toHaveCount(6);
   expect(gate.seen()).toBe(1);
   expect(seen.module).toHaveLength(1);
   await expect(trigger).not.toHaveAttribute('aria-busy', /.*/);
@@ -340,7 +340,7 @@ test('un échec d’import est annoncé, rien n’est monté, puis le clic suiva
   await page.locator(TRIGGER).click();
   await expect(page.locator(PANEL)).toBeVisible({ timeout: 20_000 });
   await expect(canvases(page)).toHaveCount(1);
-  await expect(page.locator(ROWS)).toHaveCount(5);
+  await expect(page.locator(ROWS)).toHaveCount(6);
 });
 
 /**
@@ -529,7 +529,7 @@ for (const [label, kind] of INJECTIONS) {
     await expect(page.locator(PANEL)).toBeVisible({ timeout: 20_000 });
     await expect(canvases(page)).toHaveCount(1);
     await expect(page.locator(TOGGLE)).toHaveCount(1);
-    await expect(page.locator(ROWS)).toHaveCount(5);
+    await expect(page.locator(ROWS)).toHaveCount(6);
     expect(seen.module).toHaveLength(1);
     expect(await census(page), 'écouteurs après la reprise').toEqual([
       'close:click',
@@ -608,7 +608,7 @@ for (const [label, kind] of OPEN_FAILURES) {
     // Le montage a réussi : une seule instance, et tout est FERMÉ de façon cohérente.
     await expect(canvases(page)).toHaveCount(1);
     await expect(page.locator(TOGGLE)).toHaveCount(1);
-    await expect(page.locator(ROWS)).toHaveCount(5);
+    await expect(page.locator(ROWS)).toHaveCount(6);
     await expect(page.locator(PANEL)).toBeHidden();
     await expect(page.locator(TRIGGER)).toHaveAttribute(
       'aria-expanded',

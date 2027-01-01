@@ -27,7 +27,6 @@
  * relevé) ; puis les groupes à la suite, 10 octets : numéro (uint16), longitude de Carrington (uint16, dixièmes de degré),
  * latitude (int16, dixièmes), aire et aire du cœur sombre (uint16, millionièmes de l'hémisphère ; cœur 0 : non mesuré).
  */
-import { Body, GeoVector, MakeTime, RotationAxis } from 'astronomy-engine';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
@@ -37,6 +36,7 @@ import {
   readdirSync,
   writeFileSync,
 } from 'node:fs';
+import { centralLongitude } from './solar-longitude.mjs';
 
 const CACHE = '.cache/sunspots';
 const OUT = 'public/assets/sun';
@@ -46,7 +46,6 @@ const AGENT = 'small-body-catalogue/1.0';
 const FIRST_BULLETIN_YEAR = 1996;
 const DAY = 86_400_000;
 const EPOCH = Date.UTC(1874, 0, 1);
-const DEG = Math.PI / 180;
 
 /** Des jours célèbres, lus dans la littérature et non dans ces fichiers : numéro, latitude approchée, aire minimale. */
 const WITNESSES = [
@@ -70,31 +69,6 @@ const curl = (args) =>
 function cached(path, url) {
   if (!existsSync(path)) writeFileSync(path, curl([url]));
   return readFileSync(path);
-}
-
-/** Longitude de Carrington du centre du disque vu de la Terre (degrés), par le modèle de l'UAI. */
-export function centralLongitude(ms) {
-  const time = MakeTime(new Date(ms));
-  const seen = GeoVector(Body.Sun, time, true);
-  const axis = RotationAxis(Body.Sun, time.AddDays(-499 / 86_400));
-  const ra = axis.ra * 15 * DEG;
-  const dec = axis.dec * DEG;
-  const earth = [-seen.x, -seen.y, -seen.z];
-  const pole = [
-    Math.cos(dec) * Math.cos(ra),
-    Math.cos(dec) * Math.sin(ra),
-    Math.sin(dec),
-  ];
-  const node = [-Math.sin(ra), Math.cos(ra), 0];
-  const east = [
-    pole[1] * node[2] - pole[2] * node[1],
-    pole[2] * node[0] - pole[0] * node[2],
-    pole[0] * node[1] - pole[1] * node[0],
-  ];
-  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const longitude =
-    Math.atan2(dot(earth, east), dot(earth, node)) / DEG - axis.spin;
-  return ((longitude % 360) + 360) % 360;
 }
 
 const signed = (deg) => ((((deg + 180) % 360) + 360) % 360) - 180;

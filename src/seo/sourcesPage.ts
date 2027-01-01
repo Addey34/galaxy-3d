@@ -72,6 +72,8 @@ import { FIREBALL_FILE } from './activityFireballs';
 import { decodeCrater } from '@/core/impactCraters';
 import { METEORITE_FILE } from './activityMeteorites';
 import { formatIsoDay } from '@/core/dateText';
+import { CYCLONE_FILE } from './cycloneFile';
+import { FLARE_FILE } from './flareFile';
 import { CRATER_FILE } from './impactCraterFile';
 import { DUST_FILE } from './marsDustFile';
 import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
@@ -2042,6 +2044,40 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
     )
   );
 
+  const flareLink = link(
+    FLARE_FILE.source.readme,
+    `${escapeHtml(FLARE_FILE.source.title)}, ${escapeHtml(FLARE_FILE.source.publisher)}`
+  );
+  const flareRead = formatIsoDay(
+    FLARE_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const flareCount = spotCount(FLARE_FILE.flares.length);
+  const [flareGround, flareGroup, flareSatellite, flareNone] = [
+    FLARE_FILE.placed.ground,
+    FLARE_FILE.placed.group,
+    FLARE_FILE.placed.satellite,
+    FLARE_FILE.placed.none,
+  ].map(spotCount);
+  sections.push(
+    docSection(
+      'solar-flares',
+      L({
+        en: 'Solar flares',
+        fr: 'Les éruptions du Soleil',
+        es: 'Las erupciones del Sol',
+        'pt-BR': 'As erupções do Sol',
+      }),
+      `<p>${L({
+        en: `The Sun’s card lists the strong flares of the day, classes M and X, since 1995: ${flareCount} of them, from the ${flareLink}, which may be used without restriction, read on ${flareRead}. Their strength is the X-ray light measured by the GOES satellites. NOAA corrected an old scaling error in this list: the classes published at the time by the older satellites were 30% too low, so the numbers found in books are smaller. ${flareGround} flares are placed where an observatory on the ground saw them; ${flareGroup} on the group of spots that NOAA gives them, when nobody recorded the exact place; ${flareSatellite} where the satellite measured them, to about 6 degrees; ${flareNone} have no known place, and the card says so. The size of a flare is not published: the mark grows with its strength and claims nothing more.`,
+        fr: `La fiche du Soleil donne les éruptions fortes du jour, classes M et X, depuis 1995 : ${flareCount} en tout, tirées du ${flareLink}, utilisable sans restriction, lu le ${flareRead}. Leur force est la lumière en rayons X mesurée par les satellites GOES. La NOAA a corrigé dans cette liste une ancienne erreur d’échelle : les classes publiées à l’époque des anciens satellites étaient trop basses de 30 %, et les nombres des livres sont donc plus petits. ${flareGround} éruptions sont placées là où un observatoire au sol les a vues ; ${flareGroup} sur le groupe de taches que la NOAA leur attribue, quand personne n’a relevé l’endroit exact ; ${flareSatellite} là où le satellite les a mesurées, à 6 degrés près environ ; ${flareNone} n’ont pas de place connue, et la fiche le dit. La taille d’une éruption n’est pas publiée : le repère grandit avec sa force, sans rien prétendre de plus.`,
+        es: `La ficha del Sol muestra las erupciones fuertes del día, clases M y X, desde 1995: ${flareCount} en total, tomadas del ${flareLink}, utilizable sin restricciones, leído el ${flareRead}. Su fuerza es la luz en rayos X medida por los satélites GOES. La NOAA corrigió en esta lista un antiguo error de escala: las clases publicadas en la época de los satélites antiguos eran un 30 % demasiado bajas, y por eso los números de los libros son menores. ${flareGround} erupciones están situadas donde las vio un observatorio en tierra; ${flareGroup}, en el grupo de manchas que les atribuye la NOAA, cuando nadie registró el lugar exacto; ${flareSatellite}, donde las midió el satélite, con unos 6 grados de margen; ${flareNone} no tienen lugar conocido, y la ficha lo dice. El tamaño de una erupción no se publica: la marca crece con su fuerza y no pretende nada más.`,
+        'pt-BR': `A ficha do Sol mostra as erupções fortes do dia, classes M e X, desde 1995: ${flareCount} no total, tiradas do ${flareLink}, utilizável sem restrição, lido em ${flareRead}. A força delas é a luz em raios X medida pelos satélites GOES. A NOAA corrigiu nesta lista um antigo erro de escala: as classes publicadas na época dos satélites antigos eram 30% baixas demais, e por isso os números dos livros são menores. ${flareGround} erupções estão onde um observatório no solo as viu; ${flareGroup}, no grupo de manchas que a NOAA lhes atribui, quando ninguém registrou o lugar exato; ${flareSatellite}, onde o satélite as mediu, com margem de cerca de 6 graus; ${flareNone} não têm lugar conhecido, e a ficha diz isso. O tamanho de uma erupção não é publicado: a marca cresce com a força e não pretende nada mais.`,
+      })}</p>`
+    )
+  );
+
   const dustSet = link(
     DUST_FILE.source,
     'OpenMARS, The Open University (Holmes, Lewis, Patel)'
@@ -2353,6 +2389,40 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
     )
   );
 
+  const stormLink = link(
+    CYCLONE_FILE.source.url,
+    `${escapeHtml(CYCLONE_FILE.source.title)}, ${escapeHtml(CYCLONE_FILE.source.publisher)}`
+  );
+  const stormAgencies = escapeHtml(CYCLONE_FILE.source.agencies);
+  const stormCount = fireballCount(CYCLONE_FILE.storms.length);
+  const stormRead = formatIsoDay(
+    CYCLONE_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const stormScale = link(CYCLONE_FILE.scale, 'Saffir-Simpson');
+  const stormPaper = link(
+    'https://doi.org/10.1175/2009BAMS2755.1',
+    'Knapp et al. 2010'
+  );
+  sections.push(
+    docSection(
+      'cyclones',
+      L({
+        en: 'Hurricanes, typhoons and cyclones',
+        fr: 'Ouragans, typhons et cyclones',
+        es: 'Huracanes, tifones y ciclones',
+        'pt-BR': 'Furacões, tufões e ciclones',
+      }),
+      `<p>${L({
+        en: `An optional layer of the Earth events, off by default. The ${stormCount} storms that have reached hurricane force since 2000 come from ${stormLink} (Gahtan et al. 2024, ${stormPaper}), in the public domain, read on ${stormRead}. We keep only the values of the American services (${stormAgencies}): their wind is averaged over one minute, and other services average it over ten, which gives lower numbers. Mixing them would make two storms impossible to compare. The category is that of the American ${stormScale} scale, used here for every ocean. The route has one point every six hours; between two points, the position is drawn in a straight line. Storms of the latest seasons are still provisional, and each one says so. The record starts in 2000 because the daily satellite photographs of the clouds start that year.`,
+        fr: `Une couche facultative des événements terrestres, éteinte par défaut. Les ${stormCount} tempêtes qui ont atteint la force d’un ouragan depuis 2000 viennent d’${stormLink} (Gahtan et al. 2024, ${stormPaper}), dans le domaine public, lu le ${stormRead}. Nous ne gardons que les valeurs des services américains (${stormAgencies}) : leur vent est une moyenne sur une minute, et d’autres services font la moyenne sur dix, ce qui donne des nombres plus petits. Les mélanger empêcherait de comparer deux tempêtes. La catégorie est celle de l’échelle américaine de ${stormScale}, employée ici pour tous les océans. La route a un point toutes les six heures ; entre deux points, la position est tracée en ligne droite. Les tempêtes des dernières saisons sont encore provisoires, et chacune le dit. Le relevé commence en 2000 parce que les photos quotidiennes des nuages commencent cette année-là.`,
+        es: `Una capa opcional de los eventos terrestres, apagada por defecto. Las ${stormCount} tormentas que alcanzaron la fuerza de un huracán desde 2000 proceden de ${stormLink} (Gahtan et al. 2024, ${stormPaper}), de dominio público, leído el ${stormRead}. Solo conservamos los valores de los servicios estadounidenses (${stormAgencies}): su viento es una media de un minuto, y otros servicios hacen la media de diez, lo que da números más bajos. Mezclarlos impediría comparar dos tormentas. La categoría es la de la escala estadounidense de ${stormScale}, usada aquí para todos los océanos. La ruta tiene un punto cada seis horas; entre dos puntos, la posición se traza en línea recta. Las tormentas de las últimas temporadas aún son provisionales, y cada una lo dice. El registro empieza en 2000 porque las fotos diarias de las nubes empiezan ese año.`,
+        'pt-BR': `Uma camada opcional dos eventos terrestres, desligada por padrão. As ${stormCount} tempestades que atingiram a força de um furacão desde 2000 vêm de ${stormLink} (Gahtan et al. 2024, ${stormPaper}), em domínio público, lido em ${stormRead}. Mantemos só os valores dos serviços americanos (${stormAgencies}): o vento deles é uma média de um minuto, e outros serviços fazem a média de dez, o que dá números menores. Misturá-los impediria comparar duas tempestades. A categoria é a da escala americana de ${stormScale}, usada aqui para todos os oceanos. A rota tem um ponto a cada seis horas; entre dois pontos, a posição é traçada em linha reta. As tempestades das últimas temporadas ainda são provisórias, e cada uma o diz. O registro começa em 2000 porque as fotos diárias das nuvens começam nesse ano.`,
+      })}</p>`
+    )
+  );
+
   const craterRows = CRATER_FILE.craters.map(decodeCrater);
   const [craterAll, craterBoth, craterHand, craterAlone, craterCoarse] = [
     craterRows.length,
@@ -2372,7 +2442,11 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
   const [craterNasa, craterWiki] = CRATER_FILE.positions.map(
     ({ url, publisher }) => link(url, escapeHtml(publisher))
   );
-  const craterRead = escapeHtml(CRATER_FILE.retrieved);
+  const craterRead = formatIsoDay(
+    CRATER_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
   sections.push(
     docSection(
       'impact-craters',

@@ -238,11 +238,16 @@ test('earth events panel has no automatically detectable a11y violations', async
   const rows = page.locator('#earth-events .ee-item');
   await rows.nth(0).locator('input').check();
   await rows.nth(1).locator('input').check();
-  // Les boules de feu sont livrées avec l'application : leur liste de boutons se remplit sans réseau.
-  await rows.nth(2).locator('input').check();
-  await expect(rows.nth(2).locator('.ee-event').first()).toBeVisible({
-    timeout: 30_000,
-  });
+  // Deux relevés livrés avec l'application : leur liste de boutons se remplit sans réseau.
+  for (const layer of ['cyclones', 'fireballs']) {
+    const row = rows.filter({
+      has: page.locator(`input[data-layer="${layer}"]`),
+    });
+    await row.locator('input[type="checkbox"]').check();
+    await expect(row.locator('.ee-event').first()).toBeVisible({
+      timeout: 30_000,
+    });
+  }
   const results = await runAxe(page);
   expect(
     results.violations,

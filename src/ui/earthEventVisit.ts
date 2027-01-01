@@ -8,8 +8,16 @@ import type { EarthEvent } from '@/core/earthEvents';
 import { massTonnes } from '@/core/fireballs';
 import { meteoriteMass, type Meteorite } from '@/core/meteorites';
 import type { Crater, CraterAge } from '@/core/impactCraters';
+import {
+  bestMoment,
+  cycloneAt,
+  cycloneCategory,
+  lifeDays,
+  KMH_PER_KNOT,
+  type Cyclone,
+} from '@/core/cyclones';
 import { createStaleGuard } from '@/core/staleGuard';
-import { convertDistanceKm } from '@/core/units';
+import { convertDistanceKm, convertSpeedKmh } from '@/core/units';
 import { formatIsoDay } from '@/core/dateText';
 import { getAnnouncer } from './announcer';
 import { getLocale, intlLocale, t } from '@/i18n';
@@ -23,10 +31,14 @@ export interface EarthEventActions {
   getSelectedBody(): string | null;
   sync(): void;
   showStones(stone: string): void;
+  /** Les nuages photographiés par les satellites, éteints au départ sur un téléphone. Rend de quoi les remettre comme ils étaient. */
+  showClouds(): () => void;
 }
 
 /** Largeur de terrain cadrée, km : assez pour reconnaître la région et voir arriver une boule de feu. */
 const FRAME_KM = 900;
+/** Un cyclone avec ses bras de nuages, km. */
+const CYCLONE_FRAME_KM = 2400;
 /** Une météorite : son lieu est publié à la minute d'arc, soit deux kilomètres. */
 const METEORITE_FRAME_KM = 40;
 /** Le plus serré des cadrages d'un cratère : le sol est photographié à dix mètres près. */
@@ -43,7 +55,11 @@ const format = (value: number, digits = 3): string =>
 
 /** Le nom d'un événement : l'énergie d'une boule de feu s'écrit avec la virgule ou le point de la langue. */
 export function eventName(event: EarthEvent): string {
-  return event.fireball ? `${format(event.fireball.energyKt)} kt` : event.label;
+  const { fireball, cyclone } = event;
+  if (fireball) return `${format(fireball.energyKt)} kt`;
+  return cyclone && !cyclone.name
+    ? t('earthEvents.cyclones.unnamed') + event.label
+    : event.label;
 }
 
 /** « 37 kg · pierre · vue tomber », et le monde d'où elle vient quand on le sait. */
@@ -95,7 +111,30 @@ function craterAgeText({ kind, low, high, doubtful }: CraterAge): string {
   return doubtful ? `${text} ${t('earthEvents.craters.doubtful')}` : text;
 }
 
-/** Les mesures d'une boule de feu, d'une météorite ou d'un cratère, celles que la source donne ; vide pour les autres événements. */
+/** Comme le font les services météo : arrondi à cinq près. */
+function windText(knots: number): string {
+  const { value, unit } = convertSpeedKmh(knots * KMH_PER_KNOT);
+  return `${format(Math.round(value / 5) * 5)} ${unit}`;
+}
+
+/** « typhon de catégorie 5 · vent jusqu'à 315 km/h · encore 280 km/h au-dessus d'une terre · 11 jours ». */
+function cycloneFacts(cyclone: Cyclone): string {
+  const { kind, peakKnots, landKnots, provisional } = cyclone;
+  return [
+    t(`earthEvents.cyclones.${kind}`, {
+      category: String(cycloneCategory(peakKnots)),
+    }),
+    t('earthEvents.cyclones.wind', { wind: windText(peakKnots) }),
+    landKnots > 0 &&
+      t('earthEvents.cyclones.land', { wind: windText(landKnots) }),
+    t('earthEvents.cyclones.days', { days: format(lifeDays(cyclone), 2) }),
+    provisional && t('earthEvents.cyclones.provisional'),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+/** Les mesures d'une boule de feu, d'un cyclone, d'une météorite ou d'un cratère, celles que la source donne ; vide pour les autres événements. */
 export function eventMeasures(event: EarthEvent): string {
   if (event.crater)
     return [
@@ -106,6 +145,7 @@ export function eventMeasures(event: EarthEvent): string {
       .filter(Boolean)
       .join(' · ');
   if (event.meteorite) return meteoriteFacts(event.meteorite);
+  if (event.cyclone) return cycloneFacts(event.cyclone);
   const ball = event.fireball;
   if (!ball) return '';
   const parts: string[] = [];
@@ -127,12 +167,20 @@ export function eventMeasures(event: EarthEvent): string {
   return parts.join(' · ');
 }
 
-/** Où plonger pour voir un événement. */
-export const eventPlace = (event: EarthEvent): DivePlace => ({
+/** Où est un événement : un cyclone avance, les autres non. */
+export const eventSpot = (
+  event: EarthEvent,
+  timeMs: number
+): Pick<EarthEvent, 'latitudeDeg' | 'longitudeDeg'> =>
+  event.cyclone ? cycloneAt(event.cyclone, timeMs) : event;
+
+/** Où plonger pour voir un événement ; un cyclone, où il est à cet instant. */
+export const eventPlace = (event: EarthEvent, timeMs: number): DivePlace => ({
   body: 'earth',
   name: eventName(event),
-  lat: event.latitudeDeg,
-  lon: event.longitudeDeg,
+  lat: eventSpot(event, timeMs).latitudeDeg,
+  // Une route qui passe le 180e méridien continue au-delà.
+  lon: ((eventSpot(event, timeMs).longitudeDeg + 540) % 360) - 180,
   diameterKm: event.crater
     ? Math.max(
         event.crater.highKm,
@@ -140,7 +188,9 @@ export const eventPlace = (event: EarthEvent): DivePlace => ({
       )
     : event.meteorite
       ? METEORITE_FRAME_KM
-      : FRAME_KM,
+      : event.cyclone
+        ? CYCLONE_FRAME_KM
+        : FRAME_KM,
   unmarked: true,
 });
 
@@ -156,7 +206,10 @@ export function createEarthEventVisit(
     // Une météorite reste où elle est tombée, un cratère aussi : la date de la scène ne bouge pas, sauf de quelques heures pour qu'il
     // fasse jour au-dessus du cratère.
     if (!event.meteorite && !event.crater) {
-      const at = event.product.validTime.from + (event.fireball ? 0 : AFTER_MS);
+      const at = event.cyclone
+        ? bestMoment(event.cyclone).timeMs
+        : event.product.validTime.from + (event.fireball ? 0 : AFTER_MS);
+      if (event.cyclone) actions.showClouds();
       om.addTimeOffset((at - om.simulationDate.getTime()) / DAY_MS);
       getAnnouncer().announce(
         t('a11y.dateChanged', {
@@ -188,7 +241,7 @@ export function createEarthEventVisit(
         return actions.sync();
       }
       off();
-      requestPlaceDive(eventPlace(event));
+      requestPlaceDive(eventPlace(event, om.simulationDate.getTime()));
     });
   };
 }

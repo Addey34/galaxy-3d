@@ -61,9 +61,15 @@ export function setupEarthEventsOnDemand(
 ): EarthEventsLauncher {
   let mounted: MountedEarthEvents | null = null;
   const borrowed = new Set<EarthEventLayerId>();
+  let restoreClouds: (() => void) | undefined;
   const launcher: EarthEventsLauncher = {
     update(camera, earth, space = null) {
-      mounted?.overlay.update(camera, earth, space);
+      mounted?.overlay.update(
+        camera,
+        earth,
+        space,
+        api.orbitalMechanics.simulationDate.getTime()
+      );
     },
     async showEvents(layer, dive, name) {
       try {
@@ -73,6 +79,7 @@ export function setupEarthEventsOnDemand(
         return false;
       }
       if (!mounted) return false;
+      if (layer === 'cyclones') restoreClouds ??= actions?.showClouds();
       if (!mounted.isOn(layer)) {
         borrowed.add(layer);
         mounted.setLayer(layer, true);
@@ -89,6 +96,8 @@ export function setupEarthEventsOnDemand(
     endTour() {
       for (const layer of borrowed) mounted?.setLayer(layer, false);
       borrowed.clear();
+      restoreClouds?.();
+      restoreClouds = undefined;
     },
   };
   const trigger = document.getElementById('earth-events-trigger');

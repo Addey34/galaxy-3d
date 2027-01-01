@@ -237,6 +237,33 @@ export const cardEs: Record<CardMessageKey, string> = {
   'mars.dust.day.storm2007': 'la otra gran tormenta, en 2007',
   'mars.dust.note':
     'Un mapa por día marciano, reconstruido por un modelo informático alimentado con los registros de una sonda en órbita. Cada punto abarca unos 300 km, así que las nubes más densas quedan suavizadas: en el suelo, el aire puede ser más oscuro. Muy cerca de la superficie, el velo se desvanece. Su color es elección nuestra.',
+  'sun.flares.reading': 'Leyendo la lista de erupciones…',
+  'sun.flares.failed':
+    'La lista de erupciones no se puede leer en este momento.',
+  'sun.flares.label': 'Las erupciones fuertes en esta fecha',
+  'sun.flares.count':
+    '{day}: {count} erupción(es) fuerte(s), la mayor {best}. Elija una para verla a su hora.',
+  'sun.flares.many':
+    '{day}: {count} erupciones fuertes, la mayor {best}. Estas son las {listed} más fuertes.',
+  'sun.flares.none': '{day}: ninguna erupción fuerte.',
+  'sun.flares.before': 'Esta lista empieza el {day}.',
+  'sun.flares.after': 'Esta lista termina el {day}.',
+  'sun.flares.show': 'Marcarlas en el Sol',
+  'sun.flares.best': 'Las más fuertes desde 1995',
+  'sun.flares.atLeast': 'al menos {size}',
+  'sun.flares.at': '{size}, en su máximo el {day} a las {time} UTC.',
+  'sun.flares.saturated':
+    'Demasiado fuerte para el satélite, que solo pudo medir un mínimo.',
+  'sun.flares.lasted': 'Duró {minutes} minutos.',
+  'sun.flares.place.ground':
+    'Su lugar se vio desde tierra, con precisión de un grado.',
+  'sun.flares.place.group':
+    'Su lugar exacto no se registró: la marca está en su grupo de manchas, NOAA {region}.',
+  'sun.flares.place.satellite':
+    'Su lugar viene del satélite, con unos 6 grados de margen.',
+  'sun.flares.place.none': 'Nadie registró en qué lugar del Sol ocurrió.',
+  'sun.flares.note':
+    'Una erupción es un estallido repentino de luz, sobre todo de rayos X. Una X es diez veces más fuerte que una M, y una X2 el doble que una X1. La hora es la de su llegada a la Tierra, unos 8 minutos después de ocurrir. Con los satélites antiguos, las clases publicadas eran casi un tercio demasiado bajas: aquí están corregidas, y una erupción famosa puede tener un número mayor que en los libros. La marca dice la fuerza, no el tamaño.',
   'sun.spots.label': 'Las manchas en esta fecha',
   'sun.spots.reading': 'Leyendo el registro…',
   'sun.spots.failed': 'El registro de manchas no se puede leer por ahora.',
@@ -1229,6 +1256,20 @@ export const cardEs: Record<CardMessageKey, string> = {
   'earthEvents.meteorites.mars': 'venido de Marte',
   'earthEvents.meteorites.vesta': 'venido probablemente de Vesta',
   'earthEvents.meteorites.unweighed': 'peso no publicado',
+  'earthEvents.cyclones.label': 'Huracanes, tifones, ciclones',
+  'earthEvents.cyclones.note':
+    'Un solo fenómeno, tres nombres: cambia con el océano. Primero los de la fecha mostrada, luego los más fuertes desde 2000. Su ruta enrojece con el viento, con la misma escala estadounidense en todas partes.',
+  'earthEvents.cyclones.none':
+    'Ninguna tormenta de esta fuerza en esta fecha. Las más fuertes desde 2000:',
+  'earthEvents.cyclones.search': 'Buscar una tormenta por su nombre',
+  'earthEvents.cyclones.unnamed': 'Sin nombre',
+  'earthEvents.cyclones.hurricane': 'huracán de categoría {category}',
+  'earthEvents.cyclones.typhoon': 'tifón de categoría {category}',
+  'earthEvents.cyclones.cyclone': 'ciclón de categoría {category}',
+  'earthEvents.cyclones.wind': 'viento de hasta {wind}',
+  'earthEvents.cyclones.land': 'hasta {wind} sobre tierra',
+  'earthEvents.cyclones.days': '{days} días de vida',
+  'earthEvents.cyclones.provisional': 'registro provisional',
   'earthEvents.craters.label': 'Cráteres de impacto',
   'earthEvents.craters.note':
     'Los 200 cráteres de los que se ha probado que son obra de una roca venida del espacio. De lejos, una marca; de cerca, el círculo tiene el tamaño publicado del cráter, aunque no se vea nada en el suelo. Su edad va de unos años a dos mil millones de años: por eso se dibujan en cualquier fecha. La mayoría están gastados o enterrados.',

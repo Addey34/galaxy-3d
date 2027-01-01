@@ -159,6 +159,35 @@ export const CRATER_PAGES = [
   },
 ];
 
+/** Les pages que `cyclones:generate` lit (lot 59), et celle de la NASA qui dit dans quel sens tournent les tempêtes. */
+export const CYCLONE_PAGES = [
+  {
+    url: 'https://www.ncei.noaa.gov/products/international-best-track-archive',
+    word: 'IBTrACS',
+  },
+  { url: 'https://www.nhc.noaa.gov/aboutsshws.php', word: 'Saffir-Simpson' },
+  {
+    url: 'https://oceanservice.noaa.gov/facts/cyclone.html',
+    word: 'North Atlantic',
+  },
+  {
+    url: 'https://spaceplace.nasa.gov/hurricanes/en/',
+    word: 'counterclockwise',
+  },
+];
+
+/** La liste que `flares:generate` lit (lot 60), et la page de la NASA qui dit ce qu'est une éruption. */
+export const FLARE_PAGES = [
+  {
+    url: 'https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/multi/l2/data/xrsf-l2-flrpt_science/csv/',
+    word: 'sci_xrsf-l2-flrpt_geo_metadata.json',
+  },
+  {
+    url: 'https://science.nasa.gov/sun/solar-storms-and-flares/',
+    word: 'intense burst of radiation',
+  },
+];
+
 /** Le dépôt que `marsdust:generate` lit (lot 52) : sa fiche, servie par l'API de figshare. */
 export const DUST_PAGES = [
   {
@@ -235,6 +264,16 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: "page d'échantillons",
+  })),
+  ...CYCLONE_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'page des cyclones',
+  })),
+  ...FLARE_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'page des éruptions du Soleil',
   })),
   ...CRATER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -762,7 +801,9 @@ export function derivedSources() {
     ...samplePages(),
     ...meteoritePages(),
     ...CRATER_PAGES,
+    ...CYCLONE_PAGES,
     ...DUST_PAGES,
+    ...FLARE_PAGES,
     ...FRONTIER_PAGES,
   ])
     urls.add(url);

@@ -3159,6 +3159,17 @@ cratère avance l'heure jusqu'au matin du lieu s'il y fait nuit (`placeDaylight.
 L'étape de visite `showCraters` plonge sur un cratère nommé. La visite `earth-craters` est datée du 2 septembre 2026 parce que le ciel était
 clair au-dessus du Québec ce jour-là : les nuages dessinés sont les vrais.
 
+**Les cyclones (lot 59, 2027-01-01).** Une couche de plus (`earthEventLayers.cycloneLayer`, sixième et troisième à l'écran) : `pnpm
+cyclones:generate` tire d'IBTrACS (NOAA, domaine public) les tempêtes qui ont atteint 64 nœuds depuis 2000, par les SEULES colonnes `USA_*` : les
+services américains moyennent le vent sur une minute, les autres sur dix, et les mélanger fausserait toute comparaison. Un lot rend deux listes :
+`events`, celles du jour de la scène, et `known`, toutes celles du relevé, où puisent la recherche par nom et la fin de la liste. Un nom désigne une
+seule tempête : l'année le suit, ou le mois quand deux océans l'ont employé la même année. Le repère AVANCE : `earthEventsOverlay` reçoit l'heure de
+la scène et demande sa place à `core/cyclones.cycloneAt` (ligne droite entre deux points de six heures) ; la route est peinte à la couleur du vent,
+liserée de sombre parce qu'elle passe sur des nuages blancs. En choisir une va à `bestMoment`, le point le plus fort parmi ceux où il fait jour sur
+place, et allume les nuages photographiés ce jour-là (`ObservationActions.showClouds`), éteints au départ sur un téléphone. L'étape de visite
+`showCyclones` les allume aussi, et la fin de la visite les remet comme ils étaient. Les crédits de la Lune, de Mars et de Io, qui n'ont rien à
+faire dans le panneau de la Terre, sont dans l'aide (`credits.worlds`).
+
 **Les morceaux rapportés sur Terre (lot 49, 2027-01-01).** `scripts/returned-sample-targets.json` déclare, mission par mission, la quantité
 et le jour du retour AVEC la phrase qui les donne ; `pnpm samples:generate` refuse une phrase absente de la page lue, un nombre ou un jour
 qu'aucune phrase ne porte, et un lieu absent de `landingSites.json`. Quatre sortes de quantité : pesée, moins de, plus de tant de grains, plus
@@ -10742,7 +10753,7 @@ Quatre points, chacun avec sa mesure ; ce qui n'a pas été démontré n'a pas �
 
 **Le réessai de `satelliteTracking.spec.ts:152`** (clic « fermer la fiche » pendant le suivi de l'ISS, 15 s d'`actionTimeout`, vert au 3e passage, EPYC 7763) a pour cause le NOMBRE DE PIXELS en rendu logiciel. Mesuré par `scripts/measure-satellite-close-click.mjs` (SwiftShader, frein CPU x8, suivi de l'ISS, 3 tirages par fenêtre) : images de 420 à 770 ms (médiane) en 1280 x 720, de 29 à 47 ms en 800 x 450 ; le clic brut mesure 0,4 à 1,2 s en local dans les deux cas, donc l'écart de CI (plus de 15 s) est la même cause multipliée par le processeur lent, NON reproduite à ce niveau sur ce poste (16 coeurs, comme à GAL-CI-CRAFT-STABILITY-001). Correctif : fenêtre de 800 x 450 pour les deux scénarios du fichier (640 x 360 est trop étroit : `#time-readout` n'y devient jamais stable, essayé et mesuré) et `clickWhenInteractive` pour les deux clics de fermeture de la fiche. Vrais clics, assertions intactes. Trois passages locaux sans réessai.
 
-**Les enveloppes de 27 minutes** : `e2e/tourPlayer.spec.ts` pesait 1 470 s mesurées sur EPYC 7763 (24,5 min, plus qu'un shard sain) parce qu'une visite ajoutée = un test de plus dans le même fichier, et la répartition se fait par fichier. Il est scindé, sans perte (40 tests avant et après, `--list`) : `tourPlayer.spec.ts` (le reste), `tourRegistryEven.spec.ts` et `tourRegistryOdd.spec.ts` (une visite sur deux chacun, `e2e/tourPlayerSupport.ts` porte les aides communes). Durées : estimations proportionnelles aux mesures du run 47591798628 (314, 474, 441 s ; `satelliteTracking` 200 s, estimé, à remesurer).
+**Les enveloppes de 27 minutes** : `e2e/tourPlayer.spec.ts` pesait 1 470 s mesurées sur EPYC 7763 (24,5 min, plus qu'un shard sain) parce qu'une visite ajoutée = un test de plus dans le même fichier, et la répartition se fait par fichier. Il est scindé, sans perte (40 tests avant et après, `--list`) : `tourPlayer.spec.ts` (le reste), `tourRegistryEven.spec.ts` et `tourRegistryOdd.spec.ts` (une visite sur deux chacun, `e2e/tourPlayerSupport.ts` porte les aides communes). Durées : estimations proportionnelles aux mesures du run 47591798628 (314, 474, 441 s ; `satelliteTracking` 200 s, estimé, à remesurer). **Coupé en quatre le 2027-01-01** : chaque moitié avait grandi avec les visites jusqu'à remplir une machine à elle seule (29,8 min, run 53158489211, tests verts mais publication refusée). `tourRegistry1.spec.ts` à `tourRegistry4.spec.ts` portent une visite sur quatre chacun.
 
 **Mesure à lire** : refaites sur les runs 47588368404 (sain, sans réessai), 47591798628 et 47552549920, les durées normalisées sur EPYC 7763 donnent 359 à 370 minutes de travail pour l'ensemble (contre 326,8 écrites ici), soit 25,7 à 26,4 minutes par shard pour 14 shards sur la référence, au-dessus du seuil de 24 (la garde de `e2eShards.test.ts` échouerait). Les écritures honnêtes sont conservées hors dépôt ; ne pas les écrire sans décision : 15 shards donneraient 23,4 min, 16 shards 22,0 (somme 349,9 min avec `satelliteTracking` à 200 s). Coût d'un shard de plus : un runner de ~23 min par push sur `main`, soit environ +7 % de minutes de CI. (SUPERSEDED 2026-12-11 pour ce coût : les minutes de tests sont réparties entre les machines, pas ajoutées ; voir § « La capacité de la CI ».) Décision du propriétaire (modification du workflow), non prise ici.
 
@@ -11545,6 +11556,20 @@ La demi-résolution perd du détail aux vues rapprochées (New Horizons : nettet
 Total des sept : 16,37 Mo vers 5,08 Mo. ExoMars : 51,8 vers 36,4 Mo alloués dans l'inspecteur (le dédoublonnage), transfert à 1,5 Mbit/s de 31,5 s à 9,4 s (calculé, pas rejoué). Première apparition inchangée (15 à 105 ms entre la réponse et le modèle posé, écarts dans le bruit). Empreintes complètes dans `REPORT.md` § 4. **Condition : `EXT_texture_webp` requise, donc un navigateur sans WebP n'afficherait plus ces modèles** : décision de plancher de navigateur (le projet déclare Safari 14, dont la prise en charge du WebP n'a pas été relue ici). Repli sans changement de plancher : `exomars-tgo.dedupe.glb` seul (3 001 192 o, -49 %). Parker en demi-résolution de haute qualité (-16,8 Mo de mémoire GL, écart maximal 0,34/255) reste hors liste faute de GO explicite. **Rien n'est publié ; le remplacement d'un fichier publié (`files.json`, `derivedFrom`, Worker `galaxy-static`) exige un GO.**
 
 Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc déterministe (`scripts/qualify-craft-glb-harness.mjs`), pas dans l'application ; GPU réel seulement (ni rendu logiciel, ni mobile, ni navigateur sans WebP) ; réseau calculé et non rejoué ; mémoire GL du pilote, pas VRAM.
+
+## Les éruptions du Soleil (lot 60, 2027-01-01)
+
+`pnpm flares:generate` tire du « GOES Flare Report » (NOAA NCEI, sans restriction d'usage) les éruptions des classes M et X depuis 1995. C'est la liste
+RECALÉE : les classes publiées par les satellites d'avant GOES-16 étaient multipliées par 0,7, et la liste les corrige. Ne jamais y mêler un nombre
+trouvé ailleurs (« X28 », « X9.3 »). La place vient, dans l'ordre, de l'observation optique au sol, du groupe de taches que la liste attribue (lu dans
+nos propres fichiers de taches, à trois jours près au plus), puis de la mesure en rayons X du satellite (six degrés) ; `placedBy` le garde et la fiche le
+dit. Témoin du générateur : l'écart médian entre la place vue du sol et le groupe attribué, 3,5°, ce qui prouve la longitude. Les longitudes sont de
+Carrington, comme les taches : `scripts/solar-longitude.mjs` (partagé par les deux générateurs) donne celle du centre du disque.
+
+`ui/sunFlareLayer` (couche 2D, `ui/globeMarks`) marque celles du jour UTC de la scène et fait luire celle qui est en cours ; `ui/sunFlaresBlock` les
+liste, va à l'heure du maximum et passe côté Terre. La taille d'une éruption n'est pas publiée : le repère dit la force. L'heure est celle de l'arrivée
+de la lumière à la Terre, donc celle de l'image que la scène montre aux yeux d'un observateur terrestre. L'étape de visite `showFlares` entoure celle
+qui a lieu à l'heure de la scène.
 
 ## Le Soleil du jour : ses taches depuis 1874 (lot 29, 2026-12-31)
 

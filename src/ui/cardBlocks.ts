@@ -41,6 +41,7 @@ import { setupRingBlock } from './ringBlock';
 import { setupSamplesBlock } from './samplesBlock';
 import { setupShapeOriginBlock } from './shapeOriginBlock';
 import { setupStonesBlock } from './stonesBlock';
+import { setupSunFlaresBlock } from './sunFlaresBlock';
 import { setupSunSpotsBlock } from './sunSpotsBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
 import { setupSurfaceMeasureBlock } from './surfaceMeasureBlock';
@@ -61,6 +62,7 @@ export function setupCardBlocks(
   setupNotablePlacesBlock(api, bodyInfo, observation);
   setupRingBlock(api, bodyInfo);
   setupSunSpotsBlock(api, bodyInfo);
+  setupSunFlaresBlock(api, bodyInfo);
   setupMarsDustBlock(api, bodyInfo, observation);
   setupCometTailsBlock(api, bodyInfo);
   setupMoonShadowsBlock(api, bodyInfo);

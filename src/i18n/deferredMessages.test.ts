@@ -47,6 +47,7 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/stoneOrbitLayer.ts': 'stoneOrbitLayer',
   'ui/earthEvents.ts': 'earthEventsModule',
   'ui/sunSpotsBlock.ts': 'cardBlocks',
+  'ui/sunFlaresBlock.ts': 'cardBlocks',
   'ui/cometTailsBlock.ts': 'cardBlocks',
   'ui/moonShadowsBlock.ts': 'cardBlocks',
   'ui/interiorBlock.ts': 'cardBlocks',

@@ -148,11 +148,11 @@ export function reachesAGestureCaption(index: number): boolean {
  * n'était donc exercée par rien. Cette forme-ci couvre la quatrième sans être modifiée, ce qui est
  * la même promesse que le lot tient sur le reste de la chaîne.
  */
-export function defineRegistryTours(parity: 0 | 1): void {
-  test.describe(`every tour of the registry (${parity === 0 ? 'even' : 'odd'} positions)`, () => {
+export function defineRegistryTours(group: 1 | 2 | 3 | 4): void {
+  test.describe(`every tour of the registry (group ${group} of 4)`, () => {
     installTourHooks();
     for (const [index, id] of ORDER.entries()) {
-      if (index % 2 !== parity) continue;
+      if (index % 4 !== group - 1) continue;
       test(`${id} runs and can be closed`, async ({ page }) => {
         await openPicker(page);
         await startTour(page, index);
