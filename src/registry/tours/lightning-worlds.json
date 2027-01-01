@@ -1,0 +1,143 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "lightning-worlds",
+  "title": {
+    "en": "Lightning, on Earth and on Jupiter",
+    "fr": "La foudre, sur Terre et sur Jupiter",
+    "es": "Los rayos, en la Tierra y en Júpiter",
+    "pt-BR": "Os raios, na Terra e em Júpiter"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2025-10-15T13:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showLightning",
+      "world": "earth"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "An October day, above the Atlantic. Every second, about 46 lightning flashes light up somewhere on Earth. Each spark is drawn at random, but at the right pace and where lightning really strikes.",
+        "fr": "Un jour d’octobre, au-dessus de l’Atlantique. Chaque seconde, environ 46 éclairs s’allument quelque part sur Terre. Chaque étincelle est tirée au hasard, mais au bon rythme, et là où la foudre tombe vraiment.",
+        "es": "Un día de octubre, sobre el Atlántico. Cada segundo se encienden unos 46 rayos en algún lugar de la Tierra. Cada chispa se dibuja al azar, pero al ritmo correcto y donde los rayos caen de verdad.",
+        "pt-BR": "Um dia de outubro, sobre o Atlântico. A cada segundo, cerca de 46 raios se acendem em algum lugar da Terra. Cada faísca é sorteada, mas no ritmo certo e onde os raios caem de verdade."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The colours tell how many strike in a year: the paler, the more. Look at the sea: it is almost empty. The Sun heats the land faster than the water, so storms grow there. About three flashes in four are over land.",
+        "fr": "Les couleurs disent combien il en tombe en un an : plus c’est clair, plus il y en a. Regardez la mer : elle est presque vide. Le Soleil chauffe la terre plus vite que l’eau, alors les orages y poussent. Environ trois éclairs sur quatre sont au-dessus des terres.",
+        "es": "Los colores dicen cuántos caen en un año: cuanto más claro, más hay. Mire el mar: está casi vacío. El Sol calienta la tierra más rápido que el agua, y por eso allí crecen las tormentas. Unos tres rayos de cada cuatro están sobre tierra.",
+        "pt-BR": "As cores dizem quantos caem em um ano: quanto mais claro, mais há. Veja o mar: está quase vazio. O Sol aquece a terra mais rápido que a água, e por isso as tempestades crescem ali. Cerca de três raios em cada quatro estão sobre a terra."
+      }
+    },
+    {
+      "kind": "showLightning",
+      "world": "earth",
+      "place": "maracaibo"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Here is the champion: Lake Maracaibo, in Venezuela. At night, cool wind comes down from the mountains and meets the warm, damp air of the lake. A storm is born there almost 300 nights a year.",
+        "fr": "Voici le champion : le lac de Maracaibo, au Venezuela. La nuit, le vent descend des montagnes et rencontre l’air chaud et humide du lac. Un orage y naît presque 300 nuits par an.",
+        "es": "Este es el campeón: el lago de Maracaibo, en Venezuela. De noche, el viento baja de las montañas y encuentra el aire cálido y húmedo del lago. Allí nace una tormenta casi 300 noches al año.",
+        "pt-BR": "Este é o campeão: o lago de Maracaibo, na Venezuela. À noite, o vento desce das montanhas e encontra o ar quente e úmido do lago. Ali nasce uma tempestade quase 300 noites por ano."
+      }
+    },
+    {
+      "kind": "showLightning",
+      "world": "earth",
+      "place": "congo"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Just behind: the east of the Congo, in the middle of Africa. Of all the continents, Africa has the most places struck this often.",
+        "fr": "Juste derrière : l’est du Congo, au milieu de l’Afrique. De tous les continents, c’est l’Afrique qui a le plus d’endroits frappés aussi souvent.",
+        "es": "Justo detrás: el este del Congo, en el centro de África. De todos los continentes, África es el que tiene más lugares golpeados tan a menudo.",
+        "pt-BR": "Logo atrás: o leste do Congo, no meio da África. De todos os continentes, a África é o que tem mais lugares atingidos com tanta frequência."
+      }
+    },
+    {
+      "kind": "showLightning",
+      "world": "earth",
+      "month": 1
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The map for January. It is summer in the south: about six flashes in seven are in the southern half of the Earth. In the north it is winter: few storms.",
+        "fr": "La carte du mois de janvier. C’est l’été au sud : environ six éclairs sur sept sont dans la moitié sud de la Terre. Au nord, c’est l’hiver : peu d’orages.",
+        "es": "El mapa de enero. Es verano en el sur: unos seis rayos de cada siete están en la mitad sur de la Tierra. En el norte es invierno: pocas tormentas.",
+        "pt-BR": "O mapa de janeiro. É verão no sul: cerca de seis raios em cada sete estão na metade sul da Terra. No norte é inverno: poucas tempestades."
+      }
+    },
+    {
+      "kind": "showLightning",
+      "world": "earth",
+      "month": 7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The map for July, and everything has turned round: more than nine flashes in ten are in the north. Lightning follows summer.",
+        "fr": "La carte du mois de juillet, et tout s’est inversé : plus de neuf éclairs sur dix sont au nord. La foudre suit l’été.",
+        "es": "El mapa de julio, y todo se ha invertido: más de nueve rayos de cada diez están en el norte. Los rayos siguen al verano.",
+        "pt-BR": "O mapa de julho, e tudo se inverteu: mais de nove raios em cada dez estão no norte. Os raios seguem o verão."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "How does a cloud make lightning? Inside, small hailstones and ice crystals bump into each other. Each bump moves a little electricity. When there is too much of it, it jumps all at once: that is the flash.",
+        "fr": "Comment un nuage fait-il un éclair ? Dedans, de petits grêlons et des cristaux de glace se cognent. Chaque choc déplace un peu d’électricité. Quand il y en a trop, elle saute d’un coup : c’est l’éclair.",
+        "es": "¿Cómo hace una nube un rayo? Dentro, pequeños granizos y cristales de hielo chocan entre sí. Cada choque mueve un poco de electricidad. Cuando hay demasiada, salta de golpe: es el rayo.",
+        "pt-BR": "Como uma nuvem faz um raio? Dentro dela, pequenas pedras de gelo e cristais de gelo se chocam. Cada choque move um pouco de eletricidade. Quando há demais, ela salta de uma vez: é o raio."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter"
+    },
+    {
+      "kind": "showLightning",
+      "world": "jupiter"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Jupiter has lightning too. The Juno probe heard it on the radio as it flew past: each dot is one of these places. On Earth, lightning prefers the equator. On Jupiter, almost all the dots are far from it.",
+        "fr": "Jupiter aussi a des éclairs. La sonde Juno les a entendus à la radio en passant tout près : chaque point est un de ces endroits. Sur Terre, la foudre préfère l’équateur. Sur Jupiter, presque tous les points en sont loin.",
+        "es": "Júpiter también tiene rayos. La sonda Juno los oyó por radio al pasar muy cerca: cada punto es uno de esos lugares. En la Tierra, los rayos prefieren el ecuador. En Júpiter, casi todos los puntos están lejos de él.",
+        "pt-BR": "Júpiter também tem raios. A sonda Juno os ouviu pelo rádio ao passar bem perto: cada ponto é um desses lugares. Na Terra, os raios preferem o equador. Em Júpiter, quase todos os pontos estão longe dele."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Remember this: if you hear thunder, lightning can already reach you. Nowhere outside is safe. Go indoors.",
+        "fr": "À retenir : si vous entendez le tonnerre, la foudre peut déjà vous atteindre. Aucun endroit n’est sûr dehors. Rentrez à l’abri.",
+        "es": "Para recordar: si oye el trueno, el rayo ya puede alcanzarle. Ningún lugar al aire libre es seguro. Entre a resguardarse.",
+        "pt-BR": "Para lembrar: se você ouve o trovão, o raio já pode atingir você. Nenhum lugar ao ar livre é seguro. Entre em um abrigo."
+      }
+    }
+  ]
+}

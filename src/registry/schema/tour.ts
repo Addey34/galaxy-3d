@@ -12,6 +12,7 @@
  * choisit parmi des formes que le moteur (`core/tourEngine.ts`) sait exécuter.
  */
 import { JET_WORLDS } from '@/core/iceJets';
+import { LIGHTNING_PLACE_IDS, LIGHTNING_WORLDS } from '@/core/lightning';
 import { TSUNAMI_VIEWS } from '@/core/tsunamis';
 import { z } from 'zod';
 import { ASTRONOMICAL_EVENT_KINDS } from '@/core/astronomicalEvents';
@@ -277,6 +278,18 @@ const step = z.discriminatedUnion('kind', [
       kind: z.literal('showIceJets'),
       world: z.enum(JET_WORLDS),
       place: z.string().min(2).optional(),
+    })
+    .strict(),
+  /**
+   * `showLightning` (lot 68) montre la foudre d'un monde, qui est déjà la cible. Sur la Terre, `month` (1 à 12) donne la carte d'un mois, sinon
+   * celle de l'année, et `place` s'approche d'un endroit. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showLightning'),
+      world: z.enum(LIGHTNING_WORLDS),
+      month: z.number().int().min(1).max(12).optional(),
+      place: z.enum(LIGHTNING_PLACE_IDS).optional(),
     })
     .strict(),
   /**

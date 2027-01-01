@@ -914,8 +914,8 @@ function wireChrome(): {
     const placeDive = setupPlaceDive(
       cameraSystem,
       sceneSystem,
-      (body) =>
-        body === EARTH_NAMES_BODY ? earthRadiusKm : gazetteerRadii.get(body),
+      // Tout monde de rayon connu, pas seulement ceux qui portent des noms : Jupiter n'en a aucun, et sa foudre se regarde de près.
+      (body) => flattenBodies(CELESTIAL_CONFIG).get(body)?.realData?.radiusKm,
       (cb) => animationSystem.onFrame(cb)
     );
     registerPlaceDive(placeDive.diveUntilReached);

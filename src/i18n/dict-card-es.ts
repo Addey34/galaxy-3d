@@ -2807,6 +2807,43 @@ export const cardEs: Record<CardMessageKey, string> = {
   'tsunamis.note.quakes':
     'Cuanto mayor es el punto, más fuerte es el terremoto.',
   // fin des tsunamis
+  // la foudre (lot 68)
+  'lightning.label.earth': 'Dónde caen los rayos',
+  'lightning.label.jupiter': 'Los rayos de Júpiter',
+  'lightning.lead.earth':
+    'Cada segundo se encienden unos {count} rayos en la Tierra, de día y de noche. La mayoría sobre tierra, cerca del ecuador, donde el Sol calienta más el suelo.',
+  'lightning.lead.jupiter':
+    'Júpiter también tiene rayos. La sonda Juno los oyó por radio durante sus {flybys} primeros pasos muy cerca del planeta, del {from} al {to}: {whistlers} silbidos y {sferics} chasquidos. En la Tierra, los rayos son más comunes cerca del ecuador. En Júpiter, cerca de los polos.',
+  'lightning.when': 'Qué mapa',
+  'lightning.when.year': 'Todo el año',
+  'lightning.when.scene': 'El mes de la escena',
+  'lightning.run': 'Ver pasar los doce meses',
+  'lightning.stop': 'Parar',
+  'lightning.season':
+    'En el mes mostrado, {month}, el {share} % de los rayos está en la mitad norte de la Tierra. Los rayos siguen al verano.',
+  'lightning.where': 'Ir a un lugar',
+  'lightning.where.most': 'Donde más caen',
+  'lightning.where.city': 'Ciudades',
+  'lightning.place':
+    '{place}: unos {count} rayos al año en un cuadrado de 10 km de lado.',
+  'lightning.place.first':
+    'Ningún otro lugar de la Tierra recibe tantos. De noche, el viento de las montañas encuentra el aire cálido y húmedo del lago, y nace la tormenta.',
+  'lightning.place.times': 'Es {times} veces menos que «{first}».',
+  'lightning.place.month': 'El mes con más rayos: {month}.',
+  'lightning.year': 'Rayos en un cuadrado de 10 km de lado, mes a mes: {list}.',
+  'lightning.legend.year': 'Rayos en un año, en un cuadrado de 10 km de lado',
+  'lightning.legend.month':
+    'Rayos en este mes, en un cuadrado de 10 km de lado',
+  'lightning.legend.from': '{count} o más',
+  'lightning.sferic': 'De aquí venía un chasquido',
+  'lightning.whistler': 'De aquí subía un silbido',
+  'lightning.note.earth':
+    'El mapa es un promedio de {first} a {last}. Viene de antenas en el suelo, que oyen el chasquido de radio de cada rayo. Se les escapan algunos: {heard} por segundo, frente a {seen} para los satélites. Las pequeñas chispas no son rayos registrados: Galaxy las dibuja al azar, donde dice el mapa, al ritmo real de la Tierra.',
+  'lightning.note.jupiter':
+    'Cada marca es el centro de una zona muy grande: el rayo estaba en algún punto alrededor. Galaxy leyó las marcas en el mapa impreso en el artículo. Donde se superponen, una puede valer por varias. Donde no hay ninguna, quizá Juno no pasó lo bastante cerca.',
+  'lightning.safety':
+    'Si oye el trueno, el rayo ya puede alcanzarle. Ningún lugar al aire libre es seguro: entre a resguardarse.',
+  // fin de la foudre
   // ── les jets des mondes glacés (lot 66) ──
   'icejets.label.enceladus': 'Géiseres',
   'icejets.label.triton': 'Géiseres vistos en 1989',

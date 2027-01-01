@@ -56,6 +56,7 @@ import type { AncientEarthLayer } from './ancientEarthLayer';
 import type { MoonFlashLayer } from './moonFlashLayer';
 import type { NewCraterLayer } from './newCraterLayer';
 import type { IceJetLayer } from './iceJetLayer';
+import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { TransitStage } from './transitStage';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -315,6 +316,7 @@ export function setupTourPlayer(
   let newCraters: NewCraterLayer | undefined;
   let iceJets: IceJetLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
+  let lightning: LightningLayer | undefined;
   let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
@@ -491,6 +493,7 @@ export function setupTourPlayer(
       case 'showNewCraters':
       case 'showIceJets':
       case 'showTsunamis':
+      case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
       case 'showPlates':
@@ -612,6 +615,7 @@ export function setupTourPlayer(
     newCraters?.hide();
     iceJets?.hide();
     tsunamis?.hide();
+    lightning?.hide();
     transitStage?.hide();
     ancientEarth?.hide();
     ancientEarth?.hidePlates();
@@ -876,6 +880,31 @@ export function setupTourPlayer(
         if (!chunk || run.cancelled) return;
         transitStage ??= chunk.createTransitStage();
         transitStage.show(view);
+      },
+      showLightning: async ({ world, month = 0, place }) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./lightningLayer').catch(() => null);
+        lightning ??= chunk?.lightningLayer(globeEnvironment);
+        if (!lightning) return false;
+        if (world === 'jupiter') {
+          const file = await lightning.load(world).catch(() => null);
+          if (!file || run.cancelled) return false;
+          lightning.showJupiter(file);
+          return placeDive.dive(lightning.dive(world, null, true));
+        }
+        const file = await lightning.load(world).catch(() => null);
+        if (!file || run.cancelled) return false;
+        const picked = file.places.find(({ id }) => id === place) ?? null;
+        const shown = await lightning
+          .showEarth(file, month, picked)
+          .catch(() => false);
+        if (!shown || run.cancelled) return false;
+        return placeDive.dive(lightning.dive(world, picked, true));
       },
       showTsunamis: async (view) => {
         if (xrTourBridge.isPresenting()) {

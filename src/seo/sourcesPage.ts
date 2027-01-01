@@ -82,6 +82,7 @@ import { ANCIENT_EARTH } from './ancientEarthFile';
 import { MOON_FLASH_FILE } from './moonFlashFile';
 import { jetsOf } from '@/core/iceJets';
 import { ICE_JET_FILE } from './iceJetFile';
+import { EARTH_LIGHTNING, JUPITER_LIGHTNING } from './lightningFile';
 import { TSUNAMI_FILE } from './tsunamiFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
 import {
@@ -2539,6 +2540,51 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Pour les ${waveTold} tsunamis racontés un par un, Galaxy calcule la route de la vague avec la seule profondeur de la mer (${waveDepths}), puis la compare aux marégraphes ; la fiche de la Terre donne l’écart. Une heure relevée passe toujours avant une heure calculée. Autres faits : ${waveFacts}.`,
         es: `Para los ${waveTold} tsunamis contados uno a uno, Galaxy calcula el camino de la ola solo con la profundidad del mar (${waveDepths}) y luego lo compara con los mareógrafos; la ficha de la Tierra da la diferencia. Una hora medida siempre va antes que una calculada. Otros datos: ${waveFacts}.`,
         'pt-BR': `Para os ${waveTold} tsunamis contados um a um, o Galaxy calcula o caminho da onda só com a profundidade do mar (${waveDepths}) e depois o compara com os marégrafos; a ficha da Terra dá a diferença. Uma hora medida sempre vem antes de uma calculada. Outros fatos: ${waveFacts}.`,
+      })}</p>`
+    )
+  );
+  const { source: boltSource, pages: boltPages } = EARTH_LIGHTNING;
+  const boltYears = [
+    EARTH_LIGHTNING.first,
+    EARTH_LIGHTNING.last,
+    EARTH_LIGHTNING.satellites,
+  ].map(String);
+  const boltHeard = Math.round(EARTH_LIGHTNING.perSecond).toLocaleString(
+    INTL_LOCALE[locale]
+  );
+  const boltRead = formatIsoDay(
+    EARTH_LIGHTNING.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const boltBase = `${link(boltSource.url, boltSource.title)} (${boltSource.authors}, ${link(boltSource.licenceUrl, boltSource.licence)})`;
+  const boltRate = link(boltPages.satellites, 'UAH');
+  const boltFacts = `${link(boltPages.maracaibo, 'NASA 1')}, ${link(boltPages.land, 'NASA 2')}, ${link(boltPages.storm, 'NSSL')}, ${link(boltPages.safety, 'NWS')}`;
+  const { source: junoSource, heard: junoHeard } = JUPITER_LIGHTNING;
+  const junoBase = `${link(junoSource.url, junoSource.title)} (${junoSource.authors}, ${link(junoSource.licenceUrl, junoSource.licence)})`;
+  const junoCounts = [junoHeard.whistlers, junoHeard.sferics].map((count) =>
+    count.toLocaleString(INTL_LOCALE[locale])
+  );
+  const junoPage = link(JUPITER_LIGHTNING.page, 'NASA');
+  sections.push(
+    docSection(
+      'lightning',
+      L({
+        en: 'Lightning, on Earth and on Jupiter',
+        fr: 'La foudre, sur Terre et sur Jupiter',
+        es: 'Los rayos, en la Tierra y en Júpiter',
+        'pt-BR': 'Os raios, na Terra e em Júpiter',
+      }),
+      `<p>${L({
+        en: `The map of the Earth is the average of ${boltYears[0]} to ${boltYears[1]} in ${boltBase}, read on ${boltRead}: the flashes heard by radio antennas on the ground, both those that strike the ground and those that stay in the clouds. They miss some: about ${boltHeard} a second, against ${boltYears[2]} seen by satellites (${boltRate}). The sparks are drawn at random from this map. Other facts: ${boltFacts}.`,
+        fr: `La carte de la Terre est la moyenne de ${boltYears[0]} à ${boltYears[1]} de ${boltBase}, lu le ${boltRead} : les éclairs entendus par des antennes radio au sol, ceux qui touchent le sol et ceux qui restent dans les nuages. Elles en manquent : environ ${boltHeard} par seconde, contre ${boltYears[2]} vus par les satellites (${boltRate}). Les étincelles sont tirées au hasard d’après cette carte. Autres faits : ${boltFacts}.`,
+        es: `El mapa de la Tierra es el promedio de ${boltYears[0]} a ${boltYears[1]} de ${boltBase}, leído el ${boltRead}: los rayos oídos por antenas de radio en el suelo, tanto los que llegan al suelo como los que se quedan en las nubes. Se les escapan algunos: unos ${boltHeard} por segundo, frente a ${boltYears[2]} vistos por los satélites (${boltRate}). Las chispas se dibujan al azar según este mapa. Otros datos: ${boltFacts}.`,
+        'pt-BR': `O mapa da Terra é a média de ${boltYears[0]} a ${boltYears[1]} de ${boltBase}, lido em ${boltRead}: os raios ouvidos por antenas de rádio no chão, tanto os que atingem o chão quanto os que ficam nas nuvens. Elas perdem alguns: cerca de ${boltHeard} por segundo, contra ${boltYears[2]} vistos pelos satélites (${boltRate}). As faíscas são sorteadas a partir desse mapa. Outros fatos: ${boltFacts}.`,
+      })}</p><p>${L({
+        en: `For Jupiter, Juno heard ${junoCounts[0]} whistles and ${junoCounts[1]} crackles. Galaxy reads their places on the map printed in ${junoBase}; where marks overlap, one can stand for several. Lightning there is most often seen near the poles (${junoPage}).`,
+        fr: `Pour Jupiter, Juno a entendu ${junoCounts[0]} sifflements et ${junoCounts[1]} craquements. Galaxy lit leurs places sur la carte imprimée dans ${junoBase} ; là où des marques se recouvrent, une seule peut en valoir plusieurs. La foudre s’y voit le plus souvent près des pôles (${junoPage}).`,
+        es: `En Júpiter, Juno oyó ${junoCounts[0]} silbidos y ${junoCounts[1]} chasquidos. Galaxy lee sus lugares en el mapa impreso en ${junoBase}; donde las marcas se superponen, una puede valer por varias. Allí los rayos se ven sobre todo cerca de los polos (${junoPage}).`,
+        'pt-BR': `Em Júpiter, a Juno ouviu ${junoCounts[0]} assobios e ${junoCounts[1]} estalos. O Galaxy lê seus lugares no mapa impresso em ${junoBase}; onde as marcas se sobrepõem, uma pode valer por várias. Lá os raios são vistos principalmente perto dos polos (${junoPage}).`,
       })}</p>`
     )
   );

@@ -1,0 +1,51 @@
+/* La foudre (lot 68) : la légende, et l'année d'un endroit en douze barres. */
+.bi-lightning-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin: var(--sp-2) 0;
+  padding: 0;
+  list-style: none;
+}
+.bi-lightning-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+.bi-lightning-dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.bi-lightning-year {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  align-items: end;
+  margin: var(--sp-2) 0;
+}
+.bi-lightning-year[hidden] {
+  display: none;
+}
+.bi-lightning-bar {
+  display: grid;
+  grid-template-rows: 3rem auto;
+  gap: 2px;
+  align-items: end;
+  color: var(--ink-dim);
+  text-align: center;
+}
+.bi-lightning-bar i {
+  display: block;
+  min-height: 1px;
+  border-radius: 3px 3px 0 0;
+  background: #ffab45;
+}
+.bi-lightning-bar.is-shown {
+  color: var(--ink);
+  font-weight: 600;
+}
+.bi-lightning-bar.is-shown i {
+  background: #fff7b0;
+}

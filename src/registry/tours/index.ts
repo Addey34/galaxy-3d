@@ -117,6 +117,8 @@ function toStep(step: TourStepRecord, where: string): TourStep {
         place: step.place,
         compare: step.compare,
       };
+    case 'showLightning':
+      return { ...step };
     case 'showTsunamis':
       return { kind: 'showTsunamis', view: step.view };
     case 'showIceJets':

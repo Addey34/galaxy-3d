@@ -11634,6 +11634,18 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## La foudre de la Terre et de Jupiter (lot 68, 2027-01-01)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et dans celle de Jupiter, et la visite `lightning-worlds` (étape `showLightning`). Terre : la carte de l'année, d'un mois ou du mois de la scène, douze mois à faire défiler, et un endroit à la fois avec ses douze barres. Jupiter : les endroits d'où Juno a entendu la foudre.
+
+**Le choix du relevé.** Les comptes des satellites de la NASA (LIS et OTD) ne se téléchargent qu'avec un compte. WGLC (réseau radio WWLLN) est ouvert mais n'entend presque rien en Afrique : il aurait montré un continent calme là où les satellites voient le deuxième endroit le plus foudroyé du monde. FLASHMAP (GLD360 et NLDN) retrouve l'ordre des satellites : Maracaibo, puis l'est du Congo. C'est le témoin de `lightning:generate`. Il manque des éclairs (28 par seconde contre 46) : la fiche le dit, et ne compare que des nombres du même relevé.
+
+**La carte.** Un octet par case d'un demi-degré, échelle logarithmique (`core/lightning.densityOf`), l'année et les mois ayant chacun la leur. Les coordonnées du fichier sont le COIN de la case : le calage a été vérifié contre WGLC. `components/celestial/LightningMap` est une coque au-dessus des nuages qui ne dépend pas du Soleil et s'efface de près. Les comptes se disent sur un carré de dix kilomètres de côté, pour rester ronds partout.
+
+**Les étincelles** sont un dessin : tirées au hasard d'après la carte montrée, au rythme mondial vu par les satellites. Elles s'arrêtent quand le visiteur demande moins de mouvement : celles d'une seconde restent alors immobiles.
+
+**Jupiter.** Les listes de Juno ne sont pas publiées, leur carte l'est (Imai et al. 2019, CC BY 4.0). Le script retrouve étoiles et croix par leur couleur et leur forme, cale la carte sur ses graduations, et garde des ENDROITS, jamais un compte : les marques se recouvrent. Une plongée (`ui/placeDive`) atteint depuis ce lot tout monde de rayon connu ; elle refusait en silence ceux qui ne portent aucun nom.
+
 ## Les jets des mondes glacés (lot 66, 2027-01-01)
 
 **Ce que voit l'utilisateur.** Un bloc « Geysers » dans la fiche d'Encelade, de Triton et d'Europe. Encelade : un trait de lumière par geyser, posé dans le cercle où se trouve sa source, et la distance à Saturne à la date affichée (bouton vers le moment le plus fort). Triton : les deux panaches confirmés, à leur vraie hauteur. Europe : deux points d'interrogation, aucun jet. La visite `ice-geysers` et les visites d'Encelade et de Neptune s'en servent (étape `showIceJets`, `world`, `place` : un endroit du relevé, ou une vue de `JET_VIEWS`).
