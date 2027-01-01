@@ -2539,5 +2539,27 @@ export const cardFr: Record<CardMessageKey, string> = {
   'journal.sources':
     'Les événements viennent des relevés dérivés de Galaxy (survols, mises en orbite, contacts, périhélies, périjoves) ; les observations, de ses fiches de produits et profils atmosphériques.',
   'journal.back': 'Revenir au journal',
+  'stones.title': 'D’où venaient ces pierres',
+  'stones.close': 'Fermer les chemins des pierres',
+  'stones.pick': 'Choisir une pierre',
+  'stones.all': 'Toutes ensemble',
+  'stones.lead':
+    'Des caméras, des radars et une fois un télescope ont mesuré la chute de ces pierres, assez bien pour calculer le chemin qu’elles suivaient autour du Soleil.',
+  'stones.open': 'Voir leurs chemins',
+  'stones.about.all':
+    'Les chemins de {count} pierres avant qu’elles ne touchent la Terre. {reach} d’entre elles allaient jusqu’à la ceinture d’astéroïdes, entre Mars et Jupiter ; les autres restaient plus près du Soleil.',
+  'stones.about.one':
+    '{name}, {country}, {date}. Son chemin allait de {near} à {far} UA du Soleil (1 UA : la distance de la Terre au Soleil). Un tour durait {years} ans.',
+  'stones.margin':
+    'Le point le plus loin est connu à {margin} UA près : c’est le trait épais.',
+  'stones.inner': 'Elle n’allait pas jusqu’à la ceinture d’astéroïdes.',
+  'stones.day': 'Aller au jour de sa chute',
+  'stones.note':
+    'Le trait est le chemin calculé tel qu’il était avant que la Terre n’attire la pierre ; en pointillé, la partie sous le plan de l’orbite de la Terre. La pierre elle-même n’est pas dessinée. Une liste de 2025 compte {known} chutes ainsi mesurées ; celles-ci ont toutes été calculées de la même façon.',
+  'stones.more': 'Comment on le sait',
+  'stones.belt': 'ceinture d’astéroïdes',
+  'stones.belt.source': 'ceinture d’astéroïdes : JPL',
+  'stones.far': 'au plus loin : {au} UA',
+  'stones.meet': 'la Terre, {date}',
   'journal.back.dismiss': 'Oublier le retour',
 };

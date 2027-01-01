@@ -25,6 +25,8 @@ export interface ObservationActions {
   showFrontier(view: FrontierView): void;
   /** Dessine une route sur son sol (rover, astronautes) et la cadre ; rend ce qu'on en sait à la date de la scène. */
   showRoute(route: RouteName): Promise<RouteSummary | null | undefined>;
+  /** Dessine le chemin d'une pierre filmée autour du Soleil, ou de toutes (`all`), avec sa carte. */
+  showStones(stone: string): void;
   /** Ouvre la vue du voisinage solaire. */
   openNeighbourhood(): void;
   /** Ouvre le laboratoire scientifique (GAL-SCIENCE-LAB-001), au besoin sur un monde ou une expérience. */

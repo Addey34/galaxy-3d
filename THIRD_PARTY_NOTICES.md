@@ -760,6 +760,14 @@ an adaptation (the meteorites seen falling, those of one tonne or more, those fr
 Mars; months as numbers, weights in grams, coordinates to three decimals) made by
 `scripts/generate-meteorites.mjs`, and is shared under the same licence.
 
+**Orbits of observed meteorite falls** (`public/assets/meteorites/orbits.json`). Adapted from the tables of
+M. Granvik and P. Brown, "Identification of meteorite source regions in the Solar System" (2018)
+(<https://arxiv.org/abs/1804.07229>), published under Creative Commons Attribution 4.0
+(CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>, read on 2027-01-01). Changes made by
+`scripts/generate-stone-orbits.mjs`: three tables merged, accents restored in the names, the position on the
+orbit at the time of the fall computed. Dates and countries are checked against P. Shober (2025)
+(<https://arxiv.org/abs/2508.08409>, CC BY 4.0).
+
 **Impact craters** (`public/assets/craters/earth.json`). Adapted from Table 1 of M. Schmieder and
 D. A. Kring, "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial
 Impact Structures and Deposits", Astrobiology 20, 91-141 (2020)

@@ -2533,5 +2533,27 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.sources':
     'Los eventos proceden de los registros derivados de Galaxy (sobrevuelos, inserciones en órbita, contactos, perihelios, perijovios); las observaciones, de sus fichas de productos y perfiles atmosféricos.',
   'journal.back': 'Volver al diario',
+  'stones.title': 'De dónde venían estas piedras',
+  'stones.close': 'Cerrar los caminos de las piedras',
+  'stones.pick': 'Elegir una piedra',
+  'stones.all': 'Todas juntas',
+  'stones.lead':
+    'Cámaras, radares y una vez un telescopio midieron la caída de estas piedras, lo bastante bien para calcular el camino que seguían alrededor del Sol.',
+  'stones.open': 'Ver sus caminos',
+  'stones.about.all':
+    'Los caminos de {count} piedras antes de chocar con la Tierra. {reach} de ellas llegaban hasta el cinturón de asteroides, entre Marte y Júpiter; las demás se quedaban más cerca del Sol.',
+  'stones.about.one':
+    '{name}, {country}, {date}. Su camino iba de {near} a {far} UA del Sol (1 UA: la distancia de la Tierra al Sol). Una vuelta duraba {years} años.',
+  'stones.margin':
+    'El punto más lejano se conoce con un margen de {margin} UA: es el trazo grueso.',
+  'stones.inner': 'No llegaba al cinturón de asteroides.',
+  'stones.day': 'Ir al día de su caída',
+  'stones.note':
+    'La línea es el camino calculado tal como era antes de que la Tierra atrajera la piedra; en puntos, la parte situada bajo el plano de la órbita de la Tierra. La piedra en sí no se dibuja. Una lista de 2025 cuenta {known} caídas medidas así; estas se calcularon todas con el mismo método.',
+  'stones.more': 'Cómo lo sabemos',
+  'stones.belt': 'cinturón de asteroides',
+  'stones.belt.source': 'cinturón de asteroides: JPL',
+  'stones.far': 'lo más lejos: {au} UA',
+  'stones.meet': 'la Tierra, {date}',
   'journal.back.dismiss': 'Olvidar el regreso',
 };

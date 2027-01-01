@@ -11544,6 +11544,17 @@ Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc d�
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
 
+## Les chemins des pierres filmées (lot 53, 2027-01-01)
+
+**Ce que voit l'utilisateur.** La fiche de la Terre, et la couche des météorites, ouvrent une carte : vingt-cinq pierres dont la chute a été mesurée, leur orbite d'avant la chute, toutes ensemble ou une par une, un bouton vers le jour de la chute. Visite `stones-before-the-fall` ; étape de visite `showStoneOrbit`.
+
+**La donnée** (`scripts/generate-stone-orbits.mjs`, `public/assets/meteorites/orbits.json`). Granvik et Brown 2018, CC BY 4.0, une seule équipe et une seule méthode pour toutes les pierres. Les chutes plus récentes ont chacune leur article, souvent sans licence ouverte : elles ne sont pas reprises. Trois témoins, sans lesquels rien n'est écrit :
+- une pierre tombée a touché la Terre, donc son orbite passe à la distance et à la longitude où la Terre se trouvait à l'instant de la chute : 0,005 UA au pire ;
+- le point le plus proche et le plus loin, publiés dans une autre table, se recalculent depuis le demi-grand axe et l'excentricité ;
+- date et pays viennent aussi d'une seconde liste. Le lieu de la table n'est pas repris : Košice y a sa latitude et sa longitude échangées.
+
+**Le dessin** (`ui/stoneOrbitLayer.ts`). Couche d'instrument 2D : la ligne, jamais la pierre. Le pointillé est la partie sous le plan de l'orbite de la Terre ; le trait épais, la marge publiée du point le plus loin. La ceinture est une zone (demi-grands axes de 2,0 à 3,2 UA, définition du JPL) ; les points qui la remplissent en Explo sont ceux de la couche des petits corps, et ils tombent dedans sans que rien ne les y force. La toile, les noms et le cadrage sont ceux des frontières, sortis dans `ui/instrumentCanvas.ts`. Une seule des deux couches à la fois : leurs cartes ont la même place.
+
 ## La poussière de Mars, jour par jour (lot 52, 2027-01-01)
 
 **Ce que voit l'utilisateur.** La fiche de Mars porte un bloc « La poussière dans l'air à cette date » : un mot sur le ciel du jour, la part de lumière que la poussière arrête, l'année martienne en un trait, cinq jours à voir, une case pour retirer le voile. Le globe se voile à la date de la scène ; hors du relevé (septembre 2006 à février 2021), il est nu et la fiche le dit. Une visite, `mars-dust-storms`, raconte juin 2018.

@@ -91,6 +91,8 @@ function toStep(step: TourStepRecord, where: string): TourStep {
       };
     case 'showFrontiers':
       return { kind: 'showFrontiers', view: step.view };
+    case 'showStoneOrbit':
+      return { kind: 'showStoneOrbit', stone: step.stone };
     case 'showRoute':
       return { kind: 'showRoute', route: step.route };
   }

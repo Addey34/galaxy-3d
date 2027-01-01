@@ -74,6 +74,8 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
 - **Poussière de Mars** : de 2006 à 2021, le globe se voile à la date de la scène comme la réanalyse
   OpenMARS le dit, jour martien par jour martien ; hors de ces dates, la fiche le dit et rien n'est
   dessiné.
+- **Pierres filmées** : la fiche de la Terre dessine le chemin que suivaient autour du Soleil des
+  météorites dont la chute a été mesurée, avec la marge publiée du point le plus loin.
 - **Découverte** : la fiche dit ce que les sources primaires déclarent de la découverte d'un corps
   (table des satellites du JPL, Small-Body Database, fiches du NSSDCA), chaque affirmation avec sa
   source et sa date de lecture, et ce qu'on en savait à la date de la scène. Pour un corps qui a

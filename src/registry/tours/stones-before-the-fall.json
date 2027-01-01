@@ -1,0 +1,152 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "stones-before-the-fall",
+  "title": {
+    "en": "Where the stones of the sky came from",
+    "fr": "D’où venaient les pierres du ciel",
+    "es": "De dónde venían las piedras del cielo",
+    "pt-BR": "De onde vinham as pedras do céu"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1959-04-07T19:30:00Z"
+      }
+    },
+    {
+      "kind": "showStoneOrbit",
+      "stone": "pribram"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "7 April 1959, Czechoslovakia. Two stations are photographing the sky when a ball of fire goes by, and stones are then found near Příbram. For the first time, we can work out where a stone from the sky came from. This line is its path around the Sun.",
+        "fr": "7 avril 1959, en Tchécoslovaquie. Deux stations photographient le ciel quand une boule de feu passe, et on retrouve ensuite des pierres près de Příbram. Pour la première fois, on peut calculer d’où venait une pierre du ciel. Ce trait est son chemin autour du Soleil.",
+        "es": "7 de abril de 1959, en Checoslovaquia. Dos estaciones fotografían el cielo cuando pasa una bola de fuego, y luego se encuentran piedras cerca de Příbram. Por primera vez se puede calcular de dónde venía una piedra del cielo. Esta línea es su camino alrededor del Sol.",
+        "pt-BR": "7 de abril de 1959, na Tchecoslováquia. Duas estações fotografam o céu quando passa uma bola de fogo, e depois são encontradas pedras perto de Příbram. Pela primeira vez, é possível calcular de onde vinha uma pedra do céu. Esta linha é o seu caminho ao redor do Sol."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "It went out beyond the asteroid belt, the grey band between Mars and Jupiter, then came back towards the Sun. One lap took 3.7 years. Each time, it crossed the distance of the Earth’s orbit. That evening, the Earth was right there.",
+        "fr": "Elle partait au-delà de la ceinture d’astéroïdes, la bande grise entre Mars et Jupiter, puis revenait vers le Soleil. Un tour durait 3,7 ans. Chaque fois, elle repassait à la distance où tourne la Terre. Ce soir-là, la Terre était juste là.",
+        "es": "Se alejaba más allá del cinturón de asteroides, la banda gris entre Marte y Júpiter, y luego volvía hacia el Sol. Una vuelta duraba 3,7 años. Cada vez pasaba por la distancia a la que gira la Tierra. Aquella noche, la Tierra estaba justo ahí.",
+        "pt-BR": "Ela ia além do cinturão de asteroides, a faixa cinza entre Marte e Júpiter, e depois voltava em direção ao Sol. Uma volta durava 3,7 anos. A cada vez, passava pela distância em que a Terra gira. Naquela noite, a Terra estava bem ali."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2007-07-20T19:13:00Z"
+      }
+    },
+    {
+      "kind": "showStoneOrbit",
+      "stone": "bunburra-rockhole"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 July 2007, Australia. Here is an odd one: almost all of its path lies inside the Earth’s orbit, and one lap took less than 10 months. Paths like this change slowly, each time a stone passes near a planet.",
+        "fr": "20 juillet 2007, en Australie. En voici une drôle : presque tout son chemin tient à l’intérieur de l’orbite de la Terre, et un tour durait moins de 10 mois. Un chemin comme celui-là change peu à peu, chaque fois que la pierre passe près d’une planète.",
+        "es": "20 de julio de 2007, en Australia. Esta es rara: casi todo su camino cabe dentro de la órbita de la Tierra, y una vuelta duraba menos de 10 meses. Un camino así cambia poco a poco, cada vez que la piedra pasa cerca de un planeta.",
+        "pt-BR": "20 de julho de 2007, na Austrália. Esta é curiosa: quase todo o seu caminho cabe dentro da órbita da Terra, e uma volta durava menos de 10 meses. Um caminho assim muda aos poucos, cada vez que a pedra passa perto de um planeta."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2008-10-07T02:45:00Z"
+      }
+    },
+    {
+      "kind": "showStoneOrbit",
+      "stone": "almahata-sitta"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "7 October 2008, Sudan. This one was seen coming: a telescope in Arizona had found it about 20 hours earlier. It was the first time an asteroid was spotted before it hit the Earth. Its path stayed closer to the Sun and did not reach the belt. Its pieces were found in the desert.",
+        "fr": "7 octobre 2008, au Soudan. Celle-là, on l’a vue venir : un télescope d’Arizona l’avait découverte environ 20 heures plus tôt. C’était la première fois qu’on repérait un astéroïde avant qu’il ne touche la Terre. Son chemin restait plus près du Soleil et n’atteignait pas la ceinture. On a retrouvé ses morceaux dans le désert.",
+        "es": "7 de octubre de 2008, en Sudán. A esta la vieron venir: un telescopio de Arizona la había descubierto unas 20 horas antes. Era la primera vez que se detectaba un asteroide antes de que chocara con la Tierra. Su camino se quedaba más cerca del Sol y no llegaba al cinturón. Sus trozos se encontraron en el desierto.",
+        "pt-BR": "7 de outubro de 2008, no Sudão. Esta foi vista chegando: um telescópio do Arizona a havia descoberto cerca de 20 horas antes. Era a primeira vez que se detectava um asteroide antes de ele atingir a Terra. Seu caminho ficava mais perto do Sol e não chegava ao cinturão. Seus pedaços foram encontrados no deserto."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2012-04-22T14:36:00Z"
+      }
+    },
+    {
+      "kind": "showStoneOrbit",
+      "stone": "sutter-s-mill"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "22 April 2012, California. This dark stone came in fast, at more than 28 km per second. Its long path ran from the region of Mercury to near that of Jupiter, a little like some comets. The thick stroke is what we do not know well: how far it really went.",
+        "fr": "22 avril 2012, en Californie. Cette pierre sombre arrive vite, à plus de 28 km par seconde. Son long chemin allait de la région de Mercure jusque près de celle de Jupiter, un peu comme certaines comètes. Le trait épais, c’est ce qu’on sait mal : jusqu’où elle allait vraiment.",
+        "es": "22 de abril de 2012, en California. Esta piedra oscura llegó deprisa, a más de 28 km por segundo. Su largo camino iba de la región de Mercurio hasta cerca de la de Júpiter, un poco como algunos cometas. El trazo grueso es lo que se sabe mal: hasta dónde llegaba de verdad.",
+        "pt-BR": "22 de abril de 2012, na Califórnia. Esta pedra escura chegou depressa, a mais de 28 km por segundo. Seu longo caminho ia da região de Mercúrio até perto da de Júpiter, um pouco como alguns cometas. O traço grosso é o que não se sabe bem: até onde ela ia de verdade."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-02-15T03:20:00Z"
+      }
+    },
+    {
+      "kind": "showStoneOrbit",
+      "stone": "chelyabinsk"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 February 2013, Russia. A rock about 18 metres wide bursts above Chelyabinsk. Its path ran from the asteroid belt to near the orbit of Venus. No telescope saw it coming: it arrived from almost the same direction as the Sun, where they cannot look.",
+        "fr": "15 février 2013, en Russie. Un rocher large d’environ 18 mètres éclate au-dessus de Tcheliabinsk. Son chemin allait de la ceinture d’astéroïdes jusque près de l’orbite de Vénus. Aucun télescope ne l’a vu venir : il arrivait presque de la direction du Soleil, là où ils ne peuvent pas regarder.",
+        "es": "15 de febrero de 2013, en Rusia. Una roca de unos 18 metros de ancho estalla sobre Cheliábinsk. Su camino iba del cinturón de asteroides hasta cerca de la órbita de Venus. Ningún telescopio la vio venir: llegaba casi desde la dirección del Sol, donde no pueden mirar.",
+        "pt-BR": "15 de fevereiro de 2013, na Rússia. Uma rocha com cerca de 18 metros de largura explode sobre Tcheliabinsk. Seu caminho ia do cinturão de asteroides até perto da órbita de Vênus. Nenhum telescópio a viu chegar: ela vinha quase da direção do Sol, para onde eles não podem olhar."
+      }
+    },
+    {
+      "kind": "showStoneOrbit",
+      "stone": "all"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Here are 25 stones together. 22 of them went as far as the belt. Each small dot is a real asteroid, at its place that day: that is where most meteorites come from, chips knocked off in collisions.",
+        "fr": "Voici 25 pierres ensemble. 22 d’entre elles allaient jusqu’à la ceinture. Chaque petit point est un vrai astéroïde, à sa place ce jour-là : c’est de là que viennent la plupart des météorites, des éclats arrachés par des chocs.",
+        "es": "Aquí están 25 piedras juntas. 22 de ellas llegaban hasta el cinturón. Cada puntito es un asteroide real, en su lugar de ese día: de ahí viene la mayoría de los meteoritos, esquirlas arrancadas por choques.",
+        "pt-BR": "Aqui estão 25 pedras juntas. 22 delas iam até o cinturão. Cada pontinho é um asteroide real, no seu lugar naquele dia: é de lá que vem a maioria dos meteoritos, lascas arrancadas por choques."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "And this is where they all ended up. To look at the other paths one by one, open the Earth’s card and choose “Where these stones came from”.",
+        "fr": "Et voici où elles ont toutes fini. Pour voir les autres chemins un par un, ouvrez la fiche de la Terre et choisissez « D’où venaient ces pierres ».",
+        "es": "Y aquí es donde terminaron todas. Para ver los demás caminos uno por uno, abra la ficha de la Tierra y elija «De dónde venían estas piedras».",
+        "pt-BR": "E foi aqui que todas terminaram. Para ver os outros caminhos um por um, abra a ficha da Terra e escolha “De onde vinham estas pedras”."
+      }
+    }
+  ]
+}

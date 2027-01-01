@@ -83,6 +83,8 @@ export type TourStep =
       frameKm?: number;
     }
   | { kind: 'showRoute'; route: RouteName }
+  /** Le chemin autour du Soleil d'une pierre filmée pendant sa chute, ou de toutes (`all`). */
+  | { kind: 'showStoneOrbit'; stone: string }
   /**
    * Saute à un événement de mission NOMMÉ par un sélecteur (GAL-MISSION-EXPLORATION-002) : survol, mise en
    * orbite, contact de surface, périhélie ou périjove. La date n'est jamais écrite dans la visite : l'hôte la
@@ -196,6 +198,8 @@ export interface TourRuntimeHost {
   setEdition(body: string, edition: string): Promise<boolean>;
   /** Allume les frontières et cadre cette vue ; résout une fois la caméra arrivée, ou la couche non chargée. */
   showFrontiers(view: FrontierView): Promise<void>;
+  /** Dessine le chemin d'une pierre (lot 53) et le cadre ; résout une fois la caméra arrivée. */
+  showStoneOrbit(stone: string): Promise<void>;
   /** Allume la couche (lots 42 et 50) ; `dive` : plonge sur l'événement de la date ou de ce nom. Faux si aucune plongée n'est partie. */
   showEvents(
     layer: GroundLayer,
@@ -532,6 +536,13 @@ export async function runTour(
       case 'showFrontiers':
         await untilSettledOrCancelled(
           host.showFrontiers(step.view),
+          signal,
+          undefined
+        );
+        break;
+      case 'showStoneOrbit':
+        await untilSettledOrCancelled(
+          host.showStoneOrbit(step.stone),
           signal,
           undefined
         );

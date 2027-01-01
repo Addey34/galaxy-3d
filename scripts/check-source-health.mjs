@@ -174,6 +174,8 @@ export function meteoritePages() {
   );
   const pages = new Map([
     ['https://data.nhm.ac.uk/dataset/metcat', 'Catalogue of Meteorites'],
+    ['https://arxiv.org/abs/1804.07229', 'meteorite source regions'],
+    ['https://arxiv.org/abs/2508.08409', 'meteorite-asteroid pairs'],
   ]);
   for (const { source, quote } of Object.values(worlds).flatMap(
     ({ proofs }) => proofs

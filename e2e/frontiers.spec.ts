@@ -78,7 +78,7 @@ test('chaque vue montre ce qu’elle annonce, dans les deux modes', async ({
     await card.evaluate((e) => e.scrollWidth - e.clientWidth)
   ).toBeLessThanOrEqual(0);
 
-  await card.locator('.frontier-close').dispatchEvent('click');
+  await card.locator('.instrument-close').dispatchEvent('click');
   await expect(card).toBeHidden();
   await expect(overlay).toBeHidden();
   await expect(page.locator('#frontiers-toggle')).not.toBeChecked();

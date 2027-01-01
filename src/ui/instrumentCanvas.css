@@ -1,0 +1,65 @@
+/* Une couche peinte à plat et sa carte (lots 36 et 53). Feuille externe : la CSP refuse un <style> injecté. */
+.instrument-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+.instrument-overlay[hidden] {
+  display: none;
+}
+.instrument-card {
+  position: fixed;
+  left: var(--sp-4);
+  bottom: calc(var(--sp-4) + env(safe-area-inset-bottom, 0px) + 84px);
+  z-index: 40;
+  width: 320px;
+  max-width: calc(100vw - 2 * var(--sp-4) - 56px);
+  max-height: 42vh;
+  overflow-y: auto;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  background: var(--surface-bg, rgba(12, 16, 28, 0.92));
+  color: var(--ink);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.instrument-card[hidden],
+body.is-capturing .instrument-card {
+  display: none;
+}
+.instrument-card h2 {
+  margin: 0 32px var(--sp-2) 0;
+  font-size: 0.95rem;
+}
+.instrument-card p {
+  margin: var(--sp-1) 0 0;
+}
+.instrument-card h3 {
+  margin: var(--sp-2) 0 var(--sp-1);
+  font-size: 0.8rem;
+}
+.instrument-card button {
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.instrument-card button:hover {
+  background: var(--control-bg-hover);
+}
+.instrument-card .instrument-close {
+  position: absolute;
+  top: var(--sp-1);
+  right: var(--sp-1);
+  min-width: 28px;
+}
+.instrument-card a {
+  color: inherit;
+}

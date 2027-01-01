@@ -38,6 +38,7 @@ import { setupPositionProvenance } from './positionProvenance';
 import { setupRingBlock } from './ringBlock';
 import { setupSamplesBlock } from './samplesBlock';
 import { setupShapeOriginBlock } from './shapeOriginBlock';
+import { setupStonesBlock } from './stonesBlock';
 import { setupSunSpotsBlock } from './sunSpotsBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
 import { setupSurfaceMeasureBlock } from './surfaceMeasureBlock';
@@ -63,6 +64,7 @@ export function setupCardBlocks(
   setupMoonShadowsBlock(api, bodyInfo);
   setupInteriorBlock(api, bodyInfo);
   setupSamplesBlock(api, bodyInfo);
+  setupStonesBlock(api, bodyInfo, observation);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft, approachCraft);

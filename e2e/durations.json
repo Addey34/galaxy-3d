@@ -75,6 +75,7 @@
     "e2e/returnedSamples.spec.ts": 12,
     "e2e/impactCraters.spec.ts": 25,
     "e2e/marsDust.spec.ts": 30,
+    "e2e/stoneOrbits.spec.ts": 35,
     "e2e/meteorites.spec.ts": 25,
     "e2e/interstellar.spec.ts": 44,
     "e2e/labAtmosphere.spec.ts": 41,

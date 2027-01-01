@@ -13,14 +13,7 @@ import { SQRT_K } from '@/core/ScaleService';
 import { convertDistanceKm } from '@/core/units';
 import { intlLocale, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
-
-export type OverlayText = [
-  text: string,
-  x: number,
-  y: number,
-  ink: string,
-  above?: boolean,
-];
+import type { OverlayText } from './instrumentCanvas';
 
 const AU_KM = 149_597_870.7;
 /** Combien de fois la distance du nez on dessine de queue. */
