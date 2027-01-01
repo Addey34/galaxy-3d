@@ -2812,6 +2812,44 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Plus le point est gros, plus l’eau est montée haut. Plus on remonte le temps, plus il en manque : personne ne les a notés.',
   'tsunamis.note.quakes': 'Plus le point est gros, plus le séisme est fort.',
   // fin des tsunamis
+  // la foudre (lot 68)
+  'lightning.label.earth': 'Où tombe la foudre',
+  'lightning.label.jupiter': 'La foudre de Jupiter',
+  'lightning.lead.earth':
+    'Chaque seconde, environ {count} éclairs s’allument sur la Terre, de jour comme de nuit. La plupart au-dessus des terres, près de l’équateur, là où le Soleil chauffe le plus le sol.',
+  'lightning.lead.jupiter':
+    'Jupiter aussi a des éclairs. La sonde Juno les a entendus à la radio pendant ses {flybys} premiers passages tout près de la planète, du {from} au {to} : {whistlers} sifflements et {sferics} craquements. Sur Terre, la foudre tombe surtout près de l’équateur. Sur Jupiter, c’est près des pôles.',
+  'lightning.when': 'Quelle carte',
+  'lightning.when.year': 'Toute l’année',
+  'lightning.when.scene': 'Le mois de la scène',
+  'lightning.run': 'Faire défiler les douze mois',
+  'lightning.stop': 'Arrêter',
+  'lightning.season':
+    'Au mois montré, {month}, {share} % de la foudre est dans la moitié nord de la Terre. La foudre suit l’été.',
+  'lightning.where': 'Aller à un endroit',
+  'lightning.where.most': 'Là où ça tombe le plus',
+  'lightning.where.city': 'Villes',
+  'lightning.place':
+    '{place} : environ {count} éclairs par an dans un carré de 10 km de côté.',
+  'lightning.place.first':
+    'Aucun autre endroit de la Terre n’en reçoit autant. La nuit, le vent des montagnes rencontre l’air chaud et humide du lac, et l’orage naît.',
+  'lightning.place.times': 'C’est {times} fois moins que « {first} ».',
+  'lightning.place.month': 'Le mois le plus chargé : {month}.',
+  'lightning.year':
+    'Éclairs dans un carré de 10 km de côté, mois par mois : {list}.',
+  'lightning.legend.year': 'Éclairs en un an, dans un carré de 10 km de côté',
+  'lightning.legend.month':
+    'Éclairs dans ce mois, dans un carré de 10 km de côté',
+  'lightning.legend.from': '{count} ou plus',
+  'lightning.sferic': 'Un craquement venait de là',
+  'lightning.whistler': 'Un sifflement montait de là',
+  'lightning.note.earth':
+    'La carte est une moyenne de {first} à {last}. Elle vient d’antennes posées au sol, qui entendent le craquement radio de chaque éclair. Elles en manquent : {heard} par seconde, contre {seen} pour les satellites. Les petites étincelles ne sont pas de vrais éclairs relevés : Galaxy les tire au hasard, là où la carte le dit, au vrai rythme de la Terre.',
+  'lightning.note.jupiter':
+    'Chaque marque est le milieu d’une très grande zone : l’éclair était quelque part autour. Galaxy a lu les marques sur la carte imprimée dans l’article. Là où elles se recouvrent, une seule peut en valoir plusieurs. Là où il n’y en a pas, Juno n’est peut-être pas passée assez près.',
+  'lightning.safety':
+    'Si vous entendez le tonnerre, la foudre peut déjà vous atteindre. Aucun endroit n’est sûr dehors : rentrez à l’abri.',
+  // fin de la foudre
   // ── les jets des mondes glacés (lot 66) ──
   'icejets.label.enceladus': 'Geysers',
   'icejets.label.triton': 'Geysers vus en 1989',

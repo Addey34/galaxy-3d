@@ -227,6 +227,30 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `lightning:generate` lit (lot 68) : les pages qui portent les phrases citées. */
+export const LIGHTNING_PAGES = [
+  {
+    url: 'https://www.uah.edu/news/research/earth-system-science-centers-lightning-research-is-vital',
+    word: 'closer to 46 flashes per second',
+  },
+  {
+    url: 'https://www.nasa.gov/centers-and-facilities/marshall/earths-new-lightning-capital-revealed/',
+    word: 'about 233 flashes per square kilometer per year',
+  },
+  {
+    url: 'https://www.nssl.noaa.gov/education/svrwx101/lightning/',
+    word: 'small hail particles called graupel',
+  },
+  {
+    url: 'https://www.weather.gov/safety/lightning-safety',
+    word: 'There is no safe place outside when thunderstorms are in the area',
+  },
+  {
+    url: 'https://science.nasa.gov/photojournal/nasas-juno-mission-captures-lightning-on-jupiter/',
+    word: 'can be seen most often near the poles',
+  },
+];
+
 /** Ce que `icejets:generate` lit (lot 66) : les pages qui portent les nombres cités, et la carte des geysers. */
 export const ICE_JET_PAGES = [
   {
@@ -375,6 +399,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...LIGHTNING_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'foudre',
   })),
   ...TSUNAMI_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -927,6 +956,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...LIGHTNING_PAGES,
     ...TSUNAMI_PAGES,
     ...ICE_JET_PAGES,
     ...NEW_CRATER_PAGES,

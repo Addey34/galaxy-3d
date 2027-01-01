@@ -825,6 +825,17 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Lightning** (`public/assets/lightning/`). Earth: Y. Qu et al. (2026), FLASHMAP, <https://doi.org/10.5281/zenodo.18925362>,
+derived from the GLD360 and NLDN networks of Vaisala, read on 2027-01-01. The record and the file are published under
+CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>); its README names CC BY-SA 4.0 instead, so the files Galaxy derives
+from it (`earth.json`, `earth-NN.bin`) are offered under CC BY-SA 4.0 (<https://creativecommons.org/licenses/by-sa/4.0/>),
+which satisfies both. Changes made by `scripts/generate-lightning.mjs`: flashes to
+the ground and inside clouds added together, averaged month by month over the years, divided by the area, and rounded to
+one byte on a logarithmic scale. Jupiter: M. Imai et al. (2019), Nature Communications 10, 2751, figure 3,
+<https://doi.org/10.1038/s41467-019-10708-w>, CC BY 4.0; changes: the places of the marks read from the image, the image
+itself not reproduced. The rate seen by satellites and the other facts are cited from NASA, NOAA and the University of
+Alabama in Huntsville.
+
 **Tsunamis and great earthquakes** (`public/assets/tsunamis/`). NOAA National Centers for Environmental Information / World
 Data Service: NCEI/WDS Global Historical Tsunami Database, <https://doi.org/10.7289/V5PN93H7>, and NCEI/WDS Global
 Significant Earthquake Database, <https://doi.org/10.7289/V5TD9V7K>; C. Amante and B. W. Eakins, ETOPO1 1 Arc-Minute

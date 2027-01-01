@@ -2800,6 +2800,44 @@ export const cardEn = {
     'The bigger the dot, the higher the water. The further back in time, the more are missing: nobody wrote them down.',
   'tsunamis.note.quakes': 'The bigger the dot, the stronger the earthquake.',
   // fin des tsunamis
+  // la foudre (lot 68)
+  'lightning.label.earth': 'Where lightning strikes',
+  'lightning.label.jupiter': 'Jupiter’s lightning',
+  'lightning.lead.earth':
+    'About {count} lightning flashes light up the Earth every second, day and night. Most are over land, near the equator, where the Sun heats the ground most.',
+  'lightning.lead.jupiter':
+    'Jupiter has lightning too. The Juno probe heard it on the radio during its first {flybys} passes close to the planet, from {from} to {to}: {whistlers} whistles and {sferics} crackles. On Earth, lightning is most common near the equator. On Jupiter, it is near the poles.',
+  'lightning.when': 'Which map',
+  'lightning.when.year': 'The whole year',
+  'lightning.when.scene': 'The month shown by the scene',
+  'lightning.run': 'Play the twelve months',
+  'lightning.stop': 'Stop',
+  'lightning.season':
+    'In the month shown, {month}, {share}% of the lightning is in the northern half of the Earth. Lightning follows summer.',
+  'lightning.where': 'Go to a place',
+  'lightning.where.most': 'Where it strikes most',
+  'lightning.where.city': 'Cities',
+  'lightning.place':
+    '{place}: about {count} flashes a year in a square 10 km on each side.',
+  'lightning.place.first':
+    'No other place on Earth gets as many. At night, the mountain wind meets the warm, damp air of the lake, and a storm is born.',
+  'lightning.place.times': 'That is {times} times less than {first}.',
+  'lightning.place.month': 'Busiest month: {month}.',
+  'lightning.year':
+    'Flashes in a square 10 km on each side, month by month: {list}.',
+  'lightning.legend.year': 'Flashes in a year, in a square 10 km on each side',
+  'lightning.legend.month':
+    'Flashes in this month, in a square 10 km on each side',
+  'lightning.legend.from': '{count} or more',
+  'lightning.sferic': 'A crackle was heard from here',
+  'lightning.whistler': 'A whistle came up from here',
+  'lightning.note.earth':
+    'The map is an average of {first} to {last}. It is made by antennas on the ground, which hear the radio crackle of each flash. They miss some: {heard} a second, against {seen} for the satellites. The little sparks are not real flashes: Galaxy draws them at random, where the map says, at the Earth’s true pace.',
+  'lightning.note.jupiter':
+    'Each mark is the middle of a very large area: the lightning was somewhere around it. Galaxy read the marks on the map printed in the article. Where they overlap, one can stand for several. Where there is no mark, Juno may simply not have passed close by.',
+  'lightning.safety':
+    'If you hear thunder, lightning can already reach you. Nowhere outside is safe: go indoors.',
+  // fin de la foudre
   // ── les jets des mondes glacés (lot 66) ──
   'icejets.label.enceladus': 'Geysers',
   'icejets.label.triton': 'Geysers seen in 1989',
