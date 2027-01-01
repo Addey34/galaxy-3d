@@ -21,6 +21,7 @@ import earthNamesIndex from '@/config/earthNamesIndex.json';
 import gazetteerAdoptionIndex from '@/config/gazetteerAdoptionIndex.json';
 import missionIndex from '@/config/missionIndex.json';
 import interiors from '@/config/interiorIndex.json';
+import fallenIndex from '@/config/meteoriteOriginIndex.json';
 import returnedSamples from '@/config/returnedSampleIndex.json';
 import craftPayloads from '@/config/craftPayloadIndex.json';
 import instrumentIndex from '@/config/instrumentIndex.json';
@@ -276,6 +277,33 @@ function returnedSampleRows(): CardBlockSourceRow[] {
   );
 }
 
+/** Une ligne par page lue : de combien de mondes elle compte les pierres tombées toutes seules (lot 50). */
+function fallenPieceRows(): CardBlockSourceRow[] {
+  return Object.entries(fallenIndex.sources).map(
+    ([key, { publisher, title, url, retrieved }]) => {
+      const n = Object.values(fallenIndex.worlds).filter((world) =>
+        world.sources.includes(key)
+      ).length;
+      const s = n > 1 ? 's' : '';
+      return {
+        index: 'meteoriteOriginIndex.json',
+        publisher,
+        title,
+        url,
+        usedBy: ['samples.fallen.label'],
+        coverage: (locale) =>
+          ({
+            en: `meteorites from ${count(n, locale)} world${s}`,
+            fr: `météorites de ${count(n, locale)} monde${s}`,
+            es: `meteoritos de ${count(n, locale)} mundo${s}`,
+            'pt-BR': `meteoritos de ${count(n, locale)} mundo${s}`,
+          })[locale],
+        asOf: retrieved,
+      };
+    }
+  );
+}
+
 function atmosphereProfileRows(): CardBlockSourceRow[] {
   const { providers, profiles, absent } = atmosphereProfileIndex;
   const none = Object.keys(absent).length;
@@ -432,6 +460,7 @@ export const CARD_BLOCK_INDEXES: Record<string, () => CardBlockSourceRow[]> = {
   'craftPayloadIndex.json': craftPayloadRows,
   'interiorIndex.json': interiorRows,
   'returnedSampleIndex.json': returnedSampleRows,
+  'meteoriteOriginIndex.json': fallenPieceRows,
   'placeObservationIndex.json': placeObservationRows,
   'discoveryIndex.json': discoveryRows,
   'atmosphereProfileIndex.json': atmosphereProfileRows,

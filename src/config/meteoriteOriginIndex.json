@@ -1,0 +1,106 @@
+{
+  "sources": {
+    "meteoriteCatalogue": {
+      "publisher": "Natural History Museum, London",
+      "title": "Catalogue of Meteorites",
+      "url": "https://data.nhm.ac.uk/dataset/metcat",
+      "retrieved": "2027-01-01"
+    },
+    "lunarCompendium": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Lunar Meteorite Compendium",
+      "url": "https://curator.jsc.nasa.gov/antmet/lmc/",
+      "retrieved": "2027-01-01"
+    },
+    "lunarList": {
+      "publisher": "Washington University in St. Louis",
+      "title": "Lunar meteorites",
+      "url": "https://sites.wustl.edu/meteoritesite/items/lunar-meteorites/",
+      "retrieved": "2027-01-01"
+    },
+    "martianCompendium": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Martian Meteorite Compendium",
+      "url": "https://curator.jsc.nasa.gov/antmet/mmc/introduction2017update.cfm",
+      "retrieved": "2027-01-01"
+    },
+    "tissint": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Martian Meteorite Compendium: Tissint",
+      "url": "https://curator.jsc.nasa.gov/antmet/mmc/Tissint.pdf",
+      "retrieved": "2027-01-01"
+    },
+    "hedCompendium": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "HED Compendium",
+      "url": "https://curator.jsc.nasa.gov/antmet/hed/index.cfm",
+      "retrieved": "2027-01-01"
+    },
+    "nasaMeteorites": {
+      "publisher": "NASA",
+      "title": "Meteors and Meteorites: Facts",
+      "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "worlds": {
+    "moon": {
+      "known": 150,
+      "massKg": 417,
+      "listed": 31,
+      "fell": 0,
+      "falls": [],
+      "sources": [
+        "meteoriteCatalogue",
+        "lunarCompendium",
+        "lunarList"
+      ]
+    },
+    "mars": {
+      "known": 104,
+      "massKg": null,
+      "listed": 37,
+      "fell": 4,
+      "falls": [
+        [
+          "Chassigny",
+          1815
+        ],
+        [
+          "Shergotty",
+          1865
+        ],
+        [
+          "Nakhla",
+          1911
+        ],
+        [
+          "Zagami",
+          1962
+        ],
+        [
+          "Tissint",
+          2011
+        ]
+      ],
+      "sources": [
+        "meteoriteCatalogue",
+        "martianCompendium",
+        "lunarList",
+        "tissint"
+      ]
+    },
+    "vesta": {
+      "known": null,
+      "massKg": null,
+      "listed": 478,
+      "fell": 56,
+      "falls": [],
+      "sources": [
+        "meteoriteCatalogue",
+        "hedCompendium",
+        "nasaMeteorites"
+      ]
+    }
+  }
+}

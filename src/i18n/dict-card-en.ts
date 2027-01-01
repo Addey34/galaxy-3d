@@ -64,6 +64,13 @@ export const cardEn = {
   'samples.scale':
     'The bars are to scale. The smallest loads are too thin to see.',
   'samples.back': 'Back on Earth on {day}.',
+  'samples.fallen.label': 'Fallen to Earth on their own',
+  'samples.fallen.moon':
+    'Asteroid impacts knocked stones off the Moon, and some of them fell here. In January 2024, NASA counted nearly {known} different ones, more than {mass} kg in all: more than the astronauts brought back. Nobody has yet seen one fall.',
+  'samples.fallen.mars':
+    'No mission has brought back a piece of Mars yet. But asteroid impacts sent some all the way to us: NASA counted {known} in 2017. {count} were seen falling: {falls}.',
+  'samples.fallen.vesta':
+    'A whole family of meteorites probably comes from Vesta. The catalogue of the Natural History Museum in London lists {listed} stones of it up to June 2002, {fell} of them seen falling.',
   'samples.place': 'See the place',
   'samples.under': 'less than a milligram',
   'samples.grains': 'more than {count} grains',
@@ -1198,6 +1205,19 @@ export const cardEn = {
   'earthEvents.fireballs.altitude': 'burst at an altitude of {altitude}',
   'earthEvents.fireballs.speed': '{speed} km/s',
   'earthEvents.fireballs.mass': 'about {mass} t',
+  'earthEvents.meteorites.label': 'Meteorites (Natural History Museum, London)',
+  'earthEvents.meteorites.note':
+    'Stones from the sky that people saw fall and then found, since the year 861, plus the heaviest found by chance (one tonne or more) and those from the Moon and Mars. Only the ones known at the date of the scene are drawn: go back in time and the map empties. The circle grows with the weight. The catalogue stops in June 2002.',
+  'earthEvents.meteorites.search': 'Find a meteorite by name',
+  'earthEvents.meteorites.stone': 'stone',
+  'earthEvents.meteorites.iron': 'iron',
+  'earthEvents.meteorites.mixed': 'stone and iron',
+  'earthEvents.meteorites.seen': 'seen falling',
+  'earthEvents.meteorites.found': 'found',
+  'earthEvents.meteorites.moon': 'from the Moon',
+  'earthEvents.meteorites.mars': 'from Mars',
+  'earthEvents.meteorites.vesta': 'probably from Vesta',
+  'earthEvents.meteorites.unweighed': 'weight not published',
   'obs.route': 'See the route it drove on Mars',
   'obs.satellites': 'Show the satellites in orbit',
   'obs.neighbourhood': 'Leave for the solar neighbourhood',

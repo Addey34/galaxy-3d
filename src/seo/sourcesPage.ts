@@ -69,6 +69,7 @@ import FLYBY_PLAN from '@/config/flybyEncounters.json';
 import { INTL_LOCALE } from '@/i18n/locales';
 import METEORS from '../../public/assets/sky/meteors.json';
 import { FIREBALL_FILE } from './activityFireballs';
+import { METEORITE_FILE } from './activityMeteorites';
 import ROUTES from '../../public/assets/routes/mars.json';
 import WALKS from '../../public/assets/routes/moon.json';
 import { landingSitesOf } from '@/config/landingSites';
@@ -2121,6 +2122,41 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Une couche facultative des événements terrestres, éteinte par défaut. Les météores viennent de ${fireballLink}, qui publie ce que les capteurs du gouvernement américain ont détecté depuis 1988 : ${fireballAll} événements lus le ${fireballRead}, dont les ${fireballPlaced} au lieu connu sont gardés. Le centre prévient qu’il ne vérifie pas lui-même ces événements et que toutes les boules de feu ne sont pas signalées. La couche dessine celles de l’année qui précède la date de la scène ; après le jour de notre lecture, elle montre la dernière année connue. L’énergie est celle que la source calcule d’après la lumière reçue. La masse est calculée par Galaxy d’après l’énergie et la vitesse. Pour ${fireballPaths} événements, la source donne aussi la direction et l’altitude : le trait va alors, en ligne droite, de 100 km de haut au point le plus brillant.`,
         es: `Una capa opcional de los eventos terrestres, apagada por defecto. Los meteoros proceden de ${fireballLink}, que publica lo que los sensores del gobierno de Estados Unidos han detectado desde 1988: ${fireballAll} sucesos leídos el ${fireballRead}, de los que se conservan los ${fireballPlaced} con lugar conocido. El centro advierte de que no verifica él mismo estos sucesos y de que no se comunican todas las bolas de fuego. La capa dibuja las del año anterior a la fecha de la escena; después del día de nuestra lectura, muestra el último año conocido. La energía es la que la fuente calcula a partir de la luz recibida. La masa la calcula Galaxy a partir de la energía y la velocidad. Para ${fireballPaths} sucesos la fuente da también la dirección y la altitud: la línea va entonces, recta, desde 100 km de altura hasta el punto más brillante.`,
         'pt-BR': `Uma camada opcional dos eventos terrestres, desligada por padrão. Os meteoros vêm de ${fireballLink}, que publica o que os sensores do governo dos Estados Unidos detectaram desde 1988: ${fireballAll} eventos lidos em ${fireballRead}, dos quais são mantidos os ${fireballPlaced} com lugar conhecido. O centro avisa que não verifica ele mesmo esses eventos e que nem todas as bolas de fogo são informadas. A camada desenha as do ano anterior à data da cena; depois do dia da nossa leitura, mostra o último ano conhecido. A energia é a que a fonte calcula a partir da luz recebida. A massa é calculada pelo Galaxy a partir da energia e da velocidade. Para ${fireballPaths} eventos a fonte também dá a direção e a altitude: a linha vai então, reta, de 100 km de altura até o ponto mais brilhante.`,
+      })}</p>`
+    )
+  );
+
+  const [meteoriteAll, meteoriteFalls, meteoriteFinds] = [
+    METEORITE_FILE.valid,
+    METEORITE_FILE.falls.length,
+    METEORITE_FILE.finds.length,
+  ].map(fireballCount);
+  const meteoriteLink = link(
+    METEORITE_FILE.source.url,
+    escapeHtml(
+      `${METEORITE_FILE.source.publisher}, ${METEORITE_FILE.source.title}`
+    )
+  );
+  const meteoriteAuthor = escapeHtml(METEORITE_FILE.source.author);
+  const meteoriteLicence = link(
+    METEORITE_FILE.source.licenceUrl,
+    escapeHtml(METEORITE_FILE.source.licence)
+  );
+  const meteoriteRead = escapeHtml(METEORITE_FILE.retrieved);
+  sections.push(
+    docSection(
+      'meteorites',
+      L({
+        en: 'Meteorites',
+        fr: 'Les météorites',
+        es: 'Los meteoritos',
+        'pt-BR': 'Os meteoritos',
+      }),
+      `<p>${L({
+        en: `An optional layer of the Earth events, off by default. The stones come from ${meteoriteLink}, by ${meteoriteAuthor}, shared under ${meteoriteLicence} and read on ${meteoriteRead}: ${meteoriteAll} entries, up to June 2002. The layer keeps the ${meteoriteFalls} that were seen falling and have a known place and year, plus ${meteoriteFinds} found by chance: the heaviest (one tonne or more) and those from the Moon and Mars. It draws those known at the date of the scene. Our selection (months as numbers, weights in grams, rounded coordinates) is shared under the same licence. Before 1583 the catalogue mixes two calendars, so only the year is shown. The link between a family of stones and its world comes from NASA: certain for the Moon and Mars, probable for Vesta.`,
+        fr: `Une couche facultative des événements terrestres, éteinte par défaut. Les pierres viennent de ${meteoriteLink}, par ${meteoriteAuthor}, partagé sous licence ${meteoriteLicence} et lu le ${meteoriteRead} : ${meteoriteAll} fiches, jusqu’en juin 2002. La couche garde les ${meteoriteFalls} qu’on a vues tomber et dont on connaît le lieu et l’année, plus ${meteoriteFinds} trouvées par hasard : les plus lourdes (une tonne ou plus) et celles de la Lune et de Mars. Elle dessine celles qu’on connaissait à la date de la scène. Notre sélection (mois en nombres, poids en grammes, coordonnées arrondies) est partagée sous la même licence. Avant 1583, le catalogue mêle deux calendriers : seule l’année est affichée. Le lien entre une famille de pierres et son monde vient de la NASA : certain pour la Lune et Mars, probable pour Vesta.`,
+        es: `Una capa opcional de los eventos terrestres, apagada por defecto. Las piedras proceden de ${meteoriteLink}, de ${meteoriteAuthor}, compartido con licencia ${meteoriteLicence} y leído el ${meteoriteRead}: ${meteoriteAll} fichas, hasta junio de 2002. La capa conserva las ${meteoriteFalls} que se vieron caer y cuyo lugar y año se conocen, más ${meteoriteFinds} encontradas por azar: las más pesadas (una tonelada o más) y las de la Luna y Marte. Dibuja las que se conocían en la fecha de la escena. Nuestra selección (meses en números, pesos en gramos, coordenadas redondeadas) se comparte con la misma licencia. Antes de 1583 el catálogo mezcla dos calendarios: solo se muestra el año. El vínculo entre una familia de piedras y su mundo viene de la NASA: seguro para la Luna y Marte, probable para Vesta.`,
+        'pt-BR': `Uma camada opcional dos eventos terrestres, desligada por padrão. As pedras vêm de ${meteoriteLink}, de ${meteoriteAuthor}, compartilhado sob licença ${meteoriteLicence} e lido em ${meteoriteRead}: ${meteoriteAll} fichas, até junho de 2002. A camada guarda as ${meteoriteFalls} que foram vistas caindo e cujo lugar e ano são conhecidos, mais ${meteoriteFinds} encontradas por acaso: as mais pesadas (uma tonelada ou mais) e as da Lua e de Marte. Ela desenha as que eram conhecidas na data da cena. Nossa seleção (meses em números, pesos em gramas, coordenadas arredondadas) é compartilhada sob a mesma licença. Antes de 1583 o catálogo mistura dois calendários: só o ano é mostrado. O vínculo entre uma família de pedras e seu mundo vem da NASA: certo para a Lua e Marte, provável para Vesta.`,
       })}</p>`
     )
   );

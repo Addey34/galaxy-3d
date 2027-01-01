@@ -80,7 +80,14 @@ function toStep(step: TourStepRecord, where: string): TourStep {
     case 'approachCraft':
       return { kind: 'approachCraft', craft: step.craft };
     case 'showFireballs':
-      return { kind: 'showFireballs', dive: step.dive === true };
+      return { kind: 'showEvents', layer: 'fireballs', dive: step.dive };
+    case 'showMeteorites':
+      return {
+        kind: 'showEvents',
+        layer: 'meteorites',
+        dive: step.dive,
+        frameKm: step.frameKm,
+      };
     case 'showFrontiers':
       return { kind: 'showFrontiers', view: step.view };
     case 'showRoute':

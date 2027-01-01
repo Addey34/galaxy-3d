@@ -3138,6 +3138,16 @@ dessiné aux vraies altitudes, s'il dépasse 24 px. Chaque ligne de la liste du 
 bouton (`ui/earthEventVisit`) : date de l'événement, lecture figée, plongée. L'étape de visite `showFireballs` monte le module sans ouvrir le
 panneau ; avec `dive`, elle plonge sur l'événement le plus proche de la date de la scène, par la boucle de `diveTo`.
 
+**Les météorites (lot 50, 2027-01-01).** Quatrième couche (`earthEventLayers.meteoriteLayer`), un relevé livré elle aussi : `pnpm
+meteorites:generate` tire du catalogue du Muséum de Londres (CC BY-SA, arrêté à juin 2002) les chutes VUES, les trouvailles d'une tonne ou plus et
+celles de la Lune et de Mars. Ce n'est pas une fenêtre de temps : la couche dessine tout ce qu'on connaissait à la date de la scène, donc la carte
+se vide quand on remonte. La liste de la NASA n'est pas employée : ses fichiers ne répondent plus et sa licence n'est pas écrite. Avant 1583 le
+catalogue mêle les calendriers julien et grégorien (`DAYS_FROM_YEAR`) : l'année seule est gardée. Une couche qui déclare `searchKey` gagne un champ
+de recherche par nom. Ce que le catalogue ne dit pas (combien on en connaît aujourd'hui, de quel monde vient une famille) est déclaré dans
+`scripts/meteorite-targets.json` avec sa phrase, cherchée dans la page de la NASA, et la fiche comme la page publiée l'écrivent par
+`core/returnedSamples.fallenText`. L'étape de visite `showMeteorites` plonge sur une météorite NOMMÉE (`dive`, largeur `frameKm`), qui doit être
+connue à la date de la scène.
+
 **Les morceaux rapportés sur Terre (lot 49, 2027-01-01).** `scripts/returned-sample-targets.json` déclare, mission par mission, la quantité
 et le jour du retour AVEC la phrase qui les donne ; `pnpm samples:generate` refuse une phrase absente de la page lue, un nombre ou un jour
 qu'aucune phrase ne porte, et un lieu absent de `landingSites.json`. Quatre sortes de quantité : pesée, moins de, plus de tant de grains, plus

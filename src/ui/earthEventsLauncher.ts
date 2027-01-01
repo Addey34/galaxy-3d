@@ -25,6 +25,7 @@ import type CelestialObject from '@/components/celestial/CelestialObject';
 import type { LabelSpace } from '@/core/labelSpace';
 import type { PublicAPI } from '@/SolarSystemApp';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
+import type { EarthEventLayerId } from '@/core/earthEvents';
 import type { EarthEventActions } from './earthEventVisit';
 import type { MountedEarthEvents } from './earthEventsModule';
 import { announceLoadFailure } from './loadFailure';
@@ -39,11 +40,15 @@ export interface EarthEventsLauncher {
     space?: LabelSpace | null
   ): void;
   /**
-   * Une visite montre les boules de feu : le module se monte s'il ne l'est pas, sans ouvrir le panneau. `dive` : plonger sur celle dont
-   * l'instant est le plus proche de la scène. Vrai si une plongée est partie.
+   * Une visite montre une couche : le module se monte s'il ne l'est pas, sans ouvrir le panneau. `dive` : plonger sur l'événement de ce
+   * `name`, ou sur celui dont l'instant est le plus proche de la scène. Vrai si une plongée est partie.
    */
-  showFireballs(dive?: (place: DivePlace) => boolean): Promise<boolean>;
-  /** La visite est finie : la couche s'éteint si c'est elle qui l'avait allumée. */
+  showEvents(
+    layer: EarthEventLayerId,
+    dive?: (place: DivePlace) => boolean,
+    name?: string
+  ): Promise<boolean>;
+  /** La visite est finie : les couches qu'elle avait allumées s'éteignent. */
   endTour(): void;
 }
 
@@ -55,12 +60,12 @@ export function setupEarthEventsOnDemand(
   actions?: EarthEventActions
 ): EarthEventsLauncher {
   let mounted: MountedEarthEvents | null = null;
-  let borrowed = false;
+  const borrowed = new Set<EarthEventLayerId>();
   const launcher: EarthEventsLauncher = {
     update(camera, earth, space = null) {
       mounted?.overlay.update(camera, earth, space);
     },
-    async showFireballs(dive) {
+    async showEvents(layer, dive, name) {
       try {
         const module = await fetchModule();
         if (!mounted) mount(module);
@@ -68,24 +73,28 @@ export function setupEarthEventsOnDemand(
         return false;
       }
       if (!mounted) return false;
-      if (!mounted.isOn('fireballs')) {
-        borrowed = true;
-        mounted.setLayer('fireballs', true);
+      if (!mounted.isOn(layer)) {
+        borrowed.add(layer);
+        mounted.setLayer(layer, true);
       }
       const place =
         dive &&
-        (await mounted.fireballPlace(api.orbitalMechanics.simulationDate));
+        (await mounted.placeIn(
+          layer,
+          api.orbitalMechanics.simulationDate,
+          name
+        ));
       return place ? dive(place) : false;
     },
     endTour() {
-      if (borrowed) mounted?.setLayer('fireballs', false);
-      borrowed = false;
+      for (const layer of borrowed) mounted?.setLayer(layer, false);
+      borrowed.clear();
     },
   };
   const trigger = document.getElementById('earth-events-trigger');
   let loading = false;
   let imported: Promise<EarthEventsModule> | null = null;
-  // Ses phrases sur les boules de feu arrivent avec lui (`i18n/deferredMessages`).
+  // Ses phrases sur les boules de feu et les météorites arrivent avec lui (`i18n/deferredMessages`).
   const fetchModule = (): Promise<EarthEventsModule> =>
     (imported ??= Promise.all([
       import('./earthEventsModule'),

@@ -37,6 +37,10 @@
   justify-self: start;
   margin-top: var(--sp-1);
 }
+.bi-samples .bi-samples-alone {
+  font-weight: 600;
+  color: #d9b778;
+}
 .bi-samples p {
   margin: var(--sp-1) 0;
   overflow-wrap: anywhere;

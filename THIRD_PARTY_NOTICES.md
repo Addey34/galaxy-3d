@@ -752,6 +752,14 @@ merges:
 It also lists the HEASARC tables (messier, mwsc, lbn, plnebulae, lmcextobj and smcclustrs) and
 Harold Corwin's NGC/IC Positions and Notes (<http://haroldcorwin.net/ngcic/index.html>).
 
+**Meteorites** (`public/assets/meteorites/catalogue.json`). A selection from the Catalogue of
+Meteorites of the Natural History Museum, London, by Monica Grady
+(<https://data.nhm.ac.uk/dataset/metcat>), published under Creative Commons Attribution Share-Alike
+(CC BY-SA, <https://opendefinition.org/licenses/cc-by-sa/>, read on 2027-01-01). `catalogue.json` is
+an adaptation (the meteorites seen falling, those of one tonne or more, those from the Moon and
+Mars; months as numbers, weights in grams, coordinates to three decimals) made by
+`scripts/generate-meteorites.mjs`, and is shared under the same licence.
+
 **Nearby stars** (`public/assets/sky/neighbours.json`). The stars that the HYG database v4.4
 (see above, CC BY-SA 4.0) places at 5 parsecs or less, 61 of them, with the values of HYG only
 (`scripts/generate-neighbours.mjs`). The file is an adaptation of HYG and is shared under the same

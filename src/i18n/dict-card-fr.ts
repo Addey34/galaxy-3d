@@ -56,6 +56,13 @@ export const cardFr: Record<CardMessageKey, string> = {
   'samples.scale':
     'Les barres sont à l’échelle. Les plus petites récoltes sont trop minces pour se voir.',
   'samples.back': 'De retour sur Terre le {day}.',
+  'samples.fallen.label': 'Tombés sur Terre tout seuls',
+  'samples.fallen.moon':
+    'Des chocs d’astéroïdes ont arraché des pierres à la Lune, et certaines sont tombées chez nous. En janvier 2024, la NASA en comptait presque {known} différentes, plus de {mass} kg en tout : plus que ce que les astronautes ont rapporté. Personne n’en a encore vu tomber une.',
+  'samples.fallen.mars':
+    'Aucune mission n’a encore rapporté de morceau de Mars. Mais des chocs d’astéroïdes en ont envoyé jusqu’à nous : la NASA en comptait {known} en 2017. On en a vu tomber {count} : {falls}.',
+  'samples.fallen.vesta':
+    'Toute une famille de météorites vient sans doute de Vesta. Le catalogue du Muséum de Londres en compte {listed} pierres jusqu’en juin 2002, dont {fell} vues en train de tomber.',
   'samples.place': 'Voir le lieu',
   'samples.under': 'moins d’un milligramme',
   'samples.grains': 'plus de {count} grains',
@@ -1187,6 +1194,19 @@ export const cardFr: Record<CardMessageKey, string> = {
   'earthEvents.fireballs.altitude': 'éclat à {altitude} d’altitude',
   'earthEvents.fireballs.speed': '{speed} km/s',
   'earthEvents.fireballs.mass': 'environ {mass} t',
+  'earthEvents.meteorites.label': 'Météorites (Muséum de Londres)',
+  'earthEvents.meteorites.note':
+    'Les pierres du ciel qu’on a vues tomber puis retrouvées, depuis l’an 861, les plus lourdes découvertes par hasard (une tonne ou plus), et celles de la Lune et de Mars. Seules celles connues à la date de la scène sont dessinées : remontez le temps, et la carte se vide. Le cercle grandit avec le poids. Le catalogue s’arrête en juin 2002.',
+  'earthEvents.meteorites.search': 'Chercher une météorite par son nom',
+  'earthEvents.meteorites.stone': 'pierre',
+  'earthEvents.meteorites.iron': 'fer',
+  'earthEvents.meteorites.mixed': 'pierre et fer',
+  'earthEvents.meteorites.seen': 'vue en train de tomber',
+  'earthEvents.meteorites.found': 'trouvée',
+  'earthEvents.meteorites.moon': 'venue de la Lune',
+  'earthEvents.meteorites.mars': 'venue de Mars',
+  'earthEvents.meteorites.vesta': 'venue sans doute de Vesta',
+  'earthEvents.meteorites.unweighed': 'poids non publié',
   'obs.route': 'Voir la route suivie sur Mars',
   'obs.satellites': 'Montrer les satellites en orbite',
   'obs.neighbourhood': 'Partir vers le voisinage solaire',

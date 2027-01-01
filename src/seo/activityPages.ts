@@ -38,6 +38,7 @@ import {
 } from './activitySky';
 import { catalogueSpotReader } from './activitySpots';
 import { catalogueFireballReader, FIREBALL_FILE } from './activityFireballs';
+import { METEORITE_FILE } from './activityMeteorites';
 import returnedSamples from '@/config/returnedSampleIndex.json';
 import { catalogueRouteReader, routeSource } from './activityRoutes';
 import SPOT_SOURCE from '@/registry/providers/noaa-swpc-solar-regions.json';
@@ -302,6 +303,20 @@ const TEXT = {
     'pt-BR':
       'Cada distância e cada duração das respostas é calculada a partir das posições publicadas, e as velocidades resultam delas; nada é digitado. Fontes:',
   },
+  meteoriteLine: {
+    en: 'Meteorites: {publisher}, {title}, by {author}, {licence}, read on {date}.',
+    fr: 'Météorites : {publisher}, {title}, par {author}, {licence}, lu le {date}.',
+    es: 'Meteoritos: {publisher}, {title}, por {author}, {licence}, consultado el {date}.',
+    'pt-BR':
+      'Meteoritos: {publisher}, {title}, por {author}, {licence}, consultado em {date}.',
+  },
+  meteoriteNote: {
+    en: 'The falls are counted in the published catalogue; areas, densities and the estimate are worked out from them.',
+    fr: 'Les chutes sont comptées dans le catalogue publié ; les surfaces, les densités et l’estimation en sont calculées.',
+    es: 'Las caídas se cuentan en el catálogo publicado; las superficies, las densidades y la estimación se calculan a partir de ellas.',
+    'pt-BR':
+      'As quedas são contadas no catálogo publicado; as áreas, as densidades e a estimativa são calculadas a partir delas.',
+  },
   fireballNote: {
     en: 'The measurements and results of the answer key are read from the published record of the fireballs or calculated from it. Source:',
     fr: 'Les mesures et les résultats du corrigé sont lus dans le relevé publié des boules de feu ou calculés d’après lui. Source :',
@@ -547,6 +562,22 @@ function factLines(
       );
       if (FIREBALL_FILE.retrieved > latest) latest = FIREBALL_FILE.retrieved;
     }
+    if (value.kind === 'meteorites' && !seen.has(METEORITE_FILE.source.url)) {
+      const { publisher, title, author, licence, url } = METEORITE_FILE.source;
+      seen.add(url);
+      lines.push(
+        `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(
+          fill(TEXT.meteoriteLine[locale], {
+            publisher,
+            title,
+            author,
+            licence,
+            date: longDay(METEORITE_FILE.retrieved, locale),
+          })
+        )}</a>`
+      );
+      if (METEORITE_FILE.retrieved > latest) latest = METEORITE_FILE.retrieved;
+    }
     if (value.kind === 'route' && !seen.has(`route ${value.route}`)) {
       const { label, url, asOf } = routeSource(value.route);
       seen.add(`route ${value.route}`);
@@ -675,6 +706,7 @@ function factLines(
                     ]
                   : value.kind === 'fireball' ||
                       value.kind === 'route' ||
+                      value.kind === 'meteorites' ||
                       value.kind === 'sample'
                     ? []
                     : value.kind === 'spotDrift'
@@ -760,7 +792,8 @@ function activityPage(
     catalogueCometReader,
     catalogueRingEdgeReader,
     catalogueFireballReader,
-    catalogueRouteReader
+    catalogueRouteReader,
+    METEORITE_FILE
   );
   const text = (t: DocText | Record<Locale, string>): string =>
     escapeHtml(t[locale]);
@@ -840,16 +873,20 @@ function activityPage(
                   )
                 ? TEXT.fireballNote[locale]
                 : Object.values(activity.values).some(
-                      (v) => v.kind === 'sample'
+                      (v) => v.kind === 'meteorites'
                     )
-                  ? TEXT.sampleNote[locale]
+                  ? TEXT.meteoriteNote[locale]
                   : Object.values(activity.values).some(
-                        (v) => v.kind === 'route'
+                        (v) => v.kind === 'sample'
                       )
-                    ? TEXT.routeNote[locale]
-                    : facts.computed
-                      ? TEXT.skyNote[locale]
-                      : TEXT.factsNote[locale]
+                    ? TEXT.sampleNote[locale]
+                    : Object.values(activity.values).some(
+                          (v) => v.kind === 'route'
+                        )
+                      ? TEXT.routeNote[locale]
+                      : facts.computed
+                        ? TEXT.skyNote[locale]
+                        : TEXT.factsNote[locale]
     )}</p>` + list(facts.lines);
 
   const pupil =

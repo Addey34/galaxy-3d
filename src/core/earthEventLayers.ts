@@ -1,5 +1,5 @@
 /**
- * Les trois couches d'événements terrestres, déclarées sur la forme commune d'`earthEvents.ts`.
+ * Les quatre couches d'événements terrestres, déclarées sur la forme commune d'`earthEvents.ts`.
  *
  * Un fichier par fournisseur aurait dupliqué quatre lignes de déclaration ; ce module est le
  * point où les deux clients bruts (`usgsEarthquakes`, `nasaEonet`) deviennent des couches que
@@ -37,6 +37,12 @@ import {
   type Fireball,
   type FireballFile,
 } from './fireballs';
+import {
+  meteoritesUntil,
+  meteoriteWeight,
+  type Meteorite,
+  type MeteoriteFile,
+} from './meteorites';
 import { PROVIDER_NAMES } from './providerNames';
 
 /** Magnitude au-delà de laquelle un marqueur atteint son poids maximal. */
@@ -70,6 +76,9 @@ const EONET_FALLBACK_COLOR = 0xc8d4e6;
 
 /** Un jaune clair, loin du rouge des séismes et des incendies. */
 const FIREBALL_COLOR = 0xffe98a;
+
+/** Un vert d'eau : aucune autre couche ne l'emploie. */
+const METEORITE_COLOR = 0x8ff0c4;
 
 /** Longueur maximale d'un titre peint à côté d'un marqueur. */
 const MAX_LABEL_CHARS = 28;
@@ -215,6 +224,24 @@ export function naturalEventLayer(
   };
 }
 
+/** Un relevé livré avec l'application, lu une fois ; `null` s'il n'arrive pas, et la demande suivante réessaie. */
+function snapshot<T>(
+  path: string,
+  fetchImpl: typeof fetch
+): () => Promise<T | null> {
+  let file: Promise<T | null> | null = null;
+  return () =>
+    (file ??= fetchImpl(path)
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`${path} : ${response.status}`);
+        return (await response.json()) as T;
+      })
+      .catch(() => {
+        file = null;
+        return null;
+      }));
+}
+
 /** Une boule de feu → un événement peint. `label` est le nom de secours : l'interface écrit l'énergie dans la langue du visiteur. */
 export function fireballToEvent(ball: Fireball): EarthEvent {
   return {
@@ -239,14 +266,10 @@ export function fireballToEvent(ball: Fireball): EarthEvent {
 export function fireballLayer(
   fetchImpl: typeof fetch = fetch
 ): EarthEventLayer {
-  let file: Promise<FireballFile> | null = null;
-  const load = (): Promise<FireballFile> =>
-    (file ??= fetchImpl('/assets/fireballs/events.json').then(
-      async (response) => {
-        if (!response.ok) throw new Error(`boules de feu : ${response.status}`);
-        return (await response.json()) as FireballFile;
-      }
-    ));
+  const load = snapshot<FireballFile>(
+    '/assets/fireballs/events.json',
+    fetchImpl
+  );
   return {
     id: 'fireballs',
     labelKey: 'earthEvents.fireballs.label',
@@ -260,14 +283,8 @@ export function fireballLayer(
         ? null
         : simulationTime.toISOString().slice(0, 10),
     async fetch(simulationTime): Promise<EarthEventBatch> {
-      let known: FireballFile;
-      try {
-        known = await load();
-      } catch {
-        file = null;
-        return emptyBatch(PROVIDER_NAMES.cneos);
-      }
-      const window = fireballWindow(known, simulationTime);
+      const known = await load();
+      const window = known && fireballWindow(known, simulationTime);
       if (!window) return emptyBatch(PROVIDER_NAMES.cneos);
       return {
         events: fireballsIn(known, window).map(fireballToEvent),
@@ -280,6 +297,73 @@ export function fireballLayer(
           product: {
             kind: 'measurement',
             validTime: { from: window.from, to: window.to },
+            offsetToleranceMs: DAY_MS,
+          },
+        },
+      };
+    },
+  };
+}
+
+/** Une météorite → un événement peint. Un témoin l'a RAPPORTÉE : ce n'est pas une mesure. */
+export function meteoriteToEvent(meteorite: Meteorite): EarthEvent {
+  return {
+    id: `meteorite-${meteorite.name}`,
+    latitudeDeg: meteorite.latitudeDeg,
+    longitudeDeg: meteorite.longitudeDeg,
+    label: meteorite.name,
+    weight: meteoriteWeight(meteorite.grams),
+    color: METEORITE_COLOR,
+    product: {
+      kind: 'report',
+      validTime: { from: meteorite.from, to: meteorite.to },
+    },
+    meteorite,
+  };
+}
+
+/** Le jour où s'arrête le catalogue, et l'année de la plus ancienne chute qu'il situe (un test les compare au fichier). */
+export const METEORITES_UNTIL = Date.UTC(2002, 6, 1) - 1;
+export const METEORITES_START = Date.UTC(861, 0, 1);
+
+/** Couche des météorites (Muséum de Londres) : un relevé livré. Toutes celles qu'on connaissait à la date de la scène, jamais une fenêtre. */
+export function meteoriteLayer(
+  fetchImpl: typeof fetch = fetch
+): EarthEventLayer {
+  const load = snapshot<MeteoriteFile>(
+    '/assets/meteorites/catalogue.json',
+    fetchImpl
+  );
+  return {
+    id: 'meteorites',
+    labelKey: 'earthEvents.meteorites.label',
+    noteKey: 'earthEvents.meteorites.note',
+    noteVars: {},
+    searchKey: 'earthEvents.meteorites.search',
+    minEarthRadiusPx: 40,
+    priority: 3,
+    // Toutes : la carte EST l'information, et un repère ne coûte qu'un cercle.
+    maxMarkers: 1200,
+    keyForDate: (simulationTime) =>
+      simulationTime.getTime() < METEORITES_START
+        ? null
+        : simulationTime.toISOString().slice(0, 10),
+    async fetch(simulationTime): Promise<EarthEventBatch> {
+      const known = await load();
+      const label = PROVIDER_NAMES.nhm;
+      if (!known) return emptyBatch(label);
+      const to = Math.min(simulationTime.getTime(), METEORITES_UNTIL);
+      return {
+        events: meteoritesUntil(known, simulationTime).map(meteoriteToEvent),
+        candidate: {
+          id: `nhm-${to}`,
+          label,
+          url: '',
+          realDate: new Date(to).toISOString(),
+          approx: false,
+          product: {
+            kind: 'report',
+            validTime: { from: METEORITES_START, to },
             offsetToleranceMs: DAY_MS,
           },
         },

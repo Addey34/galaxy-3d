@@ -16,6 +16,7 @@
  */
 import returnedSamples from '@/config/returnedSampleIndex.json';
 import { KILOTON_J, massTonnes, type Fireball } from './fireballs';
+import { fallsInBox, type MeteoriteFile } from './meteorites';
 import type { ReturnedSample } from './returnedSamples';
 import './timeScale';
 import { Body, GeoVector } from 'astronomy-engine';
@@ -359,7 +360,8 @@ export function evaluateActivityValues(
   readComet: CometReader = () => undefined,
   readRingEdge: RingEdgeReader = () => undefined,
   readFireball: FireballReader = () => undefined,
-  readRoute: RouteReader = () => undefined
+  readRoute: RouteReader = () => undefined,
+  meteorites?: Pick<MeteoriteFile, 'falls' | 'until'>
 ): Record<string, EvaluatedValue> {
   const out: Record<string, EvaluatedValue> = {};
   const span = years(record);
@@ -530,6 +532,44 @@ export function evaluateActivityValues(
           throw new Error(
             `valeur « ${name} » : ${value.route} n'a pas de ${quantity} de ${value.from} à ${value.to}`
           );
+        out[name] = {
+          kind: 'count',
+          value: roundedTo(exact, roundTo),
+          decimals,
+        };
+        break;
+      }
+      case 'meteorites': {
+        if (!meteorites)
+          throw new Error(
+            `valeur « ${name} » : catalogue des météorites absent`
+          );
+        const { box, than, quantity, fromYear, untilYear, roundTo, decimals } =
+          value;
+        const radiusKm = needFor(name)('earth', 'radiusKm');
+        const areaOf = (b: typeof box): number =>
+          ((Math.PI / 180) *
+            radiusKm ** 2 *
+            (b.east - b.west) *
+            (Math.sin((b.north * Math.PI) / 180) -
+              Math.sin((b.south * Math.PI) / 180))) /
+          1e6;
+        const fallsOf = (b: typeof box): number =>
+          fallsInBox(meteorites.falls, b, fromYear, untilYear);
+        const density = fallsOf(box) / areaOf(box);
+        const [endYear, endMonth] = meteorites.until.split('-').map(Number);
+        const exact = {
+          falls: fallsOf(box),
+          areaMkm2: areaOf(box),
+          perMkm2: density,
+          timesDenser: than ? density / (fallsOf(than) / areaOf(than)) : NaN,
+          worldwidePerYear:
+            (density * 4 * Math.PI * radiusKm ** 2) /
+            1e6 /
+            (endYear! + endMonth! / 12 - (fromYear ?? NaN)),
+        }[quantity];
+        if (!Number.isFinite(exact))
+          throw new Error(`valeur « ${name} » : ${quantity} incomplet`);
         out[name] = {
           kind: 'count',
           value: roundedTo(exact, roundTo),

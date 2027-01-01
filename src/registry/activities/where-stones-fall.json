@@ -1,0 +1,319 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "where-stones-fall",
+  "title": {
+    "en": "Why does nobody see stones fall in the Sahara?",
+    "fr": "Pourquoi ne voit-on presque aucune pierre tomber dans le Sahara ?",
+    "es": "¿Por qué casi nadie ve caer piedras en el Sáhara?",
+    "pt-BR": "Por que quase ninguém vê pedras caírem no Saara?"
+  },
+  "summary": {
+    "en": "On the map of meteorites, Europe is covered and the Sahara almost empty. Pupils compare the two, understand what the map really shows, then estimate how many stones fall on the whole Earth.",
+    "fr": "Sur la carte des météorites, l’Europe est couverte et le Sahara presque vide. Les élèves comparent les deux, comprennent ce que la carte montre vraiment, puis estiment combien de pierres tombent sur toute la Terre.",
+    "es": "En el mapa de los meteoritos, Europa está cubierta y el Sáhara casi vacío. Los alumnos comparan los dos, entienden lo que el mapa muestra de verdad y luego estiman cuántas piedras caen en toda la Tierra.",
+    "pt-BR": "No mapa dos meteoritos, a Europa está coberta e o Saara quase vazio. Os alunos comparam os dois, entendem o que o mapa mostra de verdade e depois estimam quantas pedras caem em toda a Terra."
+  },
+  "tour": "stones-from-the-sky",
+  "ages": {
+    "from": 11,
+    "to": 15
+  },
+  "durationMinutes": 45,
+  "difficulty": "medium",
+  "subjects": [
+    "mathematics",
+    "geography"
+  ],
+  "objectives": [
+    {
+      "en": "Compare two regions of different sizes with a density.",
+      "fr": "Comparer deux régions de tailles différentes grâce à une densité.",
+      "es": "Comparar dos regiones de tamaño distinto con una densidad.",
+      "pt-BR": "Comparar duas regiões de tamanhos diferentes com uma densidade."
+    },
+    {
+      "en": "See that a map of observations also shows where the observers are.",
+      "fr": "Voir qu’une carte d’observations montre aussi où sont les observateurs.",
+      "es": "Ver que un mapa de observaciones muestra también dónde están los observadores.",
+      "pt-BR": "Ver que um mapa de observações mostra também onde estão os observadores."
+    },
+    {
+      "en": "Estimate a whole from a well-watched part.",
+      "fr": "Estimer un tout à partir d’une partie bien observée.",
+      "es": "Estimar un total a partir de una parte bien observada.",
+      "pt-BR": "Estimar um total a partir de uma parte bem observada."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora, y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora, e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "early": {
+      "kind": "meteorites",
+      "box": {
+        "south": -90,
+        "north": 90,
+        "west": -180,
+        "east": 180
+      },
+      "quantity": "falls",
+      "untilYear": 1800,
+      "decimals": 0
+    },
+    "all": {
+      "kind": "meteorites",
+      "box": {
+        "south": -90,
+        "north": 90,
+        "west": -180,
+        "east": 180
+      },
+      "quantity": "falls",
+      "decimals": 0
+    },
+    "europe": {
+      "kind": "meteorites",
+      "box": {
+        "south": 43,
+        "north": 55,
+        "west": -5,
+        "east": 15
+      },
+      "quantity": "falls",
+      "fromYear": 1800,
+      "decimals": 0
+    },
+    "sahara": {
+      "kind": "meteorites",
+      "box": {
+        "south": 18,
+        "north": 30,
+        "west": -10,
+        "east": 30
+      },
+      "quantity": "falls",
+      "fromYear": 1800,
+      "decimals": 0
+    },
+    "europeArea": {
+      "kind": "meteorites",
+      "box": {
+        "south": 43,
+        "north": 55,
+        "west": -5,
+        "east": 15
+      },
+      "quantity": "areaMkm2",
+      "decimals": 1
+    },
+    "saharaArea": {
+      "kind": "meteorites",
+      "box": {
+        "south": 18,
+        "north": 30,
+        "west": -10,
+        "east": 30
+      },
+      "quantity": "areaMkm2",
+      "decimals": 1
+    },
+    "europeDensity": {
+      "kind": "meteorites",
+      "box": {
+        "south": 43,
+        "north": 55,
+        "west": -5,
+        "east": 15
+      },
+      "quantity": "perMkm2",
+      "fromYear": 1800,
+      "roundTo": 10,
+      "decimals": 0
+    },
+    "saharaDensity": {
+      "kind": "meteorites",
+      "box": {
+        "south": 18,
+        "north": 30,
+        "west": -10,
+        "east": 30
+      },
+      "quantity": "perMkm2",
+      "fromYear": 1800,
+      "decimals": 0
+    },
+    "times": {
+      "kind": "meteorites",
+      "box": {
+        "south": 43,
+        "north": 55,
+        "west": -5,
+        "east": 15
+      },
+      "quantity": "timesDenser",
+      "than": {
+        "south": 18,
+        "north": 30,
+        "west": -10,
+        "east": 30
+      },
+      "fromYear": 1800,
+      "roundTo": 10,
+      "decimals": 0
+    },
+    "earthArea": {
+      "kind": "meteorites",
+      "box": {
+        "south": -90,
+        "north": 90,
+        "west": -180,
+        "east": 180
+      },
+      "quantity": "areaMkm2",
+      "roundTo": 10,
+      "decimals": 0
+    },
+    "perYear": {
+      "kind": "meteorites",
+      "box": {
+        "south": 43,
+        "north": 55,
+        "west": -5,
+        "east": 15
+      },
+      "quantity": "worldwidePerYear",
+      "fromYear": 1800,
+      "roundTo": 50,
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "A map that fills up",
+        "fr": "Une carte qui se remplit",
+        "es": "Un mapa que se llena",
+        "pt-BR": "Um mapa que se enche"
+      },
+      "teacher": {
+        "en": "Ask first: why would stones prefer Europe? Let the wrong ideas come (the climate, a magnet, the mountains). The answer comes with the density: stones fall about equally everywhere, but someone has to see them, pick them up and write it down.",
+        "fr": "Demandez d’abord : pourquoi les pierres préféreraient-elles l’Europe ? Laissez venir les idées fausses (le climat, un aimant, les montagnes). La réponse arrive avec la densité : il en tombe à peu près autant partout, mais il faut quelqu’un pour les voir, les ramasser et l’écrire.",
+        "es": "Pregunte primero: ¿por qué preferirían las piedras Europa? Deje salir las ideas falsas (el clima, un imán, las montañas). La respuesta llega con la densidad: caen más o menos igual en todas partes, pero hace falta alguien que las vea, las recoja y lo escriba.",
+        "pt-BR": "Pergunte primeiro: por que as pedras prefeririam a Europa? Deixe surgir as ideias erradas (o clima, um ímã, as montanhas). A resposta vem com a densidade: elas caem mais ou menos por igual em todo lugar, mas alguém precisa vê-las, recolhê-las e escrever isso."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet, as far as December 2001.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche, jusqu’à décembre 2001.",
+          "es": "Abre la visita con el enlace de esta ficha, hasta diciembre de 2001.",
+          "pt-BR": "Abra a visita com o link desta ficha, até dezembro de 2001."
+        },
+        {
+          "en": "Turn the globe. Write down three crowded regions and three empty ones.",
+          "fr": "Faites tourner le globe. Notez trois régions très remplies et trois régions vides.",
+          "es": "Gira el globo. Anota tres regiones muy llenas y tres vacías.",
+          "pt-BR": "Gire o globo. Anote três regiões bem cheias e três vazias."
+        }
+      ],
+      "questions": [
+        {
+          "id": "fills",
+          "prompt": {
+            "en": "The catalogue places {early} falls up to the year 1800, and {all} up to June 2002. Did more stones start falling?",
+            "fr": "Le catalogue situe {early} chutes jusqu’en 1800, et {all} jusqu’en juin 2002. Est-ce qu’il s’est mis à tomber plus de pierres ?",
+            "es": "El catálogo sitúa {early} caídas hasta 1800, y {all} hasta junio de 2002. ¿Empezaron a caer más piedras?",
+            "pt-BR": "O catálogo situa {early} quedas até 1800, e {all} até junho de 2002. Começaram a cair mais pedras?"
+          },
+          "answer": {
+            "en": "No. After 1803, scholars believed the witnesses, so people kept the stones and wrote down the falls. There were also more and more people.",
+            "fr": "Non. Après 1803, les savants ont cru les témoins : on a gardé les pierres et noté les chutes. Il y avait aussi de plus en plus d’habitants.",
+            "es": "No. Después de 1803, los sabios creyeron a los testigos: se guardaron las piedras y se anotaron las caídas. También había cada vez más habitantes.",
+            "pt-BR": "Não. Depois de 1803, os sábios acreditaram nas testemunhas: as pedras foram guardadas e as quedas, anotadas. Também havia cada vez mais habitantes."
+          },
+          "evidence": [
+            "early",
+            "all"
+          ]
+        },
+        {
+          "id": "density",
+          "prompt": {
+            "en": "Since 1800, {europe} falls were seen in a piece of Western Europe of {europeArea} million km², and {sahara} in a piece of the Sahara of {saharaArea} million km². How many is that per million km²?",
+            "fr": "Depuis 1800, on a vu {europe} chutes dans un morceau d’Europe de l’Ouest de {europeArea} million de km², et {sahara} dans un morceau de Sahara de {saharaArea} millions de km². Combien cela fait-il par million de km² ?",
+            "es": "Desde 1800 se vieron {europe} caídas en un trozo de Europa occidental de {europeArea} millones de km², y {sahara} en un trozo del Sáhara de {saharaArea} millones de km². ¿Cuántas son por millón de km²?",
+            "pt-BR": "Desde 1800, foram vistas {europe} quedas em um pedaço da Europa Ocidental de {europeArea} milhão de km², e {sahara} em um pedaço do Saara de {saharaArea} milhões de km². Quantas são por milhão de km²?"
+          },
+          "answer": {
+            "en": "About {europeDensity} in Europe and {saharaDensity} in the Sahara: about {times} times more. The sky treats both alike; what changes is the number of people looking.",
+            "fr": "Environ {europeDensity} en Europe et {saharaDensity} dans le Sahara : à peu près {times} fois plus. Le ciel traite les deux de la même façon ; ce qui change, c’est le nombre de gens qui regardent.",
+            "es": "Unas {europeDensity} en Europa y {saharaDensity} en el Sáhara: unas {times} veces más. El cielo trata igual a las dos; lo que cambia es cuánta gente mira.",
+            "pt-BR": "Cerca de {europeDensity} na Europa e {saharaDensity} no Saara: umas {times} vezes mais. O céu trata as duas do mesmo jeito; o que muda é quanta gente olha."
+          },
+          "evidence": [
+            "europe",
+            "europeArea",
+            "sahara",
+            "saharaArea",
+            "europeDensity",
+            "saharaDensity",
+            "times"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "And on the whole Earth?",
+        "fr": "Et sur toute la Terre ?",
+        "es": "¿Y en toda la Tierra?",
+        "pt-BR": "E em toda a Terra?"
+      },
+      "teacher": {
+        "en": "The result is a minimum. Even in Europe, stones fall at night, in forests, in lakes, and nobody knows. Let pupils list what is missed. The seas cover most of the planet: almost nothing is recovered there.",
+        "fr": "Le résultat est un minimum. Même en Europe, des pierres tombent la nuit, dans les forêts, dans les lacs, et personne ne le sait. Faites dresser la liste de ce qu’on manque. Les mers couvrent la plus grande partie de la planète : on n’y retrouve presque rien.",
+        "es": "El resultado es un mínimo. Incluso en Europa caen piedras de noche, en los bosques, en los lagos, y nadie lo sabe. Haga que los alumnos enumeren lo que se pierde. Los mares cubren la mayor parte del planeta: allí no se recupera casi nada.",
+        "pt-BR": "O resultado é um mínimo. Mesmo na Europa, pedras caem à noite, nas florestas, nos lagos, e ninguém fica sabendo. Peça aos alunos que listem o que se perde. Os mares cobrem a maior parte do planeta: lá não se recupera quase nada."
+      },
+      "steps": [
+        {
+          "en": "Suppose that the whole Earth had been watched as well as Western Europe since 1800.",
+          "fr": "Supposez que toute la Terre ait été regardée aussi bien que l’Europe de l’Ouest depuis 1800.",
+          "es": "Supón que toda la Tierra hubiera sido observada tan bien como Europa occidental desde 1800.",
+          "pt-BR": "Suponha que toda a Terra tivesse sido observada tão bem quanto a Europa Ocidental desde 1800."
+        }
+      ],
+      "questions": [
+        {
+          "id": "world",
+          "prompt": {
+            "en": "The Earth measures {earthArea} million km². Take your result for Europe, in about 200 years. How many falls a year would that be for the whole planet?",
+            "fr": "La Terre mesure {earthArea} millions de km². Reprenez votre résultat pour l’Europe, en 200 ans environ. Combien de chutes par an cela ferait-il pour toute la planète ?",
+            "es": "La Tierra mide {earthArea} millones de km². Toma tu resultado para Europa, en unos 200 años. ¿Cuántas caídas al año serían en todo el planeta?",
+            "pt-BR": "A Terra mede {earthArea} milhões de km². Use o seu resultado para a Europa, em cerca de 200 anos. Quantas quedas por ano seriam no planeta todo?"
+          },
+          "answer": {
+            "en": "About {perYear} a year, one every two or three days. And that is a minimum, since many are missed even in Europe.",
+            "fr": "Environ {perYear} par an, une tous les deux ou trois jours. Et c’est un minimum, puisqu’on en manque beaucoup, même en Europe.",
+            "es": "Unas {perYear} al año, una cada dos o tres días. Y es un mínimo, porque se pierden muchas, incluso en Europa.",
+            "pt-BR": "Cerca de {perYear} por ano, uma a cada dois ou três dias. E é um mínimo, pois muitas passam despercebidas, mesmo na Europa."
+          },
+          "evidence": [
+            "earthArea",
+            "perYear"
+          ]
+        }
+      ]
+    }
+  ]
+}

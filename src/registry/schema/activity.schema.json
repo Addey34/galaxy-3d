@@ -785,6 +785,115 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "meteorites"
+              },
+              "box": {
+                "type": "object",
+                "properties": {
+                  "south": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "north": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "west": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "east": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  }
+                },
+                "required": [
+                  "south",
+                  "north",
+                  "west",
+                  "east"
+                ],
+                "additionalProperties": false
+              },
+              "than": {
+                "type": "object",
+                "properties": {
+                  "south": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "north": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "west": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "east": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  }
+                },
+                "required": [
+                  "south",
+                  "north",
+                  "west",
+                  "east"
+                ],
+                "additionalProperties": false
+              },
+              "fromYear": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "untilYear": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "quantity": {
+                "type": "string",
+                "enum": [
+                  "falls",
+                  "areaMkm2",
+                  "perMkm2",
+                  "timesDenser",
+                  "worldwidePerYear"
+                ]
+              },
+              "roundTo": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "box",
+              "quantity",
+              "decimals"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "spotDrift"
               },
               "group": {
