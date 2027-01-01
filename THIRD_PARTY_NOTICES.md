@@ -825,6 +825,15 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Sea level** (`public/assets/sea-level/`). Relief with and without the ice: NOAA National Geophysical Data Center, ETOPO1 1 Arc-Minute
+Global Relief Model, <https://doi.org/10.7289/V5C8276M>, public domain. History of the level: R. M. Spratt and L. E. Lisiecki (2016), A Late
+Pleistocene sea level stack, Climate of the Past 12, 1079-1092, <https://doi.org/10.5194/cp-12-1079-2016>, file served by NOAA Paleoclimatology.
+Ice sheets of the last Ice Age: C. L. Batchelor et al. (2019), The configuration of Northern Hemisphere ice sheets through the Quaternary,
+Nature Communications 10, 3713, <https://doi.org/10.1038/s41467-019-11601-2>, CC BY 4.0
+(<https://creativecommons.org/licenses/by/4.0/>). Changes made by `scripts/generate-sea-level.mjs`: one point in five of the relief is kept and
+turned into the level at which the sea reaches it; the history is rounded to the metre and set to zero for the last 5,000 years; the ice is read
+from the colours of figure 3a and laid on a grid of latitudes and longitudes. Read on 2027-01-01.
+
 **Volcanic eruptions** (`public/assets/eruptions/`). National Geophysical Data Center / World Data Service, NCEI/WDS Global
 Significant Volcanic Eruptions Database, NOAA National Centers for Environmental Information,
 <https://doi.org/10.7289/V5JW8BSH>, public domain, read on 2027-01-01. Changes made by `scripts/generate-eruptions.mjs`: one

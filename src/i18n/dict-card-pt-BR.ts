@@ -2825,6 +2825,60 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Se você ouve o trovão, o raio já pode atingir você. Nenhum lugar ao ar livre é seguro: entre em um abrigo.',
   // fin de la foudre
   // ── les grandes éruptions (lot 69) ──
+  'sea.label': 'O mar que sobe e desce',
+  'sea.reading': 'Lendo o mapa do fundo do mar.',
+  'sea.failed':
+    'Não foi possível ler o mapa do fundo do mar. Feche e abra de novo para tentar outra vez.',
+  'sea.lead':
+    'Há {years} anos, havia tanta água presa no gelo sobre a terra que o mar estava {height} mais baixo. Mova o mar e veja as costas mudarem. A linha clara é a costa de hoje.',
+  'sea.slider': 'Nível do mar',
+  'sea.today': 'O mar de hoje',
+  'sea.lower': 'Mar {height} mais baixo',
+  'sea.higher': 'Mar {height} mais alto',
+  'sea.now': 'Hoje',
+  'sea.ago': 'Há {years} anos',
+  'sea.melted': 'Se todo o gelo derretesse',
+  'sea.state.today': 'O mar está no nível de hoje.',
+  'sea.state.lower': '{level}: a terra firme ganha {land} milhões de km².',
+  'sea.state.higher':
+    '{level}: {land} milhões de km² de terras ficam debaixo d’água.',
+  'sea.pick': 'Ir a um lugar',
+  'sea.pick.none': 'Nenhum',
+  'sea.place.channel': 'O canal da Mancha e o mar do Norte',
+  'sea.place.bering': 'Da Ásia ao Alasca',
+  'sea.place.sahul': 'Austrália e Nova Guiné',
+  'sea.place.sunda': 'Indonésia',
+  'sea.place.provence': 'A gruta Cosquer, perto de Marselha',
+  'sea.place.florida': 'Flórida',
+  'sea.place.lowlands': 'Os Países Baixos e a Dinamarca',
+  'sea.place.bengal': 'Bangladesh',
+  'sea.place.antarctica': 'A Antártida',
+  'sea.story.channel':
+    'O canal da Mancha estava seco, e grande parte do mar do Norte também. Mais tarde, quando o gelo começou a derreter, pessoas caçaram e viveram em aldeias onde hoje os barcos pescam.',
+  'sea.story.bering':
+    'Uma planície de capim ligava a Ásia ao Alasca. Ela media 1.600 km de norte a sul: dava para atravessá-la a pé sem nunca ver o mar.',
+  'sea.story.sahul':
+    'A Austrália e a Nova Guiné eram uma só terra, chamada Sahul. Já havia gente ali: parte do seu país está hoje debaixo do mar.',
+  'sea.story.sunda':
+    'Bornéu, Java e Sumatra não eram ilhas: eram a ponta da Ásia. O mar raso que as separa era terra.',
+  'sea.story.provence':
+    'A entrada desta gruta pintada está hoje a {entrance} debaixo do mar. Quando seus animais foram desenhados, entre eles focas e grandes araus, a praia ficava a entre 6 e 10 km dali.',
+  'sea.story.florida':
+    'Com todo o gelo derretido, a Flórida desapareceu, e o mar sobe bem para dentro pelo vale do Mississippi.',
+  'sea.story.lowlands':
+    'Com todo o gelo derretido, os Países Baixos e quase toda a Dinamarca ficam debaixo d’água, e o norte da Alemanha também.',
+  'sea.story.bengal':
+    'Com todo o gelo derretido, o mar cobre quase todo Bangladesh, um país construído pela lama de grandes rios.',
+  'sea.story.antarctica':
+    'Sem o gelo, a Antártida seria uma terra menor, cercada de ilhas. Na verdade, o solo, livre desse peso, subiria devagar.',
+  'sea.history': '800.000 anos de mar',
+  'sea.history.text':
+    'O mar desce quando os grandes gelos crescem e volta a subir quando eles derretem. Isso aconteceu muitas vezes em {years} anos. No ponto mais baixo, ele estava {height} abaixo do de hoje.',
+  'sea.time': 'Voltar no tempo',
+  'sea.play': 'Avançar o tempo',
+  'sea.pause': 'Pausa',
+  'sea.note':
+    'É um mapa simples: ele mantém o fundo do mar e as costas de hoje. Na verdade, o peso do gelo afundou o solo, que ainda sobe. Cada quadrado mede 9 km: um estreito pode faltar. A curva é boa com margem de uns {spread}. Os grandes gelos só são desenhados para a última era do gelo e só no norte; os da Groenlândia e da Antártida só somem no último passo. Desde 1880, o mar subiu de {since} a {until} cm.',
   'eruptions.label': 'As grandes erupções',
   'eruptions.lead':
     'Um vulcão pode lançar sua cinza mais alto que os aviões. Escolha uma erupção: você vai ao vulcão, naquele dia, e a cinza sobe até a altura real.',

@@ -2839,6 +2839,59 @@ export const cardEn = {
     'If you hear thunder, lightning can already reach you. Nowhere outside is safe: go indoors.',
   // fin de la foudre
   // ── les grandes éruptions (lot 69) ──
+  'sea.label': 'When the sea rises and falls',
+  'sea.reading': 'Reading the map of the sea floor.',
+  'sea.failed':
+    'The map of the sea floor could not be read. Close this and open it again to retry.',
+  'sea.lead':
+    '{years} years ago, so much water was locked up in ice on land that the sea was {height} lower. Move the sea and watch the coasts change. The pale line is today’s coast.',
+  'sea.slider': 'Level of the sea',
+  'sea.today': 'Today’s sea',
+  'sea.lower': 'Sea {height} lower',
+  'sea.higher': 'Sea {height} higher',
+  'sea.now': 'Today',
+  'sea.ago': '{years} years ago',
+  'sea.melted': 'If all the ice melted',
+  'sea.state.today': 'The sea is at today’s level.',
+  'sea.state.lower': '{level}: the dry land gains {land} million km².',
+  'sea.state.higher': '{level}: {land} million km² of land are under water.',
+  'sea.pick': 'Go to a place',
+  'sea.pick.none': 'None',
+  'sea.place.channel': 'The Channel and the North Sea',
+  'sea.place.bering': 'From Asia to Alaska',
+  'sea.place.sahul': 'Australia and New Guinea',
+  'sea.place.sunda': 'Indonesia',
+  'sea.place.provence': 'Cosquer Cave, near Marseille',
+  'sea.place.florida': 'Florida',
+  'sea.place.lowlands': 'The Netherlands and Denmark',
+  'sea.place.bengal': 'Bangladesh',
+  'sea.place.antarctica': 'Antarctica',
+  'sea.story.channel':
+    'The Channel was dry, and so was a large part of the North Sea. Later, when the ice began to melt, people hunted and lived in villages where boats fish today.',
+  'sea.story.bering':
+    'A flat plain of grass joined Asia to Alaska. It was 1,600 km from north to south: you could walk across without ever seeing the sea.',
+  'sea.story.sahul':
+    'Australia and New Guinea were a single land, called Sahul. People already lived there: part of their country is now under the sea.',
+  'sea.story.sunda':
+    'Borneo, Java and Sumatra were not islands: they were the end of Asia. The shallow sea between them was land.',
+  'sea.story.provence':
+    'The way into this painted cave is now {entrance} under the sea. When its animals were drawn, seals and great auks among them, the shore was 6 to 10 km away.',
+  'sea.story.florida':
+    'With all the ice melted, Florida is gone, and the sea goes far up the valley of the Mississippi.',
+  'sea.story.lowlands':
+    'With all the ice melted, the Netherlands and almost all of Denmark are under water, and so is the north of Germany.',
+  'sea.story.bengal':
+    'With all the ice melted, the sea covers almost all of Bangladesh, a country built by the mud of great rivers.',
+  'sea.story.antarctica':
+    'Without its ice, Antarctica would be a smaller land with islands around it. In truth the ground, freed of that weight, would slowly rise.',
+  'sea.history': '800,000 years of the sea',
+  'sea.history.text':
+    'The sea falls when great ice sheets grow, and rises again when they melt. It has happened many times in {years} years. At its lowest, the sea was {height} below today’s.',
+  'sea.time': 'Go back in time',
+  'sea.play': 'Play the time forward',
+  'sea.pause': 'Pause',
+  'sea.note':
+    'This is a simple map: it keeps today’s sea floor and coasts. In truth the weight of the ice pushed the ground down, and it is still rising. One square is 9 km wide, so narrow straits can be missing. The curve is good to about {spread}. The great ice sheets are drawn only for the last ice age and only in the north; the ice of Greenland and Antarctica leaves only at the last step. Since 1880, the sea has risen {since} to {until} cm.',
   'eruptions.label': 'The great eruptions',
   'eruptions.lead':
     'A volcano can throw ash higher than planes fly. Choose an eruption: you go to the volcano, on that day, and the ash rises to its real height.',

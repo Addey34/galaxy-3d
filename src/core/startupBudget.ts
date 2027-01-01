@@ -728,6 +728,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la Terre d’autrefois et les bords des plaques (lot 63), importés par les blocs de la fiche et par une visite qui les montre.',
   },
   {
+    chunk: 'seaLevelLayer',
+    reason:
+      'la mer plus basse ou plus haute (lot 70), importée par un bloc de la fiche et par une visite qui la montre.',
+  },
+  {
     chunk: 'eruptionLayer',
     reason:
       'les grandes éruptions de la Terre (lot 69), importées par un bloc de la fiche et par une visite qui les montre.',

@@ -2851,6 +2851,60 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Si vous entendez le tonnerre, la foudre peut déjà vous atteindre. Aucun endroit n’est sûr dehors : rentrez à l’abri.',
   // fin de la foudre
   // ── les grandes éruptions (lot 69) ──
+  'sea.label': 'La mer qui monte et qui descend',
+  'sea.reading': 'Lecture de la carte des fonds marins.',
+  'sea.failed':
+    'La carte des fonds marins n’a pas pu être lue. Fermez et rouvrez pour réessayer.',
+  'sea.lead':
+    'Il y a {years} ans, tant d’eau était prise dans les glaces posées sur la terre que la mer était {height} plus bas. Déplacez la mer et regardez les côtes changer. Le trait clair est la côte d’aujourd’hui.',
+  'sea.slider': 'Niveau de la mer',
+  'sea.today': 'La mer d’aujourd’hui',
+  'sea.lower': 'Mer {height} plus bas',
+  'sea.higher': 'Mer {height} plus haut',
+  'sea.now': 'Aujourd’hui',
+  'sea.ago': 'Il y a {years} ans',
+  'sea.melted': 'Si toute la glace fondait',
+  'sea.state.today': 'La mer est à son niveau d’aujourd’hui.',
+  'sea.state.lower': '{level} : la terre ferme gagne {land} millions de km².',
+  'sea.state.higher':
+    '{level} : {land} millions de km² de terres sont sous l’eau.',
+  'sea.pick': 'Aller à un endroit',
+  'sea.pick.none': 'Aucun',
+  'sea.place.channel': 'La Manche et la mer du Nord',
+  'sea.place.bering': 'De l’Asie à l’Alaska',
+  'sea.place.sahul': 'L’Australie et la Nouvelle-Guinée',
+  'sea.place.sunda': 'L’Indonésie',
+  'sea.place.provence': 'La grotte Cosquer, près de Marseille',
+  'sea.place.florida': 'La Floride',
+  'sea.place.lowlands': 'Les Pays-Bas et le Danemark',
+  'sea.place.bengal': 'Le Bangladesh',
+  'sea.place.antarctica': 'L’Antarctique',
+  'sea.story.channel':
+    'La Manche était à sec, et une grande partie de la mer du Nord aussi. Plus tard, quand la glace a commencé à fondre, des gens ont chassé et vécu dans des villages là où les bateaux pêchent aujourd’hui.',
+  'sea.story.bering':
+    'Une plaine d’herbe, toute plate, reliait l’Asie à l’Alaska. Elle faisait 1 600 km du nord au sud : on pouvait la traverser à pied sans jamais voir la mer.',
+  'sea.story.sahul':
+    'L’Australie et la Nouvelle-Guinée ne faisaient qu’une seule terre, appelée Sahul. Des gens y vivaient déjà : une partie de leur pays est aujourd’hui sous la mer.',
+  'sea.story.sunda':
+    'Bornéo, Java et Sumatra n’étaient pas des îles : c’était le bout de l’Asie. La mer peu profonde qui les sépare était une terre.',
+  'sea.story.provence':
+    'L’entrée de cette grotte peinte est aujourd’hui à {entrance} sous la mer. Quand on y a dessiné des animaux, dont des phoques et des grands pingouins, le rivage était à 6 à 10 km de là.',
+  'sea.story.florida':
+    'Avec toute la glace fondue, la Floride a disparu, et la mer remonte loin dans la vallée du Mississippi.',
+  'sea.story.lowlands':
+    'Avec toute la glace fondue, les Pays-Bas et presque tout le Danemark sont sous l’eau, et le nord de l’Allemagne aussi.',
+  'sea.story.bengal':
+    'Avec toute la glace fondue, la mer couvre presque tout le Bangladesh, un pays bâti par la boue de grands fleuves.',
+  'sea.story.antarctica':
+    'Sans sa glace, l’Antarctique serait une terre plus petite, entourée d’îles. En vrai, le sol, libéré de ce poids, remonterait lentement.',
+  'sea.history': '800 000 ans de mer',
+  'sea.history.text':
+    'La mer descend quand de grandes glaces s’étendent, et remonte quand elles fondent. C’est arrivé bien des fois en {years} ans. Au plus bas, elle était {height} sous le niveau d’aujourd’hui.',
+  'sea.time': 'Remonter le temps',
+  'sea.play': 'Dérouler le temps',
+  'sea.pause': 'Pause',
+  'sea.note':
+    'C’est une carte simple : elle garde les fonds et les côtes d’aujourd’hui. En vrai, le poids de la glace avait enfoncé le sol, qui remonte encore. Une case fait 9 km : un détroit étroit peut manquer. La courbe est bonne à {spread} près environ. Les grandes glaces ne sont dessinées que pour le dernier âge glaciaire et seulement au nord ; celles du Groenland et de l’Antarctique ne partent qu’au dernier cran. Depuis 1880, la mer est montée de {since} à {until} cm.',
   'eruptions.label': 'Les grandes éruptions',
   'eruptions.lead':
     'Un volcan peut lancer sa cendre plus haut que les avions. Choisissez une éruption : vous allez au volcan, ce jour-là, et la cendre monte à sa vraie hauteur.',

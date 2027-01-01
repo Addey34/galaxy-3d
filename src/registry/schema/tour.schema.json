@@ -614,6 +614,44 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showSeaLevel"
+              },
+              "metres": {
+                "type": "integer",
+                "minimum": -130,
+                "maximum": 70
+              },
+              "place": {
+                "type": "string",
+                "enum": [
+                  "channel",
+                  "bering",
+                  "sahul",
+                  "sunda",
+                  "provence",
+                  "florida",
+                  "lowlands",
+                  "bengal",
+                  "antarctica"
+                ]
+              },
+              "playFrom": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 798
+              }
+            },
+            "required": [
+              "kind",
+              "metres"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showEruptions"
               },
               "view": {

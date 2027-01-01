@@ -1,5 +1,6 @@
 import type { JetWorld } from './iceJets';
 import type { EruptionView } from './eruptions';
+import type { SeaPlaceId } from './seaLevel';
 import type { LightningPlaceId, LightningWorld } from './lightning';
 import type { TsunamiView } from './tsunamis';
 import type { PlatePlaceId } from './ancientEarth';
@@ -98,6 +99,13 @@ export type TourStep =
   /** Un séisme de la Lune ou de Mars, nommé comme dans le relevé livré. */
   | { kind: 'showQuakes'; world: 'moon' | 'mars'; quake: string }
   | { kind: 'showVolcanoes'; volcano?: string | undefined }
+  /** La mer à un autre niveau ; `playFrom` : l'histoire se déroule depuis cette époque, en milliers d'années. */
+  | {
+      kind: 'showSeaLevel';
+      metres: number;
+      place?: SeaPlaceId | undefined;
+      playFrom?: number | undefined;
+    }
   /** Une grande éruption de la Terre, ou tous ses volcans. */
   | { kind: 'showEruptions'; view: EruptionView }
   /** Les éclairs d'impact sur la Lune ; `place` : un éclair ou un cratère neuf, nommé comme dans le relevé livré. */
@@ -178,7 +186,11 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
     if (step.kind === 'showMoonFlashes') names.add('moon');
     if (step.kind === 'showNewCraters') names.add('mars');
     if (step.kind === 'showIceJets') names.add(step.world);
-    if (step.kind === 'showTsunamis' || step.kind === 'showEruptions')
+    if (
+      step.kind === 'showTsunamis' ||
+      step.kind === 'showEruptions' ||
+      step.kind === 'showSeaLevel'
+    )
       names.add('earth');
     if (step.kind === 'showLightning') names.add(step.world);
     // Le passage raconte aussi la planète qui traverse.
@@ -286,6 +298,11 @@ export interface TourRuntimeHost {
   /** Montre la foudre de ce monde, et s'en approche. */
   showLightning(
     view: Omit<Extract<TourStep, { kind: 'showLightning' }>, 'kind'>
+  ): Promise<boolean>;
+  /** Pose la mer à ce niveau sur la Terre, et va au lieu nommé ; sans lieu, le globe entier. */
+  showSeaLevel(
+    view: Omit<Extract<TourStep, { kind: 'showSeaLevel' }>, 'kind'>,
+    again: boolean
   ): Promise<boolean>;
   /** Montre cette éruption, et la regarde de côté ; la date est une étape à part. */
   showEruptions(view: EruptionView): Promise<boolean>;
@@ -587,6 +604,7 @@ export async function runTour(
       case 'showIceJets':
       case 'showTsunamis':
       case 'showEruptions':
+      case 'showSeaLevel':
       case 'showLightning':
       case 'showAncientEarth':
       case 'showPlates':
@@ -635,17 +653,19 @@ export async function runTour(
                             ? host.showTsunamis(step.view)
                             : step.kind === 'showEruptions'
                               ? host.showEruptions(step.view)
-                              : step.kind === 'showLightning'
-                                ? host.showLightning(step)
-                                : step.kind === 'showAncientEarth'
-                                  ? host.showAncientEarth(step, attempt > 0)
-                                  : step.kind === 'showPlates'
-                                    ? host.showPlates(step.place)
-                                    : host.showEvents(
-                                        step.layer,
-                                        step.dive,
-                                        step.frameKm
-                                      )))
+                              : step.kind === 'showSeaLevel'
+                                ? host.showSeaLevel(step, attempt > 0)
+                                : step.kind === 'showLightning'
+                                  ? host.showLightning(step)
+                                  : step.kind === 'showAncientEarth'
+                                    ? host.showAncientEarth(step, attempt > 0)
+                                    : step.kind === 'showPlates'
+                                      ? host.showPlates(step.place)
+                                      : host.showEvents(
+                                          step.layer,
+                                          step.dive,
+                                          step.frameKm
+                                        )))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

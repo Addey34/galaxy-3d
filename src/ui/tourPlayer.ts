@@ -57,6 +57,7 @@ import type { MoonFlashLayer } from './moonFlashLayer';
 import type { NewCraterLayer } from './newCraterLayer';
 import type { IceJetLayer } from './iceJetLayer';
 import type { EruptionLayer } from './eruptionLayer';
+import type { SeaLevelLayer } from './seaLevelLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { TransitStage } from './transitStage';
@@ -319,6 +320,7 @@ export function setupTourPlayer(
   let tsunamis: TsunamiLayer | undefined;
   let lightning: LightningLayer | undefined;
   let eruptions: EruptionLayer | undefined;
+  let seaLevel: SeaLevelLayer | undefined;
   let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
@@ -496,6 +498,7 @@ export function setupTourPlayer(
       case 'showIceJets':
       case 'showTsunamis':
       case 'showEruptions':
+      case 'showSeaLevel':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -620,6 +623,7 @@ export function setupTourPlayer(
     tsunamis?.hide();
     lightning?.hide();
     eruptions?.hide();
+    seaLevel?.hide();
     placeDive.halt();
     transitStage?.hide();
     ancientEarth?.hide();
@@ -910,6 +914,27 @@ export function setupTourPlayer(
           .catch(() => false);
         if (!shown || run.cancelled) return false;
         return placeDive.dive(lightning.dive(world, picked, true));
+      },
+      showSeaLevel: async ({ metres, place: id, playFrom }, again) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./seaLevelLayer').catch(() => null);
+        seaLevel ??= chunk?.seaLevelLayer(globeEnvironment);
+        const file = await seaLevel?.load().catch(() => null);
+        if (!chunk || !file || run.cancelled) return false;
+        if (!again) {
+          seaLevel!.show(
+            file,
+            { metres, kyr: playFrom ?? null },
+            { glide: playFrom === undefined, above: true }
+          );
+          if (playFrom !== undefined) seaLevel!.play(file, playFrom, 0);
+        }
+        return placeDive.dive(chunk.seaView(id));
       },
       showEruptions: async (view) => {
         if (xrTourBridge.isPresenting()) {

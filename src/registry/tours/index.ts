@@ -119,6 +119,8 @@ function toStep(step: TourStepRecord, where: string): TourStep {
       };
     case 'showLightning':
       return { ...step };
+    case 'showSeaLevel':
+      return { ...step };
     case 'showEruptions':
       return { kind: 'showEruptions', view: step.view };
     case 'showTsunamis':
