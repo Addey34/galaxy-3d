@@ -2564,6 +2564,33 @@ export const cardFr: Record<CardMessageKey, string> = {
   'journal.sources':
     'Les événements viennent des relevés dérivés de Galaxy (survols, mises en orbite, contacts, périhélies, périjoves) ; les observations, de ses fiches de produits et profils atmosphériques.',
   'journal.back': 'Revenir au journal',
+  'volcanoes.label': 'Volcans actifs',
+  'volcanoes.lead':
+    'Galileo, Juno et les grands télescopes de la Terre ont trouvé ici {count} sources de chaleur volcanique. Ensemble, elles dégagent {total} gigawatts : {times} fois toute l’électricité que le monde a demandée en {year}.',
+  'volcanoes.legend':
+    'Plus le point est gros, plus la source est puissante : un cran de plus chaque fois que la puissance est multipliée par dix. Ce sont des repères : Galaxy ne dessine pas la lave.',
+  'volcanoes.pick': 'Choisir un volcan',
+  'volcanoes.strongest': 'Les plus puissants',
+  'volcanoes.named': 'Les autres qui ont un nom',
+  'volcanoes.unnamed': 'Sans nom',
+  'volcanoes.unnamed.at': 'Sans nom, {lat}, {lon}',
+  'volcanoes.centre': '{name}, centre éruptif',
+  'volcanoes.power': 'Puissance : {power} GW.',
+  'volcanoes.loki':
+    'Elle monte et descend entre environ {from} et {to} ; c’est sa moyenne.',
+  'volcanoes.world':
+    'C’est {times} fois toute l’électricité que le monde a demandée en {year}.',
+  'volcanoes.weakest':
+    'Autant que les {count} sources les plus faibles réunies.',
+  'volcanoes.heat':
+    'Température moyenne : {temperature}, sur la surface d’un disque de {width} de large. Cette moyenne compte la croûte refroidie autant que la lave. La nuit, le sol de Io descend vers {night}.',
+  'volcanoes.cold': 'Sa température n’est pas publiée.',
+  'volcanoes.seen.juno':
+    'Découverte par la sonde Juno ; la puissance est la plus forte qu’elle ait relevée.',
+  'volcanoes.seen.telescope':
+    'Découverte par les grands télescopes Keck et Gemini, depuis la Terre.',
+  'volcanoes.margin':
+    'Ces relevés ont des années d’écart, jusqu’en 2023 : un volcan a pu faiblir ou se réveiller depuis.',
   'quakes.label': 'Séismes',
   'quakes.show': 'Les montrer sur le globe',
   'quakes.pick': 'Choisir une secousse',

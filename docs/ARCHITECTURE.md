@@ -6139,6 +6139,8 @@ ils sont : ils restent dans la fiche, la recherche et leur page, qui dit qu'aucu
 une position, mais Dactyle est dessiné dans une orientation supposée : même traitement (`SUPPOSED_ORIENTATION`, `scripts/lib/measured-places.mjs`).
 `gazetteer:generate --only a,b` lit les fichiers nommés sans passer par la page de l'UAI, puis `--offline` refait l'index depuis le cache.
 
+**Le nom livré est le nom OFFICIEL** (2027-01-01) : l'étiquette du repère, que la fiche de l'UAI appelle « Feature Name ». Le champ `clean_name` est le même nom sans ses signes ; Galaxy l'affichait, et 1 018 lieux y perdaient leur orthographe (« Von Karman », « Hi iaka Patera », « T  Mayer »). Les adresses des pages n'ont pas bougé, et un lien partagé avec l'ancien nom ouvre toujours le lieu (`matchFormation`, `config/placeObservations.ts`). La recherche plie accents, tirets, points et parenthèses (`core/textFold.ts`). Un test refuse une double espace ou une entité HTML dans un fichier livré.
+
 **Ce que le navigateur a trouvé et que le code ne montrait pas** : une adresse d'actif RELATIVE
 résout contre le CHEMIN du corps (`/moon/assets/gazetteer/moon.json`, 404), et le témoin
 `data-names` que lit l'e2e gardait la valeur de l'image précédente sur chaque sortie anticipée,
@@ -11560,6 +11562,16 @@ Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc d�
 **Ce qui est dessiné et ce qui ne l'est pas** (`components/celestial/SunSpots.ts`). La forme d'un groupe n'est pas dans le relevé : une tache ronde de même aire, cœur mesuré ou part moyenne. La face cachée reste vide, et la note de la fiche le dit. Le halo naît du disque visible (`markGlowSource`), sinon l'image couverte transparaît dans la lueur.
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
+
+## Les volcans actifs de Io (lot 56, 2027-01-01)
+
+**Ce que voit l'utilisateur.** La fiche de Io a un bloc « Volcans actifs » : 343 sources de chaleur, leur puissance comparée à l'électricité du monde, une liste ; en choisir une y plonge et dit sa puissance et sa température. Le globe se couvre de points, visibles aussi la nuit. Si le lieu est dans le noir, un bouton mène au matin. La visite `io-volcanic-world` s'en sert (étape `showVolcanoes`, avec ou sans volcan nommé).
+
+**La donnée** (`scripts/generate-io-volcanoes.mjs`, `public/assets/io-volcanoes/sources.json`). Davies et al. 2024, CC BY 4.0, table A1. Témoins, sans lesquels rien n'est écrit : les sommes par tranche de longitude et de latitude sont celles imprimées dans l'article ; un volcan nommé tombe sur le lieu de ce nom à l'UAI.
+
+**Pièges.** Longitudes vers l'OUEST dans la source. « Loki E.C. » (centre éruptif) n'est pas Loki Patera. Une puissance de Juno est un maximum, les autres des moyennes ou des relevés isolés. Une température est une moyenne de surface, croûte comprise : Loki est à 25 °C. Les numéros de carte (P197, PFu1410) ne sont pas des noms : la source est dite sans nom, avec sa place.
+
+**Le dessin** (`ui/volcanoLayer.ts`). Le rayon suit le logarithme de la puissance (cinq ordres de grandeur) et rapetisse avec le globe vu de loin. Le volcan choisi est un cercle vide : on voit le lac à l'intérieur. `ui/globeMarks.ts` porte ce que les séismes et les volcans dessinent de la même façon.
 
 ## Une tempête de Mars vue du sol (lot 55, 2027-01-01)
 

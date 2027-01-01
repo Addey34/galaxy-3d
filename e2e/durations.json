@@ -175,6 +175,7 @@
     "e2e/tourSpeed.spec.ts": 389,
     "e2e/transitPhase.spec.ts": 200,
     "e2e/units.spec.ts": 47,
+    "e2e/volcanoes.spec.ts": 40,
     "e2e/weather-model.spec.ts": 43,
     "e2e/weather.spec.ts": 122,
     "e2e/weatherInspector.spec.ts": 161,

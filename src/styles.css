@@ -4351,7 +4351,8 @@ body.is-capturing #loader {
 .bi-measured-title {
   color: var(--ink);
 }
-.bi-notable-morning {
+.bi-notable-morning,
+.bi-volcano-morning {
   margin: var(--sp-1) 0 var(--sp-2);
 }
 

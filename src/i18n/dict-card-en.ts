@@ -2552,6 +2552,32 @@ export const cardEn = {
   'journal.sources':
     'Events come from Galaxy’s derived records (flybys, orbit insertions, contacts, perihelia, perijoves); observations come from its product records and atmosphere profiles.',
   'journal.back': 'Back to the journal',
+  'volcanoes.label': 'Active volcanoes',
+  'volcanoes.lead':
+    'Galileo, Juno and the large telescopes on Earth found {count} volcanic heat sources here. Together they give off {total} gigawatts: {times} times all the electricity the world asked for in {year}.',
+  'volcanoes.legend':
+    'The bigger the dot, the more powerful the source: one step bigger each time the power is multiplied by ten. These are markers: Galaxy does not draw the lava.',
+  'volcanoes.pick': 'Choose a volcano',
+  'volcanoes.strongest': 'The most powerful',
+  'volcanoes.named': 'Others with a name',
+  'volcanoes.unnamed': 'Without a name',
+  'volcanoes.unnamed.at': 'Unnamed, {lat}, {lon}',
+  'volcanoes.centre': '{name}, eruptive centre',
+  'volcanoes.power': 'Power: {power} GW.',
+  'volcanoes.loki':
+    'It goes up and down between about {from} and {to}; this is its average.',
+  'volcanoes.world':
+    'That is {times} times all the electricity the world asked for in {year}.',
+  'volcanoes.weakest': 'As much as the {count} weakest sources together.',
+  'volcanoes.heat':
+    'Average temperature: {temperature}, over the surface of a disc {width} across. That average counts the cooled crust as well as the lava. At night the ground of Io falls to about {night}.',
+  'volcanoes.cold': 'Its temperature is not published.',
+  'volcanoes.seen.juno':
+    'Discovered by the Juno probe; the power is the highest it recorded.',
+  'volcanoes.seen.telescope':
+    'Discovered by the large Keck and Gemini telescopes, from Earth.',
+  'volcanoes.margin':
+    'These readings are years apart, up to 2023: a volcano may have faded or flared up since.',
   'quakes.label': 'Quakes',
   'quakes.show': 'Show them on the globe',
   'quakes.pick': 'Choose a tremor',

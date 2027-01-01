@@ -20,6 +20,7 @@ import {
   loadFormations,
   loadPlaceIndex,
   loadPlaceObservations,
+  matchFormation,
   placeCoverage,
   placeProvenance,
   type PlaceObservationResult,
@@ -27,7 +28,6 @@ import {
 import { IMPACT_POINT_CODE, LANDING_SITE_CODE } from '@/config/landingSites';
 import type { NamedFeature } from '@/core/gazetteer';
 import { formatIsoDay } from '@/core/dateText';
-import { fold } from '@/core/textFold';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import type { PublicAPI } from '@/SolarSystemApp';
@@ -46,24 +46,6 @@ export function statusKey(
   if (answer.status === 'zero-proven') return 'bi.places.none';
   if (answer.status === 'not-evaluated') return 'bi.places.notEvaluated';
   return 'bi.places.unavailable';
-}
-
-/**
- * Une formation se retrouve par son nom SANS accent ni casse (« Na Hye-sŏk » comme « na hye-sok »),
- * comme la recherche universelle (`fold`), sans toucher à la donnée officielle. Une correspondance
- * exacte l'emporte ; une correspondance repliée doit être UNIQUE, sinon on ne devine pas.
- */
-export function matchFormation(
-  names: readonly NamedFeature[],
-  typed: string
-): NamedFeature | null {
-  const lower = typed.trim().toLocaleLowerCase();
-  const exact = names.find((f) => f.name.toLocaleLowerCase() === lower);
-  if (exact) return exact;
-  const folded = fold(typed);
-  if (!folded) return null;
-  const found = names.filter((f) => fold(f.name) === folded);
-  return found.length === 1 ? found[0]! : null;
 }
 
 export function setupPlacesBlock(

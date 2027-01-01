@@ -2558,6 +2558,32 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.sources':
     'Los eventos proceden de los registros derivados de Galaxy (sobrevuelos, inserciones en órbita, contactos, perihelios, perijovios); las observaciones, de sus fichas de productos y perfiles atmosféricos.',
   'journal.back': 'Volver al diario',
+  'volcanoes.label': 'Volcanes activos',
+  'volcanoes.lead':
+    'Galileo, Juno y los grandes telescopios de la Tierra encontraron aquí {count} fuentes de calor volcánico. Juntas desprenden {total} gigavatios: {times} veces toda la electricidad que el mundo demandó en {year}.',
+  'volcanoes.legend':
+    'Cuanto más grande es el punto, más potente es la fuente: un escalón más cada vez que la potencia se multiplica por diez. Son marcas: Galaxy no dibuja la lava.',
+  'volcanoes.pick': 'Elegir un volcán',
+  'volcanoes.strongest': 'Los más potentes',
+  'volcanoes.named': 'Otros con nombre',
+  'volcanoes.unnamed': 'Sin nombre',
+  'volcanoes.unnamed.at': 'Sin nombre, {lat}, {lon}',
+  'volcanoes.centre': '{name}, centro eruptivo',
+  'volcanoes.power': 'Potencia: {power} GW.',
+  'volcanoes.loki':
+    'Sube y baja entre unos {from} y {to}; este es su promedio.',
+  'volcanoes.world':
+    'Es {times} veces toda la electricidad que el mundo demandó en {year}.',
+  'volcanoes.weakest': 'Tanto como las {count} fuentes más débiles juntas.',
+  'volcanoes.heat':
+    'Temperatura media: {temperature}, en la superficie de un disco de {width} de ancho. Esa media cuenta tanto la corteza enfriada como la lava. De noche, el suelo de Ío baja hasta unos {night}.',
+  'volcanoes.cold': 'Su temperatura no está publicada.',
+  'volcanoes.seen.juno':
+    'Descubierta por la sonda Juno; la potencia es la más alta que registró.',
+  'volcanoes.seen.telescope':
+    'Descubierta por los grandes telescopios Keck y Gemini, desde la Tierra.',
+  'volcanoes.margin':
+    'Estas mediciones están separadas por años, hasta 2023: un volcán puede haberse apagado o reavivado desde entonces.',
   'quakes.label': 'Sismos',
   'quakes.show': 'Mostrarlos en el globo',
   'quakes.pick': 'Elegir una sacudida',

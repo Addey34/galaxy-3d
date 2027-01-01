@@ -1,10 +1,11 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import index from './placeObservationIndex.json';
 import {
   classifyPlace,
+  matchFormation,
   resolvePlaceObservations,
   type PlaceObservationResult,
 } from './placeObservations';
@@ -12,7 +13,7 @@ import { cardEn } from '@/i18n/dict-card-en';
 import { cardEs } from '@/i18n/dict-card-es';
 import { cardFr } from '@/i18n/dict-card-fr';
 import { cardPtBR } from '@/i18n/dict-card-pt-BR';
-import { matchFormation, statusKey } from '@/ui/placesBlock';
+import { statusKey } from '@/ui/placesBlock';
 import type { NamedFeature } from '@/core/gazetteer';
 
 /**
@@ -357,9 +358,45 @@ describe('matchFormation : recherche insensible aux diacritiques', () => {
     ) as NamedFeature[];
     expect(matchFormation(mercury, 'Na Hye-sŏk')?.iauId).toBe(16512);
     expect(matchFormation(mercury, 'na hye-sok')?.iauId).toBe(16512);
-    // Le nom publié reste le nom propre de l'UAI (« Clean Name »), jamais un alias ajouté.
-    expect(mercury.find((m) => m.iauId === 16512)?.name).toBe('Na Hye-sok');
-    expect(mercury.some((m) => m.name === 'Na Hye-sŏk')).toBe(false);
+    // Le nom publié est le nom OFFICIEL de l'UAI, avec ses signes, jamais un alias ajouté.
+    expect(mercury.find((m) => m.iauId === 16512)?.name).toBe('Na Hye-sŏk');
+    expect(mercury.some((m) => m.name === 'Na Hye-sok')).toBe(false);
+  });
+
+  it('aucun nom livré n’a perdu ses signes, aucun texte ne porte d’entité HTML', () => {
+    const dir = resolve(ROOT, 'public/assets/gazetteer');
+    for (const file of readdirSync(dir)) {
+      const text = readFileSync(resolve(dir, file), 'utf8');
+      expect(text, file).not.toMatch(/&(amp|quot|apos|lt|gt|#\d+);/);
+      // Le champ sans signes de l'UAI laisse une double espace là où était une parenthèse ou un point.
+      for (const f of JSON.parse(text) as NamedFeature[])
+        expect(f.name, file).not.toMatch(/ {2}|^ | $/);
+    }
+  });
+
+  it('un lien partagé du temps des noms sans signes ouvre toujours son lieu', () => {
+    const of = (body: string) =>
+      JSON.parse(
+        readFileSync(
+          resolve(ROOT, `public/assets/gazetteer/${body}.json`),
+          'utf8'
+        )
+      ) as NamedFeature[];
+    const old: [string, string, string][] = [
+      ['io', 'Hi iaka Patera', "Hi'iaka Patera"],
+      ['io', 'Boosaule Montes', 'Boösaule Montes'],
+      ['moon', 'Von Karman', 'Von Kármán'],
+      ['moon', 'T  Mayer', 'T. Mayer'],
+      ['moon', 'Nother  Noether  X', 'Nöther (Noether) X'],
+      ['moon', 'Belkovich', "Bel'kovich"],
+      ['enceladus', 'Ja   afar', 'Ja’afar'],
+      ['mars', 'Pulawy', 'Puławy'],
+      // « Mee S » et « Mees » sont deux cratères : l'exact l'emporte, rien n'est deviné.
+      ['moon', 'Mee S', 'Mee S'],
+      ['moon', 'Mees', 'Mees'],
+    ];
+    for (const [body, typed, official] of old)
+      expect(matchFormation(of(body), typed)?.name, typed).toBe(official);
   });
 
   it('une correspondance exacte l’emporte ; une repliée ambiguë ne se devine pas', () => {

@@ -80,6 +80,7 @@
     "payloads:generate": "node scripts/generate-craft-payloads.mjs",
     "samples:generate": "node scripts/generate-returned-samples.mjs",
     "marssky:generate": "node scripts/generate-mars-sky.mjs",
+    "volcanoes:generate": "node scripts/generate-io-volcanoes.mjs",
     "quakes:generate": "node scripts/generate-quakes.mjs",
     "stones:generate": "node scripts/generate-stone-orbits.mjs",
     "meteorites:generate": "node scripts/generate-meteorites.mjs",

@@ -118,7 +118,7 @@ describe('le corpus réel', () => {
       pages.get(placeSlug(body, name))!;
     for (const [body, name] of [
       ['arrokoth', 'Weeyo Lobus'],
-      ['selam', 'Lewa Lobus'],
+      ['selam', 'Lẹwa Lobus'],
       ['donaldjohanson', 'Afar Lobus'],
       ['nix', 'Gleti'],
     ] as const) {

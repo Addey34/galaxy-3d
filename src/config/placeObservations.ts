@@ -13,6 +13,7 @@
  * L'ADRESSE EST ABSOLUE, pour la raison que le lot 37 a payée : le corps est porté par le CHEMIN
  * (`/moon`), et une adresse relative résoudrait sous `/moon/assets/…`.
  */
+import { fold } from '@/core/textFold';
 import type { NamedFeature } from '@/core/gazetteer';
 import { withLandingSites } from './landingSites';
 import { UNNAMED_LANDING_BODIES } from './unnamedLandingBodies';
@@ -99,6 +100,28 @@ export function placeCoverage(
 ): PlaceObservationIndex['bodies'][string] | 'uncovered' | null {
   if (!index) return null;
   return index.bodies[body] ?? 'uncovered';
+}
+
+/**
+ * Une formation se retrouve par son nom SANS accent ni casse (« Na Hye-sŏk » comme « na hye-sok »), comme la recherche
+ * universelle (`fold`), sans toucher à la donnée officielle. Une correspondance exacte l'emporte ; une correspondance
+ * repliée doit être UNIQUE, sinon on ne devine pas. Le dernier essai ignore les espaces : un lien partagé avant le
+ * 2027-01-01 dit « Hi iaka Patera », le nom sans ses signes que Galaxy affichait alors, et ouvre toujours Hi'iaka Patera.
+ */
+export function matchFormation(
+  names: readonly NamedFeature[],
+  typed: string
+): NamedFeature | null {
+  const lower = typed.trim().toLocaleLowerCase();
+  const exact = names.find((f) => f.name.toLocaleLowerCase() === lower);
+  if (exact) return exact;
+  const folded = fold(typed);
+  if (!folded) return null;
+  const joined = (text: string): string => fold(text).replace(/ /g, '');
+  let found = names.filter((f) => fold(f.name) === folded);
+  if (!found.length)
+    found = names.filter((f) => joined(f.name) === joined(typed));
+  return found.length === 1 ? found[0]! : null;
 }
 
 const features = new Map<string, Promise<NamedFeature[] | null>>();

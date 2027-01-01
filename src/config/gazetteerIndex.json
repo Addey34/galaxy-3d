@@ -21,11 +21,11 @@
   },
   "ariel": {
    "count": 26,
-   "bytes": 4635
+   "bytes": 4611
   },
   "arrokoth": {
    "count": 5,
-   "bytes": 926
+   "bytes": 918
   },
   "bennu": {
    "count": 36,
@@ -33,15 +33,15 @@
   },
   "callisto": {
    "count": 154,
-   "bytes": 25399
+   "bytes": 25401
   },
   "ceres": {
    "count": 149,
-   "bytes": 31607
+   "bytes": 31583
   },
   "charon": {
    "count": 15,
-   "bytes": 5091
+   "bytes": 5027
   },
   "dactyl": {
    "count": 2,
@@ -57,7 +57,7 @@
   },
   "dimorphos": {
    "count": 11,
-   "bytes": 2620
+   "bytes": 2621
   },
   "dinkinesh": {
    "count": 5,
@@ -73,7 +73,7 @@
   },
   "enceladus": {
    "count": 87,
-   "bytes": 19330
+   "bytes": 18809
   },
   "epimetheus": {
    "count": 2,
@@ -81,19 +81,19 @@
   },
   "eros": {
    "count": 41,
-   "bytes": 9169
+   "bytes": 9045
   },
   "europa": {
    "count": 129,
-   "bytes": 24798
+   "bytes": 24805
   },
   "ganymede": {
    "count": 196,
-   "bytes": 36343
+   "bytes": 36320
   },
   "gaspra": {
    "count": 34,
-   "bytes": 5372
+   "bytes": 5373
   },
   "hyperion": {
    "count": 5,
@@ -109,7 +109,7 @@
   },
   "io": {
    "count": 261,
-   "bytes": 48358
+   "bytes": 48304
   },
   "itokawa": {
    "count": 17,
@@ -125,7 +125,7 @@
   },
   "mars": {
    "count": 2054,
-   "bytes": 362402
+   "bytes": 361911
   },
   "mathilde": {
    "count": 23,
@@ -133,19 +133,19 @@
   },
   "mercury": {
    "count": 615,
-   "bytes": 124100
+   "bytes": 124113
   },
   "mimas": {
    "count": 42,
-   "bytes": 8206
+   "bytes": 8198
   },
   "miranda": {
    "count": 18,
-   "bytes": 3374
+   "bytes": 3262
   },
   "moon": {
    "count": 9089,
-   "bytes": 1819626
+   "bytes": 1819414
   },
   "nix": {
    "count": 2,
@@ -153,11 +153,11 @@
   },
   "oberon": {
    "count": 10,
-   "bytes": 1810
+   "bytes": 1762
   },
   "phobos": {
    "count": 20,
-   "bytes": 4488
+   "bytes": 4425
   },
   "phoebe": {
    "count": 25,
@@ -165,7 +165,7 @@
   },
   "pluto": {
    "count": 73,
-   "bytes": 20515
+   "bytes": 20520
   },
   "proteus": {
    "count": 1,
@@ -177,7 +177,7 @@
   },
   "rhea": {
    "count": 144,
-   "bytes": 30727
+   "bytes": 30703
   },
   "ryugu": {
    "count": 13,
@@ -185,7 +185,7 @@
   },
   "selam": {
    "count": 3,
-   "bytes": 525
+   "bytes": 528
   },
   "steins": {
    "count": 24,
@@ -201,15 +201,15 @@
   },
   "titan": {
    "count": 304,
-   "bytes": 60696
+   "bytes": 60678
   },
   "titania": {
    "count": 18,
-   "bytes": 3333
+   "bytes": 3229
   },
   "triton": {
    "count": 63,
-   "bytes": 10964
+   "bytes": 10924
   },
   "umbriel": {
    "count": 13,
@@ -217,7 +217,7 @@
   },
   "venus": {
    "count": 1985,
-   "bytes": 346796
+   "bytes": 346607
   },
   "vesta": {
    "count": 106,

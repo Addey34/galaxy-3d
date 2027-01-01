@@ -788,6 +788,14 @@ measurements; images without a measurement left out. The four energy figures of 
 Opportunity team gave to The Planetary Society
 (<https://www.planetary.org/articles/06-mer-update-planet-encircling-dust-cloud>).
 
+**Volcanoes of Io** (`public/assets/io-volcanoes/sources.json`). Adapted from Table A1 of A. G. Davies, J. E. Perry,
+D. A. Williams, G. J. Veeder and D. M. Nelson, "New Global Map of Io's Volcanic Thermal Emission and Discovery of
+Hemispherical Dichotomies", The Planetary Science Journal 5, 121 (2024), <https://doi.org/10.3847/PSJ/ad4346>,
+CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), read on 2027-01-01. Changes made by
+`scripts/generate-io-volcanoes.mjs`: longitudes turned eastward, abbreviated names written in full, map numbers
+left out, sorted by power. World electricity demand in 2025: Ember, Global Electricity Review 2026
+(<https://ember-energy.org/latest-insights/global-electricity-review-2026/>), CC BY 4.0.
+
 **Impact craters** (`public/assets/craters/earth.json`). Adapted from Table 1 of M. Schmieder and
 D. A. Kring, "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial
 Impact Structures and Deposits", Astrobiology 20, 91-141 (2020)

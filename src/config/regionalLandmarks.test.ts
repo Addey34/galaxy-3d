@@ -65,7 +65,7 @@ const CASES: Array<{
 }> = [
   { id: 'moon-lroc-nac-apollo12-5m', body: 'moon', landmark: 'Surveyor' },
   { id: 'moon-lroc-nac-apollo14-5m', body: 'moon', landmark: 'Cone' },
-  { id: 'moon-lroc-nac-apollo15-5m', body: 'moon', landmark: 'St  George' },
+  { id: 'moon-lroc-nac-apollo15-5m', body: 'moon', landmark: 'St. George' },
   { id: 'moon-lroc-nac-apollo16-5m', body: 'moon', landmark: 'North Ray' },
   { id: 'moon-lroc-nac-apollo17-5m', body: 'moon', landmark: 'Camelot' },
   { id: 'mars-ctx-murray-v01-jezero-5m', body: 'mars', landmark: 'Jezero' },

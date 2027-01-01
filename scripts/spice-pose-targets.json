@@ -1197,7 +1197,7 @@
           "source": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/hyperion.pdf",
           "places": {
             "Bahloo": { "photo": "N1506381083", "line": 627, "sample": 722 },
-            "Bond Lassell Dorsum": { "photo": "N1506381083", "line": 357, "sample": 661 },
+            "Bond-Lassell Dorsum": { "photo": "N1506381083", "line": 357, "sample": 661 },
             "Helios": { "photo": "N1497130963", "line": 563, "sample": 414 },
             "Jarilo": { "photo": "N1506381083", "line": 517, "sample": 789 },
             "Meri": { "photo": "N1506381083", "line": 803, "sample": 794 }

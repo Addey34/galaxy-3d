@@ -45,6 +45,12 @@ export interface LabelBounds {
   side: number;
 }
 
+/**
+ * Les couches chargées à la demande, peintes hors de la boucle qui tient le compte commun (séismes, volcans de Io) : leurs noms de l'image
+ * précédente sont réservés avant que les noms de lieux se posent. Sans cela, les deux s'écrivaient l'un sur l'autre.
+ */
+export const standingLabels: LabelSpace[] = [];
+
 export class LabelSpace {
   private readonly rects: LabelRect[] = [];
 
@@ -57,6 +63,11 @@ export class LabelSpace {
   /** Déclare une place prise — un libellé posé, un marqueur, une capsule de texte. */
   add(rect: LabelRect): void {
     this.rects.push(rect);
+  }
+
+  /** Les places prises, à reporter dans un autre compte (`standingLabels`). */
+  taken(): readonly LabelRect[] {
+    return this.rects;
   }
 
   collides(rect: LabelRect): boolean {

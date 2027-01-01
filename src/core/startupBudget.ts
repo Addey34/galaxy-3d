@@ -693,6 +693,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la toile, la carte et le cadrage des couches peintes à plat, partagés par `ui/frontierLayer`, `ui/stoneOrbitLayer` et `ui/quakeLayer` : aucune des trois n’est du démarrage.',
   },
   {
+    chunk: 'globeMarks',
+    reason:
+      'les points, les cercles et les noms peints sur un globe, partagés par `ui/quakeLayer` et `ui/volcanoLayer` : aucune des deux n’est du démarrage.',
+  },
+  {
+    chunk: 'volcanoLayer',
+    reason:
+      'les volcans actifs de Io (lot 56), peints en 2D, importés par les blocs de la fiche et par une visite qui les montre.',
+  },
+  {
     chunk: 'quakeLayer',
     reason:
       'les séismes de la Lune et de Mars (lot 54), peints en 2D, importés par les blocs de la fiche et par une visite qui les montre.',

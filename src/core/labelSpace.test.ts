@@ -38,6 +38,18 @@ const OFFSETS = [
 ] as const;
 
 describe('place occupée par les libellés', () => {
+  it('reporte les noms d’une couche à la demande : un nom de lieu ne s’écrit plus dessus', () => {
+    const volcanoes = new LabelSpace();
+    const common = new LabelSpace();
+    const name = { left: 10, right: 90, top: 10, bottom: 24 };
+    volcanoes.add(name);
+    common.reset(volcanoes.taken());
+    expect(common.collides(name)).toBe(true);
+    volcanoes.reset();
+    common.reset(volcanoes.taken());
+    expect(common.collides(name)).toBe(false);
+  });
+
   it('ne considère pas voisins deux rectangles séparés', () => {
     expect(rectsCollide(rect(0, 0), rect(200, 0))).toBe(false);
     expect(rectsCollide(rect(0, 0), rect(0, 200))).toBe(false);

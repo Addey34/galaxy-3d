@@ -75,6 +75,7 @@ import { formatIsoDay } from '@/core/dateText';
 import { CRATER_FILE } from './impactCraterFile';
 import { DUST_FILE } from './marsDustFile';
 import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
+import { IO_VOLCANO_FILE } from './ioVolcanoFile';
 import { MARS_SKY_DAYS, MARS_SKY_FILE } from './marsSkyFile';
 import { STONE_FILE, STONES_TO_BELT } from './stoneOrbitFile';
 import ROUTES from '../../public/assets/routes/mars.json';
@@ -2277,6 +2278,39 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `L’archive d’Opportunity s’arrête au 5 juin 2018. L’épaisseur record de 10,8, cinq jours plus tard, et l’énergie de ses panneaux sont les nombres que son équipe a donnés à ${team}.`,
         es: `El archivo de Opportunity termina el 5 de junio de 2018. El espesor récord de 10,8, cinco días después, y la energía de sus paneles son las cifras que su equipo dio a ${team}.`,
         'pt-BR': `O arquivo do Opportunity termina em 5 de junho de 2018. A espessura recorde de 10,8, cinco dias depois, e a energia dos seus painéis são os números que a equipe deu a ${team}.`,
+      })}</p>`
+    )
+  );
+  const volcanoCount = fireballCount(IO_VOLCANO_FILE.sources.length);
+  const { source: volcanoSource, electricity } = IO_VOLCANO_FILE;
+  const volcanoLink = link(volcanoSource.url, volcanoSource.title);
+  const volcanoLicence = link(volcanoSource.licenceUrl, volcanoSource.licence);
+  const emberLink = link(electricity.url, electricity.publisher);
+  const emberDemand = fireballCount(electricity.terawattHours);
+  const volcanoRead = formatIsoDay(
+    IO_VOLCANO_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  sections.push(
+    docSection(
+      'io-volcanoes',
+      L({
+        en: 'The active volcanoes of Io',
+        fr: 'Les volcans actifs de Io',
+        es: 'Los volcanes activos de Ío',
+        'pt-BR': 'Os vulcões ativos de Io',
+      }),
+      `<p>${L({
+        en: `The ${volcanoCount} heat sources come from ${volcanoLink} (${volcanoSource.authors}), ${volcanoLicence}, read on ${volcanoRead}. The article counts longitudes westward, Galaxy eastward. To be sure we read the table correctly, we added up the powers by band of longitude and latitude and found the sums printed in the article; named volcanoes were also compared with the places of the same name in the registry of the International Astronomical Union.`,
+        fr: `Les ${volcanoCount} sources de chaleur viennent de ${volcanoLink} (${volcanoSource.authors}), ${volcanoLicence}, lu le ${volcanoRead}. L’article compte les longitudes vers l’ouest, Galaxy vers l’est. Pour être sûrs d’avoir bien lu la table, nous avons additionné les puissances par bande de longitude et de latitude et retrouvé les sommes imprimées dans l’article ; les volcans nommés ont aussi été comparés aux lieux du même nom dans le registre de l’Union astronomique internationale.`,
+        es: `Las ${volcanoCount} fuentes de calor proceden de ${volcanoLink} (${volcanoSource.authors}), ${volcanoLicence}, leído el ${volcanoRead}. El artículo cuenta las longitudes hacia el oeste, Galaxy hacia el este. Para asegurarnos de haber leído bien la tabla, sumamos las potencias por banda de longitud y de latitud y encontramos las sumas impresas en el artículo; los volcanes con nombre también se compararon con los lugares del mismo nombre en el registro de la Unión Astronómica Internacional.`,
+        'pt-BR': `As ${volcanoCount} fontes de calor vêm de ${volcanoLink} (${volcanoSource.authors}), ${volcanoLicence}, lido em ${volcanoRead}. O artigo conta as longitudes para oeste, o Galaxy para leste. Para ter certeza de que lemos a tabela corretamente, somamos as potências por faixa de longitude e de latitude e encontramos as somas impressas no artigo; os vulcões com nome também foram comparados aos lugares de mesmo nome no registro da União Astronômica Internacional.`,
+      })}</p><p>${L({
+        en: `The comparison with the electricity of the world uses the demand of ${electricity.year}, ${emberDemand} terawatt-hours, published by ${emberLink} (CC BY 4.0), spread evenly over the year.`,
+        fr: `La comparaison avec l’électricité du monde prend la demande de ${electricity.year}, ${emberDemand} térawattheures, publiée par ${emberLink} (CC BY 4.0), répartie également sur l’année.`,
+        es: `La comparación con la electricidad del mundo toma la demanda de ${electricity.year}, ${emberDemand} teravatios hora, publicada por ${emberLink} (CC BY 4.0), repartida por igual durante el año.`,
+        'pt-BR': `A comparação com a eletricidade do mundo usa a demanda de ${electricity.year}, ${emberDemand} terawatts-hora, publicada pela ${emberLink} (CC BY 4.0), distribuída igualmente ao longo do ano.`,
       })}</p>`
     )
   );

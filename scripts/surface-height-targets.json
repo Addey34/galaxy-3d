@@ -805,13 +805,13 @@
               "level": 4,
               "row": 8,
               "column": 23,
-              "why": "Boosaule Montes, point le plus haut du MNT"
+              "why": "Boösaule Montes, point le plus haut du MNT"
             },
             {
               "level": 5,
               "row": 17,
               "column": 47,
-              "why": "Boosaule Montes, aire nommée niveau 5"
+              "why": "Boösaule Montes, aire nommée niveau 5"
             },
             {
               "level": 4,
@@ -863,7 +863,7 @@
       "areas": [
         {
           "id": "boosaule-montes",
-          "name": "Boosaule Montes",
+          "name": "Boösaule Montes",
           "gazetteerFeatureId": 854,
           "centre": {
             "latitudeDeg": -3.749,
