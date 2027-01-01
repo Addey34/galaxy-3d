@@ -714,6 +714,10 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.notable.polar':
     'En esta estación el Sol apenas sale en este lugar: el suelo queda oscuro.',
   'bi.landing.label': 'Lugares de aterrizaje',
+  'bi.walk.show': 'Ver los pasos de los astronautas',
+  'bi.walk.state':
+    '{people}, {day}. Cada línea une los lugares donde estuvo uno de ellos, hallados en las fotos, las películas y las palabras de la misión. Vuelva a ese día y acelere el reloj: caminan.',
+  'bi.walk.before': 'En esta fecha, nadie ha caminado aquí todavía.',
   'bi.route.show': 'Ver su ruta',
   'bi.route.state':
     'Hasta el {day}: {distance} recorridos en {sols} días marcianos. Trazado:',

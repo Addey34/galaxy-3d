@@ -10,7 +10,7 @@ import type { MissionEventKind, MissionEventSelector } from './missionEvents';
  * (`src/registry/tours/`, lot 21) plutôt que du TypeScript : le schéma
  * `src/registry/schema/tour.ts` ne décrit rien d'autre que ces formes.
  */
-import { ROVER_BODY, type RoverName } from './roverRoutes';
+import { routeBody, type RouteName } from './roverRoutes';
 import type { FrontierView } from './frontierView';
 import type { ScaleMode } from './ScaleService';
 
@@ -73,7 +73,7 @@ export type TourStep =
   | { kind: 'setEdition'; body: string; edition: string }
   | { kind: 'showFrontiers'; view: FrontierView }
   | { kind: 'showFireballs'; dive?: boolean }
-  | { kind: 'showRoute'; rover: RoverName }
+  | { kind: 'showRoute'; route: RouteName }
   /**
    * Saute à un événement de mission NOMMÉ par un sélecteur (GAL-MISSION-EXPLORATION-002) : survol, mise en
    * orbite, contact de surface, périhélie ou périjove. La date n'est jamais écrite dans la visite : l'hôte la
@@ -113,7 +113,7 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
     if (step.kind === 'showFrontiers')
       for (const name of ['earth', 'jupiter'])
         if (step.view.startsWith(name)) names.add(name);
-    if (step.kind === 'showRoute') names.add(ROVER_BODY);
+    if (step.kind === 'showRoute') names.add(routeBody(step.route));
     if (step.kind === 'showFireballs') names.add('earth');
   }
   names.delete('overview');
@@ -193,7 +193,7 @@ export interface TourRuntimeHost {
    * Allume la route de ce rover et plonge dessus ; résout comme `diveTo`. `again` : la caméra n'était pas arrivée, on la relance sans
    * redessiner la route depuis le début.
    */
-  showRoute(rover: RoverName, again: boolean): Promise<boolean>;
+  showRoute(route: RouteName, again: boolean): Promise<boolean>;
   /**
    * Résout l'événement de mission sur les relevés (chargés à la demande) et, s'il est UNIQUE, demande le saut à
    * cette date. Ne saute JAMAIS une visite fermée entre-temps (`cancelled`). Les autres issues ne touchent pas
@@ -312,9 +312,10 @@ export const SURFACE_NOTICE_MS = 500;
 /**
  * Plongées successives pour atteindre le cadrage voulu. La caméra ne descend que jusqu'où
  * l'imagerie déjà servie le permet, et celle-ci ne s'affine qu'en approchant : chaque essai gagne
- * un niveau. Borné, pour qu'une imagerie qui n'arrive pas ne bloque pas la visite.
+ * un niveau : il en faut neuf de la mosaïque mondiale de la Lune à une photo à 50 cm (lot 44). Borné, pour qu'une imagerie qui n'arrive
+ * pas ne bloque pas la visite.
  */
-export const DIVE_ATTEMPTS = 5;
+export const DIVE_ATTEMPTS = 9;
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -482,7 +483,7 @@ export async function runTour(
             !(await (step.kind === 'diveTo'
               ? host.diveTo(step.place, step.frameKm)
               : step.kind === 'showRoute'
-                ? host.showRoute(step.rover, attempt > 0)
+                ? host.showRoute(step.route, attempt > 0)
                 : host.showFireballs(true)))
           )
             break;

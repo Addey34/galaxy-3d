@@ -9021,6 +9021,483 @@
         ],
         "verified": "2026-12-31"
       }
+    },
+    "moon-lroc-nac-apollo11-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "apollo-sites-044",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/NAC_DTM_APOLLO11_M150361817_50CM.IMG",
+        "rows": {
+          "first": 32339,
+          "count": 4015
+        },
+        "productId": "NAC_DTM_APOLLO11_M150361817_50CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": 23.4447583,
+          "east": 23.5108081,
+          "south": 0.6371411,
+          "north": 0.703191
+        },
+        "bytes": 67790080,
+        "sha256": "20363f9651e90e4c41b043dbed02a59dc6c0b14a12f71aad4d2518ac9edc2cfa"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-apollo11-5m",
+        "limit": {
+          "west": 23.44482421875,
+          "east": 23.5107421875,
+          "south": 0.63720703125,
+          "north": 0.703125
+        }
+      },
+      "levels": [
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.33448,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Apollo 11 landing site",
+        "imageStart": "2011-01-22T18:55:49",
+        "imageStop": "2011-01-22T18:56:07"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-apollo11-5m, niveau 13",
+        "method": "facteur = niveau moyen de la région à 5 m / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 40.62,
+        "regionMean": 121.442,
+        "samples": 580258,
+        "correlation": -0.661,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Apollo 11 landing site, 0.5 m (NAC_DTM_APOLLO11_M150361817_50CM v1.9), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2011-01-22T18:55:49Z",
+            "2011-01-22T18:56:07Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150361817_50CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/NAC_DTM_APOLLO11_M150361817_50CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-apollo12-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "apollo-sites-044",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO12/NAC_DTM_APOLLO12_M120005333_50CM.IMG",
+        "rows": {
+          "first": 1574,
+          "count": 2684
+        },
+        "productId": "NAC_DTM_APOLLO12_M120005333_50CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": -23.5108081,
+          "east": -23.3788403,
+          "south": -3.0322925,
+          "north": -2.9882153
+        },
+        "bytes": 53018010,
+        "sha256": "60f61dd62f0bfe85b2e69bd687a6e500fd72f83b0d5b87c26b35887e198971b1"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-apollo12-5m",
+        "limit": {
+          "west": -23.5107421875,
+          "east": -23.37890625,
+          "south": -3.0322265625,
+          "north": -2.98828125
+        }
+      },
+      "levels": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.29306,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Apollo 12 landing site",
+        "imageStart": "2010-02-05T10:34:26",
+        "imageStop": "2010-02-05T10:34:43"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-apollo12-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région à 5 m / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 51.444,
+        "regionMean": 175.538,
+        "samples": 187127,
+        "correlation": -0.382,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Apollo 12 landing site, 0.5 m (NAC_DTM_APOLLO12_M120005333_50CM v1.9), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2010-02-05T10:34:26Z",
+            "2010-02-05T10:34:43Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO12_M120005333_50CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO12/NAC_DTM_APOLLO12_M120005333_50CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-apollo14-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "apollo-sites-044",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO14/NAC_DTM_APOLLO14_M150633128_50CM.IMG",
+        "rows": {
+          "first": 36154,
+          "count": 10679
+        },
+        "productId": "NAC_DTM_APOLLO14_M150633128_50CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": -17.4903003,
+          "east": -17.4022778,
+          "south": -3.7354175,
+          "north": -3.5595044
+        },
+        "bytes": 184144560,
+        "sha256": "4e3781b86bc957258dc0c696c32bc65db4d94107bf2942e6ad186c26ead5dac1"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-apollo14-5m",
+        "limit": {
+          "west": -17.490234375,
+          "east": -17.40234375,
+          "south": -3.7353515625,
+          "north": -3.5595703125
+        }
+      },
+      "levels": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 2602,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Apollo 14 landing site",
+        "imageStart": "2011-01-25T22:17:41",
+        "imageStop": "2011-01-25T22:17:58"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-apollo14-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région à 5 m / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 71.886,
+        "regionMean": 0.027627,
+        "samples": 523809,
+        "correlation": 0.835,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Apollo 14 landing site, 0.5 m (NAC_DTM_APOLLO14_M150633128_50CM v1.9), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2011-01-25T22:17:41Z",
+            "2011-01-25T22:17:58Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO14_M150633128_50CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO14/NAC_DTM_APOLLO14_M150633128_50CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-apollo15-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "apollo-sites-044",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO15/NAC_DTM_APOLLO15_M111571816_50CM.IMG",
+        "rows": {
+          "first": 20896,
+          "count": 8013
+        },
+        "productId": "NAC_DTM_APOLLO15_M111571816_50CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": 3.5595044,
+          "east": 3.6914722,
+          "south": 26.0595044,
+          "north": 26.1914722
+        },
+        "bytes": 327548208,
+        "sha256": "fbc19433d7fb34e7cb2902a2cf346142597213769144a4f1df4e3c2abf0a591a"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-apollo15-5m",
+        "limit": {
+          "west": 3.5595703125,
+          "east": 3.69140625,
+          "south": 26.0595703125,
+          "north": 26.19140625
+        }
+      },
+      "levels": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.18132,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Apollo 15 landing site",
+        "imageStart": "2009-10-30T19:55:49",
+        "imageStop": "2009-10-30T19:56:07"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-apollo15-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région à 5 m / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 58.693,
+        "regionMean": 323.706,
+        "samples": 535080,
+        "correlation": -0.029,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Apollo 15 landing site, 0.5 m (NAC_DTM_APOLLO15_M111571816_50CM v1.9), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2009-10-30T19:55:49Z",
+            "2009-10-30T19:56:07Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO15_M111571816_50CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO15/NAC_DTM_APOLLO15_M111571816_50CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-apollo16-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "apollo-sites-044",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO16/NAC_DTM_APOLLO16_MOSAIC_50CM.IMG",
+        "rows": {
+          "first": 18604,
+          "count": 8013
+        },
+        "productId": "NAC_DTM_APOLLO16_MOSAIC_50CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": 15.4247387,
+          "east": 15.5567066,
+          "south": -9.0528003,
+          "north": -8.9208325
+        },
+        "bytes": 768350264,
+        "sha256": "42c979a82bba63812210ea905f90fcef141219a7aa89b8321888de2e022cd97c"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-apollo16-5m",
+        "limit": {
+          "west": 15.4248046875,
+          "east": 15.556640625,
+          "south": -9.052734375,
+          "north": -8.9208984375
+        }
+      },
+      "levels": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.22649,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Apollo 16 landing site",
+        "imageStart": "2010-02-02T10:54:14",
+        "imageStop": "2011-07-19T20:53:00"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-apollo16-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région à 5 m / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 98.856,
+        "regionMean": 436.475,
+        "samples": 589811,
+        "correlation": -0.338,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Apollo 16 landing site, 0.5 m (NAC_DTM_APOLLO16_MOSAIC_50CM v1.9), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2010-02-02T10:54:14Z",
+            "2011-07-19T20:53:00Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO16_MOSAIC_50CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO16/NAC_DTM_APOLLO16_MOSAIC_50CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-apollo17-140cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "apollo-sites-044",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO17LOA/NAC_ROI_APOLLO17LOA_E201N0308.IMG",
+        "rows": {
+          "first": 21411,
+          "count": 2874
+        },
+        "productId": "NAC_ROI_APOLLO17LOA_E201N0308",
+        "productVersion": "v1.3",
+        "window": {
+          "west": 30.7175888,
+          "east": 30.8497941,
+          "south": 20.1267684,
+          "north": 20.2589737
+        },
+        "bytes": 292698000,
+        "sha256": "b25981e3e671fcb8e8abb7eb0248823e4db73165edbbbd6035f7cf3c4585df1b"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-apollo17-5m",
+        "limit": {
+          "west": 30.7177734375,
+          "east": 30.849609375,
+          "south": 20.126953125,
+          "north": 20.2587890625
+        }
+      },
+      "levels": [
+        13,
+        14
+      ],
+      "dnPerUnit": 1044.8,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Apollo 17 landing site",
+        "imageStart": "2012-05-27T08:28:29",
+        "imageStop": "2012-05-27T12:27:31"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-apollo17-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région à 5 m / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 48.38,
+        "regionMean": 0.0463041,
+        "samples": 589750,
+        "correlation": 0.972,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC controlled mosaic, Apollo 17 landing site, 1.4 m (NAC_ROI_APOLLO17LOA_E201N0308 v1.3), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2012-05-27T08:28:29Z",
+            "2012-05-27T12:27:31Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_APOLLO17LOA_E201N0308",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO17LOA/NAC_ROI_APOLLO17LOA_E201N0308.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
     }
   }
 }

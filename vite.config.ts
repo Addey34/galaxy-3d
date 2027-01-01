@@ -29,6 +29,7 @@ import {
 import { frenchSpacingModule } from './src/build/frenchSpacing';
 import {
   REPOSITORY_ONLY_FIELDS,
+  slimModel,
   readRegistry,
   worldsPlugin,
 } from './src/build/worldsPlugin';
@@ -156,6 +157,36 @@ function stripRegistryNotes() {
       const data = JSON.parse(code) as Record<string, unknown>;
       for (const key of REPOSITORY_ONLY_FIELDS) delete data[key];
       return JSON.stringify(data);
+    },
+  };
+}
+
+/**
+ * UNE FICHE LIVRÉE EST UNE SEULE VALEUR (lot 45). Le greffon JSON de Vite exporte aussi chaque champ par son nom, et rien ne les importe :
+ * chaque fiche du démarrage partait en sept variables puis un objet qui les rassemble. Passe APRÈS lui, au navigateur seulement ;
+ * le littéral laisse le minifieur retirer les guillemets des clés, ce que `JSON.parse` interdit.
+ */
+function registryDefaultOnly() {
+  return {
+    name: 'registry-default-only',
+    transform(
+      code: string,
+      id: string,
+      options?: { ssr?: boolean }
+    ): { code: string; map: null } | null {
+      if (options?.ssr || !/[\\/]src[\\/]registry[\\/].+\.json$/.test(id))
+        return null;
+      const at = code.lastIndexOf('export default ');
+      const named = code.slice(0, at).trim();
+      if (at < 0 || !named.startsWith('export const ')) return null;
+      // Ce que le greffon JSON vient d'écrire : des constantes, puis l'objet qui les nomme. Il se relit tel quel.
+      const value = new Function(
+        `${code.slice(0, at).replace(/export const /g, 'const ')}; return (${code
+          .slice(at + 'export default '.length)
+          .trim()
+          .replace(/;$/, '')});`
+      )() as unknown;
+      return { code: `export default ${JSON.stringify(value)};`, map: null };
     },
   };
 }
@@ -444,7 +475,7 @@ function deriveRegistryText() {
         throw new Error(
           `${id} : fournisseur contacté à l'exécution importé par le CLIENT ; son texte n'est pas au catalogue du démarrage (cf. RUNTIME_SERVICE_ROLES)`
         );
-      const english = stripToEnglish(parsed);
+      const english = stripToEnglish(slimModel(parsed));
       return JSON.stringify(
         defersText(id)
           ? deferFactProvenance(deferLongText(english)).fiche
@@ -1806,6 +1837,7 @@ export default defineConfig({
     worldsPlugin(__dirname),
     tourPacksPlugin(__dirname),
     stripRegistryNotes(),
+    registryDefaultOnly(),
     deriveRegistryText(),
     // Après `deriveRegistryText` : la règle passe sur les textes français déjà séparés des fiches.
     frenchSpacingPlugin(),

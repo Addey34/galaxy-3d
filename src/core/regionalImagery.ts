@@ -245,24 +245,39 @@ export function baseCrop(
 }
 
 /**
- * Parmi les imageries régionales d'un corps (chacune sa couverture), celle qui s'applique à une
- * tuile : la première qui la COUVRE entièrement, sinon la première qu'elle touche (la tuile se
- * subdivise alors vers elle sans qu'elle la serve), sinon aucune. Les couvertures d'un même corps
- * ne se recouvrent pas (`config/surfaceTilesets.test.ts`) : l'ordre ne départage rien, il rend
- * seulement le choix déterministe.
+ * Parmi les imageries régionales d'un corps, celle dont la finesse décide jusqu'où une tuile se SUBDIVISE : la première qu'elle touche, ou
+ * aucune. Les entrées sont rangées de la plus fine à la plus large (`config/surfaceTilesets`).
+ *
+ * Deux couvertures d'un même corps sont séparées, ou EMBOÎTÉES (lot 44 : Apollo 11 à 50 cm dans Apollo 11 à 5 m). Les bords de la plus
+ * fine tombent alors sur la grille du dernier niveau de la plus large (`surfaceTilesets.test.ts`) : une tuile de ce niveau est toute dedans
+ * ou toute dehors, aucune n'est à cheval, et la plus large n'est jamais priée de servir un niveau qu'elle n'a pas.
  */
-export function pickRegional<T extends { readonly source: RegionalSource }>(
+export function finestRegional<T extends { readonly source: RegionalSource }>(
   entries: readonly T[],
   index: TileIndex,
   shape: TileMatrixShape
 ): T | null {
   if (entries.length === 0) return null;
   const bounds = tileBounds(index, shape);
-  let touching: T | null = null;
-  for (const entry of entries) {
-    if (coversBounds(bounds, entry.source.coverage)) return entry;
-    if (touching === null && touchesCoverage(bounds, entry.source.coverage))
-      touching = entry;
-  }
-  return touching;
+  return (
+    entries.find((entry) => touchesCoverage(bounds, entry.source.coverage)) ??
+    null
+  );
+}
+
+/** Celle qui peut SERVIR cette tuile : la plus fine qui la couvre entièrement et sert déjà ce niveau ; `null` si aucune. */
+export function servingRegional<T extends { readonly source: RegionalSource }>(
+  entries: readonly T[],
+  index: TileIndex,
+  shape: TileMatrixShape
+): T | null {
+  if (entries.length === 0) return null;
+  const bounds = tileBounds(index, shape);
+  return (
+    entries.find(
+      ({ source }) =>
+        index.level >= (source.firstLevel ?? 0) &&
+        coversBounds(bounds, source.coverage)
+    ) ?? null
+  );
 }

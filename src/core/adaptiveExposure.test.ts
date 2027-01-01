@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   ADAPTATION_REFERENCE_ALBEDO,
   adaptiveExposureFor,
+  MAX_GROUND_DOWN,
+  MAX_GROUND_WITH_SKY,
+  nearGroundExposure,
   MAX_ADAPTATION,
   stepAdaptation,
 } from './adaptiveExposure';
@@ -36,6 +39,30 @@ describe('exposition adaptative au corps suivi', () => {
     );
     // Hors règle (atmosphère) : aucune adaptation.
     expect(adaptiveExposureFor(publishedAlbedo('earth'))).toBe(1);
+  });
+
+  it('s’ouvre pour un sol sombre ou peu éclairé vu de près, sans toucher ni la vue de loin ni la nuit', () => {
+    const at = (
+      degrees: number,
+      altitudeRadii = 0.0002,
+      tone: number | null = null,
+      downward = 1
+    ) =>
+      nearGroundExposure({
+        sunSine: Math.sin((degrees * Math.PI) / 180),
+        altitudeRadii,
+        tone,
+        downward,
+      });
+    // Apollo 11 au premier pas, le Soleil à 14°, et la même heure dans les hautes terres, bien plus claires.
+    expect(at(14, 0.0002, 0.026)).toBe(MAX_GROUND_DOWN);
+    expect(at(14, 0.0002, 0.2)).toBeCloseTo(2.89, 1);
+    expect(at(60)).toBe(1);
+    expect(at(14, 0.02, 0.026)).toBe(1);
+    expect(at(-5, 0.0002, 0.026)).toBe(1);
+    // L'horizon dans le champ : le ciel ne doit pas se tacher.
+    expect(at(14, 0.0002, 0.026, 0.3)).toBe(MAX_GROUND_WITH_SKY);
+    expect(adaptiveExposureFor(0.12) * MAX_GROUND_WITH_SKY).toBeLessThan(11);
   });
 
   it('transite sans dépendre de la cadence d’images', () => {

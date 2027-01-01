@@ -58,6 +58,32 @@ export const SERVER_ONLY_FIELDS: readonly string[] = [
   'startup',
 ];
 
+/**
+ * La même chose dans le bloc `model` d'une fiche (lot 45) : la référence d'un albédo et l'écart de rayon admis ne sont lus que par les
+ * pages générées et l'inventaire ; une couleur sans source (`null`) se lit comme un champ absent.
+ */
+export function slimModel<T>(record: T): T {
+  const config = (record as { config?: { model?: Record<string, unknown> } })
+    .config;
+  const elements = (
+    record as { elements?: { model?: Record<string, unknown> } }
+  ).elements;
+  const slim = (model: Record<string, unknown>): Record<string, unknown> => {
+    const { albedoSource: _a, radiusMismatch: _r, ...rest } = model;
+    if (rest['colourSource'] === null) delete rest['colourSource'];
+    return rest;
+  };
+  return {
+    ...record,
+    ...(config?.model
+      ? { config: { ...config, model: slim(config.model) } }
+      : {}),
+    ...(elements?.model
+      ? { elements: { ...elements, model: slim(elements.model) } }
+      : {}),
+  };
+}
+
 type FullRecord = WorldRecord &
   TraitRecord & {
     readonly facts?: {
@@ -293,10 +319,12 @@ export function worldsPlugin(root: string) {
     );
     return {
       records: members.map(({ id }) =>
-        without(registry.records.get(id)!, [
-          ...REPOSITORY_ONLY_FIELDS,
-          ...SERVER_ONLY_FIELDS,
-        ])
+        slimModel(
+          without(registry.records.get(id)!, [
+            ...REPOSITORY_ONLY_FIELDS,
+            ...SERVER_ONLY_FIELDS,
+          ])
+        )
       ),
       traits: buildWorldTraits(
         [...registry.records.values()],

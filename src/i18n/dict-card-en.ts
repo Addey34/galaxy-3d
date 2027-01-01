@@ -736,6 +736,10 @@ export const cardEn = {
   'bi.notable.polar':
     'At this season the Sun barely rises here, so the ground stays dark.',
   'bi.landing.label': 'Landing sites',
+  'bi.walk.show': 'See the astronauts’ steps',
+  'bi.walk.state':
+    '{people}, {day}. Each line joins the places where one of them stood, found on the photos, the films and the words of the mission. Go back to that day and speed up the clock: they walk.',
+  'bi.walk.before': 'On this date, nobody has walked here yet.',
   'bi.route.show': 'See its route',
   'bi.route.state':
     'On {day}: {distance} travelled in {sols} Martian days. Route:',

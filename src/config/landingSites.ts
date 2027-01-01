@@ -33,6 +33,8 @@ export const IMPACT_POINT_CODE = 'IMPACT';
 
 /** Largeur de terrain cadrée autour d'un engin posé, km : lui-même ne mesure que quelques mètres. */
 export const LANDING_FRAME_KM = 2;
+/** La même, quand une image à 50 cm montre l'engin lui-même (Apollo, lot 44), km. */
+export const LANDER_FRAME_KM = 0.2;
 /** Largeur cadrée autour d'un impact sous une image fine, km : un étage de Saturn V a creusé une trentaine de mètres. Sans image fine, celle d'un site. */
 export const IMPACT_FRAME_KM = 0.25;
 
@@ -74,7 +76,10 @@ export function withLandingSites(
         site,
         LANDING_SITE_CODE,
         'Landing site',
-        site.frameKm ?? LANDING_FRAME_KM
+        site.frameKm ??
+          (site.imageM !== null && site.imageM < 1
+            ? LANDER_FRAME_KM
+            : LANDING_FRAME_KM)
       )
     ),
     ...impactPointsOf(body).map((site) =>

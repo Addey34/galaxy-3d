@@ -28,6 +28,11 @@ export interface SceneOccluder {
    * la sphère unité. Appelée seulement pour un corps assez grand à l'écran ; `null` ou absente, le corps est une sphère.
    */
   readonly toUnitSphere?: () => ArrayLike<number> | null;
+  /**
+   * Rayon du sol MESURÉ sous la caméra, en unités de scène, `null` si inconnu. Lu quand la caméra passe sous le globe moyen : au fond de
+   * Jezero (Mars) ou sur la mer de la Tranquillité (Lune) elle est encore au-dessus du sol, et ce sol cache toujours ce qui est dessous.
+   */
+  readonly groundRadius?: () => number | null;
 }
 
 /** Un occulteur retenu, avec la caméra déjà ramenée dans son repère. */
@@ -37,6 +42,8 @@ interface ActiveOccluder {
   readonly fx: number;
   readonly fy: number;
   readonly fz: number;
+  /** Rayon de la sphère qui masque dans ce repère : 1, moins quand la caméra est descendue dessous. */
+  readonly r: number;
 }
 
 /**
@@ -105,8 +112,6 @@ export class ScreenOcclusion {
         o.z - camera.z
       );
       if (!(o.radius > 0)) continue;
-      // La caméra DANS un corps (approche ratée) : il ne masque rien, sinon tout disparaîtrait.
-      if (distance <= o.radius) continue;
       if (o.radius / distance < minAngularRadius) continue;
       const dx = camera.x - o.x;
       const dy = camera.y - o.y;
@@ -116,14 +121,19 @@ export class ScreenOcclusion {
       const fy = m ? m[3]! * dx + m[4]! * dy + m[5]! * dz : dy / o.radius;
       const fz = m ? m[6]! * dx + m[7]! * dy + m[8]! * dz : dz / o.radius;
       const unitDistance = Math.hypot(fx, fy, fz);
-      // Dans l'ellipsoïde sans être dans sa sphère inscrite : même règle, il ne masque rien.
-      if (unitDistance <= 1) continue;
-      this._active.push({ body: o, m, fx, fy, fz });
+      let r = 1;
+      if (distance <= o.radius || unitDistance <= 1) {
+        // La caméra DANS un corps (approche ratée) ne masque rien, sinon tout disparaîtrait ; au-dessus d'un sol mesuré, si.
+        const ground = o.groundRadius?.() ?? null;
+        if (ground === null || !(distance > ground)) continue;
+        r = (unitDistance * ground) / distance;
+      }
+      this._active.push({ body: o, m, fx, fy, fz, r });
       signature +=
         this._active.length *
         ((o.x - camera.x + 3 * (o.y - camera.y) + 7 * (o.z - camera.z)) /
           distance +
-          11 / unitDistance);
+          (11 * r) / unitDistance);
     }
     this._signature = signature;
   }
@@ -138,7 +148,7 @@ export class ScreenOcclusion {
    * EST le centre ou un repère propre (l'étiquette de Mars ne se cache pas derrière Mars).
    */
   hides(x: number, y: number, z: number, except?: string | null): boolean {
-    for (const { body, m, fx, fy, fz } of this._active) {
+    for (const { body, m, fx, fy, fz, r: unit } of this._active) {
       if (body.name === except) continue;
       const dx = x - body.x;
       const dy = y - body.y;
@@ -147,7 +157,7 @@ export class ScreenOcclusion {
       const tx = m ? m[0]! * dx + m[1]! * dy + m[2]! * dz : dx / r;
       const ty = m ? m[3]! * dx + m[4]! * dy + m[5]! * dz : dy / r;
       const tz = m ? m[6]! * dx + m[7]! * dy + m[8]! * dz : dz / r;
-      if (segmentBlockedBySphere(fx, fy, fz, tx, ty, tz, 0, 0, 0, 1))
+      if (segmentBlockedBySphere(fx, fy, fz, tx, ty, tz, 0, 0, 0, unit))
         return true;
     }
     return false;

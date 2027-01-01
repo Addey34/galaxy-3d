@@ -894,7 +894,7 @@ describe('showRoute (lot 41)', () => {
     });
     const host = makeHost({ showRoute, diveReached: () => calls > 1 });
     await runTour(
-      { id: 't', title: text, steps: [{ kind: 'showRoute', rover: 'Spirit' }] },
+      { id: 't', title: text, steps: [{ kind: 'showRoute', route: 'Spirit' }] },
       host,
       () => {},
       makeSignal()

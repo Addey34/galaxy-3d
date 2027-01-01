@@ -62,3 +62,26 @@ test('la fiche du voyage de Spirit mène à sa route sur Mars', async ({
     { timeout: 120_000 }
   );
 });
+
+test('la fiche de la Lune ouvre les pas d’Armstrong et d’Aldrin, le jour où ils marchent', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await page.goto('/?mode=explo&body=moon&date=1969-07-21T04:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+  if (!(await page.locator('#body-info').isVisible()))
+    await page.locator('#info-trigger').dispatchEvent('click');
+  await page
+    .locator('.bi-notable-place[data-place="Apollo 11"]')
+    .dispatchEvent('click', undefined, { timeout: 30_000 });
+  await page.locator('.bi-notable-route').dispatchEvent('click');
+  await expect(page.locator('.bi-notable-route-note')).toContainText(
+    'Neil Armstrong',
+    { timeout: 30_000 }
+  );
+  await expect(page.locator('#rover-routes-overlay')).toHaveAttribute(
+    'data-routes',
+    /Apollo 11@.*\|Apollo 11@/,
+    { timeout: 90_000 }
+  );
+});

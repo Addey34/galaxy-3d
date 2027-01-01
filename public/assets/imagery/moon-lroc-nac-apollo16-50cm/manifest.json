@@ -1,0 +1,128 @@
+{
+  "id": "moon-lroc-nac-apollo16-50cm",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO16/NAC_DTM_APOLLO16_MOSAIC_50CM.IMG",
+    "bytes": 768350264,
+    "sha256": "42c979a82bba63812210ea905f90fcef141219a7aa89b8321888de2e022cd97c",
+    "width": 7905,
+    "height": 8003,
+    "channels": 1,
+    "format": "PDS3 LSB_INTEGER 16 bits",
+    "productId": "NAC_DTM_APOLLO16_MOSAIC_50CM",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-13T13:11:42",
+    "productWidth": 47938,
+    "productHeight": 62609,
+    "window": {
+      "west": 15.4247387,
+      "east": 15.5567066,
+      "south": -9.0528003,
+      "north": -8.9208325
+    },
+    "rows": {
+      "first": 18604,
+      "count": 8013
+    },
+    "pixelsPerDegree": 60646.7008483,
+    "standardParallel": -9,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.000008243732590784703,
+      "MINIMUM_LATITUDE": -0.000008243863533152762,
+      "WESTERNMOST_LONGITUDE": -0.000007043103259718464,
+      "EASTERNMOST_LONGITUDE": 0.000009647867003081956
+    }
+  },
+  "region": {
+    "bbox": [
+      15.4248046875,
+      -9.052734375,
+      15.556640625,
+      -8.9208984375
+    ],
+    "levels": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "moon-lroc-nac-apollo16-5m",
+      "level": 12
+    },
+    "dnPerUnit": 0.22649,
+    "toneMatch": {
+      "reference": "moon-lroc-nac-apollo16-5m, niveau 12",
+      "method": "facteur = niveau moyen de la région à 5 m / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 98.856,
+      "regionMean": 436.475,
+      "samples": 589811,
+      "correlation": -0.338,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 63263715,
+      "nullSamples": 0,
+      "meanReflectance": 436.4692654707363,
+      "maxReflectance": 1735,
+      "clippedHighFraction": 2.5290958648255164e-7,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "13": {
+        "written": 36,
+        "skipped": 0
+      },
+      "14": {
+        "written": 144,
+        "skipped": 0
+      },
+      "15": {
+        "written": 576,
+        "skipped": 0
+      },
+      "16": {
+        "written": 2304,
+        "skipped": 0
+      }
+    },
+    "probes": [
+      {
+        "level": 13,
+        "row": 4504,
+        "column": 8896
+      },
+      {
+        "level": 16,
+        "row": 36039,
+        "column": 71175
+      }
+    ],
+    "provenance": {
+      "site": "Apollo 16 landing site",
+      "imageStart": "2010-02-02T10:54:14",
+      "imageStop": "2011-07-19T20:53:00"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 13,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "4e4d65d5774c",
+  "tileCount": 3060,
+  "totalBytes": 12694450
+}

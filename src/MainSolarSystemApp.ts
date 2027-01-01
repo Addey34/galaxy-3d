@@ -485,7 +485,7 @@ function wireChrome(): {
       startTour: (id) => tourPlayer.start(id),
       showSatellites: () => satellites?.show(),
       showFrontier: (view) => void frontiers?.open(view),
-      showRoute: (rover) => roverRoutes.open(rover),
+      showRoute: (route) => roverRoutes.open(route),
       openNeighbourhood: () => stellarAddress.openNeighbourhood(),
       openLab: (request) => lab?.open(request),
       openMeasure: (body) => surfaceMeasure.open(body),
@@ -780,7 +780,7 @@ function wireChrome(): {
     const surfacePanel = setupSurfacePanelOnDemand(api);
     const roverRoutes = setupRoverRoutesToggle({
       camera: () => cameraSystem.camera,
-      body: () => sceneSystem.getBody('mars') ?? null,
+      body: (name) => sceneSystem.getBody(name) ?? null,
       targetName: () => cameraSystem.targetName,
       simulationDate: () => orbitalMechanics.simulationDate,
       surface: () => surfacePanel.heightSource(),
@@ -1053,6 +1053,10 @@ function wireChrome(): {
           z: bodyWorld.z,
           radius: radius * inscribed,
           toUnitSphere: () => body.figureToUnitSphere(),
+          groundRadius: () => {
+            const ratio = body.measuredGroundRatio;
+            return ratio === null ? null : radius * ratio;
+          },
         });
       }
       cameraSystem.camera.getWorldPosition(cameraWorld);

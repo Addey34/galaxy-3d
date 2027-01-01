@@ -26,7 +26,11 @@ import { RENDER_SETTINGS } from '@/config/engine';
 import { ATTACHED_SKIES } from '@/components/celestial/skyApproach';
 import { pixelsPerUnitAngle } from '@/core/apparentSize';
 import { SQRT_K } from '@/core/ScaleService';
-import { adaptiveExposureFor, stepAdaptation } from '@/core/adaptiveExposure';
+import {
+  adaptiveExposureFor,
+  nearGroundExposure,
+  stepAdaptation,
+} from '@/core/adaptiveExposure';
 import { publishedAlbedo } from '@/config/displayAlbedo';
 import type { AerialCompileContext } from '@/components/celestial/aerialPrecompile';
 import type { CameraSystem } from './CameraSystem';
@@ -114,12 +118,38 @@ export class AnimationSystem {
     const goal =
       target === null || target === 'sun'
         ? 1
-        : adaptiveExposureFor(publishedAlbedo(target));
+        : adaptiveExposureFor(publishedAlbedo(target)) *
+          this._nearGround(target);
     const next = stepAdaptation(this._adaptiveExposure, goal, realDeltaSeconds);
     if (Math.abs(next - this._adaptiveExposure) < 1e-4) return;
     this._adaptiveExposure = next;
     this._onAdaptiveExposure(next);
   }
+
+  /** Le relèvement d'un sol sans air vu de près (`nearGroundExposure`) ; 1 partout ailleurs. */
+  private _nearGround(target: string): number {
+    const body = this.celestialBodies[target];
+    const radius = body?.group.userData['radius'] as number | undefined;
+    const sun = this._getSunWorldPosition();
+    if (!body?.airless || !radius || !sun) return 1;
+    const centre = body.group.getWorldPosition(this._subjectPos);
+    const up = this.camera.getWorldPosition(this._eyePos).sub(centre);
+    const height = up.length() / radius;
+    if (height > 1.03) return 1;
+    up.normalize();
+    const downward = -this.camera
+      .getWorldDirection(this._viewDirection)
+      .dot(up);
+    return nearGroundExposure({
+      sunSine: up.dot(this._sunDirection.copy(sun).sub(centre).normalize()),
+      altitudeRadii: Math.max(0, height - (body.measuredGroundRatio ?? 1)),
+      downward,
+      tone: body.groundTone,
+    });
+  }
+  private readonly _eyePos = new THREE.Vector3();
+  private readonly _sunDirection = new THREE.Vector3();
+  private readonly _viewDirection = new THREE.Vector3();
   private celestialBodies!: CelestialBodies;
   private orbitalMechanics: OrbitalMechanics | null = null;
 

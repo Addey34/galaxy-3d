@@ -440,19 +440,23 @@
                 "type": "string",
                 "const": "showRoute"
               },
-              "rover": {
+              "route": {
                 "type": "string",
                 "enum": [
                   "Spirit",
                   "Opportunity",
                   "Curiosity",
-                  "Perseverance"
+                  "Perseverance",
+                  "Ingenuity",
+                  "Apollo 11",
+                  "Apollo 12",
+                  "Apollo 14"
                 ]
               }
             },
             "required": [
               "kind",
-              "rover"
+              "route"
             ],
             "additionalProperties": false
           },

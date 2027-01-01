@@ -43,14 +43,14 @@ const iauNames = (body: string): NamedFeature[] =>
 
 const regions = readdirSync(resolve(ROOT, 'public/assets/imagery'))
   .filter((id) =>
-    /^(moon-lroc-nac|mars-(hirise|ctx)|mercury-messenger|titan-cassini-radar)-.*\d+m$/.test(
+    /^(moon-lroc-nac|mars-(hirise|ctx)|mercury-messenger|titan-cassini-radar)-.*\d+c?m$/.test(
       id
     )
   )
   .map((id) => ({
     id,
     body: id.split('-')[0]!,
-    metres: Number(/-(\d+)m$/.exec(id)![1]),
+    metres: ((m) => Number(m[1]) / (m[2] ? 100 : 1))(/-(\d+)(c?)m$/.exec(id)!),
     maxLevel: read<{ maxLevel: number }>(
       `public/assets/imagery/${id}/manifest.json`
     ).maxLevel,
@@ -102,7 +102,10 @@ describe.each(
   it.each(sites.map((s) => [s.name, s] as const))(
     '%s : la finesse annoncée est celle des tuiles cuites',
     (_name, site) => {
-      expect(finestImage(body, site.lat, site.lon)).toBe(site.imageM);
+      const finest = finestImage(body, site.lat, site.lon);
+      if (finest === null || finest >= 2) expect(finest).toBe(site.imageM);
+      // Sous 2 m, la fiche garde une décimale ; l'identifiant du jeu, lui, est arrondi.
+      else expect(Math.abs(finest - site.imageM!)).toBeLessThan(0.2);
     }
   );
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* global AbortSignal, Buffer, console, fetch, process */
 /**
- * LES ROUTES DES ROVERS SUR MARS (lot 41, 2026-12-31) : le tracé que Spirit, Opportunity, Curiosity et Perseverance ont suivi, jour
+ * LES ROUTES DES ROVERS SUR MARS (lot 41, 2026-12-31), ET LES VOLS D'INGENUITY (lot 44) : le tracé que Spirit, Opportunity, Curiosity et Perseverance ont suivi, jour
  * martien par jour martien, et la distance parcourue à la fin de chacun.
  *
  *   node scripts/generate-rover-routes.mjs [--check] [--refresh]
@@ -25,10 +25,10 @@
  *
  * Écrit public/assets/routes/mars.json ; `--check` n'écrit rien et sort en code 1 si le fichier livré a dérivé.
  */
-import { inflateRawSync } from 'node:zlib';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readDbf, unzip } from './lib/shapefile.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public/assets/routes/mars.json');
@@ -82,6 +82,15 @@ const ROVERS = [
       url: `${MMGIS}/M20/Layers/json/M20_waypoints.json`,
     },
   },
+  {
+    // L'hélicoptère : ses vols, au même format. `landed` est lu dans la source : l'instant où Perseverance l'a posé au sol.
+    name: 'Ingenuity',
+    flights: `${MMGIS}/M20/Layers/json/m20_heli`,
+    source: {
+      label: 'NASA/JPL-Caltech, Ingenuity',
+      url: `${MMGIS}/M20/Layers/json/m20_heli_waypoints.json`,
+    },
+  },
 ];
 
 const fail = (message) => {
@@ -108,61 +117,6 @@ async function read(url, refresh) {
     bytes: readFileSync(file),
     asOf: readFileSync(stamp, 'utf8').trim(),
   };
-}
-
-/** Le fichier de l'archive ZIP dont le nom finit ainsi, lu par le répertoire central. */
-function unzip(bytes, suffix) {
-  let end = bytes.length - 22;
-  while (end >= 0 && bytes.readUInt32LE(end) !== 0x06054b50) end -= 1;
-  let at = bytes.readUInt32LE(end + 16);
-  for (let n = bytes.readUInt16LE(end + 10); n > 0; n -= 1) {
-    const [name, extra, note] = [28, 30, 32].map((o) =>
-      bytes.readUInt16LE(at + o)
-    );
-    if (bytes.toString('latin1', at + 46, at + 46 + name).endsWith(suffix)) {
-      const local = bytes.readUInt32LE(at + 42);
-      const start =
-        local +
-        30 +
-        bytes.readUInt16LE(local + 26) +
-        bytes.readUInt16LE(local + 28);
-      const data = bytes.subarray(start, start + bytes.readUInt32LE(at + 20));
-      return bytes.readUInt16LE(at + 10) === 0 ? data : inflateRawSync(data);
-    }
-    at += 46 + name + extra + note;
-  }
-  return fail(`aucun ${suffix} dans l'archive`);
-}
-
-/** Une table dBase III : un objet de nombres par ligne. */
-function readDbf(bytes) {
-  const [rows, header, width] = [
-    bytes.readUInt32LE(4),
-    bytes.readUInt16LE(8),
-    bytes.readUInt16LE(10),
-  ];
-  const fields = [];
-  let from = 1;
-  for (let at = 32; bytes[at] !== 0x0d; at += 32) {
-    const size = bytes[at + 16];
-    fields.push({
-      name: bytes.toString('latin1', at, at + 11).split('\0')[0],
-      from,
-      size,
-    });
-    from += size;
-  }
-  return Array.from({ length: rows }, (_, i) => {
-    const row = header + i * width;
-    return Object.fromEntries(
-      fields.map((f) => [
-        f.name,
-        Number(
-          bytes.toString('latin1', row + f.from, row + f.from + f.size).trim()
-        ),
-      ])
-    );
-  });
 }
 
 /** Distance en mètres entre deux points [lon, lat] voisins. */
@@ -237,12 +191,12 @@ async function fromMmgis(rover, refresh) {
     days.get(sol).push(...points);
   };
   if (features[0].properties.sol !== undefined) {
-    // Témoin : l'horloge de bord compte les secondes depuis le 1er janvier 2000, 11:58:55,816 UTC.
+    // Témoin : l'horloge de bord.
     const midnight = landingMidnight(rover.landed, waypoints[0].lon);
     let early = 0;
     for (const { properties: p } of features) {
-      const at = Date.UTC(2000, 0, 1, 11, 58, 55, 816) + p.SCLK_END * 1000;
-      const sol = Math.floor((at - midnight) / SOL_MS) + rover.landingSol;
+      const sol =
+        Math.floor((clock(p.SCLK_END) - midnight) / SOL_MS) + rover.landingSol;
       if (sol === p.sol - 1) early += 1;
       else if (sol !== p.sol)
         fail(`${rover.name} : sol ${p.sol} annoncé, ${sol} calculé`);
@@ -296,10 +250,63 @@ async function fromMmgis(rover, refresh) {
   };
 }
 
+/** L'horloge de bord de Perseverance, et donc d'Ingenuity, compte les secondes depuis le 1er janvier 2000, 11:58:55,816 UTC. */
+const clock = (seconds) =>
+  Date.UTC(2000, 0, 1, 11, 58, 55, 816) + seconds * 1000;
+
+/** Les vols d'Ingenuity : un tracé par vol, son sol, et la distance cumulée publiée à chaque terrain. */
+async function fromFlights(rover, refresh) {
+  const track = await read(`${rover.flights}_flight_path.json`, refresh);
+  const stops = await read(`${rover.flights}_waypoints.json`, refresh);
+  const flights = JSON.parse(track.bytes).features;
+  const fields = JSON.parse(stops.bytes).features.map((f) => f.properties);
+  const [first] = fields;
+  if (first.Flight !== 0 || flights.length !== fields.length - 1)
+    fail(`${rover.name} : ${flights.length} vols, ${fields.length} terrains`);
+  rover.landed = new Date(clock(first.SCLK_START)).toISOString();
+  rover.landingSol = first.Sol;
+  const midnight = landingMidnight(rover.landed, first.Lon);
+  const days = [];
+  const total = new Map();
+  // L'horloge, le terrain de départ et le terrain d'arrivée font foi. Le numéro et le sol du tracé, non : ceux des vols 12 et 13 sont
+  // intervertis dans la source (lu le 2027-01-01).
+  let swapped = 0;
+  flights.forEach(({ properties: p, geometry }, i) => {
+    const [from, to] = [fields[i], fields[i + 1]];
+    const points = geometry.coordinates.map(([lon, lat]) => [lon, lat]);
+    const sol =
+      Math.floor((clock(p.SCLK_START) - midnight) / SOL_MS) + first.Sol;
+    if (
+      to.Flight !== i + 1 ||
+      sol !== to.Sol ||
+      metres(points[0], [from.Lon, from.Lat]) > 10 ||
+      metres(points.at(-1), [to.Lon, to.Lat]) > 10
+    )
+      fail(`${rover.name} : le vol ${to.Flight} ne joint pas ses terrains`);
+    if (p.Flight !== to.Flight || p.Sol !== to.Sol) swapped += 1;
+    days.push({ sol, points });
+    total.set(sol, to.Total_m / 1000);
+  });
+  if (swapped > 2)
+    fail(`${rover.name} : ${swapped} tracés portent un autre numéro`);
+  return {
+    asOf: track.asOf,
+    start: [first.Lon, first.Lat],
+    lastSol: fields.at(-1).Sol,
+    days,
+    kmAt: (sol) => total.get(sol) ?? null,
+  };
+}
+
 /** Les tracés corrigés du PDS. */
 async function fromPds(rover, refresh) {
   const archive = await read(rover.zip, refresh);
-  const rows = readDbf(unzip(archive.bytes, '.dbf'));
+  const rows = readDbf(unzip(archive.bytes, '.dbf')).map((row) => ({
+    LON: Number(row.LON),
+    LAT: Number(row.LAT),
+    START_SOL: Number(row.START_SOL),
+    END_SOL: Number(row.END_SOL),
+  }));
   if (
     rows.length < 1000 ||
     rows.some(
@@ -336,7 +343,9 @@ const routes = [];
 for (const rover of ROVERS) {
   const route = rover.zip
     ? await fromPds(rover, refresh)
-    : await fromMmgis(rover, refresh);
+    : rover.flights
+      ? await fromFlights(rover, refresh)
+      : await fromMmgis(rover, refresh);
   const [lon, lat] = route.start;
   const unit = 1e6;
   let last = [Math.round(lon * unit), Math.round(lat * unit)];

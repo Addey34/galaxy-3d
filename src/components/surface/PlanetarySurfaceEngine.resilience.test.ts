@@ -377,14 +377,18 @@ describe('un carreau posé plat reprend son relief', () => {
     expect(engine.state?.relief).toBeNull();
     const geometries = before.map((m) => m.geometry);
     const disposed = geometries.map((g) => vi.spyOn(g, 'dispose'));
-    const asked = net.calls.length;
-
     speaking = true;
     await run(engine, camera, 60_000, 500);
     expect(engine.state?.relief?.level).toBe(4);
-    expect(net.calls, 'aucune image redemandée').toHaveLength(asked);
-    expect(meshes(host), 'les mêmes carreaux').toEqual(before);
-    for (const [i, mesh] of before.entries()) {
+    // Le relief lu resserre le choix : des carreaux plus fins s'ajoutent, aucune image n'est demandée deux fois.
+    expect(new Set(net.calls).size, 'aucune image redemandée').toBe(
+      net.calls.length
+    );
+    const after = new Set(meshes(host));
+    const kept = before.filter((mesh) => after.has(mesh));
+    expect(kept.length, 'des carreaux gardés').toBeGreaterThan(0);
+    for (const mesh of kept) {
+      const i = before.indexOf(mesh);
       expect(mesh.geometry).not.toBe(geometries[i]);
       expect(disposed[i]).toHaveBeenCalled();
       // -4000 × 0,5 m = -2 km : le sol est passé SOUS la sphère de référence.

@@ -1,11 +1,13 @@
 /**
- * LES ROUTES DES ROVERS, DESSINÉES SUR LE SOL DE MARS (lot 41). Chargée à la première demande (`ui/roverRoutesToggle`).
+ * CE QUI A ROULÉ, VOLÉ OU MARCHÉ AILLEURS, DESSINÉ AU SOL : les routes des rovers sur Mars (lot 41), les vols d'Ingenuity et les pas des
+ * astronautes sur la Lune (lot 44). Chargée à la première demande (`ui/roverRoutesToggle`), et le fichier d'un monde à sa première visite.
  *
  * UNE COUCHE D'INSTRUMENT : un canevas 2D, jamais un objet de la scène, comme les noms de la surface. Chaque point est posé au RAYON DU
  * SOL affiché, lu dans les tuiles de relief que le moteur de surface a déjà (`peekValueM`, aucun octet de plus) : le fond de Gale est
  * 4,5 km sous le niveau moyen, et une route posée à ce niveau glisserait de plus d'un kilomètre dès que la caméra n'est plus à la verticale.
  *
- * LA DATE de la scène décide de ce qui est dessiné : rien avant l'atterrissage, puis la route jusqu'au jour martien en cours. Demandée par
+ * LA DATE de la scène décide de ce qui est dessiné : rien avant l'arrivée, puis la route jusqu'au jour martien en cours, ou les pas jusqu'à
+ * la seconde : accélérer l'horloge fait marcher les deux hommes. Demandée par
  * la fiche ou une visite, la route se dessine d'abord en quelques secondes, de l'arrivée jusqu'à cette date ; l'horloge de la scène ne
  * bouge pas (accélérée, elle ferait tourner Mars des milliers de fois sous la caméra).
  */
@@ -27,16 +29,23 @@ import {
   type LabelSpace,
 } from '@/core/labelSpace';
 import {
+  decodeWalk,
+  metresBetween,
+  outingAt,
+  walkAt,
+  type MoonWalk,
+  type MoonWalkFile,
+} from '@/core/moonWalks';
+import {
   decodeRoute,
-  ROVER_BODY,
+  routeBody,
   routeFrame,
   solAt,
   stateAtSol,
   timeOfSol,
-  type RoverName,
+  type RouteName,
   type RoverRoute,
   type RoverRouteFile,
-  type RouteState,
 } from '@/core/roverRoutes';
 import { referenceRadiusKm } from '@/core/surfaceGeodesy';
 import { bodyCenter } from '@/core/surfacePick';
@@ -46,7 +55,7 @@ import type { DivePlace } from './placeDive';
 
 export interface RoverRoutesEnvironment {
   camera: () => THREE.PerspectiveCamera;
-  body: () => CelestialObject | null;
+  body: (name: string) => CelestialObject | null;
   targetName: () => string | null;
   simulationDate: () => Date;
   /** Le relief attaché par le moteur de surface, avec son corps. */
@@ -56,24 +65,25 @@ export interface RoverRoutesEnvironment {
   recentre: () => void;
 }
 
-/** Ce que la fiche écrit d'une route à la date de la scène ; `null` : le rover n'est pas encore arrivé. */
-export interface RouteSummary {
+/** Ce que la fiche écrit d'une route à la date de la scène ; `null` : personne n'est encore arrivé. */
+export type RouteSummary = {
   day: string;
-  distance: string;
-  sols: number;
   source: { label: string; url: string };
-}
+} & ({ distance: string; sols: number } | { people: string });
 
 export interface RoverRoutesLayer {
   setActive(on: boolean): void;
   update(space: LabelSpace | null): void;
-  /** Cadre la route d'un rover et la redessine depuis l'arrivée ; faux si la caméra ne peut pas partir. */
+  /** Lit le fichier du monde de cette route ; rejette s'il n'est pas venu. */
+  /** Le fichier du monde où passe cette route. */
+  load(name: RouteName): Promise<void>;
+  /** Cadre une route et la redessine depuis l'arrivée ; faux si la caméra ne peut pas partir. */
   show(
-    name: RoverName,
+    name: RouteName,
     replay: boolean,
-    frame?: (p: DivePlace) => boolean
+    frame?: (p: DivePlace, replay: boolean) => boolean
   ): boolean;
-  summary(name: RoverName): RouteSummary | null;
+  summary(name: RouteName): RouteSummary | null;
 }
 
 /** Le temps que met une route entière à se dessiner, ms. */
@@ -114,9 +124,9 @@ function freeCentre(): readonly [number, number] | undefined {
   ];
 }
 
-const dayText = (route: RoverRoute, sol: number): string =>
+const dayText = (time: number): string =>
   formatIsoDay(
-    new Date(timeOfSol(route, sol)).toISOString().slice(0, 10),
+    new Date(time).toISOString().slice(0, 10),
     getLocale(),
     intlLocale()
   );
@@ -129,27 +139,112 @@ function distanceText(km: number): string {
   }).format(value)} ${unit}`;
 }
 
-export async function setupRoverRoutesLayer(
+/** Où en est un tracé : ses points atteints, la position courante si elle est entre deux, et son nom. */
+interface TrackState {
+  points: number;
+  head?: { lat: number; lon: number };
+  label: string;
+}
+
+/** Un tracé au sol, rover ou astronaute : ce qui change de l'un à l'autre tient dans `at`. */
+interface Track {
+  readonly body: string;
+  readonly name: string;
+  readonly latitudes: Float64Array;
+  readonly longitudes: Float64Array;
+  readonly colour: string;
+  /** Un vol n'a pas laissé de trace au sol : trait interrompu. */
+  readonly dashed?: boolean;
+  /** À la date de la scène ; `share` : pendant que le tracé se dessine, la part déjà faite. `null` : rien encore. */
+  at(time: number, share: number): TrackState | null;
+}
+
+const BLUE = '#7fe3ff';
+const AMBER = '#ffc06b';
+const VIOLET = '#d3b0ff';
+/** Largeur minimale à cadrer autour d'un module lunaire, km. */
+const MIN_WALK_KM = 0.1;
+const MOON_RADIUS_KM = 1737.4;
+
+function rover(route: RoverRoute): Track {
+  const flies = route.name === 'Ingenuity';
+  return {
+    body: 'mars',
+    name: route.name,
+    latitudes: route.latitudes,
+    longitudes: route.longitudes,
+    colour: flies ? VIOLET : BLUE,
+    dashed: flies,
+    at(time, share) {
+      let state = stateAtSol(route, solAt(route, time));
+      if (!state) return null;
+      if (share < 1) {
+        // En DISTANCE, pas en jours : un hiver immobile ne fige pas le dessin.
+        const km = state.km * share;
+        const day = route.days.find((d) => d.km >= km);
+        if (day) state = { points: day.end, km: day.km, sol: day.sol };
+      }
+      return {
+        points: state.points,
+        label: `${route.name} · ${distanceText(state.km)} · ${dayText(timeOfSol(route, state.sol))}`,
+      };
+    },
+  };
+}
+
+function walker(walk: MoonWalk, mission: readonly MoonWalk[]): Track {
+  const surname = walk.name.split(' ').at(-1)!;
+  const [first] = mission;
+  return {
+    body: 'moon',
+    name: walk.mission,
+    latitudes: walk.latitudes,
+    longitudes: walk.longitudes,
+    colour: walk.name === first!.name ? BLUE : AMBER,
+    at(time, share) {
+      // Une sortie à la fois : les pas de la veille brouilleraient ceux du jour.
+      if (outingAt(mission, time) !== walk.outing) return null;
+      const state = walkAt(walk, time);
+      if (!state) return null;
+      const points = Math.max(1, Math.round(state.points * share));
+      // Rentré, ou pendant le dessin : le nom et le jour. Dehors : sa distance au pied de l'échelle.
+      if (state.over || share < 1)
+        return { points, label: `${surname} · ${dayText(walk.times[0]!)}` };
+      return {
+        points,
+        head: state,
+        label: `${surname} · ${new Intl.NumberFormat(intlLocale(), {
+          style: 'unit',
+          unit: 'meter',
+          maximumFractionDigits: 0,
+        }).format(metresBetween(walk, state))}`,
+      };
+    },
+  };
+}
+
+export function setupRoverRoutesLayer(
   env: RoverRoutesEnvironment
-): Promise<RoverRoutesLayer> {
-  const response = await fetch('/assets/routes/mars.json');
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const file = (await response.json()) as RoverRouteFile;
-  const routes = file.routes.map((record) => {
-    const route = decodeRoute(record, file.solMs);
-    const count = route.latitudes.length;
-    // Une fois pour toutes : les trois composantes de la direction de chaque point, dans le repère du sol.
+): RoverRoutesLayer {
+  const rovers: RoverRoute[] = [];
+  const walks: MoonWalk[] = [];
+  const entries: Entry[] = [];
+  const files = new Map<string, Promise<void>>();
+
+  /** Une fois pour toutes : les trois composantes de la direction de chaque point, dans le repère du sol. */
+  const prepare = (track: Track) => {
+    const count = track.latitudes.length;
     const x = new Float64Array(count);
     const y = new Float64Array(count);
     const z = new Float64Array(count);
     for (let i = 0; i < count; i += 1) {
-      const [lat, lon] = [route.latitudes[i]!, route.longitudes[i]!];
+      const [lat, lon] = [track.latitudes[i]!, track.longitudes[i]!];
       x[i] = Math.cos(lat * DEG) * Math.cos(lon * DEG);
       y[i] = Math.cos(lat * DEG) * Math.sin(lon * DEG);
       z[i] = Math.sin(lat * DEG);
     }
     return {
-      route,
+      track,
       x,
       y,
       z,
@@ -160,8 +255,42 @@ export async function setupRoverRoutesLayer(
       /** Début du dessin animé, ou `null`. */
       drawnFrom: null as number | null,
     };
-  });
-  type Entry = (typeof routes)[number];
+  };
+  type Entry = ReturnType<typeof prepare>;
+
+  const read = async (body: string): Promise<void> => {
+    const response = await fetch(`/assets/routes/${body}.json`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (body === 'moon') {
+      const file = (await response.json()) as MoonWalkFile;
+      walks.push(...file.walks.map(decodeWalk));
+      for (const walk of walks)
+        entries.push(
+          prepare(
+            walker(
+              walk,
+              walks.filter((other) => other.mission === walk.mission)
+            )
+          )
+        );
+      return;
+    }
+    const file = (await response.json()) as RoverRouteFile;
+    rovers.push(
+      ...file.routes.map((record) => decodeRoute(record, file.solMs))
+    );
+    entries.push(...rovers.map((route) => prepare(rover(route))));
+  };
+  const load = (body: string): Promise<void> => {
+    let reading = files.get(body);
+    if (!reading) {
+      reading = read(body);
+      files.set(body, reading);
+      // Un fichier qui n'est pas venu se redemande à la fois suivante.
+      reading.catch(() => files.delete(body));
+    }
+    return reading;
+  };
 
   const canvas = document.createElement('canvas');
   canvas.id = 'rover-routes-overlay';
@@ -193,22 +322,14 @@ export async function setupRoverRoutesLayer(
     ctx?.clearRect(0, 0, window.innerWidth, window.innerHeight);
   };
 
-  const stateNow = (route: RoverRoute): RouteState | null =>
-    stateAtSol(route, solAt(route, env.simulationDate().getTime()));
-
-  /** Où en est le dessin : la date de la scène, ou un sol intermédiaire pendant que la route se trace. */
-  const drawnState = (entry: Entry): RouteState | null => {
-    const now = stateNow(entry.route);
-    if (!now || entry.drawnFrom === null) return now;
-    const share = (performance.now() - entry.drawnFrom) / DRAW_MS;
-    if (share >= 1) {
-      entry.drawnFrom = null;
-      return now;
+  /** Où en est le dessin : la date de la scène, ou une part du tracé pendant qu'il se fait. */
+  const drawnState = (entry: Entry): TrackState | null => {
+    let share = 1;
+    if (entry.drawnFrom !== null) {
+      share = Math.max(0, (performance.now() - entry.drawnFrom) / DRAW_MS);
+      if (share >= 1) entry.drawnFrom = null;
     }
-    // En DISTANCE, pas en jours : un hiver immobile ne fige pas le dessin.
-    const km = now.km * Math.max(0, share);
-    const day = entry.route.days.find((d) => d.km >= km);
-    return day ? { points: day.end, km: day.km, sol: day.sol } : now;
+    return entry.track.at(env.simulationDate().getTime(), Math.min(1, share));
   };
 
   const readGround = (
@@ -218,7 +339,7 @@ export async function setupRoverRoutesLayer(
     const signal = source?.attachment ?? null;
     const at = performance.now();
     if (entry.groundOf === signal && at - entry.groundAt < GROUND_MS) return;
-    const { latitudes, longitudes } = entry.route;
+    const { latitudes, longitudes } = entry.track;
     const reference = source ? verticalReferenceOf(source.model) : null;
     for (let i = 0; i < latitudes.length; i += 1) {
       const point = {
@@ -251,8 +372,11 @@ export async function setupRoverRoutesLayer(
   const matrix = new THREE.Matrix4();
 
   function draw(space: LabelSpace | null): void {
-    const object = env.targetName() === ROVER_BODY ? env.body() : null;
-    if (!ctx || !object) return clear();
+    const body = env.targetName();
+    if (!ctx || (body !== 'mars' && body !== 'moon')) return clear();
+    if (!files.has(body)) void load(body).catch(() => undefined);
+    const object = env.body(body);
+    if (!object) return clear();
     const camera = env.camera();
     camera.updateMatrixWorld();
     const centre = bodyCenter(object);
@@ -265,7 +389,7 @@ export async function setupRoverRoutesLayer(
     east.copy(object.surfacePointToWorld(0, 90)).sub(centre).normalize();
     north.copy(object.surfacePointToWorld(90, 0)).sub(centre).normalize();
     const surface = env.surface();
-    const source = surface?.body === ROVER_BODY ? surface.source : null;
+    const source = surface?.body === body ? surface.source : null;
     const unitsPerKm = source
       ? equator /
         referenceRadiusKm(
@@ -277,27 +401,40 @@ export async function setupRoverRoutesLayer(
     matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     const [width, height] = [window.innerWidth, window.innerHeight];
     const drawn: string[] = [];
+    /** Les points et les noms, posés une fois tous les traits tracés : aucun trait ne barre un nom. */
+    const onTop: (() => void)[] = [];
+    const names: (() => void)[] = [];
 
-    for (const entry of routes) {
+    for (const entry of entries) {
+      if (entry.track.body !== body) continue;
       const state = drawnState(entry);
       if (!state) continue;
-      const { route, x, y, z, ground } = entry;
-      const place = (i: number): void => {
+      const { track, x, y, z, ground } = entry;
+      const at = (i: number, dx: number, dy: number, dz: number): void => {
         const r =
           unitsPerKm && Number.isFinite(ground[i])
             ? ground[i]! * unitsPerKm
             : equator;
         point
           .copy(prime)
-          .multiplyScalar(x[i]!)
-          .addScaledVector(east, y[i]!)
-          .addScaledVector(north, z[i]!)
+          .multiplyScalar(dx)
+          .addScaledVector(east, dy)
+          .addScaledVector(north, dz)
           .multiplyScalar(r)
           .add(centre);
       };
-      place(0);
-      // Tout le tracé tient dans un degré : le départ dit si ce côté de Mars est tourné vers nous.
-      const facing = point.clone().sub(centre).dot(eye.clone().sub(point)) > 0;
+      const place = (i: number): void => at(i, x[i]!, y[i]!, z[i]!);
+      // Tout le tracé tient dans un degré : le départ dit si ce côté est tourné vers nous. Au fond d'un creux, la caméra est sous le
+      // globe moyen : on compare alors à sa propre hauteur, le sol n'est pas encore lu.
+      point
+        .copy(prime)
+        .multiplyScalar(x[0]!)
+        .addScaledVector(east, y[0]!)
+        .addScaledVector(north, z[0]!);
+      const eyeRadius = eye.distanceTo(centre);
+      const facing =
+        point.dot(eye.clone().sub(centre)) >
+        Math.min(equator, eyeRadius * 0.999);
       if (!facing) continue;
       readGround(entry, source);
 
@@ -306,8 +443,19 @@ export async function setupRoverRoutesLayer(
       let [startX, startY] = [NaN, NaN];
       let length = 0;
       let visible = false;
-      for (let i = 0; i < state.points; i += 1) {
-        place(i);
+      const last = state.points - 1 + (state.head ? 1 : 0);
+      for (let i = 0; i <= last; i += 1) {
+        if (i < state.points) place(i);
+        else {
+          const { lat, lon } = state.head!;
+          const flat = Math.cos(lat * DEG);
+          at(
+            i - 1,
+            flat * Math.cos(lon * DEG),
+            flat * Math.sin(lon * DEG),
+            Math.sin(lat * DEG)
+          );
+        }
         point.applyMatrix4(matrix);
         if (point.z >= 1 || point.z <= -1) {
           px = NaN;
@@ -321,7 +469,7 @@ export async function setupRoverRoutesLayer(
         else {
           const step = Math.hypot(sx - px, sy - py);
           // Sous un demi-pixel, le trait ne change pas : le dernier point, lui, est toujours atteint.
-          if (step < 0.5 && i < state.points - 1) continue;
+          if (step < 0.5 && i < last) continue;
           ctx.lineTo(sx, sy);
           length += step;
         }
@@ -333,23 +481,25 @@ export async function setupRoverRoutesLayer(
       ctx.lineCap = 'round';
       ctx.strokeStyle = 'rgba(8, 10, 18, 0.75)';
       ctx.lineWidth = 4.5;
+      ctx.setLineDash(track.dashed ? [7, 6] : []);
       ctx.stroke();
-      ctx.strokeStyle = '#7fe3ff';
+      ctx.strokeStyle = track.colour;
       ctx.lineWidth = 2;
       ctx.stroke();
-      if (!Number.isNaN(startX)) dot(startX, startY, 3, '#ffffff');
-      if (!Number.isNaN(px)) dot(px, py, 5, '#7fe3ff');
+      ctx.setLineDash([]);
+      const [endX, endY] = [px, py];
+      onTop.push(() => {
+        if (!Number.isNaN(startX)) dot(startX, startY, 3, '#ffffff');
+        if (!Number.isNaN(endX)) dot(endX, endY, 5, track.colour);
+      });
       drawn.push(
-        `${route.name}@${Math.round(px)},${Math.round(py)}:${state.points}`
+        `${track.name}@${Math.round(px)},${Math.round(py)}:${state.points}`
       );
-      if (length > LABEL_FROM_PX && !Number.isNaN(px))
-        label(
-          `${route.name} · ${distanceText(state.km)} · ${dayText(route, state.sol)}`,
-          px,
-          py,
-          space
-        );
+      // Un homme encore au pied de l'échelle a déjà son nom : il va bouger.
+      if ((length > LABEL_FROM_PX || state.head) && !Number.isNaN(px))
+        names.push(() => label(state.label, endX, endY, space));
     }
+    for (const put of [...onTop, ...names]) put();
     canvas.dataset['routes'] = drawn.join('|');
   }
 
@@ -415,37 +565,81 @@ export async function setupRoverRoutesLayer(
       recentre();
     },
     update(space) {
-      if (moved && env.targetName() !== ROVER_BODY) recentre();
+      if (moved && !['mars', 'moon'].includes(env.targetName() ?? ''))
+        recentre();
       if (active) draw(space);
     },
+    load: (name) => load(routeBody(name)),
     show(name, replay, frame = env.dive) {
-      const entry = routes.find((r) => r.route.name === name)!;
-      const state = stateNow(entry.route);
-      if (replay && state && !prefersReducedMotion())
-        entry.drawnFrom = performance.now();
-      const { lat, lon, km } = routeFrame(entry.route, state?.points ?? 1);
+      // Une visite interrompue, un autre monde choisi : rien à cadrer.
+      if (env.targetName() !== routeBody(name)) return false;
+      const time = env.simulationDate().getTime();
+      if (replay && !prefersReducedMotion())
+        for (const entry of entries)
+          if (entry.track.name === name && entry.track.at(time, 1))
+            entry.drawnFrom = performance.now();
       const lensShift = freeCentre();
       moved = lensShift !== undefined;
-      return frame({
-        body: ROVER_BODY,
-        name,
-        lat,
-        lon,
-        diameterKm: km,
-        unmarked: true,
-        ...(lensShift ? { lensShift } : {}),
-      });
+      return frame(
+        {
+          body: routeBody(name),
+          name,
+          ...frameOf(name, time),
+          unmarked: true,
+          ...(lensShift ? { lensShift } : {}),
+        },
+        !replay
+      );
     },
     summary(name) {
-      const { route } = routes.find((r) => r.route.name === name)!;
-      const state = stateNow(route);
+      const time = env.simulationDate().getTime();
+      const mission = walks.filter((walk) => walk.mission === name);
+      if (mission.length) {
+        const outing = outingAt(mission, time);
+        const out = mission.filter((walk) => walk.outing === outing);
+        return out.length
+          ? {
+              day: dayText(out[0]!.times[0]!),
+              people: new Intl.ListFormat(intlLocale()).format(
+                out.map((walk) => walk.name)
+              ),
+              source: out[0]!.source,
+            }
+          : null;
+      }
+      const route = rovers.find((r) => r.name === name)!;
+      const state = stateAtSol(route, solAt(route, time));
       if (!state) return null;
       return {
-        day: dayText(route, state.sol),
+        day: dayText(timeOfSol(route, state.sol)),
         distance: distanceText(state.km),
         sols: state.sol - route.landingSol,
         source: route.source,
       };
     },
   };
+
+  /** Ce qu'il faut cadrer : la partie parcourue d'une route ; la sortie ENTIÈRE des deux hommes, la caméra n'a pas à les suivre. */
+  function frameOf(
+    name: RouteName,
+    time: number
+  ): { lat: number; lon: number; diameterKm: number } {
+    const mission = walks.filter((walk) => walk.mission === name);
+    if (mission.length) {
+      const outing = outingAt(mission, time) ?? 1;
+      const out = mission.filter((walk) => walk.outing === outing);
+      const latitudes = out.flatMap((walk) => [...walk.latitudes]);
+      const { lat, lon, km } = routeFrame(
+        { latitudes, longitudes: out.flatMap((w) => [...w.longitudes]) },
+        latitudes.length,
+        MOON_RADIUS_KM,
+        MIN_WALK_KM
+      );
+      return { lat, lon, diameterKm: km };
+    }
+    const route = rovers.find((r) => r.name === name)!;
+    const state = stateAtSol(route, solAt(route, time));
+    const { lat, lon, km } = routeFrame(route, state?.points ?? 1);
+    return { lat, lon, diameterKm: km };
+  }
 }

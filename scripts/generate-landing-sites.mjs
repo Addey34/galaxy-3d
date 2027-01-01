@@ -793,10 +793,10 @@ export function imageMetres(body, lat, lon) {
         )
       : signed > w && signed < e && lat > s && lat < n;
     if (!covered) continue;
-    const metres = Math.round(
+    const exact =
       ((KM_PER_DEGREE[body] ?? (radiusKm(body) * Math.PI) / 180) * 1000) /
-        fiche.publishedPixelsPerDegree
-    );
+      fiche.publishedPixelsPerDegree;
+    const metres = exact < 2 ? Number(exact.toFixed(1)) : Math.round(exact);
     best = best === null ? metres : Math.min(best, metres);
   }
   return best;

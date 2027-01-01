@@ -115,7 +115,7 @@
     "e2e/regionalImageryMoon.spec.ts": 201,
     "e2e/renderCost.spec.ts": 67,
     "e2e/renderScale.spec.ts": 19,
-    "e2e/roverRoutes.spec.ts": 80,
+    "e2e/roverRoutes.spec.ts": 115,
     "e2e/satelliteLayer.spec.ts": 103,
     "e2e/satelliteSelection.spec.ts": 113,
     "e2e/satelliteTracking.spec.ts": 145,

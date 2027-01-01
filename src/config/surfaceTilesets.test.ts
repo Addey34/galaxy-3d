@@ -1068,21 +1068,62 @@ describe('imageries régionales (lot 53, pas 4)', () => {
     expect(wms).toBeGreaterThan(0);
   });
 
-  it('les couvertures d’un même corps ne se recouvrent pas (le choix d’une tuile n’en dépend pas)', () => {
+  it('deux couvertures d’un même corps sont séparées, ou emboîtées sur la grille de la plus large', () => {
+    let nested = 0;
     for (const [body, entries] of REGIONAL_TILESETS)
-      for (const [i, a] of entries.entries())
-        for (const b of entries.slice(i + 1)) {
-          const [ca, cb] = [a.source.coverage, b.source.coverage];
-          if (!('bbox' in ca) || !('bbox' in cb)) continue;
-          const disjoint =
-            ca.bbox[2] <= cb.bbox[0] ||
-            cb.bbox[2] <= ca.bbox[0] ||
-            ca.bbox[3] <= cb.bbox[1] ||
-            cb.bbox[3] <= ca.bbox[1];
-          expect(disjoint, `${body} : ${a.tileset.id} et ${b.tileset.id}`).toBe(
-            true
+      for (const [i, fine] of entries.entries())
+        for (const wide of entries.slice(i + 1)) {
+          const [cf, cw] = [fine.source.coverage, wide.source.coverage];
+          if (!('bbox' in cf) || !('bbox' in cw)) continue;
+          const [f, c] = [cf.bbox, cw.bbox];
+          if (f[2] <= c[0] || c[2] <= f[0] || f[3] <= c[1] || c[3] <= f[1])
+            continue;
+          const pair = `${body} : ${fine.tileset.id} dans ${wide.tileset.id}`;
+          nested += 1;
+          // Rangées de la plus fine à la plus large : c'est l'ordre que lit le moteur.
+          expect(fine.source.publishedPixelsPerDegree, pair).toBeGreaterThan(
+            wide.source.publishedPixelsPerDegree
+          );
+          expect(
+            f[0] >= c[0] && f[1] >= c[1] && f[2] <= c[2] && f[3] <= c[3],
+            pair
+          ).toBe(true);
+          // Elle prend le relais au niveau qui suit, sur des carreaux entiers de la plus large.
+          expect(fine.source.firstLevel, pair).toBe(wide.tileset.maxLevel + 1);
+          const tileDeg = 180 / 2 ** wide.tileset.maxLevel;
+          for (const edge of [f[0] + 180, f[1] + 90, f[2] + 180, f[3] + 90])
+            expect(
+              Math.abs(edge / tileDeg - Math.round(edge / tileDeg)),
+              pair
+            ).toBeLessThan(1e-5);
+        }
+    expect(nested).toBe(6);
+  });
+
+  it('une image posée dans une région a TOUTES ses tuiles : aucune demande ne tombe dans le vide', () => {
+    for (const entries of REGIONAL_TILESETS.values())
+      for (const { tileset, source } of entries) {
+        if (!/apollo\d\d-\d{2,3}cm$/.test(tileset.id)) continue;
+        const { region } = JSON.parse(
+          readFileSync(
+            `public/assets/imagery/${tileset.id}/manifest.json`,
+            'utf8'
+          )
+        ) as {
+          region: { tilesPerLevel: Record<string, { written: number }> };
+        };
+        const [west, south, east, north] = (
+          source.coverage as { bbox: readonly number[] }
+        ).bbox as [number, number, number, number];
+        for (const [level, { written }] of Object.entries(
+          region.tilesPerLevel
+        )) {
+          const deg = 180 / 2 ** Number(level);
+          expect(written, `${tileset.id}, niveau ${level}`).toBe(
+            Math.round((east - west) / deg) * Math.round((north - south) / deg)
           );
         }
+      }
   });
 
   it('une imagerie à emprise déclarée est SERVIE sur la grille de la base, en PNG, sans WMS', () => {
