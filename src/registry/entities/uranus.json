@@ -14,7 +14,7 @@
     },
     "radius": 2,
     "rotationSpeed": {
-      "$rotationHours": 17.24
+      "$rotationHours": 17.247864
     },
     "orbitalColor": "0x69d6d3",
     "ring": {
@@ -167,7 +167,7 @@
       "method": "measured"
     },
     "rotationPeriod": {
-      "source": "nssdca-fact-sheets",
+      "source": "lamy-2025-uranus",
       "method": "measured"
     }
   }

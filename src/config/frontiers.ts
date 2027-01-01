@@ -163,11 +163,11 @@ export const FRONTIER_SOURCES: Record<FrontierView, readonly FrontierSource[]> =
         'Magnetic Fields at Uranus',
         '10.1126/science.233.4759.85'
       ),
-      {
-        publisher: 'ESA/Hubble',
-        title: 'Uranus’s rotation rate',
-        url: 'https://esahubble.org/news/heic2503/',
-      },
+      article(
+        'Lamy et al. 2025',
+        'A new rotation period and longitude system for Uranus',
+        '10.1038/s41550-025-02492-z'
+      ),
       factSheet('Uranus'),
     ],
     neptuneShield: [

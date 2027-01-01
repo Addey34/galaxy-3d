@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "lamy-2025-uranus",
+  "role": "fact-source",
+  "publisher": "Lamy et al.",
+  "title": "A new rotation period and longitude system for Uranus",
+  "url": "https://www.nature.com/articles/s41550-025-02492-z",
+  "kind": "article",
+  "journal": "Nature Astronomy",
+  "published": "2025",
+  "accessed": "2027-01-01"
+}

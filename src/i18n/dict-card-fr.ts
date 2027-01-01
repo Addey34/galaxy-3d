@@ -47,7 +47,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'frontiers.about.saturnShield':
     'Le bord se tient le plus souvent vers 1,3 ou vers 1,6 million de km. Titan tourne juste derrière et passe 95 % de son temps à l’abri. Le 1er décembre 2013, une tempête solaire a repoussé le bord plus près que Titan : la sonde Cassini l’a trouvé dehors, en plein vent.',
   'frontiers.about.uranusShield':
-    'Un seul engin y est passé : Voyager 2, en janvier 1986, a trouvé le bord à 460 000 km. L’axe magnétique penche de 59° sur l’axe de rotation et ne passe même pas par le centre : le bouclier se tord à chaque tour. Le dessin respecte cet angle, pas le côté où il penche à une date donnée. En 2025, en suivant ses aurores, Hubble a mesuré la durée de son jour mille fois mieux qu’avant.',
+    'Un seul engin y est passé : Voyager 2, en janvier 1986, a trouvé le bord à 460 000 km. L’axe magnétique penche de 59° sur l’axe de rotation et ne passe même pas par le centre : le bouclier se tord à chaque tour. En 2025, en suivant ses aurores, Hubble a mesuré la durée de son jour mille fois mieux qu’avant : le dessin montre donc de quel côté l’axe penche à la date de la scène.',
   'frontiers.about.neptuneShield':
     'Un seul engin ici aussi : Voyager 2, le 25 août 1989, a repéré le bord vers 660 000 km. L’axe magnétique penche de 47° sur l’axe de rotation, et passe loin du centre. Le dessin respecte cet angle, pas le côté où il penche à une date donnée. Triton tourne bien à l’abri.',
   'interior.label': 'L’intérieur, en coupe',

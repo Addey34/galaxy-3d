@@ -47,7 +47,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'frontiers.about.saturnShield':
     'El borde está casi siempre hacia los 1,3 o hacia los 1,6 millones de km. Titán gira justo detrás y pasa el 95 % de su tiempo protegido. El 1 de diciembre de 2013, una tormenta solar empujó el borde más cerca que Titán: la sonda Cassini lo encontró fuera, en pleno viento.',
   'frontiers.about.uranusShield':
-    'Solo ha pasado una nave: la Voyager 2, en enero de 1986, encontró el borde a 460 000 km. El eje magnético se inclina 59° respecto al eje de rotación y ni siquiera pasa por el centro: el escudo se retuerce en cada vuelta. El dibujo respeta ese ángulo, no el lado hacia el que se inclina en una fecha dada. En 2025, siguiendo sus auroras, el Hubble midió la duración de su día mil veces mejor que antes.',
+    'Solo ha pasado una nave: la Voyager 2, en enero de 1986, encontró el borde a 460 000 km. El eje magnético se inclina 59° respecto al eje de rotación y ni siquiera pasa por el centro: el escudo se retuerce en cada vuelta. En 2025, siguiendo sus auroras, el Hubble midió la duración de su día mil veces mejor que antes: por eso el dibujo muestra hacia qué lado se inclina el eje en la fecha de la escena.',
   'frontiers.about.neptuneShield':
     'También aquí una sola nave: la Voyager 2, el 25 de agosto de 1989, detectó el borde hacia los 660 000 km. El eje magnético se inclina 47° respecto al eje de rotación y pasa lejos del centro. El dibujo respeta ese ángulo, no el lado hacia el que se inclina en una fecha dada. Tritón gira bien protegido.',
   'interior.label': 'El interior, en corte',

@@ -3076,8 +3076,10 @@ la forme, la loi de Shue et al. (1997). Elle a été mesurée autour de la Terre
 carte le dit. Témoins : le rayon de la queue de Mercure publié par MESSENGER, retrouvé par la formule, et Titan du côté du Soleil le
 1er décembre 2013. `ui/magneticShield` dessine à VRAIE ÉCHELLE seulement : choisir un bouclier en Éducatif passe en Explo, et revenir en
 Éducatif, choisir un autre monde ou fermer la carte l'efface et recentre l'objectif (`setLensShift`). Sur un téléphone la fiche se range, sinon
-elle et la carte couvraient tout le dessin. Pour Uranus et Neptune seul l'angle de l'axe est juste : la scène tourne avec la durée du jour
-mesurée par Voyager 2, trop peu fine pour dire de quel côté il penche à une date donnée (Hubble a corrigé celle d'Uranus de 28 s en 2025). L'axe est dessiné par le centre, alors que le dipôle est décalé.
+elle et la carte couvraient tout le dessin. Le côté où penche l'axe est calculé à la date de la scène pour Jupiter (UAI) et, depuis le lot 43, pour
+Uranus (`core/magneticAxis`) : Hubble a remesuré son jour en 2025 (17,247864 h, 28 s de plus que Voyager 2), et les longitudes publiées par Lamy et
+al. sont retrouvées à 0,3° près, dans l'ancien système comme dans le nouveau. L'image d'Uranus, elle, n'est toujours pas datée. Pour Neptune seul
+l'angle est juste : son jour n'est connu que par Voyager 2, trop peu finement. L'axe est dessiné par le centre, alors que le dipôle est décalé.
 
 **Les routes des rovers sur Mars (lot 41, 2027-01-01).** `pnpm routes:generate` écrit `public/assets/routes/mars.json` : pour chaque jour roulé,
 le jour martien, la distance et le dernier point. Curiosity et Perseverance viennent des fichiers de la carte publique de la NASA (tracé et arrêts,

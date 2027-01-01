@@ -439,6 +439,7 @@ export async function setupFrontierLayer(
             project: (v) => (project(v) ? { ...screen } : null),
             helioAU: (name) => env.helioAU(name, date),
             spin: env.spin,
+            date,
           })
         : [];
     let bubbles = 0;

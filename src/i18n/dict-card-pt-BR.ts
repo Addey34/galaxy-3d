@@ -47,7 +47,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'frontiers.about.saturnShield':
     'A borda fica quase sempre perto de 1,3 ou de 1,6 milhão de km. Titã gira logo atrás e passa 95% do tempo protegido. Em 1º de dezembro de 2013, uma tempestade solar empurrou a borda para mais perto que Titã: a sonda Cassini o encontrou do lado de fora, em pleno vento.',
   'frontiers.about.uranusShield':
-    'Só uma nave passou por lá: a Voyager 2, em janeiro de 1986, encontrou a borda a 460.000 km. O eixo magnético se inclina 59° em relação ao eixo de rotação e nem passa pelo centro: o escudo se torce a cada volta. O desenho respeita esse ângulo, não o lado para o qual ele se inclina em uma data qualquer. Em 2025, seguindo suas auroras, o Hubble mediu a duração do seu dia mil vezes melhor que antes.',
+    'Só uma nave passou por lá: a Voyager 2, em janeiro de 1986, encontrou a borda a 460.000 km. O eixo magnético se inclina 59° em relação ao eixo de rotação e nem passa pelo centro: o escudo se torce a cada volta. Em 2025, seguindo suas auroras, o Hubble mediu a duração do seu dia mil vezes melhor que antes: por isso o desenho mostra para que lado o eixo se inclina na data da cena.',
   'frontiers.about.neptuneShield':
     'Aqui também uma só nave: a Voyager 2, em 25 de agosto de 1989, detectou a borda perto de 660.000 km. O eixo magnético se inclina 47° em relação ao eixo de rotação e passa longe do centro. O desenho respeita esse ângulo, não o lado para o qual ele se inclina em uma data qualquer. Tritão gira bem protegido.',
   'interior.label': 'O interior, em corte',

@@ -449,6 +449,14 @@ const ARTICLE_VALUES: Record<
   string,
   Record<string, Partial<Record<FactField, { value: number; quote: string }>>>
 > = {
+  'lamy-2025-uranus': {
+    uranus: {
+      rotationPeriod: {
+        value: 17.247864,
+        quote: 'extremely precise rotation period of 17.247864 ± 0.000010 h',
+      },
+    },
+  },
   'sicardy-2011-eris': {
     eris: {
       radiusKm: { value: 1163, quote: 'radius 1,163 ± 6 kilometres' },
