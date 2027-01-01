@@ -50,6 +50,41 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Un seul engin y est passé : Voyager 2, en janvier 1986, a trouvé le bord à 460 000 km. L’axe magnétique penche de 59° sur l’axe de rotation et ne passe même pas par le centre : le bouclier se tord à chaque tour. En 2025, en suivant ses aurores, Hubble a mesuré la durée de son jour mille fois mieux qu’avant : le dessin montre donc de quel côté l’axe penche à la date de la scène.',
   'frontiers.about.neptuneShield':
     'Un seul engin ici aussi : Voyager 2, le 25 août 1989, a repéré le bord vers 660 000 km. L’axe magnétique penche de 47° sur l’axe de rotation, et passe loin du centre. Le dessin respecte cet angle, pas le côté où il penche à une date donnée. Triton tourne bien à l’abri.',
+  'samples.label': 'Morceaux rapportés sur Terre',
+  'samples.totals':
+    '{crews} missions avec des astronautes ont rapporté {crewKg} kg en tout, {robots} robots {robotKg} kg.',
+  'samples.scale':
+    'Les barres sont à l’échelle. Les plus petites récoltes sont trop minces pour se voir.',
+  'samples.back': 'De retour sur Terre le {day}.',
+  'samples.place': 'Voir le lieu',
+  'samples.under': 'moins d’un milligramme',
+  'samples.grains': 'plus de {count} grains',
+  'samples.pieces': 'plus de {count} morceaux de ses plaques',
+  'samples.how.astronauts': 'Ramassés sur place par deux astronautes.',
+  'samples.how.drill': 'Un robot a percé le sol.',
+  'samples.how.deepDrill': 'Un robot a percé jusqu’à environ 2 mètres.',
+  'samples.how.armAndDrill':
+    'Un robot a ramassé des roches et de la poussière.',
+  'samples.how.farSide':
+    'Les premiers morceaux jamais pris sur la face cachée, par un robot.',
+  'samples.how.wafers':
+    'Pendant 28 mois, des plaques très pures ont attrapé des atomes soufflés par le Soleil. La capsule s’est écrasée au retour, mais on a pu récupérer les plaques, en morceaux.',
+  'samples.how.aerogel':
+    'La sonde a traversé la poussière qui entoure la comète et l’a attrapée dans de l’aérogel, un solide plein de trous minuscules.',
+  'samples.how.bump':
+    'L’appareil de prélèvement n’a pas fonctionné. Ces grains semblent être entrés quand la sonde a heurté le sol.',
+  'samples.how.twoTouches':
+    'La sonde a touché le sol deux fois, en février et en juillet 2019.',
+  'samples.how.touch':
+    'La sonde a touché le sol du bout de son bras, sans se poser.',
+  'samples.kept.houston':
+    'Gardés à Houston, au centre spatial Johnson de la NASA.',
+  'samples.kept.sagamihara':
+    'Gardés à Sagamihara, au Japon, par l’agence spatiale JAXA. La NASA en a reçu une partie.',
+  'samples.kept.beijing':
+    'Gardés à Pékin, aux Observatoires astronomiques nationaux.',
+  'samples.kept.unfound':
+    'L’Union soviétique en a échangé une petite partie avec la NASA. Nous n’avons trouvé aucune page ouverte qui dise où est le reste aujourd’hui.',
   'interior.label': 'L’intérieur, en coupe',
   'interior.read': 'lu le {day}',
   'interior.scale':

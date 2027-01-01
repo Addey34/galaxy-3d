@@ -1,0 +1,43 @@
+/* Les morceaux rapportés sur Terre (lot 49) : une ligne par mission, le poids en face du nom, une barre à l'échelle dessous. */
+.bi-samples-list {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-2) 0;
+  padding: 0;
+  list-style: none;
+}
+.bi-samples-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--sp-2);
+  align-items: baseline;
+}
+.bi-samples-list b,
+.bi-samples-list strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.bi-samples-list strong {
+  max-width: 11rem;
+  text-align: right;
+}
+.bi-samples-list i,
+.bi-samples-list span,
+.bi-samples-list button {
+  grid-column: 1 / -1;
+}
+.bi-samples-list i {
+  height: 4px;
+  margin: 3px 0;
+  border-radius: 2px;
+  background: linear-gradient(#d9b778, #d9b778) left / calc(var(--share) * 100%)
+    100% no-repeat rgba(255, 255, 255, 0.12);
+}
+.bi-samples-list button {
+  justify-self: start;
+  margin-top: var(--sp-1);
+}
+.bi-samples p {
+  margin: var(--sp-1) 0;
+  overflow-wrap: anywhere;
+}

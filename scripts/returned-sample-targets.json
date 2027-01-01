@@ -1,0 +1,578 @@
+{
+  "comment": [
+    "LES MORCEAUX D'AUTRES MONDES RAPPORTÉS SUR TERRE (lot 49, 2027-01-01). Chaque nombre et chaque jour de retour est dans une phrase",
+    "(`quote`) cherchée mot pour mot dans la page lue : `pnpm samples:generate` échoue sinon. `amount` : `grams` (pesé), `under` (moins de, en",
+    "grammes), `grains` (plus de tant de grains), `pieces` (plus de tant de morceaux de capteur). `site` : le nom du lieu dans `landingSites.json`.",
+    "`how` et `kept` nomment des phrases traduites (`samples.how.*`, `samples.kept.*`). `unfound` : aucune page ouverte ne dit où ils sont",
+    "aujourd'hui. Luna 24 : le livre de la NASA écrit « 23 August » mais compte 84 heures après un départ le 19 à 05 h 25, ce qui tombe le 22 ;",
+    "le musée de l'air et de l'espace de Washington écrit le 22. Masses des Apollo : le total officiel du laboratoire de Houston."
+  ],
+  "sources": {
+    "apolloNumbers": {
+      "publisher": "NASA",
+      "title": "Apollo by the Numbers, SP-2000-4029",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf"
+    },
+    "lunarLab": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Lunar Sample Laboratory Facility",
+      "url": "https://curator.jsc.nasa.gov/lunar/lun-fac.cfm"
+    },
+    "beyondEarth": {
+      "publisher": "NASA",
+      "title": "Beyond Earth, SP-2018-4041",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    "smithsonian": {
+      "publisher": "Smithsonian National Air and Space Museum",
+      "title": "Revisiting Soviet Lunar Sample Return Missions",
+      "url": "https://airandspace.si.edu/stories/editorial/revisiting-soviet-lunar-sample-return-missions"
+    },
+    "change5": {
+      "publisher": "Chinese Academy of Sciences",
+      "title": "Chang'e-5 Completes Moon Sampling and Reentry Mission",
+      "url": "https://english.cas.cn/Special_Reports/rd/2020/202210/t20221018_321769.shtml"
+    },
+    "chineseLab": {
+      "publisher": "CGTN",
+      "title": "Chinese scientists set to explore first samples from moon's far side",
+      "url": "https://news.cgtn.com/news/2024-06-07/Chinese-scientists-set-to-explore-first-samples-from-moon-s-far-side-1uetWbmvgbe/p.html"
+    },
+    "change6": {
+      "publisher": "Xinhua",
+      "title": "Chang'e-6 mission collected 1,935.3 grams of lunar samples",
+      "url": "https://en.people.cn/n3/2024/0628/c90000-20186905.html"
+    },
+    "stardust": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Stardust: Dust from Comets and Interstellar Space",
+      "url": "https://curator.jsc.nasa.gov/stardust/index.cfm"
+    },
+    "stardustMission": {
+      "publisher": "NASA",
+      "title": "Stardust / Stardust NExT",
+      "url": "https://science.nasa.gov/mission/stardust/"
+    },
+    "genesis": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Genesis Solar Wind Samples",
+      "url": "https://curator.jsc.nasa.gov/genesis/index.cfm"
+    },
+    "genesisMission": {
+      "publisher": "NASA",
+      "title": "Genesis",
+      "url": "https://science.nasa.gov/mission/genesis/"
+    },
+    "genesisLab": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Genesis Sample Return Mission to the Sun",
+      "url": "https://ares.jsc.nasa.gov/engagement/infographics/resources/genesisinfographic.pdf"
+    },
+    "hayabusa": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Hayabusa Asteroid Itokawa Samples",
+      "url": "https://curator.jsc.nasa.gov/hayabusa/index.cfm"
+    },
+    "itokawaLab": {
+      "publisher": "JAXA",
+      "title": "Itokawa sample curation",
+      "url": "https://curation.isas.jaxa.jp/en/sample-curation/itokawa/"
+    },
+    "ryuguLab": {
+      "publisher": "JAXA",
+      "title": "Ryugu sample curation",
+      "url": "https://curation.isas.jaxa.jp/en/sample-curation/ryugu/"
+    },
+    "bennuMass": {
+      "publisher": "NASA",
+      "title": "NASA Announces OSIRIS-REx Bulk Sample Mass",
+      "url": "https://blogs.nasa.gov/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/"
+    },
+    "bennuLab": {
+      "publisher": "NASA",
+      "title": "NASA's Bennu Asteroid Sample Contains Carbon, Water",
+      "url": "https://www.nasa.gov/news-release/nasas-bennu-asteroid-sample-contains-carbon-water/"
+    },
+    "apollo11": {
+      "publisher": "NASA NSSDCA",
+      "title": "Apollo 11",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html"
+    },
+    "apollo12": {
+      "publisher": "NASA NSSDCA",
+      "title": "Apollo 12",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo12info.html"
+    },
+    "apollo14": {
+      "publisher": "NASA NSSDCA",
+      "title": "Apollo 14",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo14info.html"
+    },
+    "apollo15": {
+      "publisher": "NASA NSSDCA",
+      "title": "Apollo 15",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo15info.html"
+    },
+    "apollo16": {
+      "publisher": "NASA NSSDCA",
+      "title": "Apollo 16",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo16info.html"
+    },
+    "apollo17": {
+      "publisher": "NASA NSSDCA",
+      "title": "Apollo 17",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo17info.html"
+    }
+  },
+  "samples": [
+    {
+      "id": "apollo-11",
+      "mission": "Apollo 11",
+      "world": "moon",
+      "site": "Apollo 11",
+      "returned": "1969-07-24",
+      "amount": {
+        "kind": "grams",
+        "value": 21550
+      },
+      "how": "astronauts",
+      "kept": "houston",
+      "proofs": [
+        {
+          "source": "apolloNumbers",
+          "quote": "collected samples totaled 47.52 pounds (21.55 kg)"
+        },
+        {
+          "source": "apollo11",
+          "quote": "Returned to Earth: 24 July 1969"
+        },
+        {
+          "source": "lunarLab",
+          "quote": "Building 31N at Johnson Space Center was constructed from 1977 to 1979 and opened in 1979 to provide for permanent storage of the lunar sample collection"
+        }
+      ]
+    },
+    {
+      "id": "apollo-12",
+      "mission": "Apollo 12",
+      "world": "moon",
+      "site": "Apollo 12",
+      "returned": "1969-11-24",
+      "amount": {
+        "kind": "grams",
+        "value": 34350
+      },
+      "how": "astronauts",
+      "kept": "houston",
+      "proofs": [
+        {
+          "source": "apolloNumbers",
+          "quote": "collected samples totaled 75.73 pounds (34.35 kg, official total"
+        },
+        {
+          "source": "apollo12",
+          "quote": "Returned to Earth: 24 November 1969"
+        },
+        {
+          "source": "lunarLab",
+          "quote": "Building 31N at Johnson Space Center was constructed from 1977 to 1979 and opened in 1979 to provide for permanent storage of the lunar sample collection"
+        }
+      ]
+    },
+    {
+      "id": "luna-16",
+      "mission": "Luna 16",
+      "world": "moon",
+      "site": "Luna 16",
+      "returned": "1970-09-24",
+      "amount": {
+        "kind": "grams",
+        "value": 101
+      },
+      "how": "drill",
+      "kept": "unfound",
+      "proofs": [
+        {
+          "source": "beyondEarth",
+          "quote": "the capsule with its 101 grams of lunar soil reentered"
+        },
+        {
+          "source": "beyondEarth",
+          "quote": "in Kazakhstan at 05:26 UT on 24 September 1970"
+        },
+        {
+          "source": "beyondEarth",
+          "quote": "Like the Luna 16 soil, samples of the Luna 20 collection were exchanged with NASA"
+        }
+      ]
+    },
+    {
+      "id": "apollo-14",
+      "mission": "Apollo 14",
+      "world": "moon",
+      "site": "Apollo 14",
+      "returned": "1971-02-09",
+      "amount": {
+        "kind": "grams",
+        "value": 42280
+      },
+      "how": "astronauts",
+      "kept": "houston",
+      "proofs": [
+        {
+          "source": "apolloNumbers",
+          "quote": "collected samples totaled 93.21 pounds (42.28 kg; official total"
+        },
+        {
+          "source": "apollo14",
+          "quote": "Returned to Earth: 9 February 1971"
+        },
+        {
+          "source": "lunarLab",
+          "quote": "Building 31N at Johnson Space Center was constructed from 1977 to 1979 and opened in 1979 to provide for permanent storage of the lunar sample collection"
+        }
+      ]
+    },
+    {
+      "id": "apollo-15",
+      "mission": "Apollo 15",
+      "world": "moon",
+      "site": "Apollo 15",
+      "returned": "1971-08-07",
+      "amount": {
+        "kind": "grams",
+        "value": 77310
+      },
+      "how": "astronauts",
+      "kept": "houston",
+      "proofs": [
+        {
+          "source": "apolloNumbers",
+          "quote": "collected samples totaled 170.44 pounds (77.31 kg; official total"
+        },
+        {
+          "source": "apollo15",
+          "quote": "Returned to Earth: 7 August 1971"
+        },
+        {
+          "source": "lunarLab",
+          "quote": "Building 31N at Johnson Space Center was constructed from 1977 to 1979 and opened in 1979 to provide for permanent storage of the lunar sample collection"
+        }
+      ]
+    },
+    {
+      "id": "luna-20",
+      "mission": "Luna 20",
+      "world": "moon",
+      "site": "Luna 20",
+      "returned": "1972-02-25",
+      "amount": {
+        "kind": "grams",
+        "value": 55
+      },
+      "how": "drill",
+      "kept": "unfound",
+      "proofs": [
+        {
+          "source": "beyondEarth",
+          "quote": "in Kazakhstan at 19:12 UT on 25 February 1972. The 55-gram soil sample"
+        },
+        {
+          "source": "beyondEarth",
+          "quote": "Like the Luna 16 soil, samples of the Luna 20 collection were exchanged with NASA"
+        }
+      ]
+    },
+    {
+      "id": "apollo-16",
+      "mission": "Apollo 16",
+      "world": "moon",
+      "site": "Apollo 16",
+      "returned": "1972-04-27",
+      "amount": {
+        "kind": "grams",
+        "value": 95710
+      },
+      "how": "astronauts",
+      "kept": "houston",
+      "proofs": [
+        {
+          "source": "apolloNumbers",
+          "quote": "collected samples totaled 211.00 pounds (95.71 kg) (official total"
+        },
+        {
+          "source": "apollo16",
+          "quote": "Returned to Earth: 27 April 1972"
+        },
+        {
+          "source": "lunarLab",
+          "quote": "Building 31N at Johnson Space Center was constructed from 1977 to 1979 and opened in 1979 to provide for permanent storage of the lunar sample collection"
+        }
+      ]
+    },
+    {
+      "id": "apollo-17",
+      "mission": "Apollo 17",
+      "world": "moon",
+      "site": "Apollo 17",
+      "returned": "1972-12-19",
+      "amount": {
+        "kind": "grams",
+        "value": 110520
+      },
+      "how": "astronauts",
+      "kept": "houston",
+      "proofs": [
+        {
+          "source": "apolloNumbers",
+          "quote": "collected samples totaled 243.65 pounds (110.52 kg, official total"
+        },
+        {
+          "source": "apollo17",
+          "quote": "Returned to Earth: 19 December 1972"
+        },
+        {
+          "source": "lunarLab",
+          "quote": "Building 31N at Johnson Space Center was constructed from 1977 to 1979 and opened in 1979 to provide for permanent storage of the lunar sample collection"
+        }
+      ]
+    },
+    {
+      "id": "luna-24",
+      "mission": "Luna 24",
+      "world": "moon",
+      "site": "Luna 24",
+      "returned": "1976-08-22",
+      "amount": {
+        "kind": "grams",
+        "value": 170.1
+      },
+      "how": "deepDrill",
+      "kept": "unfound",
+      "proofs": [
+        {
+          "source": "beyondEarth",
+          "quote": "Study of the recovered 170.1 grams of soil"
+        },
+        {
+          "source": "beyondEarth",
+          "quote": "about 2.25 meters into the nearby soil"
+        },
+        {
+          "source": "beyondEarth",
+          "quote": "lifted off successfully from the Moon at 05:25 UT on 19 August 1976. After an uneventful return trip lasting 84 hours"
+        },
+        {
+          "source": "smithsonian",
+          "quote": "It returned its sample to Earth on August 22, 1976, totaling 170.1 grams"
+        },
+        {
+          "source": "beyondEarth",
+          "quote": "Tiny portions of the sample were exchanged with NASA in December 1976"
+        }
+      ]
+    },
+    {
+      "id": "genesis",
+      "mission": "Genesis",
+      "world": "sun",
+      "returned": "2004-09-08",
+      "amount": {
+        "kind": "pieces",
+        "value": 1850
+      },
+      "how": "wafers",
+      "kept": "houston",
+      "proofs": [
+        {
+          "source": "genesis",
+          "quote": "with more than 1850 samples characterized"
+        },
+        {
+          "source": "genesis",
+          "quote": "Even though the Genesis capsule crashed upon Earth return, the Genesis samples were recovered"
+        },
+        {
+          "source": "genesis",
+          "quote": "collected solar wind at Earth-Sun L1 location for 28 months"
+        },
+        {
+          "source": "genesisMission",
+          "quote": "8, 2004: Sample return capsule lands in Utah"
+        },
+        {
+          "source": "genesisLab",
+          "quote": "at NASA's Johnson Space Center in Houston"
+        }
+      ]
+    },
+    {
+      "id": "stardust",
+      "mission": "Stardust",
+      "world": "wild-2",
+      "returned": "2006-01-15",
+      "amount": {
+        "kind": "grains",
+        "value": 10000
+      },
+      "how": "aerogel",
+      "kept": "houston",
+      "proofs": [
+        {
+          "source": "stardustMission",
+          "quote": "The capsule had returned more than 10,000 particles larger than 1 micrometer from Wild 2"
+        },
+        {
+          "source": "stardust",
+          "quote": "landed early in the morning on January 15, 2006"
+        },
+        {
+          "source": "stardust",
+          "quote": "a tray of silica aerogel was opened and exposed to capture coma dust grains"
+        },
+        {
+          "source": "stardust",
+          "quote": "flown to the Stardust Laboratory at JSC"
+        }
+      ]
+    },
+    {
+      "id": "hayabusa",
+      "mission": "Hayabusa",
+      "world": "itokawa",
+      "returned": "2010-06-13",
+      "amount": {
+        "kind": "under",
+        "value": 0.001
+      },
+      "how": "bump",
+      "kept": "sagamihara",
+      "proofs": [
+        {
+          "source": "hayabusa",
+          "quote": "Hayabusa has returned less than a milligram of sample"
+        },
+        {
+          "source": "hayabusa",
+          "quote": "return Hayabusa safely to the Earth on June 13, 2010"
+        },
+        {
+          "source": "hayabusa",
+          "quote": "apparently introduced during the spacecraft impact into the surface of the asteroid"
+        },
+        {
+          "source": "itokawaLab",
+          "quote": "the samples identified as Itokawa origin are sorted and stored on a slide glass"
+        },
+        {
+          "source": "itokawaLab",
+          "quote": "has provided part of the sample to NASA's curation group"
+        }
+      ]
+    },
+    {
+      "id": "hayabusa2",
+      "mission": "Hayabusa2",
+      "world": "ryugu",
+      "site": "Hayabusa2 TD1",
+      "returned": "2020-12-06",
+      "amount": {
+        "kind": "grams",
+        "value": 5.424
+      },
+      "how": "twoTouches",
+      "kept": "sagamihara",
+      "proofs": [
+        {
+          "source": "ryuguLab",
+          "quote": "the total weight of the samples was determined to be 5.424±0.217 g"
+        },
+        {
+          "source": "ryuguLab",
+          "quote": "to the Woomera Desert in South Australia on December 6, 2020"
+        },
+        {
+          "source": "ryuguLab",
+          "quote": "JAXA's Sagamihara Campus's Extraterrestrial Sample Curation Center"
+        }
+      ]
+    },
+    {
+      "id": "change-5",
+      "mission": "Chang'e 5",
+      "world": "moon",
+      "site": "Chang'e 5",
+      "returned": "2020-12-17",
+      "amount": {
+        "kind": "grams",
+        "value": 1731
+      },
+      "how": "armAndDrill",
+      "kept": "beijing",
+      "proofs": [
+        {
+          "source": "change5",
+          "quote": "returned to Earth on Dec. 17, having retrieved a total of 1,731 grams of lunar samples"
+        },
+        {
+          "source": "chineseLab",
+          "quote": "A view of Chang'e-5 lunar samples stored in the Chinese Lunar Sample Laboratory of the National Astronomical Observatories, Beijing"
+        }
+      ]
+    },
+    {
+      "id": "osiris-rex",
+      "mission": "OSIRIS-REx",
+      "world": "bennu",
+      "site": "OSIRIS-REx",
+      "returned": "2023-09-24",
+      "amount": {
+        "kind": "grams",
+        "value": 121.6
+      },
+      "how": "touch",
+      "kept": "houston",
+      "proofs": [
+        {
+          "source": "bennuMass",
+          "quote": "(121.6 grams) of material from asteroid Bennu when it returned to Earth on Sep. 24, 2023"
+        },
+        {
+          "source": "bennuLab",
+          "quote": "NASA will preserve at least 70% of the sample at Johnson"
+        }
+      ]
+    },
+    {
+      "id": "change-6",
+      "mission": "Chang'e 6",
+      "world": "moon",
+      "site": "Chang'e 6",
+      "returned": "2024-06-25",
+      "amount": {
+        "kind": "grams",
+        "value": 1935.3
+      },
+      "how": "farSide",
+      "kept": "beijing",
+      "proofs": [
+        {
+          "source": "change6",
+          "quote": "the Chang'e-6 mission collected 1,935.3 grams of lunar samples"
+        },
+        {
+          "source": "change6",
+          "quote": "Inner Mongolia Autonomous Region on June 25"
+        },
+        {
+          "source": "change6",
+          "quote": "collected from the far side of the moon for the first time in human history"
+        },
+        {
+          "source": "chineseLab",
+          "quote": "an innermost room reserved for samples collected by the Chang'e-6 probe"
+        }
+      ]
+    }
+  ]
+}

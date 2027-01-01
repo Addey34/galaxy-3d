@@ -3138,6 +3138,15 @@ dessiné aux vraies altitudes, s'il dépasse 24 px. Chaque ligne de la liste du 
 bouton (`ui/earthEventVisit`) : date de l'événement, lecture figée, plongée. L'étape de visite `showFireballs` monte le module sans ouvrir le
 panneau ; avec `dive`, elle plonge sur l'événement le plus proche de la date de la scène, par la boucle de `diveTo`.
 
+**Les morceaux rapportés sur Terre (lot 49, 2027-01-01).** `scripts/returned-sample-targets.json` déclare, mission par mission, la quantité
+et le jour du retour AVEC la phrase qui les donne ; `pnpm samples:generate` refuse une phrase absente de la page lue, un nombre ou un jour
+qu'aucune phrase ne porte, et un lieu absent de `landingSites.json`. Quatre sortes de quantité : pesée, moins de, plus de tant de grains, plus
+de tant de morceaux de plaque (le vent solaire de Genesis n'a pas de poids publié qu'on ait pu lire). `core/returnedSamples` (pur) écrit les
+phrases : la fiche (`ui/samplesBlock`) et la page publiée disent la même chose. Les barres de la Lune sont à l'échelle, sans largeur minimale.
+Deux désaccords tranchés : Luna 24 revient le 22 août 1976, pas le 23 (le livre de la NASA écrit le 23 mais compte 84 heures depuis le 19 à
+05:25) ; Luna 20 pèse 55 g (le livre et le musée de Washington), alors que 30 g circule aussi. Où sont les échantillons soviétiques
+aujourd'hui : aucune page ouverte trouvée, et la fiche le dit. Dans une activité pour la classe, la valeur `sample` lit le même relevé.
+
 **L'intérieur des mondes, en coupe (lot 35, 2026-12-31).** `scripts/interior-targets.json` déclare, de la surface au centre, chaque couche
 avec sa mesure telle qu'elle est publiée (épaisseur, rayon, ou part du rayon) et la phrase qui la donne ; `pnpm interiors:generate` refuse une
 phrase absente de la page lue, un nombre absent de la phrase, une frontière que rien ne fixe et deux mesures qui se contredisent. Une couche

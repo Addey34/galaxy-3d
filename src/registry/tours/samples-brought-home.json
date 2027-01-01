@@ -1,0 +1,249 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "samples-brought-home",
+  "title": {
+    "en": "Pieces of other worlds brought back to Earth",
+    "fr": "Les morceaux d’autres mondes rapportés sur Terre",
+    "es": "Trozos de otros mundos traídos a la Tierra",
+    "pt-BR": "Pedaços de outros mundos trazidos à Terra"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1969-07-21T05:12:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Apollo 11",
+      "frameKm": 0.1
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "We hold pieces of six other worlds. Almost all of them come from here. July 1969: on this spot the Apollo 11 crew filled two boxes with stones and dust, 21.55 kg, the first ever brought back from another world.",
+        "fr": "Nous possédons des morceaux de six autres mondes. Presque tout vient d’ici. Juillet 1969 : à cet endroit, l’équipage d’Apollo 11 remplit deux boîtes de cailloux et de poussière, 21,55 kg, les premiers jamais rapportés d’un autre monde.",
+        "es": "Tenemos trozos de otros seis mundos. Casi todos vienen de aquí. Julio de 1969: en este lugar la tripulación del Apollo 11 llenó dos cajas de piedras y polvo, 21,55 kg, los primeros traídos jamás de otro mundo.",
+        "pt-BR": "Temos pedaços de outros seis mundos. Quase tudo vem daqui. Julho de 1969: neste lugar a tripulação da Apollo 11 encheu duas caixas de pedras e poeira, 21,55 kg, os primeiros já trazidos de outro mundo."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1972-12-14T05:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Apollo 17",
+      "frameKm": 0.1
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "December 1972. With a car and three long outings, Apollo 17 brings back the heaviest load: 110.52 kg. The six crews brought back 382 kg between them. In Houston, they have been split into more than 110,000 samples, kept under nitrogen so that our air does not spoil them.",
+        "fr": "Décembre 1972. Avec une voiture et trois longues sorties, Apollo 17 rapporte le plus gros chargement : 110,52 kg. À eux six, les équipages en ont rapporté 382. À Houston, on les a partagés en plus de 110 000 échantillons, gardés sous azote pour que notre air ne les abîme pas.",
+        "es": "Diciembre de 1972. Con un coche y tres largas salidas, el Apollo 17 trae la carga más pesada: 110,52 kg. Entre las seis tripulaciones trajeron 382. En Houston se han repartido en más de 110 000 muestras, guardadas en nitrógeno para que nuestro aire no las estropee.",
+        "pt-BR": "Dezembro de 1972. Com um carro e três longas saídas, a Apollo 17 traz a carga mais pesada: 110,52 kg. As seis tripulações trouxeram 382 no total. Em Houston, foram divididos em mais de 110 mil amostras, guardadas em nitrogênio para que o nosso ar não as estrague."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-01-03T12:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Luna 16",
+      "frameKm": 0.06
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "A robot can do it alone, but it carries little. In September 1970, Luna 16 drilled here and sent 101 g back to the Soviet Union, a thousand times less than Apollo 17. What you see is the lower half, left behind as a launch pad.",
+        "fr": "Un robot peut le faire tout seul, mais il porte peu. En septembre 1970, Luna 16 a percé le sol ici et renvoyé 101 g vers l’Union soviétique, mille fois moins qu’Apollo 17. Ce que vous voyez est sa moitié basse, restée sur place après avoir servi de rampe de lancement.",
+        "es": "Un robot puede hacerlo solo, pero lleva poco. En septiembre de 1970, la Luna 16 perforó aquí y envió 101 g a la Unión Soviética, mil veces menos que el Apollo 17. Lo que se ve es su mitad inferior, que quedó aquí tras servir de plataforma de lanzamiento.",
+        "pt-BR": "Um robô consegue fazer isso sozinho, mas leva pouco. Em setembro de 1970, a Luna 16 perfurou aqui e enviou 101 g para a União Soviética, mil vezes menos que a Apollo 17. O que se vê é a metade de baixo, que ficou aqui depois de servir de base de lançamento."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-01-16T12:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Chang'e 6",
+      "frameKm": 0.07
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "June 2024, on the side of the Moon that never faces us. The Chinese robot Chang’e 6 brings back 1,935.3 g, the first pieces ever taken from the far side.",
+        "fr": "Juin 2024, sur la face de la Lune qui ne nous regarde jamais. Le robot chinois Chang’e 6 en rapporte 1 935,3 g : les premiers morceaux jamais pris sur la face cachée.",
+        "es": "Junio de 2024, en la cara de la Luna que nunca nos mira. El robot chino Chang’e 6 trae 1935,3 g: los primeros trozos tomados jamás en la cara oculta.",
+        "pt-BR": "Junho de 2024, no lado da Lua que nunca nos olha. O robô chinês Chang’e 6 traz 1.935,3 g: os primeiros pedaços já tirados do lado oculto."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2003-06-01T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun",
+      "from": "genesis"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "You can even bring back some Sun. We are looking at it from the direction of Genesis, between the Earth and the Sun. For 28 months, its very pure plates catch the atoms the Sun blows at us. The capsule crashed on its return in September 2004, but the plates were saved in pieces: more than 1,850 have been sorted.",
+        "fr": "On peut même rapporter du Soleil. Nous le regardons depuis la direction de Genesis, entre la Terre et lui. Pendant 28 mois, ses plaques très pures attrapent les atomes que le Soleil nous souffle. La capsule s’est écrasée au retour, en septembre 2004, mais les plaques ont été sauvées en morceaux : plus de 1 850 ont été triés.",
+        "es": "Hasta se puede traer un poco de Sol. Lo miramos desde la dirección de la Genesis, entre la Tierra y él. Durante 28 meses, sus placas muy puras atrapan los átomos que el Sol nos sopla. La cápsula se estrelló al volver, en septiembre de 2004, pero las placas se salvaron en trozos: se han clasificado más de 1850.",
+        "pt-BR": "Dá até para trazer um pouco de Sol. Nós o olhamos da direção da Genesis, entre a Terra e ele. Durante 28 meses, suas placas muito puras apanham os átomos que o Sol sopra para nós. A cápsula caiu com força na volta, em setembro de 2004, mas as placas foram salvas em pedaços: mais de 1.850 já foram classificados."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "stardust",
+      "event": "flyby",
+      "body": "wild-2"
+    },
+    {
+      "kind": "flyTo",
+      "body": "wild-2",
+      "distanceRadii": 6,
+      "from": "stardust"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "2 January 2004, comet Wild 2. Stardust does not stop: it races through the dust with a tray held out. It brought home more than 10,000 grains, each larger than a thousandth of a millimetre.",
+        "fr": "2 janvier 2004, comète Wild 2. Stardust ne s’arrête pas : elle fonce à travers la poussière en tendant un plateau. Elle en a rapporté plus de 10 000 grains, chacun plus gros qu’un millième de millimètre.",
+        "es": "2 de enero de 2004, cometa Wild 2. La Stardust no se detiene: cruza a toda velocidad el polvo con una bandeja extendida. Trajo más de 10 000 granos, cada uno mayor que una milésima de milímetro.",
+        "pt-BR": "2 de janeiro de 2004, cometa Wild 2. A Stardust não para: atravessa a poeira a toda velocidade com uma bandeja estendida. Trouxe mais de 10 mil grãos, cada um maior que um milésimo de milímetro."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2005-11-25T22:07:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "itokawa"
+    },
+    {
+      "kind": "diveTo",
+      "place": "MUSES C Regio",
+      "frameKm": 0.3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "November 2005, asteroid Itokawa. In this smooth area, the Japanese probe Hayabusa touches down twice. Its collecting device fails, yet a few thousand grains had got in: less than a milligram in all, the first pieces of an asteroid brought home.",
+        "fr": "Novembre 2005, astéroïde Itokawa. Dans cette zone lisse, la sonde japonaise Hayabusa se pose deux fois. Son appareil de prélèvement ne marche pas, et pourtant quelques milliers de grains étaient entrés : moins d’un milligramme en tout, les premiers morceaux d’astéroïde rapportés.",
+        "es": "Noviembre de 2005, asteroide Itokawa. En esta zona lisa, la sonda japonesa Hayabusa se posa dos veces. Su aparato de recogida falla y, sin embargo, habían entrado unos miles de granos: menos de un miligramo en total, los primeros trozos de asteroide traídos.",
+        "pt-BR": "Novembro de 2005, asteroide Itokawa. Nesta área lisa, a sonda japonesa Hayabusa pousa duas vezes. Seu aparelho de coleta falha e, mesmo assim, alguns milhares de grãos tinham entrado: menos de um miligrama no total, os primeiros pedaços de asteroide trazidos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2019-02-21T22:29:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "ryugu"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Hayabusa2 TD1",
+      "frameKm": 0.3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "February 2019, asteroid Ryugu. Hayabusa2 does better: it touches the ground here, comes back elsewhere in July, and brings home 5.4 g of black gravel. At least 0.1 g was needed.",
+        "fr": "Février 2019, astéroïde Ryugu. Hayabusa2 fait mieux : elle touche le sol ici, revient ailleurs en juillet, et rapporte 5,4 g de gravier noir. Il en fallait au moins 0,1 g.",
+        "es": "Febrero de 2019, asteroide Ryugu. La Hayabusa2 lo hace mejor: toca el suelo aquí, vuelve en otro punto en julio y trae 5,4 g de grava negra. Hacían falta al menos 0,1 g.",
+        "pt-BR": "Fevereiro de 2019, asteroide Ryugu. A Hayabusa2 faz melhor: toca o solo aqui, volta em outro ponto em julho e traz 5,4 g de cascalho preto. Era preciso pelo menos 0,1 g."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2020-10-20T21:50:11Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "bennu"
+    },
+    {
+      "kind": "diveTo",
+      "place": "OSIRIS-REx",
+      "frameKm": 0.15
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "October 2020, asteroid Bennu. OSIRIS-REx touches the ground with the tip of its arm and leaves with 121.6 g, the largest load taken from an asteroid. NASA is setting aside at least 70% of it, for scientists who are not born yet.",
+        "fr": "Octobre 2020, astéroïde Bennu. OSIRIS-REx touche le sol du bout de son bras et repart avec 121,6 g, la plus grosse récolte faite sur un astéroïde. La NASA en met de côté au moins 70 %, pour des scientifiques qui ne sont pas encore nés.",
+        "es": "Octubre de 2020, asteroide Bennu. La OSIRIS-REx toca el suelo con la punta de su brazo y se va con 121,6 g, la mayor cosecha de un asteroide. La NASA reserva al menos el 70 %, para científicos que aún no han nacido.",
+        "pt-BR": "Outubro de 2020, asteroide Bennu. A OSIRIS-REx toca o solo com a ponta do braço e vai embora com 121,6 g, a maior coleta de um asteroide. A NASA reserva pelo menos 70%, para cientistas que ainda não nasceram."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-01T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "kamooalewa"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What comes next? Kamoʻoalewa, a rock about 18 metres wide. The Chinese probe Tianwen-2 collected its first samples here in December 2026 and is to bring them back to Earth. Galaxy does not have its shape: it draws a plain ball.",
+        "fr": "Et ensuite ? Kamoʻoalewa, un rocher d’environ 18 mètres. La sonde chinoise Tianwen-2 y a pris ses premiers échantillons en décembre 2026 et doit les rapporter sur Terre. Galaxy n’a pas sa forme : il dessine une simple boule.",
+        "es": "¿Y después? Kamoʻoalewa, una roca de unos 18 metros. La sonda china Tianwen-2 recogió aquí sus primeras muestras en diciembre de 2026 y debe traerlas a la Tierra. Galaxy no tiene su forma: dibuja una simple bola.",
+        "pt-BR": "E depois? Kamoʻoalewa, uma rocha de cerca de 18 metros. A sonda chinesa Tianwen-2 recolheu aqui suas primeiras amostras em dezembro de 2026 e deve trazê-las à Terra. A Galaxy não tem a sua forma: desenha uma simples bola."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "phobos"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Then Phobos, a moon of Mars: the Japanese probe MMX, launched in October 2026, should bring back a piece in 2031. Every load, with its weight and where it is kept, is on the card of its world, under “Pieces brought back to Earth”.",
+        "fr": "Puis Phobos, une lune de Mars : la sonde japonaise MMX, partie en octobre 2026, doit en rapporter un morceau en 2031. Chaque récolte, avec son poids et l’endroit où on la garde, est dans la fiche de son monde, à « Morceaux rapportés sur Terre ».",
+        "es": "Luego Fobos, una luna de Marte: la sonda japonesa MMX, lanzada en octubre de 2026, debe traer un trozo en 2031. Cada cosecha, con su peso y el lugar donde se guarda, está en la ficha de su mundo, en «Trozos traídos a la Tierra».",
+        "pt-BR": "Depois Fobos, uma lua de Marte: a sonda japonesa MMX, lançada em outubro de 2026, deve trazer um pedaço em 2031. Cada coleta, com o peso e o lugar onde é guardada, está na ficha do seu mundo, em “Pedaços trazidos à Terra”."
+      }
+    }
+  ]
+}

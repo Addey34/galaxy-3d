@@ -58,6 +58,39 @@ export const cardEn = {
     'Only one spacecraft has been there: Voyager 2, in January 1986, found the edge at 460,000 km. The magnetic axis is tilted by 59° from the rotation axis and does not even pass through the centre: the shield twists with every turn. In 2025, by following its auroras, Hubble measured the length of its day a thousand times better than before: the drawing therefore shows which side the axis leans to on the date of the scene.',
   'frontiers.about.neptuneShield':
     'Only one spacecraft here too: Voyager 2, on 25 August 1989, spotted the edge near 660,000 km. The magnetic axis is tilted by 47° from the rotation axis, and passes far from the centre. The drawing keeps this angle, not the side it leans to on a given date. Triton orbits well inside.',
+  'samples.label': 'Pieces brought back to Earth',
+  'samples.totals':
+    '{crews} missions with astronauts brought back {crewKg} kg in all, {robots} robots {robotKg} kg.',
+  'samples.scale':
+    'The bars are to scale. The smallest loads are too thin to see.',
+  'samples.back': 'Back on Earth on {day}.',
+  'samples.place': 'See the place',
+  'samples.under': 'less than a milligram',
+  'samples.grains': 'more than {count} grains',
+  'samples.pieces': 'more than {count} pieces of its plates',
+  'samples.how.astronauts': 'Gathered on the ground by two astronauts.',
+  'samples.how.drill': 'A robot drilled into the ground.',
+  'samples.how.deepDrill': 'A robot drilled about 2 metres down.',
+  'samples.how.armAndDrill': 'A robot gathered rock and soil.',
+  'samples.how.farSide':
+    'The first pieces ever taken from the far side, by a robot.',
+  'samples.how.wafers':
+    'For 28 months, very pure plates caught atoms blown out by the Sun. The capsule crashed on its return, but the plates could be recovered, in pieces.',
+  'samples.how.aerogel':
+    'The probe flew through the dust around the comet and caught it in aerogel, a solid full of tiny holes.',
+  'samples.how.bump':
+    'The collecting device did not work. These grains seem to have got in when the probe hit the ground.',
+  'samples.how.twoTouches':
+    'The probe touched the ground twice, in February and July 2019.',
+  'samples.how.touch':
+    'The probe touched the ground at the end of its arm, without landing.',
+  'samples.kept.houston': 'Kept in Houston, at NASA’s Johnson Space Center.',
+  'samples.kept.sagamihara':
+    'Kept in Sagamihara, Japan, by the space agency JAXA. NASA received a part.',
+  'samples.kept.beijing':
+    'Kept in Beijing, at the National Astronomical Observatories.',
+  'samples.kept.unfound':
+    'The Soviet Union exchanged a small part with NASA. We found no open page that says where the rest is today.',
   'interior.label': 'Inside, in cross-section',
   'interior.read': 'read on {day}',
   'interior.scale':

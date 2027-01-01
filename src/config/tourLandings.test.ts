@@ -4,6 +4,7 @@ import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import { AU_KM } from '@/core/satellites';
 import { EphemerisService } from '@/core/EphemerisService';
 import surfaceContacts from '@/seo/surfaceContacts.json';
+import returnedSamples from './returnedSampleIndex.json';
 import { PUBLISHED_ROTATIONS } from './datedRotation';
 import { impactPointsOf, landingSitesOf } from './landingSites';
 import { TOUR_SCRIPTS } from './tourScripts';
@@ -152,5 +153,46 @@ describe('les visites des atterrissages lointains', () => {
       .addScaledVector(north, Math.sin(la));
     const degrees = (up.angleTo(towardsDart) * 180) / Math.PI;
     expect(Math.abs(degrees - 17)).toBeLessThan(7);
+  });
+});
+
+describe('« Les morceaux d’autres mondes rapportés sur Terre » (lot 49)', () => {
+  const all = (locale: (typeof LOCALES)[number]) =>
+    steps('samples-brought-home').flatMap((step) =>
+      step.kind === 'caption' ? [step.text[locale]!] : []
+    );
+  const digits = (text: string) => text.replace(/[\s\u00a0\u202f.,]/g, '');
+
+  it('chaque poids dit est celui du relevé', () => {
+    const grams = new Map(
+      returnedSamples.samples.map((s) => [s.id, s.amount.value])
+    );
+    const said: [string, number, number][] = [
+      ['apollo-11', 1000, 2],
+      ['apollo-17', 1000, 2],
+      ['luna-16', 1, 0],
+      ['change-6', 1, 1],
+      ['genesis', 1, 0],
+      ['stardust', 1, 0],
+      ['hayabusa2', 1, 1],
+      ['osiris-rex', 1, 1],
+    ];
+    for (const locale of LOCALES) {
+      // « 110 mil » en portugais.
+      const text = digits(
+        all(locale)
+          .join(' ')
+          .replace(/ mil\b/g, '000')
+      );
+      for (const [id, unit, places] of said)
+        expect(text, `${locale} ${id}`).toContain(
+          digits((grams.get(id)! / unit).toFixed(places))
+        );
+    }
+  });
+
+  it('dit six mondes, comme le relevé', () => {
+    expect(new Set(returnedSamples.samples.map((s) => s.world)).size).toBe(6);
+    expect(all('en')[0]).toContain('six other worlds');
   });
 });

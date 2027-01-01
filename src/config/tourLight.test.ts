@@ -124,6 +124,7 @@ describe('la lumière des visites qui fixent leur date', () => {
       'ganymede',
       'iapetus',
       'io',
+      'itokawa',
       'mars',
       'mercury',
       'mimas',

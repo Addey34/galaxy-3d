@@ -60,6 +60,14 @@ import {
 import { KM_PER_AU } from '@/core/ScaleService';
 import interiors from '@/config/interiorIndex.json';
 import { layerMeasure, type Interior } from '@/core/interior';
+import returnedSamples from '@/config/returnedSampleIndex.json';
+import {
+  sampleAmount,
+  sampleHomes,
+  samplesOf,
+  sampleTotals,
+  type ReturnedSample,
+} from '@/core/returnedSamples';
 import { distanceDecimals, radiusQuantity } from '@/core/units';
 import { CARD_HEIGHT, CARD_WIDTH } from './socialCard';
 import { messages } from '@/i18n/allDictionaries';
@@ -951,6 +959,51 @@ function interiorSection(body: string, locale: Locale): string {
   );
 }
 
+/** Les morceaux rapportés sur Terre, comme dans la fiche (lot 49) : mêmes quantités, mêmes phrases, mêmes sources. */
+function samplesSection(body: string, locale: Locale): string {
+  const samples = samplesOf(
+    returnedSamples.samples as readonly ReturnedSample[],
+    body
+  );
+  if (samples.length === 0) return '';
+  const dictionary = messages[locale] as Record<string, string>;
+  const text = (key: string, vars: Record<string, string> = {}): string =>
+    dictionary[key]!.replace(/\{(\w+)\}/g, (_, name: string) => vars[name]!);
+  // Sans zéro ajouté : « 21,550 kg » annoncerait une pesée au gramme.
+  const format = (n: number, digits: number): string =>
+    formatNumber(
+      n,
+      [0, 1, 2].find((d) => d < digits && Number(n.toFixed(d)) === n) ?? digits,
+      locale
+    );
+  const rows = samples.map(
+    (sample) =>
+      `<li><strong>${escapeHtml(sample.mission)}</strong>, ${escapeHtml(
+        `${sampleAmount(sample, text, format)}. ${text('samples.back', {
+          day: formatIsoDay(sample.returned, locale, locale),
+        })} ${text(`samples.how.${sample.how}`)}`
+      )}</li>`
+  );
+  const sources = returnedSamples.sources as Record<
+    string,
+    { publisher: string; title: string; url: string }
+  >;
+  const links = [...new Set(samples.flatMap((s) => s.sources))].map((key) => {
+    const { publisher, title, url } = sources[key]!;
+    return `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(`${publisher}, ${title}`)}</a>`;
+  });
+  const totals = sampleTotals(samples, text, format);
+  return (
+    `<h2>${escapeHtml(text('samples.label'))}</h2>` +
+    (totals ? `<p>${escapeHtml(totals)}</p>` : '') +
+    `<ul>${rows.join('')}</ul>` +
+    sampleHomes(samples, text)
+      .map((home) => `<p>${escapeHtml(home)}</p>`)
+      .join('') +
+    `<p>${links.join(' ; ')}</p>`
+  );
+}
+
 /** Une phrase de page, dans une langue, avec son `{name}` rempli. */
 function pageText(
   key: keyof typeof PAGE_TEXT,
@@ -1178,6 +1231,7 @@ function contentBlock(page: BodyPage): string {
     : '';
   const spoken = nameInSentence(page.body, page.locale, page.displayName);
   const interior = interiorSection(page.body, page.locale);
+  const samples = samplesSection(page.body, page.locale);
   const placed = page.article
     ? pageText(
         page.photos ? 'placedByPhotos' : 'placedByArticle',
@@ -1193,6 +1247,7 @@ function contentBlock(page: BodyPage): string {
     `<p>${escapeHtml(placed)} ${escapeHtml(pageText('intro', page.locale, spoken))}</p>` +
     (facts ? `<dl>${facts}</dl>` : '') +
     interior +
+    samples +
     missions +
     page.events +
     sources

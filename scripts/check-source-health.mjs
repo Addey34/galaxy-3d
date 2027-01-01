@@ -137,6 +137,20 @@ export function interiorPages() {
   return [...pages].map(([url, word]) => ({ url, word }));
 }
 
+/** Les pages des échantillons rapportés (lot 49), hors PDF, et le début de la première phrase que `samples:generate` y cherche. */
+export function samplePages() {
+  const { sources, samples } = JSON.parse(
+    readFileSync(join(ROOT, 'scripts/returned-sample-targets.json'), 'utf8')
+  );
+  const pages = new Map();
+  for (const { source, quote } of samples.flatMap(({ proofs }) => proofs)) {
+    const { url } = sources[source];
+    if (!pages.has(url) && !url.endsWith('.pdf'))
+      pages.set(url, quote.match(/[\d.,]{4,}|[A-Za-z]{5,}/)[0]);
+  }
+  return [...pages].map(([url, word]) => ({ url, word }));
+}
+
 /**
  * Ce qu'une réponse doit contenir pour que la source soit dite vivante.
  *
@@ -159,6 +173,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: "page d'intérieur",
+  })),
+  ...samplePages().map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: "page d'échantillons",
   })),
   {
     prefix: 'https://cneos.jpl.nasa.gov/fireballs/',
@@ -666,7 +685,12 @@ export function derivedSources() {
     urls.add(instruments.provider.api);
 
   for (const { url } of payloadPages()) urls.add(url);
-  for (const { url } of [...interiorPages(), ...FRONTIER_PAGES]) urls.add(url);
+  for (const { url } of [
+    ...interiorPages(),
+    ...samplePages(),
+    ...FRONTIER_PAGES,
+  ])
+    urls.add(url);
   for (const url of routePages()) urls.add(url);
   urls.add('https://cneos.jpl.nasa.gov/fireballs/');
 

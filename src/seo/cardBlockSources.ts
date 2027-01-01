@@ -21,6 +21,7 @@ import earthNamesIndex from '@/config/earthNamesIndex.json';
 import gazetteerAdoptionIndex from '@/config/gazetteerAdoptionIndex.json';
 import missionIndex from '@/config/missionIndex.json';
 import interiors from '@/config/interiorIndex.json';
+import returnedSamples from '@/config/returnedSampleIndex.json';
 import craftPayloads from '@/config/craftPayloadIndex.json';
 import instrumentIndex from '@/config/instrumentIndex.json';
 import placeObservationIndex from '@/config/placeObservationIndex.json';
@@ -248,6 +249,33 @@ function interiorRows(): CardBlockSourceRow[] {
   });
 }
 
+/** Une ligne par page lue : combien de missions elle documente. */
+function returnedSampleRows(): CardBlockSourceRow[] {
+  return Object.entries(returnedSamples.sources).map(
+    ([key, { publisher, title, url, retrieved }]) => {
+      const n = returnedSamples.samples.filter((sample) =>
+        sample.sources.includes(key)
+      ).length;
+      const s = n > 1 ? 's' : '';
+      return {
+        index: 'returnedSampleIndex.json',
+        publisher,
+        title,
+        url,
+        usedBy: ['samples.label'],
+        coverage: (locale) =>
+          ({
+            en: `samples of ${count(n, locale)} mission${s}`,
+            fr: `échantillons de ${count(n, locale)} mission${s}`,
+            es: `muestras de ${count(n, locale)} ${n > 1 ? 'misiones' : 'misión'}`,
+            'pt-BR': `amostras de ${count(n, locale)} ${n > 1 ? 'missões' : 'missão'}`,
+          })[locale],
+        asOf: retrieved,
+      };
+    }
+  );
+}
+
 function atmosphereProfileRows(): CardBlockSourceRow[] {
   const { providers, profiles, absent } = atmosphereProfileIndex;
   const none = Object.keys(absent).length;
@@ -403,6 +431,7 @@ export const CARD_BLOCK_INDEXES: Record<string, () => CardBlockSourceRow[]> = {
   'instrumentIndex.json': instrumentRows,
   'craftPayloadIndex.json': craftPayloadRows,
   'interiorIndex.json': interiorRows,
+  'returnedSampleIndex.json': returnedSampleRows,
   'placeObservationIndex.json': placeObservationRows,
   'discoveryIndex.json': discoveryRows,
   'atmosphereProfileIndex.json': atmosphereProfileRows,
