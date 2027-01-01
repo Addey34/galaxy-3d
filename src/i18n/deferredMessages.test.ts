@@ -70,6 +70,8 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/labAnalemma.ts': 'labSkyView',
   'ui/morningLine.ts': 'cardBlocks',
   'ui/labTripView.ts': 'labTripView',
+  'ui/labTransitView.ts': 'labTransitView',
+  'ui/sunTransitView.ts': 'sunTransitView',
   'ui/surfaceEditionsBlock.ts': 'cardBlocks',
   'ui/tumbleBlock.ts': 'cardBlocks',
   'ui/lifespanBlock.ts': 'cardBlocks',

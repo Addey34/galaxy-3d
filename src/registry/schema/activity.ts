@@ -109,6 +109,9 @@ const ROUTE_QUANTITIES = [
   'solsPerKm',
 ] as const;
 
+/** Ce qu'une activité sait tirer du passage de Vénus de 1769 : l'écart des durées, et la distance du Soleil qu'il donne. */
+const TRANSIT_QUANTITIES = ['gap', 'millionKm', 'trueMillionKm'] as const;
+
 const FIREBALL_QUANTITIES = [
   'energyKt',
   'speedKmS',
@@ -310,6 +313,18 @@ const value = z.discriminatedUnion('kind', [
       densityKgM3: z.number().positive().optional(),
       roundTo: z.number().positive().optional(),
       decimals,
+    })
+    .strict(),
+  /**
+   * Le passage de Vénus de 1769 (lot 65), vu de Vardø et de Tahiti. `gap` : ce que la Norvège a compté de plus, `atMillionKm` : ce que le
+   * calcul donne si le Soleil est à cette distance ; `millionKm` : la distance qui redonne l'écart mesuré ; `trueMillionKm` : la vraie.
+   */
+  z
+    .object({
+      kind: z.literal('transit1769'),
+      quantity: z.enum(TRANSIT_QUANTITIES),
+      which: z.enum(['whole', 'inside']),
+      atMillionKm: z.number().min(100).max(200).optional(),
     })
     .strict(),
   /**

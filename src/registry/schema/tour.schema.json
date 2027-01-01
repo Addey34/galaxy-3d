@@ -533,6 +533,42 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showTransit"
+              },
+              "transit": {
+                "type": "string",
+                "pattern": "^(mercury|venus|earth)-\\d{4}-\\d\\d-\\d\\d$"
+              },
+              "place": {
+                "type": "string",
+                "enum": [
+                  "tahiti",
+                  "vardo",
+                  "hoole",
+                  "paris"
+                ]
+              },
+              "compare": {
+                "type": "string",
+                "enum": [
+                  "tahiti",
+                  "vardo",
+                  "hoole",
+                  "paris"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "transit"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showAncientEarth"
               },
               "age": {

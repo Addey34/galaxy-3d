@@ -110,6 +110,13 @@ function toStep(step: TourStepRecord, where: string): TourStep {
       return { kind: 'showPlates', place: step.place };
     case 'showMoonFlashes':
       return { kind: 'showMoonFlashes', place: step.place };
+    case 'showTransit':
+      return {
+        kind: 'showTransit',
+        transit: step.transit,
+        place: step.place,
+        compare: step.compare,
+      };
     case 'showNewCraters':
       return { kind: 'showNewCraters', crater: step.crater };
     case 'showVolcanoes':

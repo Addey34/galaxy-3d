@@ -81,6 +81,13 @@ import { IO_VOLCANO_FILE } from './ioVolcanoFile';
 import { ANCIENT_EARTH } from './ancientEarthFile';
 import { MOON_FLASH_FILE } from './moonFlashFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
+import {
+  NASA_TRANSITS,
+  SOURCES_1769,
+  SUN_TRANSITS,
+  TRANSITS_READ,
+  type TransitPlanet,
+} from '@/config/sunTransits';
 import { MARS_SKY_DAYS, MARS_SKY_FILE } from './marsSkyFile';
 import { STONE_FILE, STONES_TO_BELT } from './stoneOrbitFile';
 import ROUTES from '../../public/assets/routes/mars.json';
@@ -2447,6 +2454,42 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Les bords des plaques d’aujourd’hui et leurs vitesses : ${plateModel}, dans la version de ${plateFile}, ${odcBy}.`,
         es: `Los bordes de las placas de hoy y sus velocidades: ${plateModel}, en la versión de ${plateFile}, ${odcBy}.`,
         'pt-BR': `As bordas das placas de hoje e suas velocidades: ${plateModel}, na versão de ${plateFile}, ${odcBy}.`,
+      })}</p>`
+    )
+  );
+  const transitRead = formatIsoDay(TRANSITS_READ, locale, INTL_LOCALE[locale]);
+  const transitJpl = link(
+    'https://ssd.jpl.nasa.gov/horizons/',
+    'JPL Horizons (NASA)'
+  );
+  const transitNasa = `${link(NASA_TRANSITS.venus, 'NASA 1')}, ${link(NASA_TRANSITS.mercury, 'NASA 2')}`;
+  const transitOld = Object.values(SOURCES_1769)
+    .map(({ url, by }) => link(url, by))
+    .join(', ');
+  const transitCount = (planet: TransitPlanet): number =>
+    SUN_TRANSITS.filter((item) => item.planet === planet).length;
+  const [transitVenus, transitMercury, transitEarth] = (
+    ['venus', 'mercury', 'earth'] as const
+  ).map(transitCount);
+  sections.push(
+    docSection(
+      'sun-transits',
+      L({
+        en: 'In front of the Sun',
+        fr: 'Devant le Soleil',
+        es: 'Delante del Sol',
+        'pt-BR': 'Na frente do Sol',
+      }),
+      `<p>${L({
+        en: `Galaxy calculates ${transitVenus} crossings of Venus, ${transitMercury} of Mercury and ${transitEarth} of the Earth seen from Mars, from 1600 to 2200. The positions of the planets are those of ${transitJpl}, asked on ${transitRead}. The times match the lists of Fred Espenak (${transitNasa}) to within two minutes up to 2060; after that, the future rotation of the Earth is uncertain by several minutes.`,
+        fr: `Galaxy calcule ${transitVenus} passages de Vénus, ${transitMercury} de Mercure et ${transitEarth} de la Terre vue de Mars, de 1600 à 2200. La place des planètes est celle de ${transitJpl}, demandée le ${transitRead}. Les heures retrouvent les listes de Fred Espenak (${transitNasa}) à moins de deux minutes près jusqu’en 2060 ; après, la rotation future de la Terre est incertaine de plusieurs minutes.`,
+        es: `Galaxy calcula ${transitVenus} pasos de Venus, ${transitMercury} de Mercurio y ${transitEarth} de la Tierra vista desde Marte, de 1600 a 2200. La posición de los planetas es la de ${transitJpl}, pedida el ${transitRead}. Las horas coinciden con las listas de Fred Espenak (${transitNasa}) con menos de dos minutos de diferencia hasta 2060; después, la rotación futura de la Tierra es incierta en varios minutos.`,
+        'pt-BR': `O Galaxy calcula ${transitVenus} passagens de Vênus, ${transitMercury} de Mercúrio e ${transitEarth} da Terra vista de Marte, de 1600 a 2200. A posição dos planetas é a do ${transitJpl}, pedida em ${transitRead}. As horas coincidem com as listas de Fred Espenak (${transitNasa}) com menos de dois minutos de diferença até 2060; depois, a rotação futura da Terra é incerta em vários minutos.`,
+      })}</p><p>${L({
+        en: `The durations measured in 1769 in Tahiti and in Norway are those published by the observers, quoted from ${transitOld}.`,
+        fr: `Les durées mesurées en 1769 à Tahiti et en Norvège sont celles que les observateurs ont publiées, citées d’après ${transitOld}.`,
+        es: `Las duraciones medidas en 1769 en Tahití y en Noruega son las que publicaron los observadores, citadas según ${transitOld}.`,
+        'pt-BR': `As durações medidas em 1769 no Taiti e na Noruega são as que os observadores publicaram, citadas de ${transitOld}.`,
       })}</p>`
     )
   );

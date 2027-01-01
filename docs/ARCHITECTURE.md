@@ -3044,6 +3044,21 @@ répertoire haché et la grille des tuiles DEMANDÉES.
 en direct, les villes en 3D et les sondes de mise au point : le garde de `built-pwaServiceWorker` avait atteint son plafond d'entrées, et
 ces morceaux ne montrent rien hors ligne. Les visites y restent toutes.
 
+**Devant le Soleil (lot 65, 2027-01-01).** Neuvième expérience (`ui/labTransitView`) : chaque passage de Mercure et de Vénus de 1600 à 2200,
+celui de la Terre vue de Mars, depuis un lieu choisi. `core/sunTransits` est pur (disque vu d'un point du sol, cinq contacts, écart des durées
+entre deux lieux selon la distance du Soleil) ; `config/sunTransits` porte la liste ; `ui/sunTransitView` dessine, pour le laboratoire et pour
+l'étape de visite `showTransit` (`ui/transitStage`, un cadre au-dessus de la scène, refusé en VR). La scène en 3D ne peut pas le montrer : son
+zoom s'arrête à 8° et le Soleil en fait un demi.
+
+La théorie abrégée d'astronomy-engine se trompe de 12″ au pire : assez pour perdre le passage de Vénus de 1631, qui rase le bord.
+`pnpm transits:generate` demande donc à JPL Horizons la vraie position à chaque passage (30 dates par requête au plus) et n'en garde que
+l'écart. Le calcul retrouve alors les deux catalogues de la NASA à moins de deux minutes jusqu'en 2060 ; après, l'écart grandit avec la rotation
+future de la Terre, que personne ne sait prévoir. Témoins dans `config/sunTransits.test.ts` : sept passages contact par contact, et 1769.
+
+La mesure de 1769 part des durées PUBLIÉES par les observateurs (Hell à Vardø, Cook et Green à Tahiti). D'un bord à l'autre elles donnent
+140 millions de km, Vénus tout entière sur le Soleil 156 : la vraie valeur est entre les deux, et l'écran le dit au lieu de choisir la bonne.
+Les taches dessinées sont celles du jour (`ui/sunSpotRecord`, depuis 1874), jamais inventées.
+
 **Partir vers une autre planète (lot 39, 2026-12-31).** Huitième expérience du laboratoire (`ui/labTripView`). `core/launchWindow` résout le
 problème de Lambert (un élan, puis le Soleil seul) entre les positions réelles des deux planètes, et cherche pour chaque jour de départ la
 durée qui rend la plus petite la somme des deux écarts de vitesse, au départ et à l'arrivée ; les creux de cette courbe sont les fenêtres.

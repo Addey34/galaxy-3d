@@ -1,0 +1,69 @@
+/* « Devant le Soleil » (lot 65) : le disque, son curseur, et la mesure de 1769. */
+.lab-transit .transit-canvas {
+  margin-top: var(--sp-3);
+  /* Sur un téléphone, un cadre plus haut que large serait à moitié vide. */
+  height: clamp(280px, min(50vh, 100vw - 50px), 480px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+.lab-transit .lab-control[hidden] {
+  display: none;
+}
+.lab-transit > .lab-controls {
+  margin: var(--sp-3) 0;
+}
+.lab-transit .lab-select {
+  width: 100%;
+}
+.lab-transit-tale,
+.lab-transit-now {
+  margin: var(--sp-2) 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.lab-transit-now {
+  font-weight: 600;
+}
+.lab-transit-steps {
+  margin: 0 0 var(--sp-2);
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+.lab-transit-steps .lab-link {
+  text-align: left;
+}
+.lab-transit-method {
+  margin: var(--sp-4) 0 var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--hairline);
+}
+.lab-transit-method > * + * {
+  margin-top: var(--sp-3);
+}
+.lab-transit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.lab-transit-table th,
+.lab-transit-table td {
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  font-weight: 400;
+  vertical-align: top;
+}
+.lab-transit-table th[scope='col'] {
+  color: var(--ink-dim);
+  font-size: 0.78rem;
+}
+.lab-transit-table .lab-transit-hit {
+  color: rgb(var(--accent));
+  font-weight: 700;
+}
+.lab-transit-verdict {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}

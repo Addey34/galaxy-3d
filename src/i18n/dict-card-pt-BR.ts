@@ -2280,6 +2280,101 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Decolar do solo e pousar não são contados: só a viagem, uma vez em órbita.',
   'lab.trip.a.sizes':
     'As posições dos planetas são as reais, dia a dia; as datas de chegada das sondas reais são as de suas fichas no Galaxy.',
+  // ── devant le Soleil (lot 65) ──
+  'lab.exp.transit': 'Na frente do Sol',
+  'lab.exp.transit.blurb':
+    'Às vezes um planeta cruza o disco do Sol. Reveja qualquer passagem de 1600 a 2200, do lugar que você escolher.',
+  'lab.card.transits': 'Na frente do Sol',
+  'transit.safety':
+    'Nunca olhe para o Sol de verdade sem um filtro próprio, nem por um segundo: ele queima o olho sem doer. Aqui não há perigo.',
+  'transit.which': 'Qual passagem',
+  'transit.group.earth': 'A Terra vista de Marte',
+  'transit.theEarth': 'A Terra',
+  'transit.from': 'Visto de',
+  'transit.centre': 'O centro da Terra',
+  'transit.compare': 'Comparar com',
+  'transit.compare.none': 'Nenhum outro lugar',
+  'transit.places.history': 'Lugares com história',
+  'transit.places.cities': 'Cidades',
+  'transit.place.tahiti': 'Taiti, ponta Vênus',
+  'transit.place.vardo': 'Vardø, norte da Noruega',
+  'transit.place.hoole': 'Much Hoole, Inglaterra',
+  'transit.place.paris': 'Paris',
+  'transit.north': 'Norte',
+  'transit.skyTop': 'alto do céu',
+  'transit.nowAt': '{place}, {day}, {time} na hora do lugar.',
+  'transit.nowCentre': '{day}, {time}, como visto do centro da Terra.',
+  'transit.nowMars': '{day}, {time}, visto de Marte.',
+  'transit.sunUp': 'O Sol está a {deg}° acima do horizonte.',
+  'transit.sunLow': 'O Sol toca o horizonte.',
+  'transit.sunDown': 'O Sol está abaixo do horizonte: não se vê nada.',
+  'transit.where.on': '{planet} está na frente do Sol.',
+  'transit.where.edge': '{planet} está cruzando a borda.',
+  'transit.where.off': '{planet} está ao lado do Sol.',
+  'transit.play': 'Ver a passagem',
+  'transit.time': 'Hora: {time}',
+  'transit.steps': 'Passo a passo',
+  'transit.step.first': 'o planeta toca a borda',
+  'transit.step.second': 'está inteiro sobre o Sol',
+  'transit.step.middle': 'o meio',
+  'transit.step.third': 'toca a outra borda',
+  'transit.step.fourth': 'deixou o Sol',
+  'transit.step.night': 'Sol abaixo do horizonte',
+  'transit.span': '{m} min {s} s',
+  'transit.spanH': '{h} h {m} min {s} s',
+  'transit.spanOne': 'De uma borda à outra: {span}.',
+  'transit.spanBoth':
+    'De uma borda à outra: {span} de {place}, {span2} de {other}. Os dois lugares não veem o planeta no mesmo ponto do Sol.',
+  'transit.missed': 'Daqui, o planeta passa bem ao lado do Sol sem tocá-lo.',
+  'transit.story.1631m':
+    'A primeira passagem que alguém viu. Kepler a tinha previsto, mas morrera no ano anterior. Em Paris, Pierre Gassendi olhava.',
+  'transit.story.1631v':
+    'Um mês depois de Mercúrio, Gassendi procurou Vênus e não viu nada: em Paris o Sol não tinha nascido. Escolha Paris para conferir.',
+  'transit.story.1639':
+    'Um jovem inglês, Jeremiah Horrocks, tinha calculado esta passagem um mês antes. Ele e seu amigo William Crabtree parecem ser as duas únicas pessoas que a viram. Veja de Much Hoole: o Sol se põe no meio da passagem.',
+  'transit.story.1761':
+    'Estudiosos cruzaram o mundo para cronometrá-la. Edmond Halley tinha explicado por quê: dois lugares distantes não veem Vênus cruzar o Sol no mesmo tempo, e a diferença dá a distância do Sol.',
+  'transit.story.1769':
+    'James Cook navegou até o Taiti para estas seis horas. “Nem uma nuvem o dia todo”, escreveu. Ao mesmo tempo, Maximilian Hell olhava do norte da Noruega, sob o Sol da meia-noite.',
+  'transit.story.2012':
+    'A última vez que Vênus cruzou o Sol. A próxima será em dezembro de 2117: quase ninguém que vivia em 2012 a verá.',
+  'transit.story.earth':
+    'De Marte, é a Terra que cruza o Sol, e às vezes a Lua ao lado dela, quatro vezes mais estreita. Ninguém viu isso ainda.',
+  'transit.story.past':
+    '{planet} cruzou o Sol: {day}. Escolha um lugar para saber se o Sol estava visível lá.',
+  'transit.story.ahead':
+    '{planet} cruzará o Sol: {day}. Escolha um lugar para saber se será vista de lá.',
+  'transit.method.title': 'Medir a distância do Sol, como em 1769',
+  'transit.method.intro':
+    'Vênus levou mais tempo para cruzar o Sol vista da Noruega do que do Taiti. Quanto mais perto o Sol, maior essa diferença. Mova o cursor até o cálculo dar o que os observadores mediram.',
+  'transit.method.slider': 'Se o Sol estivesse a {n} milhões de km',
+  'transit.method.col.what': 'Tempo a mais na Noruega',
+  'transit.method.col.measured': 'Medido em 1769',
+  'transit.method.col.computed': 'A esta distância',
+  'transit.method.whole': 'De borda a borda',
+  'transit.method.inside': 'Vênus inteira sobre o Sol',
+  'transit.method.tooNear':
+    'As diferenças calculadas são grandes demais: o Sol deve estar mais longe.',
+  'transit.method.tooFar':
+    'As diferenças calculadas são pequenas demais: o Sol deve estar mais perto.',
+  'transit.method.between':
+    'Uma diferença é grande demais, a outra pequena demais: a resposta está por aqui.',
+  'transit.method.hit': '{n} milhões de km: é o que dá a medida “{what}”.',
+  'transit.method.note':
+    'As duas medidas não concordam: cerca de {a} e {b} milhões de km. A distância verdadeira, {real} milhões de km, está entre elas. A borda de Vênus parece grudar na borda do Sol, e ninguém sabia em que instante parar o relógio. Reunindo vários lugares, os astrônomos da época acharam de 150 a 156 milhões de km.',
+  'transit.a.times':
+    'As horas são calculadas, com a posição dos planetas dada pelo JPL da NASA. Coincidem com as listas da NASA com menos de dois minutos de diferença até 2060.',
+  'transit.a.future':
+    'Depois de 2060 a hora pode errar por vários minutos: ninguém consegue prever exatamente como a rotação da Terra vai desacelerar.',
+  'transit.a.size':
+    'O planeta está desenhado no seu tamanho real. Mercúrio é só um ponto: um círculo ajuda a encontrá-lo.',
+  'transit.a.spots':
+    'As manchas do Sol são as contadas naquele dia, a partir de 1874. Antes, e para o futuro, o disco fica limpo.',
+  'transit.a.air':
+    'A imagem não mostra as nuvens nem o ar que achata o Sol perto do horizonte.',
+  'transit.sources': 'Fontes: posições do JPL Horizons; listas de passagens da',
+  'transit.sources1769': 'Tempos de 1769:',
+  // ── fin devant le Soleil ──
   'lab.exp.sky': 'O céu de um lugar',
   'lab.exp.sky.blurb':
     'Fique no chão de um mundo e olhe para cima: o que há no céu, onde, e quando o Sol nasce.',

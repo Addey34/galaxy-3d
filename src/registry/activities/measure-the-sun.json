@@ -1,0 +1,234 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "measure-the-sun",
+  "title": {
+    "en": "How far is the Sun? The measurement of 1769",
+    "fr": "À quelle distance est le Soleil ? La mesure de 1769",
+    "es": "¿A qué distancia está el Sol? La medida de 1769",
+    "pt-BR": "A que distância está o Sol? A medida de 1769"
+  },
+  "summary": {
+    "en": "In 1769 observers crossed the world to time Venus passing in front of the Sun. Pupils take two of their measurements, one from Tahiti and one from Norway, and work out the distance to the Sun with a rule of three.",
+    "fr": "En 1769, des observateurs ont traversé le monde pour chronométrer Vénus devant le Soleil. Les élèves reprennent deux de leurs mesures, l’une à Tahiti, l’autre en Norvège, et en tirent la distance du Soleil par un simple produit en croix.",
+    "es": "En 1769 varios observadores cruzaron el mundo para cronometrar a Venus delante del Sol. Los alumnos retoman dos de sus medidas, una en Tahití y otra en Noruega, y calculan la distancia al Sol con una regla de tres.",
+    "pt-BR": "Em 1769, observadores cruzaram o mundo para cronometrar Vênus na frente do Sol. Os alunos retomam duas de suas medidas, uma no Taiti e outra na Noruega, e calculam a distância do Sol com uma regra de três."
+  },
+  "tour": "planets-across-the-sun",
+  "ages": {
+    "from": 13,
+    "to": 18
+  },
+  "durationMinutes": 50,
+  "difficulty": "medium",
+  "subjects": [
+    "astronomy",
+    "physics"
+  ],
+  "objectives": [
+    {
+      "en": "Understand that two distant places do not see the same thing at the same moment.",
+      "fr": "Comprendre que deux lieux éloignés ne voient pas la même chose au même moment.",
+      "es": "Comprender que dos lugares alejados no ven lo mismo en el mismo momento.",
+      "pt-BR": "Compreender que dois lugares distantes não veem a mesma coisa no mesmo momento."
+    },
+    {
+      "en": "Turn a difference in time into a distance.",
+      "fr": "Transformer un écart de temps en une distance.",
+      "es": "Convertir una diferencia de tiempo en una distancia.",
+      "pt-BR": "Transformar uma diferença de tempo em uma distância."
+    },
+    {
+      "en": "See that an honest measurement has an error, and how to live with it.",
+      "fr": "Voir qu’une mesure honnête a une erreur, et comment faire avec.",
+      "es": "Ver que una medida honesta tiene un error, y cómo convivir con él.",
+      "pt-BR": "Ver que uma medida honesta tem um erro, e como conviver com ele."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below. Never use this activity to look at the real Sun.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée. Cette activité ne demande jamais de regarder le vrai Soleil.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa. Esta actividad nunca pide mirar el Sol de verdad.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa. Esta atividade nunca pede para olhar o Sol de verdade."
+    }
+  ],
+  "values": {
+    "gapWhole": {
+      "kind": "transit1769",
+      "quantity": "gap",
+      "which": "whole"
+    },
+    "gapInside": {
+      "kind": "transit1769",
+      "quantity": "gap",
+      "which": "inside"
+    },
+    "nearWhole": {
+      "kind": "transit1769",
+      "quantity": "gap",
+      "which": "whole",
+      "atMillionKm": 130
+    },
+    "nearInside": {
+      "kind": "transit1769",
+      "quantity": "gap",
+      "which": "inside",
+      "atMillionKm": 130
+    },
+    "farWhole": {
+      "kind": "transit1769",
+      "quantity": "millionKm",
+      "which": "whole"
+    },
+    "farInside": {
+      "kind": "transit1769",
+      "quantity": "millionKm",
+      "which": "inside"
+    },
+    "real": {
+      "kind": "transit1769",
+      "quantity": "trueMillionKm",
+      "which": "inside"
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Two places, two crossings",
+        "fr": "Deux lieux, deux passages",
+        "es": "Dos lugares, dos pasos",
+        "pt-BR": "Dois lugares, duas passagens"
+      },
+      "teacher": {
+        "en": "Start with a thumb: arm stretched out, each pupil looks at their thumb with one eye, then the other. It jumps against the wall. Bring it closer: it jumps more. The two eyes are Tahiti and Norway, the thumb is Venus, the wall is the Sun. Then play the tour with the link below, up to the two lines drawn on the Sun in 1769. One is shorter than the other, so Venus takes less time to cover it.",
+        "fr": "Commencez par un pouce : bras tendu, chaque élève regarde son pouce d’un œil, puis de l’autre. Il saute devant le mur. Plus il est près, plus il saute. Les deux yeux sont Tahiti et la Norvège, le pouce est Vénus, le mur est le Soleil. Jouez ensuite la visite avec le lien ci-dessous, jusqu’aux deux lignes tracées sur le Soleil de 1769. L’une est plus courte que l’autre : Vénus met moins de temps à la parcourir.",
+        "es": "Empiece con un pulgar: con el brazo estirado, cada alumno mira su pulgar con un ojo y luego con el otro. Salta delante de la pared. Cuanto más cerca, más salta. Los dos ojos son Tahití y Noruega, el pulgar es Venus, la pared es el Sol. Reproduzca después la visita con el enlace de abajo, hasta las dos líneas trazadas sobre el Sol de 1769. Una es más corta que la otra: Venus tarda menos en recorrerla.",
+        "pt-BR": "Comece com um polegar: com o braço esticado, cada aluno olha o polegar com um olho e depois com o outro. Ele salta na frente da parede. Quanto mais perto, mais ele salta. Os dois olhos são o Taiti e a Noruega, o polegar é Vênus, a parede é o Sol. Depois reproduza a visita com o link abaixo, até as duas linhas traçadas sobre o Sol de 1769. Uma é mais curta que a outra: Vênus leva menos tempo para percorrê-la."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and follow it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abra la visita con el enlace de esta ficha y sígala hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e siga-a até o fim."
+        },
+        {
+          "en": "Open the science lab (the flask button) and choose “In front of the Sun”, then 3 June 1769.",
+          "fr": "Ouvrez le laboratoire scientifique (le bouton en forme de fiole), choisissez « Devant le Soleil », puis le 3 juin 1769.",
+          "es": "Abra el laboratorio científico (el botón con forma de matraz), elija «Delante del Sol» y luego el 3 de junio de 1769.",
+          "pt-BR": "Abra o laboratório científico (o botão em forma de frasco), escolha “Na frente do Sol” e depois 3 de junho de 1769."
+        },
+        {
+          "en": "Look from Tahiti and compare with Vardø, in Norway. Write down how long the crossing lasts in each place.",
+          "fr": "Regardez depuis Tahiti et comparez avec Vardø, en Norvège. Notez la durée du passage dans chaque lieu.",
+          "es": "Mire desde Tahití y compare con Vardø, en Noruega. Anote cuánto dura el paso en cada lugar.",
+          "pt-BR": "Olhe do Taiti e compare com Vardø, na Noruega. Anote quanto dura a passagem em cada lugar."
+        }
+      ],
+      "questions": [
+        {
+          "id": "longer",
+          "prompt": {
+            "en": "From which place does the crossing last longer? What did the observers of 1769 find?",
+            "fr": "Depuis quel lieu le passage dure-t-il plus longtemps ? Qu’ont trouvé les observateurs de 1769 ?",
+            "es": "¿Desde qué lugar dura más el paso? ¿Qué hallaron los observadores de 1769?",
+            "pt-BR": "De que lugar a passagem dura mais? O que os observadores de 1769 encontraram?"
+          },
+          "answer": {
+            "en": "From Norway. The observers measured {gapWhole} more from one edge to the other, and {gapInside} more for the time Venus is wholly on the Sun. The lab gives slightly different times: it calculates, they measured.",
+            "fr": "Depuis la Norvège. Les observateurs ont mesuré {gapWhole} de plus d’un bord à l’autre, et {gapInside} de plus pour le temps où Vénus est tout entière sur le Soleil. Le laboratoire donne des durées un peu différentes : lui calcule, eux ont mesuré.",
+            "es": "Desde Noruega. Los observadores midieron {gapWhole} más de un borde al otro, y {gapInside} más para el tiempo en que Venus está entera sobre el Sol. El laboratorio da tiempos algo distintos: él calcula, ellos midieron.",
+            "pt-BR": "Da Noruega. Os observadores mediram {gapWhole} a mais de uma borda à outra, e {gapInside} a mais para o tempo em que Vênus está inteira sobre o Sol. O laboratório dá tempos um pouco diferentes: ele calcula, eles mediram."
+          },
+          "evidence": [
+            "gapWhole",
+            "gapInside"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "From minutes to kilometres",
+        "fr": "Des minutes aux kilomètres",
+        "es": "De los minutos a los kilómetros",
+        "pt-BR": "Dos minutos aos quilômetros"
+      },
+      "teacher": {
+        "en": "The closer the Sun, the more Venus jumps, and the larger the difference in time: twice as close, about twice the difference. A rule of three is enough. Pupils calculate first, then check with the slider of the lab. The two measurements do not give the same answer. Let them be surprised: that is the heart of the lesson. Nobody had cheated. The edge of Venus seemed to stick to the edge of the Sun, and each observer stopped the clock when they thought best.",
+        "fr": "Plus le Soleil est proche, plus Vénus saute, et plus l’écart de temps est grand : deux fois plus près, environ deux fois plus d’écart. Un produit en croix suffit. Les élèves calculent d’abord, puis vérifient avec le curseur du laboratoire. Les deux mesures ne donnent pas la même réponse. Laissez-les s’étonner : c’est le cœur de la leçon. Personne n’avait triché. Le bord de Vénus semblait coller au bord du Soleil, et chacun arrêtait la pendule quand il le jugeait bon.",
+        "es": "Cuanto más cerca está el Sol, más salta Venus y mayor es la diferencia de tiempo: dos veces más cerca, unas dos veces más de diferencia. Basta una regla de tres. Los alumnos calculan primero y luego comprueban con el cursor del laboratorio. Las dos medidas no dan la misma respuesta. Deje que se sorprendan: es el corazón de la lección. Nadie había hecho trampa. El borde de Venus parecía pegarse al del Sol, y cada uno paraba el reloj cuando le parecía.",
+        "pt-BR": "Quanto mais perto o Sol, mais Vênus salta e maior a diferença de tempo: duas vezes mais perto, cerca de duas vezes mais diferença. Basta uma regra de três. Os alunos calculam primeiro e depois conferem com o cursor do laboratório. As duas medidas não dão a mesma resposta. Deixe que se surpreendam: é o coração da lição. Ninguém tinha trapaceado. A borda de Vênus parecia grudar na borda do Sol, e cada um parava o relógio quando achava melhor."
+      },
+      "steps": [
+        {
+          "en": "Turn each time into seconds.",
+          "fr": "Convertissez chaque durée en secondes.",
+          "es": "Convierta cada tiempo en segundos.",
+          "pt-BR": "Converta cada tempo em segundos."
+        },
+        {
+          "en": "If the Sun were 130 million km away, Norway would count {nearWhole} more from edge to edge, and {nearInside} more with Venus wholly on the Sun. The difference is inversely proportional to the distance: divided by two when the distance is doubled.",
+          "fr": "Si le Soleil était à 130 millions de km, la Norvège compterait {nearWhole} de plus d’un bord à l’autre, et {nearInside} de plus avec Vénus tout entière sur le Soleil. L’écart est inversement proportionnel à la distance : divisé par deux quand elle double.",
+          "es": "Si el Sol estuviera a 130 millones de km, Noruega contaría {nearWhole} más de borde a borde, y {nearInside} más con Venus entera sobre el Sol. La diferencia es inversamente proporcional a la distancia: se divide por dos cuando esta se duplica.",
+          "pt-BR": "Se o Sol estivesse a 130 milhões de km, a Noruega contaria {nearWhole} a mais de borda a borda, e {nearInside} a mais com Vênus inteira sobre o Sol. A diferença é inversamente proporcional à distância: dividida por dois quando ela dobra."
+        },
+        {
+          "en": "In the lab, move the distance slider until it finds each measurement, to check your results.",
+          "fr": "Dans le laboratoire, déplacez le curseur de distance jusqu’à retrouver chaque mesure, pour vérifier vos résultats.",
+          "es": "En el laboratorio, mueva el cursor de distancia hasta encontrar cada medida, para comprobar sus resultados.",
+          "pt-BR": "No laboratório, mova o cursor de distância até encontrar cada medida, para conferir seus resultados."
+        }
+      ],
+      "questions": [
+        {
+          "id": "distance",
+          "prompt": {
+            "en": "What distance to the Sun does each of the two measurements give?",
+            "fr": "Quelle distance du Soleil donne chacune des deux mesures ?",
+            "es": "¿Qué distancia al Sol da cada una de las dos medidas?",
+            "pt-BR": "Que distância do Sol dá cada uma das duas medidas?"
+          },
+          "answer": {
+            "en": "From edge to edge: 130 × {nearWhole} ÷ {gapWhole}, about {farWhole} million km. With Venus wholly on the Sun: 130 × {nearInside} ÷ {gapInside}, about {farInside} million km. The times are first turned into seconds; to within one or two million km, any answer is right.",
+            "fr": "D’un bord à l’autre : 130 × {nearWhole} ÷ {gapWhole}, environ {farWhole} millions de km. Avec Vénus tout entière sur le Soleil : 130 × {nearInside} ÷ {gapInside}, environ {farInside} millions de km. On convertit d’abord les durées en secondes ; à un ou deux millions de km près, la réponse est juste.",
+            "es": "De borde a borde: 130 × {nearWhole} ÷ {gapWhole}, unos {farWhole} millones de km. Con Venus entera sobre el Sol: 130 × {nearInside} ÷ {gapInside}, unos {farInside} millones de km. Antes se convierten los tiempos en segundos; con uno o dos millones de km de diferencia, la respuesta es correcta.",
+            "pt-BR": "De borda a borda: 130 × {nearWhole} ÷ {gapWhole}, cerca de {farWhole} milhões de km. Com Vênus inteira sobre o Sol: 130 × {nearInside} ÷ {gapInside}, cerca de {farInside} milhões de km. Antes, convertem-se os tempos em segundos; com um ou dois milhões de km de diferença, a resposta está certa."
+          },
+          "evidence": [
+            "nearWhole",
+            "gapWhole",
+            "farWhole",
+            "nearInside",
+            "gapInside",
+            "farInside"
+          ]
+        },
+        {
+          "id": "why",
+          "prompt": {
+            "en": "The true distance is {real} million km. How could the astronomers get closer to it with measurements like these?",
+            "fr": "La vraie distance est de {real} millions de km. Comment s’en approcher avec des mesures comme celles-ci ?",
+            "es": "La distancia verdadera es de {real} millones de km. ¿Cómo acercarse a ella con medidas como estas?",
+            "pt-BR": "A distância verdadeira é de {real} milhões de km. Como chegar mais perto dela com medidas como estas?"
+          },
+          "answer": {
+            "en": "By combining many of them. One measurement is too short, the other too long, and the true value, {real}, lies between. Observers were sent to many places for that reason: errors in one direction make up for errors in the other.",
+            "fr": "En réunissant beaucoup de mesures. L’une est trop courte, l’autre trop longue, et la vraie valeur, {real}, est entre les deux. C’est pour cela qu’on avait envoyé des observateurs dans beaucoup de lieux : les erreurs dans un sens rattrapent les erreurs dans l’autre.",
+            "es": "Reuniendo muchas medidas. Una se queda corta, la otra se pasa, y el valor verdadero, {real}, está entre las dos. Por eso se enviaron observadores a muchos lugares: los errores en un sentido compensan los errores en el otro.",
+            "pt-BR": "Reunindo muitas medidas. Uma fica curta, a outra passa, e o valor verdadeiro, {real}, está entre as duas. Por isso enviaram observadores a muitos lugares: os erros num sentido compensam os erros no outro."
+          },
+          "evidence": [
+            "real"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -227,6 +227,18 @@ export const NEW_CRATER_PAGES = [
   },
 ];
 
+/** Les passages devant le Soleil (lot 65) : les deux catalogues de la NASA que le calcul retrouve. */
+export const TRANSIT_PAGES = [
+  {
+    url: 'https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html',
+    word: '1769 Jun 03',
+  },
+  {
+    url: 'https://eclipse.gsfc.nasa.gov/transit/catalog/MercuryCatalog.html',
+    word: '2032 Nov 13',
+  },
+];
+
 /** Le dépôt que `marsdust:generate` lit (lot 52) : sa fiche, servie par l'API de figshare. */
 export const DUST_PAGES = [
   {
@@ -328,6 +340,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'cratères neufs de Mars',
+  })),
+  ...TRANSIT_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'passages devant le Soleil',
   })),
   ...CRATER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -861,6 +878,7 @@ export function derivedSources() {
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
     ...NEW_CRATER_PAGES,
+    ...TRANSIT_PAGES,
     ...FRONTIER_PAGES,
   ])
     urls.add(url);

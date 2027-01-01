@@ -2291,6 +2291,104 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Décoller du sol et se poser ne sont pas comptés : seulement le voyage, une fois en orbite.',
   'lab.trip.a.sizes':
     'Les positions des planètes sont les vraies, jour par jour ; les dates d’arrivée des vraies sondes sont celles de leurs fiches dans Galaxy.',
+  // ── devant le Soleil (lot 65) ──
+  'lab.exp.transit': 'Devant le Soleil',
+  'lab.exp.transit.blurb':
+    'Une planète traverse parfois le disque du Soleil. Rejouez n’importe quel passage de 1600 à 2200, depuis le lieu de votre choix.',
+  'lab.card.transits': 'Devant le Soleil',
+  'transit.safety':
+    'Ne regardez jamais le vrai Soleil sans un filtre fait pour cela, même une seconde : il brûle l’œil sans faire mal. Ici, aucun danger.',
+  'transit.which': 'Quel passage',
+  'transit.group.earth': 'La Terre vue de Mars',
+  'transit.theEarth': 'La Terre',
+  'transit.from': 'Vu depuis',
+  'transit.centre': 'Le centre de la Terre',
+  'transit.compare': 'Comparer avec',
+  'transit.compare.none': 'Aucun autre lieu',
+  'transit.places.history': 'Lieux qui ont une histoire',
+  'transit.places.cities': 'Villes',
+  'transit.place.tahiti': 'Tahiti, pointe Vénus',
+  'transit.place.vardo': 'Vardø, nord de la Norvège',
+  'transit.place.hoole': 'Much Hoole, Angleterre',
+  'transit.place.paris': 'Paris',
+  'transit.north': 'Nord',
+  'transit.skyTop': 'haut du ciel',
+  'transit.nowAt': '{place}, le {day}, {time} à l’heure du lieu.',
+  'transit.nowCentre': 'Le {day}, {time}, comme vu du centre de la Terre.',
+  'transit.nowMars': 'Le {day}, {time}, vu de Mars.',
+  'transit.sunUp': 'Le Soleil est à {deg}° au-dessus de l’horizon.',
+  'transit.sunLow': 'Le Soleil touche l’horizon.',
+  'transit.sunDown': 'Le Soleil est sous l’horizon : on ne voit rien.',
+  'transit.where.on': '{planet} est devant le Soleil.',
+  'transit.where.edge': '{planet} est à cheval sur le bord.',
+  'transit.where.off': '{planet} est à côté du Soleil.',
+  'transit.play': 'Jouer le passage',
+  'transit.time': 'Heure : {time}',
+  'transit.steps': 'Étape par étape',
+  'transit.step.first': 'la planète touche le bord',
+  'transit.step.second': 'elle est tout entière sur le Soleil',
+  'transit.step.middle': 'le milieu',
+  'transit.step.third': 'elle touche l’autre bord',
+  'transit.step.fourth': 'elle a quitté le Soleil',
+  'transit.step.night': 'Soleil sous l’horizon',
+  'transit.span': '{m} min {s} s',
+  'transit.spanH': '{h} h {m} min {s} s',
+  'transit.spanOne': 'D’un bord à l’autre : {span}.',
+  'transit.spanBoth':
+    'D’un bord à l’autre : {span} depuis {place}, {span2} depuis {other}. Les deux lieux ne voient pas la planète au même endroit du Soleil.',
+  'transit.missed':
+    'D’ici, la planète passe juste à côté du Soleil sans le toucher.',
+  'transit.story.1631m':
+    'Le premier passage que quelqu’un ait vu. Kepler l’avait prédit, mais il était mort l’année d’avant. À Paris, Pierre Gassendi regardait.',
+  'transit.story.1631v':
+    'Un mois après Mercure, Gassendi a cherché Vénus et n’a rien vu : à Paris, le Soleil n’était pas levé. Choisissez Paris pour vérifier.',
+  'transit.story.1639':
+    'Un jeune Anglais, Jeremiah Horrocks, avait calculé ce passage un mois plus tôt. Son ami William Crabtree et lui semblent être les deux seules personnes à l’avoir vu. Regardez depuis Much Hoole : le Soleil s’y couche en plein passage.',
+  'transit.story.1761':
+    'Des savants ont traversé le monde pour le chronométrer. Edmond Halley avait expliqué pourquoi : deux lieux éloignés ne voient pas Vénus traverser le Soleil dans le même temps, et l’écart donne la distance du Soleil.',
+  'transit.story.1769':
+    'James Cook a navigué jusqu’à Tahiti pour ces six heures. « Pas un nuage de toute la journée », écrit-il. Au même moment, Maximilian Hell regardait depuis le nord de la Norvège, sous le Soleil de minuit.',
+  'transit.story.2012':
+    'La dernière fois que Vénus a traversé le Soleil. La prochaine sera en décembre 2117 : presque personne parmi les vivants de 2012 ne la verra.',
+  'transit.story.earth':
+    'Vue de Mars, c’est la Terre qui traverse le Soleil, et parfois la Lune à côté d’elle, quatre fois moins large. Personne ne l’a encore vu.',
+  'transit.story.past':
+    '{planet} a traversé le Soleil le {day}. Choisissez un lieu pour savoir si le Soleil y était levé.',
+  'transit.story.ahead':
+    '{planet} traversera le Soleil le {day}. Choisissez un lieu pour savoir si on l’y verra.',
+  'transit.method.title': 'Mesurer la distance du Soleil, comme en 1769',
+  'transit.method.intro':
+    'Vénus a mis plus de temps à traverser le Soleil vue de Norvège que vue de Tahiti. Plus le Soleil est proche, plus cet écart est grand. Déplacez le curseur jusqu’à ce que le calcul donne ce que les observateurs ont mesuré.',
+  'transit.method.slider': 'Si le Soleil était à {n} millions de km',
+  'transit.method.col.what': 'Temps de plus en Norvège',
+  'transit.method.col.measured': 'Mesuré en 1769',
+  'transit.method.col.computed': 'À cette distance',
+  'transit.method.whole': 'D’un bord à l’autre',
+  'transit.method.inside': 'Vénus tout entière sur le Soleil',
+  'transit.method.tooNear':
+    'Les écarts calculés sont trop grands : le Soleil doit être plus loin.',
+  'transit.method.tooFar':
+    'Les écarts calculés sont trop petits : le Soleil doit être plus près.',
+  'transit.method.between':
+    'Un écart est trop grand, l’autre trop petit : la réponse est dans ces parages.',
+  'transit.method.hit':
+    '{n} millions de km : c’est ce que donne la mesure « {what} ».',
+  'transit.method.note':
+    'Les deux mesures ne sont pas d’accord : environ {a} et {b} millions de km. La vraie distance, {real} millions de km, est entre les deux. Le bord de Vénus semble coller au bord du Soleil, et personne ne savait à quel instant arrêter la pendule. En réunissant plusieurs lieux, les astronomes de l’époque ont trouvé de 150 à 156 millions de km.',
+  'transit.a.times':
+    'Les heures sont calculées, avec la place des planètes que donne le JPL de la NASA. Elles retrouvent les listes de la NASA à moins de deux minutes près jusqu’en 2060.',
+  'transit.a.future':
+    'Après 2060, l’heure peut être fausse de plusieurs minutes : personne ne sait prévoir exactement le ralentissement de la rotation de la Terre.',
+  'transit.a.size':
+    'La planète est dessinée à sa vraie taille. Mercure n’est qu’un point : un cercle aide à le trouver.',
+  'transit.a.spots':
+    'Les taches du Soleil sont celles comptées ce jour-là, à partir de 1874. Avant, et pour l’avenir, le disque reste nu.',
+  'transit.a.air':
+    'L’image ne montre ni les nuages, ni l’air qui aplatit le Soleil près de l’horizon.',
+  'transit.sources':
+    'Sources : positions de JPL Horizons ; listes des passages de la',
+  'transit.sources1769': 'Durées de 1769 :',
+  // ── fin devant le Soleil ──
   'lab.exp.sky': 'Le ciel d’un lieu',
   'lab.exp.sky.blurb':
     'Tenez-vous au sol d’un monde et levez les yeux : ce qu’il y a dans le ciel, où, et quand le Soleil se lève.',

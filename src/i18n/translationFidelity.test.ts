@@ -78,6 +78,9 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   ),
   // « Le ciel d'un lieu » : coordonnées et rose des vents, les mêmes mots ou les mêmes lettres.
   'lab.trip.tip': 'une date et une vitesse, sans mot',
+  'transit.place.paris': '« Paris » s’écrit pareil en français et en portugais',
+  'transit.span': 'une durée, avec les symboles des minutes et des secondes',
+  'transit.spanH': 'une durée, avec les symboles de ses unités',
   'earthEvents.fireballs.speed': 'une vitesse et son unité, sans mot',
   'lab.sky.lat': '« latitude » est le même mot',
   'lab.sky.lon': '« longitude » est le même mot',

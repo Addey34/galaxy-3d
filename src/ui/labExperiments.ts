@@ -31,7 +31,8 @@ export type ExperimentId =
   | 'energy'
   | 'atmosphere'
   | 'sky'
-  | 'trip';
+  | 'trip'
+  | 'transit';
 
 export interface PickerSpec {
   readonly min: number;
@@ -131,6 +132,15 @@ export const EXPERIMENTS: readonly ExperimentDef[] = [
     fixedWorlds: ['earth', 'mars', 'venus', 'jupiter'],
     activity: 'mars-launch-window',
     load: () => import('./labTripView'),
+  },
+  {
+    id: 'transit',
+    titleKey: 'lab.exp.transit',
+    blurbKey: 'lab.exp.transit.blurb',
+    picker: null,
+    fixedWorlds: ['sun', 'mercury', 'venus', 'earth'],
+    activity: 'measure-the-sun',
+    load: () => import('./labTransitView'),
   },
 ];
 

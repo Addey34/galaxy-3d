@@ -40,6 +40,7 @@ import {
   type LabInstance,
 } from './labShared';
 import type { SkyPlace } from './labSkyView';
+import type { TransitPlanet } from '@/config/sunTransits';
 import type { OverlayCoordinator } from './overlayCoordinator';
 
 export interface LabRequest {
@@ -48,6 +49,8 @@ export interface LabRequest {
   body?: string;
   /** Un lieu de ce monde, pour l'expérience du ciel. */
   place?: SkyPlace;
+  /** La planète dont on veut voir les passages devant le Soleil. */
+  transits?: TransitPlanet;
 }
 
 export interface LabPanel {
@@ -71,9 +74,13 @@ export function setupLab(deps: LabDeps): LabPanel {
   );
 
   let place: SkyPlace | undefined;
+  let transits: TransitPlanet | undefined;
   const ctx: LabContext = {
     get place() {
       return place;
+    },
+    get transits() {
+      return transits;
     },
     om,
     config: (name) => catalogue().get(name)?.config,
@@ -317,6 +324,7 @@ export function setupLab(deps: LabDeps): LabPanel {
       bodies = next;
     }
     place = request.place;
+    transits = request.transits;
     const wanted = request.experiment ?? current;
     coordinator.requestOpen('lab');
     opened = true;

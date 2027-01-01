@@ -55,6 +55,7 @@ import type { FlareLayer } from './sunFlareLayer';
 import type { AncientEarthLayer } from './ancientEarthLayer';
 import type { MoonFlashLayer } from './moonFlashLayer';
 import type { NewCraterLayer } from './newCraterLayer';
+import type { TransitStage } from './transitStage';
 import type { VolcanoLayer } from './volcanoLayer';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
@@ -307,6 +308,7 @@ export function setupTourPlayer(
   let volcanoes: VolcanoLayer | undefined;
   let moonFlashes: MoonFlashLayer | undefined;
   let newCraters: NewCraterLayer | undefined;
+  let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
@@ -480,6 +482,7 @@ export function setupTourPlayer(
       case 'showVolcanoes':
       case 'showMoonFlashes':
       case 'showNewCraters':
+      case 'showTransit':
       case 'showAncientEarth':
       case 'showPlates':
       case 'showFlares':
@@ -598,6 +601,7 @@ export function setupTourPlayer(
     volcanoes?.hide();
     moonFlashes?.hide();
     newCraters?.hide();
+    transitStage?.hide();
     ancientEarth?.hide();
     ancientEarth?.hidePlates();
     flares?.hide();
@@ -721,6 +725,7 @@ export function setupTourPlayer(
 
     const host: TourRuntimeHost = {
       flyTo: (body) => {
+        transitStage?.hide();
         // Le signalement d'une observation manquante vaut pour la légende qui la suivait, pas pour la suite.
         editionFailure = null;
         craftNotShown = null;
@@ -847,6 +852,19 @@ export function setupTourPlayer(
         const mark = chunk.pickMark(file, id);
         moonFlashes!.show(file, mark);
         return !!mark && placeDive.dive(chunk.flashPlace(mark));
+      },
+      showTransit: async (view) => {
+        // Un cadre plat n'a pas de place dans un casque.
+        if (xrTourBridge.isPresenting()) {
+          limit('view');
+          return;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./transitStage').catch(() => null);
+        if (!chunk || run.cancelled) return;
+        transitStage ??= chunk.createTransitStage();
+        transitStage.show(view);
       },
       showNewCraters: async (id) => {
         if (xrTourBridge.isPresenting()) {

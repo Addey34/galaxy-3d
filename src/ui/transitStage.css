@@ -1,0 +1,40 @@
+/* Le cadre d'un passage devant le Soleil pendant une visite (lot 65) : entre la barre du haut et la carte de la visite. */
+#transit-stage {
+  position: fixed;
+  top: calc(var(--edge) + var(--control-h) + var(--sp-2));
+  left: 50%;
+  z-index: 121;
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 24px));
+  margin: 0;
+  border: 1px solid rgba(135, 190, 255, 0.35);
+  border-radius: 0.7rem;
+  background: #05070d;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+#transit-stage[hidden] {
+  display: none;
+}
+#transit-stage .transit-canvas {
+  height: min(44vh, 420px);
+}
+#transit-stage figcaption {
+  padding: 0 0.8rem 0.6rem;
+  color: rgba(225, 238, 255, 0.95);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+/* Sur un téléphone, la colonne d'outils reste à droite. */
+@media (max-width: 640px) {
+  #transit-stage {
+    left: 12px;
+    width: calc(100vw - 76px);
+    transform: none;
+  }
+  #transit-stage .transit-canvas {
+    height: min(36vh, 300px);
+  }
+}

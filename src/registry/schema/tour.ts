@@ -65,6 +65,8 @@ const timeScale = z
  * est DÉRIVÉE de `core/astronomicalEvents.ts` au moment où l'étape s'exécute. Une date écrite en
  * dur dans une fiche deviendrait fausse avec le temps ; celle-ci ne peut pas.
  */
+const transitPlace = z.enum(['tahiti', 'vardo', 'hoole', 'paris']);
+
 const step = z.discriminatedUnion('kind', [
   z
     .object({
@@ -262,6 +264,19 @@ const step = z.discriminatedUnion('kind', [
     .object({
       kind: z.literal('showNewCraters'),
       crater: z.string().min(2).optional(),
+    })
+    .strict(),
+  /**
+   * `showTransit` (lot 65) montre le disque du Soleil et la planète qui le traverse, dans un cadre au-dessus de la scène, et rejoue le passage en
+   * boucle jusqu'à l'étape suivante du même genre, un vol ou la fin. `transit` : la planète et son jour (`config/sunTransits`) ; `place` et
+   * `compare` : deux lieux nommés. Un test vérifie que le passage existe.
+   */
+  z
+    .object({
+      kind: z.literal('showTransit'),
+      transit: z.string().regex(/^(mercury|venus|earth)-\d{4}-\d\d-\d\d$/),
+      place: transitPlace.optional(),
+      compare: transitPlace.optional(),
     })
     .strict(),
   /**

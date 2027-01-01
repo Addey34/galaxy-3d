@@ -20,6 +20,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import { shieldView } from '@/core/frontierView';
+import type { TransitPlanet } from '@/config/sunTransits';
 import type { ObservationActions } from './observationAccess';
 
 const KINDS = perCatalogue(
@@ -28,6 +29,14 @@ const KINDS = perCatalogue(
       allBodies(CELESTIAL_CONFIG).map(({ name, config }) => [name, config])
     )
 );
+
+/** De la fiche d'un monde à la planète qui passe devant le Soleil. */
+const CROSSING: Readonly<Record<string, TransitPlanet>> = {
+  sun: 'venus',
+  venus: 'venus',
+  mercury: 'mercury',
+  mars: 'earth',
+};
 
 export function setupLabBlock(
   api: PublicAPI,
@@ -61,9 +70,14 @@ export function setupLabBlock(
   shield.type = 'button';
   shield.className = 'bi-lab-button';
   shield.id = 'see-shield';
+  // Les passages devant le Soleil (lot 65) : sur la fiche du Soleil et des mondes qui passent devant lui, ou d'où on les voit.
+  const transits = document.createElement('button');
+  transits.type = 'button';
+  transits.className = 'bi-lab-button';
+  transits.id = 'lab-transits';
   const note = document.createElement('p');
   note.className = 'bi-lab-note';
-  buttons.append(compare, orbit, atmosphere, shield);
+  buttons.append(compare, orbit, atmosphere, shield, transits);
   box.append(buttons, note);
   anchor.before(box);
 
@@ -92,6 +106,8 @@ export function setupLabBlock(
     shield.textContent = t('shield.button');
     note.textContent =
       gravity || scale ? t('lab.card.note') : t('lab.card.unavailable');
+    transits.hidden = !(current in CROSSING);
+    transits.textContent = t('lab.card.transits');
     compare.dataset['experiment'] = gravity ? 'gravity' : 'scale';
     box.hidden = false;
     atmosphere.hidden = true;
@@ -108,6 +124,11 @@ export function setupLabBlock(
         compare.dataset['experiment'] === 'scale' ? 'scale' : 'gravity',
       body: shown,
     });
+  });
+  transits.addEventListener('click', () => {
+    const planet = shown && CROSSING[shown];
+    if (planet)
+      observation.openLab({ experiment: 'transit', transits: planet });
   });
   orbit.addEventListener('click', () =>
     observation.openLab({ experiment: 'orbit' })
