@@ -66,10 +66,14 @@ test('the transit panel does not overflow at 390 px in French, under the product
   await expect(
     page.addStyleTag({ content: 'body { outline: 1px solid red; }' })
   ).rejects.toThrow(/Content Security Policy/);
-  const refused = await page.evaluate(
-    () => (window as unknown as { __csp: string[] }).__csp
-  );
-  expect(refused.some((v) => v.startsWith('style-src'))).toBe(true);
+  // Le navigateur émet la violation APRÈS le refus : la lire tout de suite échouait une fois sur beaucoup.
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        (window as unknown as { __csp: string[] }).__csp.join(' ')
+      )
+    )
+    .toContain('style-src');
   await page.evaluate(() => {
     (window as unknown as { __csp: string[] }).__csp = [];
   });
