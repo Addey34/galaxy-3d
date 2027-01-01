@@ -11544,6 +11544,20 @@ Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc d�
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
 
+## Les séismes de la Lune et de Mars (lot 54, 2027-01-01)
+
+**Ce que voit l'utilisateur.** Les fiches de la Lune et de Mars ont un bloc « Séismes » : combien de secousses, d'où elles viennent, une liste, et le globe couvert de points. Choisir une secousse y plonge. Visite `moon-and-mars-quakes` ; étape de visite `showQuakes`.
+
+**La donnée** (`scripts/generate-quakes.mjs`, `public/assets/quakes/`). Lune : registre des sismomètres d'Apollo et quatre tables de lieux, PDS de la NASA. Mars : catalogue V14 du service sismique d'InSight, sans licence déclarée, citation exigée. Rien n'est écrit si l'un de ces témoins échoue :
+- un engin lâché exprès tombe à moins de 15 km du point photographié par LRO (`config/landingSites.json`) ;
+- un séisme peu profond de la table des lieux existe dans le registre, au même instant, avec le même type ;
+- un lieu martien se recalcule depuis l'atterrisseur, la distance et la direction publiées, à 25 km près ;
+- les comptes de Mars sont ceux de la notice.
+
+**Pièges.** Le registre d'Apollo porte des virgules entre guillemets dans ses commentaires. Un séisme de Mars dont on ne sait que la direction porte la position de l'atterrisseur : ce n'est pas un lieu. Chaque arrivée d'onde porte sa propre distance, lue par erreur avant celle du séisme. La profondeur des séismes lunaires peu profonds est SUPPOSÉE (100 km) : ils sont au sol, et la fiche le dit.
+
+**Le dessin** (`ui/quakeLayer.ts`). Couche d'instrument 2D, une seule pour la fiche et les visites. Un foyer profond est à sa vraie profondeur, vu à travers le sol ; seule la face tournée vers la caméra est dessinée. Deux chutes lointaines gardent en rond vide le lieu qu'avait donné le sismomètre, à 384 et 1 066 km du cratère : c'est l'ordre de grandeur de l'erreur des autres lieux, d'où le rayon de 1 000 km choisi pour dire « de la région de Cerberus Fossae ».
+
 ## Les chemins des pierres filmées (lot 53, 2027-01-01)
 
 **Ce que voit l'utilisateur.** La fiche de la Terre, et la couche des météorites, ouvrent une carte : vingt-cinq pierres dont la chute a été mesurée, leur orbite d'avant la chute, toutes ensemble ou une par une, un bouton vers le jour de la chute. Visite `stones-before-the-fall` ; étape de visite `showStoneOrbit`.

@@ -36,6 +36,7 @@ export function tourXRLimits(steps: readonly unknown[]): StaticXRLimit[] {
     else if (
       step.kind === 'diveTo' ||
       step.kind === 'showRoute' ||
+      step.kind === 'showQuakes' ||
       step.kind === 'showFireballs' ||
       step.kind === 'showMeteorites' ||
       step.kind === 'showCraters'
@@ -181,4 +182,36 @@ export function buildTourCatalogue(
       ...(section ? { section } : {}),
     };
   });
+}
+
+/**
+ * Le catalogue tel qu'il voyage : une ligne par visite, sans répéter le nom des champs ni le corps d'une suite de lieux. Il pèse sur
+ * l'ouverture par `?tour=`, et chaque visite l'allonge ; le module rend les mêmes `TourCatalogueEntry` (`catalogue.test.ts`).
+ */
+export function tourCatalogueModule(
+  entries: readonly TourCatalogueEntry[]
+): string {
+  const rows = entries.map((entry) => {
+    const places: string[][] = [];
+    for (const { body, name } of entry.places) {
+      const last = places.at(-1);
+      if (last?.[0] === body) last.push(name);
+      else places.push([body, name]);
+    }
+    const row: unknown[] = [
+      entry.id,
+      entry.title,
+      entry.bodies.join(' '),
+      entry.xrLimits.join(' '),
+      entry.crafts.join(' '),
+      places.map((group) => group.join('|')).join('/'),
+      entry.section ?? '',
+    ];
+    while (row.at(-1) === '') row.pop();
+    return row;
+  });
+  return `const words=(s)=>s?s.split(' '):[];
+const rows = ${JSON.stringify(rows)};
+const entries=rows.map(([id,title,bodies,xr,crafts,places,section])=>({id,title,bodies:words(bodies),places:places?places.split('/').flatMap((group)=>{const [body,...names]=group.split('|');return names.map((name)=>({body,name}))}):[],crafts:words(crafts),xrLimits:words(xr),...(section?{section}:{})}));
+export{entries as default};`;
 }

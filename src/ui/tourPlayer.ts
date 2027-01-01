@@ -50,6 +50,7 @@ import type { SurfacePanelHandle } from './surfacePanel';
 import type { EarthEventsLauncher } from './earthEventsLauncher';
 import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { StoneOrbits } from './stoneOrbits';
+import type { QuakeLayer } from './quakeLayer';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import type { PlaybackControls } from './playback';
@@ -80,6 +81,7 @@ export interface TourExpeditionHost {
   /** Les boules de feu et les météorites : montrées par une visite, rendues à la fin. */
   earthEvents: Pick<EarthEventsLauncher, 'showEvents' | 'endTour'>;
   scene: { getBody(name: string): CelestialObject | undefined };
+  onFrame(paint: () => void): void;
   /** La présence d'un engin dans la scène (GAL-MISSION-EXPLORATION-002) : la même que le bouton « Approcher » de sa fiche. */
   craft: TourCraftHost;
 }
@@ -270,6 +272,7 @@ export function setupTourPlayer(
   const editionsInFlight = new Set<string>();
   /** L'échec d'une observation datée, dit dans la carte ; `null` quand rien n'est à signaler. */
   let editionFailure: { date: string; shown: string } | 'generic' | null = null;
+  let quakes: QuakeLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
   /**
    * L'index des événements de mission, chargé à la première étape `jumpToMissionEvent` (jamais au démarrage ni
@@ -434,6 +437,7 @@ export function setupTourPlayer(
       case 'showFrontiers':
       case 'showRoute':
       case 'showStoneOrbit':
+      case 'showQuakes':
       case 'showEvents':
       case 'inspectCraft':
       case 'approachCraft':
@@ -543,6 +547,7 @@ export function setupTourPlayer(
   const restoreEditions = (): void => {
     expedition.frontiers.endTour();
     expedition.roverRoutes.endTour();
+    quakes?.hide();
     expedition.stones.endTour();
     expedition.earthEvents.endTour();
     for (const body of editionBodies) {
@@ -747,6 +752,23 @@ export function setupTourPlayer(
         }
         overlays.closeAll();
         return expedition.roverRoutes.show(route, again, placeDive.dive);
+      },
+      showQuakes: async (world, quake) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./quakeLayer').catch(() => null);
+        quakes ??= chunk?.quakeLayer({
+          camera: camera.camera,
+          target: () => camera.targetName,
+          body: (name) => expedition.scene.getBody(name),
+          onFrame: expedition.onFrame,
+        });
+        const place = await quakes?.open(world, quake, () => !run.cancelled);
+        return !!place && placeDive.dive(place);
       },
       isDiving: () => placeDive.isDiving(),
       diveReached: () => placeDive.reached(),

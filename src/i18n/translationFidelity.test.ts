@@ -84,6 +84,11 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   'bi.landing.position': '« position » est le même mot en français',
   'journal.kind.observation': '« observation » est le même mot en français',
   'journal.fact.instrument': '« instrument » est le même mot en français',
+  'quakes.hours': 'une durée : des nombres et les symboles h et min',
+  'quakes.minutes': '« minutes » est le même mot en français',
+  'quakes.name.sized':
+    '« magnitude » est le même mot, entre une date et un nombre',
+  'quakes.size.mars': '« magnitude » est le même mot, suivi d’un nombre',
   'journal.minutes': 'un nombre et le symbole d’unité « min », rien à traduire',
   // « Destinations » s’écrit pareil en anglais et en français (le menu des destinations de la VR).
   'webxr.menu.title': '« destinations » est le même mot en français',

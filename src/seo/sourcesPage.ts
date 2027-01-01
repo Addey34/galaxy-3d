@@ -74,6 +74,7 @@ import { METEORITE_FILE } from './activityMeteorites';
 import { formatIsoDay } from '@/core/dateText';
 import { CRATER_FILE } from './impactCraterFile';
 import { DUST_FILE } from './marsDustFile';
+import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
 import { STONE_FILE, STONES_TO_BELT } from './stoneOrbitFile';
 import ROUTES from '../../public/assets/routes/mars.json';
 import WALKS from '../../public/assets/routes/moon.json';
@@ -2243,6 +2244,45 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `La fiche de la Terre dessine le chemin que ${stoneAll} pierres suivaient autour du Soleil avant de tomber ; ${stoneBelt} allaient jusqu’à la ceinture d’astéroïdes. Les orbites viennent de ${stoneLink}, partagé sous licence ${stoneLicence} et lu le ${stoneRead} : les auteurs les ont toutes recalculées de la même façon, à partir des mesures publiées pour chaque chute. Une autre liste, ${stoneOther}, compte ${stoneKnown} chutes ainsi mesurées et confirme chaque date et chaque pays. Nous avons vérifié que chaque orbite passe là où se trouvait la Terre au moment de la chute, ce qu’un nombre mal recopié ne ferait pas. Le trait est le chemin d’avant l’attraction de la Terre ; la pierre elle-même n’est pas dessinée. La ceinture est celle que définit ${stoneBeltLink} : des distances moyennes de ${beltFrom} à ${beltTo} UA.`,
         es: `La ficha de la Tierra dibuja el camino que ${stoneAll} piedras seguían alrededor del Sol antes de caer; ${stoneBelt} llegaban hasta el cinturón de asteroides. Las órbitas proceden de ${stoneLink}, compartido con licencia ${stoneLicence} y leído el ${stoneRead}: los autores las recalcularon todas del mismo modo, a partir de las medidas publicadas de cada caída. Otra lista, ${stoneOther}, cuenta ${stoneKnown} caídas medidas así y confirma cada fecha y cada país. Comprobamos que cada órbita pasa por donde estaba la Tierra en el momento de la caída, cosa que un número mal copiado no haría. La línea es el camino anterior a la atracción de la Tierra; la piedra en sí no se dibuja. El cinturón es el que define ${stoneBeltLink}: distancias medias de ${beltFrom} a ${beltTo} UA.`,
         'pt-BR': `A ficha da Terra desenha o caminho que ${stoneAll} pedras seguiam ao redor do Sol antes de cair; ${stoneBelt} iam até o cinturão de asteroides. As órbitas vêm de ${stoneLink}, compartilhado sob licença ${stoneLicence} e lido em ${stoneRead}: os autores as recalcularam todas da mesma maneira, a partir das medidas publicadas de cada queda. Outra lista, ${stoneOther}, conta ${stoneKnown} quedas medidas assim e confirma cada data e cada país. Verificamos que cada órbita passa onde a Terra estava no momento da queda, o que um número mal copiado não faria. A linha é o caminho anterior à atração da Terra; a pedra em si não é desenhada. O cinturão é o definido por ${stoneBeltLink}: distâncias médias de ${beltFrom} a ${beltTo} UA.`,
+      })}</p>`
+    )
+  );
+
+  const [moonAll, moonShallow, moonNests, moonCrashes, marsAll, marsPlaced] = [
+    MOON_QUAKES.counts.all,
+    MOON_QUAKES.shallow.length,
+    MOON_QUAKES.nests.length,
+    MOON_QUAKES.crashes.length,
+    MARS_QUAKES.counts.all,
+    MARS_QUAKES.quakes.length,
+  ].map(fireballCount);
+  const [moonLink, marsLink] = [MOON_QUAKES, MARS_QUAKES].map(({ source }) =>
+    link(source.url, source.title)
+  );
+  const [moonRead, marsRead] = [MOON_QUAKES, MARS_QUAKES].map(({ retrieved }) =>
+    formatIsoDay(retrieved, locale, INTL_LOCALE[locale])
+  );
+  const marsCite = escapeHtml(MARS_QUAKES.source.publisher);
+  const quakeDepth = MOON_QUAKES.shallowDepthKm;
+  sections.push(
+    docSection(
+      'quakes',
+      L({
+        en: 'Quakes of the Moon and Mars',
+        fr: 'Les séismes de la Lune et de Mars',
+        es: 'Los sismos de la Luna y de Marte',
+        'pt-BR': 'Os tremores da Lua e de Marte',
+      }),
+      `<p>${L({
+        en: `For the Moon, the record is the ${moonLink} of NASA (public domain, read on ${moonRead}): ${moonAll} tremors. Galaxy draws the ones with a published place: ${moonShallow} shallow quakes, ${moonNests} deep nests and ${moonCrashes} craft dropped on purpose. The depth of the shallow quakes was not measured, the source assumes ${quakeDepth} km, so they are drawn on the ground; the deep nests are drawn at their published depth, with its margin in the card. We checked each dropped craft against the spot later photographed from orbit: none is more than 15 km off.`,
+        fr: `Pour la Lune, le relevé est l’${moonLink} de la NASA (domaine public, lu le ${moonRead}) : ${moonAll} secousses. Galaxy dessine celles dont le lieu est publié : ${moonShallow} séismes peu profonds, ${moonNests} foyers profonds et ${moonCrashes} engins lâchés exprès. La profondeur des séismes peu profonds n’a pas été mesurée, la source la suppose de ${quakeDepth} km : ils sont donc dessinés au sol. Les foyers profonds sont dessinés à leur profondeur publiée, et la fiche donne sa marge. Nous avons comparé chaque engin lâché avec l’endroit photographié plus tard depuis l’orbite : aucun n’est à plus de 15 km.`,
+        es: `Para la Luna, el registro es el ${moonLink} de la NASA (dominio público, leído el ${moonRead}): ${moonAll} sacudidas. Galaxy dibuja las que tienen un lugar publicado: ${moonShallow} sismos poco profundos, ${moonNests} focos profundos y ${moonCrashes} aparatos lanzados a propósito. La profundidad de los sismos poco profundos no se midió, la fuente la supone de ${quakeDepth} km: por eso se dibujan en el suelo. Los focos profundos se dibujan a su profundidad publicada, y la ficha da su margen. Comparamos cada aparato lanzado con el lugar fotografiado más tarde desde la órbita: ninguno está a más de 15 km.`,
+        'pt-BR': `Para a Lua, o registro é o ${moonLink} da NASA (domínio público, lido em ${moonRead}): ${moonAll} tremores. O Galaxy desenha os que têm um lugar publicado: ${moonShallow} tremores pouco profundos, ${moonNests} focos profundos e ${moonCrashes} aparelhos derrubados de propósito. A profundidade dos tremores pouco profundos não foi medida, a fonte a supõe de ${quakeDepth} km: por isso são desenhados no solo. Os focos profundos são desenhados na sua profundidade publicada, e a ficha dá a margem. Comparamos cada aparelho derrubado com o lugar fotografado mais tarde da órbita: nenhum está a mais de 15 km.`,
+      })}</p><p>${L({
+        en: `For Mars, the record is the ${marsLink} (${marsCite}, 2023; read on ${marsRead}): ${marsAll} tremors, ${marsPlaced} of them with a place. It declares no licence and asks to be cited. When only the direction of a quake is known, the source writes the position of the lander: Galaxy leaves those out. When a probe photographed the crater of a fallen stone, the point is the crater, and the empty circle is where the seismometer had placed it.`,
+        fr: `Pour Mars, le relevé est le ${marsLink} (${marsCite}, 2023 ; lu le ${marsRead}) : ${marsAll} secousses, dont ${marsPlaced} ont un lieu. Il ne déclare pas de licence et demande à être cité. Quand on ne connaît que la direction d’un séisme, la source écrit la position de l’atterrisseur : Galaxy ne les dessine pas. Quand une sonde a photographié le cratère d’une pierre tombée, le point est le cratère, et le rond vide l’endroit où le sismomètre l’avait placée.`,
+        es: `Para Marte, el registro es el ${marsLink} (${marsCite}, 2023; leído el ${marsRead}): ${marsAll} sacudidas, ${marsPlaced} de ellas con un lugar. No declara licencia y pide que se lo cite. Cuando solo se conoce la dirección de un sismo, la fuente escribe la posición del módulo: Galaxy no los dibuja. Cuando una sonda fotografió el cráter de una piedra caída, el punto es el cráter, y el círculo vacío es donde la había situado el sismómetro.`,
+        'pt-BR': `Para Marte, o registro é o ${marsLink} (${marsCite}, 2023; lido em ${marsRead}): ${marsAll} tremores, ${marsPlaced} deles com um lugar. Ele não declara licença e pede para ser citado. Quando só se conhece a direção de um tremor, a fonte escreve a posição do módulo: o Galaxy não os desenha. Quando uma sonda fotografou a cratera de uma pedra caída, o ponto é a cratera, e o círculo vazio é onde o sismômetro a havia situado.`,
       })}</p>`
     )
   );

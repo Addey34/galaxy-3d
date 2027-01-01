@@ -67,7 +67,8 @@ const DICTIONARY = /[\\/]src[\\/]i18n[\\/]dict-(?:card-)?fr\.ts$/;
 const FRENCH_MAP = /^\0virtual:registry-text\/(?:catalogue|card)-fr$/;
 const DATA = /[\\/]src[\\/](?:registry|config)[\\/].+\.json$/;
 const VIRTUAL_DATA = /^\0virtual:/;
-const EXPORTED_JSON = /^export default (.*);$/;
+/** Le JSON d'un module virtuel, seul sur sa ligne : exporté tel quel, ou déplié ensuite (`rows`). */
+const JSON_LINE = /^(export default|const rows =) (.*);$/;
 
 /**
  * Ce que devient un module servi au navigateur, ou `null` s'il ne porte pas de français.
@@ -84,10 +85,10 @@ export function frenchSpacingModule(code: string, id: string): string | null {
   return code
     .split('\n')
     .map((line) => {
-      const json = EXPORTED_JSON.exec(line)?.[1];
+      const [, head, json] = JSON_LINE.exec(line) ?? [];
       return json === undefined
         ? line
-        : `export default ${JSON.stringify(frenchSpacingIn(JSON.parse(json)))};`;
+        : `${head} ${JSON.stringify(frenchSpacingIn(JSON.parse(json)))};`;
     })
     .join('\n');
 }

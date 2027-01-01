@@ -456,6 +456,32 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showQuakes"
+              },
+              "world": {
+                "type": "string",
+                "enum": [
+                  "moon",
+                  "mars"
+                ]
+              },
+              "quake": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Za-z0-9 -]+$"
+              }
+            },
+            "required": [
+              "kind",
+              "world",
+              "quake"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showRoute"
               },
               "route": {

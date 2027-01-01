@@ -175,6 +175,11 @@ export function meteoritePages() {
   const pages = new Map([
     ['https://data.nhm.ac.uk/dataset/metcat', 'Catalogue of Meteorites'],
     ['https://arxiv.org/abs/1804.07229', 'meteorite source regions'],
+    [
+      'https://pds-geosciences.wustl.edu/missions/apollo/seismic_event_catalog.htm',
+      'Seismic Experiment',
+    ],
+    ['https://doi.org/10.12686/a21', 'Mars Seismic Catalogue'],
     ['https://arxiv.org/abs/2508.08409', 'meteorite-asteroid pairs'],
   ]);
   for (const { source, quote } of Object.values(worlds).flatMap(

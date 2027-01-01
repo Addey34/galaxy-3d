@@ -1,0 +1,14 @@
+.bi-quakes-pick {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+}
+.bi-quakes-pick select {
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: var(--surface-bg, rgb(12, 16, 28));
+  color: var(--ink);
+  font: inherit;
+}

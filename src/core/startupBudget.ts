@@ -690,7 +690,12 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'instrumentCanvas',
     reason:
-      'la toile, la carte et le cadrage des couches peintes à plat, partagés par `ui/frontierLayer` et `ui/stoneOrbitLayer` : aucune des deux n’est du démarrage.',
+      'la toile, la carte et le cadrage des couches peintes à plat, partagés par `ui/frontierLayer`, `ui/stoneOrbitLayer` et `ui/quakeLayer` : aucune des trois n’est du démarrage.',
+  },
+  {
+    chunk: 'quakeLayer',
+    reason:
+      'les séismes de la Lune et de Mars (lot 54), peints en 2D, importés par les blocs de la fiche et par une visite qui les montre.',
   },
   {
     chunk: 'stoneOrbitLayer',

@@ -2539,6 +2539,57 @@ export const cardFr: Record<CardMessageKey, string> = {
   'journal.sources':
     'Les événements viennent des relevés dérivés de Galaxy (survols, mises en orbite, contacts, périhélies, périjoves) ; les observations, de ses fiches de produits et profils atmosphériques.',
   'journal.back': 'Revenir au journal',
+  'quakes.label': 'Séismes',
+  'quakes.show': 'Les montrer sur le globe',
+  'quakes.pick': 'Choisir une secousse',
+  'quakes.none': 'Aucune',
+  'quakes.jump': 'Aller à ce jour',
+  'quakes.reading': 'Lecture du relevé…',
+  'quakes.failed':
+    'Le relevé n’a pas pu être lu. Fermez puis rouvrez ce bloc pour réessayer.',
+  'quakes.hours': '{hours} h {minutes} min',
+  'quakes.minutes': '{minutes} minutes',
+  'quakes.lasted': 'Les instruments l’ont sentie pendant {time}.',
+  'quakes.missed':
+    'L’atterrisseur l’avait placée à {distance} de là : c’est le rond vide.',
+  'quakes.doubtful': 'La source hésite avec un autre lieu, loin de celui-ci.',
+  'quakes.name.nest': 'Foyer {id}, à {depth} de profondeur',
+  'quakes.name.sized': '{day}, magnitude {magnitude}',
+  'quakes.nest':
+    'Il est à {depth} sous le sol, à {error} près. {count} secousses ont été notées à ce même endroit.',
+  'quakes.nest.assumed':
+    'Sa profondeur n’a pas pu être mesurée : la source la suppose de {depth}, à {error} près. {count} secousses ont été notées à ce même endroit.',
+  'quakes.nest.place': 'Son lieu est connu à {error} près.',
+  'quakes.story.shallow': 'La Lune a tremblé ici le {day}.',
+  'quakes.story.crash':
+    'Cet engin a été lâché exprès sur la Lune le {day}, pour la faire trembler.',
+  'quakes.story.quake': 'Mars a tremblé ici le {day}.',
+  'quakes.story.impact':
+    'Une pierre est tombée du ciel ici le {day}, et une sonde a photographié le cratère.',
+  'quakes.size.moon':
+    'Magnitude {magnitude} dans la source, environ un de plus sur l’échelle de Richter.',
+  'quakes.size.mars': 'Magnitude {magnitude}.',
+  'quakes.family.quake': 'Séismes',
+  'quakes.family.impact': 'Pierres tombées, cratère photographié',
+  'quakes.family.shallow': 'Peu profonds',
+  'quakes.family.crash': 'Engins lâchés exprès',
+  'quakes.family.nest': 'En profondeur, les plus actifs d’abord',
+  'quakes.moon.lead':
+    'De {from} à {to}, les instruments posés par les équipages d’Apollo ont noté {all} secousses. {deep} venaient des profondeurs, {impacts} de pierres tombées du ciel et {shallow} de séismes peu profonds. Les {others} autres sont d’une nature incertaine ou différente.',
+  'quakes.moon.place':
+    'Celles-ci ont un lieu connu : {shallow} séismes peu profonds, {nests} foyers profonds qui tremblent encore et encore, et {crashes} engins lâchés exprès.',
+  'quakes.moon.legend':
+    'Orange : séismes peu profonds, dessinés au sol. Violet : en profondeur, dessiné à sa vraie profondeur, au bout d’un trait qui part du sol. Croix blanche : engin lâché exprès. Triangle vert : les instruments. Seule la face tournée vers vous est dessinée.',
+  'quakes.moon.margin':
+    'Ces lieux sont approximatifs. La source prévient que les séismes peu profonds ne sont pas connus au degré près, soit {degree} au sol. Leur profondeur non plus n’a pas pu être mesurée : elle la suppose de {depth}.',
+  'quakes.mars.lead':
+    'De {from} à {to}, l’atterrisseur InSight a noté {all} secousses : {quakes} séismes, et {crackles} craquements très brefs. Avec un seul instrument, on sait rarement d’où elles viennent : {placed} ont un lieu.',
+  'quakes.mars.place':
+    '{near} des {of} séismes qui ont un lieu viennent de la même région, à moins de {distance} de {region}, un pays de failles.',
+  'quakes.mars.legend':
+    'Orange : les séismes. Bleu : les pierres tombées dont on a photographié le cratère ; le rond vide est l’endroit où l’atterrisseur les avait placées. Triangle vert : l’atterrisseur. Seule la face tournée vers vous est dessinée.',
+  'quakes.mars.margin':
+    'Le lieu des séismes est approximatif. Deux fois, une sonde a photographié le cratère d’une chute lointaine : l’atterrisseur l’avait placée à {least} et à {most} de là.',
   'stones.title': 'D’où venaient ces pierres',
   'stones.close': 'Fermer les chemins des pierres',
   'stones.pick': 'Choisir une pierre',
