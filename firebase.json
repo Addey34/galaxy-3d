@@ -258,6 +258,15 @@
         ]
       },
       {
+        "source": "/assets/mars-sky/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, must-revalidate"
+          }
+        ]
+      },
+      {
         "source": "/assets/quakes/**",
         "headers": [
           {

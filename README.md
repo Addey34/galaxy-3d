@@ -76,6 +76,8 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
   dessiné.
 - **Pierres filmées** : la fiche de la Terre dessine le chemin que suivaient autour du Soleil des
   météorites dont la chute a été mesurée, avec la marge publiée du point le plus loin.
+- **Une tempête de Mars vue du sol** : dans « Le ciel d'un lieu », deux jours côte à côte à l'endroit d'un rover,
+  avec l'épaisseur de l'air qu'il a mesurée en photographiant le Soleil.
 - **Séismes** : les fiches de la Lune et de Mars montrent sur le globe les secousses dont le lieu est
   publié, les foyers profonds à leur profondeur, et l'erreur de l'instrument quand une photo l'a révélée.
 - **Découverte** : la fiche dit ce que les sources primaires déclarent de la découverte d'un corps

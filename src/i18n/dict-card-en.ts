@@ -233,6 +233,7 @@ export const cardEn = {
   'mars.dust.face': 'See the sunlit side',
   'mars.dust.year':
     'Martian year {year}, from {from} to {to}. Dustiest day: {peak}.',
+  'mars.dust.below': 'See a storm from the ground',
   'mars.dust.show': 'Show the dust',
   'mars.dust.days': 'Days worth seeing',
   'mars.dust.day.before': 'before the storm',
@@ -2295,6 +2296,30 @@ export const cardEn = {
     'Discs have their real width. Stars and distant planets are points: they are drawn larger so you can see them. The rings of Saturn are not drawn.',
   'lab.sky.assume4':
     'Only what the naked eye could see is listed. Brightness is worked out from the share of light each world reflects.',
+  'lab.sky.mars.title': 'A dust storm seen from the ground',
+  'lab.sky.mars.intro':
+    'Three rovers photographed the Sun, day after day, to measure the dust above them. Here is the same place at the same hour, late afternoon, facing the Sun: on the left a clear day, on the right the day you choose. At thickness 1, 37% of the light coming straight down gets through without touching a grain.',
+  'lab.sky.mars.rover': 'Measured by',
+  'lab.sky.mars.slider': 'Day',
+  'lab.sky.mars.worst': 'Thickest day measured',
+  'lab.sky.mars.last': 'The day of the 10.8',
+  'lab.sky.mars.day': '{day} (day {sol} of the mission).',
+  'lab.sky.mars.thick': 'Thickness {tau}.',
+  'lab.sky.mars.said':
+    'Thickness {tau}, given by the rover’s team; the archive stops five days earlier.',
+  'lab.sky.mars.share':
+    'Share of the direct Sun that reaches the ground: {share}.',
+  'lab.sky.mars.under': 'less than {v}',
+  'lab.sky.mars.energy': 'What Opportunity’s panels still produced, June 2018',
+  'lab.sky.mars.power': '{day}: thickness {tau}, {v} watt-hours',
+  'lab.sky.mars.here': 'On {day}, {rover} measured a thickness of {tau} here.',
+  'lab.sky.mars.limits':
+    'The thickness is measured, in near-infrared light. The share of direct Sun follows from it. How dark the sky looks is calculated, for grains that send back 94% of the light they receive, and the ochre is a chosen colour.',
+  'lab.sky.mars.panels':
+    'The thicknesses the team gave day by day are not quite those of the archive, recomputed in December 2018. The panels lost more than the sky did: dust also settled on them.',
+  'lab.sky.mars.sources': 'Measurements and energy:',
+  'lab.sky.mars.read': 'Read on {date}.',
+  'lab.sky.mars.failed': 'The rovers’ measurements could not be loaded.',
   'lab.sky.here': 'See the sky from here',
   'lab.sky.wind.n': 'north',
   'lab.sky.wind.ne': 'north-east',

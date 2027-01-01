@@ -226,6 +226,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'mars.dust.face': 'Ver a face iluminada',
   'mars.dust.year':
     'Ano marciano {year}, de {from} a {to}. Dia com mais poeira: {peak}.',
+  'mars.dust.below': 'Ver uma tempestade do chão',
   'mars.dust.show': 'Mostrar a poeira',
   'mars.dust.days': 'Dias para ver',
   'mars.dust.day.before': 'antes da tempestade',
@@ -2284,6 +2285,30 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Os discos têm sua largura real. As estrelas e os planetas distantes são pontos: são desenhados maiores para serem vistos. Os anéis de Saturno não são desenhados.',
   'lab.sky.assume4':
     'Só é citado o que o olho nu poderia ver. O brilho é calculado a partir da parte da luz que cada mundo reflete.',
+  'lab.sky.mars.title': 'Uma tempestade de poeira vista do chão',
+  'lab.sky.mars.intro':
+    'Três rovers fotografaram o Sol, dia após dia, para medir a poeira acima deles. Este é o mesmo lugar na mesma hora, no fim da tarde, de frente para o Sol: à esquerda um dia claro, à direita o dia que você escolher. Com espessura 1, 37% da luz que cai a prumo passa sem tocar um grão.',
+  'lab.sky.mars.rover': 'Medido por',
+  'lab.sky.mars.slider': 'Dia',
+  'lab.sky.mars.worst': 'O dia medido mais espesso',
+  'lab.sky.mars.last': 'O dia do 10,8',
+  'lab.sky.mars.day': '{day} (dia {sol} da missão).',
+  'lab.sky.mars.thick': 'Espessura {tau}.',
+  'lab.sky.mars.said':
+    'Espessura {tau}, informada pela equipe do rover; o arquivo termina cinco dias antes.',
+  'lab.sky.mars.share': 'Parte do Sol direto que chega ao chão: {share}.',
+  'lab.sky.mars.under': 'menos de {v}',
+  'lab.sky.mars.energy':
+    'O que os painéis do Opportunity ainda produziam, junho de 2018',
+  'lab.sky.mars.power': '{day}: espessura {tau}, {v} watts-hora',
+  'lab.sky.mars.here': 'Em {day}, o {rover} mediu aqui uma espessura de {tau}.',
+  'lab.sky.mars.limits':
+    'A espessura é medida, em luz infravermelha próxima. A parte de Sol direto decorre dela. A escuridão do céu é calculada, para grãos que devolvem 94% da luz que recebem, e o ocre é uma cor escolhida.',
+  'lab.sky.mars.panels':
+    'As espessuras que a equipe dava dia a dia não são exatamente as do arquivo, recalculadas em dezembro de 2018. Os painéis perderam mais que o céu: a poeira também se depositava neles.',
+  'lab.sky.mars.sources': 'Medições e energia:',
+  'lab.sky.mars.read': 'Lido em {date}.',
+  'lab.sky.mars.failed': 'Não foi possível carregar as medições dos rovers.',
   'lab.sky.here': 'Ver o céu daqui',
   'lab.sky.wind.n': 'norte',
   'lab.sky.wind.ne': 'nordeste',

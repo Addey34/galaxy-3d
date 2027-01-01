@@ -60,7 +60,7 @@ export function setupCardBlocks(
   setupNotablePlacesBlock(api, bodyInfo, observation);
   setupRingBlock(api, bodyInfo);
   setupSunSpotsBlock(api, bodyInfo);
-  setupMarsDustBlock(api, bodyInfo);
+  setupMarsDustBlock(api, bodyInfo, observation);
   setupCometTailsBlock(api, bodyInfo);
   setupMoonShadowsBlock(api, bodyInfo);
   setupInteriorBlock(api, bodyInfo);

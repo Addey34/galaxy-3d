@@ -180,6 +180,14 @@ export function meteoritePages() {
       'Seismic Experiment',
     ],
     ['https://doi.org/10.12686/a21', 'Mars Seismic Catalogue'],
+    [
+      'https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-pancam-5-atmos-opacity-v1/merao_1xxx/',
+      'merao_1xxx',
+    ],
+    [
+      'https://www.planetary.org/articles/06-mer-update-planet-encircling-dust-cloud',
+      '645 watt-hours',
+    ],
     ['https://arxiv.org/abs/2508.08409', 'meteorite-asteroid pairs'],
   ]);
   for (const { source, quote } of Object.values(worlds).flatMap(

@@ -778,6 +778,16 @@ InSight Mission; V14 2023-04-01. ETHZ, IPGP, JPL, ICL, Univ. Bristol. <https://d
 2027-01-01). The catalogue declares no licence and asks for this citation. Only the date, place and magnitude of
 the located events and the counts by type are kept.
 
+**Dust above three Mars rovers** (`public/assets/mars-sky/rovers.json`). Spirit and Opportunity: Pancam
+atmospheric opacity, volume `MERAO_1xxx`, NASA Planetary Data System, Geosciences Node
+(<https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-pancam-5-atmos-opacity-v1/merao_1xxx/>), public domain.
+Curiosity: M. Lemmon, "Mars Science Laboratory aerosol optical depths", Mendeley Data, version 3, 2024
+(<https://doi.org/10.17632/tbh3pg39xc.3>), CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Read on
+2027-01-01. Changes made by `scripts/generate-mars-sky.mjs`: one value per Martian day, the median of that day's
+measurements; images without a measurement left out. The four energy figures of June 2018 are those the
+Opportunity team gave to The Planetary Society
+(<https://www.planetary.org/articles/06-mer-update-planet-encircling-dust-cloud>).
+
 **Impact craters** (`public/assets/craters/earth.json`). Adapted from Table 1 of M. Schmieder and
 D. A. Kring, "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial
 Impact Structures and Deposits", Astrobiology 20, 91-141 (2020)
