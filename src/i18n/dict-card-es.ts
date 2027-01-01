@@ -2621,6 +2621,36 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.sources':
     'Los eventos proceden de los registros derivados de Galaxy (sobrevuelos, inserciones en órbita, contactos, perihelios, perijovios); las observaciones, de sus fichas de productos y perfiles atmosféricos.',
   'journal.back': 'Volver al diario',
+  'newcraters.label': 'Cráteres nuevos',
+  'newcraters.lead':
+    '{count} agujeros encontrados al comparar fotos tomadas desde la órbita: en la primera, el suelo está intacto; en la siguiente, ha caído una piedra. Según los temblores que sintió la sonda InSight, cada año se abren en todo el planeta de {least} a {most} agujeros de más de {width} de ancho.',
+  'newcraters.legend':
+    'Cuanto más grande el punto, más ancho el agujero. En azul: se vio hielo, con seguridad o quizá. Círculo vacío: un cráter que se puede ver de cerca.',
+  'newcraters.pick': 'Elegir un cráter',
+  'newcraters.none': 'Ninguno',
+  'newcraters.group.close': 'Para ver de cerca',
+  'newcraters.group.largest': 'Los más anchos',
+  'newcraters.group.dated': 'Los mejor fechados',
+  'newcraters.group.ice': 'Con hielo',
+  'newcraters.name': '{width}, cerca de {near}',
+  'newcraters.name.december-2021': 'Cráter del 24 de diciembre de 2021',
+  'newcraters.name.march-2012': 'Cráter de marzo de 2012',
+  'newcraters.width': 'Mide unos {width} de ancho.',
+  'newcraters.cluster':
+    'La piedra se rompió en el aire y abrió varios agujeros. Entera, habría abierto uno solo de {width} de ancho.',
+  'newcraters.between': 'Foto sin el cráter: {from}. Foto con él: {to}.',
+  'newcraters.undated':
+    'Sus fechas no son fiables: aquí el catálogo cita fotos de otro lugar.',
+  'newcraters.ice.yes': 'Se vio hielo allí.',
+  'newcraters.ice.maybe': 'Quizá se vea hielo allí.',
+  'newcraters.small':
+    'Es demasiado pequeño para el mapa del globo: solo se ve su región.',
+  'newcraters.story.december-2021':
+    'Una piedra de {small} a {big} cayó aquí el 24 de diciembre de 2021. La sonda InSight, a lo lejos, sintió temblar el suelo. El agujero mide {width} de ancho y {depth} de profundidad. Los restos volaron hasta {far}. Muy de cerca, los puntos claros de alrededor son bloques de hielo.',
+  'newcraters.story.march-2012':
+    'La cámara que vigila el tiempo en Marte vio aparecer una mancha oscura de unos {stain}, entre el 27 y el 28 de marzo de 2012. En el centro, fotos más cercanas mostraron este agujero, de {width} en su parte más ancha, y un enjambre de pequeños.',
+  'newcraters.margin':
+    'El catálogo da el centro de la foto, hasta a dos kilómetros del agujero. El lugar de los {count} cráteres que se ven de cerca se leyó en su imagen.',
   'flashes.label': 'Destellos de impacto',
   'flashes.lead':
     'Cuando una piedra del espacio golpea la noche de la Luna, el destello se ve desde la Tierra. La NASA filmó {nasa} de 2005 a 2020, y el observatorio de Atenas otros {athens} de 2019 a 2023. Fuera de las lluvias de meteoros, caen unas {rate} piedras por hora en toda la Luna.',

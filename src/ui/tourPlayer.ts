@@ -54,6 +54,7 @@ import type { QuakeLayer } from './quakeLayer';
 import type { FlareLayer } from './sunFlareLayer';
 import type { AncientEarthLayer } from './ancientEarthLayer';
 import type { MoonFlashLayer } from './moonFlashLayer';
+import type { NewCraterLayer } from './newCraterLayer';
 import type { VolcanoLayer } from './volcanoLayer';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
@@ -305,6 +306,7 @@ export function setupTourPlayer(
   let quakes: QuakeLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
   let moonFlashes: MoonFlashLayer | undefined;
+  let newCraters: NewCraterLayer | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
@@ -477,6 +479,7 @@ export function setupTourPlayer(
       case 'showQuakes':
       case 'showVolcanoes':
       case 'showMoonFlashes':
+      case 'showNewCraters':
       case 'showAncientEarth':
       case 'showPlates':
       case 'showFlares':
@@ -594,6 +597,7 @@ export function setupTourPlayer(
     quakes?.hide();
     volcanoes?.hide();
     moonFlashes?.hide();
+    newCraters?.hide();
     ancientEarth?.hide();
     ancientEarth?.hidePlates();
     flares?.hide();
@@ -843,6 +847,21 @@ export function setupTourPlayer(
         const mark = chunk.pickMark(file, id);
         moonFlashes!.show(file, mark);
         return !!mark && placeDive.dive(chunk.flashPlace(mark));
+      },
+      showNewCraters: async (id) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./newCraterLayer').catch(() => null);
+        newCraters ??= chunk?.newCraterLayer(globeEnvironment);
+        const file = await newCraters?.load().catch(() => null);
+        if (!chunk || !file || run.cancelled) return false;
+        const crater = chunk.pickNewCrater(file, id);
+        newCraters!.show(file, crater);
+        return !!crater && placeDive.dive(chunk.newCraterPlace(crater));
       },
       showAncientEarth: async (view, again) => {
         if (xrTourBridge.isPresenting()) {

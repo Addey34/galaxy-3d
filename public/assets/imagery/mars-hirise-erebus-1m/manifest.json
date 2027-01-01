@@ -1,0 +1,166 @@
+{
+  "id": "mars-hirise-erebus-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_073578_2155_ESP_073077_2155/ESP_073077_2155_RED_C_01_ORTHO.tif",
+    "bytes": 59822653,
+    "sha256": "a30ac4cb5f497319bc373cdb73b4f57bcd11c12265bac0fc46c418973182d46a",
+    "width": 7620,
+    "height": 10943,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_073077_2155_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 7620,
+    "productHeight": 10943,
+    "window": {
+      "west": -170.24107,
+      "east": -170.104211,
+      "south": 34.996518,
+      "north": 35.193089
+    },
+    "pixelsPerDegree": 55671.318709719024,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.000014194305876458202,
+      "MINIMUM_LATITUDE": -0.000006919029971186319,
+      "EASTERNMOST_LONGITUDE": 0.00002648609395805579,
+      "WESTERNMOST_LONGITUDE": 0.000011497125285586662
+    }
+  },
+  "region": {
+    "bbox": [
+      -170.859375,
+      34.453125,
+      -169.453125,
+      35.859375
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.47306,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 95.134,
+      "regionMean": 201.103,
+      "samples": 639,
+      "correlation": 0.374,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 64571356,
+      "nullSamples": 18814304,
+      "meanReflectance": 201.31930419735957,
+      "maxReflectance": 256,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 4,
+        "skipped": 0,
+        "filled": 4
+      },
+      "9": {
+        "written": 4,
+        "skipped": 0,
+        "filled": 4
+      },
+      "10": {
+        "written": 4,
+        "skipped": 0,
+        "filled": 4
+      },
+      "11": {
+        "written": 6,
+        "skipped": 0,
+        "filled": 6
+      },
+      "12": {
+        "written": 17,
+        "skipped": 3,
+        "filled": 14
+      },
+      "13": {
+        "written": 58,
+        "skipped": 12,
+        "filled": 29
+      },
+      "14": {
+        "written": 202,
+        "skipped": 45,
+        "filled": 58
+      },
+      "15": {
+        "written": 749,
+        "skipped": 213,
+        "filled": 118
+      },
+      "16": {
+        "written": 2876,
+        "skipped": 774,
+        "filled": 236
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 77,
+        "column": 13
+      },
+      {
+        "level": 16,
+        "row": 19967,
+        "column": 3583
+      }
+    ],
+    "provenance": {
+      "site": "crater of 24 December 2021",
+      "imageStart": "2022-02-27T12:20:47Z",
+      "imageStop": "2022-02-27T12:22:25Z",
+      "incidenceDeg": 63.41,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/",
+      "datesNote": "L'archive ne sert pas l'heure de cette photo HiRISE : intervalle de l'image CTX U05_073077_2154_XI_35N170W, prise sur la même orbite (73077), au même endroit."
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "caea3c3e1e57",
+  "tileCount": 3920,
+  "totalBytes": 14990912
+}

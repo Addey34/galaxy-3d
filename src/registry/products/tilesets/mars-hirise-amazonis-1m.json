@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mars-hirise-amazonis-1m",
+  "type": "tileset",
+  "body": "mars",
+  "title": "HiRISE orthoimage, crater of March 2012, 1 m (ESP_036336_1835), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "tintFromBase": true,
+  "coverage": {
+    "bbox": [
+      -141.328125,
+      2.8125,
+      -139.921875,
+      3.515625
+    ]
+  },
+  "mission": "Mars Reconnaissance Orbiter",
+  "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-amazonis-1m/85c82e25562e/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 16
+  },
+  "publishedPixelsPerDegree": 58582.56,
+  "acquired": {
+    "interval": [
+      [
+        "2014-04-27T20:12:13Z",
+        "2014-04-27T20:12:21Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mars-hirise-amazonis-1m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.uahirise.org/dtm/"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_036481_1835_ESP_036336_1835/ESP_036336_1835_RED_C_01_ORTHO.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.uahirise.org/"
+    }
+  ],
+  "verified": "2027-01-01"
+}

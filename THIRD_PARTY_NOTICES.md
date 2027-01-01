@@ -819,6 +819,15 @@ by `scripts/generate-moon-flashes.mjs`: only the validated flashes of NELIOTA ar
 and crater sizes; the nearest named crater is added. The three new craters, their photographs and the height of their
 ground are products of the Lunar Reconnaissance Orbiter Camera (NASA/GSFC/Arizona State University), public domain.
 
+**New craters on Mars** (`public/assets/mars-new-craters/craters.json`). Adapted from "New Craters on Mars: An Updated
+Catalog" by I. J. Daubar et al. (2022), <https://doi.org/10.5281/zenodo.6604912>, CC BY 4.0
+(<https://creativecommons.org/licenses/by/4.0/>), read on 2027-01-01. Changes made by
+`scripts/generate-mars-new-craters.mjs`: rounded values, one latitude corrected, no dates for five rows that name images
+of another place, the nearest named feature added, and for four craters the position read on the image. The crater of 24
+December 2021 is added from NASA pages. The photographs are HiRISE orthoimages (NASA/JPL-Caltech/University of Arizona)
+converted by USGS Astrogeology, CC0. The number of craters per year is from G. Zenhäusern et al., Nature Astronomy
+(2024), <https://doi.org/10.1038/s41550-024-02301-z>, CC BY 4.0.
+
 **Solar flares** (`public/assets/sun/flares.json`). Derived from the GOES Flare Report (E. Lucas and J. Machol, NOAA
 National Centers for Environmental Information), read on 2027-01-01: "These data may be redistributed and used without
 restriction." Changes made by `scripts/generate-solar-flares.mjs`: classes M and X only, places turned into Carrington

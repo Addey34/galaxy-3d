@@ -1,0 +1,236 @@
+{
+  "id": "new-craters-064",
+  "additive": true,
+  "note": "Un seul jeu de répertoires hachés immuables, additif : aucun fichier publié n’est remplacé ni supprimé. Rien n’est publié par ce fichier.",
+  "totals": {
+    "regions": 9,
+    "objects": 26104,
+    "bytes": 108110945
+  },
+  "regions": [
+    {
+      "id": "mars-hirise-amazonis-1m",
+      "body": "mars",
+      "hash": "85c82e25562e",
+      "destination": "assets/imagery/mars-hirise-amazonis-1m/85c82e25562e/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-amazonis-1m/85c82e25562e/",
+      "mime": "image/jpeg",
+      "count": 5698,
+      "totalBytes": 36717061,
+      "tilesPerLevel": {
+        "8": 2,
+        "9": 3,
+        "10": 6,
+        "11": 10,
+        "12": 26,
+        "13": 85,
+        "14": 296,
+        "15": 1087,
+        "16": 4183
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-amazonis-1m/objects.json",
+      "inventorySha256": "4db13cec62a1251684ef4270c5aa909a77b5d6c24c5b0596221b46db0cf5fbc3"
+    },
+    {
+      "id": "mars-hirise-erebus-1m",
+      "body": "mars",
+      "hash": "caea3c3e1e57",
+      "destination": "assets/imagery/mars-hirise-erebus-1m/caea3c3e1e57/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-erebus-1m/caea3c3e1e57/",
+      "mime": "image/jpeg",
+      "count": 3920,
+      "totalBytes": 14990912,
+      "tilesPerLevel": {
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 6,
+        "12": 17,
+        "13": 58,
+        "14": 202,
+        "15": 749,
+        "16": 2876
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-erebus-1m/objects.json",
+      "inventorySha256": "c51923e86c47e680a1793a14aa0499ab3d4e7d13415349f2523dd5486afc1bc7"
+    },
+    {
+      "id": "mars-hirise-erebus-25cm",
+      "body": "mars",
+      "hash": "4f5cba6d6ed7",
+      "destination": "assets/imagery/mars-hirise-erebus-25cm/4f5cba6d6ed7/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-erebus-25cm/4f5cba6d6ed7/",
+      "mime": "image/jpeg",
+      "count": 6400,
+      "totalBytes": 16162524,
+      "tilesPerLevel": {
+        "17": 1280,
+        "18": 5120
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-erebus-25cm/objects.json",
+      "inventorySha256": "4ce0a835b9d92934a64e10abcd8d449911c5c3495601f9c01d54f364b1590f53"
+    },
+    {
+      "id": "mars-hirise-kalpin-1m",
+      "body": "mars",
+      "hash": "d603da2e90fd",
+      "destination": "assets/imagery/mars-hirise-kalpin-1m/d603da2e90fd/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-kalpin-1m/d603da2e90fd/",
+      "mime": "image/jpeg",
+      "count": 1444,
+      "totalBytes": 8659634,
+      "tilesPerLevel": {
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 4,
+        "12": 9,
+        "13": 24,
+        "14": 77,
+        "15": 280,
+        "16": 1047
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-kalpin-1m/objects.json",
+      "inventorySha256": "2334aa697627e03d4b8808fdcd70eb76c899e50edb52f8d5ff7af8262821bdc1"
+    },
+    {
+      "id": "mars-hirise-kalpin-25cm",
+      "body": "mars",
+      "hash": "6f8b59ff4a45",
+      "destination": "assets/imagery/mars-hirise-kalpin-25cm/6f8b59ff4a45/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-kalpin-25cm/6f8b59ff4a45/",
+      "mime": "image/jpeg",
+      "count": 1280,
+      "totalBytes": 5368395,
+      "tilesPerLevel": {
+        "17": 256,
+        "18": 1024
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-kalpin-25cm/objects.json",
+      "inventorySha256": "5efc148fe428d4e8a22687bb1876162d86d8f2fbb695b6472d49487564c9290a"
+    },
+    {
+      "id": "mars-hirise-protonilus-1m",
+      "body": "mars",
+      "hash": "d7e2ed44b375",
+      "destination": "assets/imagery/mars-hirise-protonilus-1m/d7e2ed44b375/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-protonilus-1m/d7e2ed44b375/",
+      "mime": "image/jpeg",
+      "count": 1544,
+      "totalBytes": 8972483,
+      "tilesPerLevel": {
+        "8": 1,
+        "9": 2,
+        "10": 2,
+        "11": 6,
+        "12": 10,
+        "13": 24,
+        "14": 84,
+        "15": 296,
+        "16": 1119
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-protonilus-1m/objects.json",
+      "inventorySha256": "0500841a9710e618c87b2205ba017aa6b9c692f6ce2d3df88f056167589bf68f"
+    },
+    {
+      "id": "mars-hirise-protonilus-25cm",
+      "body": "mars",
+      "hash": "d3536cba1b5d",
+      "destination": "assets/imagery/mars-hirise-protonilus-25cm/d3536cba1b5d/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-protonilus-25cm/d3536cba1b5d/",
+      "mime": "image/jpeg",
+      "count": 1800,
+      "totalBytes": 6499697,
+      "tilesPerLevel": {
+        "17": 360,
+        "18": 1440
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-protonilus-25cm/objects.json",
+      "inventorySha256": "f4d2147b18b2f55e86fadb53d479d0e9e2e56d9cda9623764f702ddb88b628a7"
+    },
+    {
+      "id": "mars-hirise-tithoniae-1m",
+      "body": "mars",
+      "hash": "ed216195e138",
+      "destination": "assets/imagery/mars-hirise-tithoniae-1m/ed216195e138/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-tithoniae-1m/ed216195e138/",
+      "mime": "image/jpeg",
+      "count": 2018,
+      "totalBytes": 5561698,
+      "tilesPerLevel": {
+        "8": 1,
+        "9": 1,
+        "10": 2,
+        "11": 4,
+        "12": 11,
+        "13": 32,
+        "14": 108,
+        "15": 387,
+        "16": 1472
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-tithoniae-1m/objects.json",
+      "inventorySha256": "c439e6b55af124f7360098fd24f006b8155331cf047f37cd5bab2e8fad2eec56"
+    },
+    {
+      "id": "mars-hirise-tithoniae-25cm",
+      "body": "mars",
+      "hash": "1ee75b73e5c0",
+      "destination": "assets/imagery/mars-hirise-tithoniae-25cm/1ee75b73e5c0/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-tithoniae-25cm/1ee75b73e5c0/",
+      "mime": "image/jpeg",
+      "count": 2000,
+      "totalBytes": 5178541,
+      "tilesPerLevel": {
+        "17": 400,
+        "18": 1600
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
+      ],
+      "inventory": "scripts/pending-publication/mars-hirise-tithoniae-25cm/objects.json",
+      "inventorySha256": "7050bbb1bad1198eb2a65e8d915924a235d0110668e6bf882c418d525def77c7"
+    }
+  ]
+}

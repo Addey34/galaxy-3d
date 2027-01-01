@@ -38,6 +38,7 @@ import { setupPlacesBlock } from './placesBlock';
 import { setupPositionProvenance } from './positionProvenance';
 import { setupQuakesBlock } from './quakesBlock';
 import { setupMoonFlashesBlock } from './moonFlashesBlock';
+import { setupNewCratersBlock } from './newCratersBlock';
 import { setupVolcanoesBlock } from './volcanoesBlock';
 import { setupRingBlock } from './ringBlock';
 import { setupSamplesBlock } from './samplesBlock';
@@ -73,6 +74,7 @@ export function setupCardBlocks(
   setupStonesBlock(api, bodyInfo, observation);
   setupQuakesBlock(api, bodyInfo);
   setupMoonFlashesBlock(api, bodyInfo);
+  setupNewCratersBlock(api, bodyInfo);
   setupAncientEarthBlock(api, bodyInfo);
   setupVolcanoesBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);

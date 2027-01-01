@@ -2614,6 +2614,37 @@ export const cardEn = {
   'journal.sources':
     'Events come from Galaxy’s derived records (flybys, orbit insertions, contacts, perihelia, perijoves); observations come from its product records and atmosphere profiles.',
   'journal.back': 'Back to the journal',
+  'newcraters.label': 'New craters',
+  'newcraters.lead':
+    '{count} holes found by comparing photos taken from orbit: in the first one the ground is untouched, in the next one a stone has fallen. From the tremors felt by the InSight probe, {least} to {most} holes more than {width} wide are dug each year across the whole planet.',
+  'newcraters.legend':
+    'The bigger the dot, the wider the hole. Blue: ice was seen there, for certain or perhaps. Empty circle: a crater you can see up close.',
+  'newcraters.pick': 'Choose a crater',
+  'newcraters.none': 'None',
+  'newcraters.group.close': 'To see up close',
+  'newcraters.group.largest': 'The widest',
+  'newcraters.group.dated': 'The best dated',
+  'newcraters.group.ice': 'With ice',
+  'newcraters.name': '{width}, near {near}',
+  'newcraters.name.december-2021': 'Crater of 24 December 2021',
+  'newcraters.name.march-2012': 'Crater of March 2012',
+  'newcraters.width': 'It is about {width} wide.',
+  'newcraters.cluster':
+    'The stone broke up in the air and dug several holes. Whole, it would have dug a single one {width} wide.',
+  'newcraters.between':
+    'Photo without the crater: {from}. Photo with it: {to}.',
+  'newcraters.undated':
+    'Its dates are not reliable: here the catalogue names photos of another place.',
+  'newcraters.ice.yes': 'Ice was seen there.',
+  'newcraters.ice.maybe': 'It may show some ice.',
+  'newcraters.small':
+    'It is too small for the map of the globe: you only see its region.',
+  'newcraters.story.december-2021':
+    'A stone {small} to {big} across fell here on 24 December 2021. The InSight probe, far away, felt the ground shake. The hole is {width} wide and {depth} deep. Debris flew as far as {far}. From very close, the pale specks around it are blocks of ice.',
+  'newcraters.story.march-2012':
+    'The camera that watches the weather on Mars saw a dark stain about {stain} wide appear between 27 and 28 March 2012. In the middle, photos from closer up then showed this hole, {width} across at its widest, and a swarm of small ones.',
+  'newcraters.margin':
+    'The catalogue gives the centre of the photo, up to two kilometres from the hole. The place of the {count} craters to see up close was read on their image.',
   'flashes.label': 'Impact flashes',
   'flashes.lead':
     'When a stone from space hits the night side of the Moon, the flash can be seen from Earth. NASA filmed {nasa} of them from 2005 to 2020, and the Athens observatory {athens} more from 2019 to 2023. Outside meteor showers, about {rate} stones an hour fall on the whole Moon.',

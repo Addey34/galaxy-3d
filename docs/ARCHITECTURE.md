@@ -11605,6 +11605,16 @@ qui a lieu à l'heure de la scène.
 
 **Limites.** Ce sont des reconstitutions. Aux âges anciens la longitude est un choix du modèle : la fiche ne donne que la latitude. Un sol plus jeune que l'âge montré n'a pas de place (`born`), et la fiche le dit.
 
+## Les cratères neufs de Mars (lot 64, 2027-01-01)
+
+**Ce que voit l'utilisateur.** La fiche de Mars a un bloc « Cratères neufs » : un point par trou né entre deux photos, plus gros s'il est plus large, bleu si on y a vu de la glace, et un cercle vide autour de ceux qu'une image fine montre de près. La visite `mars-new-craters` s'en sert (étape `showNewCraters`, avec ou sans `crater`), à l'heure exacte de chaque photo : les ombres du globe sont celles de l'image.
+
+**La donnée** (`scripts/generate-mars-new-craters.mjs`, `public/assets/mars-new-craters/craters.json`). Le classeur de Daubar et al. 2022 (Zenodo, CC BY 4.0), lu sans dépendance, et deux pages de la NASA dont chaque nombre est cherché avec sa phrase. Témoins : les comptes de l'article ; les quatre derniers chiffres du nom d'une image HiRISE disent sa latitude (une faute de frappe d'un degré s'y est vue) ; le nom d'une image CTX dit son lieu (cinq lignes citent des photos d'ailleurs : elles n'ont pas de date).
+
+**Les photos.** Neuf jeux de tuiles `mars-hirise-{erebus,amazonis,protonilus,tithoniae,kalpin}-*`, publication `new-craters-064`, sur `galaxy-data` : 1 m par pixel (niveaux 8 à 16), et 0,25 m (niveaux 17 et 18) autour de quatre cratères. Le cadre fin doit tenir dans les tuiles que le large a VRAIMENT écrites : une ortho-image est penchée, ses coins manquent. La fiche du large s'écrit avant que la recette ne déclare le fin.
+
+**Pièges.** Le catalogue donne le centre de la photo, jusqu'à 1,7 km du trou : la place des cratères à voir de près est lue sur l'image. Le catalogue de séismes d'InSight met le cratère du 24 décembre 2021 à 18 km du vrai : `quakes:generate` prend la place lue sur l'image. Le site de *Nature* oppose un contrôle anti-robot aux scripts : le résumé se lit à Europe PMC.
+
 ## Les éclairs d'impact sur la Lune (lot 62, 2027-01-01)
 
 **Ce que voit l'utilisateur.** La fiche de la Lune a un bloc « Éclairs d'impact » : les éclairs filmés depuis la Terre, en points sur le globe (la taille suit la durée, le bleu dit une pluie nommée), et trois cratères neufs cerclés. En choisir un y plonge ; un bouton mène à l'instant de l'éclair, un autre au matin du lieu. La visite `moon-flashes` s'en sert (étape `showMoonFlashes`, avec ou sans `place`).

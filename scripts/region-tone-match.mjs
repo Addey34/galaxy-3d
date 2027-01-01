@@ -65,16 +65,25 @@ const lat1 = tileIndexAt(
   base.matrix
 );
 const baseSamples = [];
+// Une image fine couvre des centaines de tuiles : au-delà de douze millions de points, un sur n suffit à deux moyennes.
+const stride = Math.ceil(
+  Math.sqrt(
+    ((lat1.row - lat0.row + 1) *
+      (lat1.column - lat0.column + 1) *
+      base.matrix.tileSizePx ** 2) /
+      12e6
+  )
+);
 for (let row = lat0.row; row <= lat1.row; row += 1)
   for (let column = lat0.column; column <= lat1.column; column += 1) {
     const index = { level, row, column };
     const { data, info, bounds } = await readTile(index);
     const dLon = (bounds.east - bounds.west) / info.width;
     const dLat = (bounds.north - bounds.south) / info.height;
-    for (let y = 0; y < info.height; y += 1) {
+    for (let y = 0; y < info.height; y += stride) {
       const lat = bounds.north - (y + 0.5) * dLat;
       if (lat > src.latTop || lat < latSouth) continue;
-      for (let x = 0; x < info.width; x += 1) {
+      for (let x = 0; x < info.width; x += stride) {
         const lon = bounds.west + (x + 0.5) * dLon;
         if (lon < src.lonWest || lon > lonEast) continue;
         const i = (y * info.width + x) * info.channels;

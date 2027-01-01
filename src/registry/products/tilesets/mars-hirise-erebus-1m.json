@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mars-hirise-erebus-1m",
+  "type": "tileset",
+  "body": "mars",
+  "title": "HiRISE orthoimage, crater of 24 December 2021, 1 m (ESP_073077_2155), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "tintFromBase": true,
+  "coverage": {
+    "bbox": [
+      -170.859375,
+      34.453125,
+      -169.453125,
+      35.859375
+    ]
+  },
+  "mission": "Mars Reconnaissance Orbiter",
+  "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-erebus-1m/caea3c3e1e57/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 16
+  },
+  "publishedPixelsPerDegree": 55671.32,
+  "acquired": {
+    "interval": [
+      [
+        "2022-02-27T12:20:47Z",
+        "2022-02-27T12:22:25Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mars-hirise-erebus-1m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.uahirise.org/dtm/"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_073578_2155_ESP_073077_2155/ESP_073077_2155_RED_C_01_ORTHO.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.uahirise.org/"
+    }
+  ],
+  "verified": "2027-01-01"
+}

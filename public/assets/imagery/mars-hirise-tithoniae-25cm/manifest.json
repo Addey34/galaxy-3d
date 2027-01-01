@@ -1,0 +1,114 @@
+{
+  "id": "mars-hirise-tithoniae-25cm",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012282_1775_ESP_011425_1775/ESP_011425_1775_RED_A_01_ORTHO.tif",
+    "bytes": 369323017,
+    "sha256": "f0ddd9236aa4173849bdf700f9c22aca53015476dfa0f9f989c344e6a7185dbf",
+    "width": 6442,
+    "height": 6442,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_011425_1775_RED_A_01_ORTHO",
+    "productVersion": "1.0",
+    "productCreated": null,
+    "productWidth": 23000,
+    "productHeight": 31634,
+    "window": {
+      "west": -81.754761,
+      "east": -81.727295,
+      "south": -2.367554,
+      "north": -2.340088
+    },
+    "pixelsPerDegree": 234323.0081155809,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.0000015264083961241681,
+      "MINIMUM_LATITUDE": -2.304761688165513e-7,
+      "EASTERNMOST_LONGITUDE": 0.000002089022117957029,
+      "WESTERNMOST_LONGITUDE": -2.7825892345845205e-7
+    }
+  },
+  "region": {
+    "bbox": [
+      -81.7547607421875,
+      -2.3675537109375,
+      -81.727294921875,
+      -2.340087890625
+    ],
+    "levels": [
+      17,
+      18
+    ],
+    "writtenLevels": [
+      17,
+      18
+    ],
+    "fill": {
+      "base": "mars-hirise-tithoniae-1m",
+      "level": 16
+    },
+    "dnPerUnit": 0.86241,
+    "toneMatch": {
+      "reference": "mars-hirise-tithoniae-1m, niveau 16",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 124.356,
+      "regionMean": 144.196,
+      "samples": 6553600,
+      "correlation": 0.938,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 41499364,
+      "nullSamples": 0,
+      "meanReflectance": 144.2031879331934,
+      "maxReflectance": 199,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "17": {
+        "written": 400,
+        "skipped": 0
+      },
+      "18": {
+        "written": 1600,
+        "skipped": 0
+      }
+    },
+    "probes": [
+      {
+        "level": 17,
+        "row": 67249,
+        "column": 71549
+      },
+      {
+        "level": 18,
+        "row": 134499,
+        "column": 143099
+      }
+    ],
+    "provenance": {
+      "site": "new crater with dark rays",
+      "imageStart": "2009-01-02T17:55:12Z",
+      "imageStop": "2009-01-02T17:55:15Z",
+      "incidenceDeg": 58.06,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 17,
+  "maxLevel": 18,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "1ee75b73e5c0",
+  "tileCount": 2000,
+  "totalBytes": 5178541
+}

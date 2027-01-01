@@ -516,6 +516,23 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showNewCraters"
+              },
+              "crater": {
+                "type": "string",
+                "minLength": 2
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showAncientEarth"
               },
               "age": {

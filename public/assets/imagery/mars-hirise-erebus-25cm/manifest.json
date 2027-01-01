@@ -1,0 +1,115 @@
+{
+  "id": "mars-hirise-erebus-25cm",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_073578_2155_ESP_073077_2155/ESP_073077_2155_RED_A_01_ORTHO.tif",
+    "bytes": 703609353,
+    "sha256": "14a5ed9277e3d995c54e5efbc547709d80af19561e47b1e876a38d7c7717f71c",
+    "width": 12239,
+    "height": 9792,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_073077_2155_RED_A_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 30478,
+    "productHeight": 43775,
+    "window": {
+      "west": -170.200195,
+      "east": -170.145264,
+      "south": 35.090332,
+      "north": 35.134277
+    },
+    "pixelsPerDegree": 222687.41994671742,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.0000014665774159539069,
+      "MINIMUM_LATITUDE": -0.000005769630185170627,
+      "EASTERNMOST_LONGITUDE": 0.000005827949649983566,
+      "WESTERNMOST_LONGITUDE": 0.0000011386700293769536
+    }
+  },
+  "region": {
+    "bbox": [
+      -170.2001953125,
+      35.09033203125,
+      -170.145263671875,
+      35.13427734375
+    ],
+    "levels": [
+      17,
+      18
+    ],
+    "writtenLevels": [
+      17,
+      18
+    ],
+    "fill": {
+      "base": "mars-hirise-erebus-1m",
+      "level": 16
+    },
+    "dnPerUnit": 0.47224,
+    "toneMatch": {
+      "reference": "mars-hirise-erebus-1m, niveau 16",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 93.157,
+      "regionMean": 197.266,
+      "samples": 5242880,
+      "correlation": 0.911,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 119844288,
+      "nullSamples": 0,
+      "meanReflectance": 197.26383884061292,
+      "maxReflectance": 256,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "17": {
+        "written": 1280,
+        "skipped": 0
+      },
+      "18": {
+        "written": 5120,
+        "skipped": 0
+      }
+    },
+    "probes": [
+      {
+        "level": 17,
+        "row": 39967,
+        "column": 7155
+      },
+      {
+        "level": 18,
+        "row": 79935,
+        "column": 14311
+      }
+    ],
+    "provenance": {
+      "site": "crater of 24 December 2021",
+      "imageStart": "2022-02-27T12:20:47Z",
+      "imageStop": "2022-02-27T12:22:25Z",
+      "incidenceDeg": 63.41,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/",
+      "datesNote": "L'archive ne sert pas l'heure de cette photo HiRISE : intervalle de l'image CTX U05_073077_2154_XI_35N170W, prise sur la même orbite (73077), au même endroit."
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 17,
+  "maxLevel": 18,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "4f5cba6d6ed7",
+  "tileCount": 6400,
+  "totalBytes": 16162524
+}

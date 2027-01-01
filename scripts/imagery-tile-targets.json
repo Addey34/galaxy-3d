@@ -11341,6 +11341,732 @@
         ],
         "verified": "2027-01-01"
       }
+    },
+    "mars-hirise-erebus-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "new-craters-064",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_073578_2155_ESP_073077_2155/ESP_073077_2155_RED_C_01_ORTHO.tif",
+        "bytes": 59822653,
+        "productId": "ESP_073077_2155_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_073578_2155_ESP_073077_2155/ESP_073077_2155_RED_C_01_ORTHO.LBL",
+          "bytes": 5384
+        },
+        "window": {
+          "west": -170.24107,
+          "east": -170.104211,
+          "south": 34.996518,
+          "north": 35.193089
+        },
+        "sha256": "a30ac4cb5f497319bc373cdb73b4f57bcd11c12265bac0fc46c418973182d46a"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.47306,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "crater of 24 December 2021",
+        "imageStart": "2022-02-27T12:20:47Z",
+        "imageStop": "2022-02-27T12:22:25Z",
+        "incidenceDeg": 63.41,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/",
+        "datesNote": "L'archive ne sert pas l'heure de cette photo HiRISE : intervalle de l'image CTX U05_073077_2154_XI_35N170W, prise sur la même orbite (73077), au même endroit."
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 95.134,
+        "regionMean": 201.103,
+        "samples": 639,
+        "correlation": 0.374,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, crater of 24 December 2021, 1 m (ESP_073077_2155), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2022-02-27T12:20:47Z",
+            "2022-02-27T12:22:25Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_073578_2155_ESP_073077_2155/ESP_073077_2155_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-amazonis-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "new-craters-064",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_036481_1835_ESP_036336_1835/ESP_036336_1835_RED_C_01_ORTHO.tif",
+        "bytes": 107508236,
+        "productId": "ESP_036336_1835_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_036481_1835_ESP_036336_1835/ESP_036336_1835_RED_C_01_ORTHO.LBL",
+          "bytes": 5353
+        },
+        "window": {
+          "west": -140.682671,
+          "east": -140.545074,
+          "south": 3.137182,
+          "north": 3.509541
+        },
+        "sha256": "b149bb75cdb741471e92dc8530142fb826a2dd7e718e382d22a690d14ba77a84"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.70767,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "crater of March 2012",
+        "imageStart": "2014-04-27T20:12:13Z",
+        "imageStop": "2014-04-27T20:12:21Z",
+        "incidenceDeg": 54.35,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 99.093,
+        "regionMean": 140.027,
+        "samples": 923,
+        "correlation": 0.498,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, crater of March 2012, 1 m (ESP_036336_1835), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2014-04-27T20:12:13Z",
+            "2014-04-27T20:12:21Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_036481_1835_ESP_036336_1835/ESP_036336_1835_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-protonilus-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "new-craters-064",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_046707_2220_ESP_055146_2220/ESP_046707_2220_RED_C_01_ORTHO.tif",
+        "bytes": 25665366,
+        "productId": "ESP_046707_2220_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_046707_2220_ESP_055146_2220/ESP_046707_2220_RED_C_01_ORTHO.LBL",
+          "bytes": 5376
+        },
+        "window": {
+          "west": 48.72596,
+          "east": 48.808618,
+          "south": 41.37669,
+          "north": 41.502531
+        },
+        "sha256": "23d69cf241240732e84add3e5e448fd4ca580b6a048ede9bd5156914ae7f48f1"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.56588,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "new crater in icy ground",
+        "imageStart": "2016-07-13T21:58:23Z",
+        "imageStop": "2016-07-13T21:58:26Z",
+        "incidenceDeg": 62.44,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 77.684,
+        "regionMean": 137.28,
+        "samples": 230,
+        "correlation": -0.862,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, new crater in icy ground, 1 m (ESP_046707_2220), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2016-07-13T21:58:23Z",
+            "2016-07-13T21:58:26Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_046707_2220_ESP_055146_2220/ESP_046707_2220_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-tithoniae-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "new-craters-064",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012282_1775_ESP_011425_1775/ESP_011425_1775_RED_C_01_ORTHO.tif",
+        "bytes": 24855156,
+        "productId": "ESP_011425_1775_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012282_1775_ESP_011425_1775/ESP_011425_1775_RED_C_01_ORTHO.LBL",
+          "bytes": 5432
+        },
+        "window": {
+          "west": -81.788828,
+          "east": -81.690675,
+          "south": -2.42355,
+          "north": -2.28855
+        },
+        "sha256": "589c7d36c8013d6210d308b32f2c874f54657db2d7bd23dc22dd916c17dae122"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.86672,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "new crater with dark rays",
+        "imageStart": "2009-01-02T17:55:12Z",
+        "imageStop": "2009-01-02T17:55:15Z",
+        "incidenceDeg": 58.06,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 130.092,
+        "regionMean": 150.097,
+        "samples": 311,
+        "correlation": -0.156,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, new crater with dark rays, 1 m (ESP_011425_1775), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2009-01-02T17:55:12Z",
+            "2009-01-02T17:55:15Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012282_1775_ESP_011425_1775/ESP_011425_1775_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-kalpin-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "new-craters-064",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_054035_1915_ESP_053745_1915/ESP_053745_1915_RED_C_01_ORTHO.tif",
+        "bytes": 28368228,
+        "productId": "ESP_053745_1915_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_054035_1915_ESP_053745_1915/ESP_053745_1915_RED_C_01_ORTHO.LBL",
+          "bytes": 5371
+        },
+        "window": {
+          "west": 138.232561,
+          "east": 138.325973,
+          "south": 11.259553,
+          "north": 11.35729
+        },
+        "sha256": "b301c47b0af68601d42b2e97802de9d0b97cba4779d14b4c9f7cb01522b9d4b3"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.66438,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "small new crater",
+        "imageStart": "2018-01-13T08:21:46Z",
+        "imageStop": "2018-01-13T08:21:48Z",
+        "incidenceDeg": 46.75,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 87.309,
+        "regionMean": 131.414,
+        "samples": 216,
+        "correlation": -0.11,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, small new crater, 1 m (ESP_053745_1915), tile edges completed with the global mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2018-01-13T08:21:46Z",
+            "2018-01-13T08:21:48Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_054035_1915_ESP_053745_1915/ESP_053745_1915_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-erebus-25cm": {
+      "body": "mars",
+      "region": true,
+      "publication": "new-craters-064",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_073578_2155_ESP_073077_2155/ESP_073077_2155_RED_A_01_ORTHO.tif",
+        "bytes": 703609353,
+        "productId": "ESP_073077_2155_RED_A_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_073578_2155_ESP_073077_2155/ESP_073077_2155_RED_A_01_ORTHO.LBL",
+          "bytes": 5377
+        },
+        "window": {
+          "west": -170.200195,
+          "east": -170.145264,
+          "south": 35.090332,
+          "north": 35.134277
+        },
+        "sha256": "14a5ed9277e3d995c54e5efbc547709d80af19561e47b1e876a38d7c7717f71c"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "mars-hirise-erebus-1m",
+        "limit": {
+          "west": -170.2001953125,
+          "east": -170.145263671875,
+          "south": 35.09033203125,
+          "north": 35.13427734375
+        }
+      },
+      "levels": [
+        17,
+        18
+      ],
+      "dnPerUnit": 0.47224,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "crater of 24 December 2021",
+        "imageStart": "2022-02-27T12:20:47Z",
+        "imageStop": "2022-02-27T12:22:25Z",
+        "incidenceDeg": 63.41,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/",
+        "datesNote": "L'archive ne sert pas l'heure de cette photo HiRISE : intervalle de l'image CTX U05_073077_2154_XI_35N170W, prise sur la même orbite (73077), au même endroit."
+      },
+      "toneMatch": {
+        "reference": "mars-hirise-erebus-1m, niveau 16",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 93.157,
+        "regionMean": 197.266,
+        "samples": 5242880,
+        "correlation": 0.911,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, crater of 24 December 2021, 0.25 m (ESP_073077_2155), tile edges completed with the 1 m image",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2022-02-27T12:20:47Z",
+            "2022-02-27T12:22:25Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_073578_2155_ESP_073077_2155/ESP_073077_2155_RED_A_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-protonilus-25cm": {
+      "body": "mars",
+      "region": true,
+      "publication": "new-craters-064",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_046707_2220_ESP_055146_2220/ESP_046707_2220_RED_A_01_ORTHO.tif",
+        "bytes": 282561565,
+        "productId": "ESP_046707_2220_RED_A_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_046707_2220_ESP_055146_2220/ESP_046707_2220_RED_A_01_ORTHO.LBL",
+          "bytes": 5376
+        },
+        "window": {
+          "west": 48.773804,
+          "east": 48.798523,
+          "south": 41.44043,
+          "north": 41.467896
+        },
+        "sha256": "dfd84a5b5305b93c0fa15d77a7fb18715737367df31786851c8e4a3cedf3036c"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "mars-hirise-protonilus-1m",
+        "limit": {
+          "west": 48.7738037109375,
+          "east": 48.79852294921875,
+          "south": 41.4404296875,
+          "north": 41.4678955078125
+        }
+      },
+      "levels": [
+        17,
+        18
+      ],
+      "dnPerUnit": 0.56447,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "new crater in icy ground",
+        "imageStart": "2016-07-13T21:58:23Z",
+        "imageStop": "2016-07-13T21:58:26Z",
+        "incidenceDeg": 62.44,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "mars-hirise-protonilus-1m, niveau 16",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 71.979,
+        "regionMean": 127.516,
+        "samples": 5725761,
+        "correlation": 0.956,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, new crater in icy ground, 0.25 m (ESP_046707_2220), tile edges completed with the 1 m image",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2016-07-13T21:58:23Z",
+            "2016-07-13T21:58:26Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_046707_2220_ESP_055146_2220/ESP_046707_2220_RED_A_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-tithoniae-25cm": {
+      "body": "mars",
+      "region": true,
+      "publication": "new-craters-064",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012282_1775_ESP_011425_1775/ESP_011425_1775_RED_A_01_ORTHO.tif",
+        "bytes": 369323017,
+        "productId": "ESP_011425_1775_RED_A_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012282_1775_ESP_011425_1775/ESP_011425_1775_RED_A_01_ORTHO.LBL",
+          "bytes": 5432
+        },
+        "window": {
+          "west": -81.754761,
+          "east": -81.727295,
+          "south": -2.367554,
+          "north": -2.340088
+        },
+        "sha256": "f0ddd9236aa4173849bdf700f9c22aca53015476dfa0f9f989c344e6a7185dbf"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "mars-hirise-tithoniae-1m",
+        "limit": {
+          "west": -81.7547607421875,
+          "east": -81.727294921875,
+          "south": -2.3675537109375,
+          "north": -2.340087890625
+        }
+      },
+      "levels": [
+        17,
+        18
+      ],
+      "dnPerUnit": 0.86241,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "new crater with dark rays",
+        "imageStart": "2009-01-02T17:55:12Z",
+        "imageStop": "2009-01-02T17:55:15Z",
+        "incidenceDeg": 58.06,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "mars-hirise-tithoniae-1m, niveau 16",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 124.356,
+        "regionMean": 144.196,
+        "samples": 6553600,
+        "correlation": 0.938,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, new crater with dark rays, 0.25 m (ESP_011425_1775), tile edges completed with the 1 m image",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2009-01-02T17:55:12Z",
+            "2009-01-02T17:55:15Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_012282_1775_ESP_011425_1775/ESP_011425_1775_RED_A_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-kalpin-25cm": {
+      "body": "mars",
+      "region": true,
+      "publication": "new-craters-064",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_054035_1915_ESP_053745_1915/ESP_053745_1915_RED_A_01_ORTHO.tif",
+        "bytes": 346471818,
+        "productId": "ESP_053745_1915_RED_A_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_054035_1915_ESP_053745_1915/ESP_053745_1915_RED_A_01_ORTHO.LBL",
+          "bytes": 5376
+        },
+        "window": {
+          "west": 138.268433,
+          "east": 138.290405,
+          "south": 11.304932,
+          "north": 11.326904
+        },
+        "sha256": "e6deabbbb5070a8c29d3beeb43d6196a4ccaf45a6a7cb3996d9af51c5f113277"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "mars-hirise-kalpin-1m",
+        "limit": {
+          "west": 138.2684326171875,
+          "east": 138.2904052734375,
+          "south": 11.304931640625,
+          "north": 11.326904296875
+        }
+      },
+      "levels": [
+        17,
+        18
+      ],
+      "dnPerUnit": 0.66218,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "small new crater",
+        "imageStart": "2018-01-13T08:21:46Z",
+        "imageStop": "2018-01-13T08:21:48Z",
+        "incidenceDeg": 46.75,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "mars-hirise-kalpin-1m, niveau 16",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 75.451,
+        "regionMean": 113.943,
+        "samples": 4194279,
+        "correlation": 0.978,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, small new crater, 0.25 m (ESP_053745_1915), tile edges completed with the 1 m image",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2018-01-13T08:21:46Z",
+            "2018-01-13T08:21:48Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_054035_1915_ESP_053745_1915/ESP_053745_1915_RED_A_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
     }
   }
 }

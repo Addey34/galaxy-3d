@@ -207,6 +207,26 @@ export const FLASH_PAGES = [
   { url: 'https://lroc.im-ldi.com/images/1501', word: 'McGetchin' },
 ];
 
+/** Ce que `marscraters:generate` lit (lot 64) : la fiche du catalogue, les deux pages de la NASA, et le résumé de l'article sur le rythme. */
+export const NEW_CRATER_PAGES = [
+  {
+    url: 'https://zenodo.org/api/records/6604912',
+    word: 'Daubar_2022_catalog_tableS1.xlsx',
+  },
+  {
+    url: 'https://www.nasa.gov/missions/insight/nasas-insight-lander-detects-stunning-meteoroid-impact-on-mars/',
+    word: 'The crater was formed Dec. 24, 2021',
+  },
+  {
+    url: 'https://www.nasa.gov/news-release/nasa-mars-weather-camera-helps-find-new-crater-on-red-planet',
+    word: 'spans 159 by 143 feet',
+  },
+  {
+    url: 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41550-024-02301-z&format=json&resultType=core',
+    word: '280-360 craters',
+  },
+];
+
 /** Le dépôt que `marsdust:generate` lit (lot 52) : sa fiche, servie par l'API de figshare. */
 export const DUST_PAGES = [
   {
@@ -303,6 +323,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...NEW_CRATER_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'cratères neufs de Mars',
   })),
   ...CRATER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -835,6 +860,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...NEW_CRATER_PAGES,
     ...FRONTIER_PAGES,
   ])
     urls.add(url);
