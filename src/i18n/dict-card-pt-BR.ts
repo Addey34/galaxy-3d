@@ -2326,6 +2326,28 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Os discos têm sua largura real. As estrelas e os planetas distantes são pontos: são desenhados maiores para serem vistos. Os anéis de Saturno não são desenhados.',
   'lab.sky.assume4':
     'Só é citado o que o olho nu poderia ver. O brilho é calculado a partir da parte da luz que cada mundo reflete.',
+  'lab.sky.eight.title': 'O oito do Sol',
+  'lab.sky.eight.intro':
+    'Olhe o Sol todos os dias na mesma hora do relógio: em um ano, ele desenha um oito no céu. Em Marte, desenha uma gota.',
+  'lab.sky.eight.day': 'Parte do ano decorrida desde a data mostrada',
+  'lab.sky.eight.hour': 'Hora do relógio',
+  'lab.sky.eight.high': '{day}: o Sol está a {deg} de altura,',
+  'lab.sky.eight.under': '{day}: o Sol está abaixo do horizonte ({deg}),',
+  'lab.sky.eight.ahead': '{minutes} min adiantado em relação ao relógio.',
+  'lab.sky.eight.behind': '{minutes} min atrasado em relação ao relógio.',
+  'lab.sky.eight.onTime': 'na hora do relógio.',
+  'lab.sky.eight.range':
+    'Ao longo do ano: até {ahead} min de avanço, até {behind} min de atraso e {tall} entre o mais alto e o mais baixo.',
+  'lab.sky.eight.chart':
+    'Os lugares do Sol no céu de {world}, todos os dias do ano na mesma hora',
+  'lab.sky.eight.spring': 'primavera',
+  'lab.sky.eight.summer': 'verão',
+  'lab.sky.eight.autumn': 'outono',
+  'lab.sky.eight.winter': 'inverno',
+  'lab.sky.eight.why':
+    'Duas causas. O eixo do planeta é inclinado: o Sol sobe no verão e desce no inverno, e isso sozinho desenha um oito regular. A órbita é oval: o planeta anda mais rápido quando está perto do Sol. A da Terra é quase redonda, e um laço é apenas maior que o outro. A de Marte é bem mais oval: o laço pequeno desaparece.',
+  'lab.sky.eight.limits':
+    'Os dois céus estão na mesma latitude e na mesma escala. O relógio aqui não tem fuso horário nem horário de verão: o meio-dia é a metade do dia médio do lugar. Os minutos de Marte são os do seu próprio dia, dividido em 24 horas. O Sol está desenhado maior do que é.',
   'lab.sky.mars.title': 'Uma tempestade de poeira vista do chão',
   'lab.sky.mars.intro':
     'Três rovers fotografaram o Sol, dia após dia, para medir a poeira acima deles. Este é o mesmo lugar na mesma hora, no fim da tarde, de frente para o Sol: à esquerda um dia claro, à direita o dia que você escolher. Com espessura 1, 37% da luz que cai a prumo passa sem tocar um grão.',

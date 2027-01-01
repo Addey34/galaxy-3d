@@ -2341,6 +2341,28 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Les disques ont leur vraie largeur. Les étoiles et les planètes lointaines sont des points : ils sont grossis pour être visibles. Les anneaux de Saturne ne sont pas dessinés.',
   'lab.sky.assume4':
     'Seul ce que l’œil nu pourrait voir est cité. L’éclat est calculé d’après la part de lumière que renvoie chaque monde.',
+  'lab.sky.eight.title': 'Le huit du Soleil',
+  'lab.sky.eight.intro':
+    'Regardez le Soleil chaque jour à la même heure de la montre : en un an, il dessine un huit dans le ciel. Sur Mars, il dessine une goutte.',
+  'lab.sky.eight.day': 'Part de l’année écoulée depuis la date montrée',
+  'lab.sky.eight.hour': 'Heure de la montre',
+  'lab.sky.eight.high': '{day} : le Soleil est à {deg} de haut,',
+  'lab.sky.eight.under': '{day} : le Soleil est sous l’horizon ({deg}),',
+  'lab.sky.eight.ahead': 'en avance de {minutes} min sur la montre.',
+  'lab.sky.eight.behind': 'en retard de {minutes} min sur la montre.',
+  'lab.sky.eight.onTime': 'à l’heure de la montre.',
+  'lab.sky.eight.range':
+    'Sur l’année : jusqu’à {ahead} min d’avance, jusqu’à {behind} min de retard, et {tall} entre le plus haut et le plus bas.',
+  'lab.sky.eight.chart':
+    'Les places du Soleil dans le ciel de {world}, chaque jour de l’année à la même heure',
+  'lab.sky.eight.spring': 'printemps',
+  'lab.sky.eight.summer': 'été',
+  'lab.sky.eight.autumn': 'automne',
+  'lab.sky.eight.winter': 'hiver',
+  'lab.sky.eight.why':
+    'Deux causes. L’axe de la planète est penché : le Soleil monte en été et descend en hiver, et cela seul dessine un huit régulier. L’orbite est ovale : la planète va plus vite quand elle est près du Soleil. Celle de la Terre est presque ronde, et une boucle est seulement plus grande que l’autre. Celle de Mars est bien plus ovale : la petite boucle disparaît.',
+  'lab.sky.eight.limits':
+    'Les deux ciels sont à la même latitude et à la même échelle. La montre n’a ici ni fuseau ni heure d’été : midi est le milieu du jour moyen du lieu. Les minutes de Mars sont celles de son propre jour, partagé en 24 heures. Le Soleil est dessiné plus gros qu’il n’est.',
   'lab.sky.mars.title': 'Une tempête de poussière vue du sol',
   'lab.sky.mars.intro':
     'Trois rovers ont photographié le Soleil, jour après jour, pour mesurer la poussière au-dessus d’eux. Voici le même endroit à la même heure, en fin d’après-midi, face au Soleil : à gauche un jour clair, à droite le jour que vous choisissez. À l’épaisseur 1, 37 % de la lumière venue d’aplomb passe sans toucher un grain.',

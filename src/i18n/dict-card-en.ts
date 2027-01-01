@@ -2336,6 +2336,28 @@ export const cardEn = {
     'Discs have their real width. Stars and distant planets are points: they are drawn larger so you can see them. The rings of Saturn are not drawn.',
   'lab.sky.assume4':
     'Only what the naked eye could see is listed. Brightness is worked out from the share of light each world reflects.',
+  'lab.sky.eight.title': 'The Sun’s figure eight',
+  'lab.sky.eight.intro':
+    'Look at the Sun every day at the same time by the clock: in one year it draws a figure eight in the sky. On Mars, it draws a drop.',
+  'lab.sky.eight.day': 'Part of the year elapsed since the day shown',
+  'lab.sky.eight.hour': 'Time by the clock',
+  'lab.sky.eight.high': '{day}: the Sun is {deg} high,',
+  'lab.sky.eight.under': '{day}: the Sun is below the horizon ({deg}),',
+  'lab.sky.eight.ahead': '{minutes} min ahead of the clock.',
+  'lab.sky.eight.behind': '{minutes} min behind the clock.',
+  'lab.sky.eight.onTime': 'in step with the clock.',
+  'lab.sky.eight.range':
+    'Over the year: up to {ahead} min ahead, up to {behind} min behind, and {tall} between the highest and the lowest.',
+  'lab.sky.eight.chart':
+    'The places of the Sun in the sky of {world}, every day of the year at the same time',
+  'lab.sky.eight.spring': 'spring',
+  'lab.sky.eight.summer': 'summer',
+  'lab.sky.eight.autumn': 'autumn',
+  'lab.sky.eight.winter': 'winter',
+  'lab.sky.eight.why':
+    'Two causes. The axis of the planet is tilted: the Sun climbs in summer and sinks in winter, and this alone draws an even figure eight. The orbit is oval: the planet moves faster when it is near the Sun. The orbit of the Earth is almost round, so one loop is only bigger than the other. That of Mars is much more oval: the small loop disappears.',
+  'lab.sky.eight.limits':
+    'The two skies are at the same latitude and on the same scale. The clock here has no time zone and no summer time: noon is the middle of the average day of the place. The minutes of Mars are those of its own day, divided into 24 hours. The Sun is drawn larger than it is.',
   'lab.sky.mars.title': 'A dust storm seen from the ground',
   'lab.sky.mars.intro':
     'Three rovers photographed the Sun, day after day, to measure the dust above them. Here is the same place at the same hour, late afternoon, facing the Sun: on the left a clear day, on the right the day you choose. At thickness 1, 37% of the light coming straight down gets through without touching a grain.',

@@ -52,6 +52,23 @@ test('de la fiche de Mars au plus fort séisme, puis à la Lune', async ({
     .dispatchEvent('click');
   await expect(page).toHaveURL(/date=2022-05-04/, { timeout: 30_000 });
 
+  // Celui-ci a eu lieu au milieu de la nuit : la fiche le dit, et un bouton amène le matin.
+  const morning = block.locator('.bi-morning-line');
+  await expect(morning).toHaveAttribute('hidden', '');
+  await select.evaluate((list: HTMLSelectElement) => {
+    list.value = 'S0802a';
+    list.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await block
+    .getByRole('button', { name: 'Go to that day' })
+    .dispatchEvent('click');
+  await expect(page).toHaveURL(/date=2021-02-28/, { timeout: 30_000 });
+  await expect(morning).toHaveText('Go to the next morning here', {
+    timeout: 30_000,
+  });
+  await morning.dispatchEvent('click');
+  await expect(morning).toHaveAttribute('hidden', '', { timeout: 30_000 });
+
   await page.locator('#orbit-moon').dispatchEvent('click');
   await expect(block).not.toHaveAttribute('open', '', { timeout: 30_000 });
   await expect(block.locator('#quakes-shown')).not.toBeChecked();

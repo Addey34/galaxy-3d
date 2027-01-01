@@ -60,6 +60,7 @@
 }
 .lab-mars-canvas {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   height: clamp(150px, 26vh, 220px);
   border: 1px solid var(--hairline);
@@ -94,4 +95,25 @@
 }
 .lab-mars-sources a {
   color: inherit;
+}
+
+/* Le huit du Soleil (lot 61) : la Terre et Mars côte à côte, à la même échelle. */
+.lab-eight {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--hairline);
+}
+.lab-eight > summary {
+  cursor: pointer;
+}
+.lab-eight-canvas {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: clamp(240px, 40vh, 340px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+.lab-eight figcaption p {
+  margin: var(--sp-1) 0;
 }

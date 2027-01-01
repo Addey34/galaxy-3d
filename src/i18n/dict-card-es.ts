@@ -2335,6 +2335,28 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Los discos tienen su anchura real. Las estrellas y los planetas lejanos son puntos: se dibujan más grandes para poder verlos. Los anillos de Saturno no se dibujan.',
   'lab.sky.assume4':
     'Solo se cita lo que se podría ver a simple vista. El brillo se calcula a partir de la parte de luz que refleja cada mundo.',
+  'lab.sky.eight.title': 'El ocho del Sol',
+  'lab.sky.eight.intro':
+    'Mire el Sol cada día a la misma hora del reloj: en un año dibuja un ocho en el cielo. En Marte dibuja una gota.',
+  'lab.sky.eight.day': 'Parte del año transcurrida desde la fecha mostrada',
+  'lab.sky.eight.hour': 'Hora del reloj',
+  'lab.sky.eight.high': '{day}: el Sol está a {deg} de altura,',
+  'lab.sky.eight.under': '{day}: el Sol está bajo el horizonte ({deg}),',
+  'lab.sky.eight.ahead': '{minutes} min adelantado respecto al reloj.',
+  'lab.sky.eight.behind': '{minutes} min atrasado respecto al reloj.',
+  'lab.sky.eight.onTime': 'a la hora del reloj.',
+  'lab.sky.eight.range':
+    'A lo largo del año: hasta {ahead} min de adelanto, hasta {behind} min de atraso y {tall} entre lo más alto y lo más bajo.',
+  'lab.sky.eight.chart':
+    'Los lugares del Sol en el cielo de {world}, cada día del año a la misma hora',
+  'lab.sky.eight.spring': 'primavera',
+  'lab.sky.eight.summer': 'verano',
+  'lab.sky.eight.autumn': 'otoño',
+  'lab.sky.eight.winter': 'invierno',
+  'lab.sky.eight.why':
+    'Dos causas. El eje del planeta está inclinado: el Sol sube en verano y baja en invierno, y eso por sí solo dibuja un ocho regular. La órbita es ovalada: el planeta va más rápido cuando está cerca del Sol. La de la Tierra es casi redonda, y un bucle es solo más grande que el otro. La de Marte es mucho más ovalada: el bucle pequeño desaparece.',
+  'lab.sky.eight.limits':
+    'Los dos cielos están a la misma latitud y a la misma escala. El reloj no tiene aquí huso horario ni horario de verano: el mediodía es la mitad del día medio del lugar. Los minutos de Marte son los de su propio día, dividido en 24 horas. El Sol está dibujado más grande de lo que es.',
   'lab.sky.mars.title': 'Una tormenta de polvo vista desde el suelo',
   'lab.sky.mars.intro':
     'Tres róveres fotografiaron el Sol, día tras día, para medir el polvo que tenían encima. Este es el mismo lugar a la misma hora, al final de la tarde, de cara al Sol: a la izquierda un día claro, a la derecha el día que elija. Con espesor 1, el 37 % de la luz que cae a plomo pasa sin tocar un grano.',

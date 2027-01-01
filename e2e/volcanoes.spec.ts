@@ -47,7 +47,7 @@ test('Loki Patera : sa place, sa puissance, sa température, et le jour', async 
   const axe = await new AxeBuilder({ page }).include('#volcanoes').analyze();
   expect(axe.violations).toEqual([]);
 
-  const morning = block.locator('.bi-volcano-morning');
+  const morning = block.locator('.bi-morning-line');
   await expect(morning).not.toHaveAttribute('hidden', '');
   await morning.dispatchEvent('click');
   await expect(page).toHaveURL(/date=2027-01-02/, { timeout: 30_000 });

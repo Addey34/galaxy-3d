@@ -3052,6 +3052,13 @@ réels vers Mars, tous dans une fenêtre trouvée, et `config/realTrips.json`, r
 l'aide d'une planète au passage, la poussée continue, le décollage et l'atterrissage ; Uranus et Neptune sont donc absentes. La recherche
 avance par tranches de 12 ms. Elle lit la date de la scène, elle ne la change jamais.
 
+**Le huit du Soleil (lot 61, 2027-01-01).** Dans la même expérience, replié par défaut (`ui/labAnalemma`, calcul pur dans `core/analemma`) : la même
+heure à la montre, chaque jour de l'année, sur la Terre et sur Mars côte à côte, à la même latitude et à la même échelle. Rien n'est repris d'un
+almanach : l'avance du Soleil se lit sur le point du globe qui l'a au zénith (`core/groundSky.sunOverhead`), moins sa dérive moyenne sur une année, ce
+qui absorbe l'arrondi du jour publié. Témoins du test : +16 min 26 s et -14 min 14 s pour la Terre, -51,1 et +39,9 min pour Mars. Les minutes sont
+celles du monde (1 440 par jour solaire). « Aller au prochain matin ici » est une ligne partagée (`ui/morningLine`) par les volcans de Io et les
+séismes ; les lieux remarquables gardent la leur, mêlée à leurs autres boutons.
+
 **Le ciel d'un lieu (lot 37, 2026-12-31).** Septième expérience du laboratoire (`ui/labSkyView`), et le bouton « Voir le ciel d'ici » des lieux
 de la fiche. `core/groundSky` ramène tout astre à une hauteur et une direction depuis le sol (parallaxe comprise), et ses tests relisent
 54 positions que JPL Horizons donne pour des lieux de huit mondes (`scripts/ground-sky-witnesses.json`), plus l'heure du lever du Soleil à
