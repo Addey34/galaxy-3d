@@ -7348,6 +7348,21 @@ sonde s'arrête avant le niveau de 1 bar ; liens retour exacts), `e2e/built-page
 et la page de Cassini, quatre langues). `pnpm contacts:generate --check` sort en code 1 sur une
 dérive ; à rejouer après tout `pnpm ephemeris:flybys --write`.
 
+## La place au démarrage (lot 57, 2027-01-01)
+
+`pnpm budget:startup` affichait 315 octets de marge dans son pire cas, et ce nombre était faux : un profil (`CONDITIONAL_START_PROFILES`)
+ne comptait que les morceaux qu'il nommait, pas ceux que ces morceaux importent. Le lecteur de visites entraînait le registre des modèles
+d'engins (57 250 octets) et le catalogue des visites (27 315), jamais comptés. Le script suit maintenant la clôture des imports dans le build
+et nomme les morceaux « entraînés ».
+
+- **Les programmes de matériaux que Galaxy ne crée pas** (lambert, matcap, normal, phong, toon) sont vidés dans three à la construction
+  (`dropUnusedMaterialShaders`, `src/build/glslComments.ts`). three les range tous dans un seul objet : l'élagage n'en retire aucun. Un test
+  refuse qu'un fichier de `src/` ou un module de three importé crée un de ces matériaux, un autre qu'un programme gardé inclue un
+  morceau vidé, et la construction lève si three renomme un programme. Pour s'en servir un jour, le retirer de `UNUSED_MATERIALS`.
+- **Le sélecteur des visites se remplit quand l'aide s'ouvre** : un lien `?tour=` ne télécharge plus le catalogue.
+- **Le registre des engins vient avec l'étape `inspectCraft`**, la seule qui le lise.
+- **Les chargeurs des visites** sont une liste dans l'ordre de `order.json`, sans répéter chaque nom.
+
 ## Les visites à la demande (GAL-TOUR-SCALE-001, 2026-11-19)
 
 Une visite coûtait environ 3 ko à CHAQUE visiteur (son anglais dans `SolarSystemApp`, ses
@@ -7359,10 +7374,12 @@ quand on la choisit.
   schéma et validations inchangés. Ajouter une visite ne touche aucun `.ts`.
 - **Le catalogue léger** (`virtual:tour-catalogue`, greffon de `vite.config.ts`, pur dans
   `registry/tours/catalogue.ts`) est DÉRIVÉ des fiches et de `order.json` : identifiant et titre
-  dans les quatre langues, rien d'autre. Il vit dans le morceau `tourPlayer`. Un ordre qui oublie,
+  dans les quatre langues, puis les mondes et les lieux qu'elle rejoint. C'est un morceau à lui,
+  demandé quand l'aide s'ouvre : un lien `?tour=` ne le télécharge pas (lot 57). Un ordre qui oublie,
   répète ou invente une fiche fait échouer le build.
 - **Un morceau par visite** (`assets/tour-<id>-<hash>.js`), chargé par `registry/tours/lazy.ts`
-  (`import()` par fiche ; un identifiant hors `order.json` rend `null` sans rien demander). Chaque
+  (un `import()` par fiche, écrits dans l'ordre de `order.json` par `virtual:tour-loaders`, `src/build/tourPacks.ts` ; un identifiant hors
+  `order.json` rend `null` sans rien demander). Chaque
   morceau porte les QUATRE langues de sa fiche : changer de langue pendant une visite ne télécharge
   rien et ne peut pas rendre une légende périmée. Les visites sont donc exclues de la dérivation du
   texte (`SELF_CONTAINED_REGISTRY_DIRS` dans `config/catalogueText.ts`), et `catalogueText.test.ts`
@@ -7391,7 +7408,7 @@ quand on la choisit.
   réseau coupé. Précacher n'est pas exécuter : le précache télécharge les sept fiches (≈ 29 ko) à
   l'installation, le démarrage n'en exécute aucune.
 - **Trois choses à ne pas confondre** : (1) ce que le DÉMARRAGE de l'application exécute et
-  télécharge (le catalogue léger, dans `tourPlayer`, aucune fiche) ; (2) ce qui est chargé et
+  télécharge (rien des visites) ; (2) ce qui est chargé et
   exécuté À LA DEMANDE (une fiche `tour-<id>`, au choix de la visite ou par `?tour=`) ; (3) ce que
   le précache du service worker TÉLÉCHARGE sans l'exécuter (toutes les fiches, à l'installation).
 - **Le coût d'une visite de plus** : le catalogue léger grandit d'environ 340 o par visite. SUPERSEDED 2026-12-30 :

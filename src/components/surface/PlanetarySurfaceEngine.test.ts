@@ -732,11 +732,15 @@ describe('le relief sous les carreaux', () => {
         HEIGHTS
       );
       const camera = cameraAt(0.3);
-      for (let i = 0; i < 30; i += 1) {
+      // Jusqu'à ce que le niveau ne bouge plus : un nombre de tours fixe tombait avant l'arrivée du relief sur une machine chargée.
+      let level = -1;
+      for (let calm = 0, turn = 0; calm < 30 && turn < 1000; turn += 1) {
         engine.update(camera, 800);
         await new Promise((resolve) => setTimeout(resolve, 2));
+        const now = engine.state?.level ?? 0;
+        calm = now === level ? calm + 1 : 0;
+        level = now;
       }
-      const level = engine.state?.level ?? 0;
       engine.dispose();
       return level;
     };

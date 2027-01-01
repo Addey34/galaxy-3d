@@ -9,6 +9,7 @@ import {
   ONLINE_ONLY_GLOB_IGNORES,
 } from './src/seo/pwaRouting';
 import {
+  dropUnusedMaterialShaders,
   stripGlslComments as stripGlslSource,
   stripThreeShaderIndent,
 } from './src/build/glslComments';
@@ -120,7 +121,7 @@ function stripGlslComments() {
   };
 }
 
-/** L'indentation des chunks GLSL de three, au build seulement (`src/build/glslComments.ts`). */
+/** L'indentation des chunks GLSL de three et les programmes jamais compilés, au build seulement (`src/build/glslComments.ts`). */
 function stripThreeIndent() {
   return {
     name: 'strip-three-shader-indent',
@@ -133,9 +134,10 @@ function stripThreeIndent() {
         )
       )
         return null;
-      const out = stripThreeShaderIndent(code);
+      const used = dropUnusedMaterialShaders(code) ?? code;
+      const out = stripThreeShaderIndent(used) ?? used;
       // Les lignes ne bougent pas : la carte source reste valable.
-      return out === null ? null : { code: out, map: null };
+      return out === code ? null : { code: out, map: null };
     },
   };
 }

@@ -14,6 +14,8 @@ import { REPOSITORY_ONLY_FIELDS } from './worldsPlugin';
 
 const INDEX = 'virtual:tour-packs';
 const PACK = 'virtual:tour-pack/';
+/** Les fiches une par une, chacune son morceau : lu par `registry/tours/lazy`. */
+const LOADERS = 'virtual:tour-loaders';
 
 interface OrderFile {
   order: string[];
@@ -47,7 +49,7 @@ export function tourPacksPlugin(root: string) {
     name: 'tour-packs',
     enforce: 'pre' as const,
     resolveId: (id: string): string | null =>
-      id === INDEX || id.startsWith(PACK) ? `\0${id}` : null,
+      id === INDEX || id === LOADERS || id.startsWith(PACK) ? `\0${id}` : null,
     load(id: string): string | null {
       if (id === `\0${INDEX}`) {
         const loaders = [...packs()].map(
@@ -56,6 +58,10 @@ export function tourPacksPlugin(root: string) {
         );
         return `export const PACKS = [${loaders.join(',\n')}];`;
       }
+      if (id === `\0${LOADERS}`)
+        return `export default [${(read('order') as OrderFile).order
+          .map((tour) => `()=>import('/src/registry/tours/${tour}.json')`)
+          .join(',\n')}];`;
       if (!id.startsWith(`\0${PACK}`)) return null;
       const ids = packs().get(id.slice(PACK.length + 1));
       if (!ids) throw new Error(`groupe de visites inconnu : ${id.slice(1)}`);

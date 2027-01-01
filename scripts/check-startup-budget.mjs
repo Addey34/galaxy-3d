@@ -133,19 +133,23 @@ function references(file) {
   return { statik, dynamic };
 }
 
-/** Clôture des imports statiques depuis l'entrée. */
-const staticClosure = new Set();
-const queue = [entry];
-while (queue.length > 0) {
-  const file = queue.pop();
-  if (staticClosure.has(file)) continue;
-  if (!allChunks.includes(file)) {
-    console.error(`morceau référencé mais absent de dist/assets : ${file}`);
-    process.exit(1);
+/** Clôture des imports statiques depuis ces morceaux. */
+function closureOf(files) {
+  const closure = new Set();
+  const queue = [...files];
+  while (queue.length > 0) {
+    const file = queue.pop();
+    if (closure.has(file)) continue;
+    if (!allChunks.includes(file)) {
+      console.error(`morceau référencé mais absent de dist/assets : ${file}`);
+      process.exit(1);
+    }
+    closure.add(file);
+    for (const target of references(file).statik) queue.push(target);
   }
-  staticClosure.add(file);
-  for (const target of references(file).statik) queue.push(target);
+  return closure;
 }
+const staticClosure = closureOf([entry]);
 
 // TÉMOIN. Vite précharge exactement les imports statiques de l'entrée, l'entrée exceptée. Si les
 // deux ensembles divergent, mon analyse est fausse et le nombre qui suit ne vaut rien.
@@ -426,7 +430,7 @@ console.log(`
   démarrages conditionnels (en plus de la mesure ci-dessus, même plafond) :`);
 let profileOver = false;
 for (const profile of CONDITIONAL_START_PROFILES) {
-  const files = profile.chunks.map((name) => {
+  const declared = profile.chunks.map((name) => {
     const file = allChunks.find((candidate) => chunkName(candidate) === name);
     if (!file) {
       console.error(
@@ -436,6 +440,12 @@ for (const profile of CONDITIONAL_START_PROFILES) {
     }
     return file;
   });
+  // Ce qu'un morceau déclaré importe part avec lui. Jusqu'au lot 57 seuls les noms déclarés étaient comptés : le lecteur de visites
+  // entraînait 57 Ko de registre des engins que ce profil ne disait pas.
+  const files = [...closureOf(declared)].filter(
+    (file) => !bootFiles.includes(file)
+  );
+  const pulled = files.filter((file) => !declared.includes(file));
   // Une famille : le membre le plus LOURD (l'identifiant demandé n'est pas connu du budget).
   const familyBytes = (profile.families ?? []).reduce((sum, prefix) => {
     const sizes = allChunks
@@ -457,7 +467,10 @@ for (const profile of CONDITIONAL_START_PROFILES) {
   if (left < 0) profileOver = true;
   console.log(
     `  ${String(total).padStart(8)} o  ${profile.id} (${profile.label}) : ` +
-      `+${total - bootBytes} o, marge ${left} o`
+      `+${total - bootBytes} o, marge ${left} o` +
+      (pulled.length > 0
+        ? ` ; entraînés : ${pulled.map(chunkName).join(', ')}`
+        : '')
   );
 }
 if (profileOver) {

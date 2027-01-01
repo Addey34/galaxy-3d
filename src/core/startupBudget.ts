@@ -860,7 +860,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: '_virtual_tour-catalogue',
     reason:
-      "le catalogue léger des visites (identifiant, titre, corps et lieux rejoints), lu par le lecteur de visites et le bloc « Poursuivre l'observation » (GAL-OBSERVATION-001), tous deux chargés à la demande.",
+      "le catalogue léger des visites (identifiant, titre, corps et lieux rejoints), lu par le sélecteur des visites (avec l'aide, jamais par un lien `?tour=` : lot 57), le bloc « Poursuivre l'observation » (GAL-OBSERVATION-001) et le menu d'un casque, tous à la demande.",
   },
   {
     chunk: 'skyPick',
@@ -1290,7 +1290,10 @@ export function exclusiveGroupCost(
 export interface ConditionalStartProfile {
   readonly id: string;
   readonly label: string;
-  /** Morceaux `NON_BOOT_CHUNKS` que CE démarrage charge en plus, noms sans empreinte. */
+  /**
+   * Morceaux `NON_BOOT_CHUNKS` que CE démarrage demande en plus, noms sans empreinte. Ceux qu'ils importent sont ajoutés par le script, qui
+   * les lit dans le build.
+   */
   readonly chunks: readonly string[];
   /**
    * Préfixes de FAMILLES (`NON_BOOT_CHUNK_FAMILIES`) dont CE démarrage charge UN membre. Le budget

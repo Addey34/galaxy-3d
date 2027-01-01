@@ -130,7 +130,9 @@ describe('le lecteur de visites', () => {
   it('ne lit les fiches que par le catalogue dérivé et le chargeur différé', () => {
     const source = readFileSync(join(SRC, 'ui', 'tourPlayer.ts'), 'utf-8');
     const specs = staticSpecifiers(source);
-    expect(specs).toContain('virtual:tour-catalogue');
+    // Le catalogue vient avec le sélecteur, pas avec un lien `?tour=`.
+    expect(specs).not.toContain('virtual:tour-catalogue');
+    expect(source).toContain("import('virtual:tour-catalogue')");
     expect(specs).toContain('@/registry/tours/lazy');
     expect(specs).not.toContain('@/config/tourScripts');
     expect(specs).not.toContain('@/registry/tours/all');
