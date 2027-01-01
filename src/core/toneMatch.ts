@@ -184,25 +184,50 @@ const TINT_RADIUS_CELLS = 8;
  * La teinte des ENVIRONS, pas celle du point : la carte de Viking a des ombres d'un rouge saturé et des crêtes presque
  * blanches, et une falaise que la photo montre éclairée y prenait la couleur d'une ombre (flanc d'Olympus Mons). La somme des
  * clartés pèse chaque case : une ombre compte peu.
+ *
+ * `around` : les moyennes du carreau de base (au milieu) et de ses huit voisins, trois rangées de trois, `null` pour un voisin qui
+ * n'existe pas ou n'est pas venu. Sans eux, le lissage s'arrêtait au bord du carreau et la teinte sautait d'un carreau à l'autre :
+ * une frontière rose et violette traversait le cratère Jezero.
  */
-export function regionalTint(base: Float32Array): Float32Array {
-  const cells = Math.sqrt(base.length / 3);
-  const blur = (from: Float32Array, step: number, line: number) => {
+export function regionalTint(
+  around: readonly (Float32Array | null)[]
+): Float32Array {
+  const middle = around[4]!;
+  const cells = Math.sqrt(middle.length / 3);
+  const reach = Math.min(TINT_RADIUS_CELLS, cells);
+  const side = cells + 2 * reach;
+  // Par case : la somme des trois couleurs, et combien de cases y sont entrées.
+  const grid = new Float32Array(side * side * 4);
+  for (let y = 0; y < side; y += 1)
+    for (let x = 0; x < side; x += 1) {
+      const [row, column] = [y - reach + cells, x - reach + cells];
+      const tile =
+        around[Math.floor(row / cells) * 3 + Math.floor(column / cells)];
+      if (!tile) continue;
+      const from = ((row % cells) * cells + (column % cells)) * 3;
+      const to = (y * side + x) * 4;
+      for (let k = 0; k < 3; k += 1) grid[to + k] = tile[from + k]!;
+      grid[to + 3] = 1;
+    }
+  const spread = (from: Float32Array, step: number, line: number) => {
     const out = new Float32Array(from.length);
-    for (let i = 0; i < cells; i += 1)
-      for (let j = 0; j < cells; j += 1) {
-        const low = Math.max(0, j - TINT_RADIUS_CELLS);
-        const high = Math.min(cells - 1, j + TINT_RADIUS_CELLS);
-        for (let k = 0; k < 3; k += 1) {
+    for (let i = 0; i < side; i += 1)
+      for (let j = reach; j < side - reach; j += 1)
+        for (let k = 0; k < 4; k += 1) {
           let sum = 0;
-          for (let n = low; n <= high; n += 1)
-            sum += from[(i * line + n * step) * 3 + k]!;
-          out[(i * line + j * step) * 3 + k] = sum / (high - low + 1);
+          for (let n = j - reach; n <= j + reach; n += 1)
+            sum += from[(i * line + n * step) * 4 + k]!;
+          out[(i * line + j * step) * 4 + k] = sum;
         }
-      }
     return out;
   };
-  return blur(blur(base, 1, cells), cells, 1);
+  const summed = spread(spread(grid, 1, side), side, 1);
+  return middle.map((_, i) => {
+    const cell = Math.floor(i / 3);
+    const at =
+      ((Math.floor(cell / cells) + reach) * side + (cell % cells) + reach) * 4;
+    return summed[at + (i % 3)]! / summed[at + 3]!;
+  });
 }
 
 /** Écart entre canaux sous lequel un pixel est gris, et au-dessus duquel il a déjà sa couleur. */

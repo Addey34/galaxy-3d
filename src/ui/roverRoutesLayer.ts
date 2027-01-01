@@ -69,7 +69,13 @@ export interface RoverRoutesEnvironment {
 export type RouteSummary = {
   day: string;
   source: { label: string; url: string };
-} & ({ distance: string; sols: number } | { people: string });
+} &
+  /** `partial` : on est à la dernière position publiée, mais l'engin est allé plus loin. */
+  (
+    | { distance: string; sols: number; partial: boolean }
+    /** `drove` : ils avaient une voiture ; `untimed` : qui n'a pas d'heures publiées pour cette sortie. */
+    | { people: string; drove: boolean; untimed: string | null }
+  );
 
 export interface RoverRoutesLayer {
   setActive(on: boolean): void;
@@ -131,7 +137,16 @@ const dayText = (time: number): string =>
     intlLocale()
   );
 
+const metresText = (metres: number): string =>
+  new Intl.NumberFormat(intlLocale(), {
+    style: 'unit',
+    unit: 'meter',
+    maximumFractionDigits: 0,
+  }).format(metres);
+
 function distanceText(km: number): string {
+  // Les premiers jours d'un rover se comptent en mètres.
+  if (km < 1) return metresText(km * 1000);
   const { value, unit } = convertDistanceKm(km);
   return `${new Intl.NumberFormat(intlLocale(), {
     minimumFractionDigits: 1,
@@ -144,6 +159,8 @@ interface TrackState {
   points: number;
   head?: { lat: number; lon: number };
   label: string;
+  /** À bord de la voiture : son trait reste, son point et son nom s'effacent. */
+  aboard?: boolean;
 }
 
 /** Un tracé au sol, rover ou astronaute : ce qui change de l'un à l'autre tient dans `at`. */
@@ -155,6 +172,8 @@ interface Track {
   readonly colour: string;
   /** Un vol n'a pas laissé de trace au sol : trait interrompu. */
   readonly dashed?: boolean;
+  /** Les points d'où aucun trait ne part : l'homme y monte en voiture. */
+  readonly breaks?: ReadonlySet<number>;
   /** À la date de la scène ; `share` : pendant que le tracé se dessine, la part déjà faite. `null` : rien encore. */
   at(time: number, share: number): TrackState | null;
 }
@@ -162,6 +181,7 @@ interface Track {
 const BLUE = '#7fe3ff';
 const AMBER = '#ffc06b';
 const VIOLET = '#d3b0ff';
+const GREEN = '#a6f08c';
 /** Largeur minimale à cadrer autour d'un module lunaire, km. */
 const MIN_WALK_KM = 0.1;
 const MOON_RADIUS_KM = 1737.4;
@@ -194,13 +214,14 @@ function rover(route: RoverRoute): Track {
 
 function walker(walk: MoonWalk, mission: readonly MoonWalk[]): Track {
   const surname = walk.name.split(' ').at(-1)!;
-  const [first] = mission;
+  const first = mission.find((other) => !other.vehicle);
   return {
     body: 'moon',
     name: walk.mission,
     latitudes: walk.latitudes,
     longitudes: walk.longitudes,
-    colour: walk.name === first!.name ? BLUE : AMBER,
+    colour: walk.vehicle ? GREEN : walk.name === first!.name ? BLUE : AMBER,
+    breaks: new Set(walk.aboard),
     at(time, share) {
       // Une sortie à la fois : les pas de la veille brouilleraient ceux du jour.
       if (outingAt(mission, time) !== walk.outing) return null;
@@ -213,11 +234,8 @@ function walker(walk: MoonWalk, mission: readonly MoonWalk[]): Track {
       return {
         points,
         head: state,
-        label: `${surname} · ${new Intl.NumberFormat(intlLocale(), {
-          style: 'unit',
-          unit: 'meter',
-          maximumFractionDigits: 0,
-        }).format(metresBetween(walk, state))}`,
+        aboard: state.aboard,
+        label: `${surname} · ${metresText(metresBetween(walk, state))}`,
       };
     },
   };
@@ -264,7 +282,10 @@ export function setupRoverRoutesLayer(
     if (body === 'moon') {
       const file = (await response.json()) as MoonWalkFile;
       walks.push(...file.walks.map(decodeWalk));
-      for (const walk of walks)
+      // La voiture d'abord : ceux qui marchent se dessinent par-dessus.
+      for (const walk of [...walks].sort(
+        (a, b) => Number(b.vehicle ?? false) - Number(a.vehicle ?? false)
+      ))
         entries.push(
           prepare(
             walker(
@@ -465,7 +486,7 @@ export function setupRoverRoutesLayer(
         const sy = (-point.y * 0.5 + 0.5) * height;
         if (i === 0) [startX, startY] = [sx, sy];
         visible ||= sx > 0 && sx < width && sy > 0 && sy < height;
-        if (Number.isNaN(px)) ctx.moveTo(sx, sy);
+        if (Number.isNaN(px) || track.breaks?.has(i - 1)) ctx.moveTo(sx, sy);
         else {
           const step = Math.hypot(sx - px, sy - py);
           // Sous un demi-pixel, le trait ne change pas : le dernier point, lui, est toujours atteint.
@@ -490,13 +511,18 @@ export function setupRoverRoutesLayer(
       const [endX, endY] = [px, py];
       onTop.push(() => {
         if (!Number.isNaN(startX)) dot(startX, startY, 3, '#ffffff');
-        if (!Number.isNaN(endX)) dot(endX, endY, 5, track.colour);
+        if (!Number.isNaN(endX) && !state.aboard)
+          dot(endX, endY, 5, track.colour);
       });
       drawn.push(
         `${track.name}@${Math.round(px)},${Math.round(py)}:${state.points}`
       );
       // Un homme encore au pied de l'échelle a déjà son nom : il va bouger.
-      if ((length > LABEL_FROM_PX || state.head) && !Number.isNaN(px))
+      if (
+        (length > LABEL_FROM_PX || state.head) &&
+        !state.aboard &&
+        !Number.isNaN(px)
+      )
         names.push(() => label(state.label, endX, endY, space));
     }
     for (const put of [...onTop, ...names]) put();
@@ -597,15 +623,20 @@ export function setupRoverRoutesLayer(
       if (mission.length) {
         const outing = outingAt(mission, time);
         const out = mission.filter((walk) => walk.outing === outing);
-        return out.length
-          ? {
-              day: dayText(out[0]!.times[0]!),
-              people: new Intl.ListFormat(intlLocale()).format(
-                out.map((walk) => walk.name)
-              ),
-              source: out[0]!.source,
-            }
-          : null;
+        if (!out.length) return null;
+        const list = new Intl.ListFormat(intlLocale());
+        const people = (of: readonly MoonWalk[]): string[] => [
+          ...new Set(of.filter((w) => !w.vehicle).map((w) => w.name)),
+        ];
+        const here = people(out);
+        const absent = people(mission).filter((who) => !here.includes(who));
+        return {
+          day: dayText(out[0]!.times[0]!),
+          people: list.format(here),
+          drove: out.some((walk) => walk.vehicle),
+          untimed: absent.length ? list.format(absent) : null,
+          source: out[0]!.source,
+        };
       }
       const route = rovers.find((r) => r.name === name)!;
       const state = stateAtSol(route, solAt(route, time));
@@ -614,6 +645,7 @@ export function setupRoverRoutesLayer(
         day: dayText(timeOfSol(route, state.sol)),
         distance: distanceText(state.km),
         sols: state.sol - route.landingSol,
+        partial: route.partial === true && state.sol === route.days.at(-1)!.sol,
         source: route.source,
       };
     },

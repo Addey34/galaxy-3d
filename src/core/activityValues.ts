@@ -40,6 +40,7 @@ import {
 import { escapeSpeedMs } from './labGravityModel';
 import { KM_PER_AU } from './ScaleService';
 import type { MissionEventSelector } from './missionEvents';
+import type { RouteName } from './roverRoutes';
 import { apparentWidth, totalitySeconds } from './eclipseStay';
 
 /** Les faits qu'une activité sait lire. */
@@ -79,6 +80,13 @@ export type SpotReader = (
 
 /** Lit la boule de feu de cet instant exact dans le relevé livré. */
 export type FireballReader = (at: Date) => Fireball | undefined;
+
+/** Lit un trajet au sol dans les routes livrées : sa longueur, et sa durée en minutes ou en jours martiens selon ce que la source dit. */
+export type RouteReader = (
+  route: RouteName,
+  from: string | number,
+  to: string | number
+) => { metres: number; minutes?: number; sols?: number } | undefined;
 
 /** Lit une comète à une date : distance au Soleil, longueur de queue, vitesse, retard de la queue de gaz, et la vitesse du vent employée. */
 export type CometReader = (
@@ -346,7 +354,8 @@ export function evaluateActivityValues(
   readSpot: SpotReader = () => undefined,
   readComet: CometReader = () => undefined,
   readRingEdge: RingEdgeReader = () => undefined,
-  readFireball: FireballReader = () => undefined
+  readFireball: FireballReader = () => undefined,
+  readRoute: RouteReader = () => undefined
 ): Record<string, EvaluatedValue> {
   const out: Record<string, EvaluatedValue> = {};
   const span = years(record);
@@ -493,6 +502,31 @@ export function evaluateActivityValues(
         }[quantity];
         out[name] = {
           // Des milliers de tonnes : le nombre se lit par groupes de trois chiffres.
+          kind: 'count',
+          value: roundedTo(exact, roundTo),
+          decimals,
+        };
+        break;
+      }
+      case 'route': {
+        const leg = readRoute(value.route, value.from, value.to);
+        const { quantity, roundTo, decimals } = value;
+        const km = leg ? leg.metres / 1000 : NaN;
+        const minutes = leg?.minutes ?? NaN;
+        const sols = leg?.sols ?? NaN;
+        const exact = {
+          metres: km * 1000,
+          minutes,
+          sols,
+          kmPerHour: (km / minutes) * 60,
+          minutesPerKm: minutes / km,
+          solsPerKm: sols / km,
+        }[quantity];
+        if (!Number.isFinite(exact))
+          throw new Error(
+            `valeur « ${name} » : ${value.route} n'a pas de ${quantity} de ${value.from} à ${value.to}`
+          );
+        out[name] = {
           kind: 'count',
           value: roundedTo(exact, roundTo),
           decimals,

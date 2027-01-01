@@ -10,6 +10,7 @@ export const ROVER_NAMES = [
   'Opportunity',
   'Curiosity',
   'Perseverance',
+  'Zhurong',
 ] as const;
 export type RoverName = (typeof ROVER_NAMES)[number];
 
@@ -20,6 +21,9 @@ export const ROUTE_NAMES = [
   'Apollo 11',
   'Apollo 12',
   'Apollo 14',
+  'Apollo 15',
+  'Apollo 16',
+  'Apollo 17',
 ] as const;
 export type RouteName = (typeof ROUTE_NAMES)[number];
 
@@ -42,6 +46,10 @@ export interface RoverRouteRecord {
   /** Minuit moyen local qui ouvre le jour martien de l'atterrissage, en ms UTC. */
   readonly firstMidnight: number;
   readonly lastSol: number;
+  /** Seul le début de la route est publié. */
+  readonly partial?: true;
+  /** La durée de chaque vol, s, dans l'ordre des `days` : un vol par jour. */
+  readonly flightSeconds?: readonly number[];
   readonly source: { readonly label: string; readonly url: string };
   readonly asOf: string;
   readonly days: readonly (readonly number[])[];

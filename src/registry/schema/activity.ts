@@ -19,6 +19,7 @@
 import { z } from 'zod';
 import { APSIS_EVENTS, SEASON_EVENTS } from '@/core/activityMeasures';
 import { PLANET_SEASONS } from '@/core/planetSeasons';
+import { ROUTE_NAMES } from '@/core/roverRoutes';
 
 /** Les quatre langues, obligatoires, comme dans tout le registre depuis le lot 20. */
 const localized = z
@@ -99,6 +100,15 @@ const SPOT_QUANTITIES = [
 ] as const;
 
 /** Ce qu'une activité sait tirer d'une boule de feu. */
+const ROUTE_QUANTITIES = [
+  'metres',
+  'minutes',
+  'sols',
+  'kmPerHour',
+  'minutesPerKm',
+  'solsPerKm',
+] as const;
+
 const FIREBALL_QUANTITIES = [
   'energyKt',
   'speedKmS',
@@ -323,6 +333,21 @@ const value = z.discriminatedUnion('kind', [
         'sweptDegrees',
         'aheadDegrees',
       ]),
+      decimals,
+    })
+    .strict(),
+  /**
+   * Un trajet au sol (lot 47), lu dans les routes livrées (`public/assets/routes/`) : sur la Lune entre deux instants (la voiture, ou à pied
+   * le premier des deux hommes), sur Mars entre deux jours martiens, le premier exclu. Un vol compte ses minutes, un rover ses jours.
+   */
+  z
+    .object({
+      kind: z.literal('route'),
+      route: z.enum(ROUTE_NAMES),
+      from: z.union([z.iso.datetime(), z.number().int()]),
+      to: z.union([z.iso.datetime(), z.number().int()]),
+      quantity: z.enum(ROUTE_QUANTITIES),
+      roundTo: z.number().positive().optional(),
       decimals,
     })
     .strict(),

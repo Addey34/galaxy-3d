@@ -454,8 +454,8 @@ export const defaultHoleDetector: TileHoleDetector = (bitmap) => {
   }
 };
 
-/** Une grille de teintes pèse 49 ko (64 x 64 cases) ; une vue proche du sol en croise une vingtaine. */
-const MAX_BASE_TONES = 48;
+/** Une grille de teintes pèse 49 ko (64 x 64 cases) ; une vue proche du sol en croise une vingtaine, et leurs voisines. */
+const MAX_BASE_TONES = 96;
 
 /** Un manque d'imagerie régionale : la tuile se montre avec l'image de la base. */
 class RegionalMiss extends Error {}
@@ -2805,25 +2805,65 @@ export class PlanetarySurfaceEngine {
       TONE_CELL_BASE_PX /
       2 ** (finest - base.maxLevel);
     if (waterFromBase && cells < 2) return null;
-    const ancestor = baseCrop(index, base.maxLevel)!.ancestor;
-    const key = tileUrl(base.service, ancestor);
-    const known = this._baseTones.get(key);
-    if (known) return known;
+    const { ancestor } = baseCrop(index, base.maxLevel)!;
+    const means = (at: TileIndex): Promise<Float32Array | null> =>
+      this._rememberedTones(tileUrl(base.service, at), async (url) => {
+        const image = await this._fetchBounded(url, signal, silences);
+        const tones = baseTones(image);
+        image.close?.();
+        return tones;
+      });
     try {
-      const image = await this._fetchBounded(key, signal, silences);
-      const means = baseTones(image);
-      const tones = means && tintFromBase ? regionalTint(means) : means;
-      image.close?.();
-      if (tones) {
-        this._baseTones.set(key, tones);
-        if (this._baseTones.size > MAX_BASE_TONES)
-          this._baseTones.delete(this._baseTones.keys().next().value!);
-      }
-      return tones;
+      const own = await means(ancestor);
+      if (!own || !tintFromBase) return own;
+      return await this._rememberedTones(
+        `teinte ${tileUrl(base.service, ancestor)}`,
+        async () => {
+          const { columns, rows } = tileMatrix(ancestor.level, base.matrix);
+          // Les images arrivent tête en bas : la première rangée est celle du SUD.
+          const around = [1, 0, -1].flatMap((south) =>
+            [-1, 0, 1].map((east) => ({
+              level: ancestor.level,
+              row: ancestor.row + south,
+              column: (ancestor.column + east + columns) % columns,
+            }))
+          );
+          return regionalTint(
+            await Promise.all(
+              around.map((at, i) =>
+                i === 4
+                  ? own
+                  : at.row < 0 || at.row >= rows
+                    ? null
+                    : means(at).catch((error: unknown) => {
+                        if (signal.aborted) throw error;
+                        return null;
+                      })
+              )
+            )
+          );
+        }
+      );
     } catch (error) {
       if (signal.aborted) throw error;
       return null;
     }
+  }
+
+  /** Des couleurs de la base déjà calculées, ou calculées maintenant et gardées (les plus anciennes s'en vont). */
+  private async _rememberedTones(
+    key: string,
+    read: (key: string) => Promise<Float32Array | null>
+  ): Promise<Float32Array | null> {
+    const known = this._baseTones.get(key);
+    if (known) return known;
+    const tones = await read(key);
+    if (tones) {
+      this._baseTones.set(key, tones);
+      if (this._baseTones.size > MAX_BASE_TONES)
+        this._baseTones.delete(this._baseTones.keys().next().value!);
+    }
+    return tones;
   }
 
   /** L'image d'une tuile : une adresse, ou les carreaux Web Mercator qui la composent. */

@@ -3088,16 +3088,32 @@ archives du PDS. Les latitudes et longitudes sont celles que la source publie, j
 McEwen (2000), avec l'horloge de bord de Perseverance pour témoin. `core/roverRoutes` (pur) lit le fichier ; `ui/roverRoutesLayer` dessine en 2D,
 posé sur le relief, seulement la part déjà parcourue à la date de la scène. Trois portes : la case des réglages, « Voir sa route » sur le
 site d'atterrissage de la fiche de Mars, et la fiche du voyage du rover (qui attend l'arrivée et le jour). L'étape de visite `showRoute` partage la
-boucle de `diveTo` et éteint la couche à la fin si c'est elle qui l'avait allumée. Limites : pas de Zhurong,
+boucle de `diveTo` et éteint la couche à la fin si c'est elle qui l'avait allumée. Limites : Zhurong n'a que son début (lot 47),
 et la route de deux rovers vieillit (`pnpm smallbodies:age` prévient). Opportunity sort de l'image à 1 m après le cratère Victoria :
 la suite se lit sur la mosaïque générale.
 
 **Les pas d'Apollo et les vols d'Ingenuity (lot 44, 2027-01-01).** La même couche, deux mondes : `ROUTE_NAMES` nomme ce qui a un tracé,
 `routeBody` son monde, et chaque monde a son fichier. `pnpm walks:generate` écrit `public/assets/routes/moon.json` : où se tenait chaque
-astronaute d'Apollo 11, 12 et 14, et à quel moment (relevés de l'équipe LROC, Gonzales et al. 2019 ; rien de tel pour 15, 16 et 17).
+astronaute d'Apollo 11, 12 et 14, et à quel moment (relevés de l'équipe LROC, Gonzales et al. 2019 ; 15, 16 et 17 : lot 47, plus bas).
 L'heure de mission devient une date par les chronologies de la NASA (SP-4029) ; le numéro des points doit croître avec l'heure, sinon échec.
 `core/moonWalks` fait rester l'astronaute sur place puis marcher droit, en partant le plus tard possible (`WALK_MPS`) : le vrai chemin est inconnu.
 Ingenuity vient des fichiers de la carte publique de la NASA ; l'heure et les aérodromes décident de l'ordre, les noms des vols 12 et 13 y sont échangés.
+
+**Les voitures d'Apollo et le début de Zhurong (lot 47, 2027-01-01).** Pour Apollo 15, 16 et 17, l'équipe LROC ne publie pas d'archive mais une
+carte par mission (« Temporal Traverse »), dont chaque tracé est un GeoJSON : un point par homme et par sortie, et la voiture toutes les quelques
+secondes. `pnpm walks:generate` les lit ; un point `show_position: false` veut dire que l'homme monte à bord (`aboard`) : son trait s'interrompt et
+son point s'efface jusqu'à la descente. La voiture (`vehicle`) glisse à vitesse égale entre deux points, simplifiés à 1,5 m près À CHAQUE INSTANT, pas
+seulement sur la ligne. L'horloge de bord d'Apollo 17 a été avancée de 2 h 40 en route : des décalages écrits dans la chronologie de la NASA, un seul
+doit convenir aux trois sorties. Témoins : les « Departed for station » de cette chronologie tombent sur les départs de la voiture (écart médian de 0 à
+31 s), et son arrêt à la station 2 est à moins de 15 m de celui que Haase et al. (2019) ont mesuré sur les photos. La source date mal quelques minutes de route (jusqu'à 31 km/h
+pendant une minute), on les garde telles quelles. Manque : la deuxième sortie de Jim Irwin, dont le fichier de points est une copie du
+tracé, sans heures ; la fiche le dit.
+Zhurong : 34 positions en mètres depuis l'atterrisseur (Ding et al. 2022, données de la figure 2a), sols 8 à 60. La coordonnée publiée de
+l'atterrisseur, à trois décimales, tombe à 120 m de celui qu'on VOIT sur l'image livrée (HiRISE du 6 juin 2021) : la route et le site partent de ce
+dernier. Témoin : sur la même image, l'ombre du rover est là où la table le met ce jour-là. Une tuile dont l'image couvre tout sauf quelques pixels
+noirs (`share` à 1) compte comme montrant le lieu : le pixel absent était l'ombre de l'atterrisseur.
+Non faits, avec la raison : Lunokhod 1 et 2 (images seulement), Yutu-2 (le tracé existe en mètres, sans date par point, licence du dépôt
+non déclarée), la suite de Zhurong (carte seulement). La valeur d'activité `route` (`seo/activityRoutes`) chronomètre un trajet pour une fiche de classe.
 
 *Le sol vu de quelques centaines de mètres.* Six ortho-images LROC à 50 cm (1,4 m pour Apollo 17) sont POSÉES dans les mosaïques à 5 m :
 `finestRegional` sert la plus fine dont l'inventaire porte le carreau. Ce qu'il a fallu corriger pour les voir, et qui sert à tous les mondes :
@@ -10460,6 +10476,8 @@ Les dix régions antérieures gardent leurs tuiles.
 **Publication.** `scripts/regional-publication-bundle.mjs --bundle <id>` : un paquet par lot, le nom est dans le champ `publication` de la recette. État : `scripts/pending-publication/landing-sites-002/PUBLICATION.md`.
 
 **La couleur des photos grises de Mars** (lot 46, 2027-01-01 ; `tintFromBase`, `core/toneMatch.tintGrey`). HiRISE et la mosaïque de CTX n'ont qu'un filtre : elles faisaient un carré gris dans un sol rouge. Chaque pixel gris garde sa clarté et prend la teinte de la carte de Viking autour de lui, lissée sur 8 km (`regionalTint`) : au point même, une falaise éclairée prenait le rouge saturé d'une ombre de Viking. Un pixel déjà coloré, le bord complété par la base, ne change pas. La couleur est EMPRUNTÉE, pas mesurée à cette finesse : le bandeau le dit. Les dix-huit régions de Mars l'ont ; la Lune, Mercure, Europe et Titan ont une base grise et n'en ont pas besoin.
+Le lissage lit aussi les huit carreaux VOISINS de la carte générale : arrêté au bord du carreau, il faisait sauter la teinte, et une frontière rose
+et violette traversait Jezero (vu le 2027-01-01 avant la mise en ligne, tenu par un test).
 
 **Limites.** La photo et la base n'ont pas la même clarté, le bord se voit encore ; l'éclairage des images est celui du jour de la prise de vue ; quelques trous de la source montrent la base (Viking 2, Chandrayaan-3) ; relief bien plus grossier que l'image ; pas de téléphone réel.
 

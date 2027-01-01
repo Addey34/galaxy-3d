@@ -146,7 +146,23 @@ describe('la photo grise teintée par la carte générale', () => {
     );
     const at = (16 * 32 + 16) * 3;
     expect(base[at]! / base[at + 2]!).toBeCloseTo(12, 0);
-    const tint = regionalTint(base);
+    const nobody = [null, null, null, null];
+    const tint = regionalTint([...nobody, base, ...nobody]);
     expect(tint[at]! / tint[at + 2]!).toBeLessThan(1.75);
+  });
+
+  it('passe d’un carreau de la base à son voisin sans frontière', () => {
+    const plain = (colour: readonly [number, number, number]) =>
+      Float32Array.from({ length: 32 * 32 * 3 }, (_, i) => colour[i % 3]!);
+    const [west, east] = [plain([180, 130, 110]), plain([110, 100, 130])];
+    const tintOf = (tiles: (Float32Array | null)[]) =>
+      regionalTint([null, null, null, ...tiles, null, null, null]);
+    const left = tintOf([null, west, east]);
+    const right = tintOf([west, east, null]);
+    const row = 10 * 32 * 3;
+    // La dernière case de l'un et la première de l'autre : un dix-septième de l'écart, pas l'écart entier.
+    expect(left[row + 31 * 3]! - right[row]!).toBeCloseTo(70 / 17, 3);
+    // Au bord ouest, le voisin manque : la couleur ne s'assombrit pas.
+    expect(left[row]!).toBeCloseTo(180, 3);
   });
 });

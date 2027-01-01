@@ -11,7 +11,7 @@
  * par un motif qui capture les deux nombres ; un motif qui ne trouve rien est un échec. Lune : la table du NSSDCA, et seulement les engins
  * POSÉS que la sonde LRO a photographiés (note « d ») : Luna 9 et Luna 13 n'ont qu'une position approchée, à 10 km près ou plus, donc aucun
  * point. Mars : la table de l'ODE, les fichiers de parcours de la NASA pour Curiosity et Perseverance, un article pour
- * InSight et Zhurong, dont le RÉSUMÉ est lu dans Europe PMC (une base ouverte faite pour les programmes ; la page de l'éditeur oppose
+ * InSight, dont le RÉSUMÉ est lu dans Europe PMC (une base ouverte faite pour les programmes ; la page de l'éditeur oppose
  * un contrôle anti-robot, qu'on ne contourne pas).
  *
  * LES POINTS D'IMPACT DE LA LUNE (lot 16) viennent de la même table, même règle : la photo de LRO (note « d »). Une exception, LCROSS (note
@@ -55,6 +55,7 @@ const ODE = {
 /**
  * Spirit et Opportunity : le premier point de leur route (`generate-rover-routes.mjs`, à lancer avant). La table de l'ODE les place à 261 et
  * 134 m de là, dans un autre calage : sur l'image livrée, la route qui en part passe à côté des cratères que ces rovers ont longés.
+ * Zhurong : son atterrisseur, mesuré sur la photo livrée par le même script.
  */
 const ROUTES = {
   label: 'NASA PDS Geosciences Node',
@@ -175,11 +176,10 @@ const MARS = [
     'Zhurong',
     '2021-05-15',
     {
-      label: 'Localization and Surface Characterization by Zhurong (2021)',
-      url: 'https://doi.org/10.21203/rs.3.rs-836162/v1',
-      read: epmc('10.21203/rs.3.rs-836162/v1'),
+      label: 'HiRISE ESP_069665_2055, NASA/JPL-Caltech/University of Arizona',
+      url: 'https://www.uahirise.org/dtm/',
     },
-    new RegExp(`${NUMBER}° ?E, ${NUMBER}° ?N`),
+    'route-start',
   ],
 ];
 
@@ -787,9 +787,10 @@ export function imageMetres(body, lat, lon) {
     const tile = `${level}/${Math.floor((90 - lat) / deg)}/${Math.floor((signed + 180) / deg)}.jpg`;
     const [w, s, e, n] = fiche.coverage.bbox;
     const covered = existsSync(inventory)
-      ? // Une tuile complétée par la carte générale (`share`) ne prouve pas que l'image montre CE point.
+      ? // Une tuile complétée par la carte générale (`share`) ne prouve pas que l'image montre CE point ; à un pixel noir près, si :
+        // l'ombre de l'atterrisseur de Zhurong.
         JSON.parse(readFileSync(inventory, 'utf8')).objects.some(
-          (o) => o.share === undefined && o.path.endsWith(`/${tile}`)
+          (o) => (o.share ?? 1) === 1 && o.path.endsWith(`/${tile}`)
         )
       : signed > w && signed < e && lat > s && lat < n;
     if (!covered) continue;

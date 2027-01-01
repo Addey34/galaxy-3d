@@ -38,6 +38,7 @@ import {
 } from './activitySky';
 import { catalogueSpotReader } from './activitySpots';
 import { catalogueFireballReader, FIREBALL_FILE } from './activityFireballs';
+import { catalogueRouteReader, routeSource } from './activityRoutes';
 import SPOT_SOURCE from '@/registry/providers/noaa-swpc-solar-regions.json';
 import COMET_TAILS from '@/config/cometTails.json';
 import { factSource } from '@/config/factSourceRegistry';
@@ -253,6 +254,12 @@ const TEXT = {
     'pt-BR':
       'Sol, posições dos grupos de manchas: {publisher}, {title}, consultado em {date}.',
   },
+  routeLine: {
+    en: '{route}, positions on the ground: {label}, read on {date}.',
+    fr: '{route}, positions au sol : {label}, lu le {date}.',
+    es: '{route}, posiciones en el suelo: {label}, consultado el {date}.',
+    'pt-BR': '{route}, posições no solo: {label}, consultado em {date}.',
+  },
   fireballLine: {
     en: 'Fireballs, energy and speed: {publisher}, read on {date}.',
     fr: 'Boules de feu, énergie et vitesse : {publisher}, lu le {date}.',
@@ -273,6 +280,13 @@ const TEXT = {
     es: 'Cada valor de las respuestas se lee de los hechos con fuente de las fichas de los cuerpos, no se escribe a mano. Fuentes:',
     'pt-BR':
       'Cada valor das respostas é lido dos fatos com fonte das fichas dos corpos, e não digitado. Fontes:',
+  },
+  routeNote: {
+    en: 'Every distance and duration of the answer key is calculated from the published positions, and the speeds follow from them; none is typed. Sources:',
+    fr: 'Chaque distance et chaque durée du corrigé est calculée d’après les positions publiées, et les vitesses s’en déduisent ; rien n’est tapé à la main. Sources :',
+    es: 'Cada distancia y cada duración de las respuestas se calcula a partir de las posiciones publicadas, y las velocidades se deducen de ellas; nada se escribe a mano. Fuentes:',
+    'pt-BR':
+      'Cada distância e cada duração das respostas é calculada a partir das posições publicadas, e as velocidades resultam delas; nada é digitado. Fontes:',
   },
   fireballNote: {
     en: 'The measurements and results of the answer key are read from the published record of the fireballs or calculated from it. Source:',
@@ -513,6 +527,20 @@ function factLines(
       );
       if (FIREBALL_FILE.retrieved > latest) latest = FIREBALL_FILE.retrieved;
     }
+    if (value.kind === 'route' && !seen.has(`route ${value.route}`)) {
+      const { label, url, asOf } = routeSource(value.route);
+      seen.add(`route ${value.route}`);
+      lines.push(
+        `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(
+          fill(TEXT.routeLine[locale], {
+            route: value.route,
+            label,
+            date: longDay(asOf, locale),
+          })
+        )}</a>`
+      );
+      if (asOf > latest) latest = asOf;
+    }
     if (value.kind === 'spotDrift' && !seen.has(SPOT_SOURCE.url)) {
       const { publisher, title, url, accessed } = SPOT_SOURCE;
       seen.add(url);
@@ -605,7 +633,7 @@ function factLines(
                       { body: value.body, fact: 'rotationPeriod' },
                       { body: value.body, fact: 'orbitPeriodDays' },
                     ]
-                  : value.kind === 'fireball'
+                  : value.kind === 'fireball' || value.kind === 'route'
                     ? []
                     : value.kind === 'spotDrift'
                       ? value.quantity === 'starTurnDays'
@@ -689,7 +717,8 @@ function activityPage(
     catalogueSpotReader,
     catalogueCometReader,
     catalogueRingEdgeReader,
-    catalogueFireballReader
+    catalogueFireballReader,
+    catalogueRouteReader
   );
   const text = (t: DocText | Record<Locale, string>): string =>
     escapeHtml(t[locale]);
@@ -768,9 +797,11 @@ function activityPage(
                     (v) => v.kind === 'fireball'
                   )
                 ? TEXT.fireballNote[locale]
-                : facts.computed
-                  ? TEXT.skyNote[locale]
-                  : TEXT.factsNote[locale]
+                : Object.values(activity.values).some((v) => v.kind === 'route')
+                  ? TEXT.routeNote[locale]
+                  : facts.computed
+                    ? TEXT.skyNote[locale]
+                    : TEXT.factsNote[locale]
     )}</p>` + list(facts.lines);
 
   const pupil =

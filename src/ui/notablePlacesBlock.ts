@@ -245,12 +245,21 @@ export function setupNotablePlacesBlock(
             ? t('bi.walk.before')
             : t('bi.route.before', { rover: name })
           : 'people' in route
-            ? t('bi.walk.state', { people: route.people, day: route.day })
-            : t('bi.route.state', {
-                day: route.day,
-                distance: route.distance,
-                sols: new Intl.NumberFormat(intlLocale()).format(route.sols),
-              });
+            ? [
+                t('bi.walk.state', { people: route.people, day: route.day }),
+                ...(route.drove ? [t('bi.walk.drove')] : []),
+                ...(route.untimed
+                  ? [t('bi.walk.untimed', { people: route.untimed })]
+                  : []),
+              ].join(' ')
+            : [
+                ...(route.partial ? [t('bi.route.partial')] : []),
+                t('bi.route.state', {
+                  day: route.day,
+                  distance: route.distance,
+                  sols: new Intl.NumberFormat(intlLocale()).format(route.sols),
+                }),
+              ].join(' ');
         getAnnouncer().announce(about.textContent);
         if (!route) return;
         about.append(' ');

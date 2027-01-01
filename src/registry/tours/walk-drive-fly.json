@@ -1,0 +1,168 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "walk-drive-fly",
+  "title": {
+    "en": "On foot, by car, by air",
+    "fr": "À pied, en voiture, par les airs",
+    "es": "A pie, en coche, por el aire",
+    "pt-BR": "A pé, de carro, pelo ar"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1971-02-06T12:45:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "How do you get around on another world? People have walked, driven, sent robots, and even flown. Here are some of these trips, drawn on the real ground, at their real size.",
+        "fr": "Comment se déplace-t-on sur un autre monde ? On y a marché, conduit, envoyé des robots, et même volé. Voici quelques-uns de ces trajets, tracés sur le vrai sol, à leur vraie taille.",
+        "es": "¿Cómo se mueve uno en otro mundo? Se ha caminado, conducido, enviado robots e incluso volado. Aquí hay algunos de esos trayectos, trazados sobre el suelo real, a su tamaño real.",
+        "pt-BR": "Como a gente se desloca em outro mundo? Já se caminhou, dirigiu, enviou robôs e até voou. Aqui estão alguns desses trajetos, traçados no solo real, em seu tamanho real."
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Apollo 14"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "On foot. On 6 February 1971, Alan Shepard, in blue, and Edgar Mitchell, in orange, climb to 1.4 km from their lander, pulling a cart of tools. With the stops, it takes them about an hour and a half. In a spacesuit, the slope wears them out.",
+        "fr": "À pied. Le 6 février 1971, Alan Shepard, en bleu, et Edgar Mitchell, en orange, montent jusqu’à 1,4 km de leur module en tirant une charrette d’outils. Avec les arrêts, il leur faut environ une heure et demie. En scaphandre, la pente les épuise.",
+        "es": "A pie. El 6 de febrero de 1971, Alan Shepard, en azul, y Edgar Mitchell, en naranja, suben hasta 1,4 km de su módulo tirando de un carrito de herramientas. Con las paradas, tardan alrededor de una hora y media. Con el traje espacial, la cuesta los agota.",
+        "pt-BR": "A pé. Em 6 de fevereiro de 1971, Alan Shepard, em azul, e Edgar Mitchell, em laranja, sobem até 1,4 km do módulo puxando um carrinho de ferramentas. Com as paradas, levam cerca de uma hora e meia. De traje espacial, a subida os esgota."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1972-12-13T00:25:11Z"
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 120
+    },
+    {
+      "kind": "showRoute",
+      "route": "Apollo 17"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "By car. 13 December 1972: Gene Cernan and Jack Schmitt set off. The green dot is their car, and they are in it. They drive 9 km in 72 minutes to the foot of a mountain, 7.4 km from their lander: nobody has ever gone farther from theirs. The clock runs 120 times faster, so you see it in half a minute.",
+        "fr": "En voiture. 13 décembre 1972 : Gene Cernan et Jack Schmitt démarrent. Le point vert est leur voiture, et ils sont dedans. Ils roulent 9 km en 72 minutes jusqu’au pied d’une montagne, à 7,4 km de leur module : personne ne s’est jamais éloigné autant du sien. L’horloge va 120 fois plus vite, vous le voyez donc en une demi-minute.",
+        "es": "En coche. 13 de diciembre de 1972: Gene Cernan y Jack Schmitt arrancan. El punto verde es su coche, y ellos van dentro. Recorren 9 km en 72 minutos hasta el pie de una montaña, a 7,4 km de su módulo: nadie se ha alejado nunca tanto del suyo. El reloj va 120 veces más rápido, así que usted lo ve en medio minuto.",
+        "pt-BR": "De carro. 13 de dezembro de 1972: Gene Cernan e Jack Schmitt partem. O ponto verde é o carro deles, e eles estão dentro. Percorrem 9 km em 72 minutos até o pé de uma montanha, a 7,4 km do módulo: ninguém jamais se afastou tanto do seu. O relógio anda 120 vezes mais rápido, então você vê isso em meio minuto."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1972-12-13T07:05:00Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Apollo 17"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "At the end of this outing, they have driven 20 km and stopped many times. Each short coloured line is a walk around the car. Theirs was the last of the three cars sent to the Moon; all three are still there.",
+        "fr": "À la fin de cette sortie, ils ont roulé 20 km et fait de nombreux arrêts. Chaque petit trait de couleur est une marche autour de la voiture. C’était la dernière des trois voitures envoyées sur la Lune ; toutes les trois y sont encore.",
+        "es": "Al final de esta salida han recorrido 20 km y han parado muchas veces. Cada trazo corto de color es una caminata alrededor del coche. Fue el último de los tres coches enviados a la Luna; los tres siguen allí.",
+        "pt-BR": "No fim desta saída, eles rodaram 20 km e pararam muitas vezes. Cada traço curto colorido é uma caminhada ao redor do carro. Foi o último dos três carros enviados à Lua; os três ainda estão lá."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2021-07-14T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "showRoute",
+      "route": "Zhurong"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "By robot. On Mars, nobody is at the wheel: an order from Earth takes minutes to arrive, 21 on this 14 July 2021. China’s rover Zhurong gets its orders once a day, and covers 21 m on its best days. This line of 440 m took it 52 Martian days. The dark patch near the white dot is the mark left by the engines of its lander.",
+        "fr": "En robot. Sur Mars, personne ne tient le volant : un ordre parti de la Terre met des minutes à arriver, 21 ce 14 juillet 2021. Le rover chinois Zhurong reçoit ses ordres une fois par jour et fait 21 m dans ses meilleurs jours. Cette ligne de 440 m lui a pris 52 jours martiens. La tache sombre, près du point blanc, est la marque laissée par les moteurs de son atterrisseur.",
+        "es": "Con un robot. En Marte nadie va al volante: una orden enviada desde la Tierra tarda minutos en llegar, 21 este 14 de julio de 2021. El róver chino Zhurong recibe sus órdenes una vez al día y avanza 21 m en sus mejores días. Esta línea de 440 m le llevó 52 días marcianos. La mancha oscura, cerca del punto blanco, es la marca que dejaron los motores de su módulo de aterrizaje.",
+        "pt-BR": "De robô. Em Marte, ninguém está ao volante: uma ordem enviada da Terra leva minutos para chegar, 21 neste 14 de julho de 2021. O rover chinês Zhurong recebe as ordens uma vez por dia e anda 21 m em seus melhores dias. Esta linha de 440 m lhe tomou 52 dias marcianos. A mancha escura, perto do ponto branco, é a marca deixada pelos motores do seu módulo de pouso."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2025-06-20T00:48:00Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Perseverance"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "A faster robot. Perseverance looks at the ground ahead and chooses its own way, without waiting for Earth. In June 2025, it covered more than 400 m in a single day. A person in the lunar car would have needed about three minutes.",
+        "fr": "Un robot plus rapide. Perseverance regarde le sol devant lui et choisit son chemin, sans attendre la Terre. En juin 2025, il a fait plus de 400 m en un seul jour. Quelqu’un dans la voiture lunaire aurait mis environ trois minutes.",
+        "es": "Un robot más rápido. Perseverance mira el suelo que tiene delante y elige su camino sin esperar a la Tierra. En junio de 2025 recorrió más de 400 m en un solo día. Alguien en el coche lunar habría tardado unos tres minutos.",
+        "pt-BR": "Um robô mais rápido. O Perseverance olha o chão à frente e escolhe o caminho, sem esperar a Terra. Em junho de 2025, percorreu mais de 400 m em um único dia. Alguém no carro lunar teria levado cerca de três minutos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2022-04-08T19:00:00Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Ingenuity"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "By air. On 8 April 2022, the small helicopter Ingenuity flies 700 m in under three minutes, 10 m above the ground. It is its longest flight so far. Of all these trips, it is the fastest: about 16 km/h, the pace of a bicycle.",
+        "fr": "Par les airs. Le 8 avril 2022, le petit hélicoptère Ingenuity parcourt 700 m en moins de trois minutes, à 10 m du sol. C’est son plus long vol jusque-là. De tous ces trajets, c’est le plus rapide : environ 16 km/h, l’allure d’un vélo.",
+        "es": "Por el aire. El 8 de abril de 2022, el pequeño helicóptero Ingenuity recorre 700 m en menos de tres minutos, a 10 m del suelo. Es su vuelo más largo hasta entonces. De todos estos trayectos, es el más rápido: unos 16 km/h, el ritmo de una bicicleta.",
+        "pt-BR": "Pelo ar. Em 8 de abril de 2022, o pequeno helicóptero Ingenuity percorre 700 m em menos de três minutos, a 10 m do chão. É o seu voo mais longo até então. De todos esses trajetos, é o mais rápido: cerca de 16 km/h, o ritmo de uma bicicleta."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "To see these trips again, open the card of the Moon or of Mars, choose a landing site, then “See the astronauts’ steps” or “See its route”.",
+        "fr": "Pour revoir ces trajets, ouvrez la fiche de la Lune ou de Mars, choisissez un site d’atterrissage, puis « Voir les pas des astronautes » ou « Voir sa route ».",
+        "es": "Para volver a ver estos trayectos, abra la ficha de la Luna o de Marte, elija un lugar de aterrizaje y después «Ver los pasos de los astronautas» o «Ver su ruta».",
+        "pt-BR": "Para rever esses trajetos, abra a ficha da Lua ou de Marte, escolha um local de pouso e depois “Ver os passos dos astronautas” ou “Ver a rota dele”."
+      }
+    }
+  ]
+}
