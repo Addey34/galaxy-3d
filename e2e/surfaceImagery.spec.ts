@@ -211,7 +211,10 @@ test.describe('mouvement animé requis', () => {
     page.on('pageerror', (err) => errors.push(err.message));
     const seen = await serveTiles(page);
 
-    await boot(page, '?debug-surface&mode=explo&body=mars');
+    await boot(
+      page,
+      `?debug-surface&mode=explo&body=mars&date=${MOON_SCENE_DATE}`
+    );
     const probe = page.locator('#surface-probe');
     await expect(probe).toContainText('mars', { timeout: 30_000 });
 
@@ -519,7 +522,10 @@ test('paints Venus from a PNG tile set, ten levels deep', async ({ page }) => {
   page.on('pageerror', (err) => errors.push(err.message));
   const seen = await serveTiles(page);
 
-  await boot(page, '?debug-surface&mode=explo&body=venus');
+  await boot(
+    page,
+    `?debug-surface&mode=explo&body=venus&date=${MOON_SCENE_DATE}`
+  );
   const probe = page.locator('#surface-probe');
   await expect(probe).toContainText('venus', { timeout: 30_000 });
 
@@ -557,6 +563,9 @@ test('paints Venus from a PNG tile set, ten levels deep', async ({ page }) => {
  * c'est la première dont le producteur n'est ni la NASA ni une agence, mais une équipe
  * universitaire (LPG, CNRS / Nantes), ce qui rend son crédit affiché plus intéressant à vérifier
  * que celui des autres.
+ *
+ * DATE FIXE, comme partout dans ce fichier depuis le 2027-01-01 : à la date du jour, la caméra est tombée sur
+ * la région fine de Tyr, et Europe ne demandait plus sa carte générale (répétition du lot 49, trois échecs sur trois).
  */
 for (const { body, layer, extension, optIn, urlPart } of [
   {
@@ -624,7 +633,10 @@ for (const { body, layer, extension, optIn, urlPart } of [
     page.on('pageerror', (err) => errors.push(err.message));
     const seen = await serveTiles(page);
 
-    await boot(page, `?debug-surface&mode=explo&body=${body}`);
+    await boot(
+      page,
+      `?debug-surface&mode=explo&body=${body}&date=${MOON_SCENE_DATE}`
+    );
     await expect(page.locator('#surface-probe')).toContainText(body, {
       timeout: 30_000,
     });
@@ -669,7 +681,10 @@ test('Ganymede badge says candidate images and sampling, Callisto says candidate
   page.on('pageerror', (err) => errors.push(err.message));
   await serveTiles(page);
 
-  await boot(page, '?debug-surface&mode=explo&body=ganymede');
+  await boot(
+    page,
+    `?debug-surface&mode=explo&body=ganymede&date=${MOON_SCENE_DATE}`
+  );
   await expect(page.locator('#surface-probe')).toContainText('ganymede', {
     timeout: 30_000,
   });
@@ -707,7 +722,10 @@ test('Ganymede badge says candidate images and sampling, Callisto says candidate
   await page.setViewportSize({ width: 1280, height: 800 });
   expect(errors, `Erreurs page : ${errors.join(' | ')}`).toEqual([]);
 
-  await boot(page, '?debug-surface&mode=explo&body=callisto');
+  await boot(
+    page,
+    `?debug-surface&mode=explo&body=callisto&date=${MOON_SCENE_DATE}`
+  );
   await expect(page.locator('#surface-probe')).toContainText('callisto', {
     timeout: 30_000,
   });
@@ -753,7 +771,10 @@ test('displaces Mars with MOLA altitudes, in the published range', async ({
       heightRequests.push(request.url());
   });
 
-  await boot(page, '?debug-surface&mode=explo&body=mars');
+  await boot(
+    page,
+    `?debug-surface&mode=explo&body=mars&date=${MOON_SCENE_DATE}`
+  );
   const probe = page.locator('#surface-probe');
   await expect(probe).toContainText('mars', { timeout: 30_000 });
   await zoomIn(page);
@@ -821,7 +842,10 @@ test('displaces Ceres with the Dawn terrain model, on its fitted ellipsoid', asy
       heightRequests.push(request.url());
   });
 
-  await boot(page, '?debug-surface&mode=explo&body=ceres');
+  await boot(
+    page,
+    `?debug-surface&mode=explo&body=ceres&date=${MOON_SCENE_DATE}`
+  );
   const probe = page.locator('#surface-probe');
   await expect(probe).toContainText('ceres', { timeout: 30_000 });
   await zoomIn(page);
@@ -872,7 +896,10 @@ for (const { body, id } of [
       )
     ) as { hash: string };
 
-    await boot(page, `?debug-surface&mode=explo&body=${body}`);
+    await boot(
+      page,
+      `?debug-surface&mode=explo&body=${body}&date=${MOON_SCENE_DATE}`
+    );
     await expect(page.locator('#surface-probe')).toContainText(body, {
       timeout: 30_000,
     });
@@ -938,7 +965,10 @@ test('says the bounds of a mission phase as such, for the mosaic and the relief'
 }) => {
   await serveTiles(page);
   await serveHeights(page);
-  await boot(page, '?debug-surface&mode=explo&body=enceladus');
+  await boot(
+    page,
+    `?debug-surface&mode=explo&body=enceladus&date=${MOON_SCENE_DATE}`
+  );
   await zoomIn(page);
   const badge = page.locator('#surface-imagery');
   await expect(badge).toHaveAttribute('data-relief-basis', 'mission-phase', {
@@ -955,7 +985,7 @@ test('hides the imagery of one body only, and offers the choice only where a mos
 }) => {
   await prepareSurfacePage(page);
   const requests = await serveTiles(page);
-  await boot(page, '?mode=explo&body=mercury');
+  await boot(page, `?mode=explo&body=mercury&date=${MOON_SCENE_DATE}`);
   await page.locator('#settings-trigger').click();
   await openSettingsTab(page, 'image');
   const select = page.locator('#surface-body-imagery');
@@ -987,7 +1017,7 @@ test('shows Titan as the camera saw it, and its false colours only once chosen',
   const requests = await serveTiles(page);
   const asked = (part: string) =>
     requests.filter((r) => r.url().includes(part)).length;
-  await boot(page, '?mode=explo&body=titan');
+  await boot(page, `?mode=explo&body=titan&date=${MOON_SCENE_DATE}`);
   await zoomIn(page);
   await expect
     .poll(() => asked('/assets/imagery/titan-cassini-iss'), { timeout: 30_000 })
