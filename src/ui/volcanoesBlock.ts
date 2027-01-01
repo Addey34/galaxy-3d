@@ -122,10 +122,10 @@ export function setupVolcanoesBlock(
   field.append(fieldText, pick);
   const about = paragraph();
   about.setAttribute('role', 'status');
-  const night = paragraph('bi-notable-night');
+  const night = paragraph('bi-volcano-night');
   const morning = document.createElement('button');
   morning.type = 'button';
-  morning.className = 'bi-notable-place bi-notable-morning';
+  morning.className = 'bi-notable-place bi-volcano-morning';
   const margin = paragraph('bi-notable-hint');
   const sources = paragraph('bi-ring-sources');
   block.append(
