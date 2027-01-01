@@ -73,10 +73,7 @@ describe('le jour d’Uranus remesuré par Hubble', () => {
       );
     const east = THREE.MathUtils.radToDeg(Math.atan2(along(90), along(0)));
     expect(apart(302 - 50.6, east)).toBeLessThan(1);
-    expect(MAGNETIC_SHIELDS.uranus.pole![1]).toBeCloseTo(
-      53.6 - 50.6 + 180,
-      6
-    );
+    expect(MAGNETIC_SHIELDS.uranus.pole![1]).toBeCloseTo(53.6 - 50.6 + 180, 6);
   });
 
   it('part de la vitesse de l’UAI que la scène connaît, et l’allonge de 28 s', () => {
