@@ -166,6 +166,11 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
   departure.input.id = 'lab-trip-departure';
   const chartNote = el('p', 'lab-note');
   const shift = el('div', 'lab-controls');
+  // Tant qu'aucun trajet n'est trouvé, ces réglages n'ont ni nom ni effet.
+  const reveal = (ready: boolean): void => {
+    playRow.hidden = departure.root.hidden = !ready;
+  };
+  reveal(false);
   const earlier = el('button', 'lab-button');
   const later = el('button', 'lab-button');
   for (const [button, sign] of [
@@ -270,6 +275,7 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
   };
 
   const choose = (next: Trip, real: typeof probe): void => {
+    reveal(true);
     trip = next;
     probe = real;
     probeSelect.value = real?.probe ?? '';

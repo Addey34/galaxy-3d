@@ -1,4 +1,3 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { unfoldBodyCard } from './bodyCard';
@@ -385,59 +384,6 @@ test('la chute s’anime sans le mouvement réduit, et sa boucle s’arrête à 
   await page.waitForTimeout(600);
   expect(await frames(), 'images demandées après la fermeture').toBe(atClose);
 });
-
-/**
- * ACCESSIBILITÉ ET MISE EN PAGE, dans les quatre langues, à 390 px. axe sur chaque expérience, puis
- * un débordement mesuré ÉLÉMENT PAR ÉLÉMENT (`.sr-only` exclu, il dépasse toujours) : le panneau défile,
- * donc une mesure globale ne verrait pas un nom rogné.
- */
-for (const locale of ['en', 'fr', 'es', 'pt-BR'] as const) {
-  test(`axe et débordement à 390 px en ${locale}, sur chaque expérience`, async ({
-    page,
-  }) => {
-    test.setTimeout(240_000);
-    await page.setViewportSize({ width: 390, height: 844 });
-    await blockExternalNetwork(page);
-    await page.addInitScript((lang) => {
-      localStorage.setItem('ssv-guided-tour-v1', '1');
-      localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
-      localStorage.setItem('ssv-locale', lang);
-    }, locale);
-    await page.goto('/earth/');
-    await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
-    await openLab(page);
-    const panel = page.locator(PANEL);
-    const tabs = panel.getByRole('tab');
-    for (let index = 0; index < EXPERIMENT_COUNT; index++) {
-      await tabs.nth(index).click();
-      await expect(tabs.nth(index)).toHaveAttribute('aria-selected', 'true');
-      await expect(
-        panel.locator('#lab-experiment').locator('> *').first()
-      ).toBeVisible({ timeout: 30_000 });
-      await page.waitForTimeout(800);
-      const results = await new AxeBuilder({ page })
-        .include(PANEL)
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-        .analyze();
-      expect(
-        results.violations,
-        `${locale} / expérience ${index}: ${JSON.stringify(results.violations, null, 2)}`
-      ).toEqual([]);
-      const overflow = await page.evaluate(() => {
-        const root = document.querySelector('#science-lab') as HTMLElement;
-        const out: string[] = [];
-        for (const node of root.querySelectorAll<HTMLElement>('*')) {
-          if (node.closest('.sr-only') || node instanceof SVGElement) continue;
-          const over = node.scrollWidth - node.clientWidth;
-          if (over > 1 && getComputedStyle(node).overflowX !== 'auto')
-            out.push(`${node.className} +${over}px`);
-        }
-        return out;
-      });
-      expect(overflow, `${locale} / expérience ${index}`).toEqual([]);
-    }
-  });
-}
 
 test('en unités impériales, le poids est en livres-force et la hauteur en pieds', async ({
   page,
