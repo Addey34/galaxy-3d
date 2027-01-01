@@ -207,6 +207,26 @@ export const FLASH_PAGES = [
   { url: 'https://lroc.im-ldi.com/images/1501', word: 'McGetchin' },
 ];
 
+/** Ce que `tsunamis:generate` lit (lot 67) : les pages qui portent les phrases citées. */
+export const TSUNAMI_PAGES = [
+  {
+    url: 'https://www.tsunami.gov/?page=tsunamiFAQ',
+    word: 'Global Historical Tsunami Database',
+  },
+  {
+    url: 'https://www.usgs.gov/centers/pcmsc/science/tsunami-generation-2004-m91-sumatra-andaman-earthquake',
+    word: 'took approximately 8 minutes',
+  },
+  {
+    url: 'https://www.usgs.gov/centers/pcmsc/news/depth-surprising-tsunamis-caused-explosive-eruption-tonga',
+    word: 'Port San Luis',
+  },
+  {
+    url: 'https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/casualties.php',
+    word: 'over 3000 deaths',
+  },
+];
+
 /** Ce que `icejets:generate` lit (lot 66) : les pages qui portent les nombres cités, et la carte des geysers. */
 export const ICE_JET_PAGES = [
   {
@@ -355,6 +375,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...TSUNAMI_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'tsunamis',
   })),
   ...ICE_JET_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -902,6 +927,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...TSUNAMI_PAGES,
     ...ICE_JET_PAGES,
     ...NEW_CRATER_PAGES,
     ...TRANSIT_PAGES,

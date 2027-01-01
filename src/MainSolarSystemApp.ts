@@ -478,6 +478,10 @@ function wireChrome(): {
     // Le journal de mission (GAL-INSTRUMENTAL-EXPLORATION-001) : créé à la première demande.
     let journal: ReturnType<typeof setupMissionJournalOnDemand> | null = null;
     const observation: ObservationActions = {
+      // Lu au clic : la lecture est montée plus bas.
+      get playback() {
+        return playback;
+      },
       selectBody: (name) => planetNav.selectBody(name),
       setMode: (mode) => modeSwitcher.setMode(mode),
       getMode: () => modeSwitcher.getMode(),

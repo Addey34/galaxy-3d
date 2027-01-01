@@ -2725,6 +2725,93 @@ export const cardFr: Record<CardMessageKey, string> = {
   'journal.sources':
     'Les événements viennent des relevés dérivés de Galaxy (survols, mises en orbite, contacts, périhélies, périjoves) ; les observations, de ses fiches de produits et profils atmosphériques.',
   'journal.back': 'Revenir au journal',
+  // les tsunamis et les grands séismes
+  'tsunamis.label': 'Tsunamis et grands séismes',
+  'tsunamis.lead':
+    'Quand le fond de la mer bouge d’un coup, toute l’eau au-dessus se soulève, et une vague part dans toutes les directions. Au large, elle va aussi vite qu’un avion, et personne ne la remarque. Près des côtes, elle ralentit et monte.',
+  'tsunamis.pick': 'Choisir ce qu’on regarde',
+  'tsunamis.none': 'Rien',
+  'tsunamis.group.tsunami': 'Un tsunami, heure par heure',
+  'tsunamis.group.quake': 'Un grand séisme',
+  'tsunamis.group.all': 'Tous à la fois',
+  'tsunamis.view.lisbon-1755': 'Lisbonne, 1755',
+  'tsunamis.view.krakatoa-1883': 'Krakatoa, 1883',
+  'tsunamis.view.sanriku-1896': 'Sanriku, Japon, 1896',
+  'tsunamis.view.aleutians-1946': 'Îles Aléoutiennes, 1946',
+  'tsunamis.view.lituya-1958': 'Baie de Lituya, Alaska, 1958',
+  'tsunamis.view.chile-1960': 'Chili, 1960',
+  'tsunamis.view.alaska-1964': 'Alaska, 1964',
+  'tsunamis.view.sumatra-2004': 'Océan Indien, 2004',
+  'tsunamis.view.japan-2011': 'Japon, 2011',
+  'tsunamis.view.tonga-2022': 'Tonga, 2022',
+  'tsunamis.view.kamchatka-2025': 'Kamtchatka, Russie, 2025',
+  'tsunamis.view.antioch-115': 'Antioche, an 115',
+  'tsunamis.view.shaanxi-1556': 'Shaanxi, Chine, 1556',
+  'tsunamis.view.san-francisco-1906': 'San Francisco, 1906',
+  'tsunamis.view.tokyo-1923': 'Tokyo, 1923',
+  'tsunamis.view.tangshan-1976': 'Tangshan, Chine, 1976',
+  'tsunamis.view.sichuan-2008': 'Sichuan, Chine, 2008',
+  'tsunamis.view.haiti-2010': 'Haïti, 2010',
+  'tsunamis.view.turkey-2023': 'Turquie et Syrie, 2023',
+  'tsunamis.view.tsunamis': 'Tous les tsunamis connus',
+  'tsunamis.view.quakes': 'Les grands séismes',
+  'tsunamis.story.lisbon-1755':
+    'Un séisme au large du Portugal. La vague a touché l’Espagne, le Maroc, l’Angleterre, et même les Antilles.',
+  'tsunamis.story.krakatoa-1883':
+    'Le volcan a explosé et s’est effondré dans la mer. L’explosion a aussi lancé une onde dans l’air : très loin de là, elle a fait bouger la mer avant l’arrivée de la vague.',
+  'tsunamis.story.sanriku-1896':
+    'La vague a noyé la côte nord-est du Japon, puis a traversé le Pacifique jusqu’à Hawaï.',
+  'tsunamis.story.aleutians-1946':
+    'La vague est partie d’Alaska, mais c’est à Hawaï, des heures plus tard, qu’elle a tué le plus.',
+  'tsunamis.story.lituya-1958':
+    'Le séisme a fait tomber des rochers dans une baie fermée. L’eau est montée sur la pente d’en face et a arraché les arbres. On n’a jamais mesuré de vague plus haute.',
+  'tsunamis.story.chile-1960':
+    'Le plus fort séisme jamais mesuré. La vague a mis 15 heures pour atteindre Hawaï, et 22 pour le Japon.',
+  'tsunamis.story.alaska-1964':
+    'Le deuxième plus fort séisme jamais mesuré. Le fond de la mer a bougé sur 800 km environ : la vague est partie de toute cette longueur.',
+  'tsunamis.story.sumatra-2004':
+    'Le tsunami le plus meurtrier de l’histoire. Le fond de la mer a bougé sur 1 200 km environ, vers le nord : la vague est partie de toute cette longueur.',
+  'tsunamis.story.japan-2011':
+    'Plus de 500 000 personnes ont dû quitter leur maison, et une centrale nucléaire a été dévastée. La vague a été mesurée tout autour du Pacifique.',
+  'tsunamis.story.tonga-2022':
+    'Un volcan a explosé sous la mer. L’explosion a lancé dans l’air une onde à la vitesse du son : au loin, elle a soulevé de petites vagues avant l’arrivée du tsunami. Certaines heures relevées devancent donc la ligne.',
+  'tsunamis.story.kamchatka-2025':
+    'L’un des plus forts séismes jamais mesurés, mais très peu de morts. La vague s’est vue jusqu’au Chili.',
+  'tsunamis.story.old':
+    'À l’époque, personne ne savait mesurer un séisme. La force et le nombre de morts viennent de vieux récits : ils sont peu sûrs.',
+  'tsunamis.story.tsunamis':
+    '{count} tsunamis, ceux que la NOAA juge probables ou certains ; le plus ancien a plus de 3 600 ans. Environ deux sur trois entourent le Pacifique, et plus de huit sur dix viennent d’un séisme.',
+  'tsunamis.story.quakes':
+    '{count} séismes : ceux de magnitude 8 ou plus, et ceux qui ont tué 10 000 personnes ou plus. Les plus meurtriers ne sont pas toujours les plus forts : tout dépend des villes et des maisons.',
+  'tsunamis.fact.magnitude': 'magnitude {size}',
+  'tsunamis.fact.highest': 'eau jusqu’à {height}',
+  'tsunamis.fact.deaths': '{count} morts',
+  'tsunamis.state':
+    '{delay} après le départ : {done} des {all} endroits sont atteints.',
+  'tsunamis.state.before': 'La vague n’est pas encore partie.',
+  'tsunamis.run': 'Faire courir la vague, une heure par seconde',
+  'tsunamis.stop': 'Arrêter la vague',
+  'tsunamis.hours': 'Heures relevées, et hauteur de l’eau',
+  'tsunamis.height.under': 'moins de {height}',
+  'tsunamis.height.over': '{height} ou plus',
+  'tsunamis.cause.quake': 'séisme',
+  'tsunamis.cause.volcano': 'volcan',
+  'tsunamis.cause.slide': 'glissement de terrain',
+  'tsunamis.cause.other': 'autre, ou inconnue',
+  'tsunamis.key.deadly': '{count} morts ou plus',
+  'tsunamis.key.strong': 'magnitude 8 ou plus, moins de morts',
+  'tsunamis.note.front':
+    'La ligne blanche est calculée par Galaxy avec la seule profondeur de la mer : plus c’est profond, plus la vague va vite. Un point gris attend la vague. Son heure est celle qu’on a relevée si elle existe, sinon celle du calcul.',
+  'tsunamis.note.fit':
+    'Vérifié sur {gauges} marégraphes atteints en moins de dix heures : la moitié des heures calculées tombent à moins de {minutes} minutes des vraies.',
+  'tsunamis.note.bay':
+    'La baie est trop petite pour que Galaxy y calcule la route de la vague : seules les hauteurs relevées sur les rives sont montrées.',
+  'tsunamis.note.names':
+    'Chaque point réunit les mesures prises à 25 km à la ronde environ, et montre la plus haute. Les noms des lieux sont ceux de la NOAA.',
+  'tsunamis.note.all':
+    'Plus le point est gros, plus l’eau est montée haut. Plus on remonte le temps, plus il en manque : personne ne les a notés.',
+  'tsunamis.note.quakes': 'Plus le point est gros, plus le séisme est fort.',
+  // fin des tsunamis
   // ── les jets des mondes glacés (lot 66) ──
   'icejets.label.enceladus': 'Geysers',
   'icejets.label.triton': 'Geysers vus en 1989',

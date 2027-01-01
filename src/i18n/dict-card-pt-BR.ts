@@ -2701,6 +2701,93 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.sources':
     'Os eventos vêm dos registros derivados do Galaxy (sobrevoos, entradas em órbita, contatos, periélios, perijovos); as observações vêm de suas fichas de produtos e perfis atmosféricos.',
   'journal.back': 'Voltar ao diário',
+  // les tsunamis et les grands séismes
+  'tsunamis.label': 'Tsunamis e grandes terremotos',
+  'tsunamis.lead':
+    'Quando o fundo do mar se move de repente, toda a água acima se levanta, e uma onda parte em todas as direções. Em alto-mar, ela vai tão rápido quanto um avião, e ninguém a percebe. Perto da costa, ela desacelera e cresce.',
+  'tsunamis.pick': 'Escolher o que ver',
+  'tsunamis.none': 'Nada',
+  'tsunamis.group.tsunami': 'Um tsunami, hora a hora',
+  'tsunamis.group.quake': 'Um grande terremoto',
+  'tsunamis.group.all': 'Todos de uma vez',
+  'tsunamis.view.lisbon-1755': 'Lisboa, 1755',
+  'tsunamis.view.krakatoa-1883': 'Krakatoa, 1883',
+  'tsunamis.view.sanriku-1896': 'Sanriku, Japão, 1896',
+  'tsunamis.view.aleutians-1946': 'Ilhas Aleutas, 1946',
+  'tsunamis.view.lituya-1958': 'Baía de Lituya, Alasca, 1958',
+  'tsunamis.view.chile-1960': 'Chile, 1960',
+  'tsunamis.view.alaska-1964': 'Alasca, 1964',
+  'tsunamis.view.sumatra-2004': 'Oceano Índico, 2004',
+  'tsunamis.view.japan-2011': 'Japão, 2011',
+  'tsunamis.view.tonga-2022': 'Tonga, 2022',
+  'tsunamis.view.kamchatka-2025': 'Kamchatka, Rússia, 2025',
+  'tsunamis.view.antioch-115': 'Antioquia, ano 115',
+  'tsunamis.view.shaanxi-1556': 'Shaanxi, China, 1556',
+  'tsunamis.view.san-francisco-1906': 'São Francisco, 1906',
+  'tsunamis.view.tokyo-1923': 'Tóquio, 1923',
+  'tsunamis.view.tangshan-1976': 'Tangshan, China, 1976',
+  'tsunamis.view.sichuan-2008': 'Sichuan, China, 2008',
+  'tsunamis.view.haiti-2010': 'Haiti, 2010',
+  'tsunamis.view.turkey-2023': 'Turquia e Síria, 2023',
+  'tsunamis.view.tsunamis': 'Todos os tsunamis conhecidos',
+  'tsunamis.view.quakes': 'Os grandes terremotos',
+  'tsunamis.story.lisbon-1755':
+    'Um terremoto ao largo de Portugal. A onda atingiu a Espanha, Marrocos, a Inglaterra e até as Antilhas.',
+  'tsunamis.story.krakatoa-1883':
+    'O vulcão explodiu e desabou no mar. A explosão também lançou uma onda pelo ar: muito longe dali, ela mexeu o mar antes da chegada da onda.',
+  'tsunamis.story.sanriku-1896':
+    'A onda inundou a costa nordeste do Japão e depois atravessou o Pacífico até o Havaí.',
+  'tsunamis.story.aleutians-1946':
+    'A onda partiu do Alasca, mas foi no Havaí, horas depois, que ela mais matou.',
+  'tsunamis.story.lituya-1958':
+    'O terremoto fez cair rochas em uma baía fechada. A água subiu a encosta em frente e arrancou as árvores. Nunca se mediu uma onda mais alta.',
+  'tsunamis.story.chile-1960':
+    'O terremoto mais forte já medido. A onda levou 15 horas para chegar ao Havaí, e 22 para chegar ao Japão.',
+  'tsunamis.story.alaska-1964':
+    'O segundo terremoto mais forte já medido. O fundo do mar se moveu ao longo de cerca de 800 km: a onda partiu de todo esse comprimento.',
+  'tsunamis.story.sumatra-2004':
+    'O tsunami mais mortal da história. O fundo do mar se moveu ao longo de cerca de 1.200 km, rumo ao norte: a onda partiu de todo esse comprimento.',
+  'tsunamis.story.japan-2011':
+    'Mais de 500.000 pessoas tiveram de deixar suas casas, e uma usina nuclear foi devastada. A onda foi medida em todo o Pacífico.',
+  'tsunamis.story.tonga-2022':
+    'Um vulcão explodiu sob o mar. A explosão lançou pelo ar uma onda na velocidade do som: ao longe, ela levantou pequenas ondas antes da chegada do tsunami. Por isso algumas horas medidas vêm antes da linha.',
+  'tsunamis.story.kamchatka-2025':
+    'Um dos terremotos mais fortes já medidos, mas com pouquíssimas mortes. A onda foi notada até no Chile.',
+  'tsunamis.story.old':
+    'Na época, ninguém sabia medir um terremoto. A força e o número de mortos vêm de relatos antigos: são pouco seguros.',
+  'tsunamis.story.tsunamis':
+    '{count} tsunamis, os que a NOAA considera prováveis ou certos; o mais antigo ocorreu há mais de 3.600 anos. Cerca de dois em cada três cercam o Pacífico, e mais de oito em cada dez vêm de um terremoto.',
+  'tsunamis.story.quakes':
+    '{count} terremotos: os de magnitude 8 ou mais, e os que mataram 10.000 pessoas ou mais. Os mais mortais nem sempre são os mais fortes: depende das cidades e das casas.',
+  'tsunamis.fact.magnitude': 'magnitude {size}',
+  'tsunamis.fact.highest': 'água até {height}',
+  'tsunamis.fact.deaths': '{count} mortos',
+  'tsunamis.state':
+    '{delay} depois da partida: {done} dos {all} lugares foram atingidos.',
+  'tsunamis.state.before': 'A onda ainda não partiu.',
+  'tsunamis.run': 'Deixar a onda correr, uma hora por segundo',
+  'tsunamis.stop': 'Parar a onda',
+  'tsunamis.hours': 'Horas medidas e altura da água',
+  'tsunamis.height.under': 'menos de {height}',
+  'tsunamis.height.over': '{height} ou mais',
+  'tsunamis.cause.quake': 'terremoto',
+  'tsunamis.cause.volcano': 'vulcão',
+  'tsunamis.cause.slide': 'deslizamento de terra',
+  'tsunamis.cause.other': 'outra, ou desconhecida',
+  'tsunamis.key.deadly': '{count} mortos ou mais',
+  'tsunamis.key.strong': 'magnitude 8 ou mais, menos mortos',
+  'tsunamis.note.front':
+    'O Galaxy calcula a linha branca só com a profundidade do mar: quanto mais fundo, mais rápida vai a onda. Um ponto cinza espera a onda. Sua hora é a medida, se existir; senão, a calculada.',
+  'tsunamis.note.fit':
+    'Verificado em {gauges} marégrafos atingidos em menos de dez horas: metade das horas calculadas cai a menos de {minutes} minutos das medidas.',
+  'tsunamis.note.bay':
+    'A baía é pequena demais para o Galaxy calcular o caminho da onda: só são mostradas as alturas medidas nas margens.',
+  'tsunamis.note.names':
+    'Cada ponto reúne as medidas feitas num raio de cerca de 25 km e mostra a mais alta. Os nomes dos lugares são os da NOAA.',
+  'tsunamis.note.all':
+    'Quanto maior o ponto, mais alto a água subiu. Quanto mais se volta no tempo, mais faltam: ninguém os anotou.',
+  'tsunamis.note.quakes': 'Quanto maior o ponto, mais forte o terremoto.',
+  // fin des tsunamis
   // ── les jets des mondes glacés (lot 66) ──
   'icejets.label.enceladus': 'Gêiseres',
   'icejets.label.triton': 'Gêiseres vistos em 1989',

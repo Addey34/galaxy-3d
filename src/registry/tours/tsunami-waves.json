@@ -1,0 +1,139 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "tsunami-waves",
+  "title": {
+    "en": "Tsunamis: the wave that crosses the oceans",
+    "fr": "Tsunamis : la vague qui traverse les océans",
+    "es": "Tsunamis: la ola que cruza los océanos",
+    "pt-BR": "Tsunamis: a onda que atravessa os oceanos"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2004-12-26T00:58:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showTsunamis",
+      "view": "sumatra-2004"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "26 December 2004, just before 8 in the morning in Indonesia. Under the sea, the ground jumps over about 1,200 km. All the water above it is pushed up. A wave is about to leave in every direction.",
+        "fr": "26 décembre 2004, un peu avant 8 heures du matin en Indonésie. Sous la mer, le sol bondit sur environ 1 200 km. Toute l’eau au-dessus est poussée vers le haut. Une vague va partir dans toutes les directions.",
+        "es": "26 de diciembre de 2004, poco antes de las 8 de la mañana en Indonesia. Bajo el mar, el suelo da un salto a lo largo de unos 1200 km. Toda el agua que hay encima es empujada hacia arriba. Una ola va a salir en todas direcciones.",
+        "pt-BR": "26 de dezembro de 2004, pouco antes das 8 da manhã na Indonésia. Sob o mar, o chão dá um salto ao longo de cerca de 1.200 km. Toda a água acima é empurrada para cima. Uma onda vai partir em todas as direções."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 3600
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Now one second lasts an hour. The white line is the wave. Out at sea it goes as fast as a jet plane, and ships barely feel it. The deeper the sea, the faster it goes: that is how Galaxy calculates its path.",
+        "fr": "Maintenant, une seconde dure une heure. La ligne blanche est la vague. Au large, elle va aussi vite qu’un avion, et les bateaux la sentent à peine. Plus la mer est profonde, plus elle va vite : c’est ainsi que Galaxy calcule sa route.",
+        "es": "Ahora un segundo dura una hora. La línea blanca es la ola. En alta mar va tan rápido como un avión, y los barcos apenas la sienten. Cuanto más profundo es el mar, más rápida va: así calcula Galaxy su camino.",
+        "pt-BR": "Agora um segundo dura uma hora. A linha branca é a onda. Em alto-mar ela vai tão rápido quanto um avião, e os navios mal a sentem. Quanto mais fundo o mar, mais rápido ela vai: é assim que o Galaxy calcula seu caminho."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2004-12-26T03:50:00Z"
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Nearly three hours after the start. The wave has struck Indonesia, Thailand, India and Sri Lanka. Near the coast it slowed down and grew: the redder the dot, the higher the water. It is the deadliest tsunami in history, with more than 227,000 dead.",
+        "fr": "Presque trois heures après le départ. La vague a frappé l’Indonésie, la Thaïlande, l’Inde et le Sri Lanka. Près des côtes, elle a ralenti et monté : plus le point est rouge, plus l’eau était haute. C’est le tsunami le plus meurtrier de l’histoire, avec plus de 227 000 morts.",
+        "es": "Casi tres horas después de la salida. La ola ha golpeado Indonesia, Tailandia, la India y Sri Lanka. Cerca de la costa frenó y creció: cuanto más rojo es el punto, más alta era el agua. Es el tsunami más mortífero de la historia, con más de 227 000 muertos.",
+        "pt-BR": "Quase três horas depois da partida. A onda atingiu a Indonésia, a Tailândia, a Índia e o Sri Lanka. Perto da costa ela desacelerou e cresceu: quanto mais vermelho o ponto, mais alta era a água. É o tsunami mais mortal da história, com mais de 227 mil mortos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2004-12-26T12:30:00Z"
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Eleven and a half hours after the start, the wave is at South Africa. It is getting weaker, but it goes on: instruments noticed it as far as Peru, on the other side of the Pacific.",
+        "fr": "Onze heures et demie après le départ, la vague est en Afrique du Sud. Elle faiblit, mais elle continue : des appareils l’ont remarquée jusqu’au Pérou, de l’autre côté du Pacifique.",
+        "es": "Once horas y media después de la salida, la ola está en Sudáfrica. Se debilita, pero sigue: los instrumentos la notaron hasta en Perú, al otro lado del Pacífico.",
+        "pt-BR": "Onze horas e meia depois da partida, a onda está na África do Sul. Ela enfraquece, mas continua: aparelhos a notaram até no Peru, do outro lado do Pacífico."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1960-05-22T19:11:00Z"
+      }
+    },
+    {
+      "kind": "showTsunamis",
+      "view": "chile-1960"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 3600
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Chile, 1960: the strongest earthquake ever measured. The wave crosses the whole Pacific. It took almost 15 hours to reach Hawaii, where the water rose more than 10 metres at Hilo, and 22 hours to reach Japan.",
+        "fr": "Chili, 1960 : le plus fort séisme jamais mesuré. La vague traverse tout le Pacifique. Elle a mis presque 15 heures pour atteindre Hawaï, où l’eau est montée de plus de 10 mètres à Hilo, et 22 heures pour atteindre le Japon.",
+        "es": "Chile, 1960: el terremoto más fuerte jamás medido. La ola cruza todo el Pacífico. Tardó casi 15 horas en llegar a Hawái, donde el agua subió más de 10 metros en Hilo, y 22 horas en llegar a Japón.",
+        "pt-BR": "Chile, 1960: o terremoto mais forte já medido. A onda atravessa todo o Pacífico. Levou quase 15 horas para chegar ao Havaí, onde a água subiu mais de 10 metros em Hilo, e 22 horas para chegar ao Japão."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "showTsunamis",
+      "view": "tsunamis"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Here are all the known tsunamis, over 3,600 years. About two in three surround the Pacific, where the ground moves most. Blue: an earthquake. Orange: a volcano. Green: a landslide.",
+        "fr": "Voici tous les tsunamis connus, sur 3 600 ans. Environ deux sur trois entourent le Pacifique, là où le sol bouge le plus. En bleu, un séisme. En orange, un volcan. En vert, un glissement de terrain.",
+        "es": "Aquí están todos los tsunamis conocidos, a lo largo de 3600 años. Unos dos de cada tres rodean el Pacífico, donde el suelo se mueve más. En azul, un terremoto. En naranja, un volcán. En verde, un deslizamiento de tierra.",
+        "pt-BR": "Aqui estão todos os tsunamis conhecidos, ao longo de 3.600 anos. Cerca de dois em cada três cercam o Pacífico, onde o chão mais se move. Em azul, um terremoto. Em laranja, um vulcão. Em verde, um deslizamento de terra."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Remember this: by the sea, if the ground shakes hard or for a long time, if the sea roars, or if it suddenly draws back, do not wait for a warning. Go to high ground at once, on foot if you can.",
+        "fr": "À retenir : au bord de la mer, si le sol tremble fort ou longtemps, si la mer gronde, ou si elle se retire d’un coup, n’attendez pas l’alerte. Montez tout de suite vers les hauteurs, à pied si vous pouvez.",
+        "es": "Para recordar: junto al mar, si el suelo tiembla fuerte o mucho tiempo, si el mar ruge, o si se retira de golpe, no espere la alerta. Suba enseguida a un lugar alto, a pie si puede.",
+        "pt-BR": "Para lembrar: à beira-mar, se o chão tremer forte ou por muito tempo, se o mar rugir, ou se ele recuar de repente, não espere o alerta. Suba logo para um lugar alto, a pé se puder."
+      }
+    }
+  ]
+}

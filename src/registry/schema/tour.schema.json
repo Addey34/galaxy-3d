@@ -559,6 +559,46 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showTsunamis"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "lisbon-1755",
+                  "krakatoa-1883",
+                  "sanriku-1896",
+                  "aleutians-1946",
+                  "lituya-1958",
+                  "chile-1960",
+                  "alaska-1964",
+                  "sumatra-2004",
+                  "japan-2011",
+                  "tonga-2022",
+                  "kamchatka-2025",
+                  "antioch-115",
+                  "shaanxi-1556",
+                  "san-francisco-1906",
+                  "tokyo-1923",
+                  "tangshan-1976",
+                  "sichuan-2008",
+                  "haiti-2010",
+                  "turkey-2023",
+                  "tsunamis",
+                  "quakes"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "view"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showTransit"
               },
               "transit": {

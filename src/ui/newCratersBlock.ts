@@ -244,7 +244,8 @@ export function setupNewCratersBlock(
     block.hidden = current !== NEW_CRATER_WORLD;
     block.open = false;
     pick.value = '';
-    layer.hide();
+    // En arrivant, non : une visite a pu l'allumer avant que ce bloc soit chargé.
+    if (block.hidden) layer.hide();
     write();
   });
 }
