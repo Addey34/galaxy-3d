@@ -3148,6 +3148,17 @@ de recherche par nom. Ce que le catalogue ne dit pas (combien on en connaît auj
 `core/returnedSamples.fallenText`. L'étape de visite `showMeteorites` plonge sur une météorite NOMMÉE (`dive`, largeur `frameKm`), qui doit être
 connue à la date de la scène.
 
+**Les cratères d'impact (lot 51, 2027-01-01).** Cinquième couche (`earthEventLayers.craterLayer`), la même à toute date : `pnpm
+craters:generate` lit les 200 structures prouvées de Schmieder et Kring 2020 (CC BY 4.0, liste arrêtée à septembre 2019). Chaque lieu est
+confronté à la copie de 2006 de l'Earth Impact Database à la NASA et à Wikidata ; deux listes d'accord suffisent, le reste est tranché avec sa
+raison dans `scripts/impact-crater-targets.json` (la table a échangé les longitudes de Morasko et d'Ilumetsa, et perdu un chiffre à
+Tcheliabinsk). L'ancien site de cette base de données a changé de mains : ne jamais y renvoyer. De loin, un repère ; dès que le diamètre publié
+dépasse ce repère à l'écran, `earthEventsOverlay._drawRim` dessine le BORD, 48 points posés sur le sol et relevés au sol mesuré sous la caméra.
+Un cratère de moins de 5 km dont le lieu est arrondi à la minute d'arc (`coarse`) n'a pas de bord dessiné : il tomberait à côté. Choisir un
+cratère avance l'heure jusqu'au matin du lieu s'il y fait nuit (`placeDaylight.waitForMorning`) ; les autres couches ne touchent pas à l'heure.
+L'étape de visite `showCraters` plonge sur un cratère nommé. La visite `earth-craters` est datée du 2 septembre 2026 parce que le ciel était
+clair au-dessus du Québec ce jour-là : les nuages dessinés sont les vrais.
+
 **Les morceaux rapportés sur Terre (lot 49, 2027-01-01).** `scripts/returned-sample-targets.json` déclare, mission par mission, la quantité
 et le jour du retour AVEC la phrase qui les donne ; `pnpm samples:generate` refuse une phrase absente de la page lue, un nombre ou un jour
 qu'aucune phrase ne porte, et un lieu absent de `landingSites.json`. Quatre sortes de quantité : pesée, moins de, plus de tant de grains, plus

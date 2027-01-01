@@ -29,6 +29,7 @@ import type { SourceCandidate } from './layerSource';
 import type { MessageKey } from '@/i18n/dict-en';
 import type { CardMessageKey } from '@/i18n/dict-card-en';
 import type { Fireball } from './fireballs';
+import type { Crater } from './impactCraters';
 import type { Meteorite } from './meteorites';
 
 /** Un point daté à la surface de la Terre, prêt à être peint. */
@@ -53,6 +54,8 @@ export interface EarthEvent {
   fireball?: Fireball;
   /** Une météorite : son poids, sa matière, son monde d'origine, et ce qu'on sait de sa date. */
   meteorite?: Meteorite;
+  /** Un cratère d'impact : sa taille, dessinée vraie dès qu'elle dépasse son repère, son âge et sa roche. */
+  crater?: Crater;
 }
 
 /** Un lot d'événements chargé pour une clé, avec sa traçabilité. */
@@ -64,7 +67,7 @@ export interface EarthEventBatch {
 
 /** Identifiant de couche d'événements. */
 export type EarthEventLayerId =
-  'earthquakes' | 'natural-events' | 'fireballs' | 'meteorites';
+  'earthquakes' | 'natural-events' | 'fireballs' | 'meteorites' | 'craters';
 
 /**
  * Déclaration d'une couche d'événements. C'est la forme minimale qu'il a fallu pour que le

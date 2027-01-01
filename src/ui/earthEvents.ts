@@ -1,6 +1,6 @@
 /**
  * Panneau des ÉVÉNEMENTS TERRESTRES (`#earth-events`) : un interrupteur par couche
- * (séismes USGS, événements naturels NASA EONET, boules de feu du CNEOS, météorites du Muséum de Londres), son badge de traçabilité et la liste des
+ * (séismes USGS, événements naturels NASA EONET, boules de feu du CNEOS, météorites du Muséum de Londres, cratères d'impact), son badge de traçabilité et la liste des
  * événements réellement peints.
  *
  * Calqué sur `weatherLayers.ts` — surface contextuelle du dock, rangées construites en JS,
@@ -28,7 +28,7 @@ import {
   type EarthEventLayerId,
 } from '@/core/earthEvents';
 import { createDatedDataLayer } from './datedDataLayer';
-import { eventMeasures, eventName } from './earthEventVisit';
+import { craterWidth, eventMeasures, eventName } from './earthEventVisit';
 import { sourceBadgeText } from './sourceBadge';
 import type { EarthEventsOverlay } from './earthEventsOverlay';
 import type { OverlayCoordinator } from './overlayCoordinator';
@@ -143,6 +143,9 @@ export function setupEarthEvents(
 
   /** Ligne de détail d'un événement : nom, date, catégorie temporelle, « en cours ». */
   const describe = (event: EarthEvent): string => {
+    // Un cratère n'a pas de date : sa taille d'abord, son âge sur la ligne d'en dessous.
+    if (event.crater)
+      return `${eventName(event)} · ${craterWidth(event.crater)}`;
     const stamp = classifyTemporal(
       event.product,
       api.orbitalMechanics.simulationDate,

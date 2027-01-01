@@ -14,6 +14,9 @@ import { routeBody, type RouteName } from './roverRoutes';
 import type { FrontierView } from './frontierView';
 import type { ScaleMode } from './ScaleService';
 
+/** Les couches de ce qui tombe du ciel, qu'une visite sait allumer. */
+export type GroundLayer = 'fireballs' | 'meteorites' | 'craters';
+
 export type TourStep =
   /**
    * `from` : une fois arrivé, regarder la cible depuis ce corps (cf. `TourRuntimeHost.viewFrom`).
@@ -72,10 +75,10 @@ export type TourStep =
   /** Montre une observation datée de la surface d'un corps ; l'hôte rend l'édition par défaut à la fin. */
   | { kind: 'setEdition'; body: string; edition: string }
   | { kind: 'showFrontiers'; view: FrontierView }
-  /** Une couche de ce qui tombe du ciel ; `dive` : plonger sur l'événement de la date, ou sur la météorite de ce nom. */
+  /** Une couche de ce qui tombe du ciel ; `dive` : plonger sur l'événement de la date, ou sur la météorite ou le cratère de ce nom. */
   | {
       kind: 'showEvents';
-      layer: 'fireballs' | 'meteorites';
+      layer: GroundLayer;
       dive?: true | string;
       frameKm?: number;
     }
@@ -195,7 +198,7 @@ export interface TourRuntimeHost {
   showFrontiers(view: FrontierView): Promise<void>;
   /** Allume la couche (lots 42 et 50) ; `dive` : plonge sur l'événement de la date ou de ce nom. Faux si aucune plongée n'est partie. */
   showEvents(
-    layer: 'fireballs' | 'meteorites',
+    layer: GroundLayer,
     dive?: true | string,
     frameKm?: number
   ): Promise<boolean>;

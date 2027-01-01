@@ -69,7 +69,9 @@ import FLYBY_PLAN from '@/config/flybyEncounters.json';
 import { INTL_LOCALE } from '@/i18n/locales';
 import METEORS from '../../public/assets/sky/meteors.json';
 import { FIREBALL_FILE } from './activityFireballs';
+import { decodeCrater } from '@/core/impactCraters';
 import { METEORITE_FILE } from './activityMeteorites';
+import { CRATER_FILE } from './impactCraterFile';
 import ROUTES from '../../public/assets/routes/mars.json';
 import WALKS from '../../public/assets/routes/moon.json';
 import { landingSitesOf } from '@/config/landingSites';
@@ -2157,6 +2159,44 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Une couche facultative des événements terrestres, éteinte par défaut. Les pierres viennent de ${meteoriteLink}, par ${meteoriteAuthor}, partagé sous licence ${meteoriteLicence} et lu le ${meteoriteRead} : ${meteoriteAll} fiches, jusqu’en juin 2002. La couche garde les ${meteoriteFalls} qu’on a vues tomber et dont on connaît le lieu et l’année, plus ${meteoriteFinds} trouvées par hasard : les plus lourdes (une tonne ou plus) et celles de la Lune et de Mars. Elle dessine celles qu’on connaissait à la date de la scène. Notre sélection (mois en nombres, poids en grammes, coordonnées arrondies) est partagée sous la même licence. Avant 1583, le catalogue mêle deux calendriers : seule l’année est affichée. Le lien entre une famille de pierres et son monde vient de la NASA : certain pour la Lune et Mars, probable pour Vesta.`,
         es: `Una capa opcional de los eventos terrestres, apagada por defecto. Las piedras proceden de ${meteoriteLink}, de ${meteoriteAuthor}, compartido con licencia ${meteoriteLicence} y leído el ${meteoriteRead}: ${meteoriteAll} fichas, hasta junio de 2002. La capa conserva las ${meteoriteFalls} que se vieron caer y cuyo lugar y año se conocen, más ${meteoriteFinds} encontradas por azar: las más pesadas (una tonelada o más) y las de la Luna y Marte. Dibuja las que se conocían en la fecha de la escena. Nuestra selección (meses en números, pesos en gramos, coordenadas redondeadas) se comparte con la misma licencia. Antes de 1583 el catálogo mezcla dos calendarios: solo se muestra el año. El vínculo entre una familia de piedras y su mundo viene de la NASA: seguro para la Luna y Marte, probable para Vesta.`,
         'pt-BR': `Uma camada opcional dos eventos terrestres, desligada por padrão. As pedras vêm de ${meteoriteLink}, de ${meteoriteAuthor}, compartilhado sob licença ${meteoriteLicence} e lido em ${meteoriteRead}: ${meteoriteAll} fichas, até junho de 2002. A camada guarda as ${meteoriteFalls} que foram vistas caindo e cujo lugar e ano são conhecidos, mais ${meteoriteFinds} encontradas por acaso: as mais pesadas (uma tonelada ou mais) e as da Lua e de Marte. Ela desenha as que eram conhecidas na data da cena. Nossa seleção (meses em números, pesos em gramas, coordenadas arredondadas) é compartilhada sob a mesma licença. Antes de 1583 o catálogo mistura dois calendários: só o ano é mostrado. O vínculo entre uma família de pedras e seu mundo vem da NASA: certo para a Lua e Marte, provável para Vesta.`,
+      })}</p>`
+    )
+  );
+
+  const craterRows = CRATER_FILE.craters.map(decodeCrater);
+  const [craterAll, craterBoth, craterHand, craterAlone, craterCoarse] = [
+    craterRows.length,
+    CRATER_FILE.confirmed,
+    CRATER_FILE.settled,
+    CRATER_FILE.alone,
+    craterRows.filter(({ coarse }) => coarse).length,
+  ].map(fireballCount);
+  const craterLink = link(
+    CRATER_FILE.source.url,
+    escapeHtml(CRATER_FILE.source.publisher)
+  );
+  const craterLicence = link(
+    CRATER_FILE.source.licenceUrl,
+    escapeHtml(CRATER_FILE.source.licence)
+  );
+  const [craterNasa, craterWiki] = CRATER_FILE.positions.map(
+    ({ url, publisher }) => link(url, escapeHtml(publisher))
+  );
+  const craterRead = escapeHtml(CRATER_FILE.retrieved);
+  sections.push(
+    docSection(
+      'impact-craters',
+      L({
+        en: 'Impact craters of the Earth',
+        fr: 'Les cratères d’impact de la Terre',
+        es: 'Los cráteres de impacto de la Tierra',
+        'pt-BR': 'As crateras de impacto da Terra',
+      }),
+      `<p>${L({
+        en: `An optional layer of the Earth events, off by default. The ${craterAll} craters proven to be impacts, with their size, age and rock, come from ${craterLink}, shared under ${craterLicence} and read on ${craterRead}. We checked each position against two other lists, ${craterNasa} and ${craterWiki}: ${craterBoth} are confirmed by two of the three, ${craterHand} were settled one by one (the article swaps two longitudes and misses a digit), and ${craterAlone} rest on the article alone. Seen from close by, the circle has the published diameter of the crater, which is often that of the hole at its birth, before wear. ${craterCoarse} craters under 5 km wide have a position rounded to about two kilometres: we draw a mark there, not their edge. An age marked “to be confirmed” is one the authors themselves doubt.`,
+        fr: `Une couche facultative des événements terrestres, éteinte par défaut. Les ${craterAll} cratères dont l’origine est prouvée, avec leur taille, leur âge et leur roche, viennent de ${craterLink}, partagé sous licence ${craterLicence} et lu le ${craterRead}. Nous avons comparé chaque lieu à deux autres listes, ${craterNasa} et ${craterWiki} : ${craterBoth} sont confirmés par deux des trois, ${craterHand} ont été tranchés un par un (l’article échange deux longitudes et oublie un chiffre), et ${craterAlone} reposent sur l’article seul. De près, le cercle a le diamètre publié du cratère, souvent celui du trou à sa naissance, avant l’usure. ${craterCoarse} cratères de moins de 5 km ont un lieu arrondi à deux kilomètres environ : nous y mettons un repère, pas leur bord. Un âge « à confirmer » est un âge dont les auteurs doutent eux-mêmes.`,
+        es: `Una capa opcional de los eventos terrestres, apagada por defecto. Los ${craterAll} cráteres cuyo origen está probado, con su tamaño, su edad y su roca, proceden de ${craterLink}, compartido con licencia ${craterLicence} y leído el ${craterRead}. Comparamos cada lugar con otras dos listas, ${craterNasa} y ${craterWiki}: ${craterBoth} están confirmados por dos de las tres, ${craterHand} se decidieron uno por uno (el artículo intercambia dos longitudes y olvida una cifra), y ${craterAlone} se apoyan solo en el artículo. De cerca, el círculo tiene el diámetro publicado del cráter, a menudo el del agujero al nacer, antes del desgaste. ${craterCoarse} cráteres de menos de 5 km tienen un lugar redondeado a unos dos kilómetros: ponemos una marca, no su borde. Una edad «por confirmar» es una edad de la que dudan los propios autores.`,
+        'pt-BR': `Uma camada opcional dos eventos terrestres, desligada por padrão. As ${craterAll} crateras cuja origem está comprovada, com seu tamanho, sua idade e sua rocha, vêm de ${craterLink}, compartilhado sob licença ${craterLicence} e lido em ${craterRead}. Comparamos cada lugar com duas outras listas, ${craterNasa} e ${craterWiki}: ${craterBoth} são confirmadas por duas das três, ${craterHand} foram decididas uma a uma (o artigo troca duas longitudes e esquece um algarismo), e ${craterAlone} se apoiam só no artigo. De perto, o círculo tem o diâmetro publicado da cratera, muitas vezes o do buraco ao nascer, antes do desgaste. ${craterCoarse} crateras com menos de 5 km têm um lugar arredondado a cerca de dois quilômetros: colocamos uma marca, não a borda. Uma idade “a confirmar” é uma idade de que os próprios autores duvidam.`,
       })}</p>`
     )
   );

@@ -21,6 +21,7 @@
  * dire. La face cachée est écartée de la même façon, par le signe du produit scalaire.
  */
 import { entryPoint, ENTRY_ALTITUDE_KM } from '@/core/fireballs';
+import { craterRim } from '@/core/impactCraters';
 import { eventName } from './earthEventVisit';
 import * as THREE from 'three';
 import {
@@ -37,6 +38,8 @@ import {
 } from '@/core/earthEvents';
 import type CelestialObject from '@/components/celestial/CelestialObject';
 
+/** Au-delà de cet angle entre la caméra et un cratère, le sol mesuré sous elle n'est plus le sien (cosinus de deux degrés). */
+const SAME_GROUND_COS = Math.cos((2 * Math.PI) / 180);
 /** Rayon du marqueur (px) : du plus léger au plus lourd. Taille ÉCRAN, jamais une taille scène. */
 /** Longueur à l'écran sous laquelle l'arrivée d'une boule de feu ne se lit pas (px). */
 const MIN_ARRIVAL_PX = 24;
@@ -188,7 +191,7 @@ export class EarthEventsOverlay {
         this.ctx.lineWidth = 1.4;
         this.ctx.beginPath();
         this.ctx.arc(x, y, radius, 0, Math.PI * 2);
-        this.ctx.stroke();
+        if (!this._drawRim(event, earth, camera, w, h)) this.ctx.stroke();
         this._drawArrival(event, earth, camera, x, y, color, w, h);
 
         const name = eventName(event);
@@ -227,6 +230,68 @@ export class EarthEventsOverlay {
         labelled++;
       }
     }
+  }
+
+  /**
+   * LE BORD d'un cratère, au diamètre publié : un cercle posé sur le sol, tourné et aplati comme lui. Dessiné dès qu'il dépasse son repère,
+   * qu'il remplace alors ; faux sinon. De près, il monte au sol MESURÉ sous la caméra : à 1,7 km d'altitude, Meteor Crater aurait un
+   * cercle trop petit d'un tiers.
+   */
+  private _drawRim(
+    event: EarthEvent,
+    earth: CelestialObject,
+    camera: THREE.PerspectiveCamera,
+    w: number,
+    h: number
+  ): boolean {
+    const { crater } = event;
+    if (!this.ctx || !crater || crater.coarse) return false;
+    const ground = earth.measuredGroundRatio;
+    earth.surfacePointToWorld(
+      crater.latitudeDeg,
+      crater.longitudeDeg,
+      this._point
+    );
+    const figure = earth.figureRatioToward(this._point);
+    this._normal.subVectors(this._point, this._earth).normalize();
+    this._toCamera.subVectors(this._camera, this._earth).normalize();
+    const lift =
+      ground !== null && this._normal.dot(this._toCamera) > SAME_GROUND_COS
+        ? ground / figure
+        : 1;
+    const at = (lat: number, lon: number): [number, number] | null => {
+      earth.surfacePointToWorld(lat, lon, this._point);
+      this._point
+        .sub(this._earth)
+        .multiplyScalar(lift)
+        .add(this._earth)
+        .project(camera);
+      return Math.abs(this._point.z) > 1
+        ? null
+        : [(this._point.x * 0.5 + 0.5) * w, (-this._point.y * 0.5 + 0.5) * h];
+    };
+    const rim = craterRim(
+      crater.latitudeDeg,
+      crater.longitudeDeg,
+      (crater.lowKm + crater.highKm) / 2,
+      EARTH_RADIUS_KM
+    );
+    // Deux points opposés suffisent à savoir s'il est plus large que son repère : 200 cratères, et la plupart sont des points.
+    const ends = [rim[0]!, rim[rim.length / 2]!].map(([a, b]) => at(a, b));
+    if (
+      !ends[0] ||
+      !ends[1] ||
+      Math.hypot(ends[0][0] - ends[1][0], ends[0][1] - ends[1][1]) <
+        MARKER_MAX_RADIUS_PX * 2
+    )
+      return false;
+    const path = rim.map(([a, b]) => at(a, b));
+    if (path.includes(null)) return false;
+    this.ctx.beginPath();
+    for (const point of path as [number, number][]) this.ctx.lineTo(...point);
+    this.ctx.closePath();
+    this.ctx.stroke();
+    return true;
   }
 
   /**

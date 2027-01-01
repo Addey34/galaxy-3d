@@ -1,0 +1,199 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "earth-craters",
+  "title": {
+    "en": "The craters of the Earth: where have they gone?",
+    "fr": "Les cratères de la Terre : où sont-ils passés ?",
+    "es": "Los cráteres de la Tierra: ¿adónde han ido?",
+    "pt-BR": "As crateras da Terra: para onde foram?"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-09-02T16:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "distanceRadii": 4.5
+    },
+    {
+      "kind": "showCraters"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Moon is covered with craters. The Earth, its neighbour, has been hit too, yet only 200 craters are proven here. Each pink circle is one of them. Where have the others gone? Let’s go and see some.",
+        "fr": "La Lune est couverte de cratères. La Terre, sa voisine, a été frappée elle aussi, et pourtant on n’y connaît que 200 cratères prouvés. Chaque cercle rose en est un. Où sont passés les autres ? Allons en voir quelques-uns.",
+        "es": "La Luna está cubierta de cráteres. La Tierra, su vecina, también fue golpeada, y sin embargo solo se conocen 200 cráteres probados. Cada círculo rosa es uno. ¿Dónde están los demás? Vamos a ver algunos.",
+        "pt-BR": "A Lua é coberta de crateras. A Terra, sua vizinha, também foi atingida, e mesmo assim só se conhecem 200 crateras comprovadas. Cada círculo rosa é uma delas. Onde foram parar as outras? Vamos ver algumas."
+      }
+    },
+    {
+      "kind": "showCraters",
+      "dive": "Meteor Crater",
+      "frameKm": 2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Meteor Crater, in Arizona: 1.2 km wide. It is 50,000 to 66,000 years old, which is very young for a crater, and it lies in a desert. That is why it is so well preserved. The pink circle has the published size of the crater.",
+        "fr": "Meteor Crater, en Arizona : 1,2 km de large. Il a 50 000 à 66 000 ans, ce qui est très jeune pour un cratère, et il est dans un désert. C’est pour cela qu’il est si bien conservé. Le cercle rose a la taille publiée du cratère.",
+        "es": "Meteor Crater, en Arizona: 1,2 km de ancho. Tiene de 50 000 a 66 000 años, muy poco para un cráter, y está en un desierto. Por eso se conserva tan bien. El círculo rosa tiene el tamaño publicado del cráter.",
+        "pt-BR": "Meteor Crater, no Arizona: 1,2 km de largura. Tem de 50 mil a 66 mil anos, o que é muito pouco para uma cratera, e fica num deserto. Por isso está tão bem conservada. O círculo rosa tem o tamanho publicado da cratera."
+      }
+    },
+    {
+      "kind": "showCraters",
+      "dive": "Tenoumer"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Tenoumer, in the Sahara: a circle 1.9 km wide, almost perfect. Some geologists long took it for a volcano. But its “lava” is ordinary rock, melted by the shock. It is about 1.6 million years old.",
+        "fr": "Tenoumer, dans le Sahara : un cercle de 1,9 km, presque parfait. Des géologues l’ont longtemps pris pour un volcan. Mais sa « lave » est de la roche ordinaire, fondue par le choc. Il a environ 1,6 million d’années.",
+        "es": "Tenoumer, en el Sáhara: un círculo de 1,9 km, casi perfecto. Algunos geólogos lo tomaron durante mucho tiempo por un volcán. Pero su «lava» es roca corriente, fundida por el choque. Tiene unos 1,6 millones de años.",
+        "pt-BR": "Tenoumer, no Saara: um círculo de 1,9 km, quase perfeito. Alguns geólogos o tomaram por muito tempo por um vulcão. Mas sua “lava” é rocha comum, derretida pelo choque. Tem cerca de 1,6 milhão de anos."
+      }
+    },
+    {
+      "kind": "showCraters",
+      "dive": "Pingualuit"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Pingualuit, in the far north of Quebec: 3.4 km wide, 1.4 million years old. A plane crew noticed it in 1943. Its lake is 267 metres deep, and no river flows into it: its mud has kept the memory of the ice ages.",
+        "fr": "Pingualuit, tout au nord du Québec : 3,4 km de large, 1,4 million d’années. L’équipage d’un avion l’a remarqué en 1943. Son lac a 267 mètres de profondeur et aucune rivière ne s’y jette : sa vase a gardé la mémoire des périodes glaciaires.",
+        "es": "Pingualuit, en el extremo norte de Quebec: 3,4 km de ancho, 1,4 millones de años. La tripulación de un avión lo vio en 1943. Su lago tiene 267 metros de profundidad y ningún río desemboca en él: su barro ha guardado la memoria de las glaciaciones.",
+        "pt-BR": "Pingualuit, no extremo norte do Quebec: 3,4 km de largura, 1,4 milhão de anos. A tripulação de um avião a notou em 1943. Seu lago tem 267 metros de profundidade e nenhum rio deságua nele: sua lama guardou a memória das eras glaciais."
+      }
+    },
+    {
+      "kind": "showCraters",
+      "dive": "West Clearwater Lake",
+      "frameKm": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Two round lakes side by side, the Clearwater Lakes. For a long time people thought two asteroids had fallen together. Then the rocks were dated: 286 million years for the large one, at least 460 million for the small one. They are neighbours by chance.",
+        "fr": "Deux lacs ronds côte à côte, les lacs à l’Eau Claire. On a longtemps cru que deux astéroïdes étaient tombés ensemble. Puis on a daté les roches : 286 millions d’années pour le grand, au moins 460 millions pour le petit. Ils sont voisins par hasard.",
+        "es": "Dos lagos redondos, uno junto al otro: los lagos Clearwater. Durante mucho tiempo se creyó que dos asteroides habían caído juntos. Luego se dataron las rocas: 286 millones de años el grande, al menos 460 millones el pequeño. Son vecinos por casualidad.",
+        "pt-BR": "Dois lagos redondos lado a lado, os lagos Clearwater. Por muito tempo se pensou que dois asteroides tinham caído juntos. Depois as rochas foram datadas: 286 milhões de anos para o grande, pelo menos 460 milhões para o pequeno. São vizinhos por acaso."
+      }
+    },
+    {
+      "kind": "showCraters",
+      "dive": "Manicouagan"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Manicouagan, also in Quebec: 216 million years old, and 100 km wide at first. The edge has worn away. What draws this ring is water: two crescent-shaped lakes, which a dam joined into one around the centre.",
+        "fr": "Manicouagan, toujours au Québec : 216 millions d’années, et 100 km de large à l’origine. Le bord est usé. Ce qui dessine cet anneau, c’est de l’eau : deux lacs en croissant, qu’un barrage a réunis en un seul autour du centre.",
+        "es": "Manicouagan, también en Quebec: 216 millones de años, y 100 km de ancho al principio. El borde está gastado. Lo que dibuja este anillo es agua: dos lagos en forma de media luna, que una presa unió en uno solo alrededor del centro.",
+        "pt-BR": "Manicouagan, também no Quebec: 216 milhões de anos, e 100 km de largura no início. A borda está gasta. O que desenha este anel é água: dois lagos em forma de meia-lua, que uma barragem uniu num só em volta do centro."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-09-04T03:00:00Z"
+      }
+    },
+    {
+      "kind": "showCraters",
+      "dive": "Gosses Bluff"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Gosses Bluff, in Australia. The small ring of hills in the middle, 4.5 km wide, is not the edge: it is the heart of the crater, where the ground sprang back up after the shock. The crater itself was as wide as the pink circle, 22 km. Time has planed it down.",
+        "fr": "Gosses Bluff, en Australie. Le petit anneau de collines au milieu, 4,5 km de large, n’est pas le bord : c’est le cœur du cratère, là où le sol a rebondi après le choc. Le cratère, lui, était large comme le cercle rose, 22 km. Le temps l’a raboté.",
+        "es": "Gosses Bluff, en Australia. El pequeño anillo de colinas del centro, de 4,5 km de ancho, no es el borde: es el corazón del cráter, donde el suelo rebotó tras el choque. El cráter era tan ancho como el círculo rosa, 22 km. El tiempo lo ha cepillado.",
+        "pt-BR": "Gosses Bluff, na Austrália. O pequeno anel de colinas no meio, com 4,5 km de largura, não é a borda: é o coração da cratera, onde o solo ricocheteou depois do choque. A cratera era larga como o círculo rosa, 22 km. O tempo a aplainou."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-09-04T10:00:00Z"
+      }
+    },
+    {
+      "kind": "showCraters",
+      "dive": "Nördlinger Ries"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Ries, in Germany: 24 km wide, 15 million years old. From up here, almost nothing shows but fields. People built a town inside it, Nördlingen, without knowing. The stones of its church were melted by the impact.",
+        "fr": "Le Ries, en Allemagne : 24 km de large, 15 millions d’années. D’ici, on ne voit presque que des champs. Des gens y ont bâti une ville, Nördlingen, sans le savoir. Les pierres de son église ont été fondues par l’impact.",
+        "es": "El Ries, en Alemania: 24 km de ancho, 15 millones de años. Desde aquí casi solo se ven campos. La gente construyó dentro una ciudad, Nördlingen, sin saberlo. Las piedras de su iglesia fueron fundidas por el impacto.",
+        "pt-BR": "O Ries, na Alemanha: 24 km de largura, 15 milhões de anos. Daqui, quase só se veem campos. As pessoas construíram ali uma cidade, Nördlingen, sem saber. As pedras da sua igreja foram derretidas pelo impacto."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-09-04T16:00:00Z"
+      }
+    },
+    {
+      "kind": "showCraters",
+      "dive": "Chicxulub",
+      "frameKm": 250
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Chicxulub, in Mexico: 180 km wide, and nothing to see. Part of it is under the sea, and thick limestone covers it all. Yet it is the most famous of them: 66 million years ago, this impact wiped out most living species, including the great dinosaurs.",
+        "fr": "Chicxulub, au Mexique : 180 km de large, et rien à voir. Une partie est sous la mer, et un calcaire épais recouvre le tout. C’est pourtant le plus célèbre : il y a 66 millions d’années, ce choc a fait disparaître la plupart des espèces vivantes, dont les grands dinosaures.",
+        "es": "Chicxulub, en México: 180 km de ancho, y nada que ver. Una parte está bajo el mar, y una gruesa caliza lo cubre todo. Sin embargo es el más famoso: hace 66 millones de años, este choque hizo desaparecer la mayoría de las especies vivas, entre ellas los grandes dinosaurios.",
+        "pt-BR": "Chicxulub, no México: 180 km de largura, e nada para ver. Uma parte está sob o mar, e um calcário espesso cobre tudo. No entanto é a mais famosa: há 66 milhões de anos, este choque fez desaparecer a maioria das espécies vivas, entre elas os grandes dinossauros."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Copernicus"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Moon, and Copernicus: 96 km wide, almost as wide as Manicouagan. Here the edge, the terraces and the central peaks are all still there. No rain, no wind, no plants, no moving continents: nothing erases a crater but another impact.",
+        "fr": "La Lune, et Copernic : 96 km de large, presque autant que Manicouagan. Ici le bord, les gradins et les pics du centre sont toujours là. Ni pluie, ni vent, ni plantes, ni continents qui bougent : seul un autre choc efface un cratère.",
+        "es": "La Luna, y Copérnico: 96 km de ancho, casi como Manicouagan. Aquí el borde, las terrazas y los picos del centro siguen ahí. Ni lluvia, ni viento, ni plantas, ni continentes que se mueven: solo otro choque borra un cráter.",
+        "pt-BR": "A Lua, e Copérnico: 96 km de largura, quase tanto quanto Manicouagan. Aqui a borda, os degraus e os picos do centro ainda estão lá. Sem chuva, sem vento, sem plantas, sem continentes que se movem: só outro choque apaga uma cratera."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "distanceRadii": 4.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "So the Earth was not spared: it forgets. Water, wind, plants and moving continents erase its craters. Turn the globe and look at where the circles are: many in Canada, in northern Europe and in Australia, where the ground is very old. To find the nearest one to you: Earth events, then Impact craters.",
+        "fr": "La Terre n’a donc pas été épargnée : elle oublie. L’eau, le vent, les plantes et les continents qui bougent effacent ses cratères. Faites tourner le globe et regardez où sont les cercles : beaucoup au Canada, en Europe du Nord et en Australie, là où le sol est très vieux. Pour trouver le plus proche de chez vous : Événements terrestres, puis Cratères d’impact.",
+        "es": "La Tierra no se libró: olvida. El agua, el viento, las plantas y los continentes que se mueven borran sus cráteres. Gire el globo y mire dónde están los círculos: muchos en Canadá, en el norte de Europa y en Australia, donde el suelo es muy antiguo. Para encontrar el más cercano a usted: Eventos terrestres, y luego Cráteres de impacto.",
+        "pt-BR": "A Terra não foi poupada: ela esquece. A água, o vento, as plantas e os continentes que se movem apagam suas crateras. Gire o globo e veja onde estão os círculos: muitos no Canadá, no norte da Europa e na Austrália, onde o solo é muito antigo. Para encontrar a mais próxima de você: Eventos terrestres, depois Crateras de impacto."
+      }
+    }
+  ]
+}

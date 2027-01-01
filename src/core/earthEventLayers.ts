@@ -1,5 +1,5 @@
 /**
- * Les quatre couches d'événements terrestres, déclarées sur la forme commune d'`earthEvents.ts`.
+ * Les cinq couches d'événements terrestres, déclarées sur la forme commune d'`earthEvents.ts`.
  *
  * Un fichier par fournisseur aurait dupliqué quatre lignes de déclaration ; ce module est le
  * point où les deux clients bruts (`usgsEarthquakes`, `nasaEonet`) deviennent des couches que
@@ -43,6 +43,12 @@ import {
   type Meteorite,
   type MeteoriteFile,
 } from './meteorites';
+import {
+  craterWeight,
+  decodeCrater,
+  type Crater,
+  type CraterFile,
+} from './impactCraters';
 import { PROVIDER_NAMES } from './providerNames';
 
 /** Magnitude au-delà de laquelle un marqueur atteint son poids maximal. */
@@ -79,6 +85,9 @@ const FIREBALL_COLOR = 0xffe98a;
 
 /** Un vert d'eau : aucune autre couche ne l'emploie. */
 const METEORITE_COLOR = 0x8ff0c4;
+
+/** Un rose vif : il se détache du sol, des forêts et de la glace, et aucune autre couche ne l'emploie. */
+const CRATER_COLOR = 0xff8ad1;
 
 /** Longueur maximale d'un titre peint à côté d'un marqueur. */
 const MAX_LABEL_CHARS = 28;
@@ -366,6 +375,58 @@ export function meteoriteLayer(
             validTime: { from: METEORITES_START, to },
             offsetToleranceMs: DAY_MS,
           },
+        },
+      };
+    },
+  };
+}
+
+/** Le mois où la liste des cratères a paru (un test le compare au fichier). */
+export const CRATERS_PUBLISHED = {
+  from: Date.UTC(2020, 0, 1),
+  to: Date.UTC(2020, 1, 1) - 1,
+} as const;
+
+/** Un cratère → un repère peint. Son âge se compte en millions d'années : il n'a pas de date, et la scène ne le fait pas disparaître. */
+export function craterToEvent(crater: Crater): EarthEvent {
+  return {
+    id: `crater-${crater.name}`,
+    latitudeDeg: crater.latitudeDeg,
+    longitudeDeg: crater.longitudeDeg,
+    label: crater.name,
+    weight: craterWeight(crater.highKm),
+    color: CRATER_COLOR,
+    product: { kind: 'report', validTime: CRATERS_PUBLISHED },
+    crater,
+  };
+}
+
+/** Couche des cratères d'impact (Schmieder et Kring 2020) : un relevé livré, le même à toute date. */
+export function craterLayer(fetchImpl: typeof fetch = fetch): EarthEventLayer {
+  const load = snapshot<CraterFile>('/assets/craters/earth.json', fetchImpl);
+  return {
+    id: 'craters',
+    labelKey: 'earthEvents.craters.label',
+    noteKey: 'earthEvents.craters.note',
+    noteVars: {},
+    searchKey: 'earthEvents.craters.search',
+    minEarthRadiusPx: 40,
+    priority: 4,
+    maxMarkers: 200,
+    keyForDate: () => 'craters',
+    async fetch(): Promise<EarthEventBatch> {
+      const known = await load();
+      const label = PROVIDER_NAMES.craters;
+      if (!known) return emptyBatch(label);
+      return {
+        events: known.craters.map((row) => craterToEvent(decodeCrater(row))),
+        candidate: {
+          id: 'craters-2020',
+          label,
+          url: '',
+          realDate: new Date(CRATERS_PUBLISHED.from).toISOString(),
+          approx: false,
+          product: { kind: 'report', validTime: CRATERS_PUBLISHED },
         },
       };
     },

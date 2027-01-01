@@ -501,6 +501,27 @@
               "kind"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "showCraters"
+              },
+              "dive": {
+                "type": "string",
+                "minLength": 1
+              },
+              "frameKm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
           }
         ]
       }

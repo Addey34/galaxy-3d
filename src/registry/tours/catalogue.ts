@@ -36,7 +36,8 @@ export function tourXRLimits(steps: readonly unknown[]): StaticXRLimit[] {
       step.kind === 'diveTo' ||
       step.kind === 'showRoute' ||
       step.kind === 'showFireballs' ||
-      step.kind === 'showMeteorites'
+      step.kind === 'showMeteorites' ||
+      step.kind === 'showCraters'
     )
       found.add('dive');
   }
