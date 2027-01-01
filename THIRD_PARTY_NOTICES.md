@@ -768,6 +768,16 @@ M. Granvik and P. Brown, "Identification of meteorite source regions in the Sola
 orbit at the time of the fall computed. Dates and countries are checked against P. Shober (2025)
 (<https://arxiv.org/abs/2508.08409>, CC BY 4.0).
 
+**Moonquakes** (`public/assets/quakes/moon.json`). Apollo Passive Seismic Experiment Expanded Event Catalog, NASA
+Planetary Data System, Geosciences Node
+(<https://pds-geosciences.wustl.edu/missions/apollo/seismic_event_catalog.htm>, read on 2027-01-01), public
+domain. Changes made by `scripts/generate-quakes.mjs`: counts by type, five tables joined, durations computed.
+
+**Marsquakes** (`public/assets/quakes/mars.json`). InSight Marsquake Service (2023). Mars Seismic Catalogue,
+InSight Mission; V14 2023-04-01. ETHZ, IPGP, JPL, ICL, Univ. Bristol. <https://doi.org/10.12686/a21> (read on
+2027-01-01). The catalogue declares no licence and asks for this citation. Only the date, place and magnitude of
+the located events and the counts by type are kept.
+
 **Impact craters** (`public/assets/craters/earth.json`). Adapted from Table 1 of M. Schmieder and
 D. A. Kring, "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial
 Impact Structures and Deposits", Astrobiology 20, 91-141 (2020)

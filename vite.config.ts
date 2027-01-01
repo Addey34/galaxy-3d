@@ -9,11 +9,13 @@ import {
   ONLINE_ONLY_GLOB_IGNORES,
 } from './src/seo/pwaRouting';
 import {
+  dropUnusedMaterialShaders,
   stripGlslComments as stripGlslSource,
   stripThreeShaderIndent,
 } from './src/build/glslComments';
 import {
   buildTourCatalogue,
+  tourCatalogueModule,
   type TourSection,
 } from './src/registry/tours/catalogue';
 import { buildSurfaceEditions } from './src/core/surfaceEditions';
@@ -119,7 +121,7 @@ function stripGlslComments() {
   };
 }
 
-/** L'indentation des chunks GLSL de three, au build seulement (`src/build/glslComments.ts`). */
+/** L'indentation des chunks GLSL de three et les programmes jamais compilés, au build seulement (`src/build/glslComments.ts`). */
 function stripThreeIndent() {
   return {
     name: 'strip-three-shader-indent',
@@ -132,9 +134,10 @@ function stripThreeIndent() {
         )
       )
         return null;
-      const out = stripThreeShaderIndent(code);
+      const used = dropUnusedMaterialShaders(code) ?? code;
+      const out = stripThreeShaderIndent(used) ?? used;
       // Les lignes ne bougent pas : la carte source reste valable.
-      return out === null ? null : { code: out, map: null };
+      return out === code ? null : { code: out, map: null };
     },
   };
 }
@@ -398,7 +401,9 @@ function deriveRegistryText() {
         const { order, sections } = JSON.parse(
           readFileSync(resolve(dir, 'order.json'), 'utf-8')
         ) as { order: string[]; sections: TourSection[] };
-        return `export default ${JSON.stringify(buildTourCatalogue(records, order, sections))};`;
+        return tourCatalogueModule(
+          buildTourCatalogue(records, order, sections)
+        );
       }
       // La provenance des faits (lot 52) : par corps, chaque fait privé de sa valeur, sous la
       // forme même que le navigateur reçoit pour le reste de la fiche (raisons en empreintes).
@@ -1998,6 +2003,7 @@ export default defineConfig({
               url.pathname.startsWith('/assets/fireballs/') ||
               url.pathname.startsWith('/assets/meteorites/') ||
               url.pathname.startsWith('/assets/craters/') ||
+              url.pathname.startsWith('/assets/quakes/') ||
               url.pathname.startsWith('/assets/mars-dust/') ||
               // Lot 63 : l'index et les manifestes des bâtiments (les tuiles viennent du service
               // de données, une autre origine que ce motif ne voit pas).

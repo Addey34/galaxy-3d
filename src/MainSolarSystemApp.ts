@@ -1317,6 +1317,7 @@ function wireChrome(): {
         stones,
         earthEvents,
         scene: sceneSystem,
+        onFrame: (paint) => animationSystem.onFrame(paint),
         craft: {
           approach: startApproach,
           state: (name) => presenceReady?.state(name) ?? 'idle',

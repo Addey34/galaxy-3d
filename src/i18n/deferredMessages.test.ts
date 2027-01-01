@@ -40,6 +40,8 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/observationBlock.ts': 'cardBlocks',
   'ui/marsDustBlock.ts': 'cardBlocks',
   'ui/stonesBlock.ts': 'cardBlocks',
+  'ui/quakesBlock.ts': 'cardBlocks',
+  'ui/quakeLayer.ts': 'quakeLayer',
   'ui/stoneOrbitLayer.ts': 'stoneOrbitLayer',
   'ui/earthEvents.ts': 'earthEventsModule',
   'ui/sunSpotsBlock.ts': 'cardBlocks',

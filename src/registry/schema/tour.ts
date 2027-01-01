@@ -223,6 +223,17 @@ const step = z.discriminatedUnion('kind', [
     })
     .strict(),
   /**
+   * `showQuakes` (lot 54) allume les séismes de la Lune ou de Mars et plonge sur celui de ce nom. Le monde est déjà la cible.
+   * Un test compare le nom au relevé livré. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showQuakes'),
+      world: z.enum(['moon', 'mars']),
+      quake: z.string().regex(/^[A-Z0-9][A-Za-z0-9 -]+$/),
+    })
+    .strict(),
+  /**
    * `showRoute` (lot 41) allume les routes des rovers sur Mars, cadre celle d'un rover à la date de la scène et la dessine depuis son
    * arrivée. Mars est déjà la cible. L'hôte rend la couche éteinte à la fin si la visite l'a allumée.
    */

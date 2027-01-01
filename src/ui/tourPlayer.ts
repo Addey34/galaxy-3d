@@ -38,7 +38,7 @@ import {
   type MissionEventIndex,
 } from '@/core/missionEvents';
 import { resolveEventDate } from '@/config/tourEvents';
-import tourCatalogue from 'virtual:tour-catalogue';
+import type { TourCatalogueEntry } from '@/registry/tours/catalogue';
 import { loadTourScript } from '@/registry/tours/lazy';
 import { ensureWorlds } from '@/config/worldsOnDemand';
 import { createIntentLoader } from '@/core/intentLoader';
@@ -50,6 +50,7 @@ import type { SurfacePanelHandle } from './surfacePanel';
 import type { EarthEventsLauncher } from './earthEventsLauncher';
 import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { StoneOrbits } from './stoneOrbits';
+import type { QuakeLayer } from './quakeLayer';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import type { PlaybackControls } from './playback';
@@ -57,7 +58,6 @@ import type { CraftOpener } from './craftAccess';
 import type { FrontierToggle } from './frontierToggle';
 import type CelestialObject from '@/components/celestial/CelestialObject';
 import { texturePath } from '@/config/catalog';
-import { craftModelFor } from '@/config/craftModels';
 import { xrTourBridge, type XRLimit } from './xrTourBridge';
 import type { TextureQuality } from '@/types';
 import type { BodySurfaceEditions } from '@/core/surfaceEditions';
@@ -80,6 +80,7 @@ export interface TourExpeditionHost {
   /** Les boules de feu et les météorites : montrées par une visite, rendues à la fin. */
   earthEvents: Pick<EarthEventsLauncher, 'showEvents' | 'endTour'>;
   scene: { getBody(name: string): CelestialObject | undefined };
+  onFrame(paint: () => void): void;
   /** La présence d'un engin dans la scène (GAL-MISSION-EXPLORATION-002) : la même que le bouton « Approcher » de sa fiche. */
   craft: TourCraftHost;
 }
@@ -171,19 +172,38 @@ export function setupTourPlayer(
   // Le sélecteur lit le catalogue LÉGER (identifiant, titre dans les quatre langues), dérivé des
   // fiches au build : aucune visite n'est téléchargée avant d'être choisie.
   // Un titre ouvre chaque groupe de visites (`sections` de `order.json`).
-  const pickerButtons = tourCatalogue.map((entry) => {
-    let heading: HTMLElement | null = null;
-    if (entry.section) {
-      heading = document.createElement('h3');
-      heading.className = 'stour-picker-section';
-      picker.append(heading);
-    }
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'stour-picker-item';
-    picker.append(btn);
-    return { entry, btn, heading };
-  });
+  // Il ne vient qu'avec l'aide : un lien `?tour=` démarre sa visite sans le payer (lot 57).
+  let pickerButtons: readonly {
+    entry: TourCatalogueEntry;
+    btn: HTMLButtonElement;
+    heading: HTMLElement | null;
+  }[] = [];
+  let filling: Promise<void> | null = null;
+  const fillPicker = (): void => {
+    filling ??= import('virtual:tour-catalogue').then(
+      ({ default: catalogue }) => {
+        pickerButtons = catalogue.map((entry) => {
+          let heading: HTMLElement | null = null;
+          if (entry.section) {
+            heading = document.createElement('h3');
+            heading.className = 'stour-picker-section';
+            picker.append(heading);
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'stour-picker-item';
+          btn.addEventListener('click', () => void request(entry.id, true));
+          picker.append(btn);
+          return { entry, btn, heading };
+        });
+        localizePicker();
+      },
+      () => {
+        filling = null;
+        announceLoadFailure('tour-content');
+      }
+    );
+  };
   slot.append(picker);
 
   const backdrop = document.createElement('div');
@@ -270,6 +290,7 @@ export function setupTourPlayer(
   const editionsInFlight = new Set<string>();
   /** L'échec d'une observation datée, dit dans la carte ; `null` quand rien n'est à signaler. */
   let editionFailure: { date: string; shown: string } | 'generic' | null = null;
+  let quakes: QuakeLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
   /**
    * L'index des événements de mission, chargé à la première étape `jumpToMissionEvent` (jamais au démarrage ni
@@ -308,6 +329,13 @@ export function setupTourPlayer(
       : '';
   };
 
+  const localizePicker = (): void => {
+    for (const { entry, btn, heading } of pickerButtons) {
+      btn.textContent = localizedText(entry.title);
+      if (heading && entry.section)
+        heading.textContent = localizedText(entry.section);
+    }
+  };
   const localize = (): void => {
     // Le nom du dialogue suit la langue comme le reste : posé une fois à la création, il
     // serait resté dans la langue du démarrage.
@@ -317,11 +345,7 @@ export function setupTourPlayer(
     pauseButton.textContent = t(signal.paused ? 'tours.resume' : 'tours.pause');
     nextButton.textContent = t('tours.next');
     closeButton.textContent = t('tours.close');
-    for (const { entry, btn, heading } of pickerButtons) {
-      btn.textContent = localizedText(entry.title);
-      if (heading && entry.section)
-        heading.textContent = localizedText(entry.section);
-    }
+    localizePicker();
     renderOutline();
     if (active && currentScript && currentStep) render(stepIndex, currentStep);
   };
@@ -434,6 +458,7 @@ export function setupTourPlayer(
       case 'showFrontiers':
       case 'showRoute':
       case 'showStoneOrbit':
+      case 'showQuakes':
       case 'showEvents':
       case 'inspectCraft':
       case 'approachCraft':
@@ -524,6 +549,7 @@ export function setupTourPlayer(
       : new MutationObserver(() => {
           startButton.setAttribute('aria-expanded', String(!picker.hidden));
           if (picker.hidden || helpPopover.hidden) abandonPickerRequest();
+          if (!helpPopover.hidden) fillPicker();
         });
   pickerWatch?.observe(picker, {
     attributes: true,
@@ -533,6 +559,7 @@ export function setupTourPlayer(
     attributes: true,
     attributeFilter: ['hidden'],
   });
+  if (!helpPopover.hidden) fillPicker();
 
   /**
    * Rend l'édition par défaut de chaque corps dont la visite a changé la surface. Le bloc des éditions
@@ -543,6 +570,7 @@ export function setupTourPlayer(
   const restoreEditions = (): void => {
     expedition.frontiers.endTour();
     expedition.roverRoutes.endTour();
+    quakes?.hide();
     expedition.stones.endTour();
     expedition.earthEvents.endTour();
     for (const body of editionBodies) {
@@ -748,6 +776,23 @@ export function setupTourPlayer(
         overlays.closeAll();
         return expedition.roverRoutes.show(route, again, placeDive.dive);
       },
+      showQuakes: async (world, quake) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./quakeLayer').catch(() => null);
+        quakes ??= chunk?.quakeLayer({
+          camera: camera.camera,
+          target: () => camera.targetName,
+          body: (name) => expedition.scene.getBody(name),
+          onFrame: expedition.onFrame,
+        });
+        const place = await quakes?.open(world, quake, () => !run.cancelled);
+        return !!place && placeDive.dive(place);
+      },
       isDiving: () => placeDive.isDiving(),
       diveReached: () => placeDive.reached(),
       isDatePending: () => om.pendingJumpDate !== null,
@@ -766,8 +811,13 @@ export function setupTourPlayer(
         }
         // La carte se retire : l'inspection est une autre vue, plein écran, qui a son propre Échap.
         // La fiche nomme la SONDE ; l'inspection ouvre un MODÈLE (un modèle peut servir deux sondes).
-        const model = craftModelFor(craft);
-        if (!model) return false;
+        // Le registre des modèles (57 Ko) ne vient qu'avec cette étape : aucune autre ne le lit.
+        const run = signal;
+        const model = await import('@/config/craftModels').then(
+          (m) => m.craftModelFor(craft),
+          () => null
+        );
+        if (!model || run.cancelled) return false;
         releaseTrap?.();
         releaseTrap = null;
         backdrop.hidden = true;
@@ -951,9 +1001,6 @@ export function setupTourPlayer(
   startButton.addEventListener('click', () => {
     picker.hidden = !picker.hidden;
   });
-  for (const { entry, btn } of pickerButtons) {
-    btn.addEventListener('click', () => void request(entry.id, true));
-  }
   pauseButton.addEventListener('click', () => {
     if (!active) return;
     signal.paused = !signal.paused;

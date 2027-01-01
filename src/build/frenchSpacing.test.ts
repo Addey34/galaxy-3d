@@ -124,6 +124,16 @@ describe('frenchSpacingModule', () => {
     expect(
       shown(
         frenchSpacingModule(
+          `const rows = [${fiche}];\nexport{rows as default};`,
+          '\0virtual:tour-catalogue'
+        )!
+      )
+    ).toBe(
+      'const rows = [{"t":{"en":"A : b","fr":"A~: b"}}];\nexport{rows as default};'
+    );
+    expect(
+      shown(
+        frenchSpacingModule(
           'export default {"k1":"A : b"};',
           '\0virtual:registry-text/card-fr'
         )!

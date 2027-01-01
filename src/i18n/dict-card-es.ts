@@ -2533,6 +2533,57 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.sources':
     'Los eventos proceden de los registros derivados de Galaxy (sobrevuelos, inserciones en órbita, contactos, perihelios, perijovios); las observaciones, de sus fichas de productos y perfiles atmosféricos.',
   'journal.back': 'Volver al diario',
+  'quakes.label': 'Sismos',
+  'quakes.show': 'Mostrarlos en el globo',
+  'quakes.pick': 'Elegir una sacudida',
+  'quakes.none': 'Ninguna',
+  'quakes.jump': 'Ir a ese día',
+  'quakes.reading': 'Leyendo el registro…',
+  'quakes.failed':
+    'No se pudo leer el registro. Cierre y vuelva a abrir este bloque para reintentarlo.',
+  'quakes.hours': '{hours} h {minutes} min',
+  'quakes.minutes': '{minutes} minutos',
+  'quakes.lasted': 'Los instrumentos la sintieron durante {time}.',
+  'quakes.missed':
+    'El módulo la había situado a {distance} de ahí: es el círculo vacío.',
+  'quakes.doubtful': 'La fuente duda con otro lugar, lejos de este.',
+  'quakes.name.nest': 'Foco {id}, a {depth} de profundidad',
+  'quakes.name.sized': '{day}, magnitud {magnitude}',
+  'quakes.nest':
+    'Está a {depth} bajo el suelo, con un margen de {error}. Se anotaron {count} sacudidas en este mismo lugar.',
+  'quakes.nest.assumed':
+    'Su profundidad no se pudo medir: la fuente la supone de {depth}, con un margen de {error}. Se anotaron {count} sacudidas en este mismo lugar.',
+  'quakes.nest.place': 'Su lugar se conoce con un margen de {error}.',
+  'quakes.story.shallow': 'La Luna tembló aquí el {day}.',
+  'quakes.story.crash':
+    'Este aparato se dejó caer a propósito sobre la Luna el {day}, para hacerla temblar.',
+  'quakes.story.quake': 'Marte tembló aquí el {day}.',
+  'quakes.story.impact':
+    'Una piedra cayó del cielo aquí el {day}, y una sonda fotografió el cráter.',
+  'quakes.size.moon':
+    'Magnitud {magnitude} en la fuente, alrededor de uno más en la escala de Richter.',
+  'quakes.size.mars': 'Magnitud {magnitude}.',
+  'quakes.family.quake': 'Sismos',
+  'quakes.family.impact': 'Piedras caídas, cráter fotografiado',
+  'quakes.family.shallow': 'Poco profundos',
+  'quakes.family.crash': 'Aparatos lanzados a propósito',
+  'quakes.family.nest': 'En profundidad, los más activos primero',
+  'quakes.moon.lead':
+    'De {from} a {to}, los instrumentos colocados por las tripulaciones del Apolo anotaron {all} sacudidas. {deep} venían de las profundidades, {impacts} de piedras caídas del cielo y {shallow} de sismos poco profundos. Las otras {others} son de naturaleza incierta o distinta.',
+  'quakes.moon.place':
+    'Estas tienen un lugar conocido: {shallow} sismos poco profundos, {nests} focos profundos que tiemblan una y otra vez, y {crashes} aparatos lanzados a propósito.',
+  'quakes.moon.legend':
+    'Naranja: sismos poco profundos, dibujados en el suelo. Violeta: en profundidad, dibujado a su profundidad real, al final de un trazo que parte del suelo. Cruz blanca: aparato lanzado a propósito. Triángulo verde: los instrumentos. Solo se dibuja la cara que mira hacia usted.',
+  'quakes.moon.margin':
+    'Estos lugares son aproximados. La fuente advierte que los sismos poco profundos no se conocen con una precisión de un grado, es decir {degree} en el suelo. Su profundidad tampoco se pudo medir: la supone de {depth}.',
+  'quakes.mars.lead':
+    'De {from} a {to}, el módulo InSight anotó {all} sacudidas: {quakes} sismos y {crackles} crujidos muy breves. Con un solo instrumento, rara vez se sabe de dónde vienen: {placed} tienen un lugar.',
+  'quakes.mars.place':
+    '{near} de los {of} sismos que tienen un lugar vienen de la misma región, a menos de {distance} de {region}, una tierra de fallas.',
+  'quakes.mars.legend':
+    'Naranja: los sismos. Azul: las piedras caídas cuyo cráter se fotografió; el círculo vacío es donde las había situado el módulo. Triángulo verde: el módulo. Solo se dibuja la cara que mira hacia usted.',
+  'quakes.mars.margin':
+    'El lugar de los sismos es aproximado. Dos veces, una sonda fotografió el cráter de una caída lejana: el módulo la había situado a {least} y a {most} de ahí.',
   'stones.title': 'De dónde venían estas piedras',
   'stones.close': 'Cerrar los caminos de las piedras',
   'stones.pick': 'Elegir una piedra',

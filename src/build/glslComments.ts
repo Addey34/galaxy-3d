@@ -139,3 +139,48 @@ export function stripThreeShaderIndent(code: string): string | null {
   );
   return changed ? out : null;
 }
+
+/** Les matériaux de three que Galaxy ne crée jamais, sous le nom de leurs programmes. `glslComments.test.ts` refuse qu'on s'en serve. */
+export const UNUSED_MATERIALS = {
+  MeshLambertMaterial: 'lambert',
+  MeshMatcapMaterial: 'matcap',
+  MeshNormalMaterial: 'normal',
+  MeshPhongMaterial: 'phong',
+  MeshToonMaterial: 'toon',
+} as const;
+
+/**
+ * LES PROGRAMMES DE CES MATÉRIAUX NE VOYAGENT PAS (lot 57).
+ *
+ * three range tous ses programmes dans un objet, `ShaderChunk` : l'élagage n'en retire aucun. Les constantes de ces cinq-là deviennent des
+ * chaînes vides. `null` pour un fichier qui ne porte pas `ShaderChunk` ; un programme introuvable LÈVE, car une montée de version de three
+ * qui les renomme rendrait le retrait muet.
+ */
+export function dropUnusedMaterialShaders(code: string): string | null {
+  const at = code.indexOf('const ShaderChunk = {');
+  if (at < 0) return null;
+  const table = code.slice(at, code.indexOf('};', at));
+  const names = Object.values(UNUSED_MATERIALS).flatMap((m) => [
+    `mesh${m}_vert`,
+    `mesh${m}_frag`,
+    ...(m === 'matcap' || m === 'normal'
+      ? []
+      : [`lights_${m}_fragment`, `lights_${m}_pars_fragment`]),
+  ]);
+  let out = code;
+  for (const name of [...names, 'gradientmap_pars_fragment']) {
+    const constant = new RegExp(`\\b${name}: ([\\w$]+)`).exec(table)?.[1];
+    const before = out;
+    if (constant)
+      out = out.replace(
+        new RegExp(
+          `^((?:var|const) ${constant.replaceAll('$', '\\$')} = ")(?:[^"\\\\\\n]|\\\\.)*(";)$`,
+          'm'
+        ),
+        (_line, head: string, tail: string) => head + tail
+      );
+    if (out === before)
+      throw new Error(`three : programme « ${name} » introuvable`);
+  }
+  return out;
+}

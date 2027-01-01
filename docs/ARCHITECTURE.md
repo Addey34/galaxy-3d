@@ -7348,6 +7348,21 @@ sonde s'arrête avant le niveau de 1 bar ; liens retour exacts), `e2e/built-page
 et la page de Cassini, quatre langues). `pnpm contacts:generate --check` sort en code 1 sur une
 dérive ; à rejouer après tout `pnpm ephemeris:flybys --write`.
 
+## La place au démarrage (lot 57, 2027-01-01)
+
+`pnpm budget:startup` affichait 315 octets de marge dans son pire cas, et ce nombre était faux : un profil (`CONDITIONAL_START_PROFILES`)
+ne comptait que les morceaux qu'il nommait, pas ceux que ces morceaux importent. Le lecteur de visites entraînait le registre des modèles
+d'engins (57 250 octets) et le catalogue des visites (27 315), jamais comptés. Le script suit maintenant la clôture des imports dans le build
+et nomme les morceaux « entraînés ».
+
+- **Les programmes de matériaux que Galaxy ne crée pas** (lambert, matcap, normal, phong, toon) sont vidés dans three à la construction
+  (`dropUnusedMaterialShaders`, `src/build/glslComments.ts`). three les range tous dans un seul objet : l'élagage n'en retire aucun. Un test
+  refuse qu'un fichier de `src/` ou un module de three importé crée un de ces matériaux, un autre qu'un programme gardé inclue un
+  morceau vidé, et la construction lève si three renomme un programme. Pour s'en servir un jour, le retirer de `UNUSED_MATERIALS`.
+- **Le sélecteur des visites se remplit quand l'aide s'ouvre** : un lien `?tour=` ne télécharge plus le catalogue.
+- **Le registre des engins vient avec l'étape `inspectCraft`**, la seule qui le lise.
+- **Les chargeurs des visites** sont une liste dans l'ordre de `order.json`, sans répéter chaque nom.
+
 ## Les visites à la demande (GAL-TOUR-SCALE-001, 2026-11-19)
 
 Une visite coûtait environ 3 ko à CHAQUE visiteur (son anglais dans `SolarSystemApp`, ses
@@ -7359,10 +7374,12 @@ quand on la choisit.
   schéma et validations inchangés. Ajouter une visite ne touche aucun `.ts`.
 - **Le catalogue léger** (`virtual:tour-catalogue`, greffon de `vite.config.ts`, pur dans
   `registry/tours/catalogue.ts`) est DÉRIVÉ des fiches et de `order.json` : identifiant et titre
-  dans les quatre langues, rien d'autre. Il vit dans le morceau `tourPlayer`. Un ordre qui oublie,
+  dans les quatre langues, puis les mondes et les lieux qu'elle rejoint. C'est un morceau à lui,
+  demandé quand l'aide s'ouvre : un lien `?tour=` ne le télécharge pas (lot 57). Un ordre qui oublie,
   répète ou invente une fiche fait échouer le build.
 - **Un morceau par visite** (`assets/tour-<id>-<hash>.js`), chargé par `registry/tours/lazy.ts`
-  (`import()` par fiche ; un identifiant hors `order.json` rend `null` sans rien demander). Chaque
+  (un `import()` par fiche, écrits dans l'ordre de `order.json` par `virtual:tour-loaders`, `src/build/tourPacks.ts` ; un identifiant hors
+  `order.json` rend `null` sans rien demander). Chaque
   morceau porte les QUATRE langues de sa fiche : changer de langue pendant une visite ne télécharge
   rien et ne peut pas rendre une légende périmée. Les visites sont donc exclues de la dérivation du
   texte (`SELF_CONTAINED_REGISTRY_DIRS` dans `config/catalogueText.ts`), et `catalogueText.test.ts`
@@ -7391,7 +7408,7 @@ quand on la choisit.
   réseau coupé. Précacher n'est pas exécuter : le précache télécharge les sept fiches (≈ 29 ko) à
   l'installation, le démarrage n'en exécute aucune.
 - **Trois choses à ne pas confondre** : (1) ce que le DÉMARRAGE de l'application exécute et
-  télécharge (le catalogue léger, dans `tourPlayer`, aucune fiche) ; (2) ce qui est chargé et
+  télécharge (rien des visites) ; (2) ce qui est chargé et
   exécuté À LA DEMANDE (une fiche `tour-<id>`, au choix de la visite ou par `?tour=`) ; (3) ce que
   le précache du service worker TÉLÉCHARGE sans l'exécuter (toutes les fiches, à l'installation).
 - **Le coût d'une visite de plus** : le catalogue léger grandit d'environ 340 o par visite. SUPERSEDED 2026-12-30 :
@@ -11543,6 +11560,20 @@ Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc d�
 **Ce qui est dessiné et ce qui ne l'est pas** (`components/celestial/SunSpots.ts`). La forme d'un groupe n'est pas dans le relevé : une tache ronde de même aire, cœur mesuré ou part moyenne. La face cachée reste vide, et la note de la fiche le dit. Le halo naît du disque visible (`markGlowSource`), sinon l'image couverte transparaît dans la lueur.
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
+
+## Les séismes de la Lune et de Mars (lot 54, 2027-01-01)
+
+**Ce que voit l'utilisateur.** Les fiches de la Lune et de Mars ont un bloc « Séismes » : combien de secousses, d'où elles viennent, une liste, et le globe couvert de points. Choisir une secousse y plonge. Visite `moon-and-mars-quakes` ; étape de visite `showQuakes`.
+
+**La donnée** (`scripts/generate-quakes.mjs`, `public/assets/quakes/`). Lune : registre des sismomètres d'Apollo et quatre tables de lieux, PDS de la NASA. Mars : catalogue V14 du service sismique d'InSight, sans licence déclarée, citation exigée. Rien n'est écrit si l'un de ces témoins échoue :
+- un engin lâché exprès tombe à moins de 15 km du point photographié par LRO (`config/landingSites.json`) ;
+- un séisme peu profond de la table des lieux existe dans le registre, au même instant, avec le même type ;
+- un lieu martien se recalcule depuis l'atterrisseur, la distance et la direction publiées, à 25 km près ;
+- les comptes de Mars sont ceux de la notice.
+
+**Pièges.** Le registre d'Apollo porte des virgules entre guillemets dans ses commentaires. Un séisme de Mars dont on ne sait que la direction porte la position de l'atterrisseur : ce n'est pas un lieu. Chaque arrivée d'onde porte sa propre distance, lue par erreur avant celle du séisme. La profondeur des séismes lunaires peu profonds est SUPPOSÉE (100 km) : ils sont au sol, et la fiche le dit.
+
+**Le dessin** (`ui/quakeLayer.ts`). Couche d'instrument 2D, une seule pour la fiche et les visites. Un foyer profond est à sa vraie profondeur, vu à travers le sol ; seule la face tournée vers la caméra est dessinée. Deux chutes lointaines gardent en rond vide le lieu qu'avait donné le sismomètre, à 384 et 1 066 km du cratère : c'est l'ordre de grandeur de l'erreur des autres lieux, d'où le rayon de 1 000 km choisi pour dire « de la région de Cerberus Fossae ».
 
 ## Les chemins des pierres filmées (lot 53, 2027-01-01)
 

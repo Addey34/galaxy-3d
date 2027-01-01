@@ -2518,6 +2518,57 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.sources':
     'Os eventos vêm dos registros derivados do Galaxy (sobrevoos, entradas em órbita, contatos, periélios, perijovos); as observações vêm de suas fichas de produtos e perfis atmosféricos.',
   'journal.back': 'Voltar ao diário',
+  'quakes.label': 'Tremores',
+  'quakes.show': 'Mostrá-los no globo',
+  'quakes.pick': 'Escolher um tremor',
+  'quakes.none': 'Nenhum',
+  'quakes.jump': 'Ir para esse dia',
+  'quakes.reading': 'Lendo o registro…',
+  'quakes.failed':
+    'Não foi possível ler o registro. Feche e abra este bloco de novo para tentar outra vez.',
+  'quakes.hours': '{hours} h {minutes} min',
+  'quakes.minutes': '{minutes} minutos',
+  'quakes.lasted': 'Os instrumentos o sentiram durante {time}.',
+  'quakes.missed':
+    'O módulo o havia situado a {distance} dali: é o círculo vazio.',
+  'quakes.doubtful': 'A fonte hesita com outro lugar, longe deste.',
+  'quakes.name.nest': 'Foco {id}, a {depth} de profundidade',
+  'quakes.name.sized': '{day}, magnitude {magnitude}',
+  'quakes.nest':
+    'Fica a {depth} abaixo do solo, com margem de {error}. {count} tremores foram anotados neste mesmo lugar.',
+  'quakes.nest.assumed':
+    'Sua profundidade não pôde ser medida: a fonte a supõe de {depth}, com margem de {error}. {count} tremores foram anotados neste mesmo lugar.',
+  'quakes.nest.place': 'Seu lugar é conhecido com margem de {error}.',
+  'quakes.story.shallow': 'A Lua tremeu aqui em {day}.',
+  'quakes.story.crash':
+    'Este aparelho foi derrubado de propósito na Lua em {day}, para fazê-la tremer.',
+  'quakes.story.quake': 'Marte tremeu aqui em {day}.',
+  'quakes.story.impact':
+    'Uma pedra caiu do céu aqui em {day}, e uma sonda fotografou a cratera.',
+  'quakes.size.moon':
+    'Magnitude {magnitude} na fonte, cerca de um a mais na escala Richter.',
+  'quakes.size.mars': 'Magnitude {magnitude}.',
+  'quakes.family.quake': 'Tremores',
+  'quakes.family.impact': 'Pedras caídas, cratera fotografada',
+  'quakes.family.shallow': 'Pouco profundos',
+  'quakes.family.crash': 'Aparelhos derrubados de propósito',
+  'quakes.family.nest': 'Em profundidade, os mais ativos primeiro',
+  'quakes.moon.lead':
+    'De {from} a {to}, os instrumentos colocados pelas tripulações da Apollo anotaram {all} tremores. {deep} vinham das profundezas, {impacts} de pedras caídas do céu e {shallow} de tremores pouco profundos. Os outros {others} são de natureza incerta ou diferente.',
+  'quakes.moon.place':
+    'Estes têm um lugar conhecido: {shallow} tremores pouco profundos, {nests} focos profundos que tremem repetidas vezes, e {crashes} aparelhos derrubados de propósito.',
+  'quakes.moon.legend':
+    'Laranja: tremores pouco profundos, desenhados no solo. Violeta: em profundidade, desenhado na sua profundidade real, no fim de um traço que parte do solo. Cruz branca: aparelho derrubado de propósito. Triângulo verde: os instrumentos. Só a face voltada para você é desenhada.',
+  'quakes.moon.margin':
+    'Esses lugares são aproximados. A fonte avisa que os tremores pouco profundos não são conhecidos com precisão de um grau, ou seja, {degree} no solo. A profundidade deles também não pôde ser medida: ela a supõe de {depth}.',
+  'quakes.mars.lead':
+    'De {from} a {to}, o módulo InSight anotou {all} tremores: {quakes} sismos e {crackles} estalos muito breves. Com um só instrumento, raramente se sabe de onde vêm: {placed} têm um lugar.',
+  'quakes.mars.place':
+    '{near} dos {of} sismos que têm um lugar vêm da mesma região, a menos de {distance} de {region}, uma terra de falhas.',
+  'quakes.mars.legend':
+    'Laranja: os sismos. Azul: as pedras caídas cuja cratera foi fotografada; o círculo vazio é onde o módulo as havia situado. Triângulo verde: o módulo. Só a face voltada para você é desenhada.',
+  'quakes.mars.margin':
+    'O lugar dos sismos é aproximado. Duas vezes, uma sonda fotografou a cratera de uma queda distante: o módulo a havia situado a {least} e a {most} dali.',
   'stones.title': 'De onde vinham estas pedras',
   'stones.close': 'Fechar os caminhos das pedras',
   'stones.pick': 'Escolher uma pedra',

@@ -57,6 +57,13 @@ declare module 'virtual:tour-catalogue' {
   export default catalogue;
 }
 
+// Un `import()` par visite, dans l'ordre de `order.json` (`src/build/tourPacks.ts`).
+declare module 'virtual:tour-loaders' {
+  import type { TourRecord } from '@/registry/schema/tour';
+  const loaders: readonly (() => Promise<{ default: TourRecord }>)[];
+  export default loaders;
+}
+
 // Les visites réunies par groupe du sélecteur, pour la réserve hors ligne (`src/build/tourPacks.ts`).
 declare module 'virtual:tour-packs' {
   import type { TourRecord } from '@/registry/schema/tour';

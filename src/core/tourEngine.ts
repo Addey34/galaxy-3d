@@ -83,6 +83,8 @@ export type TourStep =
       frameKm?: number;
     }
   | { kind: 'showRoute'; route: RouteName }
+  /** Un séisme de la Lune ou de Mars, nommé comme dans le relevé livré. */
+  | { kind: 'showQuakes'; world: 'moon' | 'mars'; quake: string }
   /** Le chemin autour du Soleil d'une pierre filmée pendant sa chute, ou de toutes (`all`). */
   | { kind: 'showStoneOrbit'; stone: string }
   /**
@@ -124,6 +126,7 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
     if (step.kind === 'showFrontiers')
       for (const name of ['earth', 'jupiter'])
         if (step.view.startsWith(name)) names.add(name);
+    if (step.kind === 'showQuakes') names.add(step.world);
     if (step.kind === 'showRoute') names.add(routeBody(step.route));
     if (step.kind === 'showEvents') names.add('earth');
   }
@@ -211,6 +214,8 @@ export interface TourRuntimeHost {
    * redessiner la route depuis le début.
    */
   showRoute(route: RouteName, again: boolean): Promise<boolean>;
+  /** Allume les séismes de ce monde et plonge sur celui-là ; résout comme `diveTo`. */
+  showQuakes(world: 'moon' | 'mars', quake: string): Promise<boolean>;
   /**
    * Résout l'événement de mission sur les relevés (chargés à la demande) et, s'il est UNIQUE, demande le saut à
    * cette date. Ne saute JAMAIS une visite fermée entre-temps (`cancelled`). Les autres issues ne touchent pas
@@ -484,6 +489,7 @@ export async function runTour(
         break;
       case 'diveTo':
       case 'showRoute':
+      case 'showQuakes':
       case 'showEvents':
         if (step.kind === 'showEvents' && !step.dive) {
           await untilSettledOrCancelled(
@@ -501,7 +507,9 @@ export async function runTour(
               ? host.diveTo(step.place, step.frameKm)
               : step.kind === 'showRoute'
                 ? host.showRoute(step.route, attempt > 0)
-                : host.showEvents(step.layer, step.dive, step.frameKm)))
+                : step.kind === 'showQuakes'
+                  ? host.showQuakes(step.world, step.quake)
+                  : host.showEvents(step.layer, step.dive, step.frameKm)))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

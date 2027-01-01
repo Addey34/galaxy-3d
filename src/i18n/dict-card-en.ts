@@ -2527,6 +2527,58 @@ export const cardEn = {
   'journal.sources':
     'Events come from Galaxy’s derived records (flybys, orbit insertions, contacts, perihelia, perijoves); observations come from its product records and atmosphere profiles.',
   'journal.back': 'Back to the journal',
+  'quakes.label': 'Quakes',
+  'quakes.show': 'Show them on the globe',
+  'quakes.pick': 'Choose a tremor',
+  'quakes.none': 'None',
+  'quakes.jump': 'Go to that day',
+  'quakes.reading': 'Reading the record…',
+  'quakes.failed':
+    'The record could not be read. Close and open this block to try again.',
+  'quakes.hours': '{hours} h {minutes} min',
+  'quakes.minutes': '{minutes} minutes',
+  'quakes.lasted': 'The instruments felt it for {time}.',
+  'quakes.missed':
+    'The lander had placed it {distance} away: that is the empty circle.',
+  'quakes.doubtful':
+    'The source hesitates with another place, far from this one.',
+  'quakes.name.nest': 'Nest {id}, {depth} down',
+  'quakes.name.sized': '{day}, magnitude {magnitude}',
+  'quakes.nest':
+    'It lies {depth} below the ground, give or take {error}. {count} tremors were noted in this same spot.',
+  'quakes.nest.assumed':
+    'Its depth could not be measured: the source assumes {depth}, give or take {error}. {count} tremors were noted in this same spot.',
+  'quakes.nest.place': 'Its place is known to within {error}.',
+  'quakes.story.shallow': 'The Moon shook here on {day}.',
+  'quakes.story.crash':
+    'This craft was dropped on the Moon on purpose on {day}, to make it shake.',
+  'quakes.story.quake': 'Mars shook here on {day}.',
+  'quakes.story.impact':
+    'A stone fell from the sky here on {day}, and a probe photographed the crater.',
+  'quakes.size.moon':
+    'Magnitude {magnitude} in the source, about one more on the Richter scale.',
+  'quakes.size.mars': 'Magnitude {magnitude}.',
+  'quakes.family.quake': 'Quakes',
+  'quakes.family.impact': 'Fallen stones, crater photographed',
+  'quakes.family.shallow': 'Shallow',
+  'quakes.family.crash': 'Craft dropped on purpose',
+  'quakes.family.nest': 'Deep down, busiest first',
+  'quakes.moon.lead':
+    'From {from} to {to}, the instruments set down by the Apollo crews noted {all} tremors. {deep} came from deep down, {impacts} from stones falling from the sky and {shallow} from shallow quakes. The other {others} are of uncertain or different kinds.',
+  'quakes.moon.place':
+    'These have a known place: {shallow} shallow quakes, {nests} deep nests that shake again and again, and {crashes} craft dropped on purpose.',
+  'quakes.moon.legend':
+    'Orange: shallow quakes, drawn on the ground. Violet: deep down, drawn at its true depth, at the end of a line that starts from the ground. White cross: craft dropped on purpose. Green triangle: the instruments. Only the side facing you is drawn.',
+  'quakes.moon.margin':
+    'These places are rough. The source warns that shallow quakes are not known to within one degree, {degree} on the ground. It could not measure their depth either: it assumes {depth}.',
+  'quakes.mars.lead':
+    'From {from} to {to}, the InSight lander noted {all} tremors: {quakes} quakes, and {crackles} very short crackles. With a single instrument, their place is rarely known: {placed} have one.',
+  'quakes.mars.place':
+    '{near} of the {of} quakes with a place come from the same area, less than {distance} from {region}, a land of faults.',
+  'quakes.mars.legend':
+    'Orange: quakes. Blue: fallen stones whose crater was photographed; the empty circle is where the lander had placed them. Green triangle: the lander. Only the side facing you is drawn.',
+  'quakes.mars.margin':
+    'The places of the quakes are rough. Twice, a probe photographed the crater of a distant fall: the lander had placed it {least} and {most} away.',
   'stones.title': 'Where these stones came from',
   'stones.close': 'Close the stones’ orbits',
   'stones.pick': 'Choose a stone',

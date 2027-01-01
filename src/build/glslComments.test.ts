@@ -3,9 +3,11 @@ import { join, relative } from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import {
+  dropUnusedMaterialShaders,
   stripGlslComments,
   stripPiece,
   stripThreeShaderIndent,
+  UNUSED_MATERIALS,
 } from './glslComments';
 
 /**
@@ -187,5 +189,83 @@ describe('stripThreeShaderIndent', () => {
 
   it('laisse une chaîne sans GLSL', () => {
     expect(stripThreeShaderIndent('var s = "a\\n\\tb";')).toBeNull();
+  });
+});
+
+describe('dropUnusedMaterialShaders', () => {
+  const build = join(process.cwd(), 'node_modules/three/build');
+  const code = readFileSync(join(build, 'three.module.js'), 'utf8');
+  const constants = (text: string): Map<string, string> =>
+    new Map(
+      [...text.matchAll(/^(?:var|const) ([\w$]+) = "(.*)";$/gm)].map((m) => [
+        m[1]!,
+        m[2]!,
+      ])
+    );
+
+  it('vide les programmes des cinq matériaux, et eux seuls', () => {
+    const before = constants(code);
+    const after = constants(dropUnusedMaterialShaders(code)!);
+    const emptied = [...before].filter(([name, text]) => {
+      if (after.get(name) === text) return false;
+      expect(after.get(name), name).toBe('');
+      return true;
+    });
+    // Dix programmes, six éclairages, la rampe du matériau « toon ».
+    expect(emptied).toHaveLength(17);
+    for (const [name, text] of emptied)
+      expect(text, name).not.toMatch(/#define (STANDARD|PHYSICAL)/);
+    expect(emptied.reduce((n, [, text]) => n + text.length, 0)).toBeGreaterThan(
+      10_000
+    );
+  });
+
+  it('aucun programme gardé n’inclut un morceau vidé', () => {
+    const out = dropUnusedMaterialShaders(code)!;
+    expect(out).not.toMatch(
+      /#include <(lights_(lambert|phong|toon)_|gradientmap_)/
+    );
+  });
+
+  it('ignore un autre fichier, et lève si three renomme un programme', () => {
+    expect(dropUnusedMaterialShaders('const a = 1;')).toBeNull();
+    expect(() =>
+      dropUnusedMaterialShaders(
+        code.replace('meshtoon_vert: ', 'meshtoon_vertex: ')
+      )
+    ).toThrow(/meshtoon_vert/);
+  });
+
+  it('personne ne se sert de ces matériaux : ni Galaxy, ni les modules de three qu’il livre', () => {
+    const walk = (dir: string): string[] =>
+      readdirSync(dir).flatMap((name) => {
+        const path = join(dir, name);
+        return statSync(path).isDirectory() ? walk(path) : [path];
+      });
+    const sources = walk(join(process.cwd(), 'src')).filter(
+      (f) => /\.ts$/.test(f) && !/[\\/]build[\\/]/.test(f)
+    );
+    const addons = new Set(
+      sources.flatMap((f) =>
+        [
+          ...readFileSync(f, 'utf8').matchAll(
+            /['"]three\/(?:addons|examples\/jsm)\/([^'"]+)['"]/g
+          ),
+        ].map((m) => m[1]!)
+      )
+    );
+    expect(addons.size).toBeGreaterThan(5);
+    const files = [
+      ...sources,
+      ...[...addons].map((a) =>
+        join(process.cwd(), 'node_modules/three/examples/jsm', a)
+      ),
+    ];
+    const used = files.filter((f) =>
+      Object.keys(UNUSED_MATERIALS).some((m) =>
+        new RegExp(`new\\s+(?:THREE\\.)?${m}\\b`).test(readFileSync(f, 'utf8'))
+      )
+    );
+    expect(used).toEqual([]);
   });
 });
