@@ -28,7 +28,8 @@ test('de la fiche de Mars au plus fort séisme, puis à la Lune', async ({
   });
   await expect(block).toContainText('17 of the 22 quakes', { timeout: 30_000 });
   const overlay = page.locator('#quakes-overlay');
-  await expect(overlay).toHaveAttribute('data-quakes', '');
+  // Rien n'est posé sur l'écran avant la première secousse : chaque fiche, même celle de Neptune, ajoutait cette toile.
+  await expect(overlay).toHaveCount(0);
 
   const select = block.locator('select');
   await select.evaluate((list: HTMLSelectElement) => {

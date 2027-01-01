@@ -25,7 +25,11 @@ import { getLocale, intlLocale, t } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import Logger from '@/utils/Logger';
 import type { DivePlace } from './placeDive';
-import { createInstrumentCanvas, type OverlayText } from './instrumentCanvas';
+import {
+  createInstrumentCanvas,
+  type InstrumentCanvas,
+  type OverlayText,
+} from './instrumentCanvas';
 
 export type QuakeWorld = 'moon' | 'mars';
 export const isQuakeWorld = (name: string | null): name is QuakeWorld =>
@@ -108,8 +112,9 @@ export function quakeLayer(env: QuakeEnvironment): QuakeLayer {
 }
 
 function create(env: QuakeEnvironment): QuakeLayer {
-  const sky = createInstrumentCanvas('quakes-overlay', env.camera);
-  const { canvas, ctx } = sky;
+  // La toile naît à la première secousse montrée : lire une fiche, ou celle d'un monde sans séisme, n'en pose aucune.
+  let sky: InstrumentCanvas | null = null;
+  let ctx: CanvasRenderingContext2D | null = null;
   const files = new Map<QuakeWorld, Promise<QuakeFile>>();
   const placed = new Map<QuakeWorld, readonly PlacedQuake[]>();
   let world: QuakeWorld | null = null;
@@ -230,15 +235,17 @@ function create(env: QuakeEnvironment): QuakeLayer {
   };
 
   const paint = (): void => {
+    if (!sky) return;
+    const { begin, canvas, project, write } = sky;
     const object =
       world && env.target() === world ? env.body(world) : undefined;
     if (!world || !object || !ctx) {
-      if (inked) sky.begin();
+      if (inked) begin();
       inked = false;
       canvas.dataset['quakes'] = '';
       return;
     }
-    sky.begin();
+    begin();
     inked = true;
     env.camera.getWorldPosition(eye);
     const centre = bodyCenter(object);
@@ -247,7 +254,7 @@ function create(env: QuakeEnvironment): QuakeLayer {
     const at = (lat: number, lon: number): { x: number; y: number } | null => {
       object.surfacePointToWorld(lat, lon, ground);
       out.copy(ground).sub(centre);
-      return out.dot(eye) > out.lengthSq() ? sky.project(ground) : null;
+      return out.dot(eye) > out.lengthSq() ? project(ground) : null;
     };
     const texts: OverlayText[] = [];
     const shown: string[] = [];
@@ -267,7 +274,7 @@ function create(env: QuakeEnvironment): QuakeLayer {
       let below = false;
       if (quake.depthKm) {
         focus.copy(ground).lerp(centre, quake.depthKm / RADIUS_KM[world]);
-        const below = sky.project(focus);
+        const below = project(focus);
         if (!below) continue;
         line(spot, below, ink, mine ? 2 : 0.8);
         spot = below;
@@ -305,7 +312,7 @@ function create(env: QuakeEnvironment): QuakeLayer {
     ctx.shadowBlur = 4;
     canvas.dataset['names'] = [
       ...(chosen ? [chosen.name] : []),
-      ...sky.write(texts, room),
+      ...write(texts, room),
     ].join(' | ');
     ctx.shadowBlur = 0;
     canvas.dataset['quakes'] = shown.join(' ');
@@ -315,7 +322,11 @@ function create(env: QuakeEnvironment): QuakeLayer {
   const show: QuakeLayer['show'] = (of, pick = null) => {
     world = of;
     picked = pick;
-    canvas.hidden = false;
+    if (!sky) {
+      sky = createInstrumentCanvas('quakes-overlay', env.camera);
+      ({ ctx } = sky);
+    }
+    sky.canvas.hidden = false;
   };
   const locate: QuakeLayer['locate'] = async (of, id) => {
     await load(of);
@@ -346,7 +357,7 @@ function create(env: QuakeEnvironment): QuakeLayer {
     show,
     hide() {
       world = null;
-      canvas.hidden = true;
+      if (sky) sky.canvas.hidden = true;
     },
     isShown: () => world !== null,
   };
