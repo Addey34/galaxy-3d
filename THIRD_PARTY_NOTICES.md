@@ -825,6 +825,15 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Tsunamis and great earthquakes** (`public/assets/tsunamis/`). NOAA National Centers for Environmental Information / World
+Data Service: NCEI/WDS Global Historical Tsunami Database, <https://doi.org/10.7289/V5PN93H7>, and NCEI/WDS Global
+Significant Earthquake Database, <https://doi.org/10.7289/V5TD9V7K>; C. Amante and B. W. Eakins, ETOPO1 1 Arc-Minute
+Global Relief Model, <https://doi.org/10.7289/V5C8276M>, read through the ERDDAP server of NOAA. United States
+Government works, public domain, read on 2027-01-01. Changes made by `scripts/generate-tsunamis.mjs`: doubtful rows left
+out, nearby measurements grouped, travel times and outlines of the coasts computed by Galaxy from ETOPO1, and the toll of
+San Francisco in 1906 taken from the USGS
+(<https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/casualties.php>).
+
 **Geysers of icy worlds** (`public/assets/ice-jets/jets.json`). The places of the geysers of Enceladus are read by
 `scripts/generate-ice-jets.mjs` on the NASA map PIA17188, "Surveyor's Map of Enceladus' Geyser Basin"
 (NASA/JPL-Caltech/Space Science Institute), <https://science.nasa.gov/resource/surveyors-map-of-enceladus-geyser-basin/>,

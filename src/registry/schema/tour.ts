@@ -12,6 +12,7 @@
  * choisit parmi des formes que le moteur (`core/tourEngine.ts`) sait exécuter.
  */
 import { JET_WORLDS } from '@/core/iceJets';
+import { TSUNAMI_VIEWS } from '@/core/tsunamis';
 import { z } from 'zod';
 import { ASTRONOMICAL_EVENT_KINDS } from '@/core/astronomicalEvents';
 import {
@@ -276,6 +277,16 @@ const step = z.discriminatedUnion('kind', [
       kind: z.literal('showIceJets'),
       world: z.enum(JET_WORLDS),
       place: z.string().min(2).optional(),
+    })
+    .strict(),
+  /**
+   * `showTsunamis` (lot 67) montre sur la Terre un tsunami (sa vague est celle de la date de la scène, qu'une étape `jumpToDate` ou `setTimeScale`
+   * fixe), un grand séisme, ou tous. La Terre est déjà la cible. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showTsunamis'),
+      view: z.enum(TSUNAMI_VIEWS),
     })
     .strict(),
   /**

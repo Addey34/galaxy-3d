@@ -307,11 +307,12 @@ export function setupIceJetsBlock(
     if (current === null) return;
     const next = isJetWorld(current) ? current : null;
     if (next === world) return;
+    // En arrivant, non : une visite a pu l'allumer avant que ce bloc soit chargé.
+    if (world) layer.hide();
     world = next;
     block.hidden = !world;
     block.open = false;
     pick.value = '';
-    layer.hide();
     write();
   });
 }

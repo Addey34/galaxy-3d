@@ -11620,6 +11620,20 @@ qui a lieu à l'heure de la scène.
 
 **Limites.** Ce sont des reconstitutions. Aux âges anciens la longitude est un choix du modèle : la fiche ne donne que la latitude. Un sol plus jeune que l'âge montré n'a pas de place (`born`), et la fiche le dit.
 
+## Les tsunamis et les grands séismes de la Terre (lot 67, 2027-01-01)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre, et la visite `tsunami-waves` (étape `showTsunamis`). Onze tsunamis racontés : la ligne blanche est le front de la vague à l'heure de la scène, une côte est grise avant son passage et colorée d'après la hauteur de l'eau ensuite. Deux vues d'ensemble : tous les tsunamis connus, et les grands séismes. Rien au démarrage : `index.json`, puis le tsunami choisi.
+
+**D'où viennent les heures.** La base de la NOAA donne une heure d'arrivée pour les marégraphes et quelques témoins ; partout ailleurs elle est calculée (`scripts/lib/ocean-travel.mjs`) : plus court chemin sur la grille d'ETOPO1 au sixième de degré, 32 directions, à la vitesse racine de g fois h, sans jamais couper une terre. `core/tsunamis.arrivalOf` prend toujours l'heure relevée quand elle existe. Le générateur refuse d'écrire si l'écart médian relatif dépasse 10 % sur un tsunami suivi par quinze marégraphes ou plus ; l'écart obtenu est dans `fit` et dans la fiche.
+
+**D'où part la vague.** D'un point, sauf quand la faille est longue : Sumatra 2004 et l'Alaska 1964 partent de plusieurs points le long de la longueur publiée, sinon le golfe du Bengale était atteint trop tard. Krakatoa part de l'entrée du détroit, que la grille ferme. Lituya est une baie : hauteurs seules, pas de ligne.
+
+**Tonga 2022 et Krakatoa.** L'onde de l'explosion a couru dans l'air plus vite que la vague : certaines heures relevées devancent la ligne. La fiche le dit, rien n'est corrigé.
+
+**Ce qui est écarté.** Les lignes douteuses de la base, celles qui parlent d'un pays entier, et une hauteur supérieure au maximum retenu pour l'événement. Un point réunit un quart de degré : le nom et la hauteur sont ceux du plus haut, et l'heure garde le nom ET la hauteur de SON point (`clock`, `own`), sinon un marégraphe recevait la hauteur d'une falaise voisine. San Francisco 1906 : 3 000 morts d'après l'USGS, la base garde le compte de l'époque.
+
+**La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
+
 ## Les jets des mondes glacés (lot 66, 2027-01-01)
 
 **Ce que voit l'utilisateur.** Un bloc « Geysers » dans la fiche d'Encelade, de Triton et d'Europe. Encelade : un trait de lumière par geyser, posé dans le cercle où se trouve sa source, et la distance à Saturne à la date affichée (bouton vers le moment le plus fort). Triton : les deux panaches confirmés, à leur vraie hauteur. Europe : deux points d'interrogation, aucun jet. La visite `ice-geysers` et les visites d'Encelade et de Neptune s'en servent (étape `showIceJets`, `world`, `place` : un endroit du relevé, ou une vue de `JET_VIEWS`).

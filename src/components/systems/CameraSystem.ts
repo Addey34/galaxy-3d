@@ -176,6 +176,7 @@ export class CameraSystem {
    * (mesuré : à 150 km d'altitude le relevé le rejetait sous le bord de l'écran). Elle remonte
    * en ~0,6 s au premier geste de l'utilisateur, jamais d'un coup.
    */
+  private _ridesGround = false;
   private _tiltShare = 1;
   private _tiltHeld = false;
   /** La cible de la plongée qui a posé le maintien : un autre corps le lève. */
@@ -843,6 +844,14 @@ export class CameraSystem {
   }
 
   /**
+   * La caméra tourne avec le corps suivi, à toute distance : ce qu'on regarde est sur le sol (la vague d'un tsunami, jouée une heure par seconde),
+   * et sans cela il passerait de l'autre côté du globe en douze secondes. Rendu par celui qui l'a demandé.
+   */
+  rideGround(on: boolean): void {
+    this._ridesGround = on;
+  }
+
+  /**
    * Fait tourner le décalage caméra→cible avec le spin du corps depuis l'image précédente, près
    * du sol seulement (`CO_ROTATION_RADII`). La référence est reprise à chaque image, même loin :
    * en franchissant le seuil, la caméra ne rattrape donc pas d'un coup la rotation accumulée.
@@ -860,7 +869,10 @@ export class CameraSystem {
         target.getClearanceRadius?.(this._scaleMode, this.camera.position) ??
         (this.currentTarget?.group.userData['radius'] as number | undefined) ??
         0;
-      if (ground > 0 && offset.length() < CO_ROTATION_RADII * ground) {
+      if (
+        ground > 0 &&
+        (this._ridesGround || offset.length() < CO_ROTATION_RADII * ground)
+      ) {
         this._spinDelta
           .copy(this._lastSpin)
           .invert()

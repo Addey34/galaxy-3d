@@ -66,6 +66,18 @@ const UNTRANSLATABLE = [
  * d'exceptions qui couvre autre chose que ce qu'elle dit.
  */
 const IDENTICAL_TO_ENGLISH: Record<string, string> = {
+  // Les tsunamis et les grands séismes : des noms de lieux écrits pareil.
+  'tsunamis.fact.magnitude': '« magnitude » est le même mot',
+  'tsunamis.view.krakatoa-1883': 'nom de lieu identique, et une année',
+  'tsunamis.view.chile-1960': 'nom de lieu identique, et une année',
+  'tsunamis.view.alaska-1964': 'nom de lieu identique, et une année',
+  'tsunamis.view.tonga-2022': 'nom de lieu identique, et une année',
+  'tsunamis.view.shaanxi-1556': 'nom de lieu identique, et une année',
+  'tsunamis.view.san-francisco-1906': 'nom de lieu identique, et une année',
+  'tsunamis.view.tokyo-1923': 'nom de lieu identique, et une année',
+  'tsunamis.view.tangshan-1976': 'nom de lieu identique, et une année',
+  'tsunamis.view.sichuan-2008': 'nom de lieu identique, et une année',
+  'tsunamis.view.haiti-2010': 'nom de lieu identique, et une année',
   // Les jets des mondes glacés.
   'icejets.label.enceladus': '« Geysers » est le même mot en français',
   'icejets.place.mahilani': 'nom propre de l’UAI',

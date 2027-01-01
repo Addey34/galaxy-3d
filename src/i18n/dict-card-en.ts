@@ -2713,6 +2713,93 @@ export const cardEn = {
   'journal.sources':
     'Events come from Galaxy’s derived records (flybys, orbit insertions, contacts, perihelia, perijoves); observations come from its product records and atmosphere profiles.',
   'journal.back': 'Back to the journal',
+  // les tsunamis et les grands séismes
+  'tsunamis.label': 'Tsunamis and great earthquakes',
+  'tsunamis.lead':
+    'When the sea floor moves suddenly, all the water above rises, and a wave leaves in every direction. Out at sea it goes as fast as a jet plane, and nobody notices it. Near the coast it slows down and grows taller.',
+  'tsunamis.pick': 'Choose what to see',
+  'tsunamis.none': 'Nothing',
+  'tsunamis.group.tsunami': 'A tsunami, hour by hour',
+  'tsunamis.group.quake': 'A great earthquake',
+  'tsunamis.group.all': 'All of them',
+  'tsunamis.view.lisbon-1755': 'Lisbon, 1755',
+  'tsunamis.view.krakatoa-1883': 'Krakatoa, 1883',
+  'tsunamis.view.sanriku-1896': 'Sanriku, Japan, 1896',
+  'tsunamis.view.aleutians-1946': 'Aleutian Islands, 1946',
+  'tsunamis.view.lituya-1958': 'Lituya Bay, Alaska, 1958',
+  'tsunamis.view.chile-1960': 'Chile, 1960',
+  'tsunamis.view.alaska-1964': 'Alaska, 1964',
+  'tsunamis.view.sumatra-2004': 'Indian Ocean, 2004',
+  'tsunamis.view.japan-2011': 'Japan, 2011',
+  'tsunamis.view.tonga-2022': 'Tonga, 2022',
+  'tsunamis.view.kamchatka-2025': 'Kamchatka, Russia, 2025',
+  'tsunamis.view.antioch-115': 'Antioch, year 115',
+  'tsunamis.view.shaanxi-1556': 'Shaanxi, China, 1556',
+  'tsunamis.view.san-francisco-1906': 'San Francisco, 1906',
+  'tsunamis.view.tokyo-1923': 'Tokyo, 1923',
+  'tsunamis.view.tangshan-1976': 'Tangshan, China, 1976',
+  'tsunamis.view.sichuan-2008': 'Sichuan, China, 2008',
+  'tsunamis.view.haiti-2010': 'Haiti, 2010',
+  'tsunamis.view.turkey-2023': 'Turkey and Syria, 2023',
+  'tsunamis.view.tsunamis': 'All known tsunamis',
+  'tsunamis.view.quakes': 'The great earthquakes',
+  'tsunamis.story.lisbon-1755':
+    'An earthquake off Portugal. The wave reached Spain, Morocco, England, and even the West Indies.',
+  'tsunamis.story.krakatoa-1883':
+    'The volcano exploded and collapsed into the sea. The blast also sent a wave through the air: very far away, it moved the sea before the water wave arrived.',
+  'tsunamis.story.sanriku-1896':
+    'The wave drowned the north-east coast of Japan, then crossed the Pacific to Hawaii.',
+  'tsunamis.story.aleutians-1946':
+    'The wave left Alaska, but most of the dead were in Hawaii, hours later.',
+  'tsunamis.story.lituya-1958':
+    'The earthquake made rocks fall into a closed bay. The water swept up the slope opposite and tore out the trees. No higher wave has ever been measured.',
+  'tsunamis.story.chile-1960':
+    'The strongest earthquake ever measured. The wave took 15 hours to reach Hawaii, and 22 to reach Japan.',
+  'tsunamis.story.alaska-1964':
+    'The second strongest earthquake ever measured. The sea floor moved over about 800 km: the wave left from that whole length.',
+  'tsunamis.story.sumatra-2004':
+    'The deadliest tsunami in history. The sea floor moved over about 1,200 km, towards the north: the wave left from that whole length.',
+  'tsunamis.story.japan-2011':
+    'More than 500,000 people lost their homes or had to leave, and a nuclear power plant was wrecked. The wave was measured all around the Pacific.',
+  'tsunamis.story.tonga-2022':
+    'A volcano exploded under the sea. The blast sent a wave through the air at the speed of sound: far away, it raised small waves before the tsunami arrived. So some measured times come earlier than the line.',
+  'tsunamis.story.kamchatka-2025':
+    'One of the strongest earthquakes ever measured, but very few deaths. The wave was seen all the way to Chile.',
+  'tsunamis.story.old':
+    'Nobody could measure earthquakes then. The strength and the number of dead come from old accounts: they are uncertain.',
+  'tsunamis.story.tsunamis':
+    '{count} tsunamis, those the NOAA considers probable or certain; the oldest was more than 3,600 years ago. About two in three surround the Pacific, and more than eight in ten come from an earthquake.',
+  'tsunamis.story.quakes':
+    '{count} earthquakes: those of magnitude 8 or more, and those that killed 10,000 people or more. The deadliest are not always the strongest: it depends on the cities and the houses.',
+  'tsunamis.fact.magnitude': 'magnitude {size}',
+  'tsunamis.fact.highest': 'water up to {height}',
+  'tsunamis.fact.deaths': '{count} dead',
+  'tsunamis.state':
+    '{delay} after the start: {done} of the {all} places are reached.',
+  'tsunamis.state.before': 'The wave has not left yet.',
+  'tsunamis.run': 'Let the wave run, one hour per second',
+  'tsunamis.stop': 'Stop the wave',
+  'tsunamis.hours': 'Measured times, and height of the water',
+  'tsunamis.height.under': 'under {height}',
+  'tsunamis.height.over': '{height} or more',
+  'tsunamis.cause.quake': 'earthquake',
+  'tsunamis.cause.volcano': 'volcano',
+  'tsunamis.cause.slide': 'landslide',
+  'tsunamis.cause.other': 'other, or unknown',
+  'tsunamis.key.deadly': '{count} dead or more',
+  'tsunamis.key.strong': 'magnitude 8 or more, fewer dead',
+  'tsunamis.note.front':
+    'The white line is calculated by Galaxy from the depth of the sea alone: the deeper it is, the faster the wave goes. A grey dot waits for the wave. Its hour is the measured one when it exists, otherwise the calculated one.',
+  'tsunamis.note.fit':
+    'Checked on {gauges} tide gauges reached within ten hours: half of the calculated times fall within {minutes} minutes of the measured ones.',
+  'tsunamis.note.bay':
+    'The bay is too small for Galaxy to calculate the path of the wave: only the heights measured on the shores are shown.',
+  'tsunamis.note.names':
+    'Each dot gathers the measurements within about 25 km and shows the highest. The place names are those of the NOAA.',
+  'tsunamis.note.all':
+    'The bigger the dot, the higher the water. The further back in time, the more are missing: nobody wrote them down.',
+  'tsunamis.note.quakes': 'The bigger the dot, the stronger the earthquake.',
+  // fin des tsunamis
   // ── les jets des mondes glacés (lot 66) ──
   'icejets.label.enceladus': 'Geysers',
   'icejets.label.triton': 'Geysers seen in 1989',

@@ -334,7 +334,8 @@ export function setupMoonFlashesBlock(
     block.hidden = current !== FLASH_WORLD;
     block.open = false;
     pick.value = '';
-    layer.hide();
+    // En arrivant, non : une visite a pu l'allumer avant que ce bloc soit chargé.
+    if (block.hidden) layer.hide();
     write();
   });
 }

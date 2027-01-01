@@ -270,7 +270,8 @@ export function setupVolcanoesBlock(
     block.hidden = current !== VOLCANO_WORLD;
     block.open = false;
     pick.value = '';
-    layer.hide();
+    // En arrivant, non : une visite a pu l'allumer avant que ce bloc soit chargé.
+    if (block.hidden) layer.hide();
     write();
   });
 }

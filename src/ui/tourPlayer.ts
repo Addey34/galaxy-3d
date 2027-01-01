@@ -56,6 +56,7 @@ import type { AncientEarthLayer } from './ancientEarthLayer';
 import type { MoonFlashLayer } from './moonFlashLayer';
 import type { NewCraterLayer } from './newCraterLayer';
 import type { IceJetLayer } from './iceJetLayer';
+import type { TsunamiLayer } from './tsunamiLayer';
 import type { TransitStage } from './transitStage';
 import type { VolcanoLayer } from './volcanoLayer';
 import type { setupPlaceDive } from './placeDive';
@@ -306,12 +307,14 @@ export function setupTourPlayer(
     now: () => om.simulationDate,
     positionAU: (name: string, date: Date) => om.heliocentricAU(name, date),
     recentre: () => camera.setLensShift(0, 0),
+    ride: (on: boolean) => camera.rideGround(on),
   };
   let quakes: QuakeLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
   let moonFlashes: MoonFlashLayer | undefined;
   let newCraters: NewCraterLayer | undefined;
   let iceJets: IceJetLayer | undefined;
+  let tsunamis: TsunamiLayer | undefined;
   let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
@@ -487,6 +490,7 @@ export function setupTourPlayer(
       case 'showMoonFlashes':
       case 'showNewCraters':
       case 'showIceJets':
+      case 'showTsunamis':
       case 'showTransit':
       case 'showAncientEarth':
       case 'showPlates':
@@ -607,6 +611,7 @@ export function setupTourPlayer(
     moonFlashes?.hide();
     newCraters?.hide();
     iceJets?.hide();
+    tsunamis?.hide();
     transitStage?.hide();
     ancientEarth?.hide();
     ancientEarth?.hidePlates();
@@ -871,6 +876,22 @@ export function setupTourPlayer(
         if (!chunk || run.cancelled) return;
         transitStage ??= chunk.createTransitStage();
         transitStage.show(view);
+      },
+      showTsunamis: async (view) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./tsunamiLayer').catch(() => null);
+        tsunamis ??= chunk?.tsunamiLayer(globeEnvironment);
+        const index = await tsunamis?.load().catch(() => null);
+        if (!index || run.cancelled) return false;
+        const shown = await tsunamis!.show(index, view).catch(() => false);
+        if (!shown || run.cancelled) return false;
+        const place = tsunamis!.dive(index, view, true);
+        return !!place && placeDive.dive(place);
       },
       showIceJets: async (world, id) => {
         if (xrTourBridge.isPresenting()) {

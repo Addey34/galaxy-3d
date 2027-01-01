@@ -82,6 +82,7 @@ import { ANCIENT_EARTH } from './ancientEarthFile';
 import { MOON_FLASH_FILE } from './moonFlashFile';
 import { jetsOf } from '@/core/iceJets';
 import { ICE_JET_FILE } from './iceJetFile';
+import { TSUNAMI_FILE } from './tsunamiFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
 import {
   NASA_TRANSITS,
@@ -2492,6 +2493,52 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Les durées mesurées en 1769 à Tahiti et en Norvège sont celles que les observateurs ont publiées, citées d’après ${transitOld}.`,
         es: `Las duraciones medidas en 1769 en Tahití y en Noruega son las que publicaron los observadores, citadas según ${transitOld}.`,
         'pt-BR': `As durações medidas em 1769 no Taiti e na Noruega são as que os observadores publicaram, citadas de ${transitOld}.`,
+      })}</p>`
+    )
+  );
+  const { source: waveSource, pages: wavePages } = TSUNAMI_FILE;
+  const waveCount = TSUNAMI_FILE.tsunamis.length.toLocaleString(
+    INTL_LOCALE[locale]
+  );
+  const waveTold = TSUNAMI_FILE.told.length.toLocaleString(INTL_LOCALE[locale]);
+  const waveQuakes = TSUNAMI_FILE.quakes.length.toLocaleString(
+    INTL_LOCALE[locale]
+  );
+  const waveRead = formatIsoDay(
+    TSUNAMI_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const waveBase = link(
+    waveSource.tsunamis,
+    'NOAA NCEI/WDS, Global Historical Tsunami Database'
+  );
+  const quakeBase = link(
+    waveSource.quakes,
+    'Global Significant Earthquake Database'
+  );
+  const waveDepths = link(waveSource.depths, 'ETOPO1');
+  const waveFacts = `${link(wavePages.speed, 'tsunami.gov')}, ${link(wavePages.sumatra, 'USGS 1')}, ${link(wavePages.tonga, 'USGS 2')}, ${link(wavePages.alaska, 'USGS 3')}`;
+  const waveToll = link(wavePages.sanFrancisco, 'USGS');
+  sections.push(
+    docSection(
+      'tsunamis',
+      L({
+        en: 'Tsunamis and great earthquakes',
+        fr: 'Les tsunamis et les grands séismes',
+        es: 'Los tsunamis y los grandes terremotos',
+        'pt-BR': 'Os tsunamis e os grandes terremotos',
+      }),
+      `<p>${L({
+        en: `The ${waveCount} tsunamis, the height of the water on the coasts and the measured hours come from ${waveBase}, the ${waveQuakes} earthquakes from ${quakeBase}, read on ${waveRead}. Doubtful rows are left out. For San Francisco in 1906, the toll is the one given today by the ${waveToll}.`,
+        fr: `Les ${waveCount} tsunamis, la hauteur de l’eau sur les côtes et les heures relevées viennent de ${waveBase}, les ${waveQuakes} séismes de ${quakeBase}, lus le ${waveRead}. Les lignes douteuses sont laissées de côté. Pour San Francisco en 1906, le nombre de morts est celui que donne aujourd’hui l’${waveToll}.`,
+        es: `Los ${waveCount} tsunamis, la altura del agua en las costas y las horas medidas proceden de ${waveBase}, y los ${waveQuakes} terremotos de ${quakeBase}, leídos el ${waveRead}. Las líneas dudosas se dejan fuera. Para San Francisco en 1906, el número de muertos es el que da hoy el ${waveToll}.`,
+        'pt-BR': `Os ${waveCount} tsunamis, a altura da água nas costas e as horas medidas vêm de ${waveBase}, e os ${waveQuakes} terremotos de ${quakeBase}, lidos em ${waveRead}. As linhas duvidosas ficam de fora. Para San Francisco em 1906, o número de mortos é o que o ${waveToll} dá hoje.`,
+      })}</p><p>${L({
+        en: `For the ${waveTold} tsunamis told one by one, Galaxy calculates the path of the wave from the depth of the sea alone (${waveDepths}), then compares it with the tide gauges; the card of the Earth gives the difference. A measured hour always wins over a calculated one. Other facts: ${waveFacts}.`,
+        fr: `Pour les ${waveTold} tsunamis racontés un par un, Galaxy calcule la route de la vague avec la seule profondeur de la mer (${waveDepths}), puis la compare aux marégraphes ; la fiche de la Terre donne l’écart. Une heure relevée passe toujours avant une heure calculée. Autres faits : ${waveFacts}.`,
+        es: `Para los ${waveTold} tsunamis contados uno a uno, Galaxy calcula el camino de la ola solo con la profundidad del mar (${waveDepths}) y luego lo compara con los mareógrafos; la ficha de la Tierra da la diferencia. Una hora medida siempre va antes que una calculada. Otros datos: ${waveFacts}.`,
+        'pt-BR': `Para os ${waveTold} tsunamis contados um a um, o Galaxy calcula o caminho da onda só com a profundidade do mar (${waveDepths}) e depois o compara com os marégrafos; a ficha da Terra dá a diferença. Uma hora medida sempre vem antes de uma calculada. Outros fatos: ${waveFacts}.`,
       })}</p>`
     )
   );

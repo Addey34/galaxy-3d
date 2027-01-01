@@ -1,3 +1,4 @@
+import type { PlaybackControls } from './playback';
 import type { FrontierView } from '@/core/frontierView';
 import type { RouteName } from '@/core/roverRoutes';
 import type { LabRequest } from './labPanel';
@@ -9,6 +10,11 @@ import type { MissionJournalRequest } from './missionJournal';
  * commandes que l'application possède DÉJÀ, jamais un chemin à lui. Seulement un type : rien au démarrage.
  */
 export interface ObservationActions {
+  /** La vitesse du temps, pour un bloc qui fait courir la scène (les tsunamis). */
+  readonly playback: Pick<
+    PlaybackControls,
+    'askSpeed' | 'selectRealtime' | 'resume' | 'speed' | 'isPaused'
+  >;
   /** La sélection partagée (`planetNav.selectBody`) : la seule façon de choisir un corps. */
   selectBody(name: string): void;
   setMode(mode: 'educ' | 'explo'): void;

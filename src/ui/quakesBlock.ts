@@ -311,13 +311,14 @@ export function setupQuakesBlock(
     const next = isQuakeWorld(current) ? current : null;
     block.hidden = !next;
     if (next === world) return;
+    // En arrivant, non : une visite a pu l'allumer avant que ce bloc soit chargé.
+    if (world) layer.hide();
     world = next;
     file = null;
     quakes = [];
     block.open = false;
     box.checked = false;
     pick.replaceChildren();
-    draw();
     write();
   });
 }
