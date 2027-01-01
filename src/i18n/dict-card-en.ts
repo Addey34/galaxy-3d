@@ -1150,6 +1150,12 @@ export const cardEn = {
   'obs.seenFrom': 'See it as {probe} did on {date}',
   'obs.inspect': 'Inspect {probe} in 3D',
   'obs.event': 'Next event: {event}, {date}',
+  'earthEvents.fireballs.label': 'Fireballs (NASA/JPL)',
+  'earthEvents.fireballs.note':
+    'The biggest meteors seen by US government sensors in the {days} days before the date of the scene. The circle grows with the energy, in kilotons of TNT (kt). The list is not complete, and NASA has not checked each event. The mass is worked out from the energy and the speed.',
+  'earthEvents.fireballs.altitude': 'burst at an altitude of {altitude}',
+  'earthEvents.fireballs.speed': '{speed} km/s',
+  'earthEvents.fireballs.mass': 'about {mass} t',
   'obs.route': 'See the route it drove on Mars',
   'obs.satellites': 'Show the satellites in orbit',
   'obs.neighbourhood': 'Leave for the solar neighbourhood',

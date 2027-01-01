@@ -130,6 +130,33 @@ test('a layer that is off asks its service for nothing', async ({ page }) => {
   expect(new URL(calls[0]).host).toBe('earthquake.usgs.gov');
 });
 
+/**
+ * Lot 42 : les boules de feu viennent d'un fichier livré, et une ligne de la liste emmène à l'événement (date, lecture figée, plongée).
+ */
+test('une boule de feu de la liste emmène à sa date et à son lieu', async ({
+  page,
+}) => {
+  await blockExternalNetwork(page);
+  await page.setViewportSize({ width: 800, height: 450 });
+  await page.goto('/?body=earth&mode=explo&date=2018-12-25T12%3A00%3A00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  await page.locator('#earth-events-trigger').click({ timeout: 60_000 });
+  await page
+    .locator('#earth-events input[data-layer="fireballs"]')
+    .check({ timeout: 60_000 });
+  const first = page.locator('#earth-events .ee-event').first();
+  await expect(first).toContainText('49 kt', { timeout: 30_000 });
+  await expect(
+    page.locator('#earth-events .ee-measures').first()
+  ).toContainText('13.6 km/s');
+  await first.click({ timeout: 60_000 });
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get('date'), {
+      timeout: 60_000,
+    })
+    .toBe('2018-12-18T23:48:18Z');
+});
+
 /** Épicentre publié du séisme de Tōhoku, servi à la place de la réponse réelle. */
 const QUAKE_RESPONSE = {
   features: [

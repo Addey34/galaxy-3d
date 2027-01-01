@@ -666,7 +666,11 @@ function wireChrome(): {
     // démarrage (GAL-PERF-001B-02). Le module (couches, canvas 2D posé sur la surface RENDUE de la
     // Terre, panneau, étiquettes) vient au premier survol, focus ou clic sur le déclencheur ; les
     // couches restent éteintes et ne demandent RIEN avant qu'on les allume (cf. `ui/earthEvents.ts`).
-    const earthEvents = setupEarthEventsOnDemand(api, overlayCoordinator);
+    const earthEvents = setupEarthEventsOnDemand(
+      api,
+      overlayCoordinator,
+      observation
+    );
 
     /**
      * Les corps qui portent des formations nommées, et leur rayon publié.
@@ -1293,6 +1297,7 @@ function wireChrome(): {
         openCraft,
         frontiers,
         roverRoutes,
+        earthEvents,
         scene: sceneSystem,
         craft: {
           approach: startApproach,

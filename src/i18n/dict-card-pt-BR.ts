@@ -1129,6 +1129,12 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'obs.seenFrom': 'Ver como a {probe} viu em {date}',
   'obs.inspect': 'Inspecionar {probe} em 3D',
   'obs.event': 'Próximo evento: {event}, em {date}',
+  'earthEvents.fireballs.label': 'Bolas de fogo (NASA/JPL)',
+  'earthEvents.fireballs.note':
+    'Os maiores meteoros vistos pelos sensores do governo dos Estados Unidos nos {days} dias anteriores à data da cena. O círculo cresce com a energia, em quilotons de TNT (kt). A lista não está completa, e a NASA não verificou cada evento. A massa é calculada a partir da energia e da velocidade.',
+  'earthEvents.fireballs.altitude': 'clarão a {altitude} de altitude',
+  'earthEvents.fireballs.speed': '{speed} km/s',
+  'earthEvents.fireballs.mass': 'cerca de {mass} t',
   'obs.route': 'Ver a rota percorrida em Marte',
   'obs.satellites': 'Mostrar os satélites em órbita',
   'obs.neighbourhood': 'Ir para a vizinhança solar',

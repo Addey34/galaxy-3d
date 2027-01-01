@@ -1,6 +1,6 @@
 /**
  * Panneau des ÉVÉNEMENTS TERRESTRES (`#earth-events`) : un interrupteur par couche
- * (séismes USGS, événements naturels NASA EONET), son badge de traçabilité et la liste des
+ * (séismes USGS, événements naturels NASA EONET, boules de feu du CNEOS), son badge de traçabilité et la liste des
  * événements réellement peints.
  *
  * Calqué sur `weatherLayers.ts` — surface contextuelle du dock, rangées construites en JS,
@@ -28,6 +28,7 @@ import {
   type EarthEventLayerId,
 } from '@/core/earthEvents';
 import { createDatedDataLayer } from './datedDataLayer';
+import { eventMeasures, eventName } from './earthEventVisit';
 import { sourceBadgeText } from './sourceBadge';
 import type { EarthEventsOverlay } from './earthEventsOverlay';
 import type { OverlayCoordinator } from './overlayCoordinator';
@@ -40,6 +41,9 @@ const LISTED_EVENTS = 5;
 /** Ce que le montage rend : ouvrir le panneau (premier clic du lanceur) et tout défaire. */
 export interface EarthEventsPanel {
   open(): void;
+  /** Allume ou éteint une couche, comme sa case (une visite guidée). */
+  setLayer(id: EarthEventLayerId, on: boolean): void;
+  isOn(id: EarthEventLayerId): boolean;
   /** Retire écouteurs, abonnements et socles datés : un montage raté ne laisse rien derrière. */
   dispose(): void;
 }
@@ -48,7 +52,8 @@ export function setupEarthEvents(
   api: PublicAPI,
   layers: readonly EarthEventLayer[],
   overlay: EarthEventsOverlay,
-  coordinator?: OverlayCoordinator
+  coordinator?: OverlayCoordinator,
+  visit?: (event: EarthEvent) => void
 ): EarthEventsPanel {
   const panel = document.getElementById('earth-events');
   const triggerBtn = document.querySelector<HTMLButtonElement>(
@@ -120,7 +125,7 @@ export function setupEarthEvents(
       new Date()
     );
     const parts = [
-      event.label,
+      eventName(event),
       formatDate(event.product.validTime.from),
       t(temporalCategoryLabelKey(stamp.category)),
     ];
@@ -134,6 +139,7 @@ export function setupEarthEvents(
    * vient de cocher la case — la raison est d'accessibilité, pas de performance.
    */
   interface Row {
+    checkbox: HTMLInputElement;
     detail: HTMLElement;
     busy: HTMLElement;
     badge: HTMLElement;
@@ -162,16 +168,50 @@ export function setupEarthEvents(
 
     const events = loaded.get(layer.id) ?? [];
     row.empty.hidden = events.length > 0;
+    // Y aller change la date, donc refait la liste : la ligne cliquée garde le focus du clavier.
+    const active = document.activeElement;
+    const focused =
+      active instanceof HTMLElement && row.list.contains(active)
+        ? active.dataset['event']
+        : undefined;
     row.list.replaceChildren();
     for (const event of topEvents(events, LISTED_EVENTS)) {
       const entry = document.createElement('li');
-      entry.textContent = describe(event);
+      if (visit) {
+        const go = document.createElement('button');
+        go.type = 'button';
+        go.className = 'ee-event';
+        go.dataset['event'] = event.id;
+        go.textContent = describe(event);
+        go.addEventListener('click', () => visit(event));
+        entry.append(go);
+      } else entry.textContent = describe(event);
+      const measures = eventMeasures(event);
+      if (measures) {
+        const line = document.createElement('p');
+        line.className = 'ee-note ee-measures';
+        line.textContent = measures;
+        entry.append(line);
+      }
       row.list.append(entry);
+      if (focused === event.id) entry.querySelector('button')?.focus();
     }
   }
 
   const syncAll = (): void => {
     for (const layer of layers) syncRow(layer);
+  };
+
+  const setLayer = (id: EarthEventLayerId, on: boolean): void => {
+    const layer = layers.find((l) => l.id === id);
+    if (!layer) return;
+    state.set(id, on);
+    overlay.setLayerVisible(id, on);
+    if (on) start(layer);
+    else stop(id);
+    const row = rows.get(id);
+    if (row) row.checkbox.checked = on;
+    syncRow(layer);
   };
 
   function build(): void {
@@ -220,18 +260,14 @@ export function setupEarthEvents(
 
       detail.append(note, badge, empty, list);
 
-      checkbox.addEventListener('change', () => {
-        const on = checkbox.checked;
-        state.set(layer.id, on);
-        overlay.setLayerVisible(layer.id, on);
-        if (on) start(layer);
-        else stop(layer.id);
-        syncRow(layer);
-      });
+      checkbox.dataset['layer'] = layer.id;
+      checkbox.addEventListener('change', () =>
+        setLayer(layer.id, checkbox.checked)
+      );
 
       item.append(row, detail);
       bodyEl.append(item);
-      rows.set(layer.id, { detail, busy, badge, list, empty });
+      rows.set(layer.id, { checkbox, detail, busy, badge, list, empty });
       syncRow(layer);
     }
   }
@@ -329,6 +365,8 @@ export function setupEarthEvents(
 
   return {
     open: () => setOpen(true),
+    setLayer,
+    isOn: (id) => state.get(id) === true,
     dispose: rollBack,
   };
 }

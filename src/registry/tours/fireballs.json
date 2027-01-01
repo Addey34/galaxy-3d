@@ -1,0 +1,135 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "fireballs",
+  "title": {
+    "en": "Fireballs: when the sky falls",
+    "fr": "Boules de feu : quand le ciel tombe",
+    "es": "Bolas de fuego: cuando el cielo cae",
+    "pt-BR": "Bolas de fogo: quando o céu cai"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-02-15T03:20:26Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showFireballs"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Each circle is a fireball: a rock from space that lit up the sky as it hit the air, recorded by US government sensors. These are the ones of the year that ends on 15 February 2013. The bigger the circle, the greater the energy. The list is not complete.",
+        "fr": "Chaque cercle est une boule de feu : un rocher venu de l’espace qui a illuminé le ciel en heurtant l’air, noté par les capteurs du gouvernement américain. Voici celles de l’année qui se termine le 15 février 2013. Plus le cercle est grand, plus l’énergie est forte. La liste n’est pas complète.",
+        "es": "Cada círculo es una bola de fuego: una roca del espacio que iluminó el cielo al chocar con el aire, registrada por los sensores del gobierno de Estados Unidos. Estas son las del año que termina el 15 de febrero de 2013. Cuanto mayor es el círculo, mayor es la energía. La lista no está completa.",
+        "pt-BR": "Cada círculo é uma bola de fogo: uma rocha do espaço que iluminou o céu ao bater no ar, registrada pelos sensores do governo dos Estados Unidos. Estas são as do ano que termina em 15 de fevereiro de 2013. Quanto maior o círculo, maior a energia. A lista não está completa."
+      }
+    },
+    {
+      "kind": "showFireballs",
+      "dive": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 February 2013, early morning near Chelyabinsk, in Russia. A rock about 18 metres wide arrives at 18.6 km per second. The bright line is the end of its path, at its real place: it starts 100 km up and stops where the rock shone brightest, 23 km above the ground.",
+        "fr": "15 février 2013, au petit matin près de Tcheliabinsk, en Russie. Un rocher large d’environ 18 mètres arrive à 18,6 km par seconde. Le trait clair est la fin de sa route, à sa vraie place : il commence à 100 km de haut et s’arrête là où le rocher a le plus brillé, à 23 km du sol.",
+        "es": "15 de febrero de 2013, al amanecer cerca de Cheliábinsk, en Rusia. Una roca de unos 18 metros de ancho llega a 18,6 km por segundo. La línea clara es el final de su camino, en su lugar real: empieza a 100 km de altura y termina donde la roca más brilló, a 23 km del suelo.",
+        "pt-BR": "15 de fevereiro de 2013, de manhã cedo perto de Tcheliabinsk, na Rússia. Uma rocha com cerca de 18 metros de largura chega a 18,6 km por segundo. A linha clara é o fim do seu caminho, no lugar real: começa a 100 km de altura e para onde a rocha mais brilhou, a 23 km do solo."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Its energy: 441 kilotons of TNT, the greatest on the list. The shock wave broke windows across the region, and more than 1,600 people were injured, mostly by glass. Nobody had seen it coming: it arrived from the side of the Sun, where telescopes cannot look.",
+        "fr": "Son énergie : 441 kilotonnes de TNT, la plus forte de la liste. L’onde de choc a brisé des vitres dans toute la région, et plus de 1 600 personnes ont été blessées, surtout par le verre. Personne ne l’avait vu venir : il arrivait du côté du Soleil, là où les télescopes ne peuvent pas regarder.",
+        "es": "Su energía: 441 kilotones de TNT, la mayor de la lista. La onda de choque rompió ventanas en toda la región, y más de 1600 personas resultaron heridas, sobre todo por los cristales. Nadie la había visto venir: llegaba del lado del Sol, donde los telescopios no pueden mirar.",
+        "pt-BR": "Sua energia: 441 quilotons de TNT, a maior da lista. A onda de choque quebrou janelas em toda a região, e mais de 1.600 pessoas ficaram feridas, principalmente por vidro. Ninguém a tinha visto chegar: ela vinha do lado do Sol, para onde os telescópios não podem olhar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-02-15T19:25:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "duende"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same day, sixteen hours later. This is the Earth seen from another rock, Duende, as it passes 27,700 km above the ground. Astronomers were waiting for this one. The two came from different directions: it was pure chance.",
+        "fr": "Le même jour, seize heures plus tard. Voici la Terre vue d’un autre rocher, Duende, qui passe à 27 700 km du sol. Celui-là, les astronomes l’attendaient. Les deux venaient de directions différentes : c’était un pur hasard.",
+        "es": "El mismo día, dieciséis horas después. Esta es la Tierra vista desde otra roca, Duende, que pasa a 27 700 km del suelo. A esta, los astrónomos la esperaban. Las dos venían de direcciones distintas: fue pura casualidad.",
+        "pt-BR": "No mesmo dia, dezesseis horas depois. Esta é a Terra vista de outra rocha, Duende, que passa a 27.700 km do solo. Essa os astrônomos esperavam. As duas vinham de direções diferentes: foi puro acaso."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-12-18T23:48:18Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showFireballs",
+      "dive": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "18 December 2018, over the Bering Sea, between Russia and Alaska. 49 kilotons: the second strongest on the list. It burst over the water, far from any town. The clouds are those of that day: they stop in straight lines where the satellite took no picture, because it was too dark farther north.",
+        "fr": "18 décembre 2018, au-dessus de la mer de Béring, entre la Russie et l’Alaska. 49 kilotonnes : la deuxième plus forte de la liste. Elle a éclaté au-dessus de l’eau, loin de toute ville. Les nuages sont ceux de ce jour-là : ils s’arrêtent en lignes droites là où le satellite n’a pas pris d’image, car il faisait trop sombre plus au nord.",
+        "es": "18 de diciembre de 2018, sobre el mar de Bering, entre Rusia y Alaska. 49 kilotones: la segunda más fuerte de la lista. Estalló sobre el agua, lejos de cualquier ciudad. Las nubes son las de ese día: se cortan en líneas rectas donde el satélite no tomó imágenes, porque más al norte estaba demasiado oscuro.",
+        "pt-BR": "18 de dezembro de 2018, sobre o mar de Bering, entre a Rússia e o Alasca. 49 quilotons: a segunda mais forte da lista. Explodiu sobre a água, longe de qualquer cidade. As nuvens são as daquele dia: param em linhas retas onde o satélite não fez imagens, porque estava escuro demais mais ao norte."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2008-10-07T02:45:45Z"
+      }
+    },
+    {
+      "kind": "showFireballs",
+      "dive": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "7 October 2008, in the north of Sudan. A small rock, no more than a few metres wide, and 1 kiloton. It is the first one ever seen before it hit: a telescope in Arizona had found it the day before, and the place and time of its arrival were worked out in advance.",
+        "fr": "7 octobre 2008, dans le nord du Soudan. Un petit rocher, de quelques mètres tout au plus, et 1 kilotonne. C’est le premier qu’on ait vu avant sa chute : un télescope de l’Arizona l’avait trouvé la veille, et le lieu et l’heure de son arrivée ont été calculés à l’avance.",
+        "es": "7 de octubre de 2008, en el norte de Sudán. Una roca pequeña, de unos pocos metros como mucho, y 1 kilotón. Es la primera que se vio antes de su caída: un telescopio de Arizona la había encontrado el día anterior, y el lugar y la hora de su llegada se calcularon de antemano.",
+        "pt-BR": "7 de outubro de 2008, no norte do Sudão. Uma rocha pequena, de alguns metros no máximo, e 1 quiloton. É a primeira que foi vista antes da queda: um telescópio do Arizona a tinha encontrado na véspera, e o lugar e a hora de sua chegada foram calculados com antecedência."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "To see the others, open “Earth events” and switch on the fireballs. The list gives the strongest of the year before the date of the scene, and a click takes you there. Change the date to see other years.",
+        "fr": "Pour voir les autres, ouvrez « Événements terrestres » et allumez les boules de feu. La liste donne les plus fortes de l’année qui précède la date de la scène, et un clic vous y emmène. Changez la date pour voir d’autres années.",
+        "es": "Para ver las demás, abra «Eventos terrestres» y encienda las bolas de fuego. La lista da las más fuertes del año anterior a la fecha de la escena, y un clic le lleva hasta allí. Cambie la fecha para ver otros años.",
+        "pt-BR": "Para ver as outras, abra “Eventos terrestres” e ligue as bolas de fogo. A lista mostra as mais fortes do ano anterior à data da cena, e um clique leva você até lá. Mude a data para ver outros anos."
+      }
+    }
+  ]
+}

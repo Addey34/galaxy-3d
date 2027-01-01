@@ -27,6 +27,8 @@
 import type { DatedProduct } from './temporal';
 import type { SourceCandidate } from './layerSource';
 import type { MessageKey } from '@/i18n/dict-en';
+import type { CardMessageKey } from '@/i18n/dict-card-en';
+import type { Fireball } from './fireballs';
 
 /** Un point daté à la surface de la Terre, prêt à être peint. */
 export interface EarthEvent {
@@ -46,6 +48,8 @@ export interface EarthEvent {
   color: number;
   /** Ce que CET événement dit du temps — pas ce que le lot en dit. */
   product: DatedProduct;
+  /** Une boule de feu : ses mesures, écrites sous sa ligne et dessinées en trajectoire. Son nom, l'énergie, s'écrit dans la langue. */
+  fireball?: Fireball;
 }
 
 /** Un lot d'événements chargé pour une clé, avec sa traçabilité. */
@@ -56,7 +60,7 @@ export interface EarthEventBatch {
 }
 
 /** Identifiant de couche d'événements. */
-export type EarthEventLayerId = 'earthquakes' | 'natural-events';
+export type EarthEventLayerId = 'earthquakes' | 'natural-events' | 'fireballs';
 
 /**
  * Déclaration d'une couche d'événements. C'est la forme minimale qu'il a fallu pour que le
@@ -64,11 +68,14 @@ export type EarthEventLayerId = 'earthquakes' | 'natural-events';
  */
 export interface EarthEventLayer {
   id: EarthEventLayerId;
-  /** Identifiant de la fiche du fournisseur (`src/registry/providers/`). */
-  providerId: string;
+  /**
+   * Identifiant de la fiche du fournisseur que le navigateur interroge (`src/registry/providers/`). Absent pour un instantané livré : son
+   * fichier nomme sa source.
+   */
+  providerId?: string;
   /** Clés i18n du libellé et de la note affichés dans le panneau. */
-  labelKey: MessageKey;
-  noteKey: MessageKey;
+  labelKey: MessageKey | CardMessageKey;
+  noteKey: MessageKey | CardMessageKey;
   /**
    * Valeurs interpolées dans la note. Elles viennent des constantes EXPORTÉES par le client
    * de la source, jamais d'un nombre retapé dans le dictionnaire : une note qui annoncerait

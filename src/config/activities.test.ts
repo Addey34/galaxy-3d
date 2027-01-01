@@ -7,6 +7,7 @@ import {
   catalogueFactReader,
 } from './activityFacts';
 import { catalogueEventReader } from '@/seo/activityEvents';
+import { catalogueFireballReader } from '@/seo/activityFireballs';
 import { catalogueSpotReader } from '@/seo/activitySpots';
 import { TOUR_ORDER } from '@/registry/tours';
 import { TOUR_SCRIPTS } from './tourScripts';
@@ -53,7 +54,8 @@ describe.each(activities.map((a) => [a.id, a] as const))(
       catalogueEventReader,
       catalogueSpotReader,
       catalogueCometReader,
-      catalogueRingEdgeReader
+      catalogueRingEdgeReader,
+      catalogueFireballReader
     );
 
     it('chaque fait cité est sourcé dans le catalogue', () => {
@@ -552,7 +554,8 @@ describe('les sept fiches du lot 31 : ce que le corrigé affirme', () => {
       catalogueEventReader,
       catalogueSpotReader,
       catalogueCometReader,
-      catalogueRingEdgeReader
+      catalogueRingEdgeReader,
+      catalogueFireballReader
     );
     return (name: string): string => fillSlots(`{${name}}`, values, 'fr');
   };

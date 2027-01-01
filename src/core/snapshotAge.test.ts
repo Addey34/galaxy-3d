@@ -98,6 +98,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
       ).toBeLessThan(21);
     });
 
+    it('les boules de feu ont moins de 120 jours', () => {
+      const { retrieved } = JSON.parse(
+        readFileSync('public/assets/fireballs/events.json', 'utf8')
+      ) as { retrieved: string };
+      expect(
+        snapshotAgeDays(retrieved, new Date()),
+        `relevé du ${retrieved} : relancer « pnpm fireballs:generate --refresh »`
+      ).toBeLessThan(120);
+    });
+
     // Curiosity et Perseverance roulent encore : leurs lignes s'arrêtent au jour du relevé.
     it('les routes des rovers de Mars ont moins de 120 jours', () => {
       const { routes } = JSON.parse(

@@ -66,6 +66,7 @@
     "gazetteer:generate": "node scripts/generate-gazetteer.mjs",
     "landings:generate": "node scripts/generate-landing-sites.mjs",
     "routes:generate": "node scripts/generate-rover-routes.mjs",
+    "fireballs:generate": "node scripts/generate-fireballs.mjs",
     "earthnames:generate": "node scripts/generate-earth-names.mjs",
     "surface:regions": "node scripts/generate-regional-coverage.mjs",
     "places:pull": "node scripts/pull-ode-footprints.mjs",

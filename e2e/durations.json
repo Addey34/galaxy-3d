@@ -46,7 +46,7 @@
     "e2e/diveMarker.spec.ts": 264,
     "e2e/dustRing.spec.ts": 18,
     "e2e/earth-visual.spec.ts": 48,
-    "e2e/earthEvents.spec.ts": 127,
+    "e2e/earthEvents.spec.ts": 160,
     "e2e/earthEventsLauncher.spec.ts": 498,
     "e2e/earthNames.spec.ts": 70,
     "e2e/earthSurfaceLayers.spec.ts": 46,

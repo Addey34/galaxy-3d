@@ -55,6 +55,7 @@ function makeHost(overrides: Partial<TourRuntimeHost> = {}): TourRuntimeHost {
     isInspecting: vi.fn(() => false),
     setEdition: vi.fn(() => Promise.resolve(true)),
     showFrontiers: vi.fn(() => Promise.resolve()),
+    showFireballs: vi.fn(() => Promise.resolve(false)),
     showRoute: vi.fn(() => Promise.resolve(true)),
     jumpToMissionEvent: vi.fn((): Promise<MissionEventRequest> =>
       Promise.resolve({
@@ -853,6 +854,34 @@ describe('showFrontiers (lot 36)', () => {
     arrive();
     await run;
     expect(shown).toEqual([0, 1]);
+  });
+});
+
+describe('showFireballs (lot 42)', () => {
+  it('attend que la couche soit là avant la légende', async () => {
+    const seen: string[] = [];
+    const host = makeHost({
+      showFireballs: vi.fn(async () => {
+        await Promise.resolve();
+        seen.push('couche');
+        return false;
+      }),
+    });
+    await runTour(
+      {
+        id: 't',
+        title: text,
+        steps: [
+          { kind: 'showFireballs' },
+          { kind: 'caption', text, durationMs: 1 },
+        ],
+      },
+      host,
+      (index) => seen.push(`légende ${index}`),
+      makeSignal()
+    );
+    expect(seen.indexOf('couche')).toBeLessThan(seen.indexOf('légende 1'));
+    expect(seen).toContain('couche');
   });
 });
 

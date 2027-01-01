@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   earthquakeLayer,
+  fireballLayer,
   earthquakeToEvent,
   naturalEventLayer,
   naturalEventToEvent,
@@ -110,17 +111,29 @@ const emptyResponse = (body: unknown): typeof fetch =>
       headers: { 'content-type': 'application/json' },
     })) as unknown as typeof fetch;
 
-describe('déclaration des deux couches', () => {
+const FIREBALLS = {
+  retrieved: '2026-12-31',
+  events: [
+    [577076590, 2, 170, 0.1, null, null],
+    [1360898426, 54.8, 61.1, 441, 23.3, 18.6, 12.8, -13.3, -2.4],
+  ],
+};
+
+describe('déclaration des trois couches', () => {
   const layers = [
     earthquakeLayer(emptyResponse({ type: 'FeatureCollection', features: [] })),
     naturalEventLayer(emptyResponse({ events: [] })),
+    fireballLayer(emptyResponse(FIREBALLS)),
   ];
 
   it('cite une fiche de fournisseur qui existe', () => {
     for (const layer of layers) {
-      expect(Object.keys(EVENT_PROVIDERS), `fiche de ${layer.id}`).toContain(
-        layer.providerId
-      );
+      // Les boules de feu sont un instantané livré : aucun service à interroger, le fichier nomme sa source.
+      if (layer.id === 'fireballs') expect(layer.providerId).toBeUndefined();
+      else
+        expect(Object.keys(EVENT_PROVIDERS), `fiche de ${layer.id}`).toContain(
+          layer.providerId
+        );
     }
   });
 

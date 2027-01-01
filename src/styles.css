@@ -2317,6 +2317,23 @@ button {
   color: var(--text-dim, rgba(255, 255, 255, 0.58));
   font-variant-numeric: tabular-nums;
 }
+/* Chaque ligne emmène à l'événement : un bouton qui garde l'allure du texte, haut d'au moins 24 px. */
+.ee-event {
+  min-height: 1.5rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  color: rgba(var(--accent), 0.95);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ee-event:hover {
+  text-decoration: underline;
+}
+.ee-measures {
+  margin: 0;
+}
 /* Un seul défileur, comme pour la météo : la liste prend la place restante, l'attribution
    reste fixe dessous (cf. la régression de double défilement corrigée au lot 3). */
 #earth-events > .surface-body {
