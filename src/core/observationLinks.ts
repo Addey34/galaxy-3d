@@ -14,6 +14,7 @@
  *  - Terre → satellites en orbite, Soleil → voisinage solaire : les deux couches qui portent ces objets.
  * Une sonde reliée sans preuve (aucune ligne de ces fichiers) n'apparaît pas.
  */
+import { ROVER_NAMES, type RoverName } from './roverRoutes';
 import type { SearchIndexFile } from './search';
 
 /** Ce qui relie une sonde à un corps, du plus fort au plus faible (on ne garde que le plus fort). */
@@ -45,7 +46,9 @@ export type ObservationLink =
   /** La couche des satellites en orbite (Terre). */
   | { kind: 'satellites' }
   /** La vue 3D du voisinage solaire (Soleil). */
-  | { kind: 'neighbourhood' };
+  | { kind: 'neighbourhood' }
+  /** La route qu'un rover a suivie sur Mars (depuis la fiche de son voyage). */
+  | { kind: 'route'; rover: RoverName };
 
 export interface TourReach {
   id: string;
@@ -222,13 +225,15 @@ export function probeLinks(
   probe: string,
   data: ObservationData
 ): ObservationLink[] {
-  return probeBodyPairs(data.index, data.phases)
+  const rover = ROVER_NAMES.find((name) => name.toLowerCase() === probe);
+  const bodies = probeBodyPairs(data.index, data.phases)
     .filter((p) => p.probe === probe)
     .sort(byRelationThenDate)
-    .map((p) => ({
+    .map((p): ObservationLink => ({
       kind: 'body',
       body: p.body,
       relation: p.relation,
       at: p.at,
     }));
+  return rover ? [{ kind: 'route', rover }, ...bodies] : bodies;
 }

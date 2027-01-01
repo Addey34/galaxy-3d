@@ -432,6 +432,29 @@
               "view"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "showRoute"
+              },
+              "rover": {
+                "type": "string",
+                "enum": [
+                  "Spirit",
+                  "Opportunity",
+                  "Curiosity",
+                  "Perseverance"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "rover"
+            ],
+            "additionalProperties": false
           }
         ]
       }

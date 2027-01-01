@@ -90,7 +90,12 @@ import { activeSatelliteBody } from './core/satellitePhases';
 import { NAVIGABLE_TARGETS } from './config/navigable';
 import { SPACECRAFT_MISSIONS } from './config/spacecraft';
 import { setupBodyPicker } from './ui/bodyPicker';
-import { registerPlaceDive, setupPlaceDive } from './ui/placeDive';
+import {
+  registerPlaceDive,
+  requestPlaceDive,
+  setupPlaceDive,
+} from './ui/placeDive';
+import { setupRoverRoutesToggle } from './ui/roverRoutesToggle';
 import { setupOrbitOptions } from './ui/orbitOptions';
 import { setupRenderExposure } from './ui/renderExposure';
 import { setupColorblindToggle } from './ui/colorblindToggle';
@@ -480,6 +485,7 @@ function wireChrome(): {
       startTour: (id) => tourPlayer.start(id),
       showSatellites: () => satellites?.show(),
       showFrontier: (view) => void frontiers?.open(view),
+      showRoute: (rover) => roverRoutes.open(rover),
       openNeighbourhood: () => stellarAddress.openNeighbourhood(),
       openLab: (request) => lab?.open(request),
       openMeasure: (body) => surfaceMeasure.open(body),
@@ -768,6 +774,15 @@ function wireChrome(): {
     // démarrage, ni tant qu'aucun corps n'est approché de près : le panneau lui-même n'est monté
     // qu'à l'approche d'un corps, à l'ouverture des réglages ou au choix d'un fond par une visite.
     const surfacePanel = setupSurfacePanelOnDemand(api);
+    const roverRoutes = setupRoverRoutesToggle({
+      camera: () => cameraSystem.camera,
+      body: () => sceneSystem.getBody('mars') ?? null,
+      targetName: () => cameraSystem.targetName,
+      simulationDate: () => orbitalMechanics.simulationDate,
+      surface: () => surfacePanel.heightSource(),
+      dive: requestPlaceDive,
+      recentre: () => cameraSystem.setLensShift(0, 0),
+    });
 
     // Ancres invisibles des sondes et des interstellaires : ce qui les rend CIBLABLES par la
     // commande de navigation partagée, sans leur donner le moindre pixel (cf.
@@ -1130,6 +1145,7 @@ function wireChrome(): {
         sceneSystem.getBody('earth') ?? null,
         labelSpace
       );
+      roverRoutes.update(labelSpace);
       // EN DERNIER : les noms de surface sont l'information la moins urgente de l'écran, donc
       // ils prennent la place qui RESTE. Un nom de cratère ne doit jamais chasser le libellé
       // d'un corps ni celui d'une sonde.
@@ -1276,6 +1292,7 @@ function wireChrome(): {
       {
         openCraft,
         frontiers,
+        roverRoutes,
         scene: sceneSystem,
         craft: {
           approach: startApproach,

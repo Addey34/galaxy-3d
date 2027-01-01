@@ -407,6 +407,7 @@ export const ptBR: Record<MessageKey, string> = {
   'settings.meteors.active':
     '{count} chuva(s) de meteoros ativa(s) nesta data, radiantes do IAU Meteor Data Center.',
   'settings.satellites': 'Satélites em órbita',
+  'settings.roverRoutes': 'Rotas dos rovers em Marte',
   'settings.frontiers': 'Fronteiras do Sistema Solar',
   'settings.satellites.loading': 'Carregando os elementos orbitais…',
   'settings.satellites.valid':

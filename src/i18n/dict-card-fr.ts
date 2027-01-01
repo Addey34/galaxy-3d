@@ -716,6 +716,10 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.notable.polar':
     'En cette saison, le Soleil ne monte presque pas à cet endroit : le sol reste sombre.',
   'bi.landing.label': 'Sites d’atterrissage',
+  'bi.route.show': 'Voir sa route',
+  'bi.route.state':
+    'Au {day} : {distance} parcourus en {sols} jours martiens. Tracé :',
+  'bi.route.before': 'À cette date, {rover} n’est pas encore arrivé sur Mars.',
   'bi.landing.hint':
     'Où les engins se sont posés, dans l’ordre des dates. Choisissez-en un pour y plonger. L’engin lui-même n’est pas dessiné.',
   'bi.landing.image':
@@ -1133,6 +1137,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'obs.seenFrom': 'La voir comme {probe} le {date}',
   'obs.inspect': 'Inspecter {probe} en 3D',
   'obs.event': 'Prochain événement : {event}, le {date}',
+  'obs.route': 'Voir la route suivie sur Mars',
   'obs.satellites': 'Montrer les satellites en orbite',
   'obs.neighbourhood': 'Partir vers le voisinage solaire',
   'obs.back': 'Revenir à {body}, {date}',

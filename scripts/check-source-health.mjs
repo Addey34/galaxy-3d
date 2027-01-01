@@ -84,6 +84,15 @@ export function payloadPages() {
   return [...pages].map(([url, word]) => ({ url, word }));
 }
 
+/** Les fichiers d'où viennent les routes des rovers (lot 41), DÉRIVÉS du fichier livré : l'adresse que chaque route cite. */
+export const routePages = () => [
+  ...new Set(
+    JSON.parse(
+      readFileSync(join(ROOT, 'public/assets/routes/mars.json'), 'utf8')
+    ).routes.map((route) => route.source.url)
+  ),
+];
+
 /** Les pages lues pour les frontières du Système solaire (lot 36), avec un mot relu sur chacune le 2026-12-31 ; `frontiers.test` les compare à la carte. */
 export const FRONTIER_PAGES = [
   {
@@ -154,6 +163,14 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: "page d'intérieur",
+  })),
+  ...routePages().map((url) => ({
+    prefix: url,
+    marker: () =>
+      url.endsWith('.json')
+        ? '_waypoints_sol'
+        : 'Traverse Data and Crater DTMs',
+    what: 'route d’un rover sur Mars',
   })),
   ...FRONTIER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -649,6 +666,7 @@ export function derivedSources() {
 
   for (const { url } of payloadPages()) urls.add(url);
   for (const { url } of [...interiorPages(), ...FRONTIER_PAGES]) urls.add(url);
+  for (const url of routePages()) urls.add(url);
 
   /**
    * Les sources de la découverte (lot 44), DÉRIVÉES de l'index : chaque affirmation cite l'adresse

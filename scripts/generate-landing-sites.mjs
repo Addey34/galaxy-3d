@@ -52,6 +52,19 @@ const ODE = {
   url: 'https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm',
 };
 
+/**
+ * Spirit et Opportunity : le premier point de leur route (`generate-rover-routes.mjs`, à lancer avant). La table de l'ODE les place à 261 et
+ * 134 m de là, dans un autre calage : sur l'image livrée, la route qui en part passe à côté des cratères que ces rovers ont longés.
+ */
+const ROUTES = {
+  label: 'NASA PDS Geosciences Node',
+  url: 'https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm',
+};
+const routeStart = (name) =>
+  JSON.parse(
+    readFileSync(join(ROOT, 'public/assets/routes/mars.json'), 'utf8')
+  ).routes.find((route) => route.name === name);
+
 /** Le nom de la table du NSSDCA → le nom affiché. Une ligne absente de cette liste est un engin écarté, dit par le journal. */
 const MOON_NAMES = {
   'Surveyor 1': 'Surveyor 1',
@@ -127,18 +140,8 @@ const MARS = [
     },
     new RegExp(`${NUMBER}°\\s*E, ${NUMBER}°\\s*N`),
   ],
-  [
-    'Spirit',
-    '2004-01-04',
-    ODE,
-    ode('Spirit Landing Site', '.*?Cartographic Triangulation'),
-  ],
-  [
-    'Opportunity',
-    '2004-01-25',
-    ODE,
-    ode('Opportunity Landing Site', '.*?Cartographic Triangulation'),
-  ],
+  ['Spirit', '2004-01-04', ROUTES, 'route-start'],
+  ['Opportunity', '2004-01-25', ROUTES, 'route-start'],
   ['Phoenix', '2008-05-25', ODE, ode('Phoenix Landing Site')],
   [
     'Curiosity',
@@ -639,10 +642,14 @@ async function marsSites() {
     const [dayUrl, dayText] = MARS_DAY[name];
     if (!pageText(await page(dayUrl)).includes(dayText))
       throw new Error(`${name} : le jour n'est plus publié à ${dayUrl}`);
-    const raw = await page(source.read ?? source.url);
     let lat;
     let lon;
-    if (pattern === 'first-waypoint') {
+    const raw =
+      pattern === 'route-start' ? '' : await page(source.read ?? source.url);
+    if (pattern === 'route-start') {
+      ({ lat, lon } = routeStart(name));
+      if (lon < 0) lon += 360;
+    } else if (pattern === 'first-waypoint') {
       const [first] = JSON.parse(raw).features;
       ({ lat, lon } = first.properties);
       if (first.properties.dist_total_m !== 0)

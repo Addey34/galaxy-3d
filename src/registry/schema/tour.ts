@@ -17,6 +17,7 @@ import {
   MISSION_EVENT_KINDS,
   missionSelectorIssues,
 } from '@/core/missionEvents';
+import { ROVER_NAMES } from '@/core/roverRoutes';
 import { FRONTIER_VIEWS } from '@/core/frontierView';
 import { SURFACE_CHOICES } from '@/ui/surfaceChoices';
 
@@ -210,6 +211,13 @@ const step = z.discriminatedUnion('kind', [
       kind: z.literal('showFrontiers'),
       view: z.enum(FRONTIER_VIEWS),
     })
+    .strict(),
+  /**
+   * `showRoute` (lot 41) allume les routes des rovers sur Mars, cadre celle d'un rover à la date de la scène et la dessine depuis son
+   * arrivée. Mars est déjà la cible. L'hôte rend la couche éteinte à la fin si la visite l'a allumée.
+   */
+  z
+    .object({ kind: z.literal('showRoute'), rover: z.enum(ROVER_NAMES) })
     .strict(),
 ]);
 

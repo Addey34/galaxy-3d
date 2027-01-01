@@ -1,5 +1,7 @@
 import type { FrontierView } from '@/core/frontierView';
+import type { RoverName } from '@/core/roverRoutes';
 import type { LabRequest } from './labPanel';
+import type { RouteSummary } from './roverRoutesLayer';
 import type { MissionJournalRequest } from './missionJournal';
 
 /**
@@ -21,6 +23,8 @@ export interface ObservationActions {
   showSatellites(): void;
   /** Montre une vue des frontières et sa carte : le bouclier magnétique de la planète ouverte. */
   showFrontier(view: FrontierView): void;
+  /** Dessine la route d'un rover sur le sol de Mars et la cadre ; rend ce qu'on en sait à la date de la scène. */
+  showRoute(rover: RoverName): Promise<RouteSummary | null | undefined>;
   /** Ouvre la vue du voisinage solaire. */
   openNeighbourhood(): void;
   /** Ouvre le laboratoire scientifique (GAL-SCIENCE-LAB-001), au besoin sur un monde ou une expérience. */

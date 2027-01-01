@@ -3079,6 +3079,17 @@ carte le dit. Témoins : le rayon de la queue de Mercure publié par MESSENGER, 
 elle et la carte couvraient tout le dessin. Pour Uranus et Neptune seul l'angle de l'axe est juste : la scène tourne avec la durée du jour
 mesurée par Voyager 2, trop peu fine pour dire de quel côté il penche à une date donnée (Hubble a corrigé celle d'Uranus de 28 s en 2025). L'axe est dessiné par le centre, alors que le dipôle est décalé.
 
+**Les routes des rovers sur Mars (lot 41, 2027-01-01).** `pnpm routes:generate` écrit `public/assets/routes/mars.json` : pour chaque jour roulé,
+le jour martien, la distance et le dernier point. Curiosity et Perseverance viennent des fichiers de la carte publique de la NASA (tracé et arrêts,
+rapprochés à moins de 2 m ; la distance est `dist_total_m`, car `dist_km` de Curiosity recule 300 fois), Spirit et Opportunity des
+archives du PDS. Les latitudes et longitudes sont celles que la source publie, jamais recalées : le jour martien devient une date par Allison et
+McEwen (2000), avec l'horloge de bord de Perseverance pour témoin. `core/roverRoutes` (pur) lit le fichier ; `ui/roverRoutesLayer` dessine en 2D,
+posé sur le relief, seulement la part déjà parcourue à la date de la scène. Trois portes : la case des réglages, « Voir sa route » sur le
+site d'atterrissage de la fiche de Mars, et la fiche du voyage du rover (qui attend l'arrivée et le jour). L'étape de visite `showRoute` partage la
+boucle de `diveTo` et éteint la couche à la fin si c'est elle qui l'avait allumée. Limites : pas de Zhurong ni des vols
+d'Ingenuity, et la route de deux rovers vieillit (`pnpm smallbodies:age` prévient). Opportunity sort de l'image à 1 m après le cratère Victoria :
+la suite se lit sur la mosaïque générale.
+
 **L'intérieur des mondes, en coupe (lot 35, 2026-12-31).** `scripts/interior-targets.json` déclare, de la surface au centre, chaque couche
 avec sa mesure telle qu'elle est publiée (épaisseur, rayon, ou part du rayon) et la phrase qui la donne ; `pnpm interiors:generate` refuse une
 phrase absente de la page lue, un nombre absent de la phrase, une frontière que rien ne fixe et deux mesures qui se contredisent. Une couche
@@ -10392,7 +10403,7 @@ Six critères, un seul lot : la marge du démarrage, les modèles d'engins selon
 - l'emprise de la fiche est celle des tuiles du premier niveau, écrite à neuf décimales : arrondie au millionième, elle ne contenait plus ses propres tuiles de bord, que le moteur ne demandait plus. `limit` borne une région qui en touche une autre (Surveyor 5, contre Apollo 11).
 Les dix régions antérieures gardent leurs tuiles.
 
-**Les sites** (`src/config/landingSites.ts`). Le générateur relit chaque position dans la page qui la publie : table du NSSDCA pour la Lune (engins photographiés par LRO seulement), table de l'ODE, fichiers de parcours de la NASA et articles pour Mars ; un motif qui ne trouve rien est un échec. L'UAI ne nomme presque aucun de ces points : ils rejoignent le gazetteer à l'exécution (`withLandingSites`, code `LANDING`), donc la recherche et `?place=`, mais pas le bloc « Formations observées ». L'engin n'est pas dessiné, et la phrase de la fiche le dit.
+**Les sites** (`src/config/landingSites.ts`). Le générateur relit chaque position dans la page qui la publie : table du NSSDCA pour la Lune (engins photographiés par LRO seulement), et pour Mars la table de l'ODE, le premier point de la route pour les quatre rovers de `public/assets/routes/mars.json` (l'ODE plaçait Spirit à 261 m et Opportunity à 133 m de là) et des articles ; un motif qui ne trouve rien est un échec. L'UAI ne nomme presque aucun de ces points : ils rejoignent le gazetteer à l'exécution (`withLandingSites`, code `LANDING`), donc la recherche et `?place=`, mais pas le bloc « Formations observées ». L'engin n'est pas dessiné, et la phrase de la fiche le dit.
 
 **Les points d'impact de la Lune** (lots 9 et 16, 2026-12-31 ; `impacts` de `landingSites.json`, `impactPointsOf`, code `IMPACT_POINT_CODE`). Même table du NSSDCA, même règle : seulement les chutes dont LRO a photographié la trace, plus LCROSS, tombée dans une ombre perpétuelle et placée par Marshall et al. 2012. Étages de fusée écrasés exprès, sondes en fin de mission, atterrissages manqués ; les autres chutes n'ont qu'une position calculée, parfois fausse de dizaines de kilomètres : le générateur les nomme et les écarte. La fiche de la Lune leur donne leur propre liste, après les atterrissages. Quatre images neuves (paquet `lunar-impacts-004`) : là, le cadrage se resserre (`IMPACT_FRAME_KM`), car un étage de Saturn V n'a creusé qu'une trentaine de mètres. Preuve de position : dans les ortho-images d'Apollo 13, 15 et 17, le cratère clair à rayons tombe au point publié par une autre équipe. GRAIL : image regardée, aucune trace visible à 6 m, donc pas cuite (`surfaceGaps.ts`).
 

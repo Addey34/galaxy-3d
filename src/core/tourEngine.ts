@@ -10,6 +10,7 @@ import type { MissionEventKind, MissionEventSelector } from './missionEvents';
  * (`src/registry/tours/`, lot 21) plutôt que du TypeScript : le schéma
  * `src/registry/schema/tour.ts` ne décrit rien d'autre que ces formes.
  */
+import { ROVER_BODY, type RoverName } from './roverRoutes';
 import type { FrontierView } from './frontierView';
 import type { ScaleMode } from './ScaleService';
 
@@ -71,6 +72,7 @@ export type TourStep =
   /** Montre une observation datée de la surface d'un corps ; l'hôte rend l'édition par défaut à la fin. */
   | { kind: 'setEdition'; body: string; edition: string }
   | { kind: 'showFrontiers'; view: FrontierView }
+  | { kind: 'showRoute'; rover: RoverName }
   /**
    * Saute à un événement de mission NOMMÉ par un sélecteur (GAL-MISSION-EXPLORATION-002) : survol, mise en
    * orbite, contact de surface, périhélie ou périjove. La date n'est jamais écrite dans la visite : l'hôte la
@@ -110,6 +112,7 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
     if (step.kind === 'showFrontiers')
       for (const name of ['earth', 'jupiter'])
         if (step.view.startsWith(name)) names.add(name);
+    if (step.kind === 'showRoute') names.add(ROVER_BODY);
   }
   names.delete('overview');
   return [...names];
@@ -182,6 +185,11 @@ export interface TourRuntimeHost {
   setEdition(body: string, edition: string): Promise<boolean>;
   /** Allume les frontières et cadre cette vue ; résout une fois la caméra arrivée, ou la couche non chargée. */
   showFrontiers(view: FrontierView): Promise<void>;
+  /**
+   * Allume la route de ce rover et plonge dessus ; résout comme `diveTo`. `again` : la caméra n'était pas arrivée, on la relance sans
+   * redessiner la route depuis le début.
+   */
+  showRoute(rover: RoverName, again: boolean): Promise<boolean>;
   /**
    * Résout l'événement de mission sur les relevés (chargés à la demande) et, s'il est UNIQUE, demande le saut à
    * cette date. Ne saute JAMAIS une visite fermée entre-temps (`cancelled`). Les autres issues ne touchent pas
@@ -453,11 +461,14 @@ export async function runTour(
         await waitUntil(() => !host.isMorphing(), signal);
         break;
       case 'diveTo':
+      case 'showRoute':
         surfaceInUse = true;
         for (let attempt = 0; attempt < DIVE_ATTEMPTS; attempt++) {
           if (
             signal.cancelled ||
-            !(await host.diveTo(step.place, step.frameKm))
+            !(await (step.kind === 'diveTo'
+              ? host.diveTo(step.place, step.frameKm)
+              : host.showRoute(step.rover, attempt > 0)))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

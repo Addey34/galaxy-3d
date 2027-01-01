@@ -336,25 +336,25 @@
       },
       {
         "name": "Spirit",
-        "lat": -14.5692,
-        "lon": 175.4729,
+        "lat": -14.56583,
+        "lon": 175.47584,
         "date": "2004-01-04",
         "source": {
-          "label": "NASA PDS, Orbital Data Explorer",
-          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+          "label": "NASA PDS Geosciences Node",
+          "url": "https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm"
         },
         "imageM": 1
       },
       {
         "name": "Opportunity",
-        "lat": -1.9462,
-        "lon": 354.4734,
+        "lat": -1.94817,
+        "lon": 354.47448,
         "date": "2004-01-25",
         "source": {
-          "label": "NASA PDS, Orbital Data Explorer",
-          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+          "label": "NASA PDS Geosciences Node",
+          "url": "https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm"
         },
-        "imageM": null
+        "imageM": 1
       },
       {
         "name": "Phoenix",

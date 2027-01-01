@@ -21,6 +21,7 @@ import {
   findUpcomingAstronomicalEvents,
 } from '@/core/astronomicalEvents';
 import { formatIsoDay } from '@/core/dateText';
+import { ROVER_BODY, type RoverName } from '@/core/roverRoutes';
 import { createStaleGuard } from '@/core/staleGuard';
 import {
   bodyLinks,
@@ -31,6 +32,7 @@ import {
 } from '@/core/observationLinks';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
+import { landingSitesOf } from '@/config/landingSites';
 import { knownCraft } from '@/config/lateWorlds';
 import {
   ensureWorlds,
@@ -49,6 +51,7 @@ import type { CraftOpener } from './craftAccess';
 import { getAnnouncer } from './announcer';
 import { eventLabel } from './eventLabel';
 import type { ObservationActions } from './observationAccess';
+import { waitForMorning } from './placeDaylight';
 import { loadSearchIndex } from './searchIndexLoader';
 
 const MS_PER_DAY = 86_400_000;
@@ -239,6 +242,38 @@ export function setupObservationBlock(
     });
   };
 
+  /**
+   * La route d'un rover, depuis la fiche de son voyage : Mars, à une date où il a roulé (aujourd'hui, si la scène est avant son
+   * atterrissage) et où il fait jour là-bas, puis la route une fois la caméra arrivée.
+   */
+  const showRoute = (rover: RoverName): void => {
+    const site = landingSitesOf(ROVER_BODY).find((s) => s.name === rover);
+    if (!site) return;
+    const now = om.simulationDate.getTime();
+    const landed = now > Date.parse(site.date) + 2 * MS_PER_DAY;
+    leave(landed ? null : new Date().toISOString());
+    actions.setMode('explo');
+    actions.selectBody(ROVER_BODY);
+    actions.sync();
+    const token = guard.issue();
+    // Après un saut, Mars ne tourne qu'aux images suivantes : le jour ne s'y lit pas tout de suite.
+    let settling = 0;
+    const off = api.animationSystem.onFrame(() => {
+      if (!guard.isCurrent(token) || actions.getSelectedBody() !== ROVER_BODY)
+        return off();
+      if (settling-- > 0) return;
+      if (om.pendingJumpDate !== null || !worldReady(ROVER_BODY)) return;
+      if (api.cameraSystem.isFlying || om.scaleMorph < 0.999) return;
+      const wait = waitForMorning(api, ROVER_BODY, site.lat, site.lon);
+      if (wait) {
+        settling = 10;
+        return om.addTimeOffset(wait);
+      }
+      off();
+      void actions.showRoute(rover);
+    });
+  };
+
   const button = (
     text: string,
     run: () => void,
@@ -395,6 +430,11 @@ export function setupObservationBlock(
               () => actions.showSatellites(),
               'satellites'
             )
+          );
+          break;
+        case 'route':
+          out.push(
+            button(t('obs.route'), () => showRoute(link.rover), 'route')
           );
           break;
         case 'neighbourhood':

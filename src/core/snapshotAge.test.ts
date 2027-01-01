@@ -93,9 +93,21 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
         readFileSync('public/assets/sun/spots.json', 'utf8')
       ) as { last: string };
       expect(
-        snapshotAgeDays(last, new Date()),
+        snapshotAgeDays(last.slice(0, 10), new Date()),
         `dernier relevé du ${last} : relancer « pnpm sunspots:generate --refresh »`
       ).toBeLessThan(21);
+    });
+
+    // Curiosity et Perseverance roulent encore : leurs lignes s'arrêtent au jour du relevé.
+    it('les routes des rovers de Mars ont moins de 120 jours', () => {
+      const { routes } = JSON.parse(
+        readFileSync('public/assets/routes/mars.json', 'utf8')
+      ) as { routes: { asOf: string }[] };
+      const read = routes.map((route) => route.asOf).sort()[0]!;
+      expect(
+        snapshotAgeDays(read, new Date()),
+        `relevé du ${read} : relancer « pnpm routes:generate --refresh »`
+      ).toBeLessThan(120);
     });
   }
 );

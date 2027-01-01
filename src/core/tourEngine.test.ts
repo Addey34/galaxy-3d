@@ -55,6 +55,7 @@ function makeHost(overrides: Partial<TourRuntimeHost> = {}): TourRuntimeHost {
     isInspecting: vi.fn(() => false),
     setEdition: vi.fn(() => Promise.resolve(true)),
     showFrontiers: vi.fn(() => Promise.resolve()),
+    showRoute: vi.fn(() => Promise.resolve(true)),
     jumpToMissionEvent: vi.fn((): Promise<MissionEventRequest> =>
       Promise.resolve({
         status: 'requested',
@@ -852,6 +853,27 @@ describe('showFrontiers (lot 36)', () => {
     arrive();
     await run;
     expect(shown).toEqual([0, 1]);
+  });
+});
+
+describe('showRoute (lot 41)', () => {
+  it('relance la caméra sans redessiner la route tant qu’elle n’est pas arrivée', async () => {
+    let calls = 0;
+    const showRoute = vi.fn(() => {
+      calls += 1;
+      return Promise.resolve(true);
+    });
+    const host = makeHost({ showRoute, diveReached: () => calls > 1 });
+    await runTour(
+      { id: 't', title: text, steps: [{ kind: 'showRoute', rover: 'Spirit' }] },
+      host,
+      () => {},
+      makeSignal()
+    );
+    expect(showRoute.mock.calls).toEqual([
+      ['Spirit', false],
+      ['Spirit', true],
+    ]);
   });
 });
 

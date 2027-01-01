@@ -1,0 +1,137 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mars-rover-routes",
+  "title": {
+    "en": "On the tracks of the Mars rovers",
+    "fr": "Sur les traces des rovers de Mars",
+    "es": "Tras las huellas de los róveres de Marte",
+    "pt-BR": "Nas trilhas dos rovers de Marte"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2010-02-09T15:28:48Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Four NASA robots have driven a long way on Mars, and their teams recorded every drive. Galaxy draws those routes on the ground, in their real place and at their real size. The ground comes from pictures taken from orbit. The robots are far too small to be seen from here, so they are not drawn.",
+        "fr": "Quatre robots de la NASA ont beaucoup roulé sur Mars, et leurs équipes ont noté chaque trajet. Galaxy trace ces routes sur le sol, à leur vraie place et à leur vraie taille. Le sol vient d’images prises depuis l’orbite. Les robots sont bien trop petits pour être vus d’ici, ils ne sont donc pas dessinés.",
+        "es": "Cuatro robots de la NASA han rodado mucho por Marte, y sus equipos anotaron cada trayecto. Galaxy traza esas rutas sobre el suelo, en su lugar real y a su tamaño real. El suelo procede de imágenes tomadas desde la órbita. Los robots son demasiado pequeños para verse desde aquí, así que no están dibujados.",
+        "pt-BR": "Quatro robôs da NASA rodaram muito em Marte, e suas equipes anotaram cada trajeto. O Galaxy traça essas rotas no solo, no lugar real e no tamanho real. O solo vem de imagens feitas da órbita. Os robôs são pequenos demais para serem vistos daqui, por isso não estão desenhados."
+      }
+    },
+    {
+      "kind": "showRoute",
+      "rover": "Spirit"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "9 February 2010. Spirit landed at the white dot in January 2004. It first visits a crater 370 m away, then crosses the plain to the hills and reaches the top of one of them in September 2005. On 1 May 2009 its wheels sink into soft soil, and it never gets out. This line is 7.1 km long. The wheels, which slipped, counted 7.7 km.",
+        "fr": "9 février 2010. Spirit s’est posé sur le point blanc en janvier 2004. Il visite d’abord un cratère à 370 m de là, puis traverse la plaine jusqu’aux collines et atteint le sommet de l’une d’elles en septembre 2005. Le 1er mai 2009, ses roues s’enfoncent dans un sol mou, et il n’en sortira jamais. Cette ligne mesure 7,1 km. Ses roues, qui patinaient, en ont compté 7,7.",
+        "es": "9 de febrero de 2010. Spirit se posó en el punto blanco en enero de 2004. Primero visita un cráter a 370 m, luego cruza la llanura hasta las colinas y llega a la cima de una de ellas en septiembre de 2005. El 1 de mayo de 2009 sus ruedas se hunden en un suelo blando, y nunca saldrá de allí. Esta línea mide 7,1 km. Sus ruedas, que patinaban, contaron 7,7.",
+        "pt-BR": "9 de fevereiro de 2010. O Spirit pousou no ponto branco em janeiro de 2004. Primeiro visita uma cratera a 370 m dali, depois atravessa a planície até as colinas e chega ao topo de uma delas em setembro de 2005. Em 1 de maio de 2009 suas rodas afundam em um solo mole, e ele nunca mais sai dali. Esta linha mede 7,1 km. As rodas, que patinavam, contaram 7,7."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2006-09-28T05:27:00Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "rover": "Opportunity"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "28 September 2006. On the other side of Mars, its twin Opportunity has just reached the rim of the crater Victoria, 800 m wide. It was built to drive 1 km. It has already covered 9.3 km.",
+        "fr": "28 septembre 2006. De l’autre côté de Mars, son jumeau Opportunity vient d’atteindre le bord du cratère Victoria, large de 800 m. Il était conçu pour rouler 1 km. Il en a déjà parcouru 9,3.",
+        "es": "28 de septiembre de 2006. Al otro lado de Marte, su gemelo Opportunity acaba de llegar al borde del cráter Victoria, de 800 m de ancho. Fue diseñado para rodar 1 km. Ya ha recorrido 9,3.",
+        "pt-BR": "28 de setembro de 2006. Do outro lado de Marte, seu gêmeo Opportunity acaba de chegar à borda da cratera Victoria, com 800 m de largura. Foi projetado para rodar 1 km. Já percorreu 9,3."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-05-14T20:21:44Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "rover": "Opportunity"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 May 2018. The route is now 45.1 km long. In August 2011 Opportunity reached Endeavour, a crater 22 km wide, and it has been following its rim ever since. In a few weeks a dust storm will cover the whole planet and cut off its sunlight. Its last message will arrive on 10 June.",
+        "fr": "14 mai 2018. La route mesure maintenant 45,1 km. En août 2011, Opportunity a atteint Endeavour, un cratère large de 22 km, et il en suit le bord depuis. Dans quelques semaines, une tempête de poussière couvrira toute la planète et le privera de lumière. Son dernier message arrivera le 10 juin.",
+        "es": "14 de mayo de 2018. La ruta mide ahora 45,1 km. En agosto de 2011, Opportunity llegó a Endeavour, un cráter de 22 km de ancho, y desde entonces sigue su borde. Dentro de unas semanas, una tormenta de polvo cubrirá todo el planeta y lo dejará sin luz. Su último mensaje llegará el 10 de junio.",
+        "pt-BR": "14 de maio de 2018. A rota mede agora 45,1 km. Em agosto de 2011, o Opportunity chegou a Endeavour, uma cratera com 22 km de largura, e desde então segue sua borda. Daqui a algumas semanas, uma tempestade de poeira cobrirá todo o planeta e o deixará sem luz. Sua última mensagem chegará em 10 de junho."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-08-26T09:38:59Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "rover": "Curiosity"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "26 August 2026. Curiosity landed in 2012 on the floor of the crater Gale. It found a way through the dark dunes, then started up Mount Sharp. Today it stands 1 km higher than where it began, after 38.2 km on the road.",
+        "fr": "26 août 2026. Curiosity s’est posé en 2012 au fond du cratère Gale. Il a trouvé un passage entre les dunes sombres, puis s’est mis à gravir le mont Sharp. Ce jour-là, il est 1 km plus haut qu’à son départ, après 38,2 km de route.",
+        "es": "26 de agosto de 2026. Curiosity se posó en 2012 en el fondo del cráter Gale. Encontró un paso entre las dunas oscuras y luego empezó a subir el monte Sharp. Ese día está 1 km más alto que al principio, tras 38,2 km de camino.",
+        "pt-BR": "26 de agosto de 2026. O Curiosity pousou em 2012 no fundo da cratera Gale. Encontrou uma passagem entre as dunas escuras e depois começou a subir o monte Sharp. Nesse dia, está 1 km mais alto do que no começo, depois de 38,2 km de estrada."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-10-11T19:26:58Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "rover": "Perseverance"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 October 2026. Perseverance landed in the crater Jezero in 2021, climbed out over its rim and kept going west. Today it passes Opportunity: 45.2 km, the longest drive on any world other than ours. It took five and a half years, against almost 15 for Opportunity.",
+        "fr": "11 octobre 2026. Perseverance s’est posé dans le cratère Jezero en 2021, en est sorti par le bord et a continué vers l’ouest. Ce jour-là, il dépasse Opportunity : 45,2 km, la plus longue route jamais faite sur un autre monde que le nôtre. Il lui a fallu cinq ans et demi, contre presque 15 ans pour Opportunity.",
+        "es": "11 de octubre de 2026. Perseverance se posó en el cráter Jezero en 2021, salió por su borde y siguió hacia el oeste. Ese día supera a Opportunity: 45,2 km, el recorrido más largo hecho en un mundo que no es el nuestro. Tardó cinco años y medio, frente a casi 15 de Opportunity.",
+        "pt-BR": "11 de outubro de 2026. O Perseverance pousou na cratera Jezero em 2021, saiu por sua borda e seguiu para o oeste. Nesse dia, ele supera o Opportunity: 45,2 km, o maior percurso já feito em um mundo que não é o nosso. Levou cinco anos e meio, contra quase 15 do Opportunity."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "To see a route again, open the card of Mars, choose one of these four robots in the list of landing sites, then “See its route”. The line stops at the date on the clock. Curiosity and Perseverance are still driving: their lines stop at the day of our last reading.",
+        "fr": "Pour revoir une route, ouvrez la fiche de Mars, choisissez l’un de ces quatre robots dans la liste des sites d’atterrissage, puis « Voir sa route ». La ligne s’arrête à la date de l’horloge. Curiosity et Perseverance roulent encore : leurs lignes s’arrêtent au jour de notre dernier relevé.",
+        "es": "Para volver a ver una ruta, abra la ficha de Marte, elija uno de estos cuatro robots en la lista de lugares de aterrizaje y luego «Ver su ruta». La línea se detiene en la fecha del reloj. Curiosity y Perseverance siguen rodando: sus líneas terminan el día de nuestra última lectura.",
+        "pt-BR": "Para rever uma rota, abra a ficha de Marte, escolha um destes quatro robôs na lista de locais de pouso e depois “Ver a rota dele”. A linha para na data do relógio. O Curiosity e o Perseverance ainda estão rodando: suas linhas param no dia da nossa última leitura."
+      }
+    }
+  ]
+}

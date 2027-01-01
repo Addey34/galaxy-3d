@@ -736,6 +736,10 @@ export const cardEn = {
   'bi.notable.polar':
     'At this season the Sun barely rises here, so the ground stays dark.',
   'bi.landing.label': 'Landing sites',
+  'bi.route.show': 'See its route',
+  'bi.route.state':
+    'On {day}: {distance} travelled in {sols} Martian days. Route:',
+  'bi.route.before': 'On this date, {rover} has not reached Mars yet.',
   'bi.landing.hint':
     'Where spacecraft came down, in date order. Pick one to fly to it. The craft itself is not drawn.',
   'bi.landing.image':
@@ -1146,6 +1150,7 @@ export const cardEn = {
   'obs.seenFrom': 'See it as {probe} did on {date}',
   'obs.inspect': 'Inspect {probe} in 3D',
   'obs.event': 'Next event: {event}, {date}',
+  'obs.route': 'See the route it drove on Mars',
   'obs.satellites': 'Show the satellites in orbit',
   'obs.neighbourhood': 'Leave for the solar neighbourhood',
   'obs.back': 'Back to {body}, {date}',
