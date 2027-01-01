@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mars-hirise-kalpin-1m",
+  "type": "tileset",
+  "body": "mars",
+  "title": "HiRISE orthoimage, small new crater, 1 m (ESP_053745_1915), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "tintFromBase": true,
+  "coverage": {
+    "bbox": [
+      137.8125,
+      11.25,
+      138.515625,
+      11.953125
+    ]
+  },
+  "mission": "Mars Reconnaissance Orbiter",
+  "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-kalpin-1m/d603da2e90fd/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 16
+  },
+  "publishedPixelsPerDegree": 58195.86,
+  "acquired": {
+    "interval": [
+      [
+        "2018-01-13T08:21:46Z",
+        "2018-01-13T08:21:48Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mars-hirise-kalpin-1m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.uahirise.org/dtm/"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_054035_1915_ESP_053745_1915/ESP_053745_1915_RED_C_01_ORTHO.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.uahirise.org/"
+    }
+  ],
+  "verified": "2027-01-01"
+}

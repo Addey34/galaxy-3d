@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mars-hirise-protonilus-1m",
+  "type": "tileset",
+  "body": "mars",
+  "title": "HiRISE orthoimage, new crater in icy ground, 1 m (ESP_046707_2220), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "tintFromBase": true,
+  "coverage": {
+    "bbox": [
+      48.515625,
+      40.78125,
+      49.21875,
+      41.484375
+    ]
+  },
+  "mission": "Mars Reconnaissance Orbiter",
+  "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-protonilus-1m/d7e2ed44b375/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 16
+  },
+  "publishedPixelsPerDegree": 55240.83,
+  "acquired": {
+    "interval": [
+      [
+        "2016-07-13T21:58:23Z",
+        "2016-07-13T21:58:26Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mars-hirise-protonilus-1m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.uahirise.org/dtm/"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_046707_2220_ESP_055146_2220/ESP_046707_2220_RED_C_01_ORTHO.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.uahirise.org/"
+    }
+  ],
+  "verified": "2027-01-01"
+}

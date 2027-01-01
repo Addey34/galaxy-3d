@@ -2627,6 +2627,36 @@ export const cardFr: Record<CardMessageKey, string> = {
   'journal.sources':
     'Les événements viennent des relevés dérivés de Galaxy (survols, mises en orbite, contacts, périhélies, périjoves) ; les observations, de ses fiches de produits et profils atmosphériques.',
   'journal.back': 'Revenir au journal',
+  'newcraters.label': 'Cratères neufs',
+  'newcraters.lead':
+    '{count} trous repérés en comparant des photos prises depuis l’orbite : sur la première, le sol est intact ; sur la suivante, un caillou est tombé. D’après les secousses senties par la sonde InSight, il se creuse chaque année, sur toute la planète, {least} à {most} trous de plus de {width} de large.',
+  'newcraters.legend':
+    'Plus le point est gros, plus le trou est large. En bleu : on y a vu de la glace, à coup sûr ou peut-être. Cercle vide : un cratère à voir de près.',
+  'newcraters.pick': 'Choisir un cratère',
+  'newcraters.none': 'Aucun',
+  'newcraters.group.close': 'À voir de près',
+  'newcraters.group.largest': 'Les plus larges',
+  'newcraters.group.dated': 'Les mieux datés',
+  'newcraters.group.ice': 'Avec de la glace',
+  'newcraters.name': '{width}, près de {near}',
+  'newcraters.name.december-2021': 'Cratère du 24 décembre 2021',
+  'newcraters.name.march-2012': 'Cratère de mars 2012',
+  'newcraters.width': 'Il mesure environ {width} de large.',
+  'newcraters.cluster':
+    'La pierre s’est cassée en l’air et a creusé plusieurs trous. Entière, elle en aurait fait un seul de {width} de large.',
+  'newcraters.between': 'Photo sans le cratère : {from}. Photo avec : {to}.',
+  'newcraters.undated':
+    'Ses dates ne sont pas sûres : le catalogue cite ici des photos d’un autre endroit.',
+  'newcraters.ice.yes': 'On y a vu de la glace.',
+  'newcraters.ice.maybe': 'On y voit peut-être de la glace.',
+  'newcraters.small':
+    'Il est trop petit pour la carte du globe : on n’en voit que la région.',
+  'newcraters.story.december-2021':
+    'Une pierre de {small} à {big} est tombée ici le 24 décembre 2021. La sonde InSight, au loin, a senti le sol trembler. Le trou fait {width} de large et {depth} de profondeur. Des débris ont volé jusqu’à {far}. De tout près, les points clairs autour sont des blocs de glace.',
+  'newcraters.story.march-2012':
+    'L’appareil qui surveille la météo de Mars a vu apparaître une tache sombre d’environ {stain}, entre le 27 et le 28 mars 2012. Au milieu, des photos prises de plus près ont montré ce trou, {width} au plus large, et une nuée de petits.',
+  'newcraters.margin':
+    'Le catalogue donne le centre de la photo, jusqu’à deux kilomètres du trou. La place des {count} cratères à voir de près a été lue sur leur image.',
   'flashes.label': 'Éclairs d’impact',
   'flashes.lead':
     'Quand un caillou de l’espace frappe la nuit de la Lune, l’éclair se voit depuis la Terre. La NASA en a filmé {nasa} de 2005 à 2020, et l’observatoire d’Athènes {athens} autres de 2019 à 2023. Hors des pluies d’étoiles filantes, il tombe environ {rate} cailloux par heure sur toute la Lune.',

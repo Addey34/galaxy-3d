@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-protonilus-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_046707_2220_ESP_055146_2220/ESP_046707_2220_RED_C_01_ORTHO.tif",
+    "bytes": 25665366,
+    "sha256": "23d69cf241240732e84add3e5e448fd4ca580b6a048ede9bd5156914ae7f48f1",
+    "width": 4567,
+    "height": 6952,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_046707_2220_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 4567,
+    "productHeight": 6952,
+    "window": {
+      "west": 48.72596,
+      "east": 48.808618,
+      "south": 41.37669,
+      "north": 41.502531
+    },
+    "pixelsPerDegree": 55240.826182400284,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00001188817748953852,
+      "MINIMUM_LATITUDE": -0.000019935492964862078,
+      "EASTERNMOST_LONGITUDE": 0.0000340889319403459,
+      "WESTERNMOST_LONGITUDE": 0.000018018035881084415
+    }
+  },
+  "region": {
+    "bbox": [
+      48.515625,
+      40.78125,
+      49.21875,
+      41.484375
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.56588,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 77.684,
+      "regionMean": 137.28,
+      "samples": 230,
+      "correlation": -0.862,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 24105809,
+      "nullSamples": 7643975,
+      "meanReflectance": 136.78071546986868,
+      "maxReflectance": 256,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 1,
+        "skipped": 1,
+        "filled": 1
+      },
+      "9": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "10": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "11": {
+        "written": 6,
+        "skipped": 0,
+        "filled": 6
+      },
+      "12": {
+        "written": 10,
+        "skipped": 2,
+        "filled": 9
+      },
+      "13": {
+        "written": 24,
+        "skipped": 6,
+        "filled": 17
+      },
+      "14": {
+        "written": 84,
+        "skipped": 12,
+        "filled": 36
+      },
+      "15": {
+        "written": 296,
+        "skipped": 88,
+        "filled": 72
+      },
+      "16": {
+        "written": 1119,
+        "skipped": 338,
+        "filled": 146
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 69,
+        "column": 325
+      },
+      {
+        "level": 16,
+        "row": 17701,
+        "column": 83306
+      }
+    ],
+    "provenance": {
+      "site": "new crater in icy ground",
+      "imageStart": "2016-07-13T21:58:23Z",
+      "imageStop": "2016-07-13T21:58:26Z",
+      "incidenceDeg": 62.44,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "d7e2ed44b375",
+  "tileCount": 1544,
+  "totalBytes": 8972483
+}

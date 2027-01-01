@@ -89,6 +89,8 @@ export type TourStep =
   | { kind: 'showVolcanoes'; volcano?: string | undefined }
   /** Les éclairs d'impact sur la Lune ; `place` : un éclair ou un cratère neuf, nommé comme dans le relevé livré. */
   | { kind: 'showMoonFlashes'; place?: string | undefined }
+  /** Les cratères neufs de Mars ; `crater` : l'un d'eux, nommé comme dans le relevé livré. */
+  | { kind: 'showNewCraters'; crater?: string | undefined }
   /** La Terre d'un autre âge, ce point du globe en face ; `playTo` : le temps se déroule jusqu'à cet âge. */
   | ({ kind: 'showAncientEarth' } & AncientEarthView)
   /** Les bords des plaques d'aujourd'hui, et l'un d'eux de près. */
@@ -148,6 +150,7 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
     if (step.kind === 'showQuakes') names.add(step.world);
     if (step.kind === 'showVolcanoes') names.add('io');
     if (step.kind === 'showMoonFlashes') names.add('moon');
+    if (step.kind === 'showNewCraters') names.add('mars');
     if (step.kind === 'showAncientEarth' || step.kind === 'showPlates')
       names.add('earth');
     if (step.kind === 'showFlares') names.add('sun');
@@ -244,6 +247,7 @@ export interface TourRuntimeHost {
   showVolcanoes(volcano?: string): Promise<boolean>;
   /** Marque les éruptions du jour sur le Soleil, sans bouger la caméra. */
   showMoonFlashes(place?: string): Promise<boolean>;
+  showNewCraters(crater?: string): Promise<boolean>;
   /** `again` : la même étape rejoue son vol, la carte est déjà posée. */
   showAncientEarth(view: AncientEarthView, again: boolean): Promise<boolean>;
   showPlates(place: PlatePlaceId): Promise<boolean>;
@@ -527,20 +531,24 @@ export async function runTour(
       case 'showQuakes':
       case 'showVolcanoes':
       case 'showMoonFlashes':
+      case 'showNewCraters':
       case 'showAncientEarth':
       case 'showPlates':
       case 'showEvents':
         if (
           (step.kind === 'showEvents' && !step.dive) ||
           (step.kind === 'showVolcanoes' && !step.volcano) ||
-          (step.kind === 'showMoonFlashes' && !step.place)
+          (step.kind === 'showMoonFlashes' && !step.place) ||
+          (step.kind === 'showNewCraters' && !step.crater)
         ) {
           await untilSettledOrCancelled(
             step.kind === 'showEvents'
               ? host.showEvents(step.layer)
               : step.kind === 'showMoonFlashes'
                 ? host.showMoonFlashes()
-                : host.showVolcanoes(),
+                : step.kind === 'showNewCraters'
+                  ? host.showNewCraters()
+                  : host.showVolcanoes(),
             signal,
             false
           );
@@ -560,15 +568,17 @@ export async function runTour(
                     ? host.showVolcanoes(step.volcano)
                     : step.kind === 'showMoonFlashes'
                       ? host.showMoonFlashes(step.place)
-                      : step.kind === 'showAncientEarth'
-                        ? host.showAncientEarth(step, attempt > 0)
-                        : step.kind === 'showPlates'
-                          ? host.showPlates(step.place)
-                          : host.showEvents(
-                              step.layer,
-                              step.dive,
-                              step.frameKm
-                            )))
+                      : step.kind === 'showNewCraters'
+                        ? host.showNewCraters(step.crater)
+                        : step.kind === 'showAncientEarth'
+                          ? host.showAncientEarth(step, attempt > 0)
+                          : step.kind === 'showPlates'
+                            ? host.showPlates(step.place)
+                            : host.showEvents(
+                                step.layer,
+                                step.dive,
+                                step.frameKm
+                              )))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

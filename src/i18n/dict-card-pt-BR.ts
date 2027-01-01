@@ -2606,6 +2606,36 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.sources':
     'Os eventos vêm dos registros derivados do Galaxy (sobrevoos, entradas em órbita, contatos, periélios, perijovos); as observações vêm de suas fichas de produtos e perfis atmosféricos.',
   'journal.back': 'Voltar ao diário',
+  'newcraters.label': 'Crateras novas',
+  'newcraters.lead':
+    '{count} buracos encontrados ao comparar fotos tiradas da órbita: na primeira, o solo está intacto; na seguinte, uma pedra caiu. Pelos tremores que a sonda InSight sentiu, abrem-se a cada ano, em todo o planeta, de {least} a {most} buracos com mais de {width} de largura.',
+  'newcraters.legend':
+    'Quanto maior o ponto, mais largo o buraco. Em azul: viu-se gelo ali, com certeza ou talvez. Círculo vazio: uma cratera que dá para ver de perto.',
+  'newcraters.pick': 'Escolher uma cratera',
+  'newcraters.none': 'Nenhuma',
+  'newcraters.group.close': 'Para ver de perto',
+  'newcraters.group.largest': 'As mais largas',
+  'newcraters.group.dated': 'As mais bem datadas',
+  'newcraters.group.ice': 'Com gelo',
+  'newcraters.name': '{width}, perto de {near}',
+  'newcraters.name.december-2021': 'Cratera de 24 de dezembro de 2021',
+  'newcraters.name.march-2012': 'Cratera de março de 2012',
+  'newcraters.width': 'Ela tem cerca de {width} de largura.',
+  'newcraters.cluster':
+    'A pedra se quebrou no ar e abriu vários buracos. Inteira, teria aberto um só, com {width} de largura.',
+  'newcraters.between': 'Foto sem a cratera: {from}. Foto com ela: {to}.',
+  'newcraters.undated':
+    'Suas datas não são confiáveis: aqui o catálogo cita fotos de outro lugar.',
+  'newcraters.ice.yes': 'Viu-se gelo ali.',
+  'newcraters.ice.maybe': 'Talvez se veja gelo ali.',
+  'newcraters.small':
+    'Ela é pequena demais para o mapa do globo: só se vê a região.',
+  'newcraters.story.december-2021':
+    'Uma pedra de {small} a {big} caiu aqui em 24 de dezembro de 2021. A sonda InSight, ao longe, sentiu o solo tremer. O buraco tem {width} de largura e {depth} de profundidade. Destroços voaram até {far}. De bem perto, os pontos claros em volta são blocos de gelo.',
+  'newcraters.story.march-2012':
+    'A câmera que vigia o tempo em Marte viu surgir uma mancha escura de cerca de {stain}, entre 27 e 28 de março de 2012. No meio, fotos mais próximas mostraram este buraco, com {width} na parte mais larga, e um enxame de pequenos.',
+  'newcraters.margin':
+    'O catálogo dá o centro da foto, a até dois quilômetros do buraco. O lugar das {count} crateras para ver de perto foi lido na imagem delas.',
   'flashes.label': 'Clarões de impacto',
   'flashes.lead':
     'Quando uma pedra do espaço atinge a noite da Lua, o clarão é visto da Terra. A NASA filmou {nasa} de 2005 a 2020, e o observatório de Atenas outros {athens} de 2019 a 2023. Fora das chuvas de meteoros, caem cerca de {rate} pedras por hora em toda a Lua.',

@@ -1,0 +1,116 @@
+{
+  "id": "mars-hirise-kalpin-25cm",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_054035_1915_ESP_053745_1915/ESP_053745_1915_RED_A_01_ORTHO.tif",
+    "bytes": 346471818,
+    "sha256": "e6deabbbb5070a8c29d3beeb43d6196a4ccaf45a6a7cb3996d9af51c5f113277",
+    "width": 5120,
+    "height": 5121,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_053745_1915_RED_A_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 21746,
+    "productHeight": 22750,
+    "window": {
+      "west": 138.268433,
+      "east": 138.290405,
+      "south": 11.304932,
+      "north": 11.326904
+    },
+    "pixelsPerDegree": 232783.2315645893,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.0000010943522816830864,
+      "MINIMUM_LATITUDE": 0.000001336525272677136,
+      "EASTERNMOST_LONGITUDE": 0.000004747907865976231,
+      "WESTERNMOST_LONGITUDE": -2.038074740084994e-7
+    }
+  },
+  "region": {
+    "bbox": [
+      138.2684326171875,
+      11.304931640625,
+      138.2904052734375,
+      11.326904296875
+    ],
+    "levels": [
+      17,
+      18
+    ],
+    "writtenLevels": [
+      17,
+      18
+    ],
+    "fill": {
+      "base": "mars-hirise-kalpin-1m",
+      "level": 16
+    },
+    "dnPerUnit": 0.66218,
+    "toneMatch": {
+      "reference": "mars-hirise-kalpin-1m, niveau 16",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 75.451,
+      "regionMean": 113.943,
+      "samples": 4194279,
+      "correlation": 0.978,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 26219460,
+      "nullSamples": 60,
+      "meanReflectance": 113.97416106205085,
+      "maxReflectance": 255,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "17": {
+        "written": 256,
+        "skipped": 0,
+        "filled": 2
+      },
+      "18": {
+        "written": 1024,
+        "skipped": 0,
+        "filled": 2
+      }
+    },
+    "probes": [
+      {
+        "level": 17,
+        "row": 57295,
+        "column": 231763
+      },
+      {
+        "level": 18,
+        "row": 114591,
+        "column": 463527
+      }
+    ],
+    "provenance": {
+      "site": "small new crater",
+      "imageStart": "2018-01-13T08:21:46Z",
+      "imageStop": "2018-01-13T08:21:48Z",
+      "incidenceDeg": 46.75,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 17,
+  "maxLevel": 18,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "6f8b59ff4a45",
+  "tileCount": 1280,
+  "totalBytes": 5368395
+}

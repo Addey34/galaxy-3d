@@ -255,6 +255,16 @@ const step = z.discriminatedUnion('kind', [
     })
     .strict(),
   /**
+   * `showNewCraters` (lot 64) allume les cratères neufs de Mars et, si l'un d'eux est nommé, plonge dessus. Mars est déjà la cible. Un test
+   * compare le nom au relevé livré. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showNewCraters'),
+      crater: z.string().min(2).optional(),
+    })
+    .strict(),
+  /**
    * `showAncientEarth` (lot 63) pose sur la Terre la carte d'un âge (en millions d'années, une carte tous les cinq) et met ce point du globe en
    * face. `city` : une ville d'aujourd'hui à suivre ; `playTo` : le temps se déroule ensuite jusqu'à cet âge. La Terre est déjà la cible.
    * L'hôte rend la Terre d'aujourd'hui à la fin.

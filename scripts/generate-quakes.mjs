@@ -32,6 +32,11 @@ const MOON = `${PDS}/Lunar/urn-nasa-pds-apollo_seismic_event_catalog`;
 const MARS = `${PDS}/insight/urn-nasa-pds-insight_seis/data_derived/mqs_catalog_v14`;
 const MOON_PAGE = `${PDS}/missions/apollo/seismic_event_catalog.htm`;
 const MARS_PAGE = 'https://doi.org/10.12686/a21';
+/**
+ * Le cratère du 24 décembre 2021, lu au centre du trou sur son image HiRISE (ESP_073077_2155, `marscraters:generate`). Le catalogue le met
+ * à 18 km de là, sur un sol intact.
+ */
+const PHOTOGRAPHED = { S1094b: { lat: 35.111, lon: -170.172 } };
 /** Ce que la notice du catalogue V14 imprime : séismes, et craquements « super high frequency ». */
 const MARS_COUNTS = { quakes: 1323, crackles: 1392 };
 const REGION = { name: 'Cerberus Fossae', withinKm: 1000 };
@@ -239,9 +244,7 @@ async function mars() {
     const preferred = child(body, 'preferredOriginID')?.trim();
     const origin = origins.find((o) => o.id === preferred)?.body;
     if (!origin) continue;
-    const crater = origins.find((o) =>
-      o.body.includes('Confirmed impact')
-    )?.body;
+    const hit = origins.find((o) => o.body.includes('Confirmed impact'))?.body;
     const spot = (xml) => ({
       lat: round(value(xml, 'latitude'), 3),
       lon: round(value(xml, 'longitude'), 3),
@@ -251,9 +254,10 @@ async function mars() {
     // Une direction sans distance ne fait pas un lieu : la source écrit alors celui de l'atterrisseur.
     const estimate =
       bearing === null || distance === null ? null : spot(origin);
-    if (!estimate && !crater) continue;
+    if (!estimate && !hit) continue;
     const label = body.match(/>(S\d{4}[a-z])</)?.[1];
     if (!label) fail(`événement sans nom : ${preferred}`);
+    const crater = hit && (PHOTOGRAPHED[label] ?? spot(hit));
     if (estimate) {
       const [lat0, d, b] = [lander.lat, distance, bearing].map((x) => x * DEG);
       const lat = Math.asin(
@@ -280,7 +284,7 @@ async function mars() {
     placed.push({
       id: label,
       at: `${child(child(origin, 'time'), 'value').trim().slice(0, 19)}Z`,
-      ...(crater ? spot(crater) : estimate),
+      ...(crater ?? estimate),
       magnitude: magnitude ? round(value(magnitude.body, 'mag'), 1) : null,
       ...(crater
         ? {
@@ -288,9 +292,7 @@ async function mars() {
             ...(estimate
               ? {
                   estimate,
-                  missKm: Math.round(
-                    apart(estimate, spot(crater), RADIUS_KM.mars)
-                  ),
+                  missKm: Math.round(apart(estimate, crater, RADIUS_KM.mars)),
                 }
               : {}),
           }

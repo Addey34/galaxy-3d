@@ -1,0 +1,147 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mars-new-craters",
+  "title": {
+    "en": "The newborn craters of Mars",
+    "fr": "Les cratères neufs de Mars",
+    "es": "Los cráteres recién nacidos de Marte",
+    "pt-BR": "As crateras novas de Marte"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2022-02-27T12:21:30Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "showNewCraters"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mars today. Each dot is a hole dug while probes were watching: in one photo the ground is untouched, in a later one a stone has fallen. Galaxy knows 1,204 of them. Blue ones showed ice, or perhaps did.",
+        "fr": "Mars de nos jours. Chaque point est un trou creusé pendant que des sondes regardaient : sur une photo, le sol est intact ; sur une autre, plus tard, une pierre est tombée. Galaxy en connaît 1 204. Les bleus ont montré de la glace, ou peut-être.",
+        "es": "Marte en nuestros días. Cada punto es un agujero abierto mientras las sondas miraban: en una foto, el suelo está intacto; en otra, más tarde, ha caído una piedra. Galaxy conoce 1204. Los azules mostraron hielo, o quizá.",
+        "pt-BR": "Marte nos dias de hoje. Cada ponto é um buraco aberto enquanto sondas olhavam: numa foto, o solo está intacto; em outra, mais tarde, uma pedra caiu. A Galaxy conhece 1.204. Os azuis mostraram gelo, ou talvez."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2014-04-27T20:12:17Z"
+      }
+    },
+    {
+      "kind": "showNewCraters",
+      "crater": "ESP_036059_1835"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This one is dated to within a day: the camera that watches the weather saw a dark stain appear between 27 and 28 March 2012. The widest hole measures 48.5 m. The air probably broke the stone: small holes surround it.",
+        "fr": "Celui-ci est daté au jour près : l’appareil qui surveille la météo a vu une tache sombre apparaître entre le 27 et le 28 mars 2012. Le plus large trou mesure 48,5 m. L’air a sans doute cassé la pierre : de petits trous l’entourent.",
+        "es": "Este está fechado casi al día: la cámara que vigila el tiempo vio aparecer una mancha oscura entre el 27 y el 28 de marzo de 2012. El agujero más ancho mide 48,5 m. El aire probablemente rompió la piedra: lo rodean agujeros pequeños.",
+        "pt-BR": "Esta tem data quase certa: a câmera que vigia o tempo viu surgir uma mancha escura entre 27 e 28 de março de 2012. O buraco mais largo mede 48,5 m. O ar provavelmente quebrou a pedra: buracos pequenos o cercam."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-01-13T08:21:47Z"
+      }
+    },
+    {
+      "kind": "showNewCraters",
+      "crater": "ESP_053745_1915"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Most are much smaller. This one is about 16 m wide, the length of a big bus. Around it lie old craters, worn and filled with sand. The new one has a sharp edge and a dark hollow.",
+        "fr": "La plupart sont bien plus petits. Celui-ci fait environ 16 m de large, la longueur d’un grand bus. Autour, de vieux cratères usés, remplis de sable. Le neuf a le bord net et le creux sombre.",
+        "es": "La mayoría son mucho más pequeños. Este mide unos 16 m de ancho, lo que un autobús grande. Alrededor hay cráteres viejos, gastados y llenos de arena. El nuevo tiene el borde nítido y el fondo oscuro.",
+        "pt-BR": "A maioria é bem menor. Esta tem cerca de 16 m de largura, o comprimento de um ônibus grande. Em volta há crateras velhas, gastas e cheias de areia. A nova tem a borda nítida e o fundo escuro."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2009-01-02T17:55:13Z"
+      }
+    },
+    {
+      "kind": "showNewCraters",
+      "crater": "ESP_011425_1775"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "54 m wide, born between February and June 2005. The blast swept the pale dust away in every direction: the darker ground beneath draws a star.",
+        "fr": "54 m de large, né entre février et juin 2005. Le choc a chassé la poussière claire dans toutes les directions : le sol plus sombre, dessous, dessine une étoile.",
+        "es": "54 m de ancho, nacido entre febrero y junio de 2005. El choque barrió el polvo claro en todas direcciones: el suelo más oscuro de debajo dibuja una estrella.",
+        "pt-BR": "54 m de largura, nascida entre fevereiro e junho de 2005. O choque varreu a poeira clara em todas as direções: o solo mais escuro embaixo desenha uma estrela."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2016-07-13T21:58:24Z"
+      }
+    },
+    {
+      "kind": "showNewCraters",
+      "crater": "ESP_046707_2220"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Further north, a stone dug a 48 m hole between 2010 and 2016. Ice was seen in it: part of the water of Mars is there, frozen just under the ground.",
+        "fr": "Plus au nord, une pierre a creusé un trou de 48 m entre 2010 et 2016. On y a vu de la glace : une partie de l’eau de Mars est là, gelée juste sous le sol.",
+        "es": "Más al norte, una piedra abrió un agujero de 48 m entre 2010 y 2016. En él se vio hielo: parte del agua de Marte está ahí, helada justo bajo el suelo.",
+        "pt-BR": "Mais ao norte, uma pedra abriu um buraco de 48 m entre 2010 e 2016. Viu-se gelo nele: parte da água de Marte está ali, congelada logo abaixo do solo."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2022-02-27T12:21:30Z"
+      }
+    },
+    {
+      "kind": "showNewCraters",
+      "crater": "december-2021"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 December 2021, a giant: 150 m wide, 21 m deep. The InSight probe felt the shock from thousands of kilometres away. Move in very close: the pale specks around the hole are blocks of ice thrown out by the impact.",
+        "fr": "24 décembre 2021, un géant : 150 m de large, 21 m de profondeur. La sonde InSight a senti le choc à des milliers de kilomètres. Approchez-vous tout près : les points clairs autour du trou sont des blocs de glace projetés par l’impact.",
+        "es": "24 de diciembre de 2021, un gigante: 150 m de ancho, 21 m de profundidad. La sonda InSight sintió el choque a miles de kilómetros. Acérquese mucho: los puntos claros alrededor del agujero son bloques de hielo lanzados por el impacto.",
+        "pt-BR": "24 de dezembro de 2021, uma gigante: 150 m de largura, 21 m de profundidade. A sonda InSight sentiu o choque a milhares de quilômetros. Chegue bem perto: os pontos claros em volta do buraco são blocos de gelo lançados pelo impacto."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "To see the other craters one by one, open the card of Mars and choose “New craters”.",
+        "fr": "Pour voir les autres cratères un par un, ouvrez la fiche de Mars et choisissez « Cratères neufs ».",
+        "es": "Para ver los demás cráteres uno por uno, abra la ficha de Marte y elija «Cráteres nuevos».",
+        "pt-BR": "Para ver as outras crateras uma a uma, abra a ficha de Marte e escolha “Crateras novas”."
+      }
+    }
+  ]
+}

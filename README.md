@@ -81,6 +81,8 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
 - **Volcans de Io** : ses 343 sources de chaleur sur son globe, avec la puissance et la température de chacune.
 - **Éclairs d'impact** : la fiche de la Lune montre les cailloux vus frapper sa nuit depuis la Terre, et mène à trois
   cratères neufs, photographiés depuis l'orbite.
+- **Cratères neufs de Mars** : la fiche de Mars place les trous nés entre deux photos prises depuis l'orbite, avec leurs
+  dates et leur largeur ; cinq se voient de près, dont celui du 24 décembre 2021.
 - **La Terre d'autrefois** : la fiche de la Terre remonte 540 millions d'années, la Pangée comprise, suit une ville
   d'aujourd'hui d'un âge à l'autre, et dessine les bords des plaques avec leur vitesse.
 - **Séismes** : les fiches de la Lune et de Mars montrent sur le globe les secousses dont le lieu est

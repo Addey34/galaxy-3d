@@ -80,6 +80,7 @@ import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
 import { IO_VOLCANO_FILE } from './ioVolcanoFile';
 import { ANCIENT_EARTH } from './ancientEarthFile';
 import { MOON_FLASH_FILE } from './moonFlashFile';
+import { NEW_CRATER_FILE } from './newCraterFile';
 import { MARS_SKY_DAYS, MARS_SKY_FILE } from './marsSkyFile';
 import { STONE_FILE, STONES_TO_BELT } from './stoneOrbitFile';
 import ROUTES from '../../public/assets/routes/mars.json';
@@ -2446,6 +2447,39 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Les bords des plaques d’aujourd’hui et leurs vitesses : ${plateModel}, dans la version de ${plateFile}, ${odcBy}.`,
         es: `Los bordes de las placas de hoy y sus velocidades: ${plateModel}, en la versión de ${plateFile}, ${odcBy}.`,
         'pt-BR': `As bordas das placas de hoje e suas velocidades: ${plateModel}, na versão de ${plateFile}, ${odcBy}.`,
+      })}</p>`
+    )
+  );
+  const { counts: bornCounts, source: bornSource } = NEW_CRATER_FILE;
+  const bornList = link(bornSource.url, bornSource.title);
+  const bornLicence = link(bornSource.licenceUrl, bornSource.licence);
+  const bornRate = link(NEW_CRATER_FILE.pages.rate, 'Zenhäusern et al., 2024');
+  const bornNasa = `${link(NEW_CRATER_FILE.pages.december, 'NASA 1')}, ${link(NEW_CRATER_FILE.pages.weather, 'NASA 2')}`;
+  const bornRead = formatIsoDay(
+    NEW_CRATER_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const bornListed = bornCounts.catalogue.toLocaleString(INTL_LOCALE[locale]);
+  sections.push(
+    docSection(
+      'mars-new-craters',
+      L({
+        en: 'The new craters of Mars',
+        fr: 'Les cratères neufs de Mars',
+        es: 'Los cráteres nuevos de Marte',
+        'pt-BR': 'As crateras novas de Marte',
+      }),
+      `<p>${L({
+        en: `The list is ${bornList} (${bornSource.publisher}), ${bornLicence}, read on ${bornRead}: ${bornListed} places, ${bornCounts.clusters} of them swarms of holes dug by one stone. For a swarm, the width is that of the single hole it would have dug whole. Galaxy corrects one latitude mistyped by one degree, and gives no date to ${bornCounts.undated} craters whose row names photos of another place.`,
+        fr: `La liste est ${bornList} (${bornSource.publisher}), ${bornLicence}, lue le ${bornRead} : ${bornListed} lieux, dont ${bornCounts.clusters} essaims de trous creusés par une même pierre. Pour un essaim, la largeur est celle du trou unique qu’elle aurait fait entière. Galaxy corrige une latitude fausse d’un degré par faute de frappe, et ne donne pas de date à ${bornCounts.undated} cratères dont la ligne cite des photos d’un autre endroit.`,
+        es: `La lista es ${bornList} (${bornSource.publisher}), ${bornLicence}, leída el ${bornRead}: ${bornListed} lugares, de ellos ${bornCounts.clusters} enjambres de agujeros abiertos por una misma piedra. En un enjambre, el ancho es el del agujero único que habría abierto entera. Galaxy corrige una latitud errónea en un grado por una errata, y no da fecha a ${bornCounts.undated} cráteres cuya fila cita fotos de otro lugar.`,
+        'pt-BR': `A lista é ${bornList} (${bornSource.publisher}), ${bornLicence}, lida em ${bornRead}: ${bornListed} lugares, dos quais ${bornCounts.clusters} enxames de buracos abertos por uma mesma pedra. Num enxame, a largura é a do buraco único que ela teria aberto inteira. O Galaxy corrige uma latitude errada em um grau por erro de digitação, e não dá data a ${bornCounts.undated} crateras cuja linha cita fotos de outro lugar.`,
+      })}</p><p>${L({
+        en: `The crater of 24 December 2021 is not in it: its numbers, and those of the crater of March 2012, come from two pages (${bornNasa}). The number of holes dug each year is that of ${bornRate}. The photos are from the HiRISE camera of the MRO probe, in the public domain; Galaxy read on them the exact place of the craters to see up close.`,
+        fr: `Le cratère du 24 décembre 2021 n’y est pas : ses nombres, et ceux du cratère de mars 2012, viennent de deux pages (${bornNasa}). Le nombre de trous creusés par an est celui de ${bornRate}. Les photos sont de l’appareil HiRISE de la sonde MRO, dans le domaine public ; Galaxy y a lu la place exacte des cratères à voir de près.`,
+        es: `El cráter del 24 de diciembre de 2021 no figura en ella: sus números, y los del cráter de marzo de 2012, proceden de dos páginas (${bornNasa}). El número de agujeros abiertos cada año es el de ${bornRate}. Las fotos son de la cámara HiRISE de la sonda MRO, de dominio público; Galaxy leyó en ellas el lugar exacto de los cráteres que se ven de cerca.`,
+        'pt-BR': `A cratera de 24 de dezembro de 2021 não está nela: seus números, e os da cratera de março de 2012, vêm de duas páginas (${bornNasa}). O número de buracos abertos por ano é o de ${bornRate}. As fotos são da câmera HiRISE da sonda MRO, em domínio público; o Galaxy leu nelas o lugar exato das crateras para ver de perto.`,
       })}</p>`
     )
   );
