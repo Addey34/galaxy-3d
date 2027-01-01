@@ -2336,6 +2336,28 @@ export const cardEn = {
     'Discs have their real width. Stars and distant planets are points: they are drawn larger so you can see them. The rings of Saturn are not drawn.',
   'lab.sky.assume4':
     'Only what the naked eye could see is listed. Brightness is worked out from the share of light each world reflects.',
+  'lab.sky.eight.title': 'The Sun’s figure eight',
+  'lab.sky.eight.intro':
+    'Look at the Sun every day at the same time by the clock: in one year it draws a figure eight in the sky. On Mars, it draws a drop.',
+  'lab.sky.eight.day': 'Part of the year elapsed since the day shown',
+  'lab.sky.eight.hour': 'Time by the clock',
+  'lab.sky.eight.high': '{day}: the Sun is {deg} high,',
+  'lab.sky.eight.under': '{day}: the Sun is below the horizon ({deg}),',
+  'lab.sky.eight.ahead': '{minutes} min ahead of the clock.',
+  'lab.sky.eight.behind': '{minutes} min behind the clock.',
+  'lab.sky.eight.onTime': 'in step with the clock.',
+  'lab.sky.eight.range':
+    'Over the year: up to {ahead} min ahead, up to {behind} min behind, and {tall} between the highest and the lowest.',
+  'lab.sky.eight.chart':
+    'The places of the Sun in the sky of {world}, every day of the year at the same time',
+  'lab.sky.eight.spring': 'spring',
+  'lab.sky.eight.summer': 'summer',
+  'lab.sky.eight.autumn': 'autumn',
+  'lab.sky.eight.winter': 'winter',
+  'lab.sky.eight.why':
+    'Two causes. The axis of the planet is tilted: the Sun climbs in summer and sinks in winter, and this alone draws an even figure eight. The orbit is oval: the planet moves faster when it is near the Sun. The orbit of the Earth is almost round, so one loop is only bigger than the other. That of Mars is much more oval: the small loop disappears.',
+  'lab.sky.eight.limits':
+    'The two skies are at the same latitude and on the same scale. The clock here has no time zone and no summer time: noon is the middle of the average day of the place. The minutes of Mars are those of its own day, divided into 24 hours. The Sun is drawn larger than it is.',
   'lab.sky.mars.title': 'A dust storm seen from the ground',
   'lab.sky.mars.intro':
     'Three rovers photographed the Sun, day after day, to measure the dust above them. Here is the same place at the same hour, late afternoon, facing the Sun: on the left a clear day, on the right the day you choose. At thickness 1, 37% of the light coming straight down gets through without touching a grain.',
@@ -2592,6 +2614,49 @@ export const cardEn = {
   'journal.sources':
     'Events come from Galaxy’s derived records (flybys, orbit insertions, contacts, perihelia, perijoves); observations come from its product records and atmosphere profiles.',
   'journal.back': 'Back to the journal',
+  'flashes.label': 'Impact flashes',
+  'flashes.lead':
+    'When a stone from space hits the night side of the Moon, the flash can be seen from Earth. NASA filmed {nasa} of them from 2005 to 2020, and the Athens observatory {athens} more from 2019 to 2023. Outside meteor showers, about {rate} stones an hour fall on the whole Moon.',
+  'flashes.legend':
+    'Dot: a flash; the longer it lasted, the bigger the dot. Blue: it came during a named meteor shower. Circle: a new crater, photographed. White glow: the flash of this moment, kept lit for two minutes.',
+  'flashes.pick': 'Choose a flash or a crater',
+  'flashes.none': 'None',
+  'flashes.jump': 'Go to the moment of the flash',
+  'flashes.group.craters': 'New craters, in photographs',
+  'flashes.group.longest': 'The longest flashes',
+  'flashes.group.others': 'No named shower',
+  'flashes.crater.march-2013': 'Crater of 17 March 2013',
+  'flashes.crater.september-2013': 'Crater of 11 September 2013',
+  'flashes.lasted': 'The flash lasted {seconds} s, near the crater {near}.',
+  'flashes.during': 'It came during a meteor shower: {shower}.',
+  'flashes.during.unsure':
+    'It may belong to a meteor shower, {shower}: NASA is not sure.',
+  'flashes.stone':
+    'The stone weighed between {least} and {most} and dug a hole {small} to {large} wide. The range is wide because nobody knows exactly what share of the energy turns into light.',
+  'flashes.by.nasa': 'Filmed by NASA.',
+  'flashes.by.athens': 'Filmed by the Athens observatory.',
+  'flashes.by.spain': 'Filmed from Spain.',
+  'flashes.story.march-2013':
+    'On 17 March 2013, a stone of about {mass} hit here. The flash lasted {seconds} s: the brightest NASA had recorded until then. A probe in orbit, LRO, then found the crater, {width} wide. The dark patch and the pale rays are soil thrown out by the impact.',
+  'flashes.story.september-2013':
+    'On 11 September 2013, telescopes in Spain saw a flash here that lasted {seconds} s. The stone may have weighed {mass}. The LRO probe found the crater, {width} wide, with its dark rays.',
+  'flashes.story.mcgetchin':
+    'This crater was born between April and May 2024. Galaxy’s lists contain no flash for it: the LRO probe found it by comparing photographs. It is {width} wide and {depth} deep.',
+  'flashes.margin':
+    'Athens places its flashes to within {athens}. NASA’s list had put the one of 17 March 2013 {missed} away from the crater found later.',
+  'flashes.shower.GEM': 'the Geminids',
+  'flashes.shower.TAU': 'the Taurids',
+  'flashes.shower.ORI': 'the Orionids',
+  'flashes.shower.LYR': 'the Lyrids',
+  'flashes.shower.LEO': 'the Leonids',
+  'flashes.shower.SDA': 'the Southern Delta Aquariids',
+  'flashes.shower.QUA': 'the Quadrantids',
+  'flashes.shower.VIR': 'the Virginids',
+  'flashes.shower.ETA': 'the Eta Aquariids',
+  'flashes.shower.ELY': 'the Eta Lyrids',
+  'flashes.shower.PER': 'the Perseids',
+  'flashes.shower.JBO': 'the June Bootids',
+  'flashes.shower.AUR': 'the Aurigids',
   'volcanoes.label': 'Active volcanoes',
   'volcanoes.lead':
     'Galileo, Juno and the large telescopes on Earth found {count} volcanic heat sources here. Together they give off {total} gigawatts: {times} times all the electricity the world asked for in {year}.',

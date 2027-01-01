@@ -244,6 +244,16 @@ const step = z.discriminatedUnion('kind', [
     })
     .strict(),
   /**
+   * `showMoonFlashes` (lot 62) allume les éclairs d'impact sur la Lune et, si un lieu est nommé (un éclair ou un cratère neuf), plonge dessus.
+   * La Lune est déjà la cible. Un test compare le nom au relevé livré. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showMoonFlashes'),
+      place: z.string().min(2).optional(),
+    })
+    .strict(),
+  /**
    * `showFlares` (lot 60) marque sur le Soleil les éruptions fortes du jour de la scène, et entoure celle qui a lieu à cette heure. Le Soleil
    * est déjà la cible. L'hôte efface la couche à la fin.
    */

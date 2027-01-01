@@ -2335,6 +2335,28 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Los discos tienen su anchura real. Las estrellas y los planetas lejanos son puntos: se dibujan más grandes para poder verlos. Los anillos de Saturno no se dibujan.',
   'lab.sky.assume4':
     'Solo se cita lo que se podría ver a simple vista. El brillo se calcula a partir de la parte de luz que refleja cada mundo.',
+  'lab.sky.eight.title': 'El ocho del Sol',
+  'lab.sky.eight.intro':
+    'Mire el Sol cada día a la misma hora del reloj: en un año dibuja un ocho en el cielo. En Marte dibuja una gota.',
+  'lab.sky.eight.day': 'Parte del año transcurrida desde la fecha mostrada',
+  'lab.sky.eight.hour': 'Hora del reloj',
+  'lab.sky.eight.high': '{day}: el Sol está a {deg} de altura,',
+  'lab.sky.eight.under': '{day}: el Sol está bajo el horizonte ({deg}),',
+  'lab.sky.eight.ahead': '{minutes} min adelantado respecto al reloj.',
+  'lab.sky.eight.behind': '{minutes} min atrasado respecto al reloj.',
+  'lab.sky.eight.onTime': 'a la hora del reloj.',
+  'lab.sky.eight.range':
+    'A lo largo del año: hasta {ahead} min de adelanto, hasta {behind} min de atraso y {tall} entre lo más alto y lo más bajo.',
+  'lab.sky.eight.chart':
+    'Los lugares del Sol en el cielo de {world}, cada día del año a la misma hora',
+  'lab.sky.eight.spring': 'primavera',
+  'lab.sky.eight.summer': 'verano',
+  'lab.sky.eight.autumn': 'otoño',
+  'lab.sky.eight.winter': 'invierno',
+  'lab.sky.eight.why':
+    'Dos causas. El eje del planeta está inclinado: el Sol sube en verano y baja en invierno, y eso por sí solo dibuja un ocho regular. La órbita es ovalada: el planeta va más rápido cuando está cerca del Sol. La de la Tierra es casi redonda, y un bucle es solo más grande que el otro. La de Marte es mucho más ovalada: el bucle pequeño desaparece.',
+  'lab.sky.eight.limits':
+    'Los dos cielos están a la misma latitud y a la misma escala. El reloj no tiene aquí huso horario ni horario de verano: el mediodía es la mitad del día medio del lugar. Los minutos de Marte son los de su propio día, dividido en 24 horas. El Sol está dibujado más grande de lo que es.',
   'lab.sky.mars.title': 'Una tormenta de polvo vista desde el suelo',
   'lab.sky.mars.intro':
     'Tres róveres fotografiaron el Sol, día tras día, para medir el polvo que tenían encima. Este es el mismo lugar a la misma hora, al final de la tarde, de cara al Sol: a la izquierda un día claro, a la derecha el día que elija. Con espesor 1, el 37 % de la luz que cae a plomo pasa sin tocar un grano.',
@@ -2599,6 +2621,49 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.sources':
     'Los eventos proceden de los registros derivados de Galaxy (sobrevuelos, inserciones en órbita, contactos, perihelios, perijovios); las observaciones, de sus fichas de productos y perfiles atmosféricos.',
   'journal.back': 'Volver al diario',
+  'flashes.label': 'Destellos de impacto',
+  'flashes.lead':
+    'Cuando una piedra del espacio golpea la noche de la Luna, el destello se ve desde la Tierra. La NASA filmó {nasa} de 2005 a 2020, y el observatorio de Atenas otros {athens} de 2019 a 2023. Fuera de las lluvias de meteoros, caen unas {rate} piedras por hora en toda la Luna.',
+  'flashes.legend':
+    'Punto: un destello; cuanto más duró, más grande es el punto. Azul: cayó durante una lluvia de meteoros con nombre. Círculo: un cráter nuevo, fotografiado. Brillo blanco: el destello de este momento, encendido durante dos minutos.',
+  'flashes.pick': 'Elegir un destello o un cráter',
+  'flashes.none': 'Ninguno',
+  'flashes.jump': 'Ir al momento del destello',
+  'flashes.group.craters': 'Cráteres nuevos, en foto',
+  'flashes.group.longest': 'Los destellos más largos',
+  'flashes.group.others': 'Sin lluvia con nombre',
+  'flashes.crater.march-2013': 'Cráter del 17 de marzo de 2013',
+  'flashes.crater.september-2013': 'Cráter del 11 de septiembre de 2013',
+  'flashes.lasted': 'El destello duró {seconds} s, cerca del cráter {near}.',
+  'flashes.during': 'Fue durante una lluvia de meteoros: {shower}.',
+  'flashes.during.unsure':
+    'Quizá procede de una lluvia de meteoros, {shower}: la NASA no está segura.',
+  'flashes.stone':
+    'La piedra pesaba entre {least} y {most} y abrió un agujero de {small} a {large} de ancho. El margen es grande porque no se sabe bien qué parte de la energía se convierte en luz.',
+  'flashes.by.nasa': 'Filmado por la NASA.',
+  'flashes.by.athens': 'Filmado por el observatorio de Atenas.',
+  'flashes.by.spain': 'Filmado desde España.',
+  'flashes.story.march-2013':
+    'El 17 de marzo de 2013, una piedra de unos {mass} golpeó aquí. El destello duró {seconds} s: el más brillante que la NASA había registrado hasta entonces. Una sonda en órbita, LRO, encontró después el cráter, de {width} de ancho. La mancha oscura y los rayos claros son suelo lanzado por el choque.',
+  'flashes.story.september-2013':
+    'El 11 de septiembre de 2013, unos telescopios vieron aquí, desde España, un destello de {seconds} s. La piedra quizá pesaba {mass}. La sonda LRO encontró el cráter, de {width} de ancho, con sus rayos oscuros.',
+  'flashes.story.mcgetchin':
+    'Este cráter nació entre abril y mayo de 2024. Las listas de Galaxy no tienen ningún destello para él: la sonda LRO lo encontró comparando fotos. Mide {width} de ancho y {depth} de profundidad.',
+  'flashes.margin':
+    'Atenas sitúa sus destellos con un margen de {athens}. La lista de la NASA había puesto el del 17 de marzo de 2013 a {missed} del cráter encontrado después.',
+  'flashes.shower.GEM': 'las Gemínidas',
+  'flashes.shower.TAU': 'las Táuridas',
+  'flashes.shower.ORI': 'las Oriónidas',
+  'flashes.shower.LYR': 'las Líridas',
+  'flashes.shower.LEO': 'las Leónidas',
+  'flashes.shower.SDA': 'las Delta Acuáridas del Sur',
+  'flashes.shower.QUA': 'las Cuadrántidas',
+  'flashes.shower.VIR': 'las Virgínidas',
+  'flashes.shower.ETA': 'las Eta Acuáridas',
+  'flashes.shower.ELY': 'las Eta Líridas',
+  'flashes.shower.PER': 'las Perseidas',
+  'flashes.shower.JBO': 'las Boótidas de junio',
+  'flashes.shower.AUR': 'las Aurígidas',
   'volcanoes.label': 'Volcanes activos',
   'volcanoes.lead':
     'Galileo, Juno y los grandes telescopios de la Tierra encontraron aquí {count} fuentes de calor volcánico. Juntas desprenden {total} gigavatios: {times} veces toda la electricidad que el mundo demandó en {year}.',

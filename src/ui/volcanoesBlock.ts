@@ -19,8 +19,8 @@ import { intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import Logger from '@/utils/Logger';
 import type { BodyInfoPanel } from './bodyInfo';
+import { createMorningLine } from './morningLine';
 import { requestPlaceDive } from './placeDive';
-import { waitForMorning } from './placeDaylight';
 import { quakeDay } from './quakeLayer';
 import {
   VOLCANO_WORLD,
@@ -122,63 +122,30 @@ export function setupVolcanoesBlock(
   field.append(fieldText, pick);
   const about = paragraph();
   about.setAttribute('role', 'status');
-  const night = paragraph('bi-volcano-night');
-  const morning = document.createElement('button');
-  morning.type = 'button';
-  morning.className = 'bi-notable-place bi-volcano-morning';
   const margin = paragraph('bi-notable-hint');
   const sources = paragraph('bi-ring-sources');
-  block.append(
-    summary,
-    lead,
-    toggle,
-    legend,
-    field,
-    about,
-    night,
-    morning,
-    margin,
-    sources
-  );
+  block.append(summary, lead, toggle, legend, field, about, margin, sources);
   anchor.insertAdjacentElement('afterend', block);
 
   let file: IoVolcanoFile | null = null;
   const chosen = (): IoVolcano | null =>
     (pick.value && file?.sources[Number(pick.value)]) || null;
 
-  /** L'attente jusqu'au matin du volcan choisi, en jours : `0` s'il y fait jour, `null` si le Soleil n'y monte pas. */
-  const wait = (): number | null => {
-    const volcano = chosen();
-    return volcano
-      ? waitForMorning(api, VOLCANO_WORLD, volcano.lat, volcano.lon)
-      : 0;
-  };
-  let morningAsked = false;
-  const light = (): void => {
-    const days = wait();
-    const lit = days === 0;
-    if (morningAsked && lit) {
-      morningAsked = false;
-      requestPlaceDive(volcanoPlace(chosen()!));
-    }
-    night.hidden = lit;
-    morning.hidden = !days;
-    const text = t(days === null ? 'bi.notable.polar' : 'bi.notable.night');
-    if (!lit && night.textContent !== text) night.textContent = text;
-  };
-  morning.addEventListener('click', () => {
-    const days = wait();
-    if (!days) return;
-    morningAsked = true;
-    const om = api.orbitalMechanics;
-    om.jumpToDate(new Date(om.simulationDate.getTime() + days * 86_400_000));
-  });
+  const morning = createMorningLine(
+    api,
+    () => {
+      const volcano = chosen();
+      return volcano && { body: VOLCANO_WORLD, ...volcano };
+    },
+    () => requestPlaceDive(volcanoPlace(chosen()!))
+  );
+  about.after(morning.night, morning.button);
 
   const describe = (): void => {
     const volcano = chosen();
     about.hidden = !volcano;
     about.textContent = volcano ? story(volcano, file!) : '';
-    light();
+    morning.refresh();
   };
 
   const link = (href: string, text: string): HTMLAnchorElement => {
@@ -196,11 +163,11 @@ export function setupVolcanoesBlock(
     fieldText.textContent = t('volcanoes.pick');
     legend.textContent = t('volcanoes.legend');
     margin.textContent = t('volcanoes.margin');
-    morning.textContent = t('bi.notable.morning');
     for (const part of [toggle, legend, field, margin, sources])
       part.hidden = !file;
     if (!file) {
-      about.hidden = night.hidden = morning.hidden = true;
+      about.hidden = true;
+      morning.refresh();
       return;
     }
     const all = file.sources;
@@ -275,7 +242,7 @@ export function setupVolcanoesBlock(
   });
   box.addEventListener('change', draw);
   pick.addEventListener('change', () => {
-    morningAsked = false;
+    morning.forget();
     describe();
     const volcano = chosen();
     if (volcano) box.checked = true;
@@ -293,7 +260,7 @@ export function setupVolcanoesBlock(
     lastCheck = now;
     // Une visite allume et éteint la même couche.
     box.checked = layer.isShown();
-    if (block.open && file) light();
+    if (block.open && file) morning.refresh();
     const current = bodyInfo.currentBody();
     if (current === shown) return;
     shown = current;

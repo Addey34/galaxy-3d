@@ -78,6 +78,7 @@ import { CRATER_FILE } from './impactCraterFile';
 import { DUST_FILE } from './marsDustFile';
 import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
 import { IO_VOLCANO_FILE } from './ioVolcanoFile';
+import { MOON_FLASH_FILE } from './moonFlashFile';
 import { MARS_SKY_DAYS, MARS_SKY_FILE } from './marsSkyFile';
 import { STONE_FILE, STONES_TO_BELT } from './stoneOrbitFile';
 import ROUTES from '../../public/assets/routes/mars.json';
@@ -2347,6 +2348,44 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `La comparaison avec l’électricité du monde prend la demande de ${electricity.year}, ${emberDemand} térawattheures, publiée par ${emberLink} (CC BY 4.0), répartie également sur l’année.`,
         es: `La comparación con la electricidad del mundo toma la demanda de ${electricity.year}, ${emberDemand} teravatios hora, publicada por ${emberLink} (CC BY 4.0), repartida por igual durante el año.`,
         'pt-BR': `A comparação com a eletricidade do mundo usa a demanda de ${electricity.year}, ${emberDemand} terawatts-hora, publicada pela ${emberLink} (CC BY 4.0), distribuída igualmente ao longo do ano.`,
+      })}</p>`
+    )
+  );
+
+  const { counts: flashCounts, sources: flashSources } = MOON_FLASH_FILE;
+  const flashNasa = link(flashSources.nasa.url, flashSources.nasa.title);
+  const flashAthens = link(flashSources.athens.url, flashSources.athens.title);
+  const flashLicence = link(
+    flashSources.athens.licenceUrl!,
+    flashSources.athens.licence!
+  );
+  const flashRead = formatIsoDay(
+    MOON_FLASH_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const flashPhotos = MOON_FLASH_FILE.craters
+    .map(({ url }, i) => link(url, `LROC ${i + 1}`))
+    .join(', ');
+  sections.push(
+    docSection(
+      'moon-flashes',
+      L({
+        en: 'The impact flashes on the Moon',
+        fr: 'Les éclairs d’impact sur la Lune',
+        es: 'Los destellos de impacto en la Luna',
+        'pt-BR': 'Os clarões de impacto na Lua',
+      }),
+      `<p>${L({
+        en: `Two lists, read on ${flashRead}. ${flashNasa}, by NASA: ${flashCounts.nasa} flashes from 2005 to 2020. ${flashCounts.unplaced} have no place, and ${flashCounts.setAside} are left out: in four the printed place contradicts the crater named beside it, and one may have been a satellite. ${flashAthens}, by the Athens observatory (${flashSources.athens.publisher}), ${flashLicence}: ${flashCounts.athens} confirmed flashes, with the mass of the stone and the width of the hole, each between two bounds.`,
+        fr: `Deux listes, lues le ${flashRead}. ${flashNasa}, de la NASA : ${flashCounts.nasa} éclairs de 2005 à 2020. ${flashCounts.unplaced} n’ont pas de place, et ${flashCounts.setAside} sont laissés de côté : pour quatre, la place imprimée contredit le cratère nommé à côté, et un était peut-être un satellite. ${flashAthens}, de l’observatoire d’Athènes (${flashSources.athens.publisher}), ${flashLicence} : ${flashCounts.athens} éclairs confirmés, avec la masse du caillou et la largeur du trou, chacune entre deux bornes.`,
+        es: `Dos listas, leídas el ${flashRead}. ${flashNasa}, de la NASA: ${flashCounts.nasa} destellos de 2005 a 2020. ${flashCounts.unplaced} no tienen lugar, y ${flashCounts.setAside} se dejan fuera: en cuatro, el lugar impreso contradice el cráter nombrado al lado, y uno quizá fue un satélite. ${flashAthens}, del observatorio de Atenas (${flashSources.athens.publisher}), ${flashLicence}: ${flashCounts.athens} destellos confirmados, con la masa de la piedra y el ancho del agujero, cada uno entre dos límites.`,
+        'pt-BR': `Duas listas, lidas em ${flashRead}. ${flashNasa}, da NASA: ${flashCounts.nasa} clarões de 2005 a 2020. ${flashCounts.unplaced} não têm lugar, e ${flashCounts.setAside} ficam de fora: em quatro, o lugar impresso contradiz a cratera citada ao lado, e um talvez tenha sido um satélite. ${flashAthens}, do observatório de Atenas (${flashSources.athens.publisher}), ${flashLicence}: ${flashCounts.athens} clarões confirmados, com a massa da pedra e a largura do buraco, cada uma entre dois limites.`,
+      })}</p><p>${L({
+        en: `The new craters, their widths and their photographs come from the camera of the LRO probe: ${flashPhotos}.`,
+        fr: `Les cratères neufs, leur largeur et leurs photos viennent de l’appareil photo de la sonde LRO : ${flashPhotos}.`,
+        es: `Los cráteres nuevos, su ancho y sus fotos proceden de la cámara de la sonda LRO: ${flashPhotos}.`,
+        'pt-BR': `As crateras novas, sua largura e suas fotos vêm da câmera da sonda LRO: ${flashPhotos}.`,
       })}</p>`
     )
   );

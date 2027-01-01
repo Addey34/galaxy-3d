@@ -2326,6 +2326,28 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Os discos têm sua largura real. As estrelas e os planetas distantes são pontos: são desenhados maiores para serem vistos. Os anéis de Saturno não são desenhados.',
   'lab.sky.assume4':
     'Só é citado o que o olho nu poderia ver. O brilho é calculado a partir da parte da luz que cada mundo reflete.',
+  'lab.sky.eight.title': 'O oito do Sol',
+  'lab.sky.eight.intro':
+    'Olhe o Sol todos os dias na mesma hora do relógio: em um ano, ele desenha um oito no céu. Em Marte, desenha uma gota.',
+  'lab.sky.eight.day': 'Parte do ano decorrida desde a data mostrada',
+  'lab.sky.eight.hour': 'Hora do relógio',
+  'lab.sky.eight.high': '{day}: o Sol está a {deg} de altura,',
+  'lab.sky.eight.under': '{day}: o Sol está abaixo do horizonte ({deg}),',
+  'lab.sky.eight.ahead': '{minutes} min adiantado em relação ao relógio.',
+  'lab.sky.eight.behind': '{minutes} min atrasado em relação ao relógio.',
+  'lab.sky.eight.onTime': 'na hora do relógio.',
+  'lab.sky.eight.range':
+    'Ao longo do ano: até {ahead} min de avanço, até {behind} min de atraso e {tall} entre o mais alto e o mais baixo.',
+  'lab.sky.eight.chart':
+    'Os lugares do Sol no céu de {world}, todos os dias do ano na mesma hora',
+  'lab.sky.eight.spring': 'primavera',
+  'lab.sky.eight.summer': 'verão',
+  'lab.sky.eight.autumn': 'outono',
+  'lab.sky.eight.winter': 'inverno',
+  'lab.sky.eight.why':
+    'Duas causas. O eixo do planeta é inclinado: o Sol sobe no verão e desce no inverno, e isso sozinho desenha um oito regular. A órbita é oval: o planeta anda mais rápido quando está perto do Sol. A da Terra é quase redonda, e um laço é apenas maior que o outro. A de Marte é bem mais oval: o laço pequeno desaparece.',
+  'lab.sky.eight.limits':
+    'Os dois céus estão na mesma latitude e na mesma escala. O relógio aqui não tem fuso horário nem horário de verão: o meio-dia é a metade do dia médio do lugar. Os minutos de Marte são os do seu próprio dia, dividido em 24 horas. O Sol está desenhado maior do que é.',
   'lab.sky.mars.title': 'Uma tempestade de poeira vista do chão',
   'lab.sky.mars.intro':
     'Três rovers fotografaram o Sol, dia após dia, para medir a poeira acima deles. Este é o mesmo lugar na mesma hora, no fim da tarde, de frente para o Sol: à esquerda um dia claro, à direita o dia que você escolher. Com espessura 1, 37% da luz que cai a prumo passa sem tocar um grão.',
@@ -2584,6 +2606,49 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.sources':
     'Os eventos vêm dos registros derivados do Galaxy (sobrevoos, entradas em órbita, contatos, periélios, perijovos); as observações vêm de suas fichas de produtos e perfis atmosféricos.',
   'journal.back': 'Voltar ao diário',
+  'flashes.label': 'Clarões de impacto',
+  'flashes.lead':
+    'Quando uma pedra do espaço atinge a noite da Lua, o clarão é visto da Terra. A NASA filmou {nasa} de 2005 a 2020, e o observatório de Atenas outros {athens} de 2019 a 2023. Fora das chuvas de meteoros, caem cerca de {rate} pedras por hora em toda a Lua.',
+  'flashes.legend':
+    'Ponto: um clarão; quanto mais durou, maior o ponto. Azul: caiu durante uma chuva de meteoros com nome. Círculo: uma cratera nova, fotografada. Brilho branco: o clarão deste momento, mantido aceso por dois minutos.',
+  'flashes.pick': 'Escolher um clarão ou uma cratera',
+  'flashes.none': 'Nenhum',
+  'flashes.jump': 'Ir ao momento do clarão',
+  'flashes.group.craters': 'Crateras novas, em foto',
+  'flashes.group.longest': 'Os clarões mais longos',
+  'flashes.group.others': 'Sem chuva com nome',
+  'flashes.crater.march-2013': 'Cratera de 17 de março de 2013',
+  'flashes.crater.september-2013': 'Cratera de 11 de setembro de 2013',
+  'flashes.lasted': 'O clarão durou {seconds} s, perto da cratera {near}.',
+  'flashes.during': 'Foi durante uma chuva de meteoros: {shower}.',
+  'flashes.during.unsure':
+    'Talvez venha de uma chuva de meteoros, {shower}: a NASA não tem certeza.',
+  'flashes.stone':
+    'A pedra pesava entre {least} e {most} e abriu um buraco de {small} a {large} de largura. A margem é grande porque não se sabe bem que parte da energia vira luz.',
+  'flashes.by.nasa': 'Filmado pela NASA.',
+  'flashes.by.athens': 'Filmado pelo observatório de Atenas.',
+  'flashes.by.spain': 'Filmado da Espanha.',
+  'flashes.story.march-2013':
+    'Em 17 de março de 2013, uma pedra de cerca de {mass} atingiu este ponto. O clarão durou {seconds} s: o mais brilhante que a NASA havia registrado até então. Uma sonda em órbita, LRO, encontrou depois a cratera, com {width} de largura. A mancha escura e os raios claros são solo lançado pelo choque.',
+  'flashes.story.september-2013':
+    'Em 11 de setembro de 2013, telescópios viram aqui, da Espanha, um clarão de {seconds} s. A pedra talvez pesasse {mass}. A sonda LRO encontrou a cratera, com {width} de largura, com seus raios escuros.',
+  'flashes.story.mcgetchin':
+    'Esta cratera nasceu entre abril e maio de 2024. As listas do Galaxy não têm nenhum clarão para ela: a sonda LRO a encontrou comparando fotos. Tem {width} de largura e {depth} de profundidade.',
+  'flashes.margin':
+    'Atenas situa seus clarões com margem de {athens}. A lista da NASA havia posto o de 17 de março de 2013 a {missed} da cratera encontrada depois.',
+  'flashes.shower.GEM': 'as Geminídeas',
+  'flashes.shower.TAU': 'as Taurídeas',
+  'flashes.shower.ORI': 'as Orionídeas',
+  'flashes.shower.LYR': 'as Lirídeas',
+  'flashes.shower.LEO': 'as Leonídeas',
+  'flashes.shower.SDA': 'as Delta Aquarídeas do Sul',
+  'flashes.shower.QUA': 'as Quadrantídeas',
+  'flashes.shower.VIR': 'as Virginídeas',
+  'flashes.shower.ETA': 'as Eta Aquarídeas',
+  'flashes.shower.ELY': 'as Eta Lirídeas',
+  'flashes.shower.PER': 'as Perseidas',
+  'flashes.shower.JBO': 'as Bootídeas de junho',
+  'flashes.shower.AUR': 'as Aurigídeas',
   'volcanoes.label': 'Vulcões ativos',
   'volcanoes.lead':
     'Galileo, Juno e os grandes telescópios da Terra encontraram aqui {count} fontes de calor vulcânico. Juntas, elas liberam {total} gigawatts: {times} vezes toda a eletricidade que o mundo demandou em {year}.',

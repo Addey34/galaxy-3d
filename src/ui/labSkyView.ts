@@ -37,6 +37,7 @@ import {
   projectSky,
   skyPoint,
   solarHour,
+  sunOverhead,
   type Crossing,
   type GroundFrame,
   type SkyPoint,
@@ -60,6 +61,7 @@ import {
   type LabInstance,
 } from './labShared';
 import { createMarsAir, dayOf } from './labMarsAir';
+import { createAnalemma } from './labAnalemma';
 import './labSky.css';
 
 const RAD = Math.PI / 180;
@@ -294,6 +296,21 @@ export function mount(
       if (asked?.storm) marsAir.root.scrollIntoView({ block: 'start' });
     },
   });
+  const eight = createAnalemma({
+    start,
+    overhead(name, ms) {
+      const date = new Date(ms);
+      const axes = orientationAt(name, cfgOf(name), date);
+      const at = ctx.om.heliocentricAU(name, date);
+      return axes && at
+        ? sunOverhead(axes, { x: -at.x, y: -at.y, z: -at.z })
+        : null;
+    },
+    spans: (name) => ({
+      yearMs: yearOf(name) * 86_400_000,
+      dayMs: solarDay(name),
+    }),
+  });
   root.append(
     intro,
     where,
@@ -308,6 +325,7 @@ export function mount(
     upList,
     downTitle,
     downList,
+    eight.root,
     notes
   );
   host.append(root);
@@ -315,17 +333,14 @@ export function mount(
   /** Le jour solaire du monde, en ms, signé : dans quel sens le Soleil traverse le ciel. */
   let day: { world: string; ms: number } | null = null;
   const dayMs = (): number => {
-    if (day?.world !== world) day = { world, ms: solarDay() };
+    if (day?.world !== world) day = { world, ms: solarDay(world) };
     return day.ms;
   };
-  const solarDay = (): number => {
-    const cfg = cfgOf(world);
-    const carrier = ctx.parentOf(world);
-    const year = (carrier ? cfgOf(carrier) : cfg).realData?.orbitPeriodDays;
-    return (
-      (solarDayOf(world, cfg, year ?? 1e9, new Date(start)) ?? 1) * 86_400_000
-    );
-  };
+  const yearOf = (name: string): number =>
+    cfgOf(ctx.parentOf(name) ?? name).realData?.orbitPeriodDays ?? 1e9;
+  const solarDay = (name: string): number =>
+    (solarDayOf(name, cfgOf(name), yearOf(name), new Date(start)) ?? 1) *
+    86_400_000;
   const instant = (): number => start + (step / TIME_STEPS) * Math.abs(dayMs());
 
   const groundAt = (
@@ -929,6 +944,7 @@ export function mount(
     findSun();
     writeSun();
     draw();
+    eight.placeAt(place.lat);
   };
   const movePlace = (part: Partial<Pick<SkyPlace, 'lat' | 'lon'>>): void => {
     place = { body: world, name: '', lat: place.lat, lon: place.lon, ...part };
@@ -1017,6 +1033,7 @@ export function mount(
       button.textContent = t(button.dataset['key'] as MessageKey);
     marsAir.show(world === 'mars');
     marsAir.refresh();
+    eight.refresh();
     notes.replaceChildren(
       assumptions([
         'lab.sky.assume1',
@@ -1062,6 +1079,7 @@ export function mount(
   const resized = new ResizeObserver(() => {
     draw();
     marsAir.paint();
+    eight.paint();
   });
   resized.observe(canvas);
 

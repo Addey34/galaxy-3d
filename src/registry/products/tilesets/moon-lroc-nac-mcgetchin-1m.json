@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "moon-lroc-nac-mcgetchin-1m",
+  "type": "tileset",
+  "body": "moon",
+  "title": "LROC NAC orthoimage, McGetchin crater, formed in spring 2024, 1 m (NAC_DTM_MCGETCHIN03_M1521338586_100CM v1.9), tile edges completed with the 3 m mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      67.060546875,
+      1.23046875,
+      67.236328125,
+      1.450195313
+    ]
+  },
+  "mission": "Lunar Reconnaissance Orbiter",
+  "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-mcgetchin-1m/03876dc3edb7/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 14,
+    "maxLevel": 15
+  },
+  "publishedPixelsPerDegree": 30323.35,
+  "acquired": {
+    "interval": [
+      [
+        "2025-12-25T21:48:39Z",
+        "2025-12-25T21:49:09Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://lroc.im-ldi.com/about/terms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/moon-lroc-nac-mcgetchin-1m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_MCGETCHIN03_M1521338586_100CM"
+    },
+    {
+      "rel": "via",
+      "href": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MCGETCHIN03/NAC_DTM_MCGETCHIN03_M1521338586_100CM.IMG"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2027-01-01"
+}

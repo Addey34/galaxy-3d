@@ -2341,6 +2341,28 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Les disques ont leur vraie largeur. Les étoiles et les planètes lointaines sont des points : ils sont grossis pour être visibles. Les anneaux de Saturne ne sont pas dessinés.',
   'lab.sky.assume4':
     'Seul ce que l’œil nu pourrait voir est cité. L’éclat est calculé d’après la part de lumière que renvoie chaque monde.',
+  'lab.sky.eight.title': 'Le huit du Soleil',
+  'lab.sky.eight.intro':
+    'Regardez le Soleil chaque jour à la même heure de la montre : en un an, il dessine un huit dans le ciel. Sur Mars, il dessine une goutte.',
+  'lab.sky.eight.day': 'Part de l’année écoulée depuis la date montrée',
+  'lab.sky.eight.hour': 'Heure de la montre',
+  'lab.sky.eight.high': '{day} : le Soleil est à {deg} de haut,',
+  'lab.sky.eight.under': '{day} : le Soleil est sous l’horizon ({deg}),',
+  'lab.sky.eight.ahead': 'en avance de {minutes} min sur la montre.',
+  'lab.sky.eight.behind': 'en retard de {minutes} min sur la montre.',
+  'lab.sky.eight.onTime': 'à l’heure de la montre.',
+  'lab.sky.eight.range':
+    'Sur l’année : jusqu’à {ahead} min d’avance, jusqu’à {behind} min de retard, et {tall} entre le plus haut et le plus bas.',
+  'lab.sky.eight.chart':
+    'Les places du Soleil dans le ciel de {world}, chaque jour de l’année à la même heure',
+  'lab.sky.eight.spring': 'printemps',
+  'lab.sky.eight.summer': 'été',
+  'lab.sky.eight.autumn': 'automne',
+  'lab.sky.eight.winter': 'hiver',
+  'lab.sky.eight.why':
+    'Deux causes. L’axe de la planète est penché : le Soleil monte en été et descend en hiver, et cela seul dessine un huit régulier. L’orbite est ovale : la planète va plus vite quand elle est près du Soleil. Celle de la Terre est presque ronde, et une boucle est seulement plus grande que l’autre. Celle de Mars est bien plus ovale : la petite boucle disparaît.',
+  'lab.sky.eight.limits':
+    'Les deux ciels sont à la même latitude et à la même échelle. La montre n’a ici ni fuseau ni heure d’été : midi est le milieu du jour moyen du lieu. Les minutes de Mars sont celles de son propre jour, partagé en 24 heures. Le Soleil est dessiné plus gros qu’il n’est.',
   'lab.sky.mars.title': 'Une tempête de poussière vue du sol',
   'lab.sky.mars.intro':
     'Trois rovers ont photographié le Soleil, jour après jour, pour mesurer la poussière au-dessus d’eux. Voici le même endroit à la même heure, en fin d’après-midi, face au Soleil : à gauche un jour clair, à droite le jour que vous choisissez. À l’épaisseur 1, 37 % de la lumière venue d’aplomb passe sans toucher un grain.',
@@ -2605,6 +2627,49 @@ export const cardFr: Record<CardMessageKey, string> = {
   'journal.sources':
     'Les événements viennent des relevés dérivés de Galaxy (survols, mises en orbite, contacts, périhélies, périjoves) ; les observations, de ses fiches de produits et profils atmosphériques.',
   'journal.back': 'Revenir au journal',
+  'flashes.label': 'Éclairs d’impact',
+  'flashes.lead':
+    'Quand un caillou de l’espace frappe la nuit de la Lune, l’éclair se voit depuis la Terre. La NASA en a filmé {nasa} de 2005 à 2020, et l’observatoire d’Athènes {athens} autres de 2019 à 2023. Hors des pluies d’étoiles filantes, il tombe environ {rate} cailloux par heure sur toute la Lune.',
+  'flashes.legend':
+    'Point : un éclair ; plus il a duré, plus le point est gros. Bleu : il tombait pendant une pluie d’étoiles filantes qui a un nom. Cercle : un cratère neuf, photographié. Éclat blanc : l’éclair du moment, gardé allumé deux minutes.',
+  'flashes.pick': 'Choisir un éclair ou un cratère',
+  'flashes.none': 'Aucun',
+  'flashes.jump': 'Aller à l’instant de l’éclair',
+  'flashes.group.craters': 'Cratères neufs, en photo',
+  'flashes.group.longest': 'Les éclairs les plus longs',
+  'flashes.group.others': 'Sans pluie nommée',
+  'flashes.crater.march-2013': 'Cratère du 17 mars 2013',
+  'flashes.crater.september-2013': 'Cratère du 11 septembre 2013',
+  'flashes.lasted': 'L’éclair a duré {seconds} s, près du cratère {near}.',
+  'flashes.during': 'C’était pendant une pluie d’étoiles filantes : {shower}.',
+  'flashes.during.unsure':
+    'Il vient peut-être d’une pluie d’étoiles filantes, {shower} : la NASA n’en est pas sûre.',
+  'flashes.stone':
+    'Le caillou pesait entre {least} et {most} et a creusé un trou de {small} à {large} de large. L’écart est grand parce qu’on ne sait pas bien quelle part de l’énergie devient lumière.',
+  'flashes.by.nasa': 'Filmé par la NASA.',
+  'flashes.by.athens': 'Filmé par l’observatoire d’Athènes.',
+  'flashes.by.spain': 'Filmé depuis l’Espagne.',
+  'flashes.story.march-2013':
+    'Le 17 mars 2013, un caillou d’environ {mass} a frappé ici. L’éclair a duré {seconds} s : le plus brillant que la NASA avait alors enregistré. Une sonde en orbite, LRO, a ensuite retrouvé le cratère, large de {width}. La tache sombre et les rayons clairs sont du sol projeté par le choc.',
+  'flashes.story.september-2013':
+    'Le 11 septembre 2013, des télescopes ont vu ici, depuis l’Espagne, un éclair de {seconds} s. Le caillou pesait peut-être {mass}. La sonde LRO a retrouvé le cratère, large de {width}, avec ses rayons sombres.',
+  'flashes.story.mcgetchin':
+    'Ce cratère est né entre avril et mai 2024. Les listes de Galaxy n’ont aucun éclair pour lui : la sonde LRO l’a trouvé en comparant des photos. Il fait {width} de large et {depth} de profondeur.',
+  'flashes.margin':
+    'Athènes place ses éclairs à {athens} près. La liste de la NASA avait mis celui du 17 mars 2013 à {missed} du cratère retrouvé ensuite.',
+  'flashes.shower.GEM': 'les Géminides',
+  'flashes.shower.TAU': 'les Taurides',
+  'flashes.shower.ORI': 'les Orionides',
+  'flashes.shower.LYR': 'les Lyrides',
+  'flashes.shower.LEO': 'les Léonides',
+  'flashes.shower.SDA': 'les Delta Aquarides du Sud',
+  'flashes.shower.QUA': 'les Quadrantides',
+  'flashes.shower.VIR': 'les Virginides',
+  'flashes.shower.ETA': 'les Êta Aquarides',
+  'flashes.shower.ELY': 'les Êta Lyrides',
+  'flashes.shower.PER': 'les Perséides',
+  'flashes.shower.JBO': 'les Bootides de juin',
+  'flashes.shower.AUR': 'les Aurigides',
   'volcanoes.label': 'Volcans actifs',
   'volcanoes.lead':
     'Galileo, Juno et les grands télescopes de la Terre ont trouvé ici {count} sources de chaleur volcanique. Ensemble, elles dégagent {total} gigawatts : {times} fois toute l’électricité que le monde a demandée en {year}.',

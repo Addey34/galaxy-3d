@@ -8,6 +8,7 @@ import { intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import Logger from '@/utils/Logger';
 import type { BodyInfoPanel } from './bodyInfo';
+import { createMorningLine } from './morningLine';
 import { requestPlaceDive } from './placeDive';
 import {
   isQuakeWorld,
@@ -139,11 +140,29 @@ export function setupQuakesBlock(
   const chosen = (): PlacedQuake | undefined =>
     quakes.find(({ id }) => id === pick.value);
 
+  const dive = (): void => {
+    const quake = chosen();
+    if (quake && world)
+      void layer
+        .locate(world, quake.id)
+        .then((spot) => spot && requestPlaceDive(spot));
+  };
+  const morning = createMorningLine(
+    api,
+    () => {
+      const quake = chosen();
+      return quake && world ? { body: world, ...quake } : null;
+    },
+    dive
+  );
+  jump.after(morning.night, morning.button);
+
   const describe = (): void => {
     const quake = chosen();
     about.hidden = !quake;
     about.textContent = quake ? story(quake, world!) : '';
     jump.hidden = !quake?.at;
+    morning.refresh();
   };
 
   const write = (): void => {
@@ -155,6 +174,7 @@ export function setupQuakesBlock(
       part.hidden = !file;
     if (!file || !world) {
       about.hidden = jump.hidden = true;
+      morning.refresh();
       return;
     }
     const years = {
@@ -262,14 +282,11 @@ export function setupQuakesBlock(
   });
   box.addEventListener('change', draw);
   pick.addEventListener('change', () => {
+    morning.forget();
     describe();
-    const quake = chosen();
-    if (quake) box.checked = true;
+    if (chosen()) box.checked = true;
     draw();
-    if (quake && world)
-      void layer
-        .locate(world, quake.id)
-        .then((spot) => spot && requestPlaceDive(spot));
+    dive();
   });
   jump.addEventListener('click', () => {
     const at = chosen()?.at;
@@ -285,6 +302,7 @@ export function setupQuakesBlock(
     lastCheck = now;
     // Une visite allume et éteint la même couche.
     box.checked = layer.isShown();
+    if (block.open && file) morning.refresh();
     const current = bodyInfo.currentBody();
     if (current === shown) return;
     shown = current;

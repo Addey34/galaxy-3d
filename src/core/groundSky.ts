@@ -128,6 +128,19 @@ export function crossings(
 /** La Terre : l'air relève le Soleil à l'horizon, la convention des almanachs compte 50 minutes d'arc avec son demi-diamètre. */
 export const EARTH_SUNRISE_DEG = -50 / 60;
 
+/** Le point du globe qui a le Soleil au zénith, longitude EST. `pole` et `meridian` sont unitaires. */
+export function sunOverhead(
+  { pole, meridian }: { readonly pole: V3; readonly meridian: V3 },
+  toSun: V3
+): { lonDeg: number; latDeg: number } {
+  const quarter = cross(pole, meridian);
+  return {
+    lonDeg: Math.atan2(dot(toSun, quarter), dot(toSun, meridian)) * DEG,
+    latDeg:
+      Math.asin(dot(toSun, pole) / Math.hypot(toSun.x, toSun.y, toSun.z)) * DEG,
+  };
+}
+
 /**
  * L'heure solaire vraie, de 0 à 24, une journée du lieu partagée en 24 : midi quand le Soleil passe au plus haut. `turn` dit dans quel
  * sens le Soleil traverse le ciel (le signe du jour solaire, `localDaylight.solarDayDays`).
@@ -139,8 +152,7 @@ export function solarHour(
   toSun: V3,
   turn: number
 ): number {
-  const quarter = cross(pole, meridian);
-  const sunLon = Math.atan2(dot(toSun, quarter), dot(toSun, meridian)) * DEG;
+  const { lonDeg: sunLon } = sunOverhead({ pole, meridian }, toSun);
   const hour = 12 + (Math.sign(turn) * (lonDeg - sunLon)) / 15;
   return ((hour % 24) + 24) % 24;
 }

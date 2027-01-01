@@ -10919,6 +10919,428 @@
         ],
         "verified": "2027-01-01"
       }
+    },
+    "moon-lroc-nac-march17-5m": {
+      "body": "moon",
+      "region": true,
+      "publication": "new-craters-062",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MARCH17/NAC_DTM_MARCH17_M1160254917_5M.IMG",
+        "productId": "NAC_DTM_MARCH17_M1160254917_5M",
+        "productVersion": "v1.9",
+        "bytes": 78354406,
+        "sha256": "fd7ff28a306bf2850cd35e9147b854fbe0f593e680172bbf73830c1f87b81386"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dnPerUnit": 1610.9,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "crater of the 17 March 2013 impact flash",
+        "imageStart": "2014-07-17T16:47:30",
+        "imageStop": "2014-07-17T16:48:12"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 53.261,
+        "regionMean": 0.0330622,
+        "samples": 115747,
+        "correlation": 0.829,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, crater of the 17 March 2013 impact flash, 5 m (NAC_DTM_MARCH17_M1160254917_5M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2014-07-17T16:47:30Z",
+            "2014-07-17T16:48:12Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_MARCH17_M1160254917_5M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MARCH17/NAC_DTM_MARCH17_M1160254917_5M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-march17-130cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "new-craters-062",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MARCH17/NAC_DTM_MARCH17_M1160254917_130CM.IMG",
+        "rows": {
+          "first": 22247,
+          "count": 3093
+        },
+        "productId": "NAC_DTM_MARCH17_M1160254917_130CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": -24.3898199,
+          "east": -24.257641,
+          "south": 20.6541254,
+          "north": 20.7863043
+        },
+        "bytes": 72368660,
+        "sha256": "9fe186124ad21385efd324b0aae58787c733a2bf0230a44220be4e757823c066"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-march17-5m",
+        "limit": {
+          "west": -24.3896484375,
+          "east": -24.2578125,
+          "south": 20.654296875,
+          "north": 20.7861328125
+        }
+      },
+      "levels": [
+        13,
+        14
+      ],
+      "dnPerUnit": 1604.3,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "crater of the 17 March 2013 impact flash",
+        "imageStart": "2014-07-17T16:47:30",
+        "imageStop": "2014-07-17T16:48:12"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-march17-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 48.976,
+        "regionMean": 0.0305276,
+        "samples": 589824,
+        "correlation": 0.915,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, crater of the 17 March 2013 impact flash, 1.3 m (NAC_DTM_MARCH17_M1160254917_130CM v1.9), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2014-07-17T16:47:30Z",
+            "2014-07-17T16:48:12Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_MARCH17_M1160254917_130CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MARCH17/NAC_DTM_MARCH17_M1160254917_130CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-september11-5m": {
+      "body": "moon",
+      "region": true,
+      "publication": "new-craters-062",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/SEPTIMPACT/NAC_DTM_SEPTIMPACT_M1152000776_5M.IMG",
+        "productId": "NAC_DTM_SEPTIMPACT_M1152000776_5M",
+        "productVersion": "v1.9",
+        "bytes": 48297180,
+        "sha256": "37965200b6d5fbceb743bc248eba552d3bf991c341d37902efec7b182b8f51fa"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dnPerUnit": 1624.8,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "crater of the 11 September 2013 impact flash",
+        "imageStart": "2014-04-13T03:58:29",
+        "imageStop": "2014-04-13T03:59:02"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 49.189,
+        "regionMean": 0.0302743,
+        "samples": 78186,
+        "correlation": 0.302,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, crater of the 11 September 2013 impact flash, 5 m (NAC_DTM_SEPTIMPACT_M1152000776_5M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2014-04-13T03:58:29Z",
+            "2014-04-13T03:59:02Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_SEPTIMPACT_M1152000776_5M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/SEPTIMPACT/NAC_DTM_SEPTIMPACT_M1152000776_5M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-september11-110cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "new-craters-062",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/SEPTIMPACT/NAC_DTM_SEPTIMPACT_M1152000776_110CM.IMG",
+        "rows": {
+          "first": 19148,
+          "count": 3652
+        },
+        "productId": "NAC_DTM_SEPTIMPACT_M1152000776_110CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": -20.4786607,
+          "east": -20.3465346,
+          "south": -17.2267076,
+          "north": -17.0945815
+        },
+        "bytes": 78992472,
+        "sha256": "06e509078e335124c215ba0e40b5264652911b0c6b3d9ebfdcd7deb10f177085"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-september11-5m",
+        "limit": {
+          "west": -20.478515625,
+          "east": -20.3466796875,
+          "south": -17.2265625,
+          "north": -17.0947265625
+        }
+      },
+      "levels": [
+        13,
+        14,
+        15
+      ],
+      "dnPerUnit": 1618.1,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "crater of the 11 September 2013 impact flash",
+        "imageStart": "2014-04-13T03:58:29",
+        "imageStop": "2014-04-13T03:59:02"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-september11-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 49.319,
+        "regionMean": 0.0304792,
+        "samples": 589824,
+        "correlation": 0.976,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, crater of the 11 September 2013 impact flash, 1.1 m (NAC_DTM_SEPTIMPACT_M1152000776_110CM v1.9), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2014-04-13T03:58:29Z",
+            "2014-04-13T03:59:02Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_SEPTIMPACT_M1152000776_110CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/SEPTIMPACT/NAC_DTM_SEPTIMPACT_M1152000776_110CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-mcgetchin-3m": {
+      "body": "moon",
+      "region": true,
+      "publication": "new-craters-062",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MCGETCHIN03/NAC_DTM_MCGETCHIN03_M1521338586_3M.IMG",
+        "productId": "NAC_DTM_MCGETCHIN03_M1521338586_3M",
+        "productVersion": "v1.9",
+        "bytes": 57212138,
+        "sha256": "521120d5c2542e7e0b00c6bb9266ea815928641660ccc4b39904f7c71542503d"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "dnPerUnit": 879.21,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "McGetchin crater, formed in spring 2024",
+        "imageStart": "2025-12-25T21:48:39",
+        "imageStop": "2025-12-25T21:49:09"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 70.345,
+        "regionMean": 0.0800095,
+        "samples": 28929,
+        "correlation": 0.518,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, McGetchin crater, formed in spring 2024, 3 m (NAC_DTM_MCGETCHIN03_M1521338586_3M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2025-12-25T21:48:39Z",
+            "2025-12-25T21:49:09Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_MCGETCHIN03_M1521338586_3M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MCGETCHIN03/NAC_DTM_MCGETCHIN03_M1521338586_3M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-mcgetchin-1m": {
+      "body": "moon",
+      "region": true,
+      "publication": "new-craters-062",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MCGETCHIN03/NAC_DTM_MCGETCHIN03_M1521338586_100CM.IMG",
+        "rows": {
+          "first": 7608,
+          "count": 6681
+        },
+        "productId": "NAC_DTM_MCGETCHIN03_M1521338586_100CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": 67.060415,
+          "east": 67.23646,
+          "south": 1.2303368,
+          "north": 1.4503272
+        },
+        "bytes": 161677672,
+        "sha256": "eca55cdcd2f71f73f8ae095dbd7ff0146c19dbb95ff83c438a198cedc10f3414"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-mcgetchin-3m",
+        "limit": {
+          "west": 67.060546875,
+          "east": 67.236328125,
+          "south": 1.23046875,
+          "north": 1.4501953125
+        }
+      },
+      "levels": [
+        14,
+        15
+      ],
+      "dnPerUnit": 879.37,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "McGetchin crater, formed in spring 2024",
+        "imageStart": "2025-12-25T21:48:39",
+        "imageStop": "2025-12-25T21:49:09"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-mcgetchin-3m, niveau 13",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 67.281,
+        "regionMean": 0.0765108,
+        "samples": 5242880,
+        "correlation": 0.988,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, McGetchin crater, formed in spring 2024, 1 m (NAC_DTM_MCGETCHIN03_M1521338586_100CM v1.9), tile edges completed with the 3 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2025-12-25T21:48:39Z",
+            "2025-12-25T21:49:09Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_MCGETCHIN03_M1521338586_100CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MCGETCHIN03/NAC_DTM_MCGETCHIN03_M1521338586_100CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
     }
   }
 }

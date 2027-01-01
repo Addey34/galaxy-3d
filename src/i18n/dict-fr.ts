@@ -229,7 +229,7 @@ export const fr: Record<MessageKey, string> = {
   'credits.textures': 'Textures',
   'credits.textures.list':
     'USGS Astrogeology / NASA-JPL (domaine public) · Solar System Scope (CC BY 4.0) · Jupiter, Saturne, Uranus, Neptune : Hubble OPAL, NASA, ESA, A.A. Simon, M.H. Wong (CC BY 4.0) · NOAA ETOPO 2022 · Sentinel-2 cloudless, EOX IT Services GmbH (CC BY-NC-SA 4.0 ; l’édition 2016 en CC BY 4.0) · IGN BD ORTHO® (Etalab 2.0) · Halley, Itokawa, Gaspra, Ida, Déimos, Šteins : Philip Stooke / NASA PDS · Ryugu : ISAS/JAXA Hayabusa2 ONC (modifiée) · Lutetia, 67P : ESA/Rosetta OSIRIS, ESA, H. Sierks (CC BY-NC 3.0 IGO, modifiées).',
-  'credits.worlds': 'Lune, Mars et Io : séismes, poussière, volcans',
+  'credits.worlds': 'Lune, Mars et Io : séismes, impacts, poussière, volcans',
   'credits.fictional': 'Surfaces fictives',
   'credits.fictional.list':
     'Sans carte de son sol, un corps est montré d’une teinte unie ; un relief imaginé n’apparaît que si vous le demandez. D’autres portent une image illustrative, pas une carte scientifique : la fiche du corps le signale, et Sources les énumère.',

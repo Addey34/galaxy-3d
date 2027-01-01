@@ -26,6 +26,8 @@ export interface GlobeEnvironment {
   target(): string | null;
   body(name: string): CelestialObject | undefined;
   onFrame(paint: () => void): void;
+  /** La date de la scène, pour une couche qui la suit. */
+  now?(): Date;
 }
 
 export const HALO = 'rgba(8, 10, 18, 0.85)';
@@ -41,9 +43,10 @@ export interface GlobeMarks extends InstrumentCanvas {
   radiusPx(): number;
   /**
    * Le point du sol à l'écran ; `null` s'il est de l'autre côté du globe. De près, on voit moins loin autour d'un globe que de loin : un point
-   * caché à moins de `rimDeg` du bord se pose sur le bord.
+   * caché à moins de `rimDeg` du bord se pose sur le bord. `lift` : l'altitude du sol, en part du rayon
+   * du globe ; sans elle, un lieu en creux disparaît quand la caméra descend sous la sphère moyenne.
    */
-  at(lat: number, lon: number, rimDeg?: number): Spot | null;
+  at(lat: number, lon: number, rimDeg?: number, lift?: number): Spot | null;
   disc(spot: Spot, radius: number, ink: string, hollow?: boolean): void;
   plate(text: string, x: number, y: number): void;
 }
@@ -85,9 +88,13 @@ export function createGlobeMarks(
         (window.innerHeight / 2)
       );
     },
-    at(lat, lon, rimDeg = 0) {
+    at(lat, lon, rimDeg = 0, lift = 0) {
       globe!.surfacePointToWorld(lat, lon, ground);
-      out.copy(ground).sub(centre);
+      out
+        .copy(ground)
+        .sub(centre)
+        .multiplyScalar(1 + lift);
+      ground.copy(centre).add(out);
       if (out.dot(eye) > out.lengthSq()) return sky.project(ground);
       const horizon = Math.acos(Math.min(1, out.length() / eye.length()));
       if (out.angleTo(eye) > horizon + THREE.MathUtils.degToRad(rimDeg))

@@ -3052,6 +3052,13 @@ réels vers Mars, tous dans une fenêtre trouvée, et `config/realTrips.json`, r
 l'aide d'une planète au passage, la poussée continue, le décollage et l'atterrissage ; Uranus et Neptune sont donc absentes. La recherche
 avance par tranches de 12 ms. Elle lit la date de la scène, elle ne la change jamais.
 
+**Le huit du Soleil (lot 61, 2027-01-01).** Dans la même expérience, replié par défaut (`ui/labAnalemma`, calcul pur dans `core/analemma`) : la même
+heure à la montre, chaque jour de l'année, sur la Terre et sur Mars côte à côte, à la même latitude et à la même échelle. Rien n'est repris d'un
+almanach : l'avance du Soleil se lit sur le point du globe qui l'a au zénith (`core/groundSky.sunOverhead`), moins sa dérive moyenne sur une année, ce
+qui absorbe l'arrondi du jour publié. Témoins du test : +16 min 26 s et -14 min 14 s pour la Terre, -51,1 et +39,9 min pour Mars. Les minutes sont
+celles du monde (1 440 par jour solaire). « Aller au prochain matin ici » est une ligne partagée (`ui/morningLine`) par les volcans de Io et les
+séismes ; les lieux remarquables gardent la leur, mêlée à leurs autres boutons.
+
 **Le ciel d'un lieu (lot 37, 2026-12-31).** Septième expérience du laboratoire (`ui/labSkyView`), et le bouton « Voir le ciel d'ici » des lieux
 de la fiche. `core/groundSky` ramène tout astre à une hauteur et une direction depuis le sol (parallaxe comprise), et ses tests relisent
 54 positions que JPL Horizons donne pour des lieux de huit mondes (`scripts/ground-sky-witnesses.json`), plus l'heure du lever du Soleil à
@@ -11587,6 +11594,16 @@ qui a lieu à l'heure de la scène.
 **Ce qui est dessiné et ce qui ne l'est pas** (`components/celestial/SunSpots.ts`). La forme d'un groupe n'est pas dans le relevé : une tache ronde de même aire, cœur mesuré ou part moyenne. La face cachée reste vide, et la note de la fiche le dit. Le halo naît du disque visible (`markGlowSource`), sinon l'image couverte transparaît dans la lueur.
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
+
+## Les éclairs d'impact sur la Lune (lot 62, 2027-01-01)
+
+**Ce que voit l'utilisateur.** La fiche de la Lune a un bloc « Éclairs d'impact » : les éclairs filmés depuis la Terre, en points sur le globe (la taille suit la durée, le bleu dit une pluie nommée), et trois cratères neufs cerclés. En choisir un y plonge ; un bouton mène à l'instant de l'éclair, un autre au matin du lieu. La visite `moon-flashes` s'en sert (étape `showMoonFlashes`, avec ou sans `place`).
+
+**La donnée** (`scripts/generate-moon-flashes.mjs`, `public/assets/moon-flashes/flashes.json`). NASA (domaine public, tableau dans un PDF, liste close en 2020), NELIOTA (CC BY 4.0, éclairs confirmés seulement) et trois pages de LROC dont chaque nombre est cherché avec sa phrase. Témoins : les comptes des listes ; une place imprimée à plus de 12° du cratère nommé à côté est laissée de côté ; `core/moonFlashes.test.ts` recalcule que chaque lieu était dans la nuit à son instant et que la pluie nommée était active.
+
+**Les photos.** Six jeux de tuiles `moon-lroc-nac-{march17,september11,mcgetchin}-*`, publication `new-craters-062`, sur `galaxy-data`. Le jeu large se cuit avant le fin, qui complète ses bords avec lui.
+
+**Pièges.** `pdftotext -layout` décale des lignes de la liste de la NASA, `-raw` non. L'éclair du 17 mars 2013 y est à environ 44 km du cratère retrouvé : l'éclair d'un cratère se dessine au cratère. Au fond d'une mer lunaire la caméra passe SOUS la sphère moyenne, et un marqueur posé sur cette sphère disparaît : `globeMarks.at` prend l'altitude du sol (`lift`), que le générateur lit dans le relief de LROC. Une place publiée au millième de degré est juste à 30 m près, la largeur d'un petit cratère : la relire sur l'image.
 
 ## Les volcans actifs de Io (lot 56, 2027-01-01)
 

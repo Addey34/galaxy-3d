@@ -1,0 +1,122 @@
+{
+  "id": "moon-lroc-nac-september11-110cm",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/SEPTIMPACT/NAC_DTM_SEPTIMPACT_M1152000776_110CM.IMG",
+    "bytes": 78992472,
+    "sha256": "06e509078e335124c215ba0e40b5264652911b0c6b3d9ebfdcd7deb10f177085",
+    "width": 3483,
+    "height": 3642,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_SEPTIMPACT_M1152000776_110CM",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-10T22:19:19",
+    "productWidth": 10812,
+    "productHeight": 46151,
+    "window": {
+      "west": -20.4786607,
+      "east": -20.3465346,
+      "south": -17.2267076,
+      "north": -17.0945815
+    },
+    "rows": {
+      "first": 19148,
+      "count": 3652
+    },
+    "pixelsPerDegree": 27566.68220377,
+    "standardParallel": -17,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.000004945778485421215,
+      "MINIMUM_LATITUDE": 0.000004951982084833162,
+      "WESTERNMOST_LONGITUDE": -0.000010133291993952298,
+      "EASTERNMOST_LONGITUDE": -0.000011097668561887986
+    }
+  },
+  "region": {
+    "bbox": [
+      -20.478515625,
+      -17.2265625,
+      -20.3466796875,
+      -17.0947265625
+    ],
+    "levels": [
+      13,
+      14,
+      15
+    ],
+    "writtenLevels": [
+      13,
+      14,
+      15
+    ],
+    "fill": {
+      "base": "moon-lroc-nac-september11-5m",
+      "level": 12
+    },
+    "dnPerUnit": 1618.1,
+    "toneMatch": {
+      "reference": "moon-lroc-nac-september11-5m, niveau 12",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 49.319,
+      "regionMean": 0.0304792,
+      "samples": 589824,
+      "correlation": 0.976,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 12685086,
+      "nullSamples": 0,
+      "meanReflectance": 0.03047713207156569,
+      "maxReflectance": 0.0849246233701706,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "13": {
+        "written": 36,
+        "skipped": 0
+      },
+      "14": {
+        "written": 144,
+        "skipped": 0
+      },
+      "15": {
+        "written": 576,
+        "skipped": 0
+      }
+    },
+    "probes": [
+      {
+        "level": 13,
+        "row": 4876,
+        "column": 7262
+      },
+      {
+        "level": 15,
+        "row": 19507,
+        "column": 29051
+      }
+    ],
+    "provenance": {
+      "site": "crater of the 11 September 2013 impact flash",
+      "imageStart": "2014-04-13T03:58:29",
+      "imageStop": "2014-04-13T03:59:02"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 13,
+  "maxLevel": 15,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "55de6b627ae8",
+  "tileCount": 756,
+  "totalBytes": 2266037
+}

@@ -140,3 +140,49 @@ test('une tempête de Mars vue du sol : le jour clair, le jour noir, et le nombr
       .evaluate((e) => e.scrollWidth - e.clientWidth)
   ).toBeLessThanOrEqual(0);
 });
+
+test('le huit du Soleil : la Terre et Mars côte à côte, et le jour qu’on choisit', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await blockExternalNetwork(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('ssv-guided-tour-v1', '1');
+    localStorage.setItem('ssv-locale', 'en');
+  });
+  await page.goto('/?date=2027-01-01T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+  await page.locator('#lab-trigger').dispatchEvent('click');
+  await page.locator('#lab-tab-sky').dispatchEvent('click');
+  const eight = page.locator('#lab-eight');
+  await expect(eight).toBeAttached({ timeout: 30_000 });
+  await eight.evaluate((details: HTMLDetailsElement) => {
+    details.open = true;
+  });
+  await expect(page.locator('#lab-eight-earth')).toHaveAttribute(
+    'data-ahead',
+    '16'
+  );
+  await expect(page.locator('#lab-eight-mars')).toHaveAttribute(
+    'data-ahead',
+    '40'
+  );
+  const captions = eight.locator('figcaption');
+  await expect(captions.first()).toContainText('18° high');
+  // La moitié de l'année plus loin : l'été à Paris, et une autre saison de Mars.
+  await eight
+    .locator('input[type=range]')
+    .first()
+    .evaluate((input: HTMLInputElement) => {
+      input.value = '60';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  await expect(captions.first()).toContainText('64° high');
+  const audit = await new AxeBuilder({ page }).include('#lab-eight').analyze();
+  expect(audit.violations).toEqual([]);
+  expect(
+    await page
+      .locator('.lab-body')
+      .evaluate((e) => e.scrollWidth - e.clientWidth)
+  ).toBeLessThanOrEqual(0);
+});

@@ -1,0 +1,129 @@
+{
+  "id": "moon-lroc-nac-mcgetchin-3m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MCGETCHIN03/NAC_DTM_MCGETCHIN03_M1521338586_3M.IMG",
+    "bytes": 57212138,
+    "sha256": "521120d5c2542e7e0b00c6bb9266ea815928641660ccc4b39904f7c71542503d",
+    "width": 4033,
+    "height": 7092,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_MCGETCHIN03_M1521338586_3M",
+    "productVersion": "v1.9",
+    "productCreated": "2026-11-12T02:05:56",
+    "productWidth": 4033,
+    "productHeight": 7092,
+    "pixelsPerDegree": 10107.78347472,
+    "standardParallel": 1,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00009892901857067038,
+      "MINIMUM_LATITUDE": -2.5084851973389277e-9,
+      "WESTERNMOST_LONGITUDE": 0.00007333359577899046,
+      "EASTERNMOST_LONGITUDE": 0.00002069900880030673
+    }
+  },
+  "region": {
+    "bbox": [
+      66.796875,
+      0.703125,
+      67.5,
+      1.7578125
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 879.21,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 70.345,
+      "regionMean": 0.0800095,
+      "samples": 28929,
+      "correlation": 0.518,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 22581182,
+      "nullSamples": 6020854,
+      "meanReflectance": 0.08004504069386223,
+      "maxReflectance": 0.34392982721328735,
+      "clippedHighFraction": 0.000005624152004089068,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 6,
+        "skipped": 0,
+        "filled": 6
+      },
+      "10": {
+        "written": 14,
+        "skipped": 1,
+        "filled": 12
+      },
+      "11": {
+        "written": 41,
+        "skipped": 4,
+        "filled": 23
+      },
+      "12": {
+        "written": 140,
+        "skipped": 30,
+        "filled": 50
+      },
+      "13": {
+        "written": 510,
+        "skipped": 117,
+        "filled": 99
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 252,
+        "column": 702
+      },
+      {
+        "level": 13,
+        "row": 4039,
+        "column": 11247
+      }
+    ],
+    "provenance": {
+      "site": "McGetchin crater, formed in spring 2024",
+      "imageStart": "2025-12-25T21:48:39",
+      "imageStop": "2025-12-25T21:49:09"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 13,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "0590eeb89ea2",
+  "tileCount": 711,
+  "totalBytes": 2911813
+}
