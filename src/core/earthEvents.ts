@@ -29,6 +29,7 @@ import type { SourceCandidate } from './layerSource';
 import type { MessageKey } from '@/i18n/dict-en';
 import type { CardMessageKey } from '@/i18n/dict-card-en';
 import type { Fireball } from './fireballs';
+import type { Meteorite } from './meteorites';
 
 /** Un point daté à la surface de la Terre, prêt à être peint. */
 export interface EarthEvent {
@@ -50,6 +51,8 @@ export interface EarthEvent {
   product: DatedProduct;
   /** Une boule de feu : ses mesures, écrites sous sa ligne et dessinées en trajectoire. Son nom, l'énergie, s'écrit dans la langue. */
   fireball?: Fireball;
+  /** Une météorite : son poids, sa matière, son monde d'origine, et ce qu'on sait de sa date. */
+  meteorite?: Meteorite;
 }
 
 /** Un lot d'événements chargé pour une clé, avec sa traçabilité. */
@@ -60,7 +63,8 @@ export interface EarthEventBatch {
 }
 
 /** Identifiant de couche d'événements. */
-export type EarthEventLayerId = 'earthquakes' | 'natural-events' | 'fireballs';
+export type EarthEventLayerId =
+  'earthquakes' | 'natural-events' | 'fireballs' | 'meteorites';
 
 /**
  * Déclaration d'une couche d'événements. C'est la forme minimale qu'il a fallu pour que le
@@ -82,6 +86,8 @@ export interface EarthEventLayer {
    * une magnitude minimale que la requête n'emploie plus serait une phrase publiée fausse.
    */
   noteVars: Record<string, string | number>;
+  /** La liste est trop longue pour ses cinq lignes : un champ cherche par le nom. Son libellé. */
+  searchKey?: CardMessageKey;
   /**
    * ZOOM SÉMANTIQUE : rayon apparent minimal de la Terre, en pixels, sous lequel la couche ne
    * peint rien. Vue depuis Saturne, la Terre fait moins d'un pixel ; y empiler des centaines

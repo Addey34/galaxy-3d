@@ -8,6 +8,7 @@ import {
 } from './activityFacts';
 import { catalogueEventReader } from '@/seo/activityEvents';
 import { catalogueFireballReader } from '@/seo/activityFireballs';
+import { METEORITE_FILE } from '@/seo/activityMeteorites';
 import { catalogueRouteReader } from '@/seo/activityRoutes';
 import { catalogueSpotReader } from '@/seo/activitySpots';
 import { TOUR_ORDER } from '@/registry/tours';
@@ -57,7 +58,8 @@ describe.each(activities.map((a) => [a.id, a] as const))(
       catalogueCometReader,
       catalogueRingEdgeReader,
       catalogueFireballReader,
-      catalogueRouteReader
+      catalogueRouteReader,
+      METEORITE_FILE
     );
 
     it('chaque fait cité est sourcé dans le catalogue', () => {
@@ -558,7 +560,8 @@ describe('les sept fiches du lot 31 : ce que le corrigé affirme', () => {
       catalogueCometReader,
       catalogueRingEdgeReader,
       catalogueFireballReader,
-      catalogueRouteReader
+      catalogueRouteReader,
+      METEORITE_FILE
     );
     return (name: string): string => fillSlots(`{${name}}`, values, 'fr');
   };
@@ -568,6 +571,23 @@ describe('les sept fiches du lot 31 : ce que le corrigé affirme', () => {
     TOUR_SCRIPTS.find((s) => s.id === id)!
       .steps.flatMap((s) => (s.kind === 'caption' ? [s.text.fr] : []))
       .join(' ');
+
+  it('les pierres qui tombent : les divisions du corrigé se refont à la main', () => {
+    const fr = read('where-stones-fall');
+    const n = (name: string): number => number(fr(name));
+    expect(n('europeArea')).toBeCloseTo(1.9, 1);
+    expect(n('earthArea')).toBe(510);
+    expect(
+      Math.abs(n('europe') / n('europeArea') - n('europeDensity'))
+    ).toBeLessThan(5);
+    expect(Math.round(n('sahara') / n('saharaArea'))).toBe(n('saharaDensity'));
+    expect(
+      Math.abs(
+        (n('europeDensity') * n('earthArea')) / (2002 - 1800) - n('perYear')
+      )
+    ).toBeLessThan(10);
+    expect(n('all')).toBe(METEORITE_FILE.falls.length);
+  });
 
   it('la Lune : 27,3 jours pour un tour, 29,5 pour les phases', () => {
     const fr = read('moon-phases');

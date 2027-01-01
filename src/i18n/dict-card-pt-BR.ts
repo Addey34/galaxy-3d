@@ -56,6 +56,13 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'samples.scale':
     'As barras estão em escala. As menores cargas são finas demais para aparecer.',
   'samples.back': 'De volta à Terra em {day}.',
+  'samples.fallen.label': 'Caídos na Terra sozinhos',
+  'samples.fallen.moon':
+    'Choques de asteroides arrancaram pedras da Lua, e algumas caíram aqui. Em janeiro de 2024, a NASA contava quase {known} diferentes, mais de {mass} kg no total: mais do que os astronautas trouxeram. Ninguém ainda viu uma cair.',
+  'samples.fallen.mars':
+    'Nenhuma missão trouxe ainda um pedaço de Marte. Mas choques de asteroides mandaram alguns até nós: a NASA contava {known} em 2017. {count} foram vistos caindo: {falls}.',
+  'samples.fallen.vesta':
+    'Toda uma família de meteoritos vem provavelmente de Vesta. O catálogo do Museu de História Natural de Londres conta {listed} pedras até junho de 2002, {fell} delas vistas caindo.',
   'samples.place': 'Ver o local',
   'samples.under': 'menos de um miligrama',
   'samples.grains': 'mais de {count} grãos',
@@ -1177,6 +1184,19 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'earthEvents.fireballs.altitude': 'clarão a {altitude} de altitude',
   'earthEvents.fireballs.speed': '{speed} km/s',
   'earthEvents.fireballs.mass': 'cerca de {mass} t',
+  'earthEvents.meteorites.label': 'Meteoritos (Museu de Londres)',
+  'earthEvents.meteorites.note':
+    'As pedras do céu que alguém viu cair e que depois foram encontradas, desde o ano 861, as mais pesadas achadas por acaso (uma tonelada ou mais), e as da Lua e de Marte. Só são desenhadas as conhecidas na data da cena: volte no tempo e o mapa se esvazia. O círculo cresce com o peso. O catálogo termina em junho de 2002.',
+  'earthEvents.meteorites.search': 'Procurar um meteorito pelo nome',
+  'earthEvents.meteorites.stone': 'pedra',
+  'earthEvents.meteorites.iron': 'ferro',
+  'earthEvents.meteorites.mixed': 'pedra e ferro',
+  'earthEvents.meteorites.seen': 'visto caindo',
+  'earthEvents.meteorites.found': 'encontrado',
+  'earthEvents.meteorites.moon': 'vindo da Lua',
+  'earthEvents.meteorites.mars': 'vindo de Marte',
+  'earthEvents.meteorites.vesta': 'vindo provavelmente de Vesta',
+  'earthEvents.meteorites.unweighed': 'peso não publicado',
   'obs.route': 'Ver a rota percorrida em Marte',
   'obs.satellites': 'Mostrar os satélites em órbita',
   'obs.neighbourhood': 'Ir para a vizinhança solar',

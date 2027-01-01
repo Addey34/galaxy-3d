@@ -2334,6 +2334,21 @@ button {
 .ee-measures {
   margin: 0;
 }
+.ee-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+}
+.ee-search input {
+  min-height: 1.75rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgba(var(--accent), 0.35);
+  border-radius: 0.4rem;
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font-size: 1rem;
+}
 /* Un seul défileur, comme pour la météo : la liste prend la place restante, l'attribution
    reste fixe dessous (cf. la régression de double défilement corrigée au lot 3). */
 #earth-events > .surface-body {

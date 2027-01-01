@@ -151,6 +151,24 @@ export function samplePages() {
   return [...pages].map(([url, word]) => ({ url, word }));
 }
 
+/** Les pages des météorites (lot 50), hors PDF : le catalogue, et le début de la première phrase que `meteorites:generate` cherche. */
+export function meteoritePages() {
+  const { sources, worlds } = JSON.parse(
+    readFileSync(join(ROOT, 'scripts/meteorite-targets.json'), 'utf8')
+  );
+  const pages = new Map([
+    ['https://data.nhm.ac.uk/dataset/metcat', 'Catalogue of Meteorites'],
+  ]);
+  for (const { source, quote } of Object.values(worlds).flatMap(
+    ({ proofs }) => proofs
+  )) {
+    const { url } = sources[source];
+    if (!pages.has(url) && !url.endsWith('.pdf'))
+      pages.set(url, quote.match(/[A-Za-z]{7,}/)[0]);
+  }
+  return [...pages].map(([url, word]) => ({ url, word }));
+}
+
 /**
  * Ce qu'une réponse doit contenir pour que la source soit dite vivante.
  *
@@ -178,6 +196,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: "page d'échantillons",
+  })),
+  ...meteoritePages().map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'page des météorites',
   })),
   {
     prefix: 'https://cneos.jpl.nasa.gov/fireballs/',
@@ -688,6 +711,7 @@ export function derivedSources() {
   for (const { url } of [
     ...interiorPages(),
     ...samplePages(),
+    ...meteoritePages(),
     ...FRONTIER_PAGES,
   ])
     urls.add(url);

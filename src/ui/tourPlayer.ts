@@ -74,8 +74,8 @@ export interface TourExpeditionHost {
   frontiers: Pick<FrontierToggle, 'show' | 'endTour'>;
   /** Les routes des rovers sur Mars (lot 41), celles de leur case. */
   roverRoutes: Pick<RoverRoutesToggle, 'show' | 'endTour'>;
-  /** Les boules de feu (lot 42) : montrées par une visite, rendues à la fin. */
-  earthEvents: Pick<EarthEventsLauncher, 'showFireballs' | 'endTour'>;
+  /** Les boules de feu et les météorites : montrées par une visite, rendues à la fin. */
+  earthEvents: Pick<EarthEventsLauncher, 'showEvents' | 'endTour'>;
   scene: { getBody(name: string): CelestialObject | undefined };
   /** La présence d'un engin dans la scène (GAL-MISSION-EXPLORATION-002) : la même que le bouton « Approcher » de sa fiche. */
   craft: TourCraftHost;
@@ -430,7 +430,7 @@ export function setupTourPlayer(
       case 'setEdition':
       case 'showFrontiers':
       case 'showRoute':
-      case 'showFireballs':
+      case 'showEvents':
       case 'inspectCraft':
       case 'approachCraft':
       case 'wait':
@@ -784,14 +784,22 @@ export function setupTourPlayer(
         if (xrTourBridge.isPresenting()) limit('view');
         else await expedition.frontiers.show(view);
       },
-      showFireballs: (dive) => {
+      showEvents: (layer, dive, frameKm) => {
         if (xrTourBridge.isPresenting()) {
           limit('dive');
           return Promise.resolve(false);
         }
         overlays.closeAll();
-        return expedition.earthEvents.showFireballs(
-          dive && camera.targetName === 'earth' ? placeDive.dive : undefined
+        return expedition.earthEvents.showEvents(
+          layer,
+          dive && camera.targetName === 'earth'
+            ? (place) =>
+                placeDive.dive({
+                  ...place,
+                  diameterKm: frameKm ?? place.diameterKm,
+                })
+            : undefined,
+          typeof dive === 'string' ? dive : undefined
         );
       },
       setEdition: async (body, edition) => {

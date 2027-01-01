@@ -60,18 +60,27 @@ import {
 import { KM_PER_AU } from '@/core/ScaleService';
 import interiors from '@/config/interiorIndex.json';
 import { layerMeasure, type Interior } from '@/core/interior';
+import fallenIndex from '@/config/meteoriteOriginIndex.json';
 import returnedSamples from '@/config/returnedSampleIndex.json';
 import {
   sampleAmount,
   sampleHomes,
   samplesOf,
   sampleTotals,
+  fallenText,
+  type FallenPieces,
   type ReturnedSample,
 } from '@/core/returnedSamples';
 import { distanceDecimals, radiusQuantity } from '@/core/units';
 import { CARD_HEIGHT, CARD_WIDTH } from './socialCard';
 import { messages } from '@/i18n/allDictionaries';
-import { HTML_LANG, LOCALES, LOCALE_PATH, type Locale } from '@/i18n/locales';
+import {
+  HTML_LANG,
+  INTL_LOCALE,
+  LOCALES,
+  LOCALE_PATH,
+  type Locale,
+} from '@/i18n/locales';
 import { displayGain } from '@/config/displayAlbedo';
 import { HALF_TURN_SURFACE_MAPS } from '@/config/mapOrientation';
 
@@ -965,7 +974,10 @@ function samplesSection(body: string, locale: Locale): string {
     returnedSamples.samples as readonly ReturnedSample[],
     body
   );
-  if (samples.length === 0) return '';
+  const fallen = (
+    fallenIndex.worlds as unknown as Record<string, FallenPieces>
+  )[body];
+  if (samples.length === 0 && !fallen) return '';
   const dictionary = messages[locale] as Record<string, string>;
   const text = (key: string, vars: Record<string, string> = {}): string =>
     dictionary[key]!.replace(/\{(\w+)\}/g, (_, name: string) => vars[name]!);
@@ -984,22 +996,36 @@ function samplesSection(body: string, locale: Locale): string {
         })} ${text(`samples.how.${sample.how}`)}`
       )}</li>`
   );
-  const sources = returnedSamples.sources as Record<
+  const sources: Record<
     string,
     { publisher: string; title: string; url: string }
-  >;
-  const links = [...new Set(samples.flatMap((s) => s.sources))].map((key) => {
+  > = { ...returnedSamples.sources, ...fallenIndex.sources };
+  const links = [
+    ...new Set([
+      ...samples.flatMap((s) => s.sources),
+      ...(fallen?.sources ?? []),
+    ]),
+  ].map((key) => {
     const { publisher, title, url } = sources[key]!;
     return `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(`${publisher}, ${title}`)}</a>`;
   });
   const totals = sampleTotals(samples, text, format);
   return (
-    `<h2>${escapeHtml(text('samples.label'))}</h2>` +
-    (totals ? `<p>${escapeHtml(totals)}</p>` : '') +
-    `<ul>${rows.join('')}</ul>` +
+    (samples.length > 0
+      ? `<h2>${escapeHtml(text('samples.label'))}</h2>` +
+        (totals ? `<p>${escapeHtml(totals)}</p>` : '') +
+        `<ul>${rows.join('')}</ul>`
+      : '') +
     sampleHomes(samples, text)
       .map((home) => `<p>${escapeHtml(home)}</p>`)
       .join('') +
+    (fallen
+      ? `<h2>${escapeHtml(text('samples.fallen.label'))}</h2><p>${escapeHtml(
+          fallenText(body, fallen, text, format, (items) =>
+            new Intl.ListFormat(INTL_LOCALE[locale]).format(items)
+          )
+        )}</p>`
+      : '') +
     `<p>${links.join(' ; ')}</p>`
   );
 }

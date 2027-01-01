@@ -87,3 +87,33 @@ export function sampleHomes(
     return `${missions.map((s) => s.mission).join(', ')}. ${sentence}`;
   });
 }
+
+/** Ce qui nous est tombé d'un monde TOUT SEUL (lot 50, `meteoriteOriginIndex.json`). */
+export interface FallenPieces {
+  /** Nombre connu selon la NASA, et poids en tout ; absents de Vesta, dont seul le catalogue compte les pierres. */
+  known: number | null;
+  massKg: number | null;
+  /** Pierres au catalogue du Muséum de Londres, et celles qu'on a vues tomber. */
+  listed: number;
+  fell: number;
+  /** Nom et année de chaque chute vue, quand elles se comptent sur les doigts. */
+  falls: readonly (readonly [string, number])[];
+  sources: readonly string[];
+}
+
+export function fallenText(
+  world: string,
+  pieces: FallenPieces,
+  text: (key: string, vars: Record<string, string>) => string,
+  format: (n: number, digits: number) => string,
+  list: (items: string[]) => string
+): string {
+  return text(`samples.fallen.${world}`, {
+    known: format(pieces.known ?? 0, 0),
+    mass: format(pieces.massKg ?? 0, 0),
+    listed: format(pieces.listed, 0),
+    fell: format(pieces.fell, 0),
+    count: format(pieces.falls.length, 0),
+    falls: list(pieces.falls.map(([name, year]) => `${name} (${year})`)),
+  });
+}

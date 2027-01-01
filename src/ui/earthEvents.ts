@@ -1,6 +1,6 @@
 /**
  * Panneau des ÉVÉNEMENTS TERRESTRES (`#earth-events`) : un interrupteur par couche
- * (séismes USGS, événements naturels NASA EONET, boules de feu du CNEOS), son badge de traçabilité et la liste des
+ * (séismes USGS, événements naturels NASA EONET, boules de feu du CNEOS, météorites du Muséum de Londres), son badge de traçabilité et la liste des
  * événements réellement peints.
  *
  * Calqué sur `weatherLayers.ts` — surface contextuelle du dock, rangées construites en JS,
@@ -114,6 +114,30 @@ export function setupEarthEvents(
     overlay.setEvents(layerId, []);
   };
 
+  /** Un champ qui emmène à l'événement dont on écrit ou choisit le nom. */
+  const searchField = (
+    layer: EarthEventLayer,
+    go: (event: EarthEvent) => void
+  ): { field: HTMLElement; names: HTMLDataListElement } | null => {
+    if (!layer.searchKey) return null;
+    const field = document.createElement('label');
+    field.className = 'ee-search';
+    const input = document.createElement('input');
+    input.type = 'search';
+    const names = document.createElement('datalist');
+    names.id = `ee-names-${layer.id}`;
+    input.setAttribute('list', names.id);
+    input.addEventListener('change', () => {
+      const wanted = input.value.trim().toLowerCase();
+      const event = loaded
+        .get(layer.id)
+        ?.find((e) => eventName(e).toLowerCase() === wanted);
+      if (event) go(event);
+    });
+    field.append(t(layer.searchKey), input, names);
+    return { field, names };
+  };
+
   const formatDate = (ms: number): string =>
     new Date(ms).toISOString().slice(0, 10);
 
@@ -126,7 +150,7 @@ export function setupEarthEvents(
     );
     const parts = [
       eventName(event),
-      formatDate(event.product.validTime.from),
+      event.meteorite?.day ?? formatDate(event.product.validTime.from),
       t(temporalCategoryLabelKey(stamp.category)),
     ];
     if (stamp.ongoing) parts.push(t('earthEvents.ongoing'));
@@ -145,6 +169,8 @@ export function setupEarthEvents(
     badge: HTMLElement;
     list: HTMLElement;
     empty: HTMLElement;
+    /** Les noms proposés par le champ de recherche, si la couche en a un. */
+    names: HTMLDataListElement | null;
   }
   const rows = new Map<EarthEventLayerId, Row>();
 
@@ -168,6 +194,9 @@ export function setupEarthEvents(
 
     const events = loaded.get(layer.id) ?? [];
     row.empty.hidden = events.length > 0;
+    row.names?.replaceChildren(
+      ...events.map((event) => new Option('', eventName(event)))
+    );
     // Y aller change la date, donc refait la liste : la ligne cliquée garde le focus du clavier.
     const active = document.activeElement;
     const focused =
@@ -258,7 +287,14 @@ export function setupEarthEvents(
       const list = document.createElement('ul');
       list.className = 'ee-list';
 
-      detail.append(note, badge, empty, list);
+      const search = visit ? searchField(layer, visit) : null;
+      detail.append(
+        note,
+        badge,
+        ...(search ? [search.field] : []),
+        empty,
+        list
+      );
 
       checkbox.dataset['layer'] = layer.id;
       checkbox.addEventListener('change', () =>
@@ -267,7 +303,15 @@ export function setupEarthEvents(
 
       item.append(row, detail);
       bodyEl.append(item);
-      rows.set(layer.id, { checkbox, detail, busy, badge, list, empty });
+      rows.set(layer.id, {
+        checkbox,
+        detail,
+        busy,
+        badge,
+        list,
+        empty,
+        names: search?.names ?? null,
+      });
       syncRow(layer);
     }
   }

@@ -117,6 +117,17 @@ const FIREBALL_QUANTITIES = [
   'widthM',
 ] as const;
 
+/** Un rectangle de la carte, en degrés : sud, nord, ouest, est. */
+const mapBox = z
+  .object({
+    south: z.number().min(-90).max(90),
+    north: z.number().min(-90).max(90),
+    west: z.number().min(-180).max(180),
+    east: z.number().min(-180).max(180),
+  })
+  .strict()
+  .refine((b) => b.south < b.north && b.west < b.east);
+
 const value = z.discriminatedUnion('kind', [
   z
     .object({
@@ -297,6 +308,29 @@ const value = z.discriminatedUnion('kind', [
       at: z.iso.datetime(),
       quantity: z.enum(FIREBALL_QUANTITIES),
       densityKgM3: z.number().positive().optional(),
+      roundTo: z.number().positive().optional(),
+      decimals,
+    })
+    .strict(),
+  /**
+   * Les météorites VUES tomber dans un rectangle de la carte (lot 50), de `fromYear` à `untilYear` compris, d'après le catalogue livré.
+   * `perMkm2` : par million de km² ; `timesDenser` : par rapport au rectangle de `than` ; `worldwidePerYear` : ce que donnerait la Terre
+   * entière, regardée aussi bien.
+   */
+  z
+    .object({
+      kind: z.literal('meteorites'),
+      box: mapBox,
+      than: mapBox.optional(),
+      fromYear: z.number().int().optional(),
+      untilYear: z.number().int().optional(),
+      quantity: z.enum([
+        'falls',
+        'areaMkm2',
+        'perMkm2',
+        'timesDenser',
+        'worldwidePerYear',
+      ]),
       roundTo: z.number().positive().optional(),
       decimals,
     })

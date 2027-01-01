@@ -1,7 +1,7 @@
 /**
  * Événements terrestres : MODULE DIFFÉRÉ (GAL-PERF-001B-02), importé par `ui/earthEventsLauncher`
  * au premier survol, focus ou clic sur `#earth-events-trigger`. Il regroupe tout ce qui n'a de sens
- * que pour ces couches : les trois sources (`core/earthEventLayers` : USGS, NASA EONET, et l'instantané des boules de feu du CNEOS), le canvas
+ * que pour ces couches : les quatre sources (`core/earthEventLayers` : USGS, NASA EONET, et les relevés livrés des boules de feu et des météorites), le canvas
  * d'instrument, le panneau et le réglage des étiquettes. Rien de tout cela n'est dans le démarrage.
  *
  * `mountEarthEvents` est ATOMIQUE : tout ce qu'il pose (canvas, écouteurs, abonnements, rangée du
@@ -13,6 +13,7 @@ import type { PublicAPI } from '@/SolarSystemApp';
 import {
   earthquakeLayer,
   fireballLayer,
+  meteoriteLayer,
   naturalEventLayer,
 } from '@/core/earthEventLayers';
 import {
@@ -23,15 +24,19 @@ import {
 import { setupEarthEvents, type EarthEventsPanel } from './earthEvents';
 import { EarthEventsOverlay } from './earthEventsOverlay';
 import { setupEventLabelsToggle } from './eventLabelsToggle';
-import type { EarthEvent } from '@/core/earthEvents';
+import type { EarthEvent, EarthEventLayerId } from '@/core/earthEvents';
 import type { DivePlace } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
 
 export interface MountedEarthEvents extends EarthEventsPanel {
   /** Le canvas d'instrument, mis à jour à chaque image par le lanceur. */
   readonly overlay: EarthEventsOverlay;
-  /** La boule de feu la plus proche de cette date, comme un lieu où plonger ; `null` si aucune n'est connue. */
-  fireballPlace(date: Date): Promise<DivePlace | null>;
+  /** La météorite de ce nom, ou l'événement de la couche le plus proche de cette date, comme un lieu où plonger ; `null` si aucun n'est connu. */
+  placeIn(
+    layer: EarthEventLayerId,
+    date: Date,
+    name?: string
+  ): Promise<DivePlace | null>;
 }
 
 export function mountEarthEvents(
@@ -50,8 +55,12 @@ export function mountEarthEvents(
     }
   };
   try {
-    const fireballs = fireballLayer();
-    const layers = [earthquakeLayer(), naturalEventLayer(), fireballs];
+    const layers = [
+      earthquakeLayer(),
+      naturalEventLayer(),
+      fireballLayer(),
+      meteoriteLayer(),
+    ];
     const overlay = new EarthEventsOverlay(layers);
     undo.push(() => overlay.dispose());
     overlay.mount();
@@ -69,11 +78,14 @@ export function mountEarthEvents(
       open: panel.open,
       setLayer: panel.setLayer,
       isOn: panel.isOn,
-      async fireballPlace(date) {
-        const { events } = await fireballs.fetch(date, new Date());
+      async placeIn(id, date, name) {
+        const layer = layers.find((l) => l.id === id)!;
+        const { events } = await layer.fetch(date, new Date());
         const gap = (event: EarthEvent): number =>
           Math.abs(event.product.validTime.from - date.getTime());
-        const nearest = [...events].sort((a, b) => gap(a) - gap(b))[0];
+        const nearest = name
+          ? events.find((event) => event.label === name)
+          : [...events].sort((a, b) => gap(a) - gap(b))[0];
         return nearest ? eventPlace(nearest) : null;
       },
       dispose: rollBack,

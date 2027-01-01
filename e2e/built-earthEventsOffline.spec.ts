@@ -87,7 +87,7 @@ test.describe('avec service worker', () => {
     });
     // L'import dynamique a bien eu lieu, une seule fois, depuis le précache.
     expect(requested, 'import dynamique unique').toHaveLength(1);
-    await expect(page.locator('#earth-events .ee-item')).toHaveCount(3);
+    await expect(page.locator('#earth-events .ee-item')).toHaveCount(4);
     await expect(page.locator('#earth-events-overlay')).toHaveCount(1);
     await expect(page.locator('#event-labels-toggle')).toBeChecked();
   });
@@ -125,7 +125,7 @@ test.describe('sans service worker', () => {
     await expect(page.locator('#earth-events')).toBeVisible({
       timeout: 20_000,
     });
-    await expect(page.locator('#earth-events .ee-item')).toHaveCount(3);
+    await expect(page.locator('#earth-events .ee-item')).toHaveCount(4);
     await expect(page.locator('#earth-events-overlay')).toHaveCount(1);
   });
 });

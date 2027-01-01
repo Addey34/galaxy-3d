@@ -1,0 +1,68 @@
+{
+  "comment": [
+    "LES MÉTÉORITES (lot 50, 2027-01-01). Le catalogue est celui du Muséum de Londres (CC BY-SA), arrêté à juin 2002. Ce qu'il ne dit pas,",
+    "le nombre connu aujourd'hui et le lien entre une famille de pierres et son monde, est déclaré ici AVEC la phrase qui le donne, cherchée",
+    "mot pour mot dans la page : `pnpm meteorites:generate` échoue sinon. `groups` : les familles du catalogue qui viennent de ce monde."
+  ],
+  "sources": {
+    "lunarCompendium": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Lunar Meteorite Compendium",
+      "url": "https://curator.jsc.nasa.gov/antmet/lmc/"
+    },
+    "lunarList": {
+      "publisher": "Washington University in St. Louis",
+      "title": "Lunar meteorites",
+      "url": "https://sites.wustl.edu/meteoritesite/items/lunar-meteorites/"
+    },
+    "martianCompendium": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Martian Meteorite Compendium",
+      "url": "https://curator.jsc.nasa.gov/antmet/mmc/introduction2017update.cfm"
+    },
+    "tissint": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "Martian Meteorite Compendium: Tissint",
+      "url": "https://curator.jsc.nasa.gov/antmet/mmc/Tissint.pdf"
+    },
+    "hedCompendium": {
+      "publisher": "NASA Johnson Space Center",
+      "title": "HED Compendium",
+      "url": "https://curator.jsc.nasa.gov/antmet/hed/index.cfm"
+    },
+    "nasaMeteorites": {
+      "publisher": "NASA",
+      "title": "Meteors and Meteorites: Facts",
+      "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+    }
+  },
+  "worlds": {
+    "moon": {
+      "groups": ["LUN"],
+      "known": 150,
+      "massKg": 417,
+      "proofs": [
+        { "source": "lunarCompendium", "quote": "as of January 2024 there are nearly 150 unique lunar meteorite groups" },
+        { "source": "lunarCompendium", "quote": "The total mass of recognized lunar meteorites is >417 kg" },
+        { "source": "lunarList", "quote": "meteorite has yet been observed as a meteor and then found on the ground" }
+      ]
+    },
+    "mars": {
+      "groups": ["SNC"],
+      "known": 104,
+      "alsoFell": [["Tissint", 2011]],
+      "proofs": [
+        { "source": "martianCompendium", "quote": "last update in 2012 included 62 samples – there are now 104!" },
+        { "source": "lunarList", "quote": "several of the martian meteorites were observed to fall ( Chassigny , Shergotty , Nakhla , Tissint , Zagami )" },
+        { "source": "tissint", "quote": "The Tissint meteorite was seen to fall as a shower over Morocco on July 18, 2011" }
+      ]
+    },
+    "vesta": {
+      "groups": ["HOW", "EUC", "DIO"],
+      "proofs": [
+        { "source": "hedCompendium", "quote": "The howardite, eucrite and diogenite meteorites (HED) are all thought to be derived from 4 Vesta." },
+        { "source": "nasaMeteorites", "quote": "(HED) came from asteroid Vesta in the main asteroid belt between Mars and Jupiter" }
+      ]
+    }
+  }
+}

@@ -230,6 +230,18 @@ const step = z.discriminatedUnion('kind', [
       dive: z.literal(true).optional(),
     })
     .strict(),
+  /**
+   * `showMeteorites` (lot 50) allume les météorites connues à la date de la scène. La Terre est déjà la cible. `dive` : la caméra plonge
+   * sur celle de ce nom, tel que le catalogue l'écrit (un test le confronte au relevé livré). Éteinte à la fin, comme les boules de feu.
+   */
+  z
+    .object({
+      kind: z.literal('showMeteorites'),
+      dive: z.string().min(1).optional(),
+      /** Largeur du cadrage en km, quand le sol montre quelque chose (le cratère de Canyon Diablo). */
+      frameKm: z.number().positive().optional(),
+    })
+    .strict(),
 ]);
 
 /** Les deux formes d'événement qui dépendent d'un corps, cf. `AstronomicalEvent.body`. */

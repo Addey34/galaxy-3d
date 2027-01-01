@@ -1,0 +1,154 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "stones-from-the-sky",
+  "title": {
+    "en": "Meteorites: the stones that fell from the sky",
+    "fr": "Météorites : les pierres tombées du ciel",
+    "es": "Meteoritos: las piedras caídas del cielo",
+    "pt-BR": "Meteoritos: as pedras caídas do céu"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1801-01-01T11:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "distanceRadii": 4.5
+    },
+    {
+      "kind": "showMeteorites"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 January 1801. Almost every circle is a stone that people saw fall from the sky, and that was then found. There are only about fifty. Many scholars do not believe in them: to them, these stones come from volcanoes, or form in the air.",
+        "fr": "1er janvier 1801. Presque chaque cercle est une pierre que des gens ont vue tomber du ciel, et qu’on a ensuite retrouvée. Il n’y en a qu’une cinquantaine. Beaucoup de savants n’y croient pas : pour eux, ces pierres viennent des volcans, ou se forment dans l’air.",
+        "es": "1 de enero de 1801. Casi cada círculo es una piedra que alguien vio caer del cielo y que luego se encontró. Solo hay unas cincuenta. Muchos sabios no lo creen: para ellos, esas piedras vienen de los volcanes, o se forman en el aire.",
+        "pt-BR": "1º de janeiro de 1801. Quase cada círculo é uma pedra que alguém viu cair do céu e que depois foi encontrada. São só umas cinquenta. Muitos sábios não acreditam: para eles, essas pedras vêm dos vulcões, ou se formam no ar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1803-04-27T12:00:00Z"
+      }
+    },
+    {
+      "kind": "showMeteorites",
+      "dive": "L'Aigle"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "L’Aigle, in Normandy, 26 April 1803. Explosions, then a rain of stones. Paris sends a young physicist, Jean-Baptiste Biot. He questions the villagers, compares the stones with the local rock, and concludes: they come from space. After him, almost everyone believes it.",
+        "fr": "L’Aigle, en Normandie, 26 avril 1803. Des explosions, puis une pluie de pierres. Paris envoie un jeune physicien, Jean-Baptiste Biot. Il interroge les villageois, compare les pierres à la roche du pays, et conclut : elles viennent de l’espace. Après lui, presque tout le monde le croit.",
+        "es": "L’Aigle, en Normandía, 26 de abril de 1803. Explosiones y luego una lluvia de piedras. París envía a un joven físico, Jean-Baptiste Biot. Pregunta a los aldeanos, compara las piedras con la roca del lugar y concluye: vienen del espacio. Después de él, casi todo el mundo lo cree.",
+        "pt-BR": "L’Aigle, na Normandia, 26 de abril de 1803. Explosões e depois uma chuva de pedras. Paris envia um jovem físico, Jean-Baptiste Biot. Ele interroga os moradores, compara as pedras com a rocha da região e conclui: elas vêm do espaço. Depois dele, quase todo mundo acredita."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2001-12-15T08:30:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "distanceRadii": 4.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "December 2001. Now there are more than a thousand. Stones fall everywhere, but this map mostly shows where there were people to see them. Turn the globe: Europe and India are covered, the deserts and the great forests almost empty.",
+        "fr": "Décembre 2001. Il y en a maintenant plus de mille. Il en tombe partout, mais cette carte montre surtout où il y avait des gens pour les voir. Faites tourner le globe : l’Europe et l’Inde en sont couvertes, les déserts et les grandes forêts presque vides.",
+        "es": "Diciembre de 2001. Ahora hay más de mil. Caen en todas partes, pero este mapa muestra sobre todo dónde había gente para verlas. Gire el globo: Europa y la India están cubiertas, los desiertos y las grandes selvas casi vacíos.",
+        "pt-BR": "Dezembro de 2001. Agora são mais de mil. Elas caem em todo lugar, mas este mapa mostra sobretudo onde havia gente para vê-las. Gire o globo: a Europa e a Índia estão cobertas, os desertos e as grandes florestas quase vazios."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2001-12-15T19:00:00Z"
+      }
+    },
+    {
+      "kind": "showMeteorites",
+      "dive": "Canyon Diablo",
+      "frameKm": 9
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Canyon Diablo, in Arizona. The heaviest ones are found long after they fell. More than 30 tonnes of iron were picked up here, around a hole 1.2 km wide, below and to the right of the centre. A block of iron and nickel, 30 to 50 metres across, dug it about 50,000 years ago.",
+        "fr": "Canyon Diablo, en Arizona. Les plus lourdes se trouvent longtemps après leur chute. Plus de 30 tonnes de fer ont été ramassées ici, autour d’un trou large de 1,2 km, en bas à droite du centre. Un bloc de fer et de nickel de 30 à 50 mètres l’a creusé il y a environ 50 000 ans.",
+        "es": "Canyon Diablo, en Arizona. Las más pesadas se encuentran mucho después de caer. Aquí se recogieron más de 30 toneladas de hierro, alrededor de un agujero de 1,2 km, abajo a la derecha del centro. Lo abrió hace unos 50 000 años un bloque de hierro y níquel de 30 a 50 metros.",
+        "pt-BR": "Canyon Diablo, no Arizona. As mais pesadas são encontradas muito depois de cair. Mais de 30 toneladas de ferro foram recolhidas aqui, em volta de um buraco de 1,2 km, embaixo, à direita do centro. Um bloco de ferro e níquel de 30 a 50 metros o abriu há cerca de 50 mil anos."
+      }
+    },
+    {
+      "kind": "showMeteorites",
+      "dive": "Allan Hills 84001"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Allan Hills, in Antarctica. Three out of four meteorites in the catalogue come from this continent: on ice, a dark stone shows from far away. This one, found in 1984, weighs 1.9 kg. And it comes from Mars.",
+        "fr": "Les collines d’Allan, en Antarctique. Trois météorites du catalogue sur quatre viennent de ce continent : sur la glace, une pierre sombre se voit de loin. Celle-ci, trouvée en 1984, pèse 1,9 kg. Et elle vient de Mars.",
+        "es": "Las colinas Allan, en la Antártida. Tres de cada cuatro meteoritos del catálogo vienen de este continente: sobre el hielo, una piedra oscura se ve de lejos. Este, encontrado en 1984, pesa 1,9 kg. Y viene de Marte.",
+        "pt-BR": "As colinas Allan, na Antártida. Três em cada quatro meteoritos do catálogo vêm deste continente: sobre o gelo, uma pedra escura se vê de longe. Este, encontrado em 1984, pesa 1,9 kg. E vem de Marte."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mars. Asteroid impacts knocked stones off it, and a few of them reached us. NASA counted 104 in 2017. They are the only pieces of Mars we can hold: no mission has brought any back yet.",
+        "fr": "Mars. Des chocs d’astéroïdes lui ont arraché des pierres, et quelques-unes sont arrivées jusqu’à nous. La NASA en comptait 104 en 2017. Ce sont les seuls morceaux de Mars qu’on puisse tenir : aucune mission n’en a encore rapporté.",
+        "es": "Marte. Choques de asteroides le arrancaron piedras, y unas pocas llegaron hasta nosotros. La NASA contaba 104 en 2017. Son los únicos trozos de Marte que podemos tener en la mano: ninguna misión ha traído todavía.",
+        "pt-BR": "Marte. Choques de asteroides arrancaram pedras dele, e algumas chegaram até nós. A NASA contava 104 em 2017. São os únicos pedaços de Marte que podemos segurar: nenhuma missão trouxe ainda."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Moon. In January 2024, NASA counted more than 417 kg of Moon rock fallen on its own. The astronauts of the six Apollo missions brought back 382. The sky delivers too.",
+        "fr": "La Lune. En janvier 2024, la NASA comptait plus de 417 kg de roches lunaires tombées toutes seules. Les astronautes des six missions Apollo en ont rapporté 382. Le ciel livre aussi.",
+        "es": "La Luna. En enero de 2024, la NASA contaba más de 417 kg de rocas lunares caídas por sí solas. Los astronautas de las seis misiones Apolo trajeron 382. El cielo también reparte.",
+        "pt-BR": "A Lua. Em janeiro de 2024, a NASA contava mais de 417 kg de rochas lunares caídas sozinhas. Os astronautas das seis missões Apollo trouxeram 382. O céu também entrega."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "vesta"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Vesta, an asteroid 500 km wide. A giant impact tore off about a hundredth of its mass, and a whole family of meteorites probably comes from it. Almost all the others come from asteroids too. To look for the one that fell near you: Earth events, then Meteorites.",
+        "fr": "Vesta, un astéroïde de 500 km. Un choc géant lui a arraché environ un centième de sa masse, et toute une famille de météorites en vient sans doute. Presque toutes les autres viennent aussi d’astéroïdes. Pour chercher celle qui est tombée près de chez vous : Événements terrestres, puis Météorites.",
+        "es": "Vesta, un asteroide de 500 km. Un choque gigante le arrancó cerca de una centésima parte de su masa, y toda una familia de meteoritos viene probablemente de él. Casi todos los demás vienen también de asteroides. Para buscar el que cayó cerca de usted: Eventos terrestres y luego Meteoritos.",
+        "pt-BR": "Vesta, um asteroide de 500 km. Um choque gigante arrancou cerca de um centésimo da sua massa, e toda uma família de meteoritos vem provavelmente dele. Quase todos os outros também vêm de asteroides. Para procurar o que caiu perto de você: Eventos terrestres e depois Meteoritos."
+      }
+    }
+  ]
+}

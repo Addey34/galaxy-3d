@@ -6,6 +6,7 @@ import type { PublicAPI } from '@/SolarSystemApp';
 import { DAY_MS } from '@/core/temporal';
 import type { EarthEvent } from '@/core/earthEvents';
 import { massTonnes } from '@/core/fireballs';
+import { meteoriteMass, type Meteorite } from '@/core/meteorites';
 import { createStaleGuard } from '@/core/staleGuard';
 import { convertDistanceKm } from '@/core/units';
 import { formatIsoDay } from '@/core/dateText';
@@ -23,6 +24,8 @@ export interface EarthEventActions {
 
 /** Largeur de terrain cadrée, km : assez pour reconnaître la région et voir arriver une boule de feu. */
 const FRAME_KM = 900;
+/** Une météorite : son lieu est publié à la minute d'arc, soit deux kilomètres. */
+const METEORITE_FRAME_KM = 40;
 /** Au-delà d'un séisme, sa minute : la source l'exclurait si la fenêtre finissait à la seconde même. */
 const AFTER_MS = 60_000;
 
@@ -36,8 +39,23 @@ export function eventName(event: EarthEvent): string {
   return event.fireball ? `${format(event.fireball.energyKt)} kt` : event.label;
 }
 
-/** Les mesures d'une boule de feu, celles que la source donne ; vide pour les autres événements. */
+/** « 37 kg · pierre · vue tomber », et le monde d'où elle vient quand on le sait. */
+function meteoriteFacts(m: Meteorite): string {
+  return [
+    m.grams === null
+      ? t('earthEvents.meteorites.unweighed')
+      : meteoriteMass(m.grams, format),
+    m.matter && t(`earthEvents.meteorites.${m.matter}`),
+    t(`earthEvents.meteorites.${m.seen ? 'seen' : 'found'}`),
+    m.origin && t(`earthEvents.meteorites.${m.origin}`),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+/** Les mesures d'une boule de feu ou d'une météorite, celles que la source donne ; vide pour les autres événements. */
 export function eventMeasures(event: EarthEvent): string {
+  if (event.meteorite) return meteoriteFacts(event.meteorite);
   const ball = event.fireball;
   if (!ball) return '';
   const parts: string[] = [];
@@ -65,7 +83,7 @@ export const eventPlace = (event: EarthEvent): DivePlace => ({
   name: eventName(event),
   lat: event.latitudeDeg,
   lon: event.longitudeDeg,
-  diameterKm: FRAME_KM,
+  diameterKm: event.meteorite ? METEORITE_FRAME_KM : FRAME_KM,
   unmarked: true,
 });
 
@@ -77,20 +95,23 @@ export function createEarthEventVisit(
   const om = api.orbitalMechanics;
   return (event) => {
     const token = guard.issue();
-    const at = event.product.validTime.from + (event.fireball ? 0 : AFTER_MS);
     actions.pause();
-    om.addTimeOffset((at - om.simulationDate.getTime()) / DAY_MS);
+    // Une météorite reste où elle est tombée : la date de la scène ne bouge pas.
+    if (!event.meteorite) {
+      const at = event.product.validTime.from + (event.fireball ? 0 : AFTER_MS);
+      om.addTimeOffset((at - om.simulationDate.getTime()) / DAY_MS);
+      getAnnouncer().announce(
+        t('a11y.dateChanged', {
+          date: formatIsoDay(
+            new Date(at).toISOString().slice(0, 10),
+            getLocale(),
+            intlLocale()
+          ),
+        })
+      );
+    }
     actions.selectBody('earth');
     actions.sync();
-    getAnnouncer().announce(
-      t('a11y.dateChanged', {
-        date: formatIsoDay(
-          new Date(at).toISOString().slice(0, 10),
-          getLocale(),
-          intlLocale()
-        ),
-      })
-    );
     const off = api.animationSystem.onFrame(() => {
       if (!guard.isCurrent(token) || actions.getSelectedBody() !== 'earth')
         return off();
