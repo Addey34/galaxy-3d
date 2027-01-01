@@ -43,6 +43,12 @@ export type DivePlace = Pick<
 /** Durée du vol de la dernière approche, en ms (nulle sous `prefers-reduced-motion`). */
 const DIVE_DURATION_MS = 1600;
 
+/** Plus petit que cela, on descend sous l'altitude plancher des tuiles ordinaires : un module lunaire sur une photo à 50 cm, km. */
+const CLOSE_FRAME_KM = 0.5;
+
+/** À moins de cela du lieu (degrés), le relief mesuré sous la caméra est celui du lieu. */
+const NEAR_DEG = 0.5;
+
 /** Combien de temps (ms) une plongée persistante rejoue le vol avant d'y renoncer. */
 const PERSIST_MS = 60_000;
 
@@ -126,6 +132,8 @@ export function setupPlaceDive(
   let wanted = 0;
   /** Rayon du sol au lieu visé, dans la même unité : l'altitude se compte de là. */
   let wantedGround = 0;
+  /** L'altitude voulue est comptée depuis le sol du lieu, pas depuis le globe moyen. */
+  let grounded = false;
   /** La dernière plongée a décalé l'image : la suivante la remet au centre. */
   let shifted = false;
   /**
@@ -272,18 +280,19 @@ export function setupPlaceDive(
     // L'altitude se compte depuis le SOL du lieu, pas depuis la sphère moyenne : l'ellipsoïde passe
     // 4,7 km plus bas à Vienne. Le relief mesuré n'est connu que sous la caméra, donc au rejeu.
     const figure = object.figureRatioToward(placePoint());
-    const ground = replay
-      ? Math.max(
-          figure,
-          object.getClearanceRadius('explo', placePoint()) /
-            object.getFrameRadius('explo')
-        )
+    // La caméra est-elle déjà au-dessus du lieu ? Alors le sol mesuré sous elle est le bon.
+    const near =
+      Math.abs(shortestAzimuthDelta(view.azimuthDeg, target.azimuthDeg)) <
+        NEAR_DEG && Math.abs(view.polarDeg - target.polarDeg) < NEAR_DEG;
+    const ground = near
+      ? object.getClearanceRadius('explo', placePoint()) /
+        object.getFrameRadius('explo')
       : figure;
     const distance = diveDistance(
       sceneRadius * ground,
       km * ground,
       altitude,
-      oblique ? 0 : undefined
+      oblique || place.diameterKm < CLOSE_FRAME_KM ? 0 : undefined
     );
     if (!(distance > 0)) return false;
 
@@ -296,6 +305,7 @@ export function setupPlaceDive(
     }
     wanted = distance;
     wantedGround = sceneRadius * ground;
+    grounded = near;
     // Le lieu visé reste au centre : sans cela le relevé vers l'horizon le rejette sous l'écran. À
     // l'arrivée oblique, c'est ce relevé qu'on veut.
     if (oblique) cameraSystem.releaseLevelView();
@@ -377,7 +387,9 @@ export function setupPlaceDive(
 
   const reached = (): boolean => {
     const view = cameraSystem.getViewAngles();
+    // Visée de loin, l'altitude a été comptée depuis le globe moyen : le rejeu la compte depuis le sol.
     return (
+      grounded &&
       wanted > 0 &&
       !!view &&
       view.distance - wantedGround <=

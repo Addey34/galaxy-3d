@@ -533,7 +533,7 @@ export interface RegionalEntry {
  * Les IMAGERIES RÉGIONALES (lot 53, pas 4), par corps : plus fines que la base, servies sur sa
  * grille et seulement dans leur couverture. Un corps en porte UNE OU PLUSIEURS, chacune sa
  * couverture (GAL-IMMERSION-003B), et le moteur
- * choisit celle qui s'applique à chaque tuile (`core/regionalImagery.ts::pickRegional`).
+ * choisit celle qui s'applique à chaque tuile (`core/regionalImagery.ts`, `finestRegional` et `servingRegional`).
  *
  * Deux origines de couverture : l'EMPRISE que la fiche déclare (`coverage.bbox`, le rectangle de
  * données de la mosaïque d'un service WMTS), ou, pour une imagerie nationale, les boîtes lues dans
@@ -575,5 +575,11 @@ export const REGIONAL_TILESETS: ReadonlyMap<string, readonly RegionalEntry[]> =
       });
       byBody.set(fiche.body, entries);
     }
+    // De la plus fine à la plus large : une image posée dans une région (Apollo à 50 cm dans Apollo à 5 m) passe devant elle.
+    for (const entries of byBody.values())
+      entries.sort(
+        (a, b) =>
+          b.source.publishedPixelsPerDegree - a.source.publishedPixelsPerDegree
+      );
     return byBody;
   })();

@@ -37,7 +37,7 @@
     },
     {
       "kind": "showRoute",
-      "rover": "Spirit"
+      "route": "Spirit"
     },
     {
       "kind": "caption",
@@ -56,7 +56,7 @@
     },
     {
       "kind": "showRoute",
-      "rover": "Opportunity"
+      "route": "Opportunity"
     },
     {
       "kind": "caption",
@@ -75,7 +75,7 @@
     },
     {
       "kind": "showRoute",
-      "rover": "Opportunity"
+      "route": "Opportunity"
     },
     {
       "kind": "caption",
@@ -94,7 +94,7 @@
     },
     {
       "kind": "showRoute",
-      "rover": "Curiosity"
+      "route": "Curiosity"
     },
     {
       "kind": "caption",
@@ -113,7 +113,7 @@
     },
     {
       "kind": "showRoute",
-      "rover": "Perseverance"
+      "route": "Perseverance"
     },
     {
       "kind": "caption",
@@ -125,12 +125,31 @@
       }
     },
     {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2024-01-20T04:06:47Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Ingenuity"
+    },
+    {
       "kind": "caption",
       "text": {
-        "en": "To see a route again, open the card of Mars, choose one of these four robots in the list of landing sites, then “See its route”. The line stops at the date on the clock. Curiosity and Perseverance are still driving: their lines stop at the day of our last reading.",
-        "fr": "Pour revoir une route, ouvrez la fiche de Mars, choisissez l’un de ces quatre robots dans la liste des sites d’atterrissage, puis « Voir sa route ». La ligne s’arrête à la date de l’horloge. Curiosity et Perseverance roulent encore : leurs lignes s’arrêtent au jour de notre dernier relevé.",
-        "es": "Para volver a ver una ruta, abra la ficha de Marte, elija uno de estos cuatro robots en la lista de lugares de aterrizaje y luego «Ver su ruta». La línea se detiene en la fecha del reloj. Curiosity y Perseverance siguen rodando: sus líneas terminan el día de nuestra última lectura.",
-        "pt-BR": "Para rever uma rota, abra a ficha de Marte, escolha um destes quatro robôs na lista de locais de pouso e depois “Ver a rota dele”. A linha para na data do relógio. O Curiosity e o Perseverance ainda estão rodando: suas linhas param no dia da nossa última leitura."
+        "en": "20 January 2024. Perseverance did not travel alone: it had put a small helicopter on the ground. Ingenuity was meant to fly five times at most. It flew 72 times and covered 18 km. Its line is dotted, because a flight leaves no track. On the evening of 18 January, in California, it landed for the last time, with its blades damaged.",
+        "fr": "20 janvier 2024. Perseverance n’a pas voyagé seul : il avait posé au sol un petit hélicoptère. Ingenuity devait voler cinq fois au plus. Il a volé 72 fois et parcouru 18 km. Sa ligne est en pointillé, parce qu’un vol ne laisse pas de trace. Le 18 janvier au soir, heure de Californie, il s’est posé pour la dernière fois, les pales abîmées.",
+        "es": "20 de enero de 2024. Perseverance no viajó solo: había dejado en el suelo un pequeño helicóptero. Ingenuity debía volar cinco veces como máximo. Voló 72 veces y recorrió 18 km. Su línea es de puntos, porque un vuelo no deja huella. El 18 de enero por la tarde, hora de California, se posó por última vez, con las palas dañadas.",
+        "pt-BR": "20 de janeiro de 2024. O Perseverance não viajou sozinho: ele havia colocado no chão um pequeno helicóptero. O Ingenuity devia voar no máximo cinco vezes. Voou 72 vezes e percorreu 18 km. Sua linha é pontilhada, porque um voo não deixa rastro. Em 18 de janeiro à noite, no horário da Califórnia, ele pousou pela última vez, com as pás danificadas."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "To see a route again, open the card of Mars, choose one of these robots in the list of landing sites, then “See its route”. The line stops at the date on the clock. Curiosity and Perseverance are still driving: their lines stop at the day of our last reading.",
+        "fr": "Pour revoir une route, ouvrez la fiche de Mars, choisissez l’un de ces robots dans la liste des sites d’atterrissage, puis « Voir sa route ». La ligne s’arrête à la date de l’horloge. Curiosity et Perseverance roulent encore : leurs lignes s’arrêtent au jour de notre dernier relevé.",
+        "es": "Para volver a ver una ruta, abra la ficha de Marte, elija uno de estos robots en la lista de lugares de aterrizaje y luego «Ver su ruta». La línea se detiene en la fecha del reloj. Curiosity y Perseverance siguen rodando: sus líneas terminan el día de nuestra última lectura.",
+        "pt-BR": "Para rever uma rota, abra a ficha de Marte, escolha um destes robôs na lista de locais de pouso e depois “Ver a rota dele”. A linha para na data do relógio. O Curiosity e o Perseverance ainda estão rodando: suas linhas param no dia da nossa última leitura."
       }
     }
   ]

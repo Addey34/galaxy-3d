@@ -86,7 +86,8 @@ import {
 } from './regionalImage';
 import {
   maxLevelFor,
-  pickRegional,
+  finestRegional,
+  servingRegional,
   regionalMaxLevel,
   regionalServedLevel,
   baseCrop,
@@ -121,6 +122,7 @@ import {
 } from '@/core/layerDistances';
 import { prefersReducedMotion } from '@/utils/reducedMotion';
 
+import { tileTone } from './tileTone';
 import { SurfaceTile } from './SurfaceTile';
 import { hasDebugFlag } from '@/utils/debugFlags';
 import { isTileRetryPending } from '@/core/tileRetry';
@@ -172,6 +174,9 @@ export interface SurfaceHost {
    * ne jamais passer sous le relief. Optionnel : un hôte d'essai peut l'ignorer.
    */
   setMeasuredGroundRadiusKm?(km: number | null): void;
+  /** La clarté de l'image sous la visée (`tileTone`), lue seulement pour un monde sans air (`airless`). */
+  setGroundTone?(tone: number | null): void;
+  readonly airless?: boolean;
   /**
    * OBSERVÉE AUSSI DE L'INTÉRIEUR (GAL-EARTH-ATMOSPHERE-003) : une coque posée AU-DESSUS d'un sol (les
    * nuages) se voit encore quand la caméra passe dessous. L'hôte rend alors le rayon de ce sol en rapport
@@ -757,6 +762,13 @@ export class PlanetarySurfaceEngine {
 
   /** Branche l'imagerie régionale du corps attaché, ou la retire (`null`). */
   setRegional(regionals: readonly RegionalBinding[] | null): void {
+    // Rappelé à CHAQUE image par l'hôte : les mêmes régions ne remettent pas le plancher d'approche à zéro. Elles le faisaient, et la
+    // caméra remontait dès qu'un niveau fin manquait un instant (lot 44).
+    if (
+      regionals === this._regionals ||
+      (!regionals && !this._regionals.length)
+    )
+      return;
     this._regionals = regionals ?? [];
     this._floorLevel = 0;
   }
@@ -781,7 +793,7 @@ export class PlanetarySurfaceEngine {
     const entry =
       regionals.length === 1
         ? regionals[0]!
-        : pickRegional(regionals, index, tileset.matrix);
+        : servingRegional(regionals, index, tileset.matrix);
     if (
       !entry ||
       !servedByRegion(index, tileset.matrix, tileset.maxLevel, entry.source)
@@ -983,52 +995,43 @@ export class PlanetarySurfaceEngine {
     const shown = this._shownUnder(centre, servedLevel);
     const servedData = shown?.regional ? shown.dataLevel : tileset.maxLevel;
     let target = tileset.maxLevel;
+    // Des régions emboîtées (50 cm dans 5 m) se relaient sous la visée : la plus fine dit jusqu'où descendre, la plus large par quel
+    // niveau commencer.
+    let deepest = tileset.maxLevel;
+    let first = Infinity;
+    const servedAt = (level: number, source: RegionalSource): boolean =>
+      servedByRegion(
+        tileIndexAt(
+          level,
+          centre.latitudeDeg,
+          centre.longitudeDeg,
+          tileset.matrix
+        ),
+        tileset.matrix,
+        tileset.maxLevel,
+        source
+      );
     for (const entry of this._activeRegionals()) {
       const regionalMax = regionalServedLevel(
         tileset.matrix,
         entry.source.publishedPixelsPerDegree,
         entry.tileset.maxLevel
       );
-      if (
-        servedByRegion(
-          tileIndexAt(
-            regionalMax,
-            centre.latitudeDeg,
-            centre.longitudeDeg,
-            tileset.matrix
-          ),
-          tileset.matrix,
-          tileset.maxLevel,
-          entry.source
-        )
-      ) {
-        // Sans tuile régionale peinte, le premier pas est le PREMIER niveau que la région sert
-        // sous la visée : une emprise plus étroite que les tuiles des niveaux suivant la base n'en
-        // sert aucune avant un niveau plus fin (Apollo 11 : le 11 ; sans cela le plancher restait
-        // au niveau de la base plus un, et la région n'était jamais demandée).
-        let first = tileset.maxLevel + 1;
-        while (
-          first < regionalMax &&
-          !servedByRegion(
-            tileIndexAt(
-              first,
-              centre.latitudeDeg,
-              centre.longitudeDeg,
-              tileset.matrix
-            ),
-            tileset.matrix,
-            tileset.maxLevel,
-            entry.source
-          )
-        )
-          first += 1;
-        target = Math.min(
-          regionalMax,
-          servedData > tileset.maxLevel ? servedData + 1 : first
-        );
-        break;
-      }
+      if (!servedAt(regionalMax, entry.source)) continue;
+      // Sans tuile régionale peinte, le premier pas est le PREMIER niveau que la région sert
+      // sous la visée : une emprise plus étroite que les tuiles des niveaux suivant la base n'en
+      // sert aucune avant un niveau plus fin (Apollo 11 : le 11 ; sans cela le plancher restait
+      // au niveau de la base plus un, et la région n'était jamais demandée).
+      let level = tileset.maxLevel + 1;
+      while (level < regionalMax && !servedAt(level, entry.source)) level += 1;
+      deepest = Math.max(deepest, regionalMax);
+      first = Math.min(first, level);
     }
+    if (deepest > tileset.maxLevel)
+      target = Math.min(
+        deepest,
+        servedData > tileset.maxLevel ? servedData + 1 : first
+      );
     // Le plancher ne se relâche QUE par du peint, et ne se referme jamais d'un coup : un niveau
     // fin qui disparaît un instant (tuile voisine pas encore arrivée) le garde, et la sortie de la
     // couverture le relève d'un niveau à la fois, sans repousser la caméra de seize fois sa hauteur.
@@ -1202,7 +1205,7 @@ export class PlanetarySurfaceEngine {
                 const entry =
                   regionals.length === 1
                     ? regionals[0]!
-                    : pickRegional(regionals, index, tileset.matrix);
+                    : finestRegional(regionals, index, tileset.matrix);
                 return entry
                   ? maxLevelFor(
                       index,
@@ -1542,6 +1545,25 @@ export class PlanetarySurfaceEngine {
     }
   }
 
+  /** La clarté du carreau posé le plus fin sous ce point, ou `null`. */
+  private _toneAt(
+    centre: { latitudeDeg: number; longitudeDeg: number },
+    tileset: SurfaceTileset,
+    level: number
+  ): number | null {
+    for (let l = level; l >= 0; l -= 1) {
+      const index = tileIndexAt(
+        l,
+        centre.latitudeDeg,
+        centre.longitudeDeg,
+        tileset.matrix
+      );
+      const tone = this._tiles.get(this._key(index))?.tone;
+      if (tone !== undefined && tone !== null) return tone;
+    }
+    return null;
+  }
+
   private _publishState(
     tileset: SurfaceTileset,
     level: number,
@@ -1559,6 +1581,8 @@ export class PlanetarySurfaceEngine {
         ? null
         : this._heights.manifest.datumRadiusKm + ground / 1000);
     this._host?.setMeasuredGroundRadiusKm?.(this._measuredGroundKm);
+    if (this._host?.airless)
+      this._host.setGroundTone?.(this._toneAt(centre, tileset, level));
     // Les carreaux VOULUS déjà peints (plusieurs niveaux depuis le quadtree) ; à défaut, ceux
     // de la génération précédente encore en place.
     let painted = 0;
@@ -1886,6 +1910,23 @@ export class PlanetarySurfaceEngine {
         ? this._measuredGroundKm / this._radiusKm
         : 1;
 
+    /** Rayon du sol posé en ce point, en rayons de la sphère rendue ; `null` tant que sa tuile de hauteurs n'est pas là. */
+    const measuredLift = (
+      latitudeDeg: number,
+      longitudeDeg: number,
+      level: number
+    ): number | null => {
+      if (!this._heights || this._radiusKm <= 0) return null;
+      const metres = this._groundElevationAt(
+        { latitudeDeg, longitudeDeg },
+        level
+      );
+      return metres === null
+        ? null
+        : (this._heights.manifest.datumRadiusKm + metres / 1000) /
+            this._radiusKm;
+    };
+
     const nearest = (index: TileIndex) => {
       const b = tileBounds(index, tileset.matrix);
       // La longitude de la caméra ramenée au tour le plus proche du carreau.
@@ -1914,13 +1955,26 @@ export class PlanetarySurfaceEngine {
         if (angularDistance(centre, n.latitudeDeg, n.longitudeDeg) > horizon)
           return false;
         const b = n.bounds;
-        const middle = point((b.north + b.south) / 2, (b.west + b.east) / 2);
+        const [latitudeDeg, longitudeDeg] = [
+          (b.north + b.south) / 2,
+          (b.west + b.east) / 2,
+        ];
+        const middle = point(latitudeDeg, longitudeDeg);
         let r = 0;
         for (const la of [b.north, (b.north + b.south) / 2, b.south])
           for (const lo of [b.west, (b.west + b.east) / 2, b.east])
             r = Math.max(r, middle.distanceTo(point(la, lo)));
+        // Le relief du carreau est lu : il s'écarte de son centre d'au plus sa propre taille (une pente de 45°). Sans lui, la plus haute
+        // montagne de tous les mondes : à 300 m du sol, cette marge de 22 km donnait le budget à des carreaux hors champ, et un
+        // téléphone gardait une image quatre fois trop grossière des sites d'Apollo (lot 44).
+        const lift = measuredLift(latitudeDeg, longitudeDeg, index.level);
+        if (lift !== null)
+          middle.sub(this._bodyWorld).multiplyScalar(lift).add(this._bodyWorld);
         this._sphere.center.copy(middle);
-        this._sphere.radius = r + reliefUnits;
+        this._sphere.radius =
+          lift === null
+            ? r + reliefUnits
+            : Math.min(r * Math.SQRT2, r + reliefUnits);
         return this._frustum.intersectsSphere(this._sphere);
       },
       pixelsPerTexel: (index) => {
@@ -1929,18 +1983,9 @@ export class PlanetarySurfaceEngine {
         // la caméra à 7,5 km du sol se croyait à 27 km, voyait 0,57 pixel par texel et ne subdivisait
         // jamais plus fin que le niveau 11 (mesuré 2026-11-20). L'altitude est celle du relief posé
         // sous CE point quand sa tuile de hauteurs est chargée ; à défaut, celle du sol sous la visée.
-        const elevationM =
-          this._heights && this._radiusKm > 0
-            ? this._groundElevationAt(
-                { latitudeDeg: n.latitudeDeg, longitudeDeg: n.longitudeDeg },
-                index.level
-              )
-            : null;
         const lift =
-          elevationM !== null && this._heights
-            ? (this._heights.manifest.datumRadiusKm + elevationM / 1000) /
-              this._radiusKm
-            : groundLift;
+          measuredLift(n.latitudeDeg, n.longitudeDeg, index.level) ??
+          groundLift;
         const lifted = point(n.latitudeDeg, n.longitudeDeg).sub(
           this._bodyWorld
         );
@@ -2980,6 +3025,7 @@ export class PlanetarySurfaceEngine {
       this._decorate?.(tile.mesh.material as THREE.Material);
       // Arrivé après que la vue l'a quitté : posé SANS fondu, masqué, gardé pour le retour.
       const stillWanted = this._wanted.has(key);
+      if (host.airless && host.setGroundTone) tile.tone = tileTone(bitmap!);
       tile.setTexture(
         texture,
         compareBitmap ? textureOf(compareBitmap) : undefined,

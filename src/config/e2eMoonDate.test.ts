@@ -35,7 +35,8 @@ export function undatedMoonBoots(source: string): number[] {
       .filter(({ line }) => !/\.(toBe|toMatch|toContain)\(/.test(line))
       .filter(({ line }) =>
         [...line.matchAll(MOON_PAGE)].some(
-          (m) => !m[2]!.includes('MOON_SCENE_DATE')
+          // Une date écrite en clair fixe la scène tout autant (le premier pas d'Apollo 11, lot 44).
+          (m) => !/MOON_SCENE_DATE|date=\d{4}-\d\d-\d\dT/.test(m[2]!)
         )
       )
       .map(({ k }) => k)
@@ -48,6 +49,9 @@ describe('scènes lunaires de la suite e2e', () => {
     expect(undatedMoonBoots("await boot(page, '?body=moon');")).toEqual([1]);
     expect(
       undatedMoonBoots('await boot(page, `moon/?date=${MOON_SCENE_DATE}`);')
+    ).toEqual([]);
+    expect(
+      undatedMoonBoots("goto('/?body=moon&date=1969-07-21T04:00:00Z')")
     ).toEqual([]);
     // Écrit sur plusieurs lignes, la chaîne seule suffit à le reconnaître.
     expect(

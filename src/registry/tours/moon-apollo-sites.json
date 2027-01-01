@@ -13,44 +13,64 @@
       "mode": "explo"
     },
     {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-01-06T00:00:00Z"
+      }
+    },
+    {
       "kind": "flyTo",
       "body": "moon"
     },
     {
       "kind": "caption",
       "text": {
-        "en": "The Apollo 12, 14, 15, 16 and 17 landing sites, in 5 m imagery from the Lunar Reconnaissance Orbiter Camera (Narrow Angle Camera). Galaxy cuts into tiles the controlled mosaics that NASA, the Goddard Space Flight Center and Arizona State University publish in the Planetary Data System, and draws each one only over the ground it covers; elsewhere the global LRO mosaic stays. The images were taken between 2009 and 2012 with the Sun low, so the shadows are those of the day of the image, not the lighting of the scene date. No lander, equipment or track is drawn: NASA’s own images and records document them. The tour switches to Exploration mode, at true scale. Apollo 11 has its own tour.",
-        "fr": "Les sites d’atterrissage d’Apollo 12, 14, 15, 16 et 17, en imagerie à 5 m de la Lunar Reconnaissance Orbiter Camera (Narrow Angle Camera). Galaxy découpe en tuiles les mosaïques contrôlées que la NASA, le Goddard Space Flight Center et l’Arizona State University publient dans le Planetary Data System, et ne dessine chacune que sur le sol qu’elle couvre ; ailleurs, la mosaïque mondiale de LRO reste. Les images ont été prises entre 2009 et 2012, le Soleil bas : les ombres sont celles du jour de l’image, pas l’éclairage de la date de la scène. Aucun module, équipement ni trace n’est dessiné : les images et les archives de la NASA les documentent. La visite passe en mode Exploration, à l’échelle réelle. Apollo 11 a sa propre visite.",
-        "es": "Los sitios de alunizaje del Apolo 12, 14, 15, 16 y 17, en imágenes de 5 m de la Lunar Reconnaissance Orbiter Camera (Narrow Angle Camera). Galaxy corta en teselas los mosaicos controlados que la NASA, el Goddard Space Flight Center y la Arizona State University publican en el Planetary Data System, y dibuja cada uno solo sobre el suelo que cubre; en el resto queda el mosaico global de LRO. Las imágenes se tomaron entre 2009 y 2012 con el Sol bajo, así que las sombras son las del día de la imagen, no la iluminación de la fecha de la escena. No se dibuja ningún módulo, equipo ni huella: las imágenes y los archivos de la NASA los documentan. La visita pasa al modo Exploración, a escala real. El Apolo 11 tiene su propia visita.",
-        "pt-BR": "Os locais de pouso da Apollo 12, 14, 15, 16 e 17, em imagens de 5 m da Lunar Reconnaissance Orbiter Camera (Narrow Angle Camera). A Galaxy corta em blocos os mosaicos controlados que a NASA, o Goddard Space Flight Center e a Arizona State University publicam no Planetary Data System, e desenha cada um apenas sobre o solo que cobre; no resto, fica o mosaico global da LRO. As imagens foram obtidas entre 2009 e 2012 com o Sol baixo, então as sombras são as do dia da imagem, não a iluminação da data da cena. Nenhum módulo, equipamento ou rastro é desenhado: as imagens e os arquivos da NASA os documentam. A visita passa para o modo Exploração, em escala real. A Apollo 11 tem a sua própria visita."
+        "en": "Six crews landed on the Moon between 1969 and 1972. From its orbit, between 2009 and 2012, the LRO probe took pictures of their sites so fine that you can see what they left behind: the lower half of each lander. Galaxy draws nothing on top: everything you are about to see is in the pictures, with the shadows of the day they were taken. Let’s go down.",
+        "fr": "Six équipages se sont posés sur la Lune entre 1969 et 1972. Depuis son orbite, entre 2009 et 2012, la sonde LRO a photographié leurs sites si finement qu’on y voit ce qu’ils ont laissé : la moitié basse de chaque module. Galaxy ne dessine rien par-dessus : tout ce que vous allez voir est sur les photos, avec les ombres du jour où elles ont été prises. Descendons.",
+        "es": "Seis tripulaciones se posaron en la Luna entre 1969 y 1972. Desde su órbita, entre 2009 y 2012, la sonda LRO fotografió sus sitios con tanta finura que se ve lo que dejaron: la mitad inferior de cada módulo. Galaxy no dibuja nada encima: todo lo que va a ver está en las fotos, con las sombras del día en que se tomaron. Bajemos.",
+        "pt-BR": "Seis tripulações pousaram na Lua entre 1969 e 1972. De sua órbita, entre 2009 e 2012, a sonda LRO fotografou esses locais com tanta nitidez que se vê o que elas deixaram: a metade de baixo de cada módulo. O Galaxy não desenha nada por cima: tudo o que você vai ver está nas fotos, com as sombras do dia em que foram feitas. Vamos descer."
       }
     },
     {
       "kind": "diveTo",
-      "place": "Snowman",
-      "frameKm": 3
+      "place": "Apollo 11",
+      "frameKm": 0.15
     },
     {
       "kind": "caption",
       "text": {
-        "en": "Snowman, an astronaut-named feature of the Apollo 12 site in the IAU gazetteer (approved in 1973), framed about 3 km wide. This mosaic is made from images taken on 31 May 2012, with the Sun about 72° to 73° from the vertical; the source images are about 1.1 m per pixel, and the 5 m version is the one shown. Under the imagery the relief is a global grid, much coarser than the pictures.",
-        "fr": "Snowman, un élément nommé par les astronautes du site d’Apollo 12 dans le gazetteer de l’UAI (approuvé en 1973), cadré sur environ 3 km de large. Cette mosaïque est faite d’images prises le 31 mai 2012, le Soleil à environ 72° à 73° de la verticale ; les images sources font environ 1,1 m par pixel, et c’est la version à 5 m qui est montrée. Sous l’imagerie, le relief est une grille mondiale, bien plus grossière que les images.",
-        "es": "Snowman, un elemento nombrado por los astronautas del sitio del Apolo 12 en el gazetteer de la UAI (aprobado en 1973), encuadrado en unos 3 km de ancho. Este mosaico está hecho con imágenes tomadas el 31 de mayo de 2012, con el Sol a unos 72° a 73° de la vertical; las imágenes de origen miden unos 1,1 m por píxel, y se muestra la versión de 5 m. Bajo las imágenes, el relieve es una malla global, mucho más gruesa que las imágenes.",
-        "pt-BR": "Snowman, um elemento nomeado pelos astronautas do local da Apollo 12 no gazetteer da UAI (aprovado em 1973), enquadrado em cerca de 3 km de largura. Este mosaico é feito de imagens obtidas em 31 de maio de 2012, com o Sol a cerca de 72° a 73° da vertical; as imagens de origem têm cerca de 1,1 m por pixel, e a versão de 5 m é a que se mostra. Sob as imagens, o relevo é uma grade global, bem mais grossa que as imagens."
+        "en": "Apollo 11, July 1969. The bright spot and its shadow are the lower half of the lander, which served as a launch pad for the way home. The two small dots to the south are a quake detector and a mirror, set down by Neil Armstrong and Buzz Aldrin. Observatories still aim lasers at that mirror to measure how far away the Moon is.",
+        "fr": "Apollo 11, juillet 1969. Le point clair et son ombre, c’est la moitié basse du module, qui a servi de rampe de lancement pour le retour. Les deux petits points au sud sont un détecteur de séismes et un miroir, posés par Neil Armstrong et Buzz Aldrin. Des observatoires visent encore ce miroir au laser pour mesurer la distance de la Lune.",
+        "es": "Apolo 11, julio de 1969. El punto claro y su sombra son la mitad inferior del módulo, que sirvió de plataforma de lanzamiento para la vuelta. Los dos puntitos al sur son un detector de terremotos y un espejo, colocados por Neil Armstrong y Buzz Aldrin. Los observatorios aún apuntan láseres a ese espejo para medir la distancia de la Luna.",
+        "pt-BR": "Apollo 11, julho de 1969. O ponto claro e sua sombra são a metade de baixo do módulo, que serviu de plataforma de lançamento para a volta. Os dois pontinhos ao sul são um detector de tremores e um espelho, colocados por Neil Armstrong e Buzz Aldrin. Observatórios ainda apontam lasers para esse espelho para medir a distância da Lua."
       }
     },
     {
       "kind": "diveTo",
-      "place": "Cone",
-      "frameKm": 3
+      "place": "Apollo 12",
+      "frameKm": 0.2
     },
     {
       "kind": "caption",
       "text": {
-        "en": "Cone, an astronaut-named feature of the Apollo 14 site (IAU, 1973), framed about 3 km wide. The mosaic is a narrow strip made from images taken between July 2009 and July 2012, with the Sun 68° to 76° from the vertical; beyond the strip’s edge the global image takes over. The source images are about 1.0 m per pixel.",
-        "fr": "Cone, un élément nommé par les astronautes du site d’Apollo 14 (UAI, 1973), cadré sur environ 3 km de large. La mosaïque est une bande étroite faite d’images prises entre juillet 2009 et juillet 2012, le Soleil à 68° à 76° de la verticale ; au-delà du bord de la bande, l’image mondiale reprend. Les images sources font environ 1,0 m par pixel.",
-        "es": "Cone, un elemento nombrado por los astronautas del sitio del Apolo 14 (UAI, 1973), encuadrado en unos 3 km de ancho. El mosaico es una franja estrecha hecha con imágenes tomadas entre julio de 2009 y julio de 2012, con el Sol a 68° a 76° de la vertical; más allá del borde de la franja vuelve la imagen global. Las imágenes de origen miden unos 1,0 m por píxel.",
-        "pt-BR": "Cone, um elemento nomeado pelos astronautas do local da Apollo 14 (UAI, 1973), enquadrado em cerca de 3 km de largura. O mosaico é uma faixa estreita feita de imagens obtidas entre julho de 2009 e julho de 2012, com o Sol a 68° a 76° da vertical; além da borda da faixa, a imagem global retoma. As imagens de origem têm cerca de 1,0 m por pixel."
+        "en": "Apollo 12, November 1969. The thin dark threads around the lander are the paths of the astronauts: their boots stirred up darker dust. Pete Conrad and Alan Bean walked from here to Surveyor 3, a robot that had landed 160 m away in April 1967.",
+        "fr": "Apollo 12, novembre 1969. Les minces fils sombres autour du module sont les sentiers des astronautes : leurs bottes ont remué une poussière plus foncée. D’ici, Pete Conrad et Alan Bean sont allés à pied jusqu’à Surveyor 3, un robot posé à 160 m de là en avril 1967.",
+        "es": "Apolo 12, noviembre de 1969. Los finos hilos oscuros alrededor del módulo son los senderos de los astronautas: sus botas removieron un polvo más oscuro. Desde aquí, Pete Conrad y Alan Bean fueron a pie hasta Surveyor 3, un robot que se había posado a 160 m en abril de 1967.",
+        "pt-BR": "Apollo 12, novembro de 1969. Os finos fios escuros em volta do módulo são os caminhos dos astronautas: suas botas revolveram uma poeira mais escura. Daqui, Pete Conrad e Alan Bean foram a pé até o Surveyor 3, um robô que havia pousado a 160 m dali em abril de 1967."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Apollo 14",
+      "frameKm": 0.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Apollo 14, February 1971. Here too, dark paths leave the lander: to the west, where Alan Shepard and Edgar Mitchell set up their instruments, and to the east, towards the crater Cone, where they pulled a cart on foot for more than a kilometre.",
+        "fr": "Apollo 14, février 1971. Ici aussi, des sentiers sombres partent du module : vers l’ouest, où Alan Shepard et Edgar Mitchell ont installé leurs appareils, et vers l’est, en direction du cratère Cone, où ils ont tiré une charrette à pied sur plus d’un kilomètre.",
+        "es": "Apolo 14, febrero de 1971. También aquí salen del módulo senderos oscuros: hacia el oeste, donde Alan Shepard y Edgar Mitchell instalaron sus instrumentos, y hacia el este, en dirección al cráter Cone, adonde tiraron de un carrito a pie durante más de un kilómetro.",
+        "pt-BR": "Apollo 14, fevereiro de 1971. Aqui também, caminhos escuros saem do módulo: para o oeste, onde Alan Shepard e Edgar Mitchell instalaram seus aparelhos, e para o leste, em direção à cratera Cone, para onde puxaram um carrinho a pé por mais de um quilômetro."
       }
     },
     {
@@ -61,38 +81,52 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Rima Hadley, listed at 116.1 km by the IAU, a length on the map, framed about 14 km wide. The astronaut-named features of the Apollo 15 site lie beside it. The images were taken on 22 November 2012, with the Sun 68° to 70° from the vertical; the source images are about 1.4 m per pixel. Around the rille the relief is finer than elsewhere on the Moon: LOLA laser altimeter measurements, sampled at about 30 m per pixel in the source and drawn here at about 80 m.",
-        "fr": "Rima Hadley, listée à 116,1 km par l’UAI, une longueur sur la carte, cadrée sur environ 14 km de large. Les éléments nommés par les astronautes du site d’Apollo 15 se trouvent à côté. Les images ont été prises le 22 novembre 2012, le Soleil à 68° à 70° de la verticale ; les images sources font environ 1,4 m par pixel. Autour de la rille, le relief est plus fin qu’ailleurs sur la Lune : des mesures de l’altimètre laser LOLA, échantillonnées à environ 30 m par pixel dans la source et dessinées ici à environ 80 m.",
-        "es": "Rima Hadley, con 116,1 km según la UAI, una longitud sobre el mapa, encuadrada en unos 14 km de ancho. Los elementos nombrados por los astronautas del sitio del Apolo 15 están a su lado. Las imágenes se tomaron el 22 de noviembre de 2012, con el Sol a 68° a 70° de la vertical; las imágenes de origen miden unos 1,4 m por píxel. Alrededor de la grieta el relieve es más fino que en el resto de la Luna: medidas del altímetro láser LOLA, muestreadas a unos 30 m por píxel en la fuente y dibujadas aquí a unos 80 m.",
-        "pt-BR": "Rima Hadley, com 116,1 km segundo a UAI, um comprimento no mapa, enquadrada em cerca de 14 km de largura. Os elementos nomeados pelos astronautas do local da Apollo 15 ficam ao lado dela. As imagens foram obtidas em 22 de novembro de 2012, com o Sol a 68° a 70° da vertical; as imagens de origem têm cerca de 1,4 m por pixel. Ao redor da fenda, o relevo é mais fino que no resto da Lua: medições do altímetro a laser LOLA, amostradas a cerca de 30 m por pixel na fonte e desenhadas aqui a cerca de 80 m."
+        "en": "Apollo 15, July 1971, beside Rima Hadley, a winding valley 116 km long. It was the first crew to bring a car, so they could drive to its edge. Around the valley, the relief you see was measured by LRO’s laser.",
+        "fr": "Apollo 15, juillet 1971, à côté de Rima Hadley, une vallée sinueuse longue de 116 km. C’est le premier équipage à avoir emporté une voiture, pour rouler jusqu’à son bord. Autour de la vallée, le relief que vous voyez a été mesuré par le laser de LRO.",
+        "es": "Apolo 15, julio de 1971, junto a Rima Hadley, un valle sinuoso de 116 km de largo. Fue la primera tripulación que llevó un coche, para conducir hasta su borde. Alrededor del valle, el relieve que ve fue medido por el láser de LRO.",
+        "pt-BR": "Apollo 15, julho de 1971, ao lado da Rima Hadley, um vale sinuoso de 116 km de comprimento. Foi a primeira tripulação a levar um carro, para rodar até a borda dele. Em volta do vale, o relevo que você vê foi medido pelo laser da LRO."
       }
     },
     {
       "kind": "diveTo",
-      "place": "North Ray",
-      "frameKm": 5
+      "place": "Apollo 15",
+      "frameKm": 0.2
     },
     {
       "kind": "caption",
       "text": {
-        "en": "North Ray, an astronaut-named feature of the Apollo 16 site (IAU, 1973), listed at 0.9 km, framed about 5 km wide. The mosaic is made from four images taken on 28 May 2012, with the Sun about 71° from the vertical; the source images are about 0.9 m per pixel. Where the ground is very bright, the picture is clipped to white.",
-        "fr": "North Ray, un élément nommé par les astronautes du site d’Apollo 16 (UAI, 1973), listé à 0,9 km, cadré sur environ 5 km de large. La mosaïque est faite de quatre images prises le 28 mai 2012, le Soleil à environ 71° de la verticale ; les images sources font environ 0,9 m par pixel. Là où le sol est très clair, l’image est écrêtée au blanc.",
-        "es": "North Ray, un elemento nombrado por los astronautas del sitio del Apolo 16 (UAI, 1973), con 0,9 km, encuadrado en unos 5 km de ancho. El mosaico está hecho con cuatro imágenes tomadas el 28 de mayo de 2012, con el Sol a unos 71° de la vertical; las imágenes de origen miden unos 0,9 m por píxel. Donde el suelo es muy claro, la imagen se recorta al blanco.",
-        "pt-BR": "North Ray, um elemento nomeado pelos astronautas do local da Apollo 16 (UAI, 1973), com 0,9 km, enquadrado em cerca de 5 km de largura. O mosaico é feito de quatro imagens obtidas em 28 de maio de 2012, com o Sol a cerca de 71° da vertical; as imagens de origem têm cerca de 0,9 m por pixel. Onde o solo é muito claro, a imagem é cortada no branco."
+        "en": "The lander of Apollo 15, seen closer. Here the Sun of the picture comes from the other side: the shadow falls to the upper left of the bright spot.",
+        "fr": "Le module d’Apollo 15, vu de plus près. Ici, le Soleil de la photo vient de l’autre côté : l’ombre tombe en haut à gauche du point clair.",
+        "es": "El módulo del Apolo 15, visto más de cerca. Aquí el Sol de la foto viene del otro lado: la sombra cae arriba a la izquierda del punto claro.",
+        "pt-BR": "O módulo da Apollo 15, visto mais de perto. Aqui o Sol da foto vem do outro lado: a sombra cai acima e à esquerda do ponto claro."
       }
     },
     {
       "kind": "diveTo",
-      "place": "Camelot",
-      "frameKm": 4
+      "place": "Apollo 16",
+      "frameKm": 0.2
     },
     {
       "kind": "caption",
       "text": {
-        "en": "Camelot, an astronaut-named feature of the Apollo 17 site (IAU, 1973), listed at 0.6 km, framed about 4 km wide. The mosaic is made from six images taken on 27 May 2012, with the Sun 70° to 71° from the vertical; the source images are about 1.3 m per pixel. Beyond the mosaic the global image takes over, at a much coarser scale.",
-        "fr": "Camelot, un élément nommé par les astronautes du site d’Apollo 17 (UAI, 1973), listé à 0,6 km, cadré sur environ 4 km de large. La mosaïque est faite de six images prises le 27 mai 2012, le Soleil à 70° à 71° de la verticale ; les images sources font environ 1,3 m par pixel. Au-delà de la mosaïque, l’image mondiale reprend, à une échelle bien plus grossière.",
-        "es": "Camelot, un elemento nombrado por los astronautas del sitio del Apolo 17 (UAI, 1973), con 0,6 km, encuadrado en unos 4 km de ancho. El mosaico está hecho con seis imágenes tomadas el 27 de mayo de 2012, con el Sol a 70° a 71° de la vertical; las imágenes de origen miden unos 1,3 m por píxel. Más allá del mosaico vuelve la imagen global, a una escala mucho más gruesa.",
-        "pt-BR": "Camelot, um elemento nomeado pelos astronautas do local da Apollo 17 (UAI, 1973), com 0,6 km, enquadrado em cerca de 4 km de largura. O mosaico é feito de seis imagens obtidas em 27 de maio de 2012, com o Sol a 70° a 71° da vertical; as imagens de origem têm cerca de 1,3 m por pixel. Além do mosaico, a imagem global retoma, em uma escala bem mais grossa."
+        "en": "Apollo 16, April 1972, in the highlands. The long thin lines that cross the picture are not cracks: they were left by boots and by the wheels of the car.",
+        "fr": "Apollo 16, avril 1972, dans les hautes terres. Les longues lignes fines qui traversent l’image ne sont pas des fissures : elles ont été laissées par les bottes et par les roues de la voiture.",
+        "es": "Apolo 16, abril de 1972, en las tierras altas. Las largas líneas finas que cruzan la imagen no son grietas: las dejaron las botas y las ruedas del coche.",
+        "pt-BR": "Apollo 16, abril de 1972, nas terras altas. As longas linhas finas que cruzam a imagem não são fissuras: foram deixadas pelas botas e pelas rodas do carro."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Apollo 17",
+      "frameKm": 0.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Apollo 17, December 1972. This picture is less fine, 1.4 m per pixel: the lander, in the centre, is only a few pixels wide. Eugene Cernan and Harrison Schmitt were the last people to walk on the Moon. In January 2027, nobody has gone back yet.",
+        "fr": "Apollo 17, décembre 1972. Cette image est moins fine, 1,4 m par pixel : le module, au centre, n’y fait que quelques pixels. Eugene Cernan et Harrison Schmitt sont les derniers à avoir marché sur la Lune. En janvier 2027, personne n’y est encore retourné.",
+        "es": "Apolo 17, diciembre de 1972. Esta imagen es menos fina, 1,4 m por píxel: el módulo, en el centro, ocupa solo unos píxeles. Eugene Cernan y Harrison Schmitt fueron los últimos en caminar sobre la Luna. En enero de 2027 nadie ha vuelto todavía.",
+        "pt-BR": "Apollo 17, dezembro de 1972. Esta imagem é menos nítida, 1,4 m por pixel: o módulo, no centro, tem só alguns pixels. Eugene Cernan e Harrison Schmitt foram os últimos a caminhar na Lua. Em janeiro de 2027, ninguém voltou ainda."
       }
     }
   ]

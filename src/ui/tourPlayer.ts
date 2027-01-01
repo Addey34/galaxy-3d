@@ -47,7 +47,6 @@ import { getAnnouncer } from './announcer';
 import { trapFocus } from './surfaceFocus';
 import type { SurfaceChoiceId } from './surfaceChoices';
 import type { SurfacePanelHandle } from './surfacePanel';
-import { ROVER_BODY } from '@/core/roverRoutes';
 import type { EarthEventsLauncher } from './earthEventsLauncher';
 import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { setupPlaceDive } from './placeDive';
@@ -736,15 +735,13 @@ export function setupTourPlayer(
           ? placeDive.diveToName(body, place, frameKm)
           : Promise.resolve(false);
       },
-      showRoute: (rover, again) => {
+      showRoute: (route, again) => {
         if (xrTourBridge.isPresenting()) {
           limit('dive');
           return Promise.resolve(false);
         }
         overlays.closeAll();
-        return camera.targetName === ROVER_BODY
-          ? expedition.roverRoutes.show(rover, again, placeDive.dive)
-          : Promise.resolve(false);
+        return expedition.roverRoutes.show(route, again, placeDive.dive);
       },
       isDiving: () => placeDive.isDiving(),
       diveReached: () => placeDive.reached(),

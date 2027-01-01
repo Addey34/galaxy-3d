@@ -65,6 +65,7 @@
     "moons:published": "node scripts/generate-published-orbits.mjs",
     "gazetteer:generate": "node scripts/generate-gazetteer.mjs",
     "landings:generate": "node scripts/generate-landing-sites.mjs",
+    "walks:generate": "node scripts/generate-moon-walks.mjs",
     "routes:generate": "node scripts/generate-rover-routes.mjs",
     "fireballs:generate": "node scripts/generate-fireballs.mjs",
     "earthnames:generate": "node scripts/generate-earth-names.mjs",

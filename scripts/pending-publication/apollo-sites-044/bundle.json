@@ -1,0 +1,147 @@
+{
+  "id": "apollo-sites-044",
+  "additive": true,
+  "note": "Un seul jeu de répertoires hachés immuables, additif : aucun fichier publié n’est remplacé ni supprimé. Rien n’est publié par ce fichier.",
+  "totals": {
+    "regions": 6,
+    "objects": 10796,
+    "bytes": 44846371
+  },
+  "regions": [
+    {
+      "id": "moon-lroc-nac-apollo11-50cm",
+      "body": "moon",
+      "hash": "1a61aaec15f9",
+      "destination": "assets/imagery/moon-lroc-nac-apollo11-50cm/1a61aaec15f9/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo11-50cm/1a61aaec15f9/",
+      "mime": "image/jpeg",
+      "count": 756,
+      "totalBytes": 3177650,
+      "tilesPerLevel": {
+        "14": 36,
+        "15": 144,
+        "16": 576
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo11-50cm/objects.json",
+      "inventorySha256": "f84ab37f0a18cf0c106d5ed8182b4f6f6faa9d3fd075d67ebce4a4e988934fdc"
+    },
+    {
+      "id": "moon-lroc-nac-apollo12-50cm",
+      "body": "moon",
+      "hash": "768c1f18d5e5",
+      "destination": "assets/imagery/moon-lroc-nac-apollo12-50cm/768c1f18d5e5/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo12-50cm/768c1f18d5e5/",
+      "mime": "image/jpeg",
+      "count": 1020,
+      "totalBytes": 3313442,
+      "tilesPerLevel": {
+        "13": 12,
+        "14": 48,
+        "15": 192,
+        "16": 768
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo12-50cm/objects.json",
+      "inventorySha256": "c420cce0abd500856d7a5c445a7a4d4403bdf4746db45c4fe6d32219eb72bf00"
+    },
+    {
+      "id": "moon-lroc-nac-apollo14-50cm",
+      "body": "moon",
+      "hash": "4a0423c6551e",
+      "destination": "assets/imagery/moon-lroc-nac-apollo14-50cm/4a0423c6551e/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo14-50cm/4a0423c6551e/",
+      "mime": "image/jpeg",
+      "count": 2720,
+      "totalBytes": 14792552,
+      "tilesPerLevel": {
+        "13": 32,
+        "14": 128,
+        "15": 512,
+        "16": 2048
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo14-50cm/objects.json",
+      "inventorySha256": "4bf04f96fd1f4fe775a28d37352369f6d6eabaea51e8536cbc4b7f28c7c86374"
+    },
+    {
+      "id": "moon-lroc-nac-apollo15-50cm",
+      "body": "moon",
+      "hash": "f5564ab0aa34",
+      "destination": "assets/imagery/moon-lroc-nac-apollo15-50cm/f5564ab0aa34/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo15-50cm/f5564ab0aa34/",
+      "mime": "image/jpeg",
+      "count": 3060,
+      "totalBytes": 9607103,
+      "tilesPerLevel": {
+        "13": 36,
+        "14": 144,
+        "15": 576,
+        "16": 2304
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo15-50cm/objects.json",
+      "inventorySha256": "e8466cc0ae4dea327845d7b680f7c4714ac9346e344771ad25c0576620cf673f"
+    },
+    {
+      "id": "moon-lroc-nac-apollo16-50cm",
+      "body": "moon",
+      "hash": "4e4d65d5774c",
+      "destination": "assets/imagery/moon-lroc-nac-apollo16-50cm/4e4d65d5774c/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo16-50cm/4e4d65d5774c/",
+      "mime": "image/jpeg",
+      "count": 3060,
+      "totalBytes": 12694450,
+      "tilesPerLevel": {
+        "13": 36,
+        "14": 144,
+        "15": 576,
+        "16": 2304
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo16-50cm/objects.json",
+      "inventorySha256": "73666e03500b79115af90d2b548f9bfb2653d98e9feec0adda5142b18b20be7b"
+    },
+    {
+      "id": "moon-lroc-nac-apollo17-140cm",
+      "body": "moon",
+      "hash": "b957a74dc6a7",
+      "destination": "assets/imagery/moon-lroc-nac-apollo17-140cm/b957a74dc6a7/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo17-140cm/b957a74dc6a7/",
+      "mime": "image/jpeg",
+      "count": 180,
+      "totalBytes": 1261174,
+      "tilesPerLevel": {
+        "13": 36,
+        "14": 144
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo17-140cm/objects.json",
+      "inventorySha256": "0d31b9fe083571611b7a619220380dd12c727d65ff98657e97ae6c89d5fc89c9"
+    }
+  ]
+}

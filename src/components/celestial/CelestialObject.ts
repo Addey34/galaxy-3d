@@ -1885,16 +1885,14 @@ export default class CelestialObject {
     // compté depuis la sphère de 6 371 km plaçait la caméra 3,2 km SOUS le sol à 23° de
     // latitude, l'ellipsoïde y passant 3,8 km plus haut et le relief plus haut encore.
     const onFigure = this.figureRatioToward(toward);
-    const radiusKm = this.config.realData?.radiusKm;
-    const ground =
-      this._measuredGroundKm !== null && radiusKm
-        ? this._measuredGroundKm / radiusKm
-        : 0;
+    const ground = this.measuredGroundRatio;
     // L'étendue d'un MODÈLE de forme seulement : sans modèle elle vaut 1, la sphère moyenne, et
     // la prendre pour plancher arrêtait la caméra sur la sphère là où l'ellipsoïde passe DESSOUS,
     // c'est-à-dire au-delà de ~35° de latitude : 4,9 km au-dessus du sol de Paris (lot 53).
+    // Le sol mesuré REMPLACE l'ellipsoïde, même plus bas : Apollo 11 est 1,9 km sous la sphère moyenne, et la caméra
+    // s'arrêtait 2 km au-dessus des pas d'Armstrong (lot 44).
     const shape = this.config.model ? extent : 0;
-    return this.getFrameRadius(mode) * Math.max(shape, onFigure, ground);
+    return this.getFrameRadius(mode) * Math.max(shape, ground ?? onFigure);
   }
 
   /**
@@ -1905,7 +1903,26 @@ export default class CelestialObject {
     this._measuredGroundKm = km !== null && Number.isFinite(km) ? km : null;
   }
 
+  /** Le même, en rayons du corps. */
+  get measuredGroundRatio(): number | null {
+    const radiusKm = this.config.realData?.radiusKm;
+    return this._measuredGroundKm !== null && radiusKm
+      ? this._measuredGroundKm / radiusKm
+      : null;
+  }
+
   private _measuredGroundKm: number | null = null;
+
+  /** Aucune couche d'air dessinée : le sol vu de près règle l'exposition à lui seul (`core/adaptiveExposure`). */
+  get airless(): boolean {
+    return !this.layers.has('atmosphere');
+  }
+
+  /** La clarté de l'image sous la caméra (moteur de surface, `tileTone`), ou `null`. */
+  groundTone: number | null = null;
+  setGroundTone(tone: number | null): void {
+    this.groundTone = tone;
+  }
   private readonly _towardScratch = new THREE.Vector3();
   /** Position monde du Soleil, la dernière reçue par `update` (le ciel calculé la lit). */
   readonly sunWorld = new THREE.Vector3();

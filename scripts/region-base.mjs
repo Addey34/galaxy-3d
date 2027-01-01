@@ -16,7 +16,8 @@ import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, '.cache', 'tone-match');
 
-export async function openBase(body) {
+/** `region` : la carte à lire est celle de cette région (une image plus fine posée dedans), pas la carte générale. */
+export async function openBase(body, region) {
   mkdirSync(CACHE, { recursive: true });
   const { createServer } = await import('vite');
   const loader = await createServer({
@@ -28,12 +29,16 @@ export async function openBase(body) {
     resolve: { alias: { '@': join(ROOT, 'src') } },
   });
   const load = (path) => loader.ssrLoadModule(path);
-  const { SURFACE_TILESETS } = await load('/src/config/surfaceTilesets.ts');
+  const { SURFACE_TILESETS, REGIONAL_TILESETS } = await load(
+    '/src/config/surfaceTilesets.ts'
+  );
   const { tileUrl } = await load('/src/core/tileUrl.ts');
   const { tileBounds, tileIndexAt } = await load('/src/core/tilePyramid.ts');
   await loader.close();
-  const base = SURFACE_TILESETS.get(body);
-  if (!base) throw new Error(`${body} : pas de base streamée`);
+  const base = region
+    ? REGIONAL_TILESETS.get(body)?.find((r) => r.tileset.id === region)?.tileset
+    : SURFACE_TILESETS.get(body);
+  if (!base) throw new Error(`${region ?? body} : pas de carte à lire dessous`);
 
   async function fetchTile(index) {
     const url = tileUrl(base.service, index);

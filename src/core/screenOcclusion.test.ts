@@ -41,6 +41,24 @@ describe('un marqueur derrière un corps (ligne 45.8)', () => {
     expect(occlusion.hides(0, 100, 0)).toBe(false);
   });
 
+  it('cache encore ce qui est sous le sol quand la caméra est dans un creux, sous le globe moyen', () => {
+    // Apollo 11 : un sol à 0,9989 rayon, la caméra 240 m plus haut. Un astéroïde à l'antipode, un autre au zénith.
+    const set = (ground: number | null, z: number) => {
+      const occlusion = new ScreenOcclusion();
+      occlusion.set({ x: 0, y: 0, z }, [
+        { ...MARS, groundRadius: () => ground },
+      ]);
+      return occlusion;
+    };
+    const low = set(0.9989, 0.99904);
+    expect(low.hides(3, 2, -50)).toBe(true);
+    expect(low.hides(0, 0, 50)).toBe(false);
+    expect(low.hides(50, 0, 1)).toBe(false);
+    // Sol inconnu, ou caméra sous le sol : rien n'est caché, comme avant.
+    expect(set(null, 0.99904).size).toBe(0);
+    expect(set(0.9989, 0.998).size).toBe(0);
+  });
+
   it('sa signature suit une approche de quelques kilomètres vers un monde de 900 m, loin du Soleil', () => {
     // Une unité de scène vaut 1/35 UA : Ryugu à 1 UA, vu de 8 km puis de 2 km.
     const km = 35 / 149_597_870.7;

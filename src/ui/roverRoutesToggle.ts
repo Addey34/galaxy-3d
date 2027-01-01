@@ -1,8 +1,8 @@
 /**
- * La case « Routes des rovers sur Mars » (lot 41). Contenu de la scène : ÉTEINTE par défaut, jamais mémorisée ; `roverRoutesLayer` et son
+ * La case « Routes des rovers, pas d'Apollo » (lots 41 et 44). Contenu de la scène : ÉTEINTE par défaut, jamais mémorisée ; `roverRoutesLayer` et son
  * fichier ne sont chargés qu'à la première demande (la case, la fiche d'un site d'atterrissage, une visite).
  */
-import type { RoverName } from '@/core/roverRoutes';
+import type { RouteName } from '@/core/roverRoutes';
 import type { DivePlace } from './placeDive';
 import type {
   RouteSummary,
@@ -15,10 +15,10 @@ export interface RoverRoutesToggle {
   /** À appeler chaque image, avant les noms de la surface : la route garde la priorité du sien. */
   update: RoverRoutesLayer['update'];
   /** La fiche demande une route : elle reste allumée. Rend ce qu'on en sait à la date ; `undefined` si le fichier n'est pas venu. */
-  open(name: RoverName): Promise<RouteSummary | null | undefined>;
+  open(name: RouteName): Promise<RouteSummary | null | undefined>;
   /** Une visite montre une route : `again` cadre de nouveau sans la redessiner. Faux si rien n'a bougé. */
   show(
-    name: RoverName,
+    name: RouteName,
     again: boolean,
     dive: (place: DivePlace) => boolean
   ): Promise<boolean>;
@@ -47,6 +47,11 @@ export function setupRoverRoutesToggle(
     (document.getElementById(id) as HTMLInputElement).checked = wanted;
     layer?.setActive(wanted);
   };
+  const ready = (name: RouteName): Promise<boolean> =>
+    layer?.load(name).then(
+      () => true,
+      () => false
+    ) ?? Promise.resolve(false);
   mount({
     id,
     labelKey: 'settings.roverRoutes',
@@ -57,14 +62,16 @@ export function setupRoverRoutesToggle(
     update: (space) => layer?.update(space),
     async open(name) {
       await set(true);
-      if (!layer) return undefined;
+      if (!(await ready(name)) || !layer) return undefined;
       layer.show(name, true);
       return layer.summary(name);
     },
     async show(name, again, dive) {
       borrowed ||= !wanted;
       await set(true);
-      return layer?.show(name, !again, dive) ?? false;
+      return (await ready(name))
+        ? (layer?.show(name, !again, dive) ?? false)
+        : false;
     },
     endTour() {
       if (borrowed) void set(false);

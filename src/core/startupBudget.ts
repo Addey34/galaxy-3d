@@ -670,7 +670,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'roverRoutes',
     reason:
-      'la lecture d’une route de rover (lot 41), partagée par sa couche `ui/roverRoutesLayer`, les blocs de la fiche et le lecteur de visites : aucun n’est du démarrage.',
+      'la lecture d’une route de rover ou des pas d’un astronaute (lots 41 et 44), partagée par sa couche `ui/roverRoutesLayer`, les blocs de la fiche et le lecteur de visites : aucun n’est du démarrage.',
   },
   {
     chunk: 'heightSample',
@@ -680,7 +680,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'roverRoutesLayer',
     reason:
-      'les routes des rovers sur Mars (lot 41), dessinées en 2D, importées par `ui/roverRoutesToggle` à la première demande (la case, une fiche, une visite), éteintes au démarrage.',
+      'les routes des rovers sur Mars et les pas d’Apollo (lots 41 et 44), dessinés en 2D, importées par `ui/roverRoutesToggle` à la première demande (la case, une fiche, une visite), éteintes au démarrage.',
   },
   {
     chunk: 'frontierView',

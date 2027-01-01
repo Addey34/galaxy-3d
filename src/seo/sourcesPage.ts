@@ -70,6 +70,8 @@ import { INTL_LOCALE } from '@/i18n/locales';
 import METEORS from '../../public/assets/sky/meteors.json';
 import { FIREBALL_FILE } from './activityFireballs';
 import ROUTES from '../../public/assets/routes/mars.json';
+import WALKS from '../../public/assets/routes/moon.json';
+import { WALK_MPS } from '@/core/moonWalks';
 import { citationSection, type CitationMetadata } from './citation';
 import { blockLabel, cardBlockSourceRows } from './cardBlockSources';
 
@@ -2130,21 +2132,37 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
       ])
     ).values(),
   ].join(' ; ');
+  const walkLinks = [
+    ...new Map(
+      WALKS.walks.map((walk) => [
+        walk.source.url,
+        link(walk.source.url, `${walk.mission}, ${walk.source.label}`),
+      ])
+    ).values(),
+  ].join(' ; ');
+  const walksRead = escapeHtml(WALKS.walks[0]!.asOf);
+  const walkSpeed = new Intl.NumberFormat(locale).format(WALK_MPS);
   const routesRead = escapeHtml(ROUTES.routes[0]!.asOf);
   sections.push(
     docSection(
       'rover-routes',
       L({
-        en: 'The routes of the Mars rovers',
-        fr: 'Les routes des rovers sur Mars',
-        es: 'Las rutas de los róveres en Marte',
-        'pt-BR': 'As rotas dos rovers em Marte',
+        en: 'The routes of the Mars rovers and the walks on the Moon',
+        fr: 'Les routes des rovers sur Mars et les pas sur la Lune',
+        es: 'Las rutas de los róveres en Marte y los pasos en la Luna',
+        'pt-BR': 'As rotas dos rovers em Marte e os passos na Lua',
       }),
       `<p>${L({
-        en: `An optional layer, off by default. The routes of Spirit, Opportunity, Curiosity and Perseverance are the ones NASA publishes: ${routeLinks}. Those of Spirit and Opportunity were corrected by their team, which compared the pictures taken on the ground with those taken from orbit. They were read on ${routesRead}; Curiosity and Perseverance keep driving, so their lines stop there. Each line is simplified by one metre at most, and stops at the date of the scene, at the last position known on that day. The distance is the published one for Curiosity and Perseverance; for Spirit and Opportunity it is the length of the line, a little shorter than what the wheels counted when they slipped. The rovers themselves are not drawn: they are far too small to be seen from above.`,
-        fr: `Une couche facultative, éteinte par défaut. Les routes de Spirit, Opportunity, Curiosity et Perseverance sont celles que la NASA publie : ${routeLinks}. Celles de Spirit et d’Opportunity ont été corrigées par leur équipe, qui a comparé les images prises au sol à celles prises depuis l’orbite. Elles ont été lues le ${routesRead} ; Curiosity et Perseverance roulent encore, leurs lignes s’arrêtent donc là. Chaque ligne est simplifiée d’un mètre au plus, et s’arrête à la date de la scène, à la dernière position connue ce jour-là. La distance est celle qui est publiée pour Curiosity et Perseverance ; pour Spirit et Opportunity, c’est la longueur de la ligne, un peu plus courte que ce que les roues ont compté en patinant. Les rovers eux-mêmes ne sont pas dessinés : ils sont bien trop petits pour être vus d’en haut.`,
-        es: `Una capa opcional, apagada por defecto. Las rutas de Spirit, Opportunity, Curiosity y Perseverance son las que publica la NASA: ${routeLinks}. Las de Spirit y Opportunity fueron corregidas por su equipo, que comparó las imágenes tomadas en el suelo con las tomadas desde la órbita. Se leyeron el ${routesRead}; Curiosity y Perseverance siguen rodando, así que sus líneas terminan ahí. Cada línea se simplifica en un metro como máximo y se detiene en la fecha de la escena, en la última posición conocida ese día. La distancia es la publicada para Curiosity y Perseverance; para Spirit y Opportunity es la longitud de la línea, algo menor que lo que contaron las ruedas al patinar. Los róveres no se dibujan: son demasiado pequeños para verse desde arriba.`,
-        'pt-BR': `Uma camada opcional, desligada por padrão. As rotas do Spirit, do Opportunity, do Curiosity e do Perseverance são as que a NASA publica: ${routeLinks}. As do Spirit e do Opportunity foram corrigidas por sua equipe, que comparou as imagens feitas no solo com as feitas da órbita. Foram lidas em ${routesRead}; o Curiosity e o Perseverance ainda rodam, então suas linhas param ali. Cada linha é simplificada em no máximo um metro e para na data da cena, na última posição conhecida naquele dia. A distância é a publicada para o Curiosity e o Perseverance; para o Spirit e o Opportunity é o comprimento da linha, um pouco menor do que as rodas contaram ao patinar. Os rovers não são desenhados: são pequenos demais para serem vistos de cima.`,
+        en: `An optional layer, off by default. The routes of Spirit, Opportunity, Curiosity, Perseverance and the helicopter Ingenuity are the ones NASA publishes: ${routeLinks}. Those of Spirit and Opportunity were corrected by their team, which compared the pictures taken on the ground with those taken from orbit. They were read on ${routesRead}; Curiosity and Perseverance keep driving, so their lines stop there. Each line is simplified by one metre at most, and stops at the date of the scene, at the last position known on that day. The distance is the published one for Curiosity, Perseverance and Ingenuity; for Spirit and Opportunity it is the length of the line, a little shorter than what the wheels counted when they slipped. The rovers themselves are not drawn: they are far too small to be seen from above.`,
+        fr: `Une couche facultative, éteinte par défaut. Les routes de Spirit, Opportunity, Curiosity, Perseverance et de l’hélicoptère Ingenuity sont celles que la NASA publie : ${routeLinks}. Celles de Spirit et d’Opportunity ont été corrigées par leur équipe, qui a comparé les images prises au sol à celles prises depuis l’orbite. Elles ont été lues le ${routesRead} ; Curiosity et Perseverance roulent encore, leurs lignes s’arrêtent donc là. Chaque ligne est simplifiée d’un mètre au plus, et s’arrête à la date de la scène, à la dernière position connue ce jour-là. La distance est celle qui est publiée pour Curiosity, Perseverance et Ingenuity ; pour Spirit et Opportunity, c’est la longueur de la ligne, un peu plus courte que ce que les roues ont compté en patinant. Les rovers eux-mêmes ne sont pas dessinés : ils sont bien trop petits pour être vus d’en haut.`,
+        es: `Una capa opcional, apagada por defecto. Las rutas de Spirit, Opportunity, Curiosity, Perseverance y del helicóptero Ingenuity son las que publica la NASA: ${routeLinks}. Las de Spirit y Opportunity fueron corregidas por su equipo, que comparó las imágenes tomadas en el suelo con las tomadas desde la órbita. Se leyeron el ${routesRead}; Curiosity y Perseverance siguen rodando, así que sus líneas terminan ahí. Cada línea se simplifica en un metro como máximo y se detiene en la fecha de la escena, en la última posición conocida ese día. La distancia es la publicada para Curiosity, Perseverance e Ingenuity; para Spirit y Opportunity es la longitud de la línea, algo menor que lo que contaron las ruedas al patinar. Los róveres no se dibujan: son demasiado pequeños para verse desde arriba.`,
+        'pt-BR': `Uma camada opcional, desligada por padrão. As rotas do Spirit, do Opportunity, do Curiosity, do Perseverance e do helicóptero Ingenuity são as que a NASA publica: ${routeLinks}. As do Spirit e do Opportunity foram corrigidas por sua equipe, que comparou as imagens feitas no solo com as feitas da órbita. Foram lidas em ${routesRead}; o Curiosity e o Perseverance ainda rodam, então suas linhas param ali. Cada linha é simplificada em no máximo um metro e para na data da cena, na última posição conhecida naquele dia. A distância é a publicada para o Curiosity, o Perseverance e o Ingenuity; para o Spirit e o Opportunity é o comprimento da linha, um pouco menor do que as rodas contaram ao patinar. Os rovers não são desenhados: são pequenos demais para serem vistos de cima.`,
+      })}</p>
+<p>${L({
+        en: `On the Moon, the same layer shows where the astronauts of Apollo 11, 12 and 14 stood, and when: ${walkLinks}. The team of the LROC camera worked it out from the photos, the films and the words of the missions (Gonzales et al., 2019, Lunar and Planetary Science Conference 50, abstract 3089). It has not published the same for Apollo 15, 16 and 17. Mission times become dates with the timelines of NASA’s “Apollo by the Numbers” (SP-4029). Between two places Galaxy draws a straight line, and supposes that each astronaut leaves as late as possible, at ${walkSpeed} m per second: the real path is not known. Read on ${walksRead}.`,
+        fr: `Sur la Lune, la même couche montre où se tenaient les astronautes d’Apollo 11, 12 et 14, et quand : ${walkLinks}. L’équipe de la caméra LROC l’a établi d’après les photos, les films et les paroles des missions (Gonzales et al., 2019, Lunar and Planetary Science Conference 50, résumé 3089). Elle n’a pas publié la même chose pour Apollo 15, 16 et 17. Les heures de mission deviennent des dates grâce aux chronologies d’« Apollo by the Numbers » de la NASA (SP-4029). Entre deux endroits, Galaxy trace une ligne droite et suppose que chaque astronaute part le plus tard possible, à ${walkSpeed} m par seconde : le vrai chemin n’est pas connu. Lu le ${walksRead}.`,
+        es: `En la Luna, la misma capa muestra dónde estaban los astronautas de Apolo 11, 12 y 14, y cuándo: ${walkLinks}. El equipo de la cámara LROC lo estableció a partir de las fotos, las películas y las palabras de las misiones (Gonzales et al., 2019, Lunar and Planetary Science Conference 50, resumen 3089). No ha publicado lo mismo para Apolo 15, 16 y 17. Las horas de misión se convierten en fechas con las cronologías de «Apollo by the Numbers» de la NASA (SP-4029). Entre dos lugares, Galaxy traza una línea recta y supone que cada astronauta sale lo más tarde posible, a ${walkSpeed} m por segundo: el camino real no se conoce. Leído el ${walksRead}.`,
+        'pt-BR': `Na Lua, a mesma camada mostra onde estavam os astronautas da Apollo 11, 12 e 14, e quando: ${walkLinks}. A equipe da câmera LROC estabeleceu isso a partir das fotos, dos filmes e das falas das missões (Gonzales et al., 2019, Lunar and Planetary Science Conference 50, resumo 3089). Ela não publicou o mesmo para a Apollo 15, 16 e 17. Os horários da missão viram datas com as cronologias de “Apollo by the Numbers” da NASA (SP-4029). Entre dois lugares, o Galaxy traça uma linha reta e supõe que cada astronauta sai o mais tarde possível, a ${walkSpeed} m por segundo: o caminho real não é conhecido. Lido em ${walksRead}.`,
       })}</p>`
     )
   );

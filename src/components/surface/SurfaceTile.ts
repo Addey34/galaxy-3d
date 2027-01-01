@@ -68,6 +68,8 @@ export class SurfaceTile {
   private _hasHeights: boolean;
   /** Son emprise en degrés : la couverture du moteur se lit sur ces emprises (`core/coverageFeather`). */
   readonly bounds: TileBounds;
+  /** La clarté moyenne de son image (`tileTone`), lue seulement pour un monde sans air. */
+  tone: number | null = null;
   /**
    * Le fondu de la frontière extérieure de la couverture (GAL-EARTH-VISUAL-COHERENCE-001), posé seulement
    * pour les jeux qui le demandent (`coverageFeather`) : poids courants et cibles, côtés puis coins.

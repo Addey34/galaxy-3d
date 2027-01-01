@@ -18,7 +18,8 @@
  *
  * MODE REGION (`region: true` dans la recette) : voir `bakeRegion` ; une source PDS3 flottante qui
  * ne couvre qu'une emprise, des tuiles seulement la ou tout est valide ; avec `fillFromBase`, les tuiles a cheval sont
- * completees par la carte generale (`resampleFilledTile`) et leur part d'image est ecrite a l'inventaire (`share`).
+ * completees par la carte generale (`resampleFilledTile`) et leur part d'image est ecrite a l'inventaire (`share`) ; avec
+ * `fillFromBase.region`, par la region plus large ou cette image plus fine est posee (Apollo a 50 cm dans Apollo a 5 m).
  *
  * La source est telechargee une fois dans `.cache/imagery-bake/`, sa taille CONFRONTEE a la recette
  * (un fichier remplace chez l'editeur ne se cuit pas en silence) et son SHA-256 ecrit au manifeste.
@@ -52,7 +53,7 @@ import {
 } from './pds-region.mjs';
 import { openBase } from './region-base.mjs';
 import { regionProbes } from './region-probes.mjs';
-import { downloadSource, loadRegionSource } from './region-source.mjs';
+import { fetchRegionSource, loadRegionSource } from './region-source.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RECIPE = join(ROOT, 'scripts', 'imagery-tile-targets.json');
@@ -411,7 +412,10 @@ function tileExtent(objects) {
 
 /** La carte générale autour d'une région ; `fillFromBase.limit` garde une tuile complétée hors de la région voisine. */
 async function openFill(target, src) {
-  const { base, sampler } = await openBase(target.body);
+  const { base, sampler } = await openBase(
+    target.body,
+    target.fillFromBase.region
+  );
   const { lonEast, latSouth } = regionExtent(src);
   const margin = 180 / 2 ** Math.min(...target.levels);
   const around = {
@@ -422,13 +426,25 @@ async function openFill(target, src) {
     north: Math.min(90, src.latTop + margin),
   };
   const limit = { ...around, ...(target.fillFromBase.limit ?? {}) };
+  // Posée dans une région : on ne lit que ses tuiles sous la fenêtre, leurs voisines peuvent manquer.
+  const read = target.fillFromBase.region
+    ? {
+        west: limit.west + 1e-7,
+        east: limit.east - 1e-7,
+        south: limit.south + 1e-7,
+        north: limit.north - 1e-7,
+      }
+    : around;
   return {
     base,
     colour: target.body !== 'moon',
+    // Posée dans une région : le moteur demande TOUTES les tuiles du rectangle, aucune ne peut manquer.
+    complete: Boolean(target.fillFromBase.region),
+    rectangle: target.fillFromBase.region ? read : null,
     // Le bord est EXCLU de la lecture : 180° y désignerait la colonne d'après la dernière.
     colourAt: await sampler({
-      ...around,
-      east: Math.min(180 - 1e-6, around.east),
+      ...read,
+      east: Math.min(180 - 1e-6, read.east),
     }),
     allows(level, row, column) {
       const deg = 180 / 2 ** level;
@@ -444,12 +460,7 @@ async function openFill(target, src) {
 
 async function bakeRegion(id, target) {
   const { source, tileSizePx, levels, jpegQuality, dnPerUnit } = target;
-  const file = await downloadSource(
-    source.url,
-    source.bytes,
-    SOURCE_CACHE,
-    source.file
-  );
+  const file = await fetchRegionSource(source, SOURCE_CACHE);
   const src = await loadRegionSource(file, source);
   if (src.sha256 !== source.sha256)
     throw new Error(
@@ -464,12 +475,18 @@ async function bakeRegion(id, target) {
   let totalBytes = 0;
   const { lonEast, latSouth } = regionExtent(src);
   const fill = target.fillFromBase ? await openFill(target, src) : null;
+  const over = fill?.rectangle ?? {
+    west: src.lonWest,
+    east: lonEast,
+    south: latSouth,
+    north: src.latTop,
+  };
   for (const level of levels) {
     const tileDeg = 180 / 2 ** level;
-    const column0 = Math.floor((src.lonWest + 180) / tileDeg);
-    const column1 = Math.floor((lonEast + 180) / tileDeg);
-    const row0 = Math.floor((90 - src.latTop) / tileDeg);
-    const row1 = Math.floor((90 - latSouth) / tileDeg);
+    const column0 = Math.floor((over.west + 180) / tileDeg);
+    const column1 = Math.floor((over.east + 180) / tileDeg);
+    const row0 = Math.floor((90 - over.north) / tileDeg);
+    const row1 = Math.floor((90 - over.south) / tileDeg);
     perLevel[level] = { written: 0, skipped: 0 };
     for (let row = row0; row <= row1; row++)
       for (let column = column0; column <= column1; column++) {
@@ -477,7 +494,7 @@ async function bakeRegion(id, target) {
         const gray = resampleTile(...at);
         const filled =
           !gray && fill?.allows(level, row, column)
-            ? resampleFilledTile(...at, fill.colourAt)
+            ? resampleFilledTile(...at, fill.colourAt, fill.complete)
             : null;
         if (!gray && !filled) {
           perLevel[level].skipped += 1;
@@ -554,6 +571,7 @@ async function bakeRegion(id, target) {
         ? { productWidth: src.productWidth, productHeight: src.productHeight }
         : {}),
       ...(source.window ? { window: source.window } : {}),
+      ...(source.rows ? { rows: source.rows } : {}),
       ...(source.quad ? { quad: source.quad } : {}),
       ...(source.stretch ? { stretch: source.stretch } : {}),
       ...(src.inset

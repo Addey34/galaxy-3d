@@ -716,6 +716,10 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.notable.polar':
     'En cette saison, le Soleil ne monte presque pas à cet endroit : le sol reste sombre.',
   'bi.landing.label': 'Sites d’atterrissage',
+  'bi.walk.show': 'Voir les pas des astronautes',
+  'bi.walk.state':
+    '{people}, {day}. Chaque trait relie les endroits où l’un d’eux s’est tenu, retrouvés sur les photos, les films et les paroles de la mission. Revenez à ce jour-là et accélérez l’horloge : ils marchent.',
+  'bi.walk.before': 'À cette date, personne n’a encore marché ici.',
   'bi.route.show': 'Voir sa route',
   'bi.route.state':
     'Au {day} : {distance} parcourus en {sols} jours martiens. Tracé :',

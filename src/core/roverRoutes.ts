@@ -13,11 +13,24 @@ export const ROVER_NAMES = [
 ] as const;
 export type RoverName = (typeof ROVER_NAMES)[number];
 
-export const isRoverName = (name: string): name is RoverName =>
-  (ROVER_NAMES as readonly string[]).includes(name);
+/** Tout ce qui se montre par son nom (lot 44) : les rovers, l'hélicoptère, et les missions dont les pas sont relevés (`core/moonWalks`). */
+export const ROUTE_NAMES = [
+  ...ROVER_NAMES,
+  'Ingenuity',
+  'Apollo 11',
+  'Apollo 12',
+  'Apollo 14',
+] as const;
+export type RouteName = (typeof ROUTE_NAMES)[number];
 
-/** Le monde où ces routes sont dessinées. */
+export const isRouteName = (name: string): name is RouteName =>
+  (ROUTE_NAMES as readonly string[]).includes(name);
+
+/** Le monde où la route des rovers est dessinée. */
 export const ROVER_BODY = 'mars';
+/** Le monde d'une route : des hommes ont marché sur la Lune, le reste est sur Mars. */
+export const routeBody = (name: RouteName): 'mars' | 'moon' =>
+  name.startsWith('Apollo') ? 'moon' : ROVER_BODY;
 
 /** Une entrée du fichier : `days` = [sol, mètres parcourus à la fin de ce sol, puis des écarts de longitude et de latitude, en millionièmes de degré]. */
 export interface RoverRouteRecord {
@@ -118,14 +131,15 @@ export function stateAtSol(
     : { points: 1, km: 0, sol: route.landingSol };
 }
 
-const KM_PER_DEGREE = (3396.19 * Math.PI) / 180;
 /** Largeur minimale à cadrer, km : un rover qui n'a pas encore roulé. */
 const MIN_FRAME_KM = 0.6;
 
-/** Le centre et la largeur, en km, de la partie parcourue. */
+/** Le centre et la largeur, en km, de la partie parcourue d'un tracé ; `radiusKm` : le rayon de son monde. */
 export function routeFrame(
-  route: RoverRoute,
-  points: number
+  route: { latitudes: ArrayLike<number>; longitudes: ArrayLike<number> },
+  points: number,
+  radiusKm = 3396.19,
+  minimumKm = MIN_FRAME_KM
 ): { lat: number; lon: number; km: number } {
   let [south, north] = [route.latitudes[0]!, route.latitudes[0]!];
   let [west, east] = [route.longitudes[0]!, route.longitudes[0]!];
@@ -136,10 +150,11 @@ export function routeFrame(
     east = Math.max(east, route.longitudes[i]!);
   }
   const lat = (south + north) / 2;
-  const width = (east - west) * KM_PER_DEGREE * Math.cos((lat * Math.PI) / 180);
+  const kmPerDegree = (radiusKm * Math.PI) / 180;
+  const width = (east - west) * kmPerDegree * Math.cos((lat * Math.PI) / 180);
   return {
     lat,
     lon: (west + east) / 2,
-    km: Math.max(MIN_FRAME_KM, width, (north - south) * KM_PER_DEGREE),
+    km: Math.max(minimumKm, width, (north - south) * kmPerDegree),
   };
 }

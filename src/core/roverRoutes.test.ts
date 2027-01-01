@@ -37,8 +37,9 @@ function nearestKm(name: string, lat: number, lon: number): number {
 
 describe('les routes des rovers', () => {
   it('sont les quatre annoncées, et partent du site d’atterrissage livré', () => {
-    expect(routes.map((r) => r.name)).toEqual([...ROVER_NAMES]);
+    expect(routes.map((r) => r.name)).toEqual([...ROVER_NAMES, 'Ingenuity']);
     for (const r of routes) {
+      if (r.name === 'Ingenuity') continue;
       const site = landingSitesOf(ROVER_BODY).find((s) => s.name === r.name)!;
       expect(r.latitudes[0]).toBeCloseTo(site.lat, 4);
       expect(((r.longitudes[0]! % 360) + 360) % 360).toBeCloseTo(site.lon, 4);
@@ -104,6 +105,21 @@ describe('les routes des rovers', () => {
     expect(
       Math.hypot(r.latitudes[last]! + 2.05, r.longitudes[last]! + 5.5) * 59.27
     ).toBeLessThan(0.8);
+  });
+
+  it('suivent l’hélicoptère : 72 vols, le premier et le dernier datés par la NASA', () => {
+    // Premier vol le 19 avril 2021 ; le dernier le 18 janvier 2024 au soir en Californie, le 19 à 1 h UTC. Un seul vol par sol.
+    const r = route('Ingenuity');
+    expect(r.days).toHaveLength(72);
+    const day = (sol: number) =>
+      new Date(timeOfSol(r, sol)).toISOString().slice(0, 10);
+    expect(day(r.days[0]!.sol)).toBe('2021-04-19');
+    expect(day(r.days.at(-1)!.sol)).toBe('2024-01-19');
+    expect(r.days.at(-1)!.km).toBeGreaterThan(17);
+    expect(r.days.at(-1)!.km).toBeLessThan(18.5);
+    // Posé par Perseverance, près de son propre site.
+    const rover = route('Perseverance');
+    expect(Math.hypot(r.lat - rover.lat, r.lon - rover.lon)).toBeLessThan(0.02);
   });
 
   it('datent un sol dans son propre jour martien', () => {

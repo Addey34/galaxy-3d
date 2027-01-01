@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 import { openBase } from './region-base.mjs';
 import { regionExtent, sourceCoordinates } from './pds-region.mjs';
-import { downloadSource, loadRegionSource } from './region-source.mjs';
+import { fetchRegionSource, loadRegionSource } from './region-source.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RECIPE = join(ROOT, 'scripts', 'imagery-tile-targets.json');
@@ -39,20 +39,31 @@ const recipe = JSON.parse(readFileSync(RECIPE, 'utf8'));
 const target = recipe.targets[only];
 if (!target?.region) throw new Error(`${only} : pas une région`);
 
-const { base, tileIndexAt, readTile } = await openBase(target.body);
-
-const file = await downloadSource(
-  target.source.url,
-  target.source.bytes,
-  SOURCE_CACHE,
-  target.source.file
+const { base, tileIndexAt, readTile } = await openBase(
+  target.body,
+  target.fillFromBase?.region
 );
+
+const file = await fetchRegionSource(target.source, SOURCE_CACHE);
 const src = await loadRegionSource(file, target.source);
 const { lonEast, latSouth } = regionExtent(src);
 
 const level = base.maxLevel;
-const lat0 = tileIndexAt(level, src.latTop, src.lonWest, base.matrix);
-const lat1 = tileIndexAt(level, latSouth, lonEast, base.matrix);
+// Une image posée dans une région plus large : ses tuiles seulement, la marge de la fenêtre déborde sur des voisines qui peuvent manquer.
+const inner = target.fillFromBase?.region ? target.fillFromBase.limit : null;
+const eps = 1e-7;
+const lat0 = tileIndexAt(
+  level,
+  Math.min(src.latTop, (inner?.north ?? 90) - eps),
+  Math.max(src.lonWest, (inner?.west ?? -180) + eps),
+  base.matrix
+);
+const lat1 = tileIndexAt(
+  level,
+  Math.max(latSouth, (inner?.south ?? -90) + eps),
+  Math.min(lonEast, (inner?.east ?? 180) - eps),
+  base.matrix
+);
 const baseSamples = [];
 for (let row = lat0.row; row <= lat1.row; row += 1)
   for (let column = lat0.column; column <= lat1.column; column += 1) {

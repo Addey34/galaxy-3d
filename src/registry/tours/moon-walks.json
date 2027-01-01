@@ -1,0 +1,180 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "moon-walks",
+  "title": {
+    "en": "Walking with the Apollo astronauts",
+    "fr": "Marcher avec les astronautes d’Apollo",
+    "es": "Caminar con los astronautas del Apolo",
+    "pt-BR": "Caminhar com os astronautas da Apollo"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1969-07-21T02:56:15Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "21 July 1969, 02:56 UT. Neil Armstrong sets foot on the Moon. From the photos, the films and the words of each mission, scientists worked out where the astronauts of Apollo 11, 12 and 14 stood, and when. Galaxy puts one dot per person there, on a picture of the ground taken from orbit many years later. Let’s go down.",
+        "fr": "21 juillet 1969, 2 h 56 TU. Neil Armstrong pose le pied sur la Lune. Grâce aux photos, aux films et aux paroles de chaque mission, des scientifiques ont retrouvé où se tenaient les astronautes d’Apollo 11, 12 et 14, et à quelle heure. Galaxy y place un point par personne, sur une image du sol prise depuis l’orbite bien des années plus tard. Descendons.",
+        "es": "21 de julio de 1969, 2:56 TU. Neil Armstrong pisa la Luna. Gracias a las fotos, las películas y las palabras de cada misión, unos científicos averiguaron dónde estaban los astronautas del Apolo 11, 12 y 14, y a qué hora. Galaxy pone allí un punto por persona, sobre una imagen del suelo tomada desde la órbita muchos años después. Bajemos.",
+        "pt-BR": "21 de julho de 1969, 2h56 TU. Neil Armstrong pisa na Lua. Com as fotos, os filmes e as falas de cada missão, cientistas descobriram onde estavam os astronautas da Apollo 11, 12 e 14, e a que horas. O Galaxy coloca ali um ponto por pessoa, sobre uma imagem do solo feita da órbita muitos anos depois. Vamos descer."
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Apollo 11"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The blue dot is Armstrong at the foot of the ladder, at the very moment of his “small step”. The white dot marks where his walk begins: the hatch of the lander. Buzz Aldrin is still inside.",
+        "fr": "Le point bleu, c’est Armstrong au pied de l’échelle, au moment même de son « petit pas ». Le point blanc marque le début de sa marche : l’écoutille du module. Buzz Aldrin est encore à l’intérieur.",
+        "es": "El punto azul es Armstrong al pie de la escalera, en el momento mismo de su «pequeño paso». El punto blanco marca el inicio de su caminata: la escotilla del módulo. Buzz Aldrin sigue dentro.",
+        "pt-BR": "O ponto azul é Armstrong ao pé da escada, no exato momento do seu “pequeno passo”. O ponto branco marca o começo da caminhada: a escotilha do módulo. Buzz Aldrin ainda está lá dentro."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1969-07-21T03:15:37Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Apollo 11"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Aldrin, in orange, comes out 19 minutes later. The clock now runs 60 times faster: one second is one minute. Watch them come and go: the flag after about 25 seconds, the President’s phone call after 30, then the instruments they set down further south.",
+        "fr": "Aldrin, en orange, sort 19 minutes plus tard. L’horloge va maintenant 60 fois plus vite : une seconde vaut une minute. Regardez-les aller et venir : le drapeau au bout de 25 secondes environ, l’appel du président au bout de 30, puis les appareils de mesure qu’ils posent plus au sud.",
+        "es": "Aldrin, en naranja, sale 19 minutos después. El reloj va ahora 60 veces más rápido: un segundo es un minuto. Mírelos ir y venir: la bandera al cabo de unos 25 segundos, la llamada del presidente a los 30, y luego los instrumentos que dejan más al sur.",
+        "pt-BR": "Aldrin, em laranja, sai 19 minutos depois. O relógio agora anda 60 vezes mais rápido: um segundo vale um minuto. Veja-os ir e vir: a bandeira depois de uns 25 segundos, o telefonema do presidente aos 30, e depois os instrumentos que eles deixam mais ao sul."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1969-07-21T05:12:00Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Apollo 11"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Two and a half hours after the hatch opened, it is over. All these steps would fit on a football pitch. The long spike to the east is Armstrong, who went alone to look at a crater, 61 m from the lander.",
+        "fr": "Deux heures et demie après l’ouverture de l’écoutille, c’est fini. Tous ces pas tiendraient sur un terrain de football. La longue pointe vers l’est, c’est Armstrong, parti seul voir un cratère à 61 m du module.",
+        "es": "Dos horas y media después de abrirse la escotilla, todo ha terminado. Todos estos pasos cabrían en un campo de fútbol. La larga punta hacia el este es Armstrong, que fue solo a ver un cráter a 61 m del módulo.",
+        "pt-BR": "Duas horas e meia depois da abertura da escotilha, acabou. Todos esses passos caberiam em um campo de futebol. A longa ponta para o leste é Armstrong, que foi sozinho ver uma cratera a 61 m do módulo."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1969-11-20T06:20:00Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Apollo 12"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 November 1969, Apollo 12. Pete Conrad, in blue, and Alan Bean, in orange, are ending their second outing. They walk down to Surveyor 3, a robot that landed here in April 1967, and cut off its camera to bring it back to Earth. Then they return to the lander, 160 m away.",
+        "fr": "20 novembre 1969, Apollo 12. Pete Conrad, en bleu, et Alan Bean, en orange, finissent leur deuxième sortie. Ils descendent jusqu’à Surveyor 3, un robot posé ici en avril 1967, et lui coupent sa caméra pour la rapporter sur Terre. Puis ils rentrent au module, à 160 m de là.",
+        "es": "20 de noviembre de 1969, Apolo 12. Pete Conrad, en azul, y Alan Bean, en naranja, terminan su segunda salida. Bajan hasta Surveyor 3, un robot que se posó aquí en abril de 1967, y le cortan la cámara para traerla a la Tierra. Luego vuelven al módulo, a 160 m.",
+        "pt-BR": "20 de novembro de 1969, Apollo 12. Pete Conrad, em azul, e Alan Bean, em laranja, terminam sua segunda saída. Eles descem até o Surveyor 3, um robô que pousou aqui em abril de 1967, e cortam a câmera dele para trazê-la à Terra. Depois voltam ao módulo, a 160 m dali."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1971-02-06T08:49:00Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Apollo 14"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 120
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "6 February 1971, Apollo 14. Alan Shepard, in blue, and Edgar Mitchell, in orange, climb on foot towards the crater Cone, pulling a cart of tools. They stop several times to catch their breath. The clock runs 120 times faster: the climb takes about 50 seconds.",
+        "fr": "6 février 1971, Apollo 14. Alan Shepard, en bleu, et Edgar Mitchell, en orange, montent à pied vers le cratère Cone en tirant une charrette d’outils. Ils s’arrêtent plusieurs fois pour reprendre leur souffle. L’horloge va 120 fois plus vite : la montée dure une cinquantaine de secondes.",
+        "es": "6 de febrero de 1971, Apolo 14. Alan Shepard, en azul, y Edgar Mitchell, en naranja, suben a pie hacia el cráter Cone tirando de un carrito de herramientas. Se paran varias veces para recobrar el aliento. El reloj va 120 veces más rápido: la subida dura unos 50 segundos.",
+        "pt-BR": "6 de fevereiro de 1971, Apollo 14. Alan Shepard, em azul, e Edgar Mitchell, em laranja, sobem a pé até a cratera Cone puxando um carrinho de ferramentas. Eles param várias vezes para recuperar o fôlego. O relógio anda 120 vezes mais rápido: a subida dura uns 50 segundos."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1971-02-06T12:45:00Z"
+      }
+    },
+    {
+      "kind": "showRoute",
+      "route": "Apollo 14"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "They turned back 1.4 km from the lander. When Houston asked whether they could see the rim of the crater, Shepard answered that they had not found it yet. From the ground, everything looked alike. Before going back in, near the lander, Shepard took out a golf club and hit a few shots.",
+        "fr": "Ils ont fait demi-tour à 1,4 km du module. Quand Houston leur a demandé s’ils voyaient le bord du cratère, Shepard a répondu qu’ils ne l’avaient pas encore trouvé. Vu du sol, tout se ressemblait. Avant de rentrer, près du module, Shepard a sorti un club de golf et tapé quelques balles.",
+        "es": "Dieron media vuelta a 1,4 km del módulo. Cuando Houston les preguntó si veían el borde del cráter, Shepard respondió que aún no lo habían encontrado. Desde el suelo, todo se parecía. Antes de entrar, cerca del módulo, Shepard sacó un palo de golf y dio unos golpes.",
+        "pt-BR": "Eles deram meia-volta a 1,4 km do módulo. Quando Houston perguntou se viam a borda da cratera, Shepard respondeu que ainda não a tinham encontrado. Do chão, tudo era parecido. Antes de entrar, perto do módulo, Shepard pegou um taco de golfe e deu algumas tacadas."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The last three missions had a car, and this series of maps does not cover them. To walk with the others again, open the card of the Moon, choose Apollo 11, 12 or 14 in the list of landing sites, then “See the astronauts’ steps”.",
+        "fr": "Les trois dernières missions avaient une voiture, et cette série de relevés ne les couvre pas. Pour marcher encore avec les autres, ouvrez la fiche de la Lune, choisissez Apollo 11, 12 ou 14 dans la liste des sites d’atterrissage, puis « Voir les pas des astronautes ».",
+        "es": "Las tres últimas misiones tenían un coche, y esta serie de mapas no las cubre. Para volver a caminar con los demás, abra la ficha de la Luna, elija Apolo 11, 12 o 14 en la lista de lugares de aterrizaje y luego «Ver los pasos de los astronautas».",
+        "pt-BR": "As três últimas missões tinham um carro, e esta série de mapas não as cobre. Para caminhar de novo com os outros, abra a ficha da Lua, escolha Apollo 11, 12 ou 14 na lista de locais de pouso e depois “Ver os passos dos astronautas”."
+      }
+    }
+  ]
+}

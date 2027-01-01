@@ -3088,9 +3088,30 @@ archives du PDS. Les latitudes et longitudes sont celles que la source publie, j
 McEwen (2000), avec l'horloge de bord de Perseverance pour témoin. `core/roverRoutes` (pur) lit le fichier ; `ui/roverRoutesLayer` dessine en 2D,
 posé sur le relief, seulement la part déjà parcourue à la date de la scène. Trois portes : la case des réglages, « Voir sa route » sur le
 site d'atterrissage de la fiche de Mars, et la fiche du voyage du rover (qui attend l'arrivée et le jour). L'étape de visite `showRoute` partage la
-boucle de `diveTo` et éteint la couche à la fin si c'est elle qui l'avait allumée. Limites : pas de Zhurong ni des vols
-d'Ingenuity, et la route de deux rovers vieillit (`pnpm smallbodies:age` prévient). Opportunity sort de l'image à 1 m après le cratère Victoria :
+boucle de `diveTo` et éteint la couche à la fin si c'est elle qui l'avait allumée. Limites : pas de Zhurong,
+et la route de deux rovers vieillit (`pnpm smallbodies:age` prévient). Opportunity sort de l'image à 1 m après le cratère Victoria :
 la suite se lit sur la mosaïque générale.
+
+**Les pas d'Apollo et les vols d'Ingenuity (lot 44, 2027-01-01).** La même couche, deux mondes : `ROUTE_NAMES` nomme ce qui a un tracé,
+`routeBody` son monde, et chaque monde a son fichier. `pnpm walks:generate` écrit `public/assets/routes/moon.json` : où se tenait chaque
+astronaute d'Apollo 11, 12 et 14, et à quel moment (relevés de l'équipe LROC, Gonzales et al. 2019 ; rien de tel pour 15, 16 et 17).
+L'heure de mission devient une date par les chronologies de la NASA (SP-4029) ; le numéro des points doit croître avec l'heure, sinon échec.
+`core/moonWalks` fait rester l'astronaute sur place puis marcher droit, en partant le plus tard possible (`WALK_MPS`) : le vrai chemin est inconnu.
+Ingenuity vient des fichiers de la carte publique de la NASA ; l'heure et les aérodromes décident de l'ordre, les noms des vols 12 et 13 y sont échangés.
+
+*Le sol vu de quelques centaines de mètres.* Six ortho-images LROC à 50 cm (1,4 m pour Apollo 17) sont POSÉES dans les mosaïques à 5 m :
+`finestRegional` sert la plus fine dont l'inventaire porte le carreau. Ce qu'il a fallu corriger pour les voir, et qui sert à tous les mondes :
+- le dégagement de la caméra prend le sol MESURÉ à la place de l'ellipsoïde, même plus bas (Apollo 11 est 1,9 km sous la sphère moyenne) ;
+- `setRegional` ne remet plus à zéro le plancher d'approche quand les régions sont les mêmes ;
+- un carreau dont le relief est lu s'écarte de son centre d'au plus sa taille (pente de 45°) ; la marge de 22 km d'avant donnait tout le budget à
+  du sol hors champ, et un téléphone gardait une image quatre fois trop grossière ;
+- les marqueurs des petits corps et des planètes sont cachés par le sol mesuré (`groundRadius` de `core/screenOcclusion`) ;
+- une plongée de moins de 500 m de large descend sous l'altitude plancher ordinaire (`CLOSE_FRAME_KM`), et n'est finie que comptée depuis le sol.
+
+*L'exposition près du sol* (`core/adaptiveExposure.nearGroundExposure`). Sur un monde sans couche d'air, sous 0,02 rayon d'altitude, l'exposition
+s'ouvre selon la clarté du carreau sous la caméra (`components/surface/tileTone`, moyenne linéaire) et la hauteur du Soleil : les mers de la Lune
+sont huit fois plus sombres que ses hautes terres dans la mosaïque, et au premier pas le Soleil n'était qu'à 14°. Plafond 3 quand l'horizon est
+dans le champ (le ciel se tacherait), 8 à la verticale. De loin et de nuit, rien ne change.
 
 **Les boules de feu (lot 42, 2027-01-01).** Troisième couche des événements terrestres (`core/earthEventLayers.fireballLayer`), la seule qui ne
 demande rien à un service : `pnpm fireballs:generate` livre un instantané du CNEOS (`public/assets/fireballs/events.json`), parce que l'API du JPL
@@ -5856,7 +5877,7 @@ d'équivalence contre le parcours boîte par boîte sur la vraie couverture.
 2026-11-20).** Une mosaïque WMTS de NASA Trek est un rectangle de données : la fiche du jeu de
 tuiles porte `coverage.bbox` [ouest, sud, est, nord], lu dans les capacités du service, au lieu des
 boîtes de `regionalCoverage.json` (`core/regionalImagery.ts`, `BBoxCoverage`). Un corps peut en porter
-plusieurs (`REGIONAL_TILESETS` : une liste par corps, `pickRegional` choisit la région qui couvre la
+plusieurs (`REGIONAL_TILESETS` : une liste par corps, `servingRegional` choisit la région qui couvre la
 tuile, sinon celle qu'elle touche) ; la garde de `surfaceTilesets.test.ts` exige que les emprises d'un
 même corps ne se recouvrent pas. Le niveau d'une région reste DÉRIVÉ de sa finesse publiée
 (`regionalMaxLevel`) : une région n'annonce que ce que sa grille porte. Une mosaïque a des trous à
@@ -10106,7 +10127,7 @@ Les premiers sauts de A et de C (pic 6 contre 64) relèvent du mécanisme 2 (seu
 **Les images rapprochées d'Europe** (paquet `europa-galileo-005`) : mosaïques de Galileo que l'USGS a recalées (Bland 2021, CC0, doi 10.5066/P9VKKK7C), lues par `scripts/isis-ortho.mjs` (format `usgs-isis-ortho`, l'étiquette ISIS confrontée au GeoTIFF).
 - **Leur place n'est pas celle de la carte générale, et c'est la carte générale qui est la moins bien calée des deux.** Écart mesuré par corrélation : de 1 à 9 km selon le lieu (deux images, Libya Linea et la plaine à 36° N, 87° O, ne corrèlent pas assez pour le dire : leur place est celle de l'USGS, non recoupée). Les positions publiées par l'USGS sont gardées ; au bord d'une image, une ligne du sol peut donc sauter. L'écart se voit, il n'est pas maquillé.
 - **Le ton est une droite** (`source.stretch`, niveau = offset + slope x valeur) : beaucoup de ces images sont prises Soleil bas, et un simple gain brûlait leurs crêtes. La moyenne va sur celle de la carte générale au même endroit ; ce n'est pas un étalonnage.
-- **Deux régions d'un monde ne se recouvrent pas** (`pickRegional`). L'image à 9 m de Conamara Chaos est donc POSÉE dans la mosaïque à 53 m qui l'entoure (`source.inset`), et le niveau maximal suit la plus fine des deux.
+- **Deux régions d'un monde sont séparées, ou emboîtées depuis le lot 44** (`servingRegional`, § « Les pas d'Apollo »). Écrit avant : l'image à 9 m de Conamara Chaos est donc POSÉE dans la mosaïque à 53 m qui l'entoure (`source.inset`), et le niveau maximal suit la plus fine des deux.
 - **Une région s'arrête à 180°** : la matrice de tuiles n'a pas de colonne au-delà. L'image de Cilix, qui passe l'antiméridien, est coupée là (`source.window`) ; le reste de cette image n'est pas livré.
 - **On y arrive par la fiche** : « Lieux remarquables » (`config/notablePlaces.json`, `frameKm`). Le cadrage est réglé pour que l'image fine soit demandée aussi sur un écran étroit, où la caméra se tient plus haut : une région n'est servie qu'à partir de son premier niveau. La recherche, elle, tourne le globe vers le lieu sans descendre.
 - **Pas livrées** : les mosaïques d'environ 220 m (les mêmes images que la carte générale) ; Pwyll, dont l'image a des bandes de lignes perdues en travers du cratère ; Callanish, l'image la plus sombre et la moins sûrement placée ; deux petites images dont le calage n'a pas pu être vérifié.

@@ -411,7 +411,7 @@ export const es: Record<MessageKey, string> = {
   'settings.meteors.active':
     '{count} lluvia(s) de meteoros activa(s) en esta fecha, radiantes del IAU Meteor Data Center.',
   'settings.satellites': 'Satélites en órbita',
-  'settings.roverRoutes': 'Rutas de los róveres en Marte',
+  'settings.roverRoutes': 'Rutas de los rovers, pasos del Apolo',
   'settings.frontiers': 'Fronteras del Sistema Solar',
   'settings.satellites.loading': 'Cargando los elementos orbitales…',
   'settings.satellites.valid':

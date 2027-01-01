@@ -1,6 +1,14 @@
 /* global URL, console, fetch */
 import { createHash } from 'node:crypto';
-import { createWriteStream, existsSync, mkdirSync, statSync } from 'node:fs';
+import { Buffer } from 'node:buffer';
+import {
+  createWriteStream,
+  existsSync,
+  mkdirSync,
+  renameSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -9,7 +17,7 @@ import { readByteOrtho } from './byte-ortho.mjs';
 import { readCtxWindow, sha256File } from './ctx-zip.mjs';
 import { readHiriseWindow } from './hirise-ortho.mjs';
 import { readIsisOrtho } from './isis-ortho.mjs';
-import { readRegionSource } from './pds-region.mjs';
+import { parsePds3Header, readRegionSource } from './pds-region.mjs';
 
 /**
  * LA SOURCE D'UNE RÉGION CUITE (GAL-REGIONAL-EXPLORATION-001) : un seul point d'entrée pour le
@@ -61,6 +69,53 @@ export async function downloadSource(url, bytes, cacheDir, name) {
   const size = statSync(file).size;
   if (size !== bytes)
     throw new Error(`${url} : ${size} octets, la recette en attend ${bytes}`);
+  return file;
+}
+
+/**
+ * Le fichier d'une recette. `source.rows` ({ first, count }, lignes comptées depuis 0) : les ortho-images de la NAC à 50 cm pèsent de 1 à
+ * 6 Go pour quelques kilomètres utiles ; on ne demande alors que l'étiquette et ces lignes (`Range`), et l'extrait, étiquette puis lignes,
+ * devient la source : `bytes` et `sha256` de la recette sont les SIENS.
+ */
+export async function fetchRegionSource(source, cacheDir) {
+  const { url, bytes, rows } = source;
+  if (!rows) return downloadSource(url, bytes, cacheDir, source.file);
+  const name = basename(new URL(url).pathname);
+  const file = join(cacheDir, `${name}.rows-${rows.first}-${rows.count}`);
+  if (!existsSync(file)) {
+    mkdirSync(cacheDir, { recursive: true });
+    const range = async (from, length) => {
+      const response = await fetch(url, {
+        headers: { Range: `bytes=${from}-${from + length - 1}` },
+      });
+      if (response.status !== 206)
+        throw new Error(`${url} : plage non servie (HTTP ${response.status})`);
+      const part = Buffer.from(await response.arrayBuffer());
+      if (part.length !== length)
+        throw new Error(`${url} : ${part.length} octets pour ${length}`);
+      return part;
+    };
+    const label = parsePds3Header(await range(0, 65536));
+    const record = label.number('RECORD_BYTES');
+    const offset = (label.number('^IMAGE') - 1) * record;
+    // Une ligne de l'image est un enregistrement du fichier : sinon le calcul ci-dessous lirait à côté.
+    if (
+      record !==
+      (label.number('LINE_SAMPLES') * label.number('SAMPLE_BITS')) / 8
+    )
+      throw new Error(`${name} : une ligne n'est pas un enregistrement`);
+    console.log(`extrait ${name} : ${rows.count} lignes`);
+    const head = await range(0, offset);
+    const lines = await range(
+      offset + rows.first * record,
+      rows.count * record
+    );
+    writeFileSync(`${file}.part`, Buffer.concat([head, lines]));
+    renameSync(`${file}.part`, file);
+  }
+  const size = statSync(file).size;
+  if (bytes !== undefined && size !== bytes)
+    throw new Error(`${file} : ${size} octets, la recette en attend ${bytes}`);
   return file;
 }
 

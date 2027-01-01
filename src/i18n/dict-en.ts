@@ -423,7 +423,7 @@ export const en = {
   'settings.meteors.active':
     '{count} meteor shower(s) active on this date, radiants from the IAU Meteor Data Center.',
   'settings.satellites': 'Satellites in orbit',
-  'settings.roverRoutes': 'Routes of the Mars rovers',
+  'settings.roverRoutes': 'Rover routes, Apollo steps',
   'settings.frontiers': 'Frontiers of the solar system',
   'settings.satellites.loading': 'Loading orbital elements…',
   'settings.satellites.valid':

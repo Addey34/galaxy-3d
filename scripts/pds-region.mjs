@@ -60,9 +60,11 @@ export function readRegionSource(file, source) {
   const height = label.number('LINES');
   const recordBytes = label.number('RECORD_BYTES');
   const offset = (label.number('^IMAGE') - 1) * recordBytes;
-  if (buffer.length !== offset + width * height * sample.bytes)
+  // Un EXTRAIT (`source.rows`, `region-source.fetchRegionSource`) : l'étiquette du produit entier, puis ces lignes seulement.
+  const held = source.rows ?? { first: 0, count: height };
+  if (buffer.length !== offset + width * held.count * sample.bytes)
     throw new Error(
-      `${buffer.length} octets pour ${offset + width * height * sample.bytes} attendus`
+      `${buffer.length} octets pour ${offset + width * held.count * sample.bytes} attendus`
     );
   const pixelsPerDegree = label.number('MAP_RESOLUTION');
   // Conventions ISIS : le centre du pixel supérieur gauche est (ligne 1, échantillon 1), les
@@ -120,7 +122,13 @@ export function readRegionSource(file, source) {
   let outWidth = width;
   let outHeight = height;
   if (source.window) {
-    const w = source.window;
+    // La recette écrit ses longitudes de -180 à 180 ; le produit peut compter de 0 à 360 (Apollo 12 : 336,5 °E).
+    const turn = lonWest > 180 ? 360 : 0;
+    const w = {
+      ...source.window,
+      west: source.window.west + turn,
+      east: source.window.east + turn,
+    };
     row0 = Math.max(0, Math.ceil((latTop - w.north) * pixelsPerDegree));
     const row1 = Math.min(
       height - 1,
@@ -135,9 +143,12 @@ export function readRegionSource(file, source) {
     outWidth = col1 - col0 + 1;
     outHeight = row1 - row0 + 1;
   }
+  if (row0 < held.first || row0 + outHeight > held.first + held.count)
+    throw new Error("la fenêtre sort des lignes de l'extrait");
   const data = new Float32Array(outWidth * outHeight);
   for (let y = 0; y < outHeight; y++) {
-    const from = offset + ((row0 + y) * width + col0) * sample.bytes;
+    const from =
+      offset + ((row0 - held.first + y) * width + col0) * sample.bytes;
     for (let x = 0; x < outWidth; x++)
       data[y * outWidth + x] = sample.read(buffer, from + x * sample.bytes);
   }
@@ -526,7 +537,7 @@ const PROBE_STEP = 16;
 /**
  * Une tuile À CHEVAL sur le bord de l'image (ou sur un trou) : l'image où elle existe, la carte générale ailleurs, soit ce que l'écran
  * montrerait à cet endroit. Sans elle, une bande étroite ne se voyait qu'en damier, et un site pouvait tomber dans un carreau vide.
- * Rend les octets RVB et la part montrée par l'image, ou `null` quand le sondage n'en trouve rien.
+ * Rend les octets RVB et la part montrée par l'image, ou `null` quand le sondage n'en trouve rien ; `always` : même sans rien trouver.
  */
 export function resampleFilledTile(
   src,
@@ -535,11 +546,12 @@ export function resampleFilledTile(
   column,
   tileSizePx,
   dnPerUnit,
-  baseAt
+  baseAt,
+  always = false
 ) {
   const { west, north, step } = tileGrid(level, row, column, tileSizePx);
   const sub = subSamples(src, step, 12);
-  let seen = false;
+  let seen = always;
   for (let py = PROBE_STEP / 2; py < tileSizePx && !seen; py += PROBE_STEP)
     for (let px = PROBE_STEP / 2; px < tileSizePx && !seen; px += PROBE_STEP)
       seen = !Number.isNaN(regionValue(src, west, north, step, sub, px, py));

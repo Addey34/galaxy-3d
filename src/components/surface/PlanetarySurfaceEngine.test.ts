@@ -703,13 +703,56 @@ describe('le relief sous les carreaux', () => {
     // L'enveloppe descend au plancher que le cuiseur a MESURÉ, une seule fois.
     expect(host.shell).toEqual([0.98765]);
 
-    engine.update(camera, 800);
-    expect(engine.state?.relief?.level).toBe(4);
+    // Le relief lu resserre le choix des carreaux : ceux du nouveau choix arrivent à leur tour, sous les mêmes tuiles de hauteurs.
+    await vi.waitFor(() => {
+      engine.update(camera, 800);
+      expect(engine.state?.relief?.level).toBe(4);
+    });
+    expect(fetchHeights.mock.calls.length).toBeLessThanOrEqual(4);
     expect(engine.state?.relief?.title).toBe('Relief d’essai');
 
     // Au détachement, la sphère reprend sa taille : sinon le corps resterait rétréci.
     engine.detach();
     expect(host.shell[host.shell.length - 1]).toBe(1);
+  });
+
+  it('le relief lu, le budget va au sol VU : un téléphone près du sol reçoit l’image fine', async () => {
+    // Apollo 11, 2027-01-01 : la marge de la plus haute montagne (22 km) donnait 50 carreaux à du sol hors champ.
+    const levelWith = async (heights: HeightFetcher) => {
+      const engine = new PlanetarySurfaceEngine({
+        fallbackLevels: 0,
+        budget: { maxTiles: 50, maxConcurrentLoads: 50 },
+        fetchTile: vi.fn<TileFetcher>(async () => bitmap()),
+        fetchHeights: heights,
+      });
+      engine.attach(
+        makeHost(),
+        { ...TILESET, maxLevel: 14 },
+        RADIUS_KM,
+        HEIGHTS
+      );
+      const camera = cameraAt(0.3);
+      for (let i = 0; i < 30; i += 1) {
+        engine.update(camera, 800);
+        await new Promise((resolve) => setTimeout(resolve, 2));
+      }
+      const level = engine.state?.level ?? 0;
+      engine.dispose();
+      return level;
+    };
+    const blind = await levelWith(() => Promise.reject(new Error('muet')));
+    const seen = await levelWith(async (url) => {
+      const [level, row, column] = url
+        .replace(/\.hgt$/, '')
+        .split('/')
+        .slice(-3)
+        .map(Number);
+      return heightTileBytes(
+        { level: level!, row: row!, column: column! },
+        -2000
+      );
+    });
+    expect(seen).toBeGreaterThanOrEqual(blind + 2);
   });
 
   it('le relief reste POSÉ quand une calotte fait redemander des carreaux grossiers', async () => {
@@ -739,8 +782,10 @@ describe('le relief sous les carreaux', () => {
     expect(engine.reliefIsPosed).toBe(false);
     engine.update(camera, 800);
     await vi.waitFor(() => expect(host.shell.length).toBeGreaterThan(0));
-    engine.update(camera, 800);
-    expect(engine.state?.relief).not.toBeNull();
+    await vi.waitFor(() => {
+      engine.update(camera, 800);
+      expect(engine.state?.relief).not.toBeNull();
+    });
     expect(engine.reliefIsPosed).toBe(true);
 
     fetchTile.mockImplementation(() => new Promise(() => undefined));

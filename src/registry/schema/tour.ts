@@ -17,7 +17,7 @@ import {
   MISSION_EVENT_KINDS,
   missionSelectorIssues,
 } from '@/core/missionEvents';
-import { ROVER_NAMES } from '@/core/roverRoutes';
+import { ROUTE_NAMES } from '@/core/roverRoutes';
 import { FRONTIER_VIEWS } from '@/core/frontierView';
 import { SURFACE_CHOICES } from '@/ui/surfaceChoices';
 
@@ -217,7 +217,7 @@ const step = z.discriminatedUnion('kind', [
    * arrivée. Mars est déjà la cible. L'hôte rend la couche éteinte à la fin si la visite l'a allumée.
    */
   z
-    .object({ kind: z.literal('showRoute'), rover: z.enum(ROVER_NAMES) })
+    .object({ kind: z.literal('showRoute'), route: z.enum(ROUTE_NAMES) })
     .strict(),
   /**
    * `showFireballs` (lot 42) allume les boules de feu de l'année qui précède la date de la scène. La Terre est déjà la cible. `dive` : la

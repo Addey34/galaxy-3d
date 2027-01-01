@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   coversBounds,
   maxLevelFor,
-  pickRegional,
+  finestRegional,
+  servingRegional,
   servedByRegion,
   touchesCoverage,
   type RegionalSource,
@@ -91,21 +92,45 @@ describe('couverture par emprise', () => {
     expect(maxLevelFor(away, shape, 8, APOLLO, 15)).toBe(8);
   });
 
-  it('pickRegional : la région qui couvre la tuile, sinon celle qu’elle touche, sinon aucune', () => {
+  it('la région qui décide du niveau, et celle qui sert la tuile', () => {
     const entries = [OLYMPUS, APOLLO].map((source) => ({ source }));
     const apollo = tileIndexAt(15, 0.67416, 23.47314, shape);
-    expect(pickRegional(entries, apollo, shape)?.source).toBe(APOLLO);
-    const olympus = tileIndexAt(13, 18.65, -133.8, shape);
-    expect(pickRegional(entries, olympus, shape)?.source).toBe(OLYMPUS);
-    // À cheval sur le bord d'Olympus (ouest, -136°) : elle ne la couvre pas mais la touche.
+    expect(finestRegional(entries, apollo, shape)?.source).toBe(APOLLO);
+    expect(servingRegional(entries, apollo, shape)?.source).toBe(APOLLO);
+    // À cheval sur le bord d'Olympus (ouest, -136°) : elle la touche, elle ne la sert pas.
     const edge = tileIndexAt(9, 18, -136, shape);
-    const touched = tileBounds(edge, shape);
-    expect(coversBounds(touched, OLYMPUS.coverage)).toBe(false);
-    expect(pickRegional(entries, edge, shape)?.source).toBe(OLYMPUS);
+    expect(finestRegional(entries, edge, shape)?.source).toBe(OLYMPUS);
+    expect(servingRegional(entries, edge, shape)).toBe(null);
     // Ailleurs : aucune.
-    expect(pickRegional(entries, tileIndexAt(12, -60, 100, shape), shape)).toBe(
-      null
-    );
-    expect(pickRegional([], apollo, shape)).toBe(null);
+    const away = tileIndexAt(12, -60, 100, shape);
+    expect(finestRegional(entries, away, shape)).toBe(null);
+    expect(servingRegional([], apollo, shape)).toBe(null);
+  });
+
+  it('une image fine posée dans une région : elle se relaient au niveau que la fine commence à servir', () => {
+    // La plus large sert de 9 à 12 ; la fine, sur un carreau du niveau 12, sert de 13 à 16.
+    const wide = {
+      coverage: { bbox: [23, 0, 24, 1] },
+      publishedPixelsPerDegree: 6064,
+      firstLevel: 9,
+    } as const;
+    const inside = tileBounds(tileIndexAt(12, 0.67, 23.47, shape), shape);
+    const fine = {
+      coverage: {
+        bbox: [inside.west, inside.south, inside.east, inside.north],
+      },
+      publishedPixelsPerDegree: 60646,
+      firstLevel: 13,
+    } as const;
+    const entries = [fine, wide].map((source) => ({ source }));
+    const at = (level: number, lon = 23.47) =>
+      tileIndexAt(level, 0.67, lon, shape);
+    expect(servingRegional(entries, at(12), shape)?.source).toBe(wide);
+    expect(servingRegional(entries, at(13), shape)?.source).toBe(fine);
+    // Un carreau plus large que la fine se subdivise vers elle ; son voisin, hors d'elle, s'arrête au dernier niveau de la plus large.
+    expect(finestRegional(entries, at(11), shape)?.source).toBe(fine);
+    expect(
+      finestRegional(entries, at(12, inside.east + 0.001), shape)?.source
+    ).toBe(wide);
   });
 });

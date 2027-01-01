@@ -31,7 +31,7 @@ import { hasGroundSky } from '@/config/groundSky';
 import { loadFormations } from '@/config/placeObservations';
 import { formatIsoDay } from '@/core/dateText';
 import type { NamedFeature } from '@/core/gazetteer';
-import { isRoverName, ROVER_BODY } from '@/core/roverRoutes';
+import { isRouteName, routeBody } from '@/core/roverRoutes';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
@@ -209,7 +209,7 @@ export function setupNotablePlacesBlock(
       site.imageM === null
         ? t('bi.landing.noImage')
         : t(impact ? 'bi.impact.image' : 'bi.landing.image', {
-            metres: site.imageM,
+            metres: new Intl.NumberFormat(intlLocale()).format(site.imageM),
           });
     const sources = document.createElement('p');
     sources.className = 'bi-notable-sources';
@@ -225,27 +225,32 @@ export function setupNotablePlacesBlock(
     if (!impact) renderRoute(site.name);
   };
 
-  /** « Voir sa route » : un site dont l'engin a roulé (lot 41). */
-  const renderRoute = (rover: string): void => {
-    if (chosen?.body !== ROVER_BODY || !isRoverName(rover)) return;
+  /** « Voir sa route » : un site dont l'engin a roulé (lot 41), ou dont les pas sont relevés (lot 44). */
+  const renderRoute = (name: string): void => {
+    if (!isRouteName(name) || chosen?.body !== routeBody(name)) return;
+    const walked = chosen.body === 'moon';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'bi-notable-place bi-notable-route';
-    button.textContent = t('bi.route.show');
+    button.textContent = t(walked ? 'bi.walk.show' : 'bi.route.show');
     const about = document.createElement('p');
     about.className = 'bi-notable-note bi-notable-route-note';
     about.hidden = true;
     button.addEventListener('click', () => {
-      void observation.showRoute(rover).then((route) => {
+      void observation.showRoute(name).then((route) => {
         if (route === undefined || !about.isConnected) return;
         about.hidden = false;
-        about.textContent = route
-          ? t('bi.route.state', {
-              day: route.day,
-              distance: route.distance,
-              sols: new Intl.NumberFormat(intlLocale()).format(route.sols),
-            })
-          : t('bi.route.before', { rover });
+        about.textContent = !route
+          ? walked
+            ? t('bi.walk.before')
+            : t('bi.route.before', { rover: name })
+          : 'people' in route
+            ? t('bi.walk.state', { people: route.people, day: route.day })
+            : t('bi.route.state', {
+                day: route.day,
+                distance: route.distance,
+                sols: new Intl.NumberFormat(intlLocale()).format(route.sols),
+              });
         getAnnouncer().announce(about.textContent);
         if (!route) return;
         about.append(' ');
