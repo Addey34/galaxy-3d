@@ -11561,6 +11561,16 @@ Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc d�
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
 
+## Les volcans actifs de Io (lot 56, 2027-01-01)
+
+**Ce que voit l'utilisateur.** La fiche de Io a un bloc « Volcans actifs » : 343 sources de chaleur, leur puissance comparée à l'électricité du monde, une liste ; en choisir une y plonge et dit sa puissance et sa température. Le globe se couvre de points, visibles aussi la nuit. Si le lieu est dans le noir, un bouton mène au matin. La visite `io-volcanic-world` s'en sert (étape `showVolcanoes`, avec ou sans volcan nommé).
+
+**La donnée** (`scripts/generate-io-volcanoes.mjs`, `public/assets/io-volcanoes/sources.json`). Davies et al. 2024, CC BY 4.0, table A1. Témoins, sans lesquels rien n'est écrit : les sommes par tranche de longitude et de latitude sont celles imprimées dans l'article ; un volcan nommé tombe sur le lieu de ce nom à l'UAI.
+
+**Pièges.** Longitudes vers l'OUEST dans la source. « Loki E.C. » (centre éruptif) n'est pas Loki Patera. Une puissance de Juno est un maximum, les autres des moyennes ou des relevés isolés. Une température est une moyenne de surface, croûte comprise : Loki est à 25 °C. Les numéros de carte (P197, PFu1410) ne sont pas des noms : la source est dite sans nom, avec sa place.
+
+**Le dessin** (`ui/volcanoLayer.ts`). Le rayon suit le logarithme de la puissance (cinq ordres de grandeur) et rapetisse avec le globe vu de loin. Le volcan choisi est un cercle vide : on voit le lac à l'intérieur. `ui/globeMarks.ts` porte ce que les séismes et les volcans dessinent de la même façon.
+
 ## Une tempête de Mars vue du sol (lot 55, 2027-01-01)
 
 **Ce que voit l'utilisateur.** Dans « Le ciel d'un lieu » (laboratoire), quand le monde est Mars : le même endroit à la même heure, un jour clair et un jour choisi, l'épaisseur de l'air mesurée par le rover, la part de Soleil direct qui reste, et la courbe de tous les jours mesurés. La fiche de Mars y mène depuis le bloc de la poussière. La grande vue s'assombrit aussi, au site d'un rover, si la scène est à un jour martien près d'une mesure.

@@ -85,6 +85,7 @@ export type TourStep =
   | { kind: 'showRoute'; route: RouteName }
   /** Un séisme de la Lune ou de Mars, nommé comme dans le relevé livré. */
   | { kind: 'showQuakes'; world: 'moon' | 'mars'; quake: string }
+  | { kind: 'showVolcanoes'; volcano?: string | undefined }
   /** Le chemin autour du Soleil d'une pierre filmée pendant sa chute, ou de toutes (`all`). */
   | { kind: 'showStoneOrbit'; stone: string }
   /**
@@ -127,6 +128,7 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
       for (const name of ['earth', 'jupiter'])
         if (step.view.startsWith(name)) names.add(name);
     if (step.kind === 'showQuakes') names.add(step.world);
+    if (step.kind === 'showVolcanoes') names.add('io');
     if (step.kind === 'showRoute') names.add(routeBody(step.route));
     if (step.kind === 'showEvents') names.add('earth');
   }
@@ -216,6 +218,8 @@ export interface TourRuntimeHost {
   showRoute(route: RouteName, again: boolean): Promise<boolean>;
   /** Allume les séismes de ce monde et plonge sur celui-là ; résout comme `diveTo`. */
   showQuakes(world: 'moon' | 'mars', quake: string): Promise<boolean>;
+  /** Allume les volcans actifs de Io, et plonge sur celui-là s'il est nommé ; résout alors comme `diveTo`. */
+  showVolcanoes(volcano?: string): Promise<boolean>;
   /**
    * Résout l'événement de mission sur les relevés (chargés à la demande) et, s'il est UNIQUE, demande le saut à
    * cette date. Ne saute JAMAIS une visite fermée entre-temps (`cancelled`). Les autres issues ne touchent pas
@@ -490,10 +494,16 @@ export async function runTour(
       case 'diveTo':
       case 'showRoute':
       case 'showQuakes':
+      case 'showVolcanoes':
       case 'showEvents':
-        if (step.kind === 'showEvents' && !step.dive) {
+        if (
+          (step.kind === 'showEvents' && !step.dive) ||
+          (step.kind === 'showVolcanoes' && !step.volcano)
+        ) {
           await untilSettledOrCancelled(
-            host.showEvents(step.layer),
+            step.kind === 'showEvents'
+              ? host.showEvents(step.layer)
+              : host.showVolcanoes(),
             signal,
             false
           );
@@ -509,7 +519,9 @@ export async function runTour(
                 ? host.showRoute(step.route, attempt > 0)
                 : step.kind === 'showQuakes'
                   ? host.showQuakes(step.world, step.quake)
-                  : host.showEvents(step.layer, step.dive, step.frameKm)))
+                  : step.kind === 'showVolcanoes'
+                    ? host.showVolcanoes(step.volcano)
+                    : host.showEvents(step.layer, step.dive, step.frameKm)))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

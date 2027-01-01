@@ -14,7 +14,7 @@ import { Vector3 } from 'three';
 import { ScreenOcclusion, type SceneOccluder } from './core/screenOcclusion';
 import Logger from '@/utils/Logger';
 import { SolarSystemApp } from './SolarSystemApp';
-import { LabelSpace } from '@/core/labelSpace';
+import { LabelSpace, standingLabels } from '@/core/labelSpace';
 import { createStaleGuard } from '@/core/staleGuard';
 import { initLocale, onLocaleLoading, t } from './i18n';
 import { loadDeferredMessages } from './i18n/deferredMessages';
@@ -1080,7 +1080,7 @@ function wireChrome(): {
       // DIT. Les deux sont relus par image mais ne recalculent que sur changement.
       playback.syncCeiling();
       ephemerisNotice.setWaiting(orbitalMechanics.waitingForDataSeconds);
-      labelSpace.reset();
+      labelSpace.reset(standingLabels.flatMap((space) => space.taken()));
       const wantOverlays = morph > 0;
       if (wantOverlays !== exploOverlaysVisible) {
         exploOverlaysVisible = wantOverlays;

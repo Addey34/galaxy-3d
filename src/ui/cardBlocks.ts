@@ -36,6 +36,7 @@ import { setupObservationBlock } from './observationBlock';
 import { setupPlacesBlock } from './placesBlock';
 import { setupPositionProvenance } from './positionProvenance';
 import { setupQuakesBlock } from './quakesBlock';
+import { setupVolcanoesBlock } from './volcanoesBlock';
 import { setupRingBlock } from './ringBlock';
 import { setupSamplesBlock } from './samplesBlock';
 import { setupShapeOriginBlock } from './shapeOriginBlock';
@@ -67,6 +68,7 @@ export function setupCardBlocks(
   setupSamplesBlock(api, bodyInfo);
   setupStonesBlock(api, bodyInfo, observation);
   setupQuakesBlock(api, bodyInfo);
+  setupVolcanoesBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft, approachCraft);

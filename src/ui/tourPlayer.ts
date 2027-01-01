@@ -51,6 +51,7 @@ import type { EarthEventsLauncher } from './earthEventsLauncher';
 import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { StoneOrbits } from './stoneOrbits';
 import type { QuakeLayer } from './quakeLayer';
+import type { VolcanoLayer } from './volcanoLayer';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import type { PlaybackControls } from './playback';
@@ -290,7 +291,15 @@ export function setupTourPlayer(
   const editionsInFlight = new Set<string>();
   /** L'échec d'une observation datée, dit dans la carte ; `null` quand rien n'est à signaler. */
   let editionFailure: { date: string; shown: string } | 'generic' | null = null;
+  /** Ce que les couches peintes sur un globe (séismes, volcans) demandent à la scène. */
+  const globeEnvironment = {
+    camera: camera.camera,
+    target: () => camera.targetName,
+    body: (name: string) => expedition.scene.getBody(name),
+    onFrame: expedition.onFrame,
+  };
   let quakes: QuakeLayer | undefined;
+  let volcanoes: VolcanoLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
   /**
    * L'index des événements de mission, chargé à la première étape `jumpToMissionEvent` (jamais au démarrage ni
@@ -459,6 +468,7 @@ export function setupTourPlayer(
       case 'showRoute':
       case 'showStoneOrbit':
       case 'showQuakes':
+      case 'showVolcanoes':
       case 'showEvents':
       case 'inspectCraft':
       case 'approachCraft':
@@ -571,6 +581,7 @@ export function setupTourPlayer(
     expedition.frontiers.endTour();
     expedition.roverRoutes.endTour();
     quakes?.hide();
+    volcanoes?.hide();
     expedition.stones.endTour();
     expedition.earthEvents.endTour();
     for (const body of editionBodies) {
@@ -784,14 +795,24 @@ export function setupTourPlayer(
         overlays.closeAll();
         const run = signal;
         const chunk = await import('./quakeLayer').catch(() => null);
-        quakes ??= chunk?.quakeLayer({
-          camera: camera.camera,
-          target: () => camera.targetName,
-          body: (name) => expedition.scene.getBody(name),
-          onFrame: expedition.onFrame,
-        });
+        quakes ??= chunk?.quakeLayer(globeEnvironment);
         const place = await quakes?.open(world, quake, () => !run.cancelled);
         return !!place && placeDive.dive(place);
+      },
+      showVolcanoes: async (name) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./volcanoLayer').catch(() => null);
+        volcanoes ??= chunk?.volcanoLayer(globeEnvironment);
+        const file = await volcanoes?.load().catch(() => null);
+        if (!chunk || !file || run.cancelled) return false;
+        const volcano = volcanoes!.named(file, name);
+        volcanoes!.show(file, volcano);
+        return !!volcano && placeDive.dive(chunk.volcanoPlace(volcano));
       },
       isDiving: () => placeDive.isDiving(),
       diveReached: () => placeDive.reached(),

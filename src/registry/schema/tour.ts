@@ -234,6 +234,16 @@ const step = z.discriminatedUnion('kind', [
     })
     .strict(),
   /**
+   * `showVolcanoes` (lot 56) allume les volcans actifs de Io et, si l'un est nommé, plonge dessus. Io est déjà la cible. Un test compare le
+   * nom au relevé livré. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showVolcanoes'),
+      volcano: z.string().min(2).optional(),
+    })
+    .strict(),
+  /**
    * `showRoute` (lot 41) allume les routes des rovers sur Mars, cadre celle d'un rover à la date de la scène et la dessine depuis son
    * arrivée. Mars est déjà la cible. L'hôte rend la couche éteinte à la fin si la visite l'a allumée.
    */

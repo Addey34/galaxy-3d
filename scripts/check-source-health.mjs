@@ -181,6 +181,14 @@ export function meteoritePages() {
     ],
     ['https://doi.org/10.12686/a21', 'Mars Seismic Catalogue'],
     [
+      'https://iopscience.iop.org/article/10.3847/PSJ/ad4346',
+      'which varies between about 6000 and 12,000 GW',
+    ],
+    [
+      'https://ember-energy.org/latest-insights/global-electricity-review-2026/electricity-demand-and-supply-trends/',
+      '31,779 TWh',
+    ],
+    [
       'https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-pancam-5-atmos-opacity-v1/merao_1xxx/',
       'merao_1xxx',
     ],

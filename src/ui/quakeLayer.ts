@@ -16,9 +16,6 @@ import {
   type QuakeFile,
   type QuakeKind,
 } from '@/core/quakes';
-import { bodyCenter } from '@/core/surfacePick';
-import { LabelSpace, overlayLabelBounds } from '@/core/labelSpace';
-import type CelestialObject from '@/components/celestial/CelestialObject';
 import { formatIsoDay } from '@/core/dateText';
 import { convertDistanceKm } from '@/core/units';
 import { getLocale, intlLocale, t } from '@/i18n';
@@ -26,21 +23,16 @@ import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import Logger from '@/utils/Logger';
 import type { DivePlace } from './placeDive';
 import {
-  createInstrumentCanvas,
-  type InstrumentCanvas,
-  type OverlayText,
-} from './instrumentCanvas';
+  createGlobeMarks,
+  HALO,
+  type GlobeEnvironment,
+  type GlobeMarks,
+} from './globeMarks';
+import type { OverlayText } from './instrumentCanvas';
 
 export type QuakeWorld = 'moon' | 'mars';
 export const isQuakeWorld = (name: string | null): name is QuakeWorld =>
   name === 'moon' || name === 'mars';
-
-export interface QuakeEnvironment {
-  camera: THREE.PerspectiveCamera;
-  target(): string | null;
-  body(name: string): CelestialObject | undefined;
-  onFrame(paint: () => void): void;
-}
 
 export interface QuakeLayer {
   /** Lit le relevé d'un monde, une seule fois ; rejette s'il n'est pas venu. */
@@ -67,7 +59,6 @@ const INK: Record<QuakeKind, string> = {
   crash: '#ffffff',
 };
 const STATION = '#a6f08c';
-const HALO = 'rgba(8, 10, 18, 0.85)';
 /** Les instruments qui ont écouté : ceux d'Apollo 11 à 16, et InSight. */
 const STATIONS: Record<QuakeWorld, readonly string[]> = {
   moon: ['Apollo 11', 'Apollo 12', 'Apollo 14', 'Apollo 15', 'Apollo 16'],
@@ -107,13 +98,13 @@ export function quakeName(quake: PlacedQuake): string {
 let shared: QuakeLayer | null = null;
 
 /** La même couche pour la fiche et pour les visites. */
-export function quakeLayer(env: QuakeEnvironment): QuakeLayer {
+export function quakeLayer(env: GlobeEnvironment): QuakeLayer {
   return (shared ??= create(env));
 }
 
-function create(env: QuakeEnvironment): QuakeLayer {
+function create(env: GlobeEnvironment): QuakeLayer {
   // La toile naît à la première secousse montrée : lire une fiche, ou celle d'un monde sans séisme, n'en pose aucune.
-  let sky: InstrumentCanvas | null = null;
+  let sky: GlobeMarks | null = null;
   let ctx: CanvasRenderingContext2D | null = null;
   const files = new Map<QuakeWorld, Promise<QuakeFile>>();
   const placed = new Map<QuakeWorld, readonly PlacedQuake[]>();
@@ -140,60 +131,7 @@ function create(env: QuakeEnvironment): QuakeLayer {
     return reading;
   };
 
-  const room = new LabelSpace();
-  /** Le nom de la secousse choisie, sur un fond : il passe devant les noms de lieux, peints par une autre couche. */
-  const plate = (text: string, x: number, y: number): void => {
-    if (!ctx) return;
-    ctx.font = '600 13px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const half = ctx.measureText(text).width / 2 + 7;
-    const { side } = overlayLabelBounds(window.innerWidth, window.innerHeight);
-    const middle = Math.max(
-      side + half,
-      Math.min(window.innerWidth - side - half, x)
-    );
-    ctx.fillStyle = HALO;
-    ctx.beginPath();
-    ctx.roundRect(middle - half, y - 11, half * 2, 22, 6);
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(text, middle, y);
-    room.add({
-      left: middle - half,
-      right: middle + half,
-      top: y - 11,
-      bottom: y + 11,
-    });
-  };
-
-  const eye = new THREE.Vector3();
-  const ground = new THREE.Vector3();
   const focus = new THREE.Vector3();
-  const out = new THREE.Vector3();
-
-  const disc = (
-    { x, y }: { x: number; y: number },
-    radius: number,
-    ink: string,
-    hollow = false
-  ): void => {
-    if (!ctx) return;
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.lineWidth = hollow ? 3.5 : 1.5;
-    ctx.strokeStyle = HALO;
-    if (!hollow) {
-      ctx.fillStyle = ink;
-      ctx.fill();
-      ctx.stroke();
-      return;
-    }
-    ctx.stroke();
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = ink;
-    ctx.stroke();
-  };
   const line = (
     a: { x: number; y: number },
     b: { x: number; y: number },
@@ -236,7 +174,18 @@ function create(env: QuakeEnvironment): QuakeLayer {
 
   const paint = (): void => {
     if (!sky) return;
-    const { begin, canvas, project, write } = sky;
+    const {
+      begin,
+      canvas,
+      project,
+      write,
+      at,
+      disc,
+      plate,
+      ground,
+      centre,
+      room,
+    } = sky;
     const object =
       world && env.target() === world ? env.body(world) : undefined;
     if (!world || !object || !ctx) {
@@ -247,15 +196,7 @@ function create(env: QuakeEnvironment): QuakeLayer {
     }
     begin();
     inked = true;
-    env.camera.getWorldPosition(eye);
-    const centre = bodyCenter(object);
-    eye.sub(centre);
-    /** Le point du sol à l'écran ; `null` s'il est de l'autre côté du globe. `ground` garde sa place dans la scène. */
-    const at = (lat: number, lon: number): { x: number; y: number } | null => {
-      object.surfacePointToWorld(lat, lon, ground);
-      out.copy(ground).sub(centre);
-      return out.dot(eye) > out.lengthSq() ? project(ground) : null;
-    };
+    sky.aim(object);
     const texts: OverlayText[] = [];
     const shown: string[] = [];
     let chosen: {
@@ -302,7 +243,6 @@ function create(env: QuakeEnvironment): QuakeLayer {
       station(spot);
       texts.push([site.name, spot.x, spot.y, STATION]);
     }
-    room.reset();
     if (chosen) {
       disc(chosen, chosen.radius + 5, '#ffffff', true);
       const aside = chosen.radius + 20;
@@ -323,7 +263,7 @@ function create(env: QuakeEnvironment): QuakeLayer {
     world = of;
     picked = pick;
     if (!sky) {
-      sky = createInstrumentCanvas('quakes-overlay', env.camera);
+      sky = createGlobeMarks('quakes-overlay', env.camera);
       ({ ctx } = sky);
     }
     sky.canvas.hidden = false;

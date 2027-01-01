@@ -13,6 +13,16 @@
       "mode": "explo"
     },
     {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-02T13:22:22Z"
+      }
+    },
+    {
       "kind": "flyTo",
       "body": "io",
       "distanceRadii": 6
@@ -27,31 +37,41 @@
       }
     },
     {
-      "kind": "diveTo",
-      "place": "Loki Patera",
-      "frameKm": 600
+      "kind": "showVolcanoes"
     },
     {
       "kind": "caption",
       "text": {
-        "en": "Loki Patera, catalogued at 13° N and about 227 km across. JPL describes it as an active lava lake that has been active continuously, or at least every time astronomers looked, since the Voyager 1 flyby of March 1979; its heat can be seen through telescopes from Earth.",
-        "fr": "Loki Patera, cataloguée à 13° N et d’environ 227 km de large. Le JPL la décrit comme un lac de lave actif, en activité continue, ou du moins chaque fois que les astronomes ont regardé, depuis le survol de Voyager 1 en mars 1979 ; sa chaleur se voit dans des télescopes depuis la Terre.",
-        "es": "Loki Patera, catalogada a 13° N y de unos 227 km de ancho. El JPL la describe como un lago de lava activo, en actividad continua, o al menos cada vez que los astrónomos han mirado, desde el sobrevuelo de la Voyager 1 en marzo de 1979; su calor se ve con telescopios desde la Tierra.",
-        "pt-BR": "Loki Patera, catalogada a 13° N e com cerca de 227 km de largura. O JPL a descreve como um lago de lava ativo, em atividade contínua, ou pelo menos sempre que os astrônomos olharam, desde o sobrevoo da Voyager 1 em março de 1979; seu calor é visto em telescópios na Terra."
+        "en": "Every dot is a volcanic heat source found by Galileo, Juno or the large telescopes on Earth: 343 in all. The bigger the dot, the more powerful the source. Together they give off about 57,700 gigawatts, 16 times all the electricity the world asked for in 2025.",
+        "fr": "Chaque point est une source de chaleur volcanique trouvée par Galileo, Juno ou les grands télescopes de la Terre : 343 en tout. Plus le point est gros, plus la source est puissante. Ensemble, elles dégagent environ 57 700 gigawatts, 16 fois toute l’électricité que le monde a demandée en 2025.",
+        "es": "Cada punto es una fuente de calor volcánico encontrada por Galileo, Juno o los grandes telescopios de la Tierra: 343 en total. Cuanto más grande es el punto, más potente es la fuente. Juntas desprenden unos 57.700 gigavatios, 16 veces toda la electricidad que el mundo demandó en 2025.",
+        "pt-BR": "Cada ponto é uma fonte de calor vulcânico encontrada por Galileo, Juno ou pelos grandes telescópios da Terra: 343 ao todo. Quanto maior o ponto, mais potente a fonte. Juntas, elas liberam cerca de 57.700 gigawatts, 16 vezes toda a eletricidade que o mundo demandou em 2025."
       }
     },
     {
-      "kind": "diveTo",
-      "place": "Pele",
-      "frameKm": 400
+      "kind": "showVolcanoes",
+      "volcano": "Loki Patera"
     },
     {
       "kind": "caption",
       "text": {
-        "en": "Pele, an eruptive center named by the IAU in 1979, in the southern hemisphere. NASA says some eruptions throw lava fountains dozens of kilometres high, and that Io has lakes of molten silicate lava. Galaxy draws neither fountains nor lava: only the map and the names.",
-        "fr": "Pele, un centre éruptif nommé par l’UAI en 1979, dans l’hémisphère sud. La NASA indique que certaines éruptions projettent des fontaines de lave hautes de dizaines de kilomètres, et que Io a des lacs de lave silicatée en fusion. Galaxy ne dessine ni fontaines ni lave : seulement la carte et les noms.",
-        "es": "Pele, un centro eruptivo nombrado por la UAI en 1979, en el hemisferio sur. La NASA indica que algunas erupciones lanzan fuentes de lava de decenas de kilómetros de altura, y que Ío tiene lagos de lava silicatada fundida. Galaxy no dibuja ni fuentes ni lava: solo el mapa y los nombres.",
-        "pt-BR": "Pele, um centro eruptivo nomeado pela UAI em 1979, no hemisfério sul. A NASA informa que algumas erupções lançam fontes de lava de dezenas de quilômetros de altura, e que Io tem lagos de lava silicática fundida. O Galaxy não desenha fontes nem lava: apenas o mapa e os nomes."
+        "en": "Loki Patera, catalogued at 13° N and about 227 km across. JPL describes it as an active lava lake that has been active continuously, or at least every time astronomers looked, since the Voyager 1 flyby of March 1979; its heat can be seen through telescopes from Earth. It is the most powerful volcano on Io: 9,600 gigawatts on average, from a surface at about 25 °C, far warmer than the frozen ground around it.",
+        "fr": "Loki Patera, cataloguée à 13° N et d’environ 227 km de large. Le JPL la décrit comme un lac de lave actif, en activité continue, ou du moins chaque fois que les astronomes ont regardé, depuis le survol de Voyager 1 en mars 1979 ; sa chaleur se voit dans des télescopes depuis la Terre. C’est le volcan le plus puissant de Io : 9 600 gigawatts en moyenne, pour une surface à environ 25 °C, bien plus chaude que le sol gelé autour.",
+        "es": "Loki Patera, catalogada a 13° N y de unos 227 km de ancho. El JPL la describe como un lago de lava activo, en actividad continua, o al menos cada vez que los astrónomos han mirado, desde el sobrevuelo de la Voyager 1 en marzo de 1979; su calor se ve con telescopios desde la Tierra. Es el volcán más potente de Ío: 9600 gigavatios de media, con una superficie a unos 25 °C, mucho más caliente que el suelo helado que la rodea.",
+        "pt-BR": "Loki Patera, catalogada a 13° N e com cerca de 227 km de largura. O JPL a descreve como um lago de lava ativo, em atividade contínua, ou pelo menos sempre que os astrônomos olharam, desde o sobrevoo da Voyager 1 em março de 1979; seu calor é visto em telescópios na Terra. É o vulcão mais potente de Io: 9.600 gigawatts em média, com uma superfície a cerca de 25 °C, bem mais quente que o solo congelado ao redor."
+      }
+    },
+    {
+      "kind": "showVolcanoes",
+      "volcano": "Pele"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Pele, an eruptive center named by the IAU in 1979, in the southern hemisphere. NASA says some eruptions throw lava fountains dozens of kilometres high, and that Io has lakes of molten silicate lava. Pele is small but hot, 431 °C on average: the hottest of Io’s powerful sources. Galaxy draws neither fountains nor lava: only the map, the names and the markers.",
+        "fr": "Pele, un centre éruptif nommé par l’UAI en 1979, dans l’hémisphère sud. La NASA indique que certaines éruptions projettent des fontaines de lave hautes de dizaines de kilomètres, et que Io a des lacs de lave silicatée en fusion. Pele est petit mais brûlant, 431 °C en moyenne : la plus chaude des sources puissantes de Io. Galaxy ne dessine ni fontaines ni lave : seulement la carte, les noms et les repères.",
+        "es": "Pele, un centro eruptivo nombrado por la UAI en 1979, en el hemisferio sur. La NASA indica que algunas erupciones lanzan fuentes de lava de decenas de kilómetros de altura, y que Ío tiene lagos de lava silicatada fundida. Pele es pequeño pero ardiente, 431 °C de media: la más caliente de las fuentes potentes de Ío. Galaxy no dibuja ni fuentes ni lava: solo el mapa, los nombres y las marcas.",
+        "pt-BR": "Pele, um centro eruptivo nomeado pela UAI em 1979, no hemisfério sul. A NASA informa que algumas erupções lançam fontes de lava de dezenas de quilômetros de altura, e que Io tem lagos de lava silicática fundida. Pele é pequeno, mas ardente, 431 °C em média: a mais quente das fontes potentes de Io. O Galaxy não desenha fontes nem lava: apenas o mapa, os nomes e as marcas."
       }
     },
     {

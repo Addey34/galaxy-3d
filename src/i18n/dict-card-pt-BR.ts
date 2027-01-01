@@ -2543,6 +2543,32 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.sources':
     'Os eventos vêm dos registros derivados do Galaxy (sobrevoos, entradas em órbita, contatos, periélios, perijovos); as observações vêm de suas fichas de produtos e perfis atmosféricos.',
   'journal.back': 'Voltar ao diário',
+  'volcanoes.label': 'Vulcões ativos',
+  'volcanoes.lead':
+    'Galileo, Juno e os grandes telescópios da Terra encontraram aqui {count} fontes de calor vulcânico. Juntas, elas liberam {total} gigawatts: {times} vezes toda a eletricidade que o mundo demandou em {year}.',
+  'volcanoes.legend':
+    'Quanto maior o ponto, mais potente a fonte: um degrau a mais cada vez que a potência é multiplicada por dez. São marcas: o Galaxy não desenha a lava.',
+  'volcanoes.pick': 'Escolher um vulcão',
+  'volcanoes.strongest': 'Os mais potentes',
+  'volcanoes.named': 'Outros com nome',
+  'volcanoes.unnamed': 'Sem nome',
+  'volcanoes.unnamed.at': 'Sem nome, {lat}, {lon}',
+  'volcanoes.centre': '{name}, centro eruptivo',
+  'volcanoes.power': 'Potência: {power} GW.',
+  'volcanoes.loki':
+    'Ela sobe e desce entre cerca de {from} e {to}; esta é a sua média.',
+  'volcanoes.world':
+    'É {times} vezes toda a eletricidade que o mundo demandou em {year}.',
+  'volcanoes.weakest': 'Tanto quanto as {count} fontes mais fracas juntas.',
+  'volcanoes.heat':
+    'Temperatura média: {temperature}, na superfície de um disco de {width} de largura. Essa média conta tanto a crosta resfriada quanto a lava. À noite, o solo de Io cai para cerca de {night}.',
+  'volcanoes.cold': 'Sua temperatura não foi publicada.',
+  'volcanoes.seen.juno':
+    'Descoberta pela sonda Juno; a potência é a mais alta que ela registrou.',
+  'volcanoes.seen.telescope':
+    'Descoberta pelos grandes telescópios Keck e Gemini, da Terra.',
+  'volcanoes.margin':
+    'Essas medições têm anos de diferença, até 2023: um vulcão pode ter enfraquecido ou despertado desde então.',
   'quakes.label': 'Tremores',
   'quakes.show': 'Mostrá-los no globo',
   'quakes.pick': 'Escolher um tremor',
