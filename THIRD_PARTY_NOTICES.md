@@ -796,6 +796,11 @@ CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), read on 2027-01-01. 
 left out, sorted by power. World electricity demand in 2025: Ember, Global Electricity Review 2026
 (<https://ember-energy.org/latest-insights/global-electricity-review-2026/>), CC BY 4.0.
 
+**Solar flares** (`public/assets/sun/flares.json`). Derived from the GOES Flare Report (E. Lucas and J. Machol, NOAA
+National Centers for Environmental Information), read on 2027-01-01: "These data may be redistributed and used without
+restriction." Changes made by `scripts/generate-solar-flares.mjs`: classes M and X only, places turned into Carrington
+longitudes, and the place of the sunspot group when the flare itself has none.
+
 **Tropical cyclones** (`public/assets/cyclones/tracks.json`). Derived from the International Best Track Archive for
 Climate Stewardship (IBTrACS), version v04r01, NOAA National Centers for Environmental Information
 (<https://doi.org/10.25921/82ty-9e16>), public domain, read on 2027-01-01. Requested citations: Gahtan, J., K. R. Knapp,

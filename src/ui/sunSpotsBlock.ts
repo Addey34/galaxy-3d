@@ -55,6 +55,15 @@ export const SPOT_DAYS = [
  */
 const FACE_RADII = { explo: 5, educ: 4 } as const;
 
+/** Le Soleil entier, du côté de la Terre : la seule face que les relevés décrivent. */
+export function showSunFace({
+  cameraSystem,
+  orbitalMechanics,
+}: PublicAPI): void {
+  cameraSystem.viewFromBody('earth');
+  cameraSystem.viewAtRadii(STAR, FACE_RADII[orbitalMechanics.scaleMode]);
+}
+
 export function setupSunSpotsBlock(
   api: PublicAPI,
   bodyInfo: BodyInfoPanel
@@ -251,11 +260,7 @@ export function setupSunSpotsBlock(
       above.length() * (1 + Math.min(altitude, FACE_RADII.educ - 1))
     );
   };
-  /** Le Soleil entier, du côté de la Terre : la seule face que le relevé décrit. */
-  const showFace = (): void => {
-    api.cameraSystem.viewFromBody('earth');
-    api.cameraSystem.viewAtRadii(STAR, FACE_RADII[om.scaleMode]);
-  };
+  const showFace = (): void => showSunFace(api);
   face.addEventListener('click', showFace);
   look.addEventListener('click', () => {
     const group = largestGroup(day);

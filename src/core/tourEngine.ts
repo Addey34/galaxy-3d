@@ -86,6 +86,8 @@ export type TourStep =
   /** Un séisme de la Lune ou de Mars, nommé comme dans le relevé livré. */
   | { kind: 'showQuakes'; world: 'moon' | 'mars'; quake: string }
   | { kind: 'showVolcanoes'; volcano?: string | undefined }
+  /** Les éruptions du Soleil du jour de la scène ; celle de cette heure est entourée. */
+  | { kind: 'showFlares' }
   /** Le chemin autour du Soleil d'une pierre filmée pendant sa chute, ou de toutes (`all`). */
   | { kind: 'showStoneOrbit'; stone: string }
   /**
@@ -129,6 +131,7 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
         if (step.view.startsWith(name)) names.add(name);
     if (step.kind === 'showQuakes') names.add(step.world);
     if (step.kind === 'showVolcanoes') names.add('io');
+    if (step.kind === 'showFlares') names.add('sun');
     if (step.kind === 'showRoute') names.add(routeBody(step.route));
     if (step.kind === 'showEvents') names.add('earth');
   }
@@ -220,6 +223,8 @@ export interface TourRuntimeHost {
   showQuakes(world: 'moon' | 'mars', quake: string): Promise<boolean>;
   /** Allume les volcans actifs de Io, et plonge sur celui-là s'il est nommé ; résout alors comme `diveTo`. */
   showVolcanoes(volcano?: string): Promise<boolean>;
+  /** Marque les éruptions du jour sur le Soleil, sans bouger la caméra. */
+  showFlares(): Promise<void>;
   /**
    * Résout l'événement de mission sur les relevés (chargés à la demande) et, s'il est UNIQUE, demande le saut à
    * cette date. Ne saute JAMAIS une visite fermée entre-temps (`cancelled`). Les autres issues ne touchent pas
@@ -490,6 +495,9 @@ export async function runTour(
       case 'setMode':
         host.setMode(step.mode);
         await waitUntil(() => !host.isMorphing(), signal);
+        break;
+      case 'showFlares':
+        await untilSettledOrCancelled(host.showFlares(), signal, undefined);
         break;
       case 'diveTo':
       case 'showRoute':

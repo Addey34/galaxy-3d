@@ -147,6 +147,7 @@
     "e2e/stellarView.spec.ts": 435,
     "e2e/stellarVisit.spec.ts": 139,
     "e2e/subsolar.spec.ts": 91,
+    "e2e/sunFlares.spec.ts": 35,
     "e2e/sunSpots.spec.ts": 14,
     "e2e/surfaceApproach.spec.ts": 34,
     "e2e/surfaceEditions.spec.ts": 180,

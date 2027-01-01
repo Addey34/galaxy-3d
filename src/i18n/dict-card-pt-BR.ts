@@ -236,6 +236,33 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'mars.dust.day.storm2007': 'a outra grande tempestade, em 2007',
   'mars.dust.note':
     'Um mapa por dia marciano, reconstruído por um modelo de computador alimentado com os registros de uma sonda em órbita. Cada ponto cobre cerca de 300 km, então as nuvens mais densas ficam suavizadas: no solo, o ar pode estar mais escuro. Bem perto da superfície, o véu desaparece. A cor é escolha nossa.',
+  'sun.flares.reading': 'Lendo a lista de erupções…',
+  'sun.flares.failed': 'A lista de erupções não pode ser lida no momento.',
+  'sun.flares.label': 'As erupções fortes nesta data',
+  'sun.flares.count':
+    '{day}: {count} erupção(ões) forte(s), a maior {best}. Escolha uma para vê-la na sua hora.',
+  'sun.flares.many':
+    '{day}: {count} erupções fortes, a maior {best}. Aqui estão as {listed} mais fortes.',
+  'sun.flares.none': '{day}: nenhuma erupção forte.',
+  'sun.flares.before': 'Esta lista começa em {day}.',
+  'sun.flares.after': 'Esta lista termina em {day}.',
+  'sun.flares.show': 'Marcá-las no Sol',
+  'sun.flares.best': 'As mais fortes desde 1995',
+  'sun.flares.atLeast': 'pelo menos {size}',
+  'sun.flares.at': '{size}, no auge em {day} às {time} UTC.',
+  'sun.flares.saturated':
+    'Forte demais para o satélite, que só pôde medir um mínimo.',
+  'sun.flares.lasted': 'Durou {minutes} minutos.',
+  'sun.flares.place.ground':
+    'Seu lugar foi visto do solo, com precisão de um grau.',
+  'sun.flares.place.group':
+    'Seu lugar exato não foi registrado: a marca está no seu grupo de manchas, NOAA {region}.',
+  'sun.flares.place.satellite':
+    'Seu lugar vem do satélite, com margem de cerca de 6 graus.',
+  'sun.flares.place.none':
+    'Ninguém registrou em que lugar do Sol ela aconteceu.',
+  'sun.flares.note':
+    'Uma erupção é um clarão repentino de luz, sobretudo de raios X. Uma X é dez vezes mais forte que uma M, e uma X2 o dobro de uma X1. A hora é a da chegada à Terra, cerca de 8 minutos depois de acontecer. Com os satélites antigos, as classes publicadas eram quase um terço baixas demais: aqui estão corrigidas, e uma erupção famosa pode ter um número maior que nos livros. A marca diz a força, não o tamanho.',
   'sun.spots.label': 'As manchas nesta data',
   'sun.spots.reading': 'Lendo o registro…',
   'sun.spots.failed': 'O registro das manchas não pode ser lido no momento.',

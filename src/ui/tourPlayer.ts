@@ -51,6 +51,7 @@ import type { EarthEventsLauncher } from './earthEventsLauncher';
 import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { StoneOrbits } from './stoneOrbits';
 import type { QuakeLayer } from './quakeLayer';
+import type { FlareLayer } from './sunFlareLayer';
 import type { VolcanoLayer } from './volcanoLayer';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
@@ -300,6 +301,7 @@ export function setupTourPlayer(
   };
   let quakes: QuakeLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
+  let flares: FlareLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
   /**
    * L'index des événements de mission, chargé à la première étape `jumpToMissionEvent` (jamais au démarrage ni
@@ -469,6 +471,7 @@ export function setupTourPlayer(
       case 'showStoneOrbit':
       case 'showQuakes':
       case 'showVolcanoes':
+      case 'showFlares':
       case 'showEvents':
       case 'inspectCraft':
       case 'approachCraft':
@@ -582,6 +585,7 @@ export function setupTourPlayer(
     expedition.roverRoutes.endTour();
     quakes?.hide();
     volcanoes?.hide();
+    flares?.hide();
     expedition.stones.endTour();
     expedition.earthEvents.endTour();
     for (const body of editionBodies) {
@@ -813,6 +817,22 @@ export function setupTourPlayer(
         const volcano = volcanoes!.named(file, name);
         volcanoes!.show(file, volcano);
         return !!volcano && placeDive.dive(chunk.volcanoPlace(volcano));
+      },
+      showFlares: async () => {
+        // Un repère plat n'a pas de place dans un casque.
+        if (xrTourBridge.isPresenting()) {
+          limit('view');
+          return;
+        }
+        const run = signal;
+        const chunk = await import('./sunFlareLayer').catch(() => null);
+        flares ??= chunk?.flareLayer({
+          ...globeEnvironment,
+          now: () => om.simulationDate,
+        });
+        const record = await flares?.load().catch(() => null);
+        if (!record || run.cancelled) return;
+        flares!.show(record, chunk!.flareNow(record, om.simulationDate));
       },
       isDiving: () => placeDive.isDiving(),
       diveReached: () => placeDive.reached(),

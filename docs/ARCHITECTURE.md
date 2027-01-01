@@ -11557,6 +11557,20 @@ Total des sept : 16,37 Mo vers 5,08 Mo. ExoMars : 51,8 vers 36,4 Mo alloués dan
 
 Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc déterministe (`scripts/qualify-craft-glb-harness.mjs`), pas dans l'application ; GPU réel seulement (ni rendu logiciel, ni mobile, ni navigateur sans WebP) ; réseau calculé et non rejoué ; mémoire GL du pilote, pas VRAM.
 
+## Les éruptions du Soleil (lot 60, 2027-01-01)
+
+`pnpm flares:generate` tire du « GOES Flare Report » (NOAA NCEI, sans restriction d'usage) les éruptions des classes M et X depuis 1995. C'est la liste
+RECALÉE : les classes publiées par les satellites d'avant GOES-16 étaient multipliées par 0,7, et la liste les corrige. Ne jamais y mêler un nombre
+trouvé ailleurs (« X28 », « X9.3 »). La place vient, dans l'ordre, de l'observation optique au sol, du groupe de taches que la liste attribue (lu dans
+nos propres fichiers de taches, à trois jours près au plus), puis de la mesure en rayons X du satellite (six degrés) ; `placedBy` le garde et la fiche le
+dit. Témoin du générateur : l'écart médian entre la place vue du sol et le groupe attribué, 3,5°, ce qui prouve la longitude. Les longitudes sont de
+Carrington, comme les taches : `scripts/solar-longitude.mjs` (partagé par les deux générateurs) donne celle du centre du disque.
+
+`ui/sunFlareLayer` (couche 2D, `ui/globeMarks`) marque celles du jour UTC de la scène et fait luire celle qui est en cours ; `ui/sunFlaresBlock` les
+liste, va à l'heure du maximum et passe côté Terre. La taille d'une éruption n'est pas publiée : le repère dit la force. L'heure est celle de l'arrivée
+de la lumière à la Terre, donc celle de l'image que la scène montre aux yeux d'un observateur terrestre. L'étape de visite `showFlares` entoure celle
+qui a lieu à l'heure de la scène.
+
 ## Le Soleil du jour : ses taches depuis 1874 (lot 29, 2026-12-31)
 
 **Ce que voit l'utilisateur.** La fiche du Soleil porte un bloc « Les taches à cette date » : combien de groupes, le plus grand comparé à la Terre, « Voir cette face », « Aller au plus grand », cinq jours célèbres. Le globe passe en lumière visible (disque uni au bord assombri) avec les taches à leur place et à leur taille ; une case rend l'image du graphiste. Une visite (`sunspots`) et une activité de classe (`sun-rotation`) s'en servent.

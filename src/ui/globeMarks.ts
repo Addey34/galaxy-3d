@@ -39,8 +39,11 @@ export interface GlobeMarks extends InstrumentCanvas {
   aim(object: CelestialObject): void;
   /** Le rayon du globe visé à l'écran, en pixels. */
   radiusPx(): number;
-  /** Le point du sol à l'écran ; `null` s'il est de l'autre côté du globe. */
-  at(lat: number, lon: number): Spot | null;
+  /**
+   * Le point du sol à l'écran ; `null` s'il est de l'autre côté du globe. De près, on voit moins loin autour d'un globe que de loin : un point
+   * caché à moins de `rimDeg` du bord se pose sur le bord.
+   */
+  at(lat: number, lon: number, rimDeg?: number): Spot | null;
   disc(spot: Spot, radius: number, ink: string, hollow?: boolean): void;
   plate(text: string, x: number, y: number): void;
 }
@@ -57,6 +60,7 @@ export function createGlobeMarks(
   const ground = new THREE.Vector3();
   const centre = new THREE.Vector3();
   const out = new THREE.Vector3();
+  const axis = new THREE.Vector3();
   let globe: CelestialObject | null = null;
   return {
     ...sky,
@@ -81,10 +85,19 @@ export function createGlobeMarks(
         (window.innerHeight / 2)
       );
     },
-    at(lat, lon) {
+    at(lat, lon, rimDeg = 0) {
       globe!.surfacePointToWorld(lat, lon, ground);
       out.copy(ground).sub(centre);
-      return out.dot(eye) > out.lengthSq() ? sky.project(ground) : null;
+      if (out.dot(eye) > out.lengthSq()) return sky.project(ground);
+      const horizon = Math.acos(Math.min(1, out.length() / eye.length()));
+      if (out.angleTo(eye) > horizon + THREE.MathUtils.degToRad(rimDeg))
+        return null;
+      axis.crossVectors(eye, out).normalize();
+      out
+        .copy(eye)
+        .setLength(ground.distanceTo(centre))
+        .applyAxisAngle(axis, horizon);
+      return sky.project(ground.copy(centre).add(out));
     },
     disc({ x, y }, radius, ink, hollow = false) {
       if (!ctx) return;

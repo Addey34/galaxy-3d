@@ -244,6 +244,11 @@ const step = z.discriminatedUnion('kind', [
     })
     .strict(),
   /**
+   * `showFlares` (lot 60) marque sur le Soleil les éruptions fortes du jour de la scène, et entoure celle qui a lieu à cette heure. Le Soleil
+   * est déjà la cible. L'hôte efface la couche à la fin.
+   */
+  z.object({ kind: z.literal('showFlares') }).strict(),
+  /**
    * `showRoute` (lot 41) allume les routes des rovers sur Mars, cadre celle d'un rover à la date de la scène et la dessine depuis son
    * arrivée. Mars est déjà la cible. L'hôte rend la couche éteinte à la fin si la visite l'a allumée.
    */

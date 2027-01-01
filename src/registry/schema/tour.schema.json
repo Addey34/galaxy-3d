@@ -499,6 +499,19 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showFlares"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showRoute"
               },
               "route": {

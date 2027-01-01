@@ -176,6 +176,18 @@ export const CYCLONE_PAGES = [
   },
 ];
 
+/** La liste que `flares:generate` lit (lot 60), et la page de la NASA qui dit ce qu'est une éruption. */
+export const FLARE_PAGES = [
+  {
+    url: 'https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/multi/l2/data/xrsf-l2-flrpt_science/csv/',
+    word: 'sci_xrsf-l2-flrpt_geo_metadata.json',
+  },
+  {
+    url: 'https://science.nasa.gov/sun/solar-storms-and-flares/',
+    word: 'intense burst of radiation',
+  },
+];
+
 /** Le dépôt que `marsdust:generate` lit (lot 52) : sa fiche, servie par l'API de figshare. */
 export const DUST_PAGES = [
   {
@@ -257,6 +269,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des cyclones',
+  })),
+  ...FLARE_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'page des éruptions du Soleil',
   })),
   ...CRATER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -786,6 +803,7 @@ export function derivedSources() {
     ...CRATER_PAGES,
     ...CYCLONE_PAGES,
     ...DUST_PAGES,
+    ...FLARE_PAGES,
     ...FRONTIER_PAGES,
   ])
     urls.add(url);

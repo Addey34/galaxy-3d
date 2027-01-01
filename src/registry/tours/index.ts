@@ -100,6 +100,8 @@ function toStep(step: TourStepRecord, where: string): TourStep {
       return { kind: 'showFrontiers', view: step.view };
     case 'showStoneOrbit':
       return { kind: 'showStoneOrbit', stone: step.stone };
+    case 'showFlares':
+      return { kind: 'showFlares' };
     case 'showVolcanoes':
       return { kind: 'showVolcanoes', volcano: step.volcano };
     case 'showQuakes':

@@ -108,6 +108,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
       ).toBeLessThan(120);
     });
 
+    it('les éruptions du Soleil ont moins de 120 jours', () => {
+      const { retrieved } = JSON.parse(
+        readFileSync('public/assets/sun/flares.json', 'utf8')
+      ) as { retrieved: string };
+      expect(
+        snapshotAgeDays(retrieved, new Date()),
+        `relevé du ${retrieved} : relancer « pnpm flares:generate --refresh »`
+      ).toBeLessThan(120);
+    });
+
     it('les cyclones ont moins de 120 jours', () => {
       const { retrieved } = JSON.parse(
         readFileSync('public/assets/cyclones/tracks.json', 'utf8')

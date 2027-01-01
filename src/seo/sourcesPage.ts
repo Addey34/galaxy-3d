@@ -73,6 +73,7 @@ import { decodeCrater } from '@/core/impactCraters';
 import { METEORITE_FILE } from './activityMeteorites';
 import { formatIsoDay } from '@/core/dateText';
 import { CYCLONE_FILE } from './cycloneFile';
+import { FLARE_FILE } from './flareFile';
 import { CRATER_FILE } from './impactCraterFile';
 import { DUST_FILE } from './marsDustFile';
 import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
@@ -2043,6 +2044,40 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
     )
   );
 
+  const flareLink = link(
+    FLARE_FILE.source.readme,
+    `${escapeHtml(FLARE_FILE.source.title)}, ${escapeHtml(FLARE_FILE.source.publisher)}`
+  );
+  const flareRead = formatIsoDay(
+    FLARE_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const flareCount = spotCount(FLARE_FILE.flares.length);
+  const [flareGround, flareGroup, flareSatellite, flareNone] = [
+    FLARE_FILE.placed.ground,
+    FLARE_FILE.placed.group,
+    FLARE_FILE.placed.satellite,
+    FLARE_FILE.placed.none,
+  ].map(spotCount);
+  sections.push(
+    docSection(
+      'solar-flares',
+      L({
+        en: 'Solar flares',
+        fr: 'Les éruptions du Soleil',
+        es: 'Las erupciones del Sol',
+        'pt-BR': 'As erupções do Sol',
+      }),
+      `<p>${L({
+        en: `The Sun’s card lists the strong flares of the day, classes M and X, since 1995: ${flareCount} of them, from the ${flareLink}, which may be used without restriction, read on ${flareRead}. Their strength is the X-ray light measured by the GOES satellites. NOAA corrected an old scaling error in this list: the classes published at the time by the older satellites were 30% too low, so the numbers found in books are smaller. ${flareGround} flares are placed where an observatory on the ground saw them; ${flareGroup} on the group of spots that NOAA gives them, when nobody recorded the exact place; ${flareSatellite} where the satellite measured them, to about 6 degrees; ${flareNone} have no known place, and the card says so. The size of a flare is not published: the mark grows with its strength and claims nothing more.`,
+        fr: `La fiche du Soleil donne les éruptions fortes du jour, classes M et X, depuis 1995 : ${flareCount} en tout, tirées du ${flareLink}, utilisable sans restriction, lu le ${flareRead}. Leur force est la lumière en rayons X mesurée par les satellites GOES. La NOAA a corrigé dans cette liste une ancienne erreur d’échelle : les classes publiées à l’époque des anciens satellites étaient trop basses de 30 %, et les nombres des livres sont donc plus petits. ${flareGround} éruptions sont placées là où un observatoire au sol les a vues ; ${flareGroup} sur le groupe de taches que la NOAA leur attribue, quand personne n’a relevé l’endroit exact ; ${flareSatellite} là où le satellite les a mesurées, à 6 degrés près environ ; ${flareNone} n’ont pas de place connue, et la fiche le dit. La taille d’une éruption n’est pas publiée : le repère grandit avec sa force, sans rien prétendre de plus.`,
+        es: `La ficha del Sol muestra las erupciones fuertes del día, clases M y X, desde 1995: ${flareCount} en total, tomadas del ${flareLink}, utilizable sin restricciones, leído el ${flareRead}. Su fuerza es la luz en rayos X medida por los satélites GOES. La NOAA corrigió en esta lista un antiguo error de escala: las clases publicadas en la época de los satélites antiguos eran un 30 % demasiado bajas, y por eso los números de los libros son menores. ${flareGround} erupciones están situadas donde las vio un observatorio en tierra; ${flareGroup}, en el grupo de manchas que les atribuye la NOAA, cuando nadie registró el lugar exacto; ${flareSatellite}, donde las midió el satélite, con unos 6 grados de margen; ${flareNone} no tienen lugar conocido, y la ficha lo dice. El tamaño de una erupción no se publica: la marca crece con su fuerza y no pretende nada más.`,
+        'pt-BR': `A ficha do Sol mostra as erupções fortes do dia, classes M e X, desde 1995: ${flareCount} no total, tiradas do ${flareLink}, utilizável sem restrição, lido em ${flareRead}. A força delas é a luz em raios X medida pelos satélites GOES. A NOAA corrigiu nesta lista um antigo erro de escala: as classes publicadas na época dos satélites antigos eram 30% baixas demais, e por isso os números dos livros são menores. ${flareGround} erupções estão onde um observatório no solo as viu; ${flareGroup}, no grupo de manchas que a NOAA lhes atribui, quando ninguém registrou o lugar exato; ${flareSatellite}, onde o satélite as mediu, com margem de cerca de 6 graus; ${flareNone} não têm lugar conhecido, e a ficha diz isso. O tamanho de uma erupção não é publicado: a marca cresce com a força e não pretende nada mais.`,
+      })}</p>`
+    )
+  );
+
   const dustSet = link(
     DUST_FILE.source,
     'OpenMARS, The Open University (Holmes, Lewis, Patel)'
@@ -2360,7 +2395,11 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
   );
   const stormAgencies = escapeHtml(CYCLONE_FILE.source.agencies);
   const stormCount = fireballCount(CYCLONE_FILE.storms.length);
-  const stormRead = escapeHtml(CYCLONE_FILE.retrieved);
+  const stormRead = formatIsoDay(
+    CYCLONE_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
   const stormScale = link(CYCLONE_FILE.scale, 'Saffir-Simpson');
   const stormPaper = link(
     'https://doi.org/10.1175/2009BAMS2755.1',
@@ -2403,7 +2442,11 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
   const [craterNasa, craterWiki] = CRATER_FILE.positions.map(
     ({ url, publisher }) => link(url, escapeHtml(publisher))
   );
-  const craterRead = escapeHtml(CRATER_FILE.retrieved);
+  const craterRead = formatIsoDay(
+    CRATER_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
   sections.push(
     docSection(
       'impact-craters',
