@@ -2764,4 +2764,122 @@ export const cardEs: Record<CardMessageKey, string> = {
   'stones.far': 'lo más lejos: {au} UA',
   'stones.meet': 'la Tierra, {date}',
   'journal.back.dismiss': 'Olvidar el regreso',
+  'ancient.label': 'La Tierra de antaño',
+  'ancient.reading': 'Cargando los mapas…',
+  'ancient.failed':
+    'Los mapas no han llegado. Cierra y vuelve a abrir esta parte para intentarlo de nuevo.',
+  'ancient.lead':
+    'Los continentes se mueven, unos centímetros al año. A lo largo de millones de años se encuentran, se unen y se separan. Mueve el control para retroceder en el tiempo.',
+  'ancient.show': 'Mostrar esta época en el globo',
+  'ancient.slider': 'Cuánto tiempo atrás',
+  'ancient.today': 'hoy',
+  'ancient.age': 'hace {age} millones de años',
+  'ancient.state':
+    '{age}: {period}. El {land} % del globo está fuera del agua ({now} % hoy).',
+  'ancient.state.now':
+    '{age}: {period}. El {land} % del globo está fuera del agua.',
+  'ancient.between': 'entre {a} y {b}',
+  'ancient.play': 'Dejar correr el tiempo hasta hoy',
+  'ancient.pause': 'Pausa',
+  'ancient.city.pick': 'Seguir una ciudad de hoy',
+  'ancient.city.none': 'Ninguna ciudad',
+  'ancient.city': '{city}, {age}: {then}, {ground}. Hoy: {today}.',
+  'ancient.city.now': '{city} hoy: {today}.',
+  'ancient.city.unborn':
+    '{city}: este suelo aún no existía. Se formó hace unos {born} millones de años.',
+  'ancient.city.unknown': '{city}: no se sabe dónde estaba este suelo.',
+  'ancient.north': '{deg}° norte',
+  'ancient.south': '{deg}° sur',
+  'ancient.equator': 'en el ecuador',
+  'ancient.ground.land': 'en tierra firme',
+  'ancient.ground.mountain': 'en la montaña',
+  'ancient.ground.sea': 'bajo el mar',
+  'ancient.ground.deep': 'bajo un océano profundo',
+  'ancient.moments': 'Momentos para ver',
+  'ancient.moment': '{age}: {what}',
+  'ancient.moment.540':
+    'aparecen casi todos los grandes grupos de animales, en unos 40 millones de años.',
+  'ancient.moment.375':
+    'los primeros bosques, y los primeros animales de cuatro patas.',
+  'ancient.moment.305':
+    'los continentes se reúnen. Inmensos bosques pantanosos se convertirán en carbón.',
+  'ancient.moment.255':
+    'Pangea, una sola tierra que va de polo a polo. Poco después llega la mayor extinción de todas.',
+  'ancient.moment.200': 'Pangea empieza a desgarrarse.',
+  'ancient.moment.150':
+    'se abre el Atlántico. Es la época del braquiosaurio y del arqueópterix, una de las primeras aves conocidas.',
+  'ancient.moment.90':
+    'el mar está alto. Parte América del Norte en dos, y Europa es un puñado de islas.',
+  'ancient.moment.65':
+    'un asteroide acaba de golpear México. Los dinosaurios han desaparecido, salvo las aves.',
+  'ancient.moment.45':
+    'la India, venida del sur, choca con Asia. El Himalaya empieza a levantarse.',
+  'ancient.note':
+    'Estos mapas son reconstrucciones, no fotos. Las rocas dicen dónde había mar, desierto o montaña; el magnetismo fijado en ellas dice a qué distancia del ecuador se formaron. Cuanto más atrás, menos seguro: en las épocas más antiguas, los geólogos conocen mejor la latitud de una tierra que su longitud. Los colores muestran la altura, no las plantas. Las ciudades son las de hoy, para orientarse.',
+  'ancient.land.africa': 'África',
+  'ancient.land.south-america': 'América del Sur',
+  'ancient.land.north-america': 'América del Norte',
+  'ancient.land.antarctica': 'Antártida',
+  'ancient.land.australia': 'Australia',
+  'ancient.land.india': 'India',
+  'ancient.land.europe': 'Europa',
+  'ancient.land.siberia': 'Siberia',
+  'ancient.land.china': 'China',
+  'ancient.land.arabia': 'Arabia',
+  'ancient.land.greenland': 'Groenlandia',
+  'ancient.period.cambrian': 'Cámbrico',
+  'ancient.period.ordovician': 'Ordovícico',
+  'ancient.period.silurian': 'Silúrico',
+  'ancient.period.devonian': 'Devónico',
+  'ancient.period.carboniferous': 'Carbonífero',
+  'ancient.period.permian': 'Pérmico',
+  'ancient.period.triassic': 'Triásico',
+  'ancient.period.jurassic': 'Jurásico',
+  'ancient.period.cretaceous': 'Cretácico',
+  'ancient.period.paleogene': 'Paleógeno',
+  'ancient.period.neogene': 'Neógeno',
+  'ancient.period.quaternary': 'Cuaternario',
+  'plates.label': 'Las placas de hoy',
+  'plates.show': 'Dibujar sus bordes en el globo',
+  'plates.kind.apart': 'Las placas se separan',
+  'plates.kind.slide': 'Se deslizan una contra otra',
+  'plates.kind.close': 'Se acercan: una se hunde bajo la otra, o se pliegan',
+  'plates.pick': 'Ir a ver un borde',
+  'plates.none': 'Elige un lugar',
+  'plates.place.iceland': 'Islandia',
+  'plates.place.east-africa': 'Valle del Rift, Etiopía',
+  'plates.place.east-pacific': 'Fondo del Pacífico, cerca de la isla de Pascua',
+  'plates.place.california': 'Falla de San Andrés, California',
+  'plates.place.istanbul': 'Estambul',
+  'plates.place.new-zealand': 'Falla Alpina, Nueva Zelanda',
+  'plates.place.himalaya': 'Himalaya',
+  'plates.place.japan': 'Fosa de Japón',
+  'plates.place.chile': 'Costa de Chile',
+  'plates.place.tonga': 'Fosa de Tonga',
+  'plates.story.iceland':
+    'Islandia está a caballo entre dos placas, América del Norte y Eurasia.',
+  'plates.story.east-africa':
+    'El este de África se separa del resto del continente. Quizá un día se abra aquí un nuevo océano.',
+  'plates.story.east-pacific':
+    'El fondo del Pacífico se fabrica aquí, con la lava que llena el hueco, y es uno de los lugares más rápidos de la Tierra.',
+  'plates.story.california':
+    'Los Ángeles está en la placa del Pacífico, San Francisco en la de América del Norte.',
+  'plates.story.istanbul':
+    'La gran falla del norte de Turquía pasa justo al sur de la ciudad, bajo el mar.',
+  'plates.story.new-zealand':
+    'Esta falla recorre los Alpes del Sur y parte en dos la Isla Sur.',
+  'plates.story.himalaya':
+    'La India sigue empujando contra Asia, y el Himalaya sigue subiendo.',
+  'plates.story.japan':
+    'El fondo del Pacífico se hunde bajo Japón. El gran terremoto de marzo de 2011 ocurrió a lo largo de este borde.',
+  'plates.story.chile':
+    'El fondo del océano se hunde bajo América del Sur. El terremoto más fuerte jamás medido, de magnitud 9,5, ocurrió a lo largo de este borde en 1960.',
+  'plates.story.tonga':
+    'En ningún otro lugar el fondo del océano se hunde más rápido que aquí.',
+  'plates.speed.apart': 'Las dos placas se separan {speed} al año.',
+  'plates.speed.slide':
+    'Los dos lados se deslizan uno contra otro {speed} al año.',
+  'plates.speed.close': 'Las dos placas se acercan {speed} al año.',
+  'plates.note':
+    'Los bordes y las velocidades vienen de un modelo de 2003 que reúne las mediciones. En tierra, un borde suele ser una ancha franja de fallas más que una línea nítida.',
 };

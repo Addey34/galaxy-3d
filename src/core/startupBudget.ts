@@ -703,6 +703,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'les éruptions du jour marquées sur le Soleil (lot 60), importées par le bloc de la fiche et par une visite qui les montre.',
   },
   {
+    chunk: 'ancientEarthLayer',
+    reason:
+      'la Terre d’autrefois et les bords des plaques (lot 63), importés par les blocs de la fiche et par une visite qui les montre.',
+  },
+  {
     chunk: 'moonFlashLayer',
     reason:
       'les éclairs d’impact sur la Lune (lot 62), peints en 2D, importés par les blocs de la fiche et par une visite qui les montre.',

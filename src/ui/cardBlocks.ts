@@ -15,6 +15,7 @@
  */
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
+import { setupAncientEarthBlock } from './ancientEarthBlock';
 import { setupAtmosphereBlock } from './atmosphereBlock';
 import { setupCitiesBlock } from './citiesBlock';
 import { setupCometTailsBlock } from './cometTailsBlock';
@@ -72,6 +73,7 @@ export function setupCardBlocks(
   setupStonesBlock(api, bodyInfo, observation);
   setupQuakesBlock(api, bodyInfo);
   setupMoonFlashesBlock(api, bodyInfo);
+  setupAncientEarthBlock(api, bodyInfo);
   setupVolcanoesBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);

@@ -52,6 +52,7 @@ import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { StoneOrbits } from './stoneOrbits';
 import type { QuakeLayer } from './quakeLayer';
 import type { FlareLayer } from './sunFlareLayer';
+import type { AncientEarthLayer } from './ancientEarthLayer';
 import type { MoonFlashLayer } from './moonFlashLayer';
 import type { VolcanoLayer } from './volcanoLayer';
 import type { setupPlaceDive } from './placeDive';
@@ -304,6 +305,7 @@ export function setupTourPlayer(
   let quakes: QuakeLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
   let moonFlashes: MoonFlashLayer | undefined;
+  let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
   /**
@@ -475,6 +477,8 @@ export function setupTourPlayer(
       case 'showQuakes':
       case 'showVolcanoes':
       case 'showMoonFlashes':
+      case 'showAncientEarth':
+      case 'showPlates':
       case 'showFlares':
       case 'showEvents':
       case 'inspectCraft':
@@ -590,6 +594,8 @@ export function setupTourPlayer(
     quakes?.hide();
     volcanoes?.hide();
     moonFlashes?.hide();
+    ancientEarth?.hide();
+    ancientEarth?.hidePlates();
     flares?.hide();
     expedition.stones.endTour();
     expedition.earthEvents.endTour();
@@ -837,6 +843,41 @@ export function setupTourPlayer(
         const mark = chunk.pickMark(file, id);
         moonFlashes!.show(file, mark);
         return !!mark && placeDive.dive(chunk.flashPlace(mark));
+      },
+      showAncientEarth: async (view, again) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./ancientEarthLayer').catch(() => null);
+        ancientEarth ??= chunk?.ancientEarthLayer(globeEnvironment);
+        const file = await ancientEarth?.load().catch(() => null);
+        if (!chunk || !file || run.cancelled) return false;
+        if (!again) {
+          const city = file.cities.find(({ name }) => name === view.city);
+          ancientEarth!.show(file, view.age, city ?? null, true);
+          if (view.playTo !== undefined)
+            ancientEarth!.play(file, view.age, view.playTo);
+        }
+        return placeDive.dive(chunk.globeView(view.lat, view.lon));
+      },
+      showPlates: async (id) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./ancientEarthLayer').catch(() => null);
+        ancientEarth ??= chunk?.ancientEarthLayer(globeEnvironment);
+        const file = await ancientEarth?.loadPlates().catch(() => null);
+        const place = chunk?.pickPlate(id);
+        if (!chunk || !file || !place || run.cancelled) return false;
+        ancientEarth!.hide();
+        ancientEarth!.showPlates(file, place);
+        return placeDive.dive(chunk.platePlace(place));
       },
       showFlares: async () => {
         // Un repère plat n'a pas de place dans un casque.

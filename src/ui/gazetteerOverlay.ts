@@ -225,7 +225,8 @@ export class GazetteerOverlay {
       this._resetWitnesses();
       return;
     }
-    if (!target || !targetName) {
+    // Le sol d'un autre âge est à l'écran (`ui/ancientEarthLayer`) : les lieux d'aujourd'hui n'y sont plus.
+    if (!target || !targetName || target.group.userData['otherAge']) {
       this._repaintFromScratch();
       return;
     }

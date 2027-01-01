@@ -17,6 +17,7 @@ import {
   MISSION_EVENT_KINDS,
   missionSelectorIssues,
 } from '@/core/missionEvents';
+import { PLATE_PLACE_IDS } from '@/core/ancientEarth';
 import { ROUTE_NAMES } from '@/core/roverRoutes';
 import { FRONTIER_VIEWS } from '@/core/frontierView';
 import { SURFACE_CHOICES } from '@/ui/surfaceChoices';
@@ -251,6 +252,31 @@ const step = z.discriminatedUnion('kind', [
     .object({
       kind: z.literal('showMoonFlashes'),
       place: z.string().min(2).optional(),
+    })
+    .strict(),
+  /**
+   * `showAncientEarth` (lot 63) pose sur la Terre la carte d'un âge (en millions d'années, une carte tous les cinq) et met ce point du globe en
+   * face. `city` : une ville d'aujourd'hui à suivre ; `playTo` : le temps se déroule ensuite jusqu'à cet âge. La Terre est déjà la cible.
+   * L'hôte rend la Terre d'aujourd'hui à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showAncientEarth'),
+      age: z.number().int().min(0).max(540).multipleOf(5),
+      lat: z.number().min(-90).max(90),
+      lon: z.number().min(-180).max(180),
+      city: z.string().min(2).optional(),
+      playTo: z.number().int().min(0).max(540).multipleOf(5).optional(),
+    })
+    .strict(),
+  /**
+   * `showPlates` (lot 63) dessine les bords des plaques d'aujourd'hui et plonge sur l'un d'eux. La Terre est déjà la cible. L'hôte efface la
+   * couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showPlates'),
+      place: z.enum(PLATE_PLACE_IDS),
     })
     .strict(),
   /**

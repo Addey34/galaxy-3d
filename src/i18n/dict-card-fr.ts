@@ -2771,4 +2771,122 @@ export const cardFr: Record<CardMessageKey, string> = {
   'stones.far': 'au plus loin : {au} UA',
   'stones.meet': 'la Terre, {date}',
   'journal.back.dismiss': 'Oublier le retour',
+  'ancient.label': 'La Terre d’autrefois',
+  'ancient.reading': 'Chargement des cartes…',
+  'ancient.failed':
+    'Les cartes ne sont pas arrivées. Fermez et rouvrez cette partie pour réessayer.',
+  'ancient.lead':
+    'Les continents bougent, de quelques centimètres par an. En des millions d’années, ils se rencontrent, se soudent et se déchirent. Déplacez le curseur pour remonter le temps.',
+  'ancient.show': 'Montrer cet âge sur le globe',
+  'ancient.slider': 'Combien de temps en arrière',
+  'ancient.today': 'aujourd’hui',
+  'ancient.age': 'il y a {age} millions d’années',
+  'ancient.state':
+    '{age} : {period}. {land} % du globe est hors de l’eau ({now} % aujourd’hui).',
+  'ancient.state.now': '{age} : {period}. {land} % du globe est hors de l’eau.',
+  'ancient.between': 'entre {a} et {b}',
+  'ancient.play': 'Dérouler le temps jusqu’à aujourd’hui',
+  'ancient.pause': 'Pause',
+  'ancient.city.pick': 'Suivre une ville d’aujourd’hui',
+  'ancient.city.none': 'Aucune ville',
+  'ancient.city': '{city}, {age} : {then}, {ground}. Aujourd’hui : {today}.',
+  'ancient.city.now': '{city} aujourd’hui : {today}.',
+  'ancient.city.unborn':
+    '{city} : ce sol n’existait pas encore. Il s’est formé il y a environ {born} millions d’années.',
+  'ancient.city.unknown': '{city} : on ne sait pas où était ce sol.',
+  'ancient.north': '{deg}° nord',
+  'ancient.south': '{deg}° sud',
+  'ancient.equator': 'sur l’équateur',
+  'ancient.ground.land': 'sur la terre ferme',
+  'ancient.ground.mountain': 'en montagne',
+  'ancient.ground.sea': 'sous la mer',
+  'ancient.ground.deep': 'sous un océan profond',
+  'ancient.moments': 'Des moments à voir',
+  'ancient.moment': '{age} : {what}',
+  'ancient.moment.540':
+    'presque tous les grands groupes d’animaux apparaissent, en 40 millions d’années environ.',
+  'ancient.moment.375':
+    'les premières forêts, et les premiers animaux à quatre pattes.',
+  'ancient.moment.305':
+    'les continents se rassemblent. D’immenses forêts marécageuses deviendront du charbon.',
+  'ancient.moment.255':
+    'la Pangée, une seule terre qui va d’un pôle à l’autre. Peu après vient la plus grande extinction de toutes.',
+  'ancient.moment.200': 'la Pangée commence à se déchirer.',
+  'ancient.moment.150':
+    'l’Atlantique s’ouvre. C’est le temps du brachiosaure et de l’archéoptéryx, un des premiers oiseaux connus.',
+  'ancient.moment.90':
+    'la mer est haute. Elle coupe l’Amérique du Nord en deux, et l’Europe est un semis d’îles.',
+  'ancient.moment.65':
+    'un astéroïde vient de frapper le Mexique. Les dinosaures ont disparu, sauf les oiseaux.',
+  'ancient.moment.45':
+    'l’Inde, venue du sud, heurte l’Asie. L’Himalaya commence à se lever.',
+  'ancient.note':
+    'Ces cartes sont des reconstitutions, pas des photos. Les roches disent où il y avait la mer, un désert ou une montagne ; le magnétisme figé en elles dit à quelle distance de l’équateur elles se sont formées. Plus on remonte, moins c’est sûr : aux âges les plus anciens, les géologues connaissent mieux la latitude d’une terre que sa longitude. Les couleurs montrent la hauteur, pas les plantes. Les villes sont celles d’aujourd’hui, pour se repérer.',
+  'ancient.land.africa': 'Afrique',
+  'ancient.land.south-america': 'Amérique du Sud',
+  'ancient.land.north-america': 'Amérique du Nord',
+  'ancient.land.antarctica': 'Antarctique',
+  'ancient.land.australia': 'Australie',
+  'ancient.land.india': 'Inde',
+  'ancient.land.europe': 'Europe',
+  'ancient.land.siberia': 'Sibérie',
+  'ancient.land.china': 'Chine',
+  'ancient.land.arabia': 'Arabie',
+  'ancient.land.greenland': 'Groenland',
+  'ancient.period.cambrian': 'Cambrien',
+  'ancient.period.ordovician': 'Ordovicien',
+  'ancient.period.silurian': 'Silurien',
+  'ancient.period.devonian': 'Dévonien',
+  'ancient.period.carboniferous': 'Carbonifère',
+  'ancient.period.permian': 'Permien',
+  'ancient.period.triassic': 'Trias',
+  'ancient.period.jurassic': 'Jurassique',
+  'ancient.period.cretaceous': 'Crétacé',
+  'ancient.period.paleogene': 'Paléogène',
+  'ancient.period.neogene': 'Néogène',
+  'ancient.period.quaternary': 'Quaternaire',
+  'plates.label': 'Les plaques d’aujourd’hui',
+  'plates.show': 'Dessiner leurs bords sur le globe',
+  'plates.kind.apart': 'Les plaques s’écartent',
+  'plates.kind.slide': 'Elles glissent l’une contre l’autre',
+  'plates.kind.close':
+    'Elles se rapprochent : l’une plonge sous l’autre, ou elles se plissent',
+  'plates.pick': 'Aller voir un bord',
+  'plates.none': 'Choisir un lieu',
+  'plates.place.iceland': 'Islande',
+  'plates.place.east-africa': 'Vallée du Rift, Éthiopie',
+  'plates.place.east-pacific': 'Fond du Pacifique, près de l’île de Pâques',
+  'plates.place.california': 'Faille de San Andreas, Californie',
+  'plates.place.istanbul': 'Istanbul',
+  'plates.place.new-zealand': 'Faille alpine, Nouvelle-Zélande',
+  'plates.place.himalaya': 'Himalaya',
+  'plates.place.japan': 'Fosse du Japon',
+  'plates.place.chile': 'Côte du Chili',
+  'plates.place.tonga': 'Fosse des Tonga',
+  'plates.story.iceland':
+    'L’Islande est à cheval sur deux plaques, l’Amérique du Nord et l’Eurasie.',
+  'plates.story.east-africa':
+    'L’Afrique de l’Est se détache du reste du continent. Un nouvel océan s’ouvrira peut-être ici.',
+  'plates.story.east-pacific':
+    'Le fond du Pacifique se fabrique ici, avec la lave qui comble l’écart, et c’est un des endroits les plus rapides de la Terre.',
+  'plates.story.california':
+    'Los Angeles est sur la plaque du Pacifique, San Francisco sur celle de l’Amérique du Nord.',
+  'plates.story.istanbul':
+    'La grande faille du nord de la Turquie passe juste au sud de la ville, sous la mer.',
+  'plates.story.new-zealand':
+    'Cette faille longe les Alpes du Sud et coupe l’île du Sud en deux.',
+  'plates.story.himalaya':
+    'L’Inde pousse toujours contre l’Asie, et l’Himalaya monte encore.',
+  'plates.story.japan':
+    'Le fond du Pacifique plonge sous le Japon. Le grand séisme de mars 2011 a eu lieu le long de ce bord.',
+  'plates.story.chile':
+    'Le fond de l’océan plonge sous l’Amérique du Sud. Le plus fort séisme jamais mesuré, de magnitude 9,5, a eu lieu le long de ce bord en 1960.',
+  'plates.story.tonga':
+    'Nulle part ailleurs le fond de l’océan ne plonge plus vite qu’ici.',
+  'plates.speed.apart': 'Les deux plaques s’écartent de {speed} par an.',
+  'plates.speed.slide':
+    'Les deux côtés glissent l’un contre l’autre de {speed} par an.',
+  'plates.speed.close': 'Les deux plaques se rapprochent de {speed} par an.',
+  'plates.note':
+    'Les bords et les vitesses viennent d’un modèle de 2003 qui rassemble les mesures. Sur terre, un bord est souvent une large bande de failles plutôt qu’une ligne nette.',
 };

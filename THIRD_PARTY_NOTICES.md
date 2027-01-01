@@ -796,6 +796,20 @@ CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), read on 2027-01-01. 
 left out, sorted by power. World electricity demand in 2025: Ember, Global Electricity Review 2026
 (<https://ember-energy.org/latest-insights/global-electricity-review-2026/>), CC BY 4.0.
 
+**The Earth of long ago** (`public/assets/ancient-earth/maps/`, `public/assets/ancient-earth/ancient.json`). Adapted from
+C. R. Scotese and N. Wright, PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic, 2018,
+<https://doi.org/10.5281/zenodo.5460860>, CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), and from the plate
+model of C. R. Scotese, PALEOMAP PaleoAtlas for GPlates, <https://doi.org/10.5281/zenodo.10596610>, CC BY 4.0. Changes made
+by `scripts/generate-ancient-earth.mjs`: the heights are coloured, shaded and reduced to 2048 x 1024 pixels; the motion of
+the pieces of crust that carry the listed cities is sampled every five million years. City names: Natural Earth, public
+domain.
+
+**Plate boundaries** (`public/assets/ancient-earth/plates.json`). Hugo Ahlenius, Nordpil and Peter Bird, World tectonic plates
+and boundaries, <https://github.com/fraxen/tectonicplates>, Open Data Commons Attribution License 1.0
+(<https://opendatacommons.org/licenses/by/1-0/>), after P. Bird, An updated digital model of plate boundaries, 2003,
+<https://doi.org/10.1029/2001GC000252>. Changes: the seven kinds of boundary are grouped in three, the coordinates are
+rounded to a hundredth of a degree, the speeds to a millimetre a year.
+
 **Impact flashes on the Moon** (`public/assets/moon-flashes/flashes.json`). Two lists, read on 2027-01-01. NASA Meteoroid
 Environment Office, Lunar Impact Monitoring
 (<https://www.nasa.gov/meteoroid-environment-office/lunar-impact-monitoring/lunar-impacts/>), public domain. NELIOTA,

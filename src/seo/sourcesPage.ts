@@ -78,6 +78,7 @@ import { CRATER_FILE } from './impactCraterFile';
 import { DUST_FILE } from './marsDustFile';
 import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
 import { IO_VOLCANO_FILE } from './ioVolcanoFile';
+import { ANCIENT_EARTH } from './ancientEarthFile';
 import { MOON_FLASH_FILE } from './moonFlashFile';
 import { MARS_SKY_DAYS, MARS_SKY_FILE } from './marsSkyFile';
 import { STONE_FILE, STONES_TO_BELT } from './stoneOrbitFile';
@@ -2386,6 +2387,65 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Les cratères neufs, leur largeur et leurs photos viennent de l’appareil photo de la sonde LRO : ${flashPhotos}.`,
         es: `Los cráteres nuevos, su ancho y sus fotos proceden de la cámara de la sonda LRO: ${flashPhotos}.`,
         'pt-BR': `As crateras novas, sua largura e suas fotos vêm da câmera da sonda LRO: ${flashPhotos}.`,
+      })}</p>`
+    )
+  );
+  const ancientRead = formatIsoDay(
+    ANCIENT_EARTH.readOn,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const ancientCount = ANCIENT_EARTH.periods.length;
+  const ancientOldest = (ancientCount - 1) * ANCIENT_EARTH.step;
+  const ancientRelief = link(
+    'https://doi.org/10.5281/zenodo.5460860',
+    'Scotese & Wright 2018, PALEOMAP Paleodigital Elevation Models'
+  );
+  const ancientModel = link(
+    'https://doi.org/10.5281/zenodo.10596610',
+    'PALEOMAP PaleoAtlas for GPlates'
+  );
+  const ancientLicence = link(
+    'https://creativecommons.org/licenses/by/4.0/',
+    'CC BY 4.0'
+  );
+  const gplates = link('https://gwsdoc.gplates.org/', 'GPlates Web Service');
+  const plateModel = link(
+    'https://doi.org/10.1029/2001GC000252',
+    'Bird 2003, PB2002'
+  );
+  const plateFile = link(
+    'https://github.com/fraxen/tectonicplates',
+    'Hugo Ahlenius, Nordpil, Peter Bird'
+  );
+  const odcBy = link(
+    'https://opendatacommons.org/licenses/by/1-0/',
+    'Open Data Commons Attribution License'
+  );
+  sections.push(
+    docSection(
+      'ancient-earth',
+      L({
+        en: 'The Earth of long ago, and its plates',
+        fr: 'La Terre d’autrefois, et ses plaques',
+        es: 'La Tierra de antaño, y sus placas',
+        'pt-BR': 'A Terra de antigamente, e suas placas',
+      }),
+      `<p>${L({
+        en: `The ${ancientCount} maps, one every ${ANCIENT_EARTH.step} million years over ${ancientOldest} million years, come from ${ancientRelief}, ${ancientLicence}, read on ${ancientRead}. They give the height of the ground and the depth of the seas, rebuilt from the rocks. Galaxy chose the colours and the shading, and measured on them the share of the globe above water.`,
+        fr: `Les ${ancientCount} cartes, une tous les ${ANCIENT_EARTH.step} millions d’années sur ${ancientOldest} millions d’années, viennent de ${ancientRelief}, ${ancientLicence}, lu le ${ancientRead}. Elles donnent la hauteur du sol et la profondeur des mers, reconstituées d’après les roches. Galaxy a choisi les teintes et l’ombrage, et y a mesuré la part du globe hors de l’eau.`,
+        es: `Los ${ancientCount} mapas, uno cada ${ANCIENT_EARTH.step} millones de años durante ${ancientOldest} millones de años, proceden de ${ancientRelief}, ${ancientLicence}, leído el ${ancientRead}. Dan la altura del suelo y la profundidad de los mares, reconstruidas a partir de las rocas. Galaxy eligió los colores y el sombreado, y midió en ellos la parte del globo fuera del agua.`,
+        'pt-BR': `Os ${ancientCount} mapas, um a cada ${ANCIENT_EARTH.step} milhões de anos ao longo de ${ancientOldest} milhões de anos, vêm de ${ancientRelief}, ${ancientLicence}, lido em ${ancientRead}. Eles dão a altura do solo e a profundidade dos mares, reconstituídas a partir das rochas. O Galaxy escolheu as cores e o sombreado, e mediu neles a parte do globo fora da água.`,
+      })}</p><p>${L({
+        en: `The places of the ${ANCIENT_EARTH.cities.length} cities and of the named lands are computed by Galaxy with the plate model of the same atlas, ${ancientModel}, ${ancientLicence}. ${ANCIENT_EARTH.witnesses.length} of them were compared with the public ${gplates}: they agree to a tenth of a degree.`,
+        fr: `La place des ${ANCIENT_EARTH.cities.length} villes et des terres nommées est calculée par Galaxy avec le modèle de plaques du même atlas, ${ancientModel}, ${ancientLicence}. ${ANCIENT_EARTH.witnesses.length} d’entre elles ont été comparées au service public ${gplates} : l’accord est d’un dixième de degré.`,
+        es: `El lugar de las ${ANCIENT_EARTH.cities.length} ciudades y de las tierras nombradas lo calcula Galaxy con el modelo de placas del mismo atlas, ${ancientModel}, ${ancientLicence}. ${ANCIENT_EARTH.witnesses.length} de ellos se compararon con el servicio público ${gplates}: coinciden a una décima de grado.`,
+        'pt-BR': `O lugar das ${ANCIENT_EARTH.cities.length} cidades e das terras nomeadas é calculado pelo Galaxy com o modelo de placas do mesmo atlas, ${ancientModel}, ${ancientLicence}. ${ANCIENT_EARTH.witnesses.length} deles foram comparados com o serviço público ${gplates}: eles concordam a um décimo de grau.`,
+      })}</p><p>${L({
+        en: `The edges of today’s plates and their speeds: ${plateModel}, in the version of ${plateFile}, ${odcBy}.`,
+        fr: `Les bords des plaques d’aujourd’hui et leurs vitesses : ${plateModel}, dans la version de ${plateFile}, ${odcBy}.`,
+        es: `Los bordes de las placas de hoy y sus velocidades: ${plateModel}, en la versión de ${plateFile}, ${odcBy}.`,
+        'pt-BR': `As bordas das placas de hoje e suas velocidades: ${plateModel}, na versão de ${plateFile}, ${odcBy}.`,
       })}</p>`
     )
   );

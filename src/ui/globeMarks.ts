@@ -32,6 +32,9 @@ export interface GlobeEnvironment {
 
 export const HALO = 'rgba(8, 10, 18, 0.85)';
 
+/** Posé sur le groupe d'un globe dont le sol est remplacé par celui d'un autre âge (`ui/ancientEarthLayer`) : ses lieux n'y sont plus. */
+export const OTHER_AGE = 'otherAge';
+
 export interface GlobeMarks extends InstrumentCanvas {
   /** La place du dernier point demandé à `at`, dans la scène, et le centre du globe. */
   readonly ground: THREE.Vector3;
@@ -53,7 +56,9 @@ export interface GlobeMarks extends InstrumentCanvas {
 
 export function createGlobeMarks(
   id: string,
-  camera: THREE.PerspectiveCamera
+  camera: THREE.PerspectiveCamera,
+  /** Ces points appartiennent à l'autre âge, ils restent quand ceux d'aujourd'hui s'effacent. */
+  ofOtherAge = false
 ): GlobeMarks {
   const sky = createInstrumentCanvas(id, camera);
   const { ctx } = sky;
@@ -89,6 +94,7 @@ export function createGlobeMarks(
       );
     },
     at(lat, lon, rimDeg = 0, lift = 0) {
+      if (globe!.group.userData[OTHER_AGE] && !ofOtherAge) return null;
       globe!.surfacePointToWorld(lat, lon, ground);
       out
         .copy(ground)
