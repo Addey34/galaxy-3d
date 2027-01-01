@@ -2627,6 +2627,49 @@ export const cardFr: Record<CardMessageKey, string> = {
   'journal.sources':
     'Les événements viennent des relevés dérivés de Galaxy (survols, mises en orbite, contacts, périhélies, périjoves) ; les observations, de ses fiches de produits et profils atmosphériques.',
   'journal.back': 'Revenir au journal',
+  'flashes.label': 'Éclairs d’impact',
+  'flashes.lead':
+    'Quand un caillou de l’espace frappe la nuit de la Lune, l’éclair se voit depuis la Terre. La NASA en a filmé {nasa} de 2005 à 2020, et l’observatoire d’Athènes {athens} autres de 2019 à 2023. Hors des pluies d’étoiles filantes, il tombe environ {rate} cailloux par heure sur toute la Lune.',
+  'flashes.legend':
+    'Point : un éclair ; plus il a duré, plus le point est gros. Bleu : il tombait pendant une pluie d’étoiles filantes qui a un nom. Cercle : un cratère neuf, photographié. Éclat blanc : l’éclair du moment, gardé allumé deux minutes.',
+  'flashes.pick': 'Choisir un éclair ou un cratère',
+  'flashes.none': 'Aucun',
+  'flashes.jump': 'Aller à l’instant de l’éclair',
+  'flashes.group.craters': 'Cratères neufs, en photo',
+  'flashes.group.longest': 'Les éclairs les plus longs',
+  'flashes.group.others': 'Sans pluie nommée',
+  'flashes.crater.march-2013': 'Cratère du 17 mars 2013',
+  'flashes.crater.september-2013': 'Cratère du 11 septembre 2013',
+  'flashes.lasted': 'L’éclair a duré {seconds} s, près du cratère {near}.',
+  'flashes.during': 'C’était pendant une pluie d’étoiles filantes : {shower}.',
+  'flashes.during.unsure':
+    'Il vient peut-être d’une pluie d’étoiles filantes, {shower} : la NASA n’en est pas sûre.',
+  'flashes.stone':
+    'Le caillou pesait entre {least} et {most} et a creusé un trou de {small} à {large} de large. L’écart est grand parce qu’on ne sait pas bien quelle part de l’énergie devient lumière.',
+  'flashes.by.nasa': 'Filmé par la NASA.',
+  'flashes.by.athens': 'Filmé par l’observatoire d’Athènes.',
+  'flashes.by.spain': 'Filmé depuis l’Espagne.',
+  'flashes.story.march-2013':
+    'Le 17 mars 2013, un caillou d’environ {mass} a frappé ici. L’éclair a duré {seconds} s : le plus brillant que la NASA avait alors enregistré. Une sonde en orbite, LRO, a ensuite retrouvé le cratère, large de {width}. La tache sombre et les rayons clairs sont du sol projeté par le choc.',
+  'flashes.story.september-2013':
+    'Le 11 septembre 2013, des télescopes ont vu ici, depuis l’Espagne, un éclair de {seconds} s. Le caillou pesait peut-être {mass}. La sonde LRO a retrouvé le cratère, large de {width}, avec ses rayons sombres.',
+  'flashes.story.mcgetchin':
+    'Ce cratère est né entre avril et mai 2024. Les listes de Galaxy n’ont aucun éclair pour lui : la sonde LRO l’a trouvé en comparant des photos. Il fait {width} de large et {depth} de profondeur.',
+  'flashes.margin':
+    'Athènes place ses éclairs à {athens} près. La liste de la NASA avait mis celui du 17 mars 2013 à {missed} du cratère retrouvé ensuite.',
+  'flashes.shower.GEM': 'les Géminides',
+  'flashes.shower.TAU': 'les Taurides',
+  'flashes.shower.ORI': 'les Orionides',
+  'flashes.shower.LYR': 'les Lyrides',
+  'flashes.shower.LEO': 'les Léonides',
+  'flashes.shower.SDA': 'les Delta Aquarides du Sud',
+  'flashes.shower.QUA': 'les Quadrantides',
+  'flashes.shower.VIR': 'les Virginides',
+  'flashes.shower.ETA': 'les Êta Aquarides',
+  'flashes.shower.ELY': 'les Êta Lyrides',
+  'flashes.shower.PER': 'les Perséides',
+  'flashes.shower.JBO': 'les Bootides de juin',
+  'flashes.shower.AUR': 'les Aurigides',
   'volcanoes.label': 'Volcans actifs',
   'volcanoes.lead':
     'Galileo, Juno et les grands télescopes de la Terre ont trouvé ici {count} sources de chaleur volcanique. Ensemble, elles dégagent {total} gigawatts : {times} fois toute l’électricité que le monde a demandée en {year}.',

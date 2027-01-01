@@ -1,0 +1,122 @@
+{
+  "id": "moon-lroc-nac-september11-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/SEPTIMPACT/NAC_DTM_SEPTIMPACT_M1152000776_5M.IMG",
+    "bytes": 48297180,
+    "sha256": "37965200b6d5fbceb743bc248eba552d3bf991c341d37902efec7b182b8f51fa",
+    "width": 2378,
+    "height": 10154,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_SEPTIMPACT_M1152000776_5M",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-10T22:20:03",
+    "productWidth": 2378,
+    "productHeight": 10154,
+    "pixelsPerDegree": 6064.67008483,
+    "standardParallel": -17,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -9.028262581978197e-10,
+      "MINIMUM_LATITUDE": 5.300940131292009e-9,
+      "WESTERNMOST_LONGITUDE": 0.00006745727569068549,
+      "EASTERNMOST_LONGITUDE": -0.00016185849767680338
+    }
+  },
+  "region": {
+    "bbox": [
+      -20.7421875,
+      -18.28125,
+      -20.0390625,
+      -16.171875
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 1624.8,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 49.189,
+      "regionMean": 0.0302743,
+      "samples": 78186,
+      "correlation": 0.302,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 20921391,
+      "nullSamples": 3224821,
+      "meanReflectance": 0.03027352707363502,
+      "maxReflectance": 0.09380234777927399,
+      "clippedHighFraction": 0,
+      "zeroFraction": 4.7797969073853645e-8
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 12,
+        "skipped": 0,
+        "filled": 12
+      },
+      "10": {
+        "written": 30,
+        "skipped": 0,
+        "filled": 22
+      },
+      "11": {
+        "written": 100,
+        "skipped": 0,
+        "filled": 46
+      },
+      "12": {
+        "written": 354,
+        "skipped": 36,
+        "filled": 92
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 304,
+        "column": 453
+      },
+      {
+        "level": 12,
+        "row": 2439,
+        "column": 3631
+      }
+    ],
+    "provenance": {
+      "site": "crater of the 11 September 2013 impact flash",
+      "imageStart": "2014-04-13T03:58:29",
+      "imageStop": "2014-04-13T03:59:02"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "7898a0e2f82a",
+  "tileCount": 496,
+  "totalBytes": 1584476
+}

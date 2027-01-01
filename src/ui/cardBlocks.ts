@@ -36,6 +36,7 @@ import { setupObservationBlock } from './observationBlock';
 import { setupPlacesBlock } from './placesBlock';
 import { setupPositionProvenance } from './positionProvenance';
 import { setupQuakesBlock } from './quakesBlock';
+import { setupMoonFlashesBlock } from './moonFlashesBlock';
 import { setupVolcanoesBlock } from './volcanoesBlock';
 import { setupRingBlock } from './ringBlock';
 import { setupSamplesBlock } from './samplesBlock';
@@ -70,6 +71,7 @@ export function setupCardBlocks(
   setupSamplesBlock(api, bodyInfo);
   setupStonesBlock(api, bodyInfo, observation);
   setupQuakesBlock(api, bodyInfo);
+  setupMoonFlashesBlock(api, bodyInfo);
   setupVolcanoesBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);

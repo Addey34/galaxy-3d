@@ -11595,6 +11595,16 @@ qui a lieu à l'heure de la scène.
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
 
+## Les éclairs d'impact sur la Lune (lot 62, 2027-01-01)
+
+**Ce que voit l'utilisateur.** La fiche de la Lune a un bloc « Éclairs d'impact » : les éclairs filmés depuis la Terre, en points sur le globe (la taille suit la durée, le bleu dit une pluie nommée), et trois cratères neufs cerclés. En choisir un y plonge ; un bouton mène à l'instant de l'éclair, un autre au matin du lieu. La visite `moon-flashes` s'en sert (étape `showMoonFlashes`, avec ou sans `place`).
+
+**La donnée** (`scripts/generate-moon-flashes.mjs`, `public/assets/moon-flashes/flashes.json`). NASA (domaine public, tableau dans un PDF, liste close en 2020), NELIOTA (CC BY 4.0, éclairs confirmés seulement) et trois pages de LROC dont chaque nombre est cherché avec sa phrase. Témoins : les comptes des listes ; une place imprimée à plus de 12° du cratère nommé à côté est laissée de côté ; `core/moonFlashes.test.ts` recalcule que chaque lieu était dans la nuit à son instant et que la pluie nommée était active.
+
+**Les photos.** Six jeux de tuiles `moon-lroc-nac-{march17,september11,mcgetchin}-*`, publication `new-craters-062`, sur `galaxy-data`. Le jeu large se cuit avant le fin, qui complète ses bords avec lui.
+
+**Pièges.** `pdftotext -layout` décale des lignes de la liste de la NASA, `-raw` non. L'éclair du 17 mars 2013 y est à environ 44 km du cratère retrouvé : l'éclair d'un cratère se dessine au cratère. Au fond d'une mer lunaire la caméra passe SOUS la sphère moyenne, et un marqueur posé sur cette sphère disparaît : `globeMarks.at` prend l'altitude du sol (`lift`), que le générateur lit dans le relief de LROC. Une place publiée au millième de degré est juste à 30 m près, la largeur d'un petit cratère : la relire sur l'image.
+
 ## Les volcans actifs de Io (lot 56, 2027-01-01)
 
 **Ce que voit l'utilisateur.** La fiche de Io a un bloc « Volcans actifs » : 343 sources de chaleur, leur puissance comparée à l'électricité du monde, une liste ; en choisir une y plonge et dit sa puissance et sa température. Le globe se couvre de points, visibles aussi la nuit. Si le lieu est dans le noir, un bouton mène au matin. La visite `io-volcanic-world` s'en sert (étape `showVolcanoes`, avec ou sans volcan nommé).

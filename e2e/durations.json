@@ -95,6 +95,7 @@
     "e2e/modelCredit.spec.ts": 22,
     "e2e/modelLod.spec.ts": 76,
     "e2e/modes.spec.ts": 205,
+    "e2e/moonFlashes.spec.ts": 60,
     "e2e/moonShadows.spec.ts": 14,
     "e2e/navigationHistory.spec.ts": 153,
     "e2e/neighbourStars.spec.ts": 353,

@@ -2614,6 +2614,49 @@ export const cardEn = {
   'journal.sources':
     'Events come from Galaxy’s derived records (flybys, orbit insertions, contacts, perihelia, perijoves); observations come from its product records and atmosphere profiles.',
   'journal.back': 'Back to the journal',
+  'flashes.label': 'Impact flashes',
+  'flashes.lead':
+    'When a stone from space hits the night side of the Moon, the flash can be seen from Earth. NASA filmed {nasa} of them from 2005 to 2020, and the Athens observatory {athens} more from 2019 to 2023. Outside meteor showers, about {rate} stones an hour fall on the whole Moon.',
+  'flashes.legend':
+    'Dot: a flash; the longer it lasted, the bigger the dot. Blue: it came during a named meteor shower. Circle: a new crater, photographed. White glow: the flash of this moment, kept lit for two minutes.',
+  'flashes.pick': 'Choose a flash or a crater',
+  'flashes.none': 'None',
+  'flashes.jump': 'Go to the moment of the flash',
+  'flashes.group.craters': 'New craters, in photographs',
+  'flashes.group.longest': 'The longest flashes',
+  'flashes.group.others': 'No named shower',
+  'flashes.crater.march-2013': 'Crater of 17 March 2013',
+  'flashes.crater.september-2013': 'Crater of 11 September 2013',
+  'flashes.lasted': 'The flash lasted {seconds} s, near the crater {near}.',
+  'flashes.during': 'It came during a meteor shower: {shower}.',
+  'flashes.during.unsure':
+    'It may belong to a meteor shower, {shower}: NASA is not sure.',
+  'flashes.stone':
+    'The stone weighed between {least} and {most} and dug a hole {small} to {large} wide. The range is wide because nobody knows exactly what share of the energy turns into light.',
+  'flashes.by.nasa': 'Filmed by NASA.',
+  'flashes.by.athens': 'Filmed by the Athens observatory.',
+  'flashes.by.spain': 'Filmed from Spain.',
+  'flashes.story.march-2013':
+    'On 17 March 2013, a stone of about {mass} hit here. The flash lasted {seconds} s: the brightest NASA had recorded until then. A probe in orbit, LRO, then found the crater, {width} wide. The dark patch and the pale rays are soil thrown out by the impact.',
+  'flashes.story.september-2013':
+    'On 11 September 2013, telescopes in Spain saw a flash here that lasted {seconds} s. The stone may have weighed {mass}. The LRO probe found the crater, {width} wide, with its dark rays.',
+  'flashes.story.mcgetchin':
+    'This crater was born between April and May 2024. Galaxy’s lists contain no flash for it: the LRO probe found it by comparing photographs. It is {width} wide and {depth} deep.',
+  'flashes.margin':
+    'Athens places its flashes to within {athens}. NASA’s list had put the one of 17 March 2013 {missed} away from the crater found later.',
+  'flashes.shower.GEM': 'the Geminids',
+  'flashes.shower.TAU': 'the Taurids',
+  'flashes.shower.ORI': 'the Orionids',
+  'flashes.shower.LYR': 'the Lyrids',
+  'flashes.shower.LEO': 'the Leonids',
+  'flashes.shower.SDA': 'the Southern Delta Aquariids',
+  'flashes.shower.QUA': 'the Quadrantids',
+  'flashes.shower.VIR': 'the Virginids',
+  'flashes.shower.ETA': 'the Eta Aquariids',
+  'flashes.shower.ELY': 'the Eta Lyrids',
+  'flashes.shower.PER': 'the Perseids',
+  'flashes.shower.JBO': 'the June Bootids',
+  'flashes.shower.AUR': 'the Aurigids',
   'volcanoes.label': 'Active volcanoes',
   'volcanoes.lead':
     'Galileo, Juno and the large telescopes on Earth found {count} volcanic heat sources here. Together they give off {total} gigawatts: {times} times all the electricity the world asked for in {year}.',

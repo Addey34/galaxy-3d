@@ -52,6 +52,7 @@ import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { StoneOrbits } from './stoneOrbits';
 import type { QuakeLayer } from './quakeLayer';
 import type { FlareLayer } from './sunFlareLayer';
+import type { MoonFlashLayer } from './moonFlashLayer';
 import type { VolcanoLayer } from './volcanoLayer';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
@@ -298,9 +299,11 @@ export function setupTourPlayer(
     target: () => camera.targetName,
     body: (name: string) => expedition.scene.getBody(name),
     onFrame: expedition.onFrame,
+    now: () => om.simulationDate,
   };
   let quakes: QuakeLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
+  let moonFlashes: MoonFlashLayer | undefined;
   let flares: FlareLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
   /**
@@ -471,6 +474,7 @@ export function setupTourPlayer(
       case 'showStoneOrbit':
       case 'showQuakes':
       case 'showVolcanoes':
+      case 'showMoonFlashes':
       case 'showFlares':
       case 'showEvents':
       case 'inspectCraft':
@@ -585,6 +589,7 @@ export function setupTourPlayer(
     expedition.roverRoutes.endTour();
     quakes?.hide();
     volcanoes?.hide();
+    moonFlashes?.hide();
     flares?.hide();
     expedition.stones.endTour();
     expedition.earthEvents.endTour();
@@ -817,6 +822,21 @@ export function setupTourPlayer(
         const volcano = volcanoes!.named(file, name);
         volcanoes!.show(file, volcano);
         return !!volcano && placeDive.dive(chunk.volcanoPlace(volcano));
+      },
+      showMoonFlashes: async (id) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./moonFlashLayer').catch(() => null);
+        moonFlashes ??= chunk?.moonFlashLayer(globeEnvironment);
+        const file = await moonFlashes?.load().catch(() => null);
+        if (!chunk || !file || run.cancelled) return false;
+        const mark = chunk.pickMark(file, id);
+        moonFlashes!.show(file, mark);
+        return !!mark && placeDive.dive(chunk.flashPlace(mark));
       },
       showFlares: async () => {
         // Un repère plat n'a pas de place dans un casque.

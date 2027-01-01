@@ -2621,6 +2621,49 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.sources':
     'Los eventos proceden de los registros derivados de Galaxy (sobrevuelos, inserciones en órbita, contactos, perihelios, perijovios); las observaciones, de sus fichas de productos y perfiles atmosféricos.',
   'journal.back': 'Volver al diario',
+  'flashes.label': 'Destellos de impacto',
+  'flashes.lead':
+    'Cuando una piedra del espacio golpea la noche de la Luna, el destello se ve desde la Tierra. La NASA filmó {nasa} de 2005 a 2020, y el observatorio de Atenas otros {athens} de 2019 a 2023. Fuera de las lluvias de meteoros, caen unas {rate} piedras por hora en toda la Luna.',
+  'flashes.legend':
+    'Punto: un destello; cuanto más duró, más grande es el punto. Azul: cayó durante una lluvia de meteoros con nombre. Círculo: un cráter nuevo, fotografiado. Brillo blanco: el destello de este momento, encendido durante dos minutos.',
+  'flashes.pick': 'Elegir un destello o un cráter',
+  'flashes.none': 'Ninguno',
+  'flashes.jump': 'Ir al momento del destello',
+  'flashes.group.craters': 'Cráteres nuevos, en foto',
+  'flashes.group.longest': 'Los destellos más largos',
+  'flashes.group.others': 'Sin lluvia con nombre',
+  'flashes.crater.march-2013': 'Cráter del 17 de marzo de 2013',
+  'flashes.crater.september-2013': 'Cráter del 11 de septiembre de 2013',
+  'flashes.lasted': 'El destello duró {seconds} s, cerca del cráter {near}.',
+  'flashes.during': 'Fue durante una lluvia de meteoros: {shower}.',
+  'flashes.during.unsure':
+    'Quizá procede de una lluvia de meteoros, {shower}: la NASA no está segura.',
+  'flashes.stone':
+    'La piedra pesaba entre {least} y {most} y abrió un agujero de {small} a {large} de ancho. El margen es grande porque no se sabe bien qué parte de la energía se convierte en luz.',
+  'flashes.by.nasa': 'Filmado por la NASA.',
+  'flashes.by.athens': 'Filmado por el observatorio de Atenas.',
+  'flashes.by.spain': 'Filmado desde España.',
+  'flashes.story.march-2013':
+    'El 17 de marzo de 2013, una piedra de unos {mass} golpeó aquí. El destello duró {seconds} s: el más brillante que la NASA había registrado hasta entonces. Una sonda en órbita, LRO, encontró después el cráter, de {width} de ancho. La mancha oscura y los rayos claros son suelo lanzado por el choque.',
+  'flashes.story.september-2013':
+    'El 11 de septiembre de 2013, unos telescopios vieron aquí, desde España, un destello de {seconds} s. La piedra quizá pesaba {mass}. La sonda LRO encontró el cráter, de {width} de ancho, con sus rayos oscuros.',
+  'flashes.story.mcgetchin':
+    'Este cráter nació entre abril y mayo de 2024. Las listas de Galaxy no tienen ningún destello para él: la sonda LRO lo encontró comparando fotos. Mide {width} de ancho y {depth} de profundidad.',
+  'flashes.margin':
+    'Atenas sitúa sus destellos con un margen de {athens}. La lista de la NASA había puesto el del 17 de marzo de 2013 a {missed} del cráter encontrado después.',
+  'flashes.shower.GEM': 'las Gemínidas',
+  'flashes.shower.TAU': 'las Táuridas',
+  'flashes.shower.ORI': 'las Oriónidas',
+  'flashes.shower.LYR': 'las Líridas',
+  'flashes.shower.LEO': 'las Leónidas',
+  'flashes.shower.SDA': 'las Delta Acuáridas del Sur',
+  'flashes.shower.QUA': 'las Cuadrántidas',
+  'flashes.shower.VIR': 'las Virgínidas',
+  'flashes.shower.ETA': 'las Eta Acuáridas',
+  'flashes.shower.ELY': 'las Eta Líridas',
+  'flashes.shower.PER': 'las Perseidas',
+  'flashes.shower.JBO': 'las Boótidas de junio',
+  'flashes.shower.AUR': 'las Aurígidas',
   'volcanoes.label': 'Volcanes activos',
   'volcanoes.lead':
     'Galileo, Juno y los grandes telescopios de la Tierra encontraron aquí {count} fuentes de calor volcánico. Juntas desprenden {total} gigavatios: {times} veces toda la electricidad que el mundo demandó en {year}.',

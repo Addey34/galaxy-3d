@@ -1,0 +1,134 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "moon-flashes",
+  "title": {
+    "en": "The stones that hit the Moon",
+    "fr": "Les cailloux qui frappent la Lune",
+    "es": "Las piedras que golpean la Luna",
+    "pt-BR": "As pedras que atingem a Lua"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-03-17T03:50:54Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "showMoonFlashes"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "17 March 2013, the Moon as seen from Earth. NASA is filming the part where it is night. At this very moment, a stone weighing about 16 kg hits the ground. The flash, in white here, lasts 0.87 s. Each dot is another flash, filmed between 2005 and 2023. Blue dots came during a meteor shower.",
+        "fr": "17 mars 2013, la Lune vue de la Terre. La NASA filme sa partie sombre. À cet instant, un caillou d’environ 16 kg frappe le sol. L’éclair, en blanc ici, dure 0,87 s. Chaque point est un autre éclair, filmé entre 2005 et 2023. Les points bleus sont tombés pendant une pluie d’étoiles filantes.",
+        "es": "17 de marzo de 2013, la Luna vista desde la Tierra. La NASA filma su parte oscura. En este instante, una piedra de unos 16 kg golpea el suelo. El destello, aquí en blanco, dura 0,87 s. Cada punto es otro destello, filmado entre 2005 y 2023. Los puntos azules cayeron durante una lluvia de meteoros.",
+        "pt-BR": "17 de março de 2013, a Lua vista da Terra. A NASA filma sua parte escura. Neste instante, uma pedra de cerca de 16 kg atinge o solo. O clarão, em branco aqui, dura 0,87 s. Cada ponto é outro clarão, filmado entre 2005 e 2023. Os pontos azuis caíram durante uma chuva de meteoros."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-03-26T00:00:00Z"
+      }
+    },
+    {
+      "kind": "showMoonFlashes",
+      "place": "march-2013"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Nine days later, the Sun lights the place. The circle marks the new crater: 18 m wide, photographed by the LRO probe in orbit around the Moon. NASA’s list had put the flash about 44 km away, so the probe had to search for it.",
+        "fr": "Neuf jours plus tard, le Soleil éclaire l’endroit. Le cercle marque le cratère neuf : 18 m de large, photographié par la sonde LRO, en orbite autour de la Lune. La liste de la NASA avait mis l’éclair à environ 44 km de là : il a fallu le chercher.",
+        "es": "Nueve días después, el Sol ilumina el lugar. El círculo marca el cráter nuevo: 18 m de ancho, fotografiado por la sonda LRO, en órbita alrededor de la Luna. La lista de la NASA había puesto el destello a unos 44 km de allí: hubo que buscarlo.",
+        "pt-BR": "Nove dias depois, o Sol ilumina o lugar. O círculo marca a cratera nova: 18 m de largura, fotografada pela sonda LRO, em órbita da Lua. A lista da NASA havia posto o clarão a cerca de 44 km dali: foi preciso procurá-la."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-09-19T00:00:00Z"
+      }
+    },
+    {
+      "kind": "showMoonFlashes",
+      "place": "september-2013"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "On 11 September 2013, telescopes in Spain saw a much longer flash here: 8.3 s. The stone may have weighed 450 kg. It dug a hole 34 m wide and threw dark and pale streaks of soil all around.",
+        "fr": "Le 11 septembre 2013, des télescopes ont vu ici, depuis l’Espagne, un éclair bien plus long : 8,3 s. Le caillou pesait peut-être 450 kg. Il a creusé un trou de 34 m de large et projeté autour des traînées de sol, sombres et claires.",
+        "es": "El 11 de septiembre de 2013, unos telescopios vieron aquí, desde España, un destello mucho más largo: 8,3 s. La piedra quizá pesaba 450 kg. Abrió un agujero de 34 m de ancho y lanzó alrededor estelas de suelo, oscuras y claras.",
+        "pt-BR": "Em 11 de setembro de 2013, telescópios viram aqui, da Espanha, um clarão bem mais longo: 8,3 s. A pedra talvez pesasse 450 kg. Ela abriu um buraco de 34 m de largura e lançou em volta rastros de solo, escuros e claros."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2025-12-27T00:00:00Z"
+      }
+    },
+    {
+      "kind": "showMoonFlashes",
+      "place": "mcgetchin"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This one is a giant: 222 m wide. It was born between April and May 2024. Galaxy’s lists have no flash for it. The probe found it by comparing photographs of the same place.",
+        "fr": "Celui-ci est un géant : 222 m de large. Il est né entre avril et mai 2024. Les listes de Galaxy n’ont aucun éclair pour lui. La sonde l’a trouvé en comparant des photos du même endroit.",
+        "es": "Este es un gigante: 222 m de ancho. Nació entre abril y mayo de 2024. Las listas de Galaxy no tienen ningún destello para él. La sonda lo encontró comparando fotos del mismo lugar.",
+        "pt-BR": "Esta é uma gigante: 222 m de largura. Nasceu entre abril e maio de 2024. As listas do Galaxy não têm nenhum clarão para ela. A sonda a encontrou comparando fotos do mesmo lugar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2015-12-15T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "showMoonFlashes"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mid-December 2015: NASA filmed 42 flashes in three days. These stones came from the Geminids, a shower we see every December as shooting stars. On Earth, the air burns them up. The Moon has no air to stop them.",
+        "fr": "Mi-décembre 2015 : la NASA a filmé 42 éclairs en trois jours. Ces cailloux venaient des Géminides, une pluie que nous voyons chaque mois de décembre en étoiles filantes. Sur Terre, l’air les brûle. La Lune n’a pas d’air pour les arrêter.",
+        "es": "Mediados de diciembre de 2015: la NASA filmó 42 destellos en tres días. Estas piedras venían de las Gemínidas, una lluvia que vemos cada diciembre como estrellas fugaces. En la Tierra, el aire las quema. La Luna no tiene aire que las detenga.",
+        "pt-BR": "Meados de dezembro de 2015: a NASA filmou 42 clarões em três dias. Essas pedras vinham das Geminídeas, uma chuva que vemos todo mês de dezembro como estrelas cadentes. Na Terra, o ar as queima. A Lua não tem ar para detê-las."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "To see the other flashes one by one, open the Moon’s card and choose “Impact flashes”.",
+        "fr": "Pour voir les autres éclairs un par un, ouvrez la fiche de la Lune et choisissez « Éclairs d’impact ».",
+        "es": "Para ver los demás destellos uno por uno, abre la ficha de la Luna y elige «Destellos de impacto».",
+        "pt-BR": "Para ver os outros clarões um por um, abra a ficha da Lua e escolha “Clarões de impacto”."
+      }
+    }
+  ]
+}

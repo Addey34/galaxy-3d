@@ -1,0 +1,122 @@
+{
+  "id": "moon-lroc-nac-march17-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MARCH17/NAC_DTM_MARCH17_M1160254917_5M.IMG",
+    "bytes": 78354406,
+    "sha256": "fd7ff28a306bf2850cd35e9147b854fbe0f593e680172bbf73830c1f87b81386",
+    "width": 3041,
+    "height": 12882,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_MARCH17_M1160254917_5M",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-10T14:20:13",
+    "productWidth": 3041,
+    "productHeight": 12882,
+    "pixelsPerDegree": 6064.67008483,
+    "standardParallel": 21,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 4.85263385030521e-9,
+      "MINIMUM_LATITUDE": 3.0591458255457837e-9,
+      "WESTERNMOST_LONGITUDE": 0.00007150306271341833,
+      "EASTERNMOST_LONGITUDE": -0.000047091564908896544
+    }
+  },
+  "region": {
+    "bbox": [
+      -24.609375,
+      19.3359375,
+      -23.90625,
+      21.796875
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 1610.9,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 53.261,
+      "regionMean": 0.0330622,
+      "samples": 115747,
+      "correlation": 0.829,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 30193497,
+      "nullSamples": 8980665,
+      "meanReflectance": 0.03306237600019964,
+      "maxReflectance": 0.12361808866262436,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 14,
+        "skipped": 0,
+        "filled": 14
+      },
+      "10": {
+        "written": 44,
+        "skipped": 8,
+        "filled": 28
+      },
+      "11": {
+        "written": 146,
+        "skipped": 29,
+        "filled": 58
+      },
+      "12": {
+        "written": 517,
+        "skipped": 169,
+        "filled": 114
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 197,
+        "column": 442
+      },
+      {
+        "level": 12,
+        "row": 1579,
+        "column": 3543
+      }
+    ],
+    "provenance": {
+      "site": "crater of the 17 March 2013 impact flash",
+      "imageStart": "2014-07-17T16:47:30",
+      "imageStop": "2014-07-17T16:48:12"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "a8fd3fe16395",
+  "tileCount": 721,
+  "totalBytes": 2728671
+}

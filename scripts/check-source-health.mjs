@@ -188,6 +188,18 @@ export const FLARE_PAGES = [
   },
 ];
 
+/** Ce que `flashes:generate` lit (lot 62), hors PDF : la liste de la NASA, et les pages des cratères neufs. */
+export const FLASH_PAGES = [
+  {
+    url: 'https://www.nasa.gov/meteoroid-environment-office/lunar-impact-monitoring/lunar-impacts/',
+    word: 'alamo_lunar_impact_observations443.pdf',
+  },
+  { url: 'https://arxiv.org/html/2403.19613v1', word: 'NELIOTA' },
+  { url: 'https://lroc.im-ldi.com/posts/770', word: '17 March 2013' },
+  { url: 'https://lroc.im-ldi.com/posts/810', word: '339.599' },
+  { url: 'https://lroc.im-ldi.com/images/1501', word: 'McGetchin' },
+];
+
 /** Le dépôt que `marsdust:generate` lit (lot 52) : sa fiche, servie par l'API de figshare. */
 export const DUST_PAGES = [
   {
@@ -274,6 +286,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éruptions du Soleil',
+  })),
+  ...FLASH_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'page des éclairs de la Lune',
   })),
   ...CRATER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -804,6 +821,7 @@ export function derivedSources() {
     ...CYCLONE_PAGES,
     ...DUST_PAGES,
     ...FLARE_PAGES,
+    ...FLASH_PAGES,
     ...FRONTIER_PAGES,
   ])
     urls.add(url);

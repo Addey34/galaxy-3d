@@ -79,6 +79,8 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
 - **Une tempête de Mars vue du sol** : dans « Le ciel d'un lieu », deux jours côte à côte à l'endroit d'un rover,
   avec l'épaisseur de l'air qu'il a mesurée en photographiant le Soleil.
 - **Volcans de Io** : ses 343 sources de chaleur sur son globe, avec la puissance et la température de chacune.
+- **Éclairs d'impact** : la fiche de la Lune montre les cailloux vus frapper sa nuit depuis la Terre, et mène à trois
+  cratères neufs, photographiés depuis l'orbite.
 - **Séismes** : les fiches de la Lune et de Mars montrent sur le globe les secousses dont le lieu est
   publié, les foyers profonds à leur profondeur, et l'erreur de l'instrument quand une photo l'a révélée.
 - **Découverte** : la fiche dit ce que les sources primaires déclarent de la découverte d'un corps

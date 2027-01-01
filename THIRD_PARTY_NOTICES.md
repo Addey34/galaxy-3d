@@ -796,6 +796,15 @@ CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), read on 2027-01-01. 
 left out, sorted by power. World electricity demand in 2025: Ember, Global Electricity Review 2026
 (<https://ember-energy.org/latest-insights/global-electricity-review-2026/>), CC BY 4.0.
 
+**Impact flashes on the Moon** (`public/assets/moon-flashes/flashes.json`). Two lists, read on 2027-01-01. NASA Meteoroid
+Environment Office, Lunar Impact Monitoring
+(<https://www.nasa.gov/meteoroid-environment-office/lunar-impact-monitoring/lunar-impacts/>), public domain. NELIOTA,
+adapted from A. Liakos et al., Astronomy & Astrophysics 687, A14 (2024),
+<https://doi.org/10.1051/0004-6361/202449542>, CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Changes made
+by `scripts/generate-moon-flashes.mjs`: only the validated flashes of NELIOTA are kept, with the range of their masses
+and crater sizes; the nearest named crater is added. The three new craters, their photographs and the height of their
+ground are products of the Lunar Reconnaissance Orbiter Camera (NASA/GSFC/Arizona State University), public domain.
+
 **Solar flares** (`public/assets/sun/flares.json`). Derived from the GOES Flare Report (E. Lucas and J. Machol, NOAA
 National Centers for Environmental Information), read on 2027-01-01: "These data may be redistributed and used without
 restriction." Changes made by `scripts/generate-solar-flares.mjs`: classes M and X only, places turned into Carrington
