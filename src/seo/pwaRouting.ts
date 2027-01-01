@@ -157,7 +157,8 @@ export const ECLIPSE_SEGMENT_FOR_TESTS = ECLIPSE_SEGMENT;
 /**
  * Les morceaux qui ne servent à rien sans réseau, hors du précache (2026-12-31) : la météo et les satellites lus en direct, les villes
  * en 3D dont les tuiles viennent du service de données, les sondes de mise au point. Une couche ouverte une fois reste sur l'appareil par
- * la règle des morceaux. Les visites, elles, y restent TOUTES : elles se jouent hors ligne.
+ * la règle des morceaux. Les visites, elles, se jouent TOUTES hors ligne :
+ * la réserve en garde les réunions par thème (`src/build/tourPacks.ts`).
  */
 export const ONLINE_ONLY_CHUNKS: readonly string[] = [
   'observedWeatherLayers',

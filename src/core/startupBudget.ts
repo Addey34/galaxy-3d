@@ -838,6 +838,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'les observations datées et reliées à un instrument (`virtual:observation-records`, dérivées au build des fiches produits et des profils), lues par le journal de mission et son bouton de fiche. Rien au démarrage.',
   },
   {
+    chunk: 'offlinePack',
+    reason:
+      'la visite prise dans la réunion de son groupe (lot 43) : importé par `registry/tours/lazy` quand une fiche n’arrive pas, jamais au démarrage ni pour une visite qui arrive.',
+  },
+  {
     chunk: '_virtual_tour-catalogue',
     reason:
       "le catalogue léger des visites (identifiant, titre, corps et lieux rejoints), lu par le lecteur de visites et le bloc « Poursuivre l'observation » (GAL-OBSERVATION-001), tous deux chargés à la demande.",
@@ -1289,6 +1294,11 @@ export const NON_BOOT_CHUNK_FAMILIES: readonly NonBootChunkFamily[] = [
     prefix: 'tour-',
     reason:
       "les fiches de visites (GAL-TOUR-SCALE-001) : une fiche par visite, quatre langues comprises, téléchargée par `registry/tours/lazy` à l'ouverture de CETTE visite et d'aucune autre. Nommées `tour-<id>` par `chunkFileNames` de `vite.config.ts` ; ajouter une visite est une fiche et une ligne dans `order.json`, donc rien à déclarer ici.",
+  },
+  {
+    prefix: 'tours-',
+    reason:
+      'les mêmes visites réunies par groupe du sélecteur (`src/build/tourPacks.ts`) : gardées dans la réserve hors ligne, lues par `registry/tours/lazy` seulement quand la fiche d’une visite n’arrive pas. Un groupe de plus est une ligne de `order.json`.',
   },
   {
     prefix: 'shelf-',

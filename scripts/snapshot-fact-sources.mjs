@@ -1966,6 +1966,10 @@ const ARTICLES = {
       '$ε= 5^{\\circ} \\pm 3^{\\circ}$ which indicate a prograde rotation',
     ],
   },
+  'lamy-2025-uranus': {
+    url: 'https://www.nature.com/articles/s41550-025-02492-z',
+    quotes: ['extremely precise rotation period of 17.247864 ± 0.000010 h'],
+  },
   'sicardy-2011-eris': {
     url: 'https://www.nature.com/articles/nature10550',
     quotes: [

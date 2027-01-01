@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { MAGNETIC_SHIELDS } from '@/config/magneticShields';
 import type { ShieldPlanet } from '@/core/frontierView';
 import { geographicToLocalDirection } from '@/core/frames';
+import { bodyDirectionToScene } from '@/core/magneticAxis';
 import { shieldProfile } from '@/core/magnetopause';
 import { SQRT_K } from '@/core/ScaleService';
 import { convertDistanceKm } from '@/core/units';
@@ -47,13 +48,14 @@ export interface ShieldScene {
   helioAU(name: string): THREE.Vector3 | null;
   /** L'orientation de la planète telle qu'elle est dessinée. */
   spin(name: string, out: THREE.Quaternion): THREE.Quaternion | null;
+  date: Date;
 }
 
 export function drawShield(
   planet: ShieldPlanet,
-  { ctx, eye, project, helioAU, spin }: ShieldScene
+  { ctx, eye, project, helioAU, spin, date }: ShieldScene
 ): OverlayText[] {
-  const { noses, unitKm, flare, pole } = MAGNETIC_SHIELDS[planet];
+  const { noses, unitKm, flare, pole, dated } = MAGNETIC_SHIELDS[planet];
   const centre = helioAU(planet)?.multiplyScalar(SQRT_K);
   if (!centre) return [];
   const texts: OverlayText[] = [];
@@ -202,7 +204,6 @@ export function drawShield(
       name: string,
       below = false
     ): void => {
-      direction.applyQuaternion(turn);
       const [a, b] = [reach, -reach].map((length) =>
         project(p.copy(centre).addScaledVector(direction, length * unit))
       );
@@ -218,14 +219,16 @@ export function drawShield(
       texts.push([name, end.x, end.y, ink, !below]);
     };
     axis(
-      new THREE.Vector3(0, 1, 0),
+      new THREE.Vector3(0, 1, 0).applyQuaternion(turn),
       'rgb(225, 230, 240)',
       [4, 4],
       t(pole ? 'shield.spinAxis' : 'shield.oneAxis')
     );
     if (pole)
       axis(
-        geographicToLocalDirection(...pole),
+        dated
+          ? bodyDirectionToScene(dated.body, pole, date, dated.day)
+          : geographicToLocalDirection(...pole).applyQuaternion(turn),
         'rgb(255, 150, 190)',
         [],
         t('shield.magneticAxis'),

@@ -55,7 +55,7 @@ export const cardEn = {
   'frontiers.about.saturnShield':
     'The edge is most often near 1.3 or near 1.6 million km. Titan orbits just behind it and spends 95% of its time sheltered. On 1 December 2013, a solar storm pushed the edge closer than Titan: the Cassini probe found the moon outside, in the full wind.',
   'frontiers.about.uranusShield':
-    'Only one spacecraft has been there: Voyager 2, in January 1986, found the edge at 460,000 km. The magnetic axis is tilted by 59° from the rotation axis and does not even pass through the centre: the shield twists with every turn. The drawing keeps this angle, not the side it leans to on a given date. In 2025, by following its auroras, Hubble measured the length of its day a thousand times better than before.',
+    'Only one spacecraft has been there: Voyager 2, in January 1986, found the edge at 460,000 km. The magnetic axis is tilted by 59° from the rotation axis and does not even pass through the centre: the shield twists with every turn. In 2025, by following its auroras, Hubble measured the length of its day a thousand times better than before: the drawing therefore shows which side the axis leans to on the date of the scene.',
   'frontiers.about.neptuneShield':
     'Only one spacecraft here too: Voyager 2, on 25 August 1989, spotted the edge near 660,000 km. The magnetic axis is tilted by 47° from the rotation axis, and passes far from the centre. The drawing keeps this angle, not the side it leans to on a given date. Triton orbits well inside.',
   'interior.label': 'Inside, in cross-section',
