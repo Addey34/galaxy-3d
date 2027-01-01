@@ -242,6 +242,14 @@ const step = z.discriminatedUnion('kind', [
       frameKm: z.number().positive().optional(),
     })
     .strict(),
+  /** `showCraters` (lot 51) allume les cratères d'impact. La Terre est déjà la cible. `dive` : la caméra plonge sur celui de ce nom. */
+  z
+    .object({
+      kind: z.literal('showCraters'),
+      dive: z.string().min(1).optional(),
+      frameKm: z.number().positive().optional(),
+    })
+    .strict(),
 ]);
 
 /** Les deux formes d'événement qui dépendent d'un corps, cf. `AstronomicalEvent.body`. */

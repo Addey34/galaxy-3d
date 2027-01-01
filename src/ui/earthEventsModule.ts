@@ -1,7 +1,7 @@
 /**
  * Événements terrestres : MODULE DIFFÉRÉ (GAL-PERF-001B-02), importé par `ui/earthEventsLauncher`
  * au premier survol, focus ou clic sur `#earth-events-trigger`. Il regroupe tout ce qui n'a de sens
- * que pour ces couches : les quatre sources (`core/earthEventLayers` : USGS, NASA EONET, et les relevés livrés des boules de feu et des météorites), le canvas
+ * que pour ces couches : les cinq sources (`core/earthEventLayers` : USGS, NASA EONET, et les relevés livrés des boules de feu, des météorites et des cratères), le canvas
  * d'instrument, le panneau et le réglage des étiquettes. Rien de tout cela n'est dans le démarrage.
  *
  * `mountEarthEvents` est ATOMIQUE : tout ce qu'il pose (canvas, écouteurs, abonnements, rangée du
@@ -11,6 +11,7 @@
  */
 import type { PublicAPI } from '@/SolarSystemApp';
 import {
+  craterLayer,
   earthquakeLayer,
   fireballLayer,
   meteoriteLayer,
@@ -31,7 +32,7 @@ import type { OverlayCoordinator } from './overlayCoordinator';
 export interface MountedEarthEvents extends EarthEventsPanel {
   /** Le canvas d'instrument, mis à jour à chaque image par le lanceur. */
   readonly overlay: EarthEventsOverlay;
-  /** La météorite de ce nom, ou l'événement de la couche le plus proche de cette date, comme un lieu où plonger ; `null` si aucun n'est connu. */
+  /** La météorite ou le cratère de ce nom, ou l'événement de la couche le plus proche de cette date, comme un lieu où plonger ; `null` si aucun n'est connu. */
   placeIn(
     layer: EarthEventLayerId,
     date: Date,
@@ -60,6 +61,7 @@ export function mountEarthEvents(
       naturalEventLayer(),
       fireballLayer(),
       meteoriteLayer(),
+      craterLayer(),
     ];
     const overlay = new EarthEventsOverlay(layers);
     undo.push(() => overlay.dispose());

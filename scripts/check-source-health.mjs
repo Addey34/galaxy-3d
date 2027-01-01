@@ -151,6 +151,14 @@ export function samplePages() {
   return [...pages].map(([url, word]) => ({ url, word }));
 }
 
+/** L'article que `craters:generate` lit (lot 51) : sa table, servie par l'API d'Europe PMC. */
+export const CRATER_PAGES = [
+  {
+    url: 'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6987741/fullTextXML',
+    word: 'Terrestrial Impact Structures',
+  },
+];
+
 /** Les pages des météorites (lot 50), hors PDF : le catalogue, et le début de la première phrase que `meteorites:generate` cherche. */
 export function meteoritePages() {
   const { sources, worlds } = JSON.parse(
@@ -196,6 +204,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: "page d'échantillons",
+  })),
+  ...CRATER_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'liste des cratères',
   })),
   ...meteoritePages().map(({ url, word }) => ({
     prefix: url,
@@ -712,6 +725,7 @@ export function derivedSources() {
     ...interiorPages(),
     ...samplePages(),
     ...meteoritePages(),
+    ...CRATER_PAGES,
     ...FRONTIER_PAGES,
   ])
     urls.add(url);

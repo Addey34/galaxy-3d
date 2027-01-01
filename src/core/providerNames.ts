@@ -16,6 +16,7 @@ export const PROVIDER_NAMES = {
   eonet: 'NASA EONET',
   cneos: 'NASA/JPL CNEOS',
   nhm: 'NHM London',
+  craters: 'Schmieder & Kring',
 } as const;
 
 export type ProviderId = keyof typeof PROVIDER_NAMES;

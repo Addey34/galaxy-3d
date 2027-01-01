@@ -1,0 +1,181 @@
+{
+  "comment": [
+    "LES CRATÈRES D'IMPACT DE LA TERRE (lot 51, 2027-01-01) : ce que `pnpm craters:generate` ne peut pas décider seul.",
+    "`aliases` : les noms du même cratère dans les deux listes témoins. `labels` : le nom affiché, quand la table en donne plusieurs.",
+    "`places` : un lieu tranché, avec sa raison. `alone` : aucune autre source ouverte ne donne ce lieu, celui de la table est gardé tel quel."
+  ],
+  "aliases": {
+    "New Québec (Pingualuit)": [
+      "Pingualuit Crater",
+      "New Quebec"
+    ],
+    "Nördlinger Ries (Ries crater)": [
+      "Ries"
+    ],
+    "Steinheimer Becken (Steinheim Basin)": [
+      "Steinheim crater",
+      "Steinheim"
+    ],
+    "Karakul (Kara-Kul)": [
+      "Kara-Kul"
+    ],
+    "Suvasvesi North": [
+      "Suvasvesi N"
+    ],
+    "Riachão": [
+      "Riachão Ring",
+      "Riachao Ring"
+    ],
+    "Tavan Khar Ovoo (Tabun-Khara-Obo)": [
+      "Tabun-Khara-Obo crater",
+      "Tabun-Khara-Obo"
+    ],
+    "Vepriaj": [
+      "Vepriai crater",
+      "Vepriai"
+    ],
+    "Gow Lake": [
+      "Gow"
+    ],
+    "Red Wing Creek": [
+      "Red Wing crater",
+      "Red Wing"
+    ],
+    "West Clearwater Lake": [
+      "Clearwater West crater",
+      "Clearwater West"
+    ],
+    "East Clearwater Lake": [
+      "Clearwater East crater",
+      "Clearwater East"
+    ],
+    "Tunnunik (Prince Albert)": [
+      "Prince Albert Impact Crater"
+    ],
+    "Wabar (Field)": [
+      "Wabar craters"
+    ],
+    "Odessa (field)": [
+      "Odessa Meteor Crater"
+    ],
+    "Henbury (Field)": [
+      "Henbury Meteorites Conservation Reserve"
+    ],
+    "Rotmistrovka": [
+      "Rotmistrivka crater"
+    ],
+    "Barringer (Meteor Crater)": [
+      "Meteor Crater"
+    ],
+    "Campo del Cielo (Field)": [
+      "Campo Del Cielo"
+    ]
+  },
+  "labels": {
+    "Barringer (Meteor Crater)": "Meteor Crater",
+    "New Québec (Pingualuit)": "Pingualuit",
+    "Nördlinger Ries (Ries crater)": "Nördlinger Ries",
+    "Steinheimer Becken (Steinheim Basin)": "Steinheim",
+    "Karakul (Kara-Kul)": "Karakul",
+    "Chesapeake (Chesapeake Bay)": "Chesapeake Bay",
+    "Kaali (Kaalijärv) (Field)": "Kaali",
+    "Gosses Bluff (Tnorala)": "Gosses Bluff",
+    "Wolfe Creek (Kandimalal)": "Wolfe Creek",
+    "Tswaing (Pretoria Saltpan)": "Tswaing",
+    "Shoemaker (Lake Teague)": "Shoemaker",
+    "Talemzane (Maâdna)": "Talemzane",
+    "Chukcha (Chykcha)": "Chukcha",
+    "Tin Bider (Tademaït)": "Tin Bider",
+    "Chiyli (Shyili)": "Chiyli",
+    "Tavan Khar Ovoo (Tabun-Khara-Obo)": "Tavan Khar Ovoo",
+    "Zapadnaya (Bilylivka)": "Zapadnaya",
+    "Douglas (Sheep Mountain) (Field)": "Douglas",
+    "Ternovka (Terny)": "Ternovka",
+    "Tunnunik (Prince Albert)": "Tunnunik",
+    "Charlevoix (Malbaie)": "Charlevoix"
+  },
+  "places": {
+    "Bosumtwi": {
+      "lat": 6.505,
+      "lon": -1.4083,
+      "why": "Wikidata est à 3 km au nord du lac. Le milieu du lac, mesuré sur l'image de Sentinel-2, est à 1 km de celui de la table."
+    },
+    "Upheaval Dome": {
+      "lat": 38.437,
+      "lon": -109.929,
+      "why": "Les listes arrondissent la longitude. Le milieu du dôme, mesuré sur l'image, est 2,5 km plus à l'ouest."
+    },
+    "Chelyabinsk": {
+      "lat": 54.96,
+      "lon": 60.33,
+      "why": "La table écrit 4°58′N : un chiffre manque. Le trou s'est ouvert dans la glace du lac Tchebarkoul (Wikipédia : 54,96 N, 60,33 E), et 54°58′N lui correspond."
+    },
+    "Sterlitamak": {
+      "lat": 53.6667,
+      "lon": 55.9833,
+      "why": "Le catalogue du Muséum de Londres donne le même lieu que la table."
+    },
+    "Imilac": {
+      "lat": -24.2033,
+      "lon": -68.8067,
+      "why": "Le catalogue du Muséum de Londres donne le même lieu que la table."
+    },
+    "Vaca Muerta (Field)": {
+      "lat": -25.75,
+      "lon": -70.5,
+      "why": "Le catalogue du Muséum de Londres donne le même lieu que la table."
+    },
+    "Morasko (Field)": {
+      "lat": 52.49,
+      "lon": 16.8964,
+      "why": "La table a échangé les longitudes de Morasko et d'Ilumetsa. NASA (52,5 N, 16,9 E) et Wikipédia s'accordent."
+    },
+    "Ilumetsa (Field)": {
+      "lat": 57.95,
+      "lon": 27.4,
+      "why": "La table a échangé les longitudes de Morasko et d'Ilumetsa. NASA : 58,0 N, 27,4 E."
+    },
+    "Pantasma": {
+      "lat": 13.3667,
+      "lon": -85.95,
+      "why": "Wikidata et Wikipédia s'accordent, à 19 km de la table ; le cirque se voit à cet endroit sur l'image."
+    },
+    "Dellen": {
+      "lat": 61.85,
+      "lon": 16.7,
+      "why": "Entre la table (61°55′N) et la NASA (61,8 N) ; le lieu est celui de Wikipédia."
+    },
+    "Paasselkä": {
+      "lat": 62.15,
+      "lon": 29.4167,
+      "why": "La table et Wikipédia s'accordent à 6 km ; la NASA est à 27 km."
+    },
+    "Brent": {
+      "lat": 46.0728,
+      "lon": -78.4772,
+      "why": "La table (46°05′N) et Wikipédia s'accordent ; la NASA écrit 45,1, une faute de frappe."
+    },
+    "Presqu'île": {
+      "lat": 49.7167,
+      "lon": -74.8,
+      "why": "La table écrit 78°48′W. NASA (49,7 N, 74,8 W) et Wikidata s'accordent."
+    },
+    "Yarrabubba": {
+      "lat": -27.1822,
+      "lon": 118.8344,
+      "why": "La table écrit 119°50′E. NASA (27,2 S, 118,8 E) et Wikipédia s'accordent."
+    },
+    "Summanen": {
+      "lat": 62.65,
+      "lon": 25.375,
+      "why": "Wikidata donne le même lieu que la table, sous le nom de la ville voisine, Saarijärvi."
+    }
+  },
+  "alone": [
+    "Yallalie",
+    "São Miguel do Tapuio",
+    "Douglas (Sheep Mountain) (Field)",
+    "Kamenetsk",
+    "Suvasvesi South"
+  ]
+}

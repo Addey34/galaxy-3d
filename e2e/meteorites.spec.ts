@@ -29,7 +29,7 @@ test('la couche suit la date, et un nom mène à sa pierre', async ({ page }) =>
   await expect(panel).toContainText('Bendegó', { timeout: 60_000 });
   await expect(panel).not.toContainText('Hoba');
   await expect(panel).toContainText('Natural History Museum');
-  const field = panel.locator('.ee-search input');
+  const field = panel.locator('.ee-search input[list="ee-names-meteorites"]');
   await expect(field).toBeVisible();
   expect(
     await panel.evaluate(

@@ -1997,6 +1997,7 @@ export default defineConfig({
               url.pathname.startsWith('/assets/routes/') ||
               url.pathname.startsWith('/assets/fireballs/') ||
               url.pathname.startsWith('/assets/meteorites/') ||
+              url.pathname.startsWith('/assets/craters/') ||
               // Lot 63 : l'index et les manifestes des bâtiments (les tuiles viennent du service
               // de données, une autre origine que ce motif ne voit pas).
               url.pathname.startsWith('/assets/buildings/'),

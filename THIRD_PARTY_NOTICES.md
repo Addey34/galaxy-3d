@@ -760,6 +760,15 @@ an adaptation (the meteorites seen falling, those of one tonne or more, those fr
 Mars; months as numbers, weights in grams, coordinates to three decimals) made by
 `scripts/generate-meteorites.mjs`, and is shared under the same licence.
 
+**Impact craters** (`public/assets/craters/earth.json`). Adapted from Table 1 of M. Schmieder and
+D. A. Kring, "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial
+Impact Structures and Deposits", Astrobiology 20, 91-141 (2020)
+(<https://doi.org/10.1089/ast.2019.2085>), published under Creative Commons Attribution 4.0
+(CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>, read on 2027-01-01). Changes made by
+`scripts/generate-impact-craters.mjs`: ages split into bounds, names shortened, positions checked
+against the NASA Johnson Space Center copy of the Earth Impact Database and Wikidata (CC0), and
+replaced by the Wikidata position or a documented one when the lists agree.
+
 **Nearby stars** (`public/assets/sky/neighbours.json`). The stars that the HYG database v4.4
 (see above, CC BY-SA 4.0) places at 5 parsecs or less, 61 of them, with the values of HYG only
 (`scripts/generate-neighbours.mjs`). The file is an adaptation of HYG and is shared under the same

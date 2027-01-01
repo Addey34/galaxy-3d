@@ -958,6 +958,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "la recherche typée de la palette (lot 47 : lieux, missions, instruments, survols) n'est importée qu'à la première frappe d'au moins deux caractères ; son index (77 ko gzip) est un fichier servi, demandé au même moment.",
   },
   {
+    chunk: 'placeDaylight',
+    reason:
+      "l'heure du matin en un lieu (`ui/placeDaylight`), partagée depuis le lot 51 par la fiche (`cardBlocks`) et les événements terrestres (`earthEventsModule`, pour arriver de jour au-dessus d'un cratère), tous deux hors démarrage.",
+  },
+  {
+    chunk: 'groundSky',
+    reason:
+      "le jour solaire d'un monde (`config/groundSky`), partagé par `placeDaylight` et « Le ciel d’un lieu » (`labSkyView`), tous deux hors démarrage.",
+  },
+  {
     chunk: 'notablePlaces',
     reason:
       'les lieux remarquables (`config/notablePlaces.json`), partagés depuis le lot 37 par la fiche (`cardBlocks`) et « Le ciel d’un lieu » (`labSkyView`), tous deux hors démarrage.',
