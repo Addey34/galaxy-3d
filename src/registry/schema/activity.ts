@@ -351,6 +351,21 @@ const value = z.discriminatedUnion('kind', [
       decimals,
     })
     .strict(),
+  /**
+   * Des échantillons rapportés (lot 49), lus dans `config/returnedSampleIndex.json` et ajoutés quand il y en a plusieurs. `barMm` : la
+   * longueur d'une barre à un millimètre pour `gramsPerMm` ; `timesHeavier` : par rapport à celui de `than`.
+   */
+  z
+    .object({
+      kind: z.literal('sample'),
+      missions: z.array(kebab).min(1),
+      quantity: z.enum(['kilograms', 'grams', 'barMm', 'timesHeavier']),
+      gramsPerMm: z.number().positive().optional(),
+      than: kebab.optional(),
+      roundTo: z.number().positive().optional(),
+      decimals,
+    })
+    .strict(),
   /** La masse de `planet` en masses de la Terre, tirée de la distance et de la durée d'une de ses lunes (loi de Kepler). */
   z
     .object({
@@ -488,7 +503,15 @@ export const activitySchema = z
     durationMinutes: z.number().int().positive(),
     difficulty: z.enum(['easy', 'medium', 'hard']),
     subjects: z
-      .array(z.enum(['physics', 'geography', 'earthScience', 'astronomy']))
+      .array(
+        z.enum([
+          'mathematics',
+          'physics',
+          'geography',
+          'earthScience',
+          'astronomy',
+        ])
+      )
       .min(1),
     objectives: z.array(localized).min(1),
     material: z.array(localized).min(1),

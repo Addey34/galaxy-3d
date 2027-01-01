@@ -50,6 +50,39 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Só uma nave passou por lá: a Voyager 2, em janeiro de 1986, encontrou a borda a 460.000 km. O eixo magnético se inclina 59° em relação ao eixo de rotação e nem passa pelo centro: o escudo se torce a cada volta. Em 2025, seguindo suas auroras, o Hubble mediu a duração do seu dia mil vezes melhor que antes: por isso o desenho mostra para que lado o eixo se inclina na data da cena.',
   'frontiers.about.neptuneShield':
     'Aqui também uma só nave: a Voyager 2, em 25 de agosto de 1989, detectou a borda perto de 660.000 km. O eixo magnético se inclina 47° em relação ao eixo de rotação e passa longe do centro. O desenho respeita esse ângulo, não o lado para o qual ele se inclina em uma data qualquer. Tritão gira bem protegido.',
+  'samples.label': 'Pedaços trazidos à Terra',
+  'samples.totals':
+    '{crews} missões com astronautas trouxeram {crewKg} kg no total; {robots} robôs, {robotKg} kg.',
+  'samples.scale':
+    'As barras estão em escala. As menores cargas são finas demais para aparecer.',
+  'samples.back': 'De volta à Terra em {day}.',
+  'samples.place': 'Ver o local',
+  'samples.under': 'menos de um miligrama',
+  'samples.grains': 'mais de {count} grãos',
+  'samples.pieces': 'mais de {count} pedaços das suas placas',
+  'samples.how.astronauts': 'Recolhidos no local por dois astronautas.',
+  'samples.how.drill': 'Um robô perfurou o solo.',
+  'samples.how.deepDrill': 'Um robô perfurou até cerca de 2 metros.',
+  'samples.how.armAndDrill': 'Um robô recolheu rochas e solo.',
+  'samples.how.farSide':
+    'Os primeiros pedaços tirados do lado oculto, por um robô.',
+  'samples.how.wafers':
+    'Durante 28 meses, placas muito puras apanharam átomos soprados pelo Sol. A cápsula caiu com força na volta, mas as placas foram recuperadas, em pedaços.',
+  'samples.how.aerogel':
+    'A sonda atravessou a poeira em volta do cometa e a apanhou em aerogel, um sólido cheio de furos minúsculos.',
+  'samples.how.bump':
+    'O aparelho de coleta não funcionou. Esses grãos parecem ter entrado quando a sonda bateu no solo.',
+  'samples.how.twoTouches':
+    'A sonda tocou o solo duas vezes, em fevereiro e julho de 2019.',
+  'samples.how.touch': 'A sonda tocou o solo com a ponta do braço, sem pousar.',
+  'samples.kept.houston':
+    'Guardados em Houston, no centro espacial Johnson da NASA.',
+  'samples.kept.sagamihara':
+    'Guardados em Sagamihara, no Japão, pela agência espacial JAXA. A NASA recebeu uma parte.',
+  'samples.kept.beijing':
+    'Guardados em Pequim, nos Observatórios Astronômicos Nacionais.',
+  'samples.kept.unfound':
+    'A União Soviética trocou uma pequena parte com a NASA. Não encontramos nenhuma página aberta que diga onde está o resto hoje.',
   'interior.label': 'O interior, em corte',
   'interior.read': 'lido em {day}',
   'interior.scale':

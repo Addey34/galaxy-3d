@@ -1,0 +1,335 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "pieces-of-other-worlds",
+  "title": {
+    "en": "How much of other worlds do we have?",
+    "fr": "Combien avons-nous d’autres mondes ?",
+    "es": "¿Cuánto tenemos de otros mundos?",
+    "pt-BR": "Quanto temos de outros mundos?"
+  },
+  "summary": {
+    "en": "From 110 kilograms to less than a milligram: pupils draw to scale what each mission brought home, and find that one scale is not enough.",
+    "fr": "De 110 kilogrammes à moins d’un milligramme : les élèves dessinent à l’échelle ce que chaque mission a rapporté, et découvrent qu’une seule échelle ne suffit pas.",
+    "es": "De 110 kilogramos a menos de un miligramo: los alumnos dibujan a escala lo que trajo cada misión y descubren que una sola escala no basta.",
+    "pt-BR": "De 110 quilogramas a menos de um miligrama: os alunos desenham em escala o que cada missão trouxe e descobrem que uma só escala não basta."
+  },
+  "tour": "samples-brought-home",
+  "ages": {
+    "from": 10,
+    "to": 14
+  },
+  "durationMinutes": 45,
+  "difficulty": "easy",
+  "subjects": [
+    "mathematics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Convert kilograms, grams and milligrams.",
+      "fr": "Convertir des kilogrammes, des grammes et des milligrammes.",
+      "es": "Convertir kilogramos, gramos y miligramos.",
+      "pt-BR": "Converter quilogramas, gramas e miligramas."
+    },
+    {
+      "en": "Choose a scale and draw a bar chart.",
+      "fr": "Choisir une échelle et tracer un diagramme en barres.",
+      "es": "Elegir una escala y dibujar un diagrama de barras.",
+      "pt-BR": "Escolher uma escala e desenhar um gráfico de barras."
+    },
+    {
+      "en": "Compare two quantities with a ratio.",
+      "fr": "Comparer deux quantités par un rapport.",
+      "es": "Comparar dos cantidades mediante una razón.",
+      "pt-BR": "Comparar duas quantidades por uma razão."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A strip of paper 1.20 m long, a ruler and coloured pencils.",
+      "fr": "Une bande de papier de 1,20 m, une règle et des crayons de couleur.",
+      "es": "Una tira de papel de 1,20 m, una regla y lápices de colores.",
+      "pt-BR": "Uma tira de papel de 1,20 m, uma régua e lápis de cor."
+    },
+    {
+      "en": "The printed pupil sheet below.",
+      "fr": "La fiche élève ci-dessous, imprimée.",
+      "es": "La ficha del alumno de abajo, impresa.",
+      "pt-BR": "A ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "car": {
+      "kind": "sample",
+      "missions": [
+        "apollo-17"
+      ],
+      "quantity": "kilograms",
+      "decimals": 2
+    },
+    "carBar": {
+      "kind": "sample",
+      "missions": [
+        "apollo-17"
+      ],
+      "quantity": "barMm",
+      "gramsPerMm": 100,
+      "decimals": 0
+    },
+    "first": {
+      "kind": "sample",
+      "missions": [
+        "apollo-11"
+      ],
+      "quantity": "kilograms",
+      "decimals": 2
+    },
+    "firstBar": {
+      "kind": "sample",
+      "missions": [
+        "apollo-11"
+      ],
+      "quantity": "barMm",
+      "gramsPerMm": 100,
+      "decimals": 0
+    },
+    "far": {
+      "kind": "sample",
+      "missions": [
+        "change-6"
+      ],
+      "quantity": "grams",
+      "decimals": 1
+    },
+    "farBar": {
+      "kind": "sample",
+      "missions": [
+        "change-6"
+      ],
+      "quantity": "barMm",
+      "gramsPerMm": 100,
+      "decimals": 0
+    },
+    "bennu": {
+      "kind": "sample",
+      "missions": [
+        "osiris-rex"
+      ],
+      "quantity": "grams",
+      "decimals": 1
+    },
+    "bennuBar": {
+      "kind": "sample",
+      "missions": [
+        "osiris-rex"
+      ],
+      "quantity": "barMm",
+      "gramsPerMm": 100,
+      "decimals": 0
+    },
+    "drill": {
+      "kind": "sample",
+      "missions": [
+        "luna-16"
+      ],
+      "quantity": "grams",
+      "decimals": 0
+    },
+    "times": {
+      "kind": "sample",
+      "missions": [
+        "apollo-17"
+      ],
+      "quantity": "timesHeavier",
+      "than": "luna-16",
+      "roundTo": 100,
+      "decimals": 0
+    },
+    "crews": {
+      "kind": "sample",
+      "missions": [
+        "apollo-11",
+        "apollo-12",
+        "apollo-14",
+        "apollo-15",
+        "apollo-16",
+        "apollo-17"
+      ],
+      "quantity": "kilograms",
+      "decimals": 0
+    },
+    "robots": {
+      "kind": "sample",
+      "missions": [
+        "luna-16",
+        "luna-20",
+        "luna-24",
+        "change-5",
+        "change-6"
+      ],
+      "quantity": "kilograms",
+      "decimals": 0
+    },
+    "ryugu": {
+      "kind": "sample",
+      "missions": [
+        "hayabusa2"
+      ],
+      "quantity": "grams",
+      "decimals": 1
+    },
+    "ryuguBar": {
+      "kind": "sample",
+      "missions": [
+        "hayabusa2"
+      ],
+      "quantity": "barMm",
+      "gramsPerMm": 100,
+      "decimals": 2
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "One scale for all",
+        "fr": "Une seule échelle pour tous",
+        "es": "Una sola escala para todos",
+        "pt-BR": "Uma só escala para todos"
+      },
+      "teacher": {
+        "en": "Play the tour first; pupils note each weight as it comes. Let them propose a scale. With 1 mm for 100 g, the longest bar just fits on the strip, and the asteroid bars vanish: that is the discovery to make.",
+        "fr": "Jouez d’abord la visite ; les élèves notent chaque poids au passage. Laissez-les proposer une échelle. À 1 mm pour 100 g, la plus longue barre tient tout juste sur la bande, et celles des astéroïdes disparaissent : c’est la découverte à faire.",
+        "es": "Reproduzca primero la visita; los alumnos anotan cada peso al pasar. Déjelos proponer una escala. Con 1 mm por cada 100 g, la barra más larga cabe justo en la tira y las de los asteroides desaparecen: ese es el descubrimiento.",
+        "pt-BR": "Reproduza primeiro a visita; os alunos anotam cada peso ao passar. Deixe-os propor uma escala. Com 1 mm para 100 g, a barra mais longa cabe por pouco na tira e as dos asteroides somem: essa é a descoberta a fazer."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet. Write down each weight.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche. Notez chaque poids.",
+          "es": "Abre la visita con el enlace de esta ficha. Anota cada peso.",
+          "pt-BR": "Abra a visita com o link desta ficha. Anote cada peso."
+        },
+        {
+          "en": "Turn every weight into grams, then draw its bar: 1 mm for 100 g.",
+          "fr": "Convertissez chaque poids en grammes, puis tracez sa barre : 1 mm pour 100 g.",
+          "es": "Pasa cada peso a gramos y dibuja su barra: 1 mm por cada 100 g.",
+          "pt-BR": "Passe cada peso para gramas e desenhe a barra: 1 mm para 100 g."
+        }
+      ],
+      "questions": [
+        {
+          "id": "bars",
+          "prompt": {
+            "en": "How long is the bar for Apollo 17 ({car} kg), for Apollo 11 ({first} kg), for Chang’e 6 ({far} g) and for Bennu ({bennu} g)?",
+            "fr": "Quelle est la longueur de la barre d’Apollo 17 ({car} kg), d’Apollo 11 ({first} kg), de Chang’e 6 ({far} g) et de Bennu ({bennu} g) ?",
+            "es": "¿Cuánto mide la barra del Apollo 17 ({car} kg), del Apollo 11 ({first} kg), de la Chang’e 6 ({far} g) y de Bennu ({bennu} g)?",
+            "pt-BR": "Qual é o comprimento da barra da Apollo 17 ({car} kg), da Apollo 11 ({first} kg), da Chang’e 6 ({far} g) e de Bennu ({bennu} g)?"
+          },
+          "answer": {
+            "en": "{carBar} mm, more than a metre; {firstBar} mm; {farBar} mm; about {bennuBar} mm, a pencil line.",
+            "fr": "{carBar} mm, plus d’un mètre ; {firstBar} mm ; {farBar} mm ; environ {bennuBar} mm, un trait de crayon.",
+            "es": "{carBar} mm, más de un metro; {firstBar} mm; {farBar} mm; alrededor de {bennuBar} mm, un trazo de lápiz.",
+            "pt-BR": "{carBar} mm, mais de um metro; {firstBar} mm; {farBar} mm; cerca de {bennuBar} mm, um traço de lápis."
+          },
+          "evidence": [
+            "car",
+            "carBar",
+            "first",
+            "firstBar",
+            "far",
+            "farBar",
+            "bennu",
+            "bennuBar"
+          ]
+        },
+        {
+          "id": "thin",
+          "prompt": {
+            "en": "Hayabusa2 brought back {ryugu} g. Can you draw its bar?",
+            "fr": "Hayabusa2 a rapporté {ryugu} g. Pouvez-vous tracer sa barre ?",
+            "es": "La Hayabusa2 trajo {ryugu} g. ¿Puedes dibujar su barra?",
+            "pt-BR": "A Hayabusa2 trouxe {ryugu} g. Você consegue desenhar a barra?"
+          },
+          "answer": {
+            "en": "No: {ryuguBar} mm is thinner than a sheet of paper. It needs its own scale, for example 1 cm for 1 g. But on that scale Apollo 17 would be more than a kilometre long.",
+            "fr": "Non : {ryuguBar} mm, c’est plus mince qu’une feuille de papier. Il lui faut sa propre échelle, par exemple 1 cm pour 1 g. Mais à cette échelle, Apollo 17 mesurerait plus d’un kilomètre.",
+            "es": "No: {ryuguBar} mm es más fino que una hoja de papel. Necesita su propia escala, por ejemplo 1 cm por cada gramo. Pero con esa escala el Apollo 17 mediría más de un kilómetro.",
+            "pt-BR": "Não: {ryuguBar} mm é mais fino que uma folha de papel. Ela precisa da sua própria escala, por exemplo 1 cm para 1 g. Mas nessa escala a Apollo 17 teria mais de um quilômetro."
+          },
+          "evidence": [
+            "ryugu",
+            "ryuguBar"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "People or robots?",
+        "fr": "Des humains ou des robots ?",
+        "es": "¿Personas o robots?",
+        "pt-BR": "Pessoas ou robôs?"
+      },
+      "teacher": {
+        "en": "The ratio surprises everyone. Then turn it round: a robot is far simpler to send, nobody risks their life, and a few grams are enough for a laboratory. Hayabusa2 needed only 0.1 g to succeed.",
+        "fr": "Le rapport surprend tout le monde. Retournez ensuite la question : un robot est bien plus simple à envoyer, personne ne risque sa vie, et quelques grammes suffisent à un laboratoire. Il ne fallait que 0,1 g à Hayabusa2 pour réussir.",
+        "es": "La razón sorprende a todos. Después dele la vuelta a la pregunta: un robot es mucho más sencillo de enviar, nadie arriesga la vida y unos gramos bastan a un laboratorio. La Hayabusa2 solo necesitaba 0,1 g para tener éxito.",
+        "pt-BR": "A razão surpreende todo mundo. Depois inverta a pergunta: um robô é bem mais simples de enviar, ninguém arrisca a vida e alguns gramas bastam para um laboratório. A Hayabusa2 só precisava de 0,1 g para dar certo."
+      },
+      "steps": [
+        {
+          "en": "On the card of the Moon, open “Pieces brought back to Earth”. Add up the astronauts’ loads, then the robots’.",
+          "fr": "Dans la fiche de la Lune, ouvrez « Morceaux rapportés sur Terre ». Additionnez les récoltes des astronautes, puis celles des robots.",
+          "es": "En la ficha de la Luna, abre «Trozos traídos a la Tierra». Suma las cosechas de los astronautas y luego las de los robots.",
+          "pt-BR": "Na ficha da Lua, abra “Pedaços trazidos à Terra”. Some as coletas dos astronautas e depois as dos robôs."
+        }
+      ],
+      "questions": [
+        {
+          "id": "total",
+          "prompt": {
+            "en": "How much did the six crews bring back, and the five robots?",
+            "fr": "Combien les six équipages ont-ils rapporté, et les cinq robots ?",
+            "es": "¿Cuánto trajeron las seis tripulaciones, y los cinco robots?",
+            "pt-BR": "Quanto trouxeram as seis tripulações, e os cinco robôs?"
+          },
+          "answer": {
+            "en": "The crews: {crews} kg. The robots: about {robots} kg.",
+            "fr": "Les équipages : {crews} kg. Les robots : environ {robots} kg.",
+            "es": "Las tripulaciones: {crews} kg. Los robots: unos {robots} kg.",
+            "pt-BR": "As tripulações: {crews} kg. Os robôs: cerca de {robots} kg."
+          },
+          "evidence": [
+            "crews",
+            "robots"
+          ]
+        },
+        {
+          "id": "times",
+          "prompt": {
+            "en": "Luna 16 brought back {drill} g. How many such robots would it take to match Apollo 17?",
+            "fr": "Luna 16 a rapporté {drill} g. Combien faudrait-il de robots comme elle pour égaler Apollo 17 ?",
+            "es": "La Luna 16 trajo {drill} g. ¿Cuántos robots así harían falta para igualar al Apollo 17?",
+            "pt-BR": "A Luna 16 trouxe {drill} g. Quantos robôs assim seriam necessários para igualar a Apollo 17?"
+          },
+          "answer": {
+            "en": "About {times}. An astronaut chooses, lifts, hammers and drives; a robot takes what lies under its drill.",
+            "fr": "Environ {times}. Un astronaute choisit, soulève, casse et conduit ; un robot prend ce qui se trouve sous sa foreuse.",
+            "es": "Unos {times}. Un astronauta elige, levanta, golpea y conduce; un robot toma lo que hay bajo su taladro.",
+            "pt-BR": "Cerca de {times}. Um astronauta escolhe, levanta, quebra e dirige; um robô pega o que está sob a sua broca."
+          },
+          "evidence": [
+            "drill",
+            "times"
+          ]
+        }
+      ]
+    }
+  ]
+}

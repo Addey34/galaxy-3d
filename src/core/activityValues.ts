@@ -14,7 +14,9 @@
  * Les faits arrivent par un lecteur passé en argument, en degrés : ce module ne connaît pas le
  * catalogue, et un test peut lui en donner un faux pour le falsifier.
  */
+import returnedSamples from '@/config/returnedSampleIndex.json';
 import { KILOTON_J, massTonnes, type Fireball } from './fireballs';
+import type { ReturnedSample } from './returnedSamples';
 import './timeScale';
 import { Body, GeoVector } from 'astronomy-engine';
 import { INTL_LOCALE, type Locale } from '@/i18n/locales';
@@ -42,6 +44,8 @@ import { KM_PER_AU } from './ScaleService';
 import type { MissionEventSelector } from './missionEvents';
 import type { RouteName } from './roverRoutes';
 import { apparentWidth, totalitySeconds } from './eclipseStay';
+
+const SAMPLES = returnedSamples.samples as readonly ReturnedSample[];
 
 /** Les faits qu'une activité sait lire. */
 export type ActivityFact =
@@ -526,6 +530,30 @@ export function evaluateActivityValues(
           throw new Error(
             `valeur « ${name} » : ${value.route} n'a pas de ${quantity} de ${value.from} à ${value.to}`
           );
+        out[name] = {
+          kind: 'count',
+          value: roundedTo(exact, roundTo),
+          decimals,
+        };
+        break;
+      }
+      case 'sample': {
+        const { quantity, roundTo, decimals } = value;
+        const weigh = (id: string): number => {
+          const sample = SAMPLES.find((s) => s.id === id);
+          if (sample?.amount.kind !== 'grams')
+            throw new Error(`valeur « ${name} » : ${id} n'a pas été pesé`);
+          return sample.amount.value;
+        };
+        const grams = value.missions.reduce((sum, id) => sum + weigh(id), 0);
+        const exact = {
+          grams,
+          kilograms: grams / 1000,
+          barMm: grams / (value.gramsPerMm ?? NaN),
+          timesHeavier: grams / (value.than ? weigh(value.than) : NaN),
+        }[quantity];
+        if (!Number.isFinite(exact))
+          throw new Error(`valeur « ${name} » : ${quantity} incomplet`);
         out[name] = {
           kind: 'count',
           value: roundedTo(exact, roundTo),

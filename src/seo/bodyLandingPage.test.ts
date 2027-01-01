@@ -644,3 +644,17 @@ describe('sitemap', () => {
       expect(xml).toContain(`<loc>${page.canonical}</loc>`);
   });
 });
+
+it('les morceaux rapportés sur Terre : le poids tel qu’il est publié, sans zéro ajouté (lot 49)', () => {
+  const html = (locale: 'en' | 'fr') =>
+    renderBodyPage(
+      BASE_HTML,
+      bodyLandingPages(CELESTIAL_CONFIG, ORIGIN, locale).find(
+        (p) => p.body === 'moon'
+      )!
+      // Les espaces insécables sont posées à la construction, en français.
+    ).replace(/[\u00a0\u202f]/g, ' ');
+  expect(html('fr')).toContain('<strong>Apollo 11</strong>, 21,55 kg.');
+  expect(html('en')).toContain('<strong>Luna 20</strong>, 55 g.');
+  expect(html('en')).toContain("<strong>Chang'e 5</strong>, 1.731 kg.");
+});

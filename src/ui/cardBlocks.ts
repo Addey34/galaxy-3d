@@ -35,6 +35,7 @@ import { setupObservationBlock } from './observationBlock';
 import { setupPlacesBlock } from './placesBlock';
 import { setupPositionProvenance } from './positionProvenance';
 import { setupRingBlock } from './ringBlock';
+import { setupSamplesBlock } from './samplesBlock';
 import { setupShapeOriginBlock } from './shapeOriginBlock';
 import { setupSunSpotsBlock } from './sunSpotsBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
@@ -59,6 +60,7 @@ export function setupCardBlocks(
   setupCometTailsBlock(api, bodyInfo);
   setupMoonShadowsBlock(api, bodyInfo);
   setupInteriorBlock(api, bodyInfo);
+  setupSamplesBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft, approachCraft);

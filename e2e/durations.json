@@ -72,6 +72,7 @@
     "e2e/instrumentFacts.spec.ts": 39,
     "e2e/instruments.spec.ts": 150,
     "e2e/interior.spec.ts": 7,
+    "e2e/returnedSamples.spec.ts": 12,
     "e2e/interstellar.spec.ts": 44,
     "e2e/labAtmosphere.spec.ts": 41,
     "e2e/labSky.spec.ts": 18,

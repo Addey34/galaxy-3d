@@ -109,6 +109,7 @@
       "items": {
         "type": "string",
         "enum": [
+          "mathematics",
           "physics",
           "geography",
           "earthScience",
@@ -945,6 +946,56 @@
               "route",
               "from",
               "to",
+              "quantity",
+              "decimals"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "sample"
+              },
+              "missions": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                }
+              },
+              "quantity": {
+                "type": "string",
+                "enum": [
+                  "kilograms",
+                  "grams",
+                  "barMm",
+                  "timesHeavier"
+                ]
+              },
+              "gramsPerMm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "than": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "roundTo": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "missions",
               "quantity",
               "decimals"
             ],
