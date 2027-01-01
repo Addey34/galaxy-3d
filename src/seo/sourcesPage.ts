@@ -82,6 +82,7 @@ import { ANCIENT_EARTH } from './ancientEarthFile';
 import { MOON_FLASH_FILE } from './moonFlashFile';
 import { jetsOf } from '@/core/iceJets';
 import { ICE_JET_FILE } from './iceJetFile';
+import { ERUPTION_FILE } from './eruptionFile';
 import { EARTH_LIGHTNING, JUPITER_LIGHTNING } from './lightningFile';
 import { TSUNAMI_FILE } from './tsunamiFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
@@ -2540,6 +2541,73 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Pour les ${waveTold} tsunamis racontés un par un, Galaxy calcule la route de la vague avec la seule profondeur de la mer (${waveDepths}), puis la compare aux marégraphes ; la fiche de la Terre donne l’écart. Une heure relevée passe toujours avant une heure calculée. Autres faits : ${waveFacts}.`,
         es: `Para los ${waveTold} tsunamis contados uno a uno, Galaxy calcula el camino de la ola solo con la profundidad del mar (${waveDepths}) y luego lo compara con los mareógrafos; la ficha de la Tierra da la diferencia. Una hora medida siempre va antes que una calculada. Otros datos: ${waveFacts}.`,
         'pt-BR': `Para os ${waveTold} tsunamis contados um a um, o Galaxy calcula o caminho da onda só com a profundidade do mar (${waveDepths}) e depois o compara com os marégrafos; a ficha da Terra dá a diferença. Uma hora medida sempre vem antes de uma calculada. Outros fatos: ${waveFacts}.`,
+      })}</p>`
+    )
+  );
+  const ashPages = ERUPTION_FILE.pages;
+  const ashBase = link(
+    ERUPTION_FILE.source,
+    'Significant Volcanic Eruptions Database'
+  );
+  const [ashCount, ashVolcanoes, ashNear, ashKm, ashTold, ashMeasured] = [
+    ERUPTION_FILE.eruptions,
+    ERUPTION_FILE.volcanoes.length,
+    ERUPTION_FILE.nearEdge,
+    ERUPTION_FILE.edgeKm,
+    ERUPTION_FILE.told.length,
+    ERUPTION_FILE.told.filter(({ plumeKm }) => plumeKm !== null).length,
+  ].map((count) => count.toLocaleString(INTL_LOCALE[locale]));
+  const ashRead = formatIsoDay(
+    ERUPTION_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const ashToll = link(ashPages['deadliest']!, 'USGS');
+  const ashHeights = (
+    [
+      ['tonga', 'NASA'],
+      ['pinatubo', 'USGS 1'],
+      ['helens', 'USGS 2'],
+      ['katmai', 'National Park Service'],
+      ['santorini', 'Oregon State University 1'],
+      ['vesuvius', 'Oregon State University 2'],
+      ['tambora', 'Natural Hazards, 2023'],
+      ['eyjafjallajokull', 'Bulletin of Volcanology, 2023'],
+    ] as const
+  )
+    .map(([name, text]) => link(ashPages[name]!, text))
+    .join(', ');
+  const ashFacts = (
+    [
+      ['summer', 'UCAR'],
+      ['caldera', 'NASA'],
+      ['pelee', 'Oregon State University 3'],
+      ['ruiz', 'Oregon State University 4'],
+      ['century', 'USGS 3'],
+      ['everest', 'NOAA'],
+    ] as const
+  )
+    .map(([name, text]) => link(ashPages[name]!, text))
+    .join(', ');
+  sections.push(
+    docSection(
+      'eruptions',
+      L({
+        en: 'The great eruptions',
+        fr: 'Les grandes éruptions',
+        es: 'Las grandes erupciones',
+        'pt-BR': 'As grandes erupções',
+      }),
+      `<p>${L({
+        en: `The ${ashCount} eruptions of ${ashVolcanoes} volcanoes come from the ${ashBase} of NOAA, read on ${ashRead}. Galaxy finds ${ashNear} of these volcanoes less than ${ashKm} km from an edge where two plates move towards each other. For the eruptions told one by one, the number of dead is the one given by the ${ashToll} when it gives one.`,
+        fr: `Les ${ashCount} éruptions de ${ashVolcanoes} volcans viennent de la ${ashBase} de la NOAA, lue le ${ashRead}. Galaxy trouve ${ashNear} de ces volcans à moins de ${ashKm} km d’un bord où deux plaques se rapprochent. Pour les éruptions racontées une par une, le nombre de morts est celui de l’${ashToll} quand il en donne un.`,
+        es: `Las ${ashCount} erupciones de ${ashVolcanoes} volcanes proceden de la ${ashBase} de la NOAA, leída el ${ashRead}. Galaxy encuentra ${ashNear} de estos volcanes a menos de ${ashKm} km de un borde donde dos placas se acercan. Para las erupciones contadas una a una, el número de muertos es el del ${ashToll} cuando lo da.`,
+        'pt-BR': `As ${ashCount} erupções de ${ashVolcanoes} vulcões vêm da ${ashBase} da NOAA, lida em ${ashRead}. O Galaxy encontra ${ashNear} desses vulcões a menos de ${ashKm} km de uma borda onde duas placas se aproximam. Para as erupções contadas uma a uma, o número de mortos é o do ${ashToll} quando ele o dá.`,
+      })}</p><p>${L({
+        en: `The height of the ash is published for ${ashMeasured} of the ${ashTold} eruptions told (${ashHeights}). It is drawn at this height above the sea; the shape and the width of the cloud are drawn freely. The others have no cloud. Other facts: ${ashFacts}.`,
+        fr: `La hauteur de la cendre est publiée pour ${ashMeasured} des ${ashTold} éruptions racontées (${ashHeights}). Elle est dessinée à cette hauteur au-dessus de la mer ; la forme et la largeur du nuage sont un dessin libre. Les autres n’ont pas de nuage. Autres faits : ${ashFacts}.`,
+        es: `La altura de la ceniza está publicada para ${ashMeasured} de las ${ashTold} erupciones contadas (${ashHeights}). Se dibuja a esa altura sobre el mar; la forma y la anchura de la nube son un dibujo libre. Las demás no tienen nube. Otros datos: ${ashFacts}.`,
+        'pt-BR': `A altura da cinza está publicada para ${ashMeasured} das ${ashTold} erupções contadas (${ashHeights}). Ela é desenhada a essa altura acima do mar; a forma e a largura da nuvem são um desenho livre. As outras não têm nuvem. Outros fatos: ${ashFacts}.`,
       })}</p>`
     )
   );

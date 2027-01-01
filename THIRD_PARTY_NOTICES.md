@@ -825,6 +825,13 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Volcanic eruptions** (`public/assets/eruptions/`). National Geophysical Data Center / World Data Service, NCEI/WDS Global
+Significant Volcanic Eruptions Database, NOAA National Centers for Environmental Information,
+<https://doi.org/10.7289/V5JW8BSH>, public domain, read on 2027-01-01. Changes made by `scripts/generate-eruptions.mjs`: one
+entry per volcano (its strongest and its deadliest eruption); heights of the ash and revised numbers of dead cited from the
+pages of USGS, NASA, the National Park Service and Oregon State University, and from two open-access articles (CC BY 4.0). The
+edges of the plates are those of Bird (2003), already credited.
+
 **Lightning** (`public/assets/lightning/`). Earth: Y. Qu et al. (2026), FLASHMAP, <https://doi.org/10.5281/zenodo.18925362>,
 derived from the GLD360 and NLDN networks of Vaisala, read on 2027-01-01. The record and the file are published under
 CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>); its README names CC BY-SA 4.0 instead, so the files Galaxy derives

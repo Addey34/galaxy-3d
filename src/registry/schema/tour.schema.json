@@ -614,6 +614,37 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showEruptions"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "santorini",
+                  "vesuvius-79",
+                  "tambora-1815",
+                  "krakatoa-1883",
+                  "pelee-1902",
+                  "katmai-1912",
+                  "st-helens-1980",
+                  "ruiz-1985",
+                  "pinatubo-1991",
+                  "eyjafjallajokull-2010",
+                  "tonga-2022",
+                  "all"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "view"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showTsunamis"
               },
               "view": {

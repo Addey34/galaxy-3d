@@ -2824,6 +2824,66 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'lightning.safety':
     'Se você ouve o trovão, o raio já pode atingir você. Nenhum lugar ao ar livre é seguro: entre em um abrigo.',
   // fin de la foudre
+  // ── les grandes éruptions (lot 69) ──
+  'eruptions.label': 'As grandes erupções',
+  'eruptions.lead':
+    'Um vulcão pode lançar sua cinza mais alto que os aviões. Escolha uma erupção: você vai ao vulcão, naquele dia, e a cinza sobe até a altura real.',
+  'eruptions.pick': 'Escolher o que olhar',
+  'eruptions.none': 'Nada',
+  'eruptions.view.all': 'Todos os vulcões de uma vez',
+  'eruptions.view.santorini': 'Santorini',
+  'eruptions.view.vesuvius-79': 'Vesúvio, 79',
+  'eruptions.view.tambora-1815': 'Tambora, 1815',
+  'eruptions.view.krakatoa-1883': 'Krakatoa, 1883',
+  'eruptions.view.pelee-1902': 'Monte Pelée, 1902',
+  'eruptions.view.katmai-1912': 'Novarupta, 1912',
+  'eruptions.view.st-helens-1980': 'Monte Santa Helena, 1980',
+  'eruptions.view.ruiz-1985': 'Nevado del Ruiz, 1985',
+  'eruptions.view.pinatubo-1991': 'Pinatubo, 1991',
+  'eruptions.view.eyjafjallajokull-2010': 'Eyjafjallajökull, 2010',
+  'eruptions.view.tonga-2022': 'Hunga Tonga, 2022',
+  'eruptions.story.all':
+    'Os {volcanoes} vulcões da lista de erupções marcantes da NOAA. {near} deles estão a menos de {km} km de uma borda onde duas placas da crosta terrestre se aproximam. Em volta do Pacífico, eles desenham o Círculo de Fogo.',
+  'eruptions.story.santorini':
+    'Na Idade do Bronze, esta ilha grega explodiu. O meio do vulcão desabou, e o mar encheu o buraco: é a baía redonda que se vê hoje.',
+  'eruptions.story.vesuvius-79':
+    'Cerca de 3 m de cinza e pedras leves caíram sobre Pompeia. Depois, nuvens ardentes desceram as encostas. As cidades romanas de Pompeia e Herculano ficaram enterradas por séculos.',
+  'eruptions.story.tambora-1815':
+    'A maior erupção da história escrita. Seu véu tapou parte do Sol no mundo todo. No verão de 1816, nevou na Nova Inglaterra, e chuvas frias estragaram as colheitas da Europa. A fome matou mais gente que o vulcão.',
+  'eruptions.story.krakatoa-1883':
+    'A ilha se destruiu. O que mais matou foram as ondas que ela levantou: você pode segui-las em “Tsunamis e grandes terremotos”.',
+  'eruptions.story.pelee-1902':
+    'Uma nuvem ardente de gás e cinza desceu a encosta e destruiu a cidade de Saint-Pierre, na Martinica. Nenhum vulcão matou mais gente no século 20.',
+  'eruptions.story.katmai-1912':
+    'A maior erupção do século 20 durou quase três dias, em um canto quase vazio do Alasca.',
+  'eruptions.story.st-helens-1980':
+    'Um terremoto fez deslizar um lado inteiro da montanha: o maior deslizamento de terra já registrado. O vulcão, aberto de repente, explodiu para o lado. Veja sua cratera: falta uma borda.',
+  'eruptions.story.ruiz-1985':
+    'Uma erupção modesta, em uma montanha coberta de neve e gelo. O gelo derreteu, e rios de lama desceram os vales até a cidade de Armero.',
+  'eruptions.story.pinatubo-1991':
+    'Os cientistas a viram chegar, e as pessoas saíram a tempo: pelo menos 5.000 vidas salvas. Seu véu esfriou a Terra em cerca de meio grau até 1993.',
+  'eruptions.story.eyjafjallajokull-2010':
+    'Uma nuvem pequena ao lado das outras, mas o vento a levou para a Europa. Grande parte do céu do norte da Europa foi fechada aos aviões.',
+  'eruptions.story.tonga-2022':
+    'A nuvem vulcânica mais alta já medida por satélites. O vulcão fica sob o mar: a água transformada em vapor de uma só vez ajudou a empurrar a nuvem até a terceira camada do ar.',
+  'eruptions.when.santorini': 'Há cerca de 3.600 anos',
+  'eruptions.when.vesuvius': 'O ano 79',
+  'eruptions.fact.vei': 'força {vei} de 8',
+  'eruptions.fact.deaths': '{count} mortos',
+  'eruptions.fact.deathsAbout': 'cerca de {count} mortos',
+  'eruptions.side': 'Ver a cinza de lado (modo Exploração)',
+  'eruptions.everest': 'Everest',
+  'eruptions.plume.over': 'pelo menos {height}',
+  'eruptions.key.deadly': 'uma erupção matou {count} pessoas ou mais',
+  'eruptions.key.other': 'os outros',
+  'eruptions.key.edge': 'duas placas se aproximam',
+  'eruptions.heights': 'Até onde a cinza subiu',
+  'eruptions.note.all':
+    'Quanto maior o ponto, mais forte foi a maior erupção do vulcão. A lista guarda as erupções marcantes: mortos, danos, um tsunami ou grande força. Também conta os mortos de um terremoto ou de uma onda que vieram junto.',
+  'eruptions.note.plume':
+    'Só a altura da nuvem foi medida; sua forma e sua largura são um desenho. O chão é o de hoje. Para as erupções antigas, os cientistas descobrem a altura pelas pedras que caíram.',
+  'eruptions.note.none':
+    'Nenhuma página que pudemos ler dá a altura desta nuvem: ela não é desenhada. O chão é o de hoje.',
   // ── les jets des mondes glacés (lot 66) ──
   'icejets.label.enceladus': 'Gêiseres',
   'icejets.label.triton': 'Gêiseres vistos em 1989',

@@ -2850,6 +2850,66 @@ export const cardFr: Record<CardMessageKey, string> = {
   'lightning.safety':
     'Si vous entendez le tonnerre, la foudre peut déjà vous atteindre. Aucun endroit n’est sûr dehors : rentrez à l’abri.',
   // fin de la foudre
+  // ── les grandes éruptions (lot 69) ──
+  'eruptions.label': 'Les grandes éruptions',
+  'eruptions.lead':
+    'Un volcan peut lancer sa cendre plus haut que les avions. Choisissez une éruption : vous allez au volcan, ce jour-là, et la cendre monte à sa vraie hauteur.',
+  'eruptions.pick': 'Choisir ce qu’on regarde',
+  'eruptions.none': 'Rien',
+  'eruptions.view.all': 'Tous les volcans à la fois',
+  'eruptions.view.santorini': 'Santorin',
+  'eruptions.view.vesuvius-79': 'Vésuve, 79',
+  'eruptions.view.tambora-1815': 'Tambora, 1815',
+  'eruptions.view.krakatoa-1883': 'Krakatoa, 1883',
+  'eruptions.view.pelee-1902': 'Montagne Pelée, 1902',
+  'eruptions.view.katmai-1912': 'Novarupta, 1912',
+  'eruptions.view.st-helens-1980': 'Mont Saint Helens, 1980',
+  'eruptions.view.ruiz-1985': 'Nevado del Ruiz, 1985',
+  'eruptions.view.pinatubo-1991': 'Pinatubo, 1991',
+  'eruptions.view.eyjafjallajokull-2010': 'Eyjafjallajökull, 2010',
+  'eruptions.view.tonga-2022': 'Hunga Tonga, 2022',
+  'eruptions.story.all':
+    'Les {volcanoes} volcans de la liste des éruptions marquantes de la NOAA. {near} d’entre eux sont à moins de {km} km d’un bord où deux plaques de la croûte terrestre se rapprochent. Autour du Pacifique, ils dessinent la ceinture de feu.',
+  'eruptions.story.santorini':
+    'À l’âge du bronze, cette île grecque a explosé. Le milieu du volcan s’est effondré, et la mer a rempli le trou : c’est la baie ronde qu’on voit aujourd’hui.',
+  'eruptions.story.vesuvius-79':
+    'Environ 3 m de cendre et de pierres légères sont tombés sur Pompéi. Puis des nuages brûlants ont dévalé les pentes. Les villes romaines de Pompéi et d’Herculanum sont restées enfouies pendant des siècles.',
+  'eruptions.story.tambora-1815':
+    'La plus grande éruption jamais racontée par des témoins. Son voile a caché une part du Soleil au monde entier. À l’été 1816, il a neigé en Nouvelle-Angleterre, et des pluies froides ont gâché les récoltes d’Europe. La faim a tué plus de monde que le volcan.',
+  'eruptions.story.krakatoa-1883':
+    'L’île s’est détruite elle-même. Ce sont surtout les vagues soulevées qui ont tué : vous pouvez les suivre dans « Tsunamis et grands séismes ».',
+  'eruptions.story.pelee-1902':
+    'Un nuage brûlant de gaz et de cendre a dévalé la pente et détruit la ville de Saint-Pierre, en Martinique. Aucun volcan n’a tué plus de monde au 20e siècle.',
+  'eruptions.story.katmai-1912':
+    'La plus grande éruption du 20e siècle a duré presque trois jours, dans un coin presque vide de l’Alaska.',
+  'eruptions.story.st-helens-1980':
+    'Un séisme a fait glisser tout un côté de la montagne : le plus grand glissement de terrain jamais relevé. Le volcan, ouvert d’un coup, a explosé de côté. Regardez son cratère : il lui manque un bord.',
+  'eruptions.story.ruiz-1985':
+    'Une éruption modeste, sur une montagne couverte de neige et de glace. La glace a fondu, et des fleuves de boue ont descendu les vallées jusqu’à la ville d’Armero.',
+  'eruptions.story.pinatubo-1991':
+    'Les scientifiques l’ont vue venir, et les habitants sont partis à temps : au moins 5 000 vies sauvées. Son voile a refroidi la Terre d’environ un demi-degré jusqu’en 1993.',
+  'eruptions.story.eyjafjallajokull-2010':
+    'Un petit nuage à côté des autres, mais le vent l’a poussé vers l’Europe. Une grande partie du ciel du nord de l’Europe a été fermée aux avions.',
+  'eruptions.story.tonga-2022':
+    'Le plus haut nuage de volcan jamais mesuré par des satellites. Le volcan est sous la mer : l’eau changée en vapeur d’un seul coup a aidé à pousser le nuage jusqu’à la troisième couche de l’air.',
+  'eruptions.when.santorini': 'Il y a environ 3 600 ans',
+  'eruptions.when.vesuvius': 'L’an 79',
+  'eruptions.fact.vei': 'force {vei} sur 8',
+  'eruptions.fact.deaths': '{count} morts',
+  'eruptions.fact.deathsAbout': 'environ {count} morts',
+  'eruptions.side': 'Voir la cendre de côté (mode Exploration)',
+  'eruptions.everest': 'Everest',
+  'eruptions.plume.over': 'au moins {height}',
+  'eruptions.key.deadly': 'une éruption y a tué {count} personnes ou plus',
+  'eruptions.key.other': 'les autres',
+  'eruptions.key.edge': 'deux plaques se rapprochent',
+  'eruptions.heights': 'Jusqu’où la cendre est montée',
+  'eruptions.note.all':
+    'Plus le point est gros, plus la plus forte éruption du volcan l’a été. La liste garde les éruptions marquantes : des morts, des dégâts, un tsunami ou une grande force. Les morts d’un séisme ou d’une vague venus avec l’éruption sont comptés aussi.',
+  'eruptions.note.plume':
+    'Seule la hauteur du nuage est mesurée ; sa forme et sa largeur sont dessinées. Le sol est celui d’aujourd’hui. Pour les éruptions anciennes, les scientifiques retrouvent la hauteur grâce aux pierres retombées.',
+  'eruptions.note.none':
+    'Aucune page que nous avons pu lire ne donne la hauteur de ce nuage : il n’est pas dessiné. Le sol est celui d’aujourd’hui.',
   // ── les jets des mondes glacés (lot 66) ──
   'icejets.label.enceladus': 'Geysers',
   'icejets.label.triton': 'Geysers vus en 1989',
