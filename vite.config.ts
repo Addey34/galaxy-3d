@@ -2004,6 +2004,7 @@ export default defineConfig({
               url.pathname.startsWith('/assets/meteorites/') ||
               url.pathname.startsWith('/assets/craters/') ||
               url.pathname.startsWith('/assets/quakes/') ||
+              url.pathname.startsWith('/assets/mars-sky/') ||
               url.pathname.startsWith('/assets/mars-dust/') ||
               // Lot 63 : l'index et les manifestes des bâtiments (les tuiles viennent du service
               // de données, une autre origine que ce motif ne voit pas).

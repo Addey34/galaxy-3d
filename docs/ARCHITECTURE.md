@@ -11561,6 +11561,16 @@ Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc d�
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
 
+## Une tempête de Mars vue du sol (lot 55, 2027-01-01)
+
+**Ce que voit l'utilisateur.** Dans « Le ciel d'un lieu » (laboratoire), quand le monde est Mars : le même endroit à la même heure, un jour clair et un jour choisi, l'épaisseur de l'air mesurée par le rover, la part de Soleil direct qui reste, et la courbe de tous les jours mesurés. La fiche de Mars y mène depuis le bloc de la poussière. La grande vue s'assombrit aussi, au site d'un rover, si la scène est à un jour martien près d'une mesure.
+
+**La donnée** (`scripts/generate-mars-sky.mjs`, `public/assets/mars-sky/rovers.json`). Opportunity et Spirit : PDS, domaine public. Curiosity : Mendeley Data, CC BY 4.0. Un jour garde la médiane de ses mesures. Témoins, sans lesquels rien n'est écrit : la longitude solaire de la source est celle de la date calculée, l'horloge de l'engin retombe sur la dernière image annoncée par l'étiquette, le fichier de Curiosity a l'empreinte publiée par son dépôt.
+
+**Pièges.** Mendeley refuse le téléchargement à un script : le fichier se prend à la main. L'archive d'Opportunity s'arrête au 5 juin 2018 ; le 10,8 du 10 juin vient de son équipe, il est à part et l'écran le dit. Les épaisseurs dites au jour le jour par l'équipe diffèrent de l'archive, recalculée ensuite (0,6 contre 0,76 le 2 juin).
+
+**Le calcul** (`core/marsSky.ts`). La part de Soleil direct suit de la mesure par une seule loi. L'obscurité du ciel demande un modèle (deux flux, delta-Eddington) : un tirage de photons au hasard donne la même lumière à trois centièmes près. Ce n'est PAS l'énergie des panneaux, qui chute plus vite (poussière déposée, sensibilité de la cellule) : elle est donc citée, jamais calculée. Le calcul n'assombrit que le dessin.
+
 ## Les séismes de la Lune et de Mars (lot 54, 2027-01-01)
 
 **Ce que voit l'utilisateur.** Les fiches de la Lune et de Mars ont un bloc « Séismes » : combien de secousses, d'où elles viennent, une liste, et le globe couvert de points. Choisir une secousse y plonge. Visite `moon-and-mars-quakes` ; étape de visite `showQuakes`.

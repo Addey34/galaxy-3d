@@ -75,6 +75,7 @@ import { formatIsoDay } from '@/core/dateText';
 import { CRATER_FILE } from './impactCraterFile';
 import { DUST_FILE } from './marsDustFile';
 import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
+import { MARS_SKY_DAYS, MARS_SKY_FILE } from './marsSkyFile';
 import { STONE_FILE, STONES_TO_BELT } from './stoneOrbitFile';
 import ROUTES from '../../public/assets/routes/mars.json';
 import WALKS from '../../public/assets/routes/moon.json';
@@ -2248,6 +2249,37 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
     )
   );
 
+  const skyDaysCount = fireballCount(MARS_SKY_DAYS);
+  const skyRead = formatIsoDay(MARS_SKY_FILE.asOf, locale, INTL_LOCALE[locale]);
+  const pancam = link(MARS_SKY_FILE.sources.mer, 'Pancam (NASA PDS)');
+  const mastcam = link(MARS_SKY_FILE.sources.msl, 'Mastcam (Lemmon, 2024)');
+  const ccBy = link(
+    'https://creativecommons.org/licenses/by/4.0/',
+    'CC BY 4.0'
+  );
+  const team = link(MARS_SKY_FILE.sources.energy, 'The Planetary Society');
+  sections.push(
+    docSection(
+      'mars-sky',
+      L({
+        en: 'The dust above three Mars rovers',
+        fr: 'La poussière au-dessus de trois rovers de Mars',
+        es: 'El polvo sobre tres róveres de Marte',
+        'pt-BR': 'A poeira acima de três rovers de Marte',
+      }),
+      `<p>${L({
+        en: `Spirit, Opportunity and Curiosity photographed the Sun to measure how thick the air was. Galaxy keeps one value per Martian day, the median of that day, for ${skyDaysCount} days: ${pancam}, public domain, and ${mastcam}, ${ccBy}, read on ${skyRead}. The share of direct sunlight follows from the measurement. The darkness of the sky in the drawing is calculated with a model, and checked against photons drawn at random.`,
+        fr: `Spirit, Opportunity et Curiosity ont photographié le Soleil pour mesurer l’épaisseur de l’air. Galaxy garde une valeur par jour martien, la médiane du jour, pour ${skyDaysCount} jours : ${pancam}, domaine public, et ${mastcam}, ${ccBy}, lus le ${skyRead}. La part de Soleil direct se déduit de la mesure. L’obscurité du ciel dans le dessin est calculée par un modèle, comparé à des photons tirés au hasard.`,
+        es: `Spirit, Opportunity y Curiosity fotografiaron el Sol para medir el espesor del aire. Galaxy guarda un valor por día marciano, la mediana del día, para ${skyDaysCount} días: ${pancam}, dominio público, y ${mastcam}, ${ccBy}, leídos el ${skyRead}. La parte de Sol directo se deduce de la medición. La oscuridad del cielo en el dibujo se calcula con un modelo, comparado con fotones lanzados al azar.`,
+        'pt-BR': `Spirit, Opportunity e Curiosity fotografaram o Sol para medir a espessura do ar. O Galaxy guarda um valor por dia marciano, a mediana do dia, para ${skyDaysCount} dias: ${pancam}, domínio público, e ${mastcam}, ${ccBy}, lidos em ${skyRead}. A parte de Sol direto decorre da medição. A escuridão do céu no desenho é calculada por um modelo, comparado a fótons sorteados ao acaso.`,
+      })}</p><p>${L({
+        en: `Opportunity’s archive stops on June 5, 2018. The record thickness of 10.8, five days later, and the energy of its panels are the figures its team gave to ${team}.`,
+        fr: `L’archive d’Opportunity s’arrête au 5 juin 2018. L’épaisseur record de 10,8, cinq jours plus tard, et l’énergie de ses panneaux sont les nombres que son équipe a donnés à ${team}.`,
+        es: `El archivo de Opportunity termina el 5 de junio de 2018. El espesor récord de 10,8, cinco días después, y la energía de sus paneles son las cifras que su equipo dio a ${team}.`,
+        'pt-BR': `O arquivo do Opportunity termina em 5 de junho de 2018. A espessura recorde de 10,8, cinco dias depois, e a energia dos seus painéis são os números que a equipe deu a ${team}.`,
+      })}</p>`
+    )
+  );
   const [moonAll, moonShallow, moonNests, moonCrashes, marsAll, marsPlaced] = [
     MOON_QUAKES.counts.all,
     MOON_QUAKES.shallow.length,

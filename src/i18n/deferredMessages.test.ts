@@ -57,6 +57,7 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/earthEventVisit.ts': 'earthEventsModule',
   'ui/magneticShield.ts': 'frontierLayer',
   'ui/labSkyView.ts': 'labSkyView',
+  'ui/labMarsAir.ts': 'labSkyView',
   'ui/labTripView.ts': 'labTripView',
   'ui/surfaceEditionsBlock.ts': 'cardBlocks',
   'ui/tumbleBlock.ts': 'cardBlocks',

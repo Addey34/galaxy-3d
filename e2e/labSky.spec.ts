@@ -78,3 +78,65 @@ test('un site d’atterrissage ouvre le ciel de ce lieu', async ({ page }) => {
     page.locator('#lab-sky-place').locator('option:checked')
   ).toHaveText('Perseverance', { timeout: 30_000 });
 });
+
+test('une tempête de Mars vue du sol : le jour clair, le jour noir, et le nombre mesuré', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await blockExternalNetwork(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('ssv-guided-tour-v1', '1');
+    localStorage.setItem('ssv-locale', 'en');
+  });
+  await page.goto('/?body=mars&date=2018-06-05T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+  const below = page.locator('.bi-dust-below');
+  await expect(below).toBeAttached({ timeout: 60_000 });
+  await below.dispatchEvent('click');
+
+  const [clear, dusty] = [
+    page.locator('#lab-mars-clear'),
+    page.locator('#lab-mars-dusty'),
+  ];
+  await expect(dusty).toHaveAttribute('data-tau', '10.8', { timeout: 30_000 });
+  await expect(clear).toHaveAttribute('data-tau', /^0\.[67]/);
+  await expect(dusty).toHaveAttribute('aria-label', /less than 0\.01%/);
+  // La grande vue dit la mesure du jour de la scène.
+  await expect(page.locator('.lab-sky-air')).toContainText(
+    'Opportunity measured a thickness of 2.26'
+  );
+  /** La clarté moyenne du haut de l'image : le ciel, sans le Soleil ni le sol. */
+  const sky = (id: string): Promise<number> =>
+    page.locator(id).evaluate((c: HTMLCanvasElement) => {
+      const { data } = c.getContext('2d')!.getImageData(4, 4, 20, 20);
+      return data.reduce((a, b, i) => (i % 4 === 3 ? a : a + b), 0) / 1200;
+    });
+  expect(await sky('#lab-mars-clear')).toBeGreaterThan(
+    2 * (await sky('#lab-mars-dusty'))
+  );
+
+  await page.locator('#lab-mars-rover').selectOption('Curiosity');
+  await expect(dusty).toHaveAttribute('data-tau', '8.589');
+  await expect(page.locator('#lab-mars-energy')).toBeHidden();
+  // Le trait de la courbe tombe sous le bouton du curseur.
+  const gap = await page.locator('#lab-mars').evaluate((root) => {
+    const input = root.querySelector<HTMLInputElement>('input[type=range]')!;
+    const line = root.querySelector('.lab-mars-cursor')!;
+    const box = input.getBoundingClientRect();
+    const part = Number(input.value) / Number(input.max);
+    const mark = line.getBoundingClientRect();
+    return Math.abs(
+      box.left + 8 + part * (box.width - 16) - (mark.left + mark.width / 2)
+    );
+  });
+  expect(gap).toBeLessThan(4);
+  const audit = await new AxeBuilder({ page })
+    .include('#science-lab')
+    .analyze();
+  expect(audit.violations).toEqual([]);
+  expect(
+    await page
+      .locator('.lab-body')
+      .evaluate((e) => e.scrollWidth - e.clientWidth)
+  ).toBeLessThanOrEqual(0);
+});

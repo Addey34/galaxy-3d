@@ -43,6 +43,7 @@ import {
   type V3,
 } from '@/core/groundSky';
 import { formatDateText } from '@/core/dateText';
+import { groundLight, sunContrast, type SkyDay } from '@/core/marsSky';
 import { getLocale, intlLocale, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import type { MessageKey } from '@/i18n/locales';
@@ -58,11 +59,14 @@ import {
   type LabContext,
   type LabInstance,
 } from './labShared';
+import { createMarsAir, dayOf } from './labMarsAir';
 import './labSky.css';
 
 const RAD = Math.PI / 180;
 /** La plus faible étoile dessinée sous un ciel tout à fait noir : au-delà, la vue se brouille sans rien apprendre. */
 const STAR_LIMIT = 5;
+/** L'épaisseur de l'air de Mars un jour ordinaire : la médiane des trois rovers. Les couleurs du ciel ocre sont celles de ce jour. */
+const ORDINARY_TAU = 0.7;
 /** Sous ce seuil, un astre se voit encore à l'œil nu. */
 const NAKED_EYE = 6;
 /** La largeur moyenne de la pleine Lune vue de la Terre, en degrés : l'étalon que tout le monde connaît. */
@@ -87,6 +91,8 @@ export interface SkyPlace {
   readonly lon: number;
   /** Le fuseau d'une ville : l'heure qu'on y lit à sa montre. */
   readonly zone?: string | null;
+  /** La fiche demande la tempête vue du sol : l'expérience s'ouvre dessus. */
+  readonly storm?: true;
 }
 
 interface Seen {
@@ -261,6 +267,33 @@ export function mount(
   const downList = el('p', 'lab-note');
   downList.id = 'lab-sky-down';
   const notes = el('div');
+  const marsAir = createMarsAir({
+    paint(target, at, ms, tau) {
+      const ground = groundAt(ms, at);
+      const sun = ground && seenFrom(ground, 'sun', ms);
+      if (!ground || !sun) return 0;
+      paint(
+        target,
+        { azDeg: sun.at.azDeg, altDeg: 12 },
+        ms,
+        ground,
+        [sun],
+        tau
+      );
+      return sun.at.altDeg;
+    },
+    hourAt(at, ms) {
+      const ground = groundAt(ms, at);
+      const sun = ground && seenFrom(ground, 'sun', ms);
+      return ground && sun
+        ? solarHour(ground.pole, ground.meridian, at.lon, sun.toBody, dayMs())
+        : 12;
+    },
+    ready() {
+      draw();
+      if (asked?.storm) marsAir.root.scrollIntoView({ block: 'start' });
+    },
+  });
   root.append(
     intro,
     where,
@@ -270,6 +303,7 @@ export function mount(
     controls,
     sunLines,
     air,
+    marsAir.root,
     upTitle,
     upList,
     downTitle,
@@ -295,13 +329,14 @@ export function mount(
   const instant = (): number => start + (step / TIME_STEPS) * Math.abs(dayMs());
 
   const groundAt = (
-    ms: number
+    ms: number,
+    at: SkyPlace = place
   ): { frame: GroundFrame; centre: V3; pole: V3; meridian: V3 } | null => {
     const date = new Date(ms);
     const axes = orientationAt(world, cfgOf(world), date);
     const centre = ctx.om.heliocentricAU(world, date);
     if (!axes || !centre) return null;
-    const frame = groundFrame(axes.pole, axes.meridian, place.lat, place.lon);
+    const frame = groundFrame(axes.pole, axes.meridian, at.lat, at.lon);
     return { frame, centre, ...axes };
   };
   const radiusOf = (name: string): number =>
@@ -453,15 +488,27 @@ export function mount(
   };
 
   /** Jusqu'où l'œil voit les étoiles : le jour les efface sous un air clair ou poussiéreux, jamais sans air. */
-  const starLimit = (sunAlt: number): number => {
+  const starLimit = (sunAlt: number, tau: number | null = null): number => {
     const kind = GROUND_AIR[world];
     if (!kind || kind === 'veiled') return STAR_LIMIT;
-    return STAR_LIMIT * Math.min(1, Math.max(0, (-sunAlt - 3) / 12));
+    return (
+      (STAR_LIMIT - 1.086 * (tau ?? 0)) *
+      Math.min(1, Math.max(0, (-sunAlt - 3) / 12))
+    );
   };
-  const skyColours = (sunAlt: number): [string, string] => {
+  /** Ce qu'un air plus chargé que d'ordinaire laisse de la clarté du ciel, à l'écran : 1 un jour ordinaire, 0 dans le noir. */
+  const daylightOf = (tau: number | null, sunAlt: number): number =>
+    tau === null
+      ? 1
+      : Math.min(
+          1,
+          groundLight(tau, sunAlt) / groundLight(ORDINARY_TAU, sunAlt)
+        ) **
+        (1 / 2.2);
+  const skyColours = (sunAlt: number, left: number): [string, string] => {
     const kind = GROUND_AIR[world];
     if (!kind || kind === 'veiled') return ['#04060d', '#090d18'];
-    const day = Math.min(1, Math.max(0, (sunAlt + 9) / 15));
+    const day = Math.min(1, Math.max(0, (sunAlt + 9) / 15)) * left;
     const blend = (a: number[], b: number[]): string =>
       `rgb(${a.map((v, i) => Math.round(v + (b[i]! - v) * day)).join(',')})`;
     return kind === 'dust'
@@ -475,9 +522,14 @@ export function mount(
         ];
   };
 
+  /** `tau` : l'épaisseur de l'air mesurée ce jour-là ; `null` quand on ne la connaît pas. */
   const paint = (
+    canvas: HTMLCanvasElement,
+    view: SkyPoint,
+    ms: number,
     ground: NonNullable<ReturnType<typeof groundAt>>,
-    seen: readonly Seen[]
+    seen: readonly Seen[],
+    tau: number | null
   ): void => {
     const box = canvas.getBoundingClientRect();
     const width = Math.max(1, Math.round(box.width));
@@ -498,11 +550,16 @@ export function mount(
       return p ? [cx + p.x * k, cy - p.y * k] : null;
     };
     const sunAlt = seen.find((s) => s.name === 'sun')?.at.altDeg ?? -90;
-    const [zenith, low] = skyColours(sunAlt);
+    const left = daylightOf(tau, sunAlt);
+    const [zenith, low] = skyColours(sunAlt, left);
     const ink = getComputedStyle(root).color;
 
     g.fillStyle = GROUND_AIR[world] === 'dust' ? '#2b1a12' : '#15171c';
     g.fillRect(0, 0, width, tall);
+    if (left < 1) {
+      g.fillStyle = `rgba(4,4,8,${1 - left})`;
+      g.fillRect(0, 0, width, tall);
+    }
     const horizon = horizonCircle(view.altDeg);
     const hy = cy - horizon.y * k;
     const hr = horizon.radius * k;
@@ -557,9 +614,9 @@ export function mount(
 
     // Les étoiles nommées attendent les planètes pour écrire leur nom.
     const named: [string, number, number][] = [];
-    const limit = starLimit(sunAlt);
+    const limit = starLimit(sunAlt, tau);
     if (stars) {
-      const years = yearsSinceJ2000(new Date(instant()));
+      const years = yearsSinceJ2000(new Date(ms));
       const dir: number[] = [0, 0, 0];
       for (const star of stars.stars) {
         if (star[2] > limit) break;
@@ -601,6 +658,16 @@ export function mount(
       const colour = `#${bodyAccentColor(ctx.config(s.name), s.name).toString(16).padStart(6, '0')}`;
       const drawn = Math.max(radius, s.name === 'sun' ? 2.5 : 2.2);
       if (s.name === 'sun') {
+        // Un disque deux fois plus clair que le ciel se devine, mille fois plus clair éblouit.
+        const shine =
+          tau === null
+            ? 1
+            : Math.min(
+                1,
+                Math.max(0, Math.log10(sunContrast(tau, s.at.altDeg) / 2) / 3)
+              );
+        if (shine === 0) continue;
+        g.globalAlpha = shine;
         const glow = g.createRadialGradient(x, y, drawn, x, y, drawn + 34);
         glow.addColorStop(0, 'rgba(255,240,200,0.85)');
         glow.addColorStop(1, 'rgba(255,240,200,0)');
@@ -612,6 +679,7 @@ export function mount(
         g.beginPath();
         g.arc(x, y, drawn, 0, 2 * Math.PI);
         g.fill();
+        g.globalAlpha = 1;
       } else if (radius < 4) {
         g.fillStyle = colour;
         g.beginPath();
@@ -713,7 +781,9 @@ export function mount(
       )
       .sort((a, b) => b.at.altDeg - a.at.altDeg);
     const down = seen.filter((s) => !up.includes(s));
-    paint(ground, seen);
+    const measured = marsAir.measuredAt(place, ms);
+    paint(canvas, view, ms, ground, seen, measured?.tau ?? null);
+    writeAir(measured);
 
     const sun = seen.find((s) => s.name === 'sun');
     const hour = sun
@@ -776,6 +846,17 @@ export function mount(
     );
     canvas.dataset['up'] = up.map((s) => s.name).join(' ');
     canvas.dataset['stars'] = stars ? 'ready' : 'none';
+  };
+
+  const writeAir = (measured: SkyDay | null): void => {
+    const kind = t(`lab.sky.air.${GROUND_AIR[world] ?? 'none'}` as MessageKey);
+    air.textContent = measured
+      ? `${kind} ${t('lab.sky.mars.here', {
+          rover: place.name,
+          day: dayOf(measured, Math.abs(dayMs())),
+          tau: formatDecimals(measured.tau, 2),
+        })}`
+      : kind;
   };
 
   const writeSun = (): void => {
@@ -934,9 +1015,8 @@ export function mount(
     worldSelect.value = world;
     for (const button of jumps.querySelectorAll('button'))
       button.textContent = t(button.dataset['key'] as MessageKey);
-    air.textContent = t(
-      `lab.sky.air.${GROUND_AIR[world] ?? 'none'}` as MessageKey
-    );
+    marsAir.show(world === 'mars');
+    marsAir.refresh();
     notes.replaceChildren(
       assumptions([
         'lab.sky.assume1',
@@ -979,7 +1059,10 @@ export function mount(
   for (const type of ['pointerup', 'pointercancel'] as const)
     canvas.addEventListener(type, () => (grab = null));
 
-  const resized = new ResizeObserver(() => draw());
+  const resized = new ResizeObserver(() => {
+    draw();
+    marsAir.paint();
+  });
   resized.observe(canvas);
 
   writeAll();

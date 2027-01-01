@@ -227,6 +227,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'mars.dust.face': 'Ver la cara iluminada',
   'mars.dust.year':
     'Año marciano {year}, del {from} al {to}. Día con más polvo: {peak}.',
+  'mars.dust.below': 'Ver una tormenta desde el suelo',
   'mars.dust.show': 'Mostrar el polvo',
   'mars.dust.days': 'Días que ver',
   'mars.dust.day.before': 'antes de la tormenta',
@@ -2293,6 +2294,30 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Los discos tienen su anchura real. Las estrellas y los planetas lejanos son puntos: se dibujan más grandes para poder verlos. Los anillos de Saturno no se dibujan.',
   'lab.sky.assume4':
     'Solo se cita lo que se podría ver a simple vista. El brillo se calcula a partir de la parte de luz que refleja cada mundo.',
+  'lab.sky.mars.title': 'Una tormenta de polvo vista desde el suelo',
+  'lab.sky.mars.intro':
+    'Tres róveres fotografiaron el Sol, día tras día, para medir el polvo que tenían encima. Este es el mismo lugar a la misma hora, al final de la tarde, de cara al Sol: a la izquierda un día claro, a la derecha el día que elija. Con espesor 1, el 37 % de la luz que cae a plomo pasa sin tocar un grano.',
+  'lab.sky.mars.rover': 'Medido por',
+  'lab.sky.mars.slider': 'Día',
+  'lab.sky.mars.worst': 'El día medido más espeso',
+  'lab.sky.mars.last': 'El día del 10,8',
+  'lab.sky.mars.day': '{day} (día {sol} de la misión).',
+  'lab.sky.mars.thick': 'Espesor {tau}.',
+  'lab.sky.mars.said':
+    'Espesor {tau}, dado por el equipo del róver; el archivo termina cinco días antes.',
+  'lab.sky.mars.share': 'Parte del Sol directo que llega al suelo: {share}.',
+  'lab.sky.mars.under': 'menos de {v}',
+  'lab.sky.mars.energy':
+    'Lo que aún producían los paneles de Opportunity, junio de 2018',
+  'lab.sky.mars.power': '{day}: espesor {tau}, {v} vatios hora',
+  'lab.sky.mars.here': 'El {day}, {rover} midió aquí un espesor de {tau}.',
+  'lab.sky.mars.limits':
+    'El espesor está medido, en luz infrarroja cercana. La parte de Sol directo se deduce de él. La oscuridad del cielo está calculada, para granos que devuelven el 94 % de la luz que reciben, y el ocre es un color elegido.',
+  'lab.sky.mars.panels':
+    'Los espesores que el equipo daba día a día no son exactamente los del archivo, recalculados en diciembre de 2018. Los paneles perdieron más que el cielo: el polvo también se posaba en ellos.',
+  'lab.sky.mars.sources': 'Mediciones y energía:',
+  'lab.sky.mars.read': 'Leído el {date}.',
+  'lab.sky.mars.failed': 'No se pudieron cargar las mediciones de los róveres.',
   'lab.sky.here': 'Ver el cielo desde aquí',
   'lab.sky.wind.n': 'norte',
   'lab.sky.wind.ne': 'noreste',

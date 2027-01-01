@@ -29,7 +29,9 @@ import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import Logger from '@/utils/Logger';
 import { getAnnouncer } from './announcer';
+import { landingSitesOf } from '@/config/landingSites';
 import type { BodyInfoPanel } from './bodyInfo';
+import type { ObservationActions } from './observationAccess';
 import './marsDustBlock.css';
 
 const WORLD = 'mars';
@@ -66,7 +68,8 @@ const CURVE = { width: 300, height: 56, top: 3.6 } as const;
 
 export function setupMarsDustBlock(
   api: PublicAPI,
-  bodyInfo: BodyInfoPanel
+  bodyInfo: BodyInfoPanel,
+  observation: Pick<ObservationActions, 'openLab'>
 ): void {
   const anchor = document
     .getElementById('body-info')
@@ -97,6 +100,7 @@ export function setupMarsDustBlock(
   const state = paragraph('bi-dust-state');
   const unseen = paragraph('bi-notable-hint bi-dust-unseen');
   const face = button('bi-dust-face');
+  const below = button('bi-dust-below');
   const curve = document.createElementNS(SVG, 'svg');
   curve.setAttribute('class', 'bi-dust-curve');
   curve.setAttribute('viewBox', `0 0 ${CURVE.width} ${CURVE.height}`);
@@ -141,6 +145,7 @@ export function setupMarsDustBlock(
     state,
     unseen,
     face,
+    below,
     curve,
     yearText,
     toggle,
@@ -272,6 +277,7 @@ export function setupMarsDustBlock(
     written = key;
     summary.textContent = t('mars.dust.label');
     face.textContent = t('mars.dust.face');
+    below.textContent = t('mars.dust.below');
     toggleText.textContent = t('mars.dust.show');
     daysTitle.textContent = t('mars.dust.days');
     note.textContent = t('mars.dust.note');
@@ -334,6 +340,15 @@ export function setupMarsDustBlock(
     api.cameraSystem.viewAtRadii(WORLD, FACE_RADII);
   };
   face.addEventListener('click', showFace);
+  below.addEventListener('click', () => {
+    const site = landingSitesOf(WORLD).find((s) => s.name === 'Opportunity');
+    if (!site) return;
+    const { name, lat, lon } = site;
+    observation.openLab({
+      experiment: 'sky',
+      place: { body: WORLD, name, lat, lon, storm: true },
+    });
+  });
 
   /** À chaque image : le voile suit la scène. Rend le jour martien, et si sa carte est à l'écran. */
   const follow = (): { sol: number | null; ready: boolean } => {

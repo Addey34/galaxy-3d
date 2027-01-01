@@ -229,6 +229,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'mars.dust.face': 'Voir la face éclairée',
   'mars.dust.year':
     'Année martienne {year}, du {from} au {to}. Jour le plus chargé : {peak}.',
+  'mars.dust.below': 'Voir une tempête depuis le sol',
   'mars.dust.show': 'Montrer la poussière',
   'mars.dust.days': 'Des jours à voir',
   'mars.dust.day.before': 'avant la tempête',
@@ -2299,6 +2300,30 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Les disques ont leur vraie largeur. Les étoiles et les planètes lointaines sont des points : ils sont grossis pour être visibles. Les anneaux de Saturne ne sont pas dessinés.',
   'lab.sky.assume4':
     'Seul ce que l’œil nu pourrait voir est cité. L’éclat est calculé d’après la part de lumière que renvoie chaque monde.',
+  'lab.sky.mars.title': 'Une tempête de poussière vue du sol',
+  'lab.sky.mars.intro':
+    'Trois rovers ont photographié le Soleil, jour après jour, pour mesurer la poussière au-dessus d’eux. Voici le même endroit à la même heure, en fin d’après-midi, face au Soleil : à gauche un jour clair, à droite le jour que vous choisissez. À l’épaisseur 1, 37 % de la lumière venue d’aplomb passe sans toucher un grain.',
+  'lab.sky.mars.rover': 'Mesuré par',
+  'lab.sky.mars.slider': 'Jour',
+  'lab.sky.mars.worst': 'Le jour mesuré le plus épais',
+  'lab.sky.mars.last': 'Le jour du 10,8',
+  'lab.sky.mars.day': '{day} (jour {sol} de la mission).',
+  'lab.sky.mars.thick': 'Épaisseur {tau}.',
+  'lab.sky.mars.said':
+    'Épaisseur {tau}, donnée par l’équipe du rover ; l’archive s’arrête cinq jours plus tôt.',
+  'lab.sky.mars.share': 'Part du Soleil direct qui atteint le sol : {share}.',
+  'lab.sky.mars.under': 'moins de {v}',
+  'lab.sky.mars.energy':
+    'Ce que les panneaux d’Opportunity produisaient encore, juin 2018',
+  'lab.sky.mars.power': '{day} : épaisseur {tau}, {v} wattheures',
+  'lab.sky.mars.here': 'Le {day}, {rover} a mesuré ici une épaisseur de {tau}.',
+  'lab.sky.mars.limits':
+    'L’épaisseur est mesurée, en lumière proche infrarouge. La part de Soleil direct s’en déduit. L’obscurité du ciel est calculée, pour des grains qui renvoient 94 % de la lumière reçue, et l’ocre est une couleur choisie.',
+  'lab.sky.mars.panels':
+    'Les épaisseurs données au jour le jour par l’équipe ne sont pas tout à fait celles de l’archive, recalculées en décembre 2018. Les panneaux ont perdu plus que le ciel : la poussière s’y déposait aussi.',
+  'lab.sky.mars.sources': 'Mesures et énergie :',
+  'lab.sky.mars.read': 'Lu le {date}.',
+  'lab.sky.mars.failed': 'Les mesures des rovers n’ont pas pu être chargées.',
   'lab.sky.here': 'Voir le ciel d’ici',
   'lab.sky.wind.n': 'le nord',
   'lab.sky.wind.ne': 'le nord-est',
