@@ -503,7 +503,7 @@ describe('Io : relief mesuré sur une part du globe seulement (Voyager 1 et Gali
     expect(tohilPatera).toBeLessThan(-700);
   });
 
-  it('le point le plus haut de la source est dans Boosaule Montes, la plus haute montagne nommée d’Io', () => {
+  it('le point le plus haut de la source est dans Boösaule Montes, la plus haute montagne nommée d’Io', () => {
     const top = vertices(manifest, { level: 4, row: 8, column: 23 }).reduce(
       (best, v) => (v.m > best.m ? v : best)
     );

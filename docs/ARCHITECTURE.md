@@ -6139,6 +6139,8 @@ ils sont : ils restent dans la fiche, la recherche et leur page, qui dit qu'aucu
 une position, mais Dactyle est dessiné dans une orientation supposée : même traitement (`SUPPOSED_ORIENTATION`, `scripts/lib/measured-places.mjs`).
 `gazetteer:generate --only a,b` lit les fichiers nommés sans passer par la page de l'UAI, puis `--offline` refait l'index depuis le cache.
 
+**Le nom livré est le nom OFFICIEL** (2027-01-01) : l'étiquette du repère, que la fiche de l'UAI appelle « Feature Name ». Le champ `clean_name` est le même nom sans ses signes ; Galaxy l'affichait, et 1 018 lieux y perdaient leur orthographe (« Von Karman », « Hi iaka Patera », « T  Mayer »). Les adresses des pages n'ont pas bougé, et un lien partagé avec l'ancien nom ouvre toujours le lieu (`matchFormation`, `config/placeObservations.ts`). La recherche plie accents, tirets, points et parenthèses (`core/textFold.ts`). Un test refuse une double espace ou une entité HTML dans un fichier livré.
+
 **Ce que le navigateur a trouvé et que le code ne montrait pas** : une adresse d'actif RELATIVE
 résout contre le CHEMIN du corps (`/moon/assets/gazetteer/moon.json`, 404), et le témoin
 `data-names` que lit l'e2e gardait la valeur de l'image précédente sur chaque sortie anticipée,

@@ -219,8 +219,30 @@ function approvalDate(raw, name) {
 
 const field = (block, name) => {
   const m = new RegExp('name="' + name + '">([^<]*)<').exec(block);
-  return m ? m[1].trim() : '';
+  return m ? decoded(m[1]) : '';
 };
+
+const ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' };
+/** Le KML échappe ses textes : « &quot;Ocean of Storms.&quot; » partait tel quel dans les fichiers livrés. */
+function decoded(text) {
+  return text
+    .replace(/&(amp|quot|apos|lt|gt);/g, (_, entity) => ENTITIES[entity])
+    .replace(/&[a-z#0-9]+;/gi, (entity) => {
+      throw new Error(`entité inconnue dans le répertoire : ${entity}`);
+    })
+    .trim();
+}
+
+/**
+ * LE NOM OFFICIEL, et non `clean_name` : ce champ-là est le même nom sans ses signes (« Von Karman », « Hi iaka
+ * Patera », « T  Mayer »), et Galaxy l'a affiché jusqu'au 2027-01-01 pour 1 018 lieux. Le nom adopté (« Von Kármán »,
+ * « Hi'iaka Patera », « T. Mayer ») est l'étiquette du repère, et la fiche de l'UAI l'appelle « Feature Name ».
+ */
+function officialName(block) {
+  const m = /<Placemark[^>]*>\s*<name>([^<]+)<\/name>/.exec(block);
+  if (!m) throw new Error('un lieu du répertoire est sans nom');
+  return decoded(m[1]).normalize('NFC').replace(/\s+/g, ' ');
+}
 
 /** Une formation nommee, reduite a ce que l'application affiche. */
 function features(kml) {
@@ -232,7 +254,7 @@ function features(kml) {
     const lon = Number.parseFloat(field(b, 'center_lon'));
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
     out.push({
-      name: field(b, 'clean_name'),
+      name: officialName(b),
       code: field(b, 'code'),
       type: field(b, 'type'),
       lat: Math.round(lat * 1000) / 1000,
@@ -240,7 +262,7 @@ function features(kml) {
       diameterKm: Number.isFinite(diameter)
         ? Math.round(diameter * 10) / 10
         : 0,
-      approved: approvalDate(field(b, 'approvaldt'), field(b, 'clean_name')),
+      approved: approvalDate(field(b, 'approvaldt'), officialName(b)),
       origin: field(b, 'origin'),
       iauId: Number.parseInt(field(b, 'link').split('/').pop() ?? '', 10) || 0,
       rawLat: lat,

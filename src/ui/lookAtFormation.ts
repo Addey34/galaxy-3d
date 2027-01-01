@@ -9,7 +9,7 @@ import {
   unplacedFeatures,
 } from '@/core/gazetteer';
 import { viewAnglesFromDirection } from '@/core/viewAngles';
-import { loadFormations } from '@/config/placeObservations';
+import { loadFormations, matchFormation } from '@/config/placeObservations';
 import { ensureWorlds, worldReady } from '@/config/worldsOnDemand';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import type { PublicAPI } from '@/SolarSystemApp';
@@ -46,7 +46,8 @@ export async function lookAtFormation(
     loadFormations(body),
     loadDeferredMessages(),
   ]);
-  const feature = features?.find((f) => f.name === name);
+  // Exact d'abord ; une adresse partagée avant 2027 porte le nom sans ses signes.
+  const feature = features && matchFormation(features, name);
   const current = (): boolean =>
     mine === latest && camera.currentTarget === target && target !== null;
   if (!features || !feature || !current()) return;
@@ -65,11 +66,11 @@ export async function lookAtFormation(
     const angles = viewAnglesFromDirection(point.clone().sub(centre));
     if (!angles) return;
     camera.applyViewAngles(angles.azimuthDeg, angles.polarDeg, view.distance);
-    publishFocus(name, point, centre, camera.camera);
+    publishFocus(feature.name, point, centre, camera.camera);
     showFormationMarker({
       camera,
       body,
-      place: name,
+      place: feature.name,
       target,
       onFrame: (cb) => api.animationSystem.onFrame(cb),
       point: (out) => {

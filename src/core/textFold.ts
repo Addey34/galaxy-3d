@@ -8,10 +8,12 @@ export function fold(text: string): string {
       .normalize('NFD')
       .replace(/œ/gi, 'oe')
       .replace(/æ/gi, 'ae')
+      .replace(/ł/gi, 'l')
       .replace(/[\u0300-\u036f]/g, '')
       // Les clics des langues khoïsan (Gǃkúnǁʼhòmdímà) ne sont sur aucun clavier d'ici ; « ! » et « | » sont leur transcription courante.
       .replace(/[ʻʼ’'`´ǀǁǂǃ!|]/g, '')
-      .replace(/[-‐‑–_/]/g, ' ')
+      // Un point ou une parenthèse : « T. Mayer » se tape « t mayer », « Nöther (Noether) » « noether ».
+      .replace(/[-‐‑–_/.()]/g, ' ')
       .toLowerCase()
       .replace(/\s+/g, ' ')
       .trim()

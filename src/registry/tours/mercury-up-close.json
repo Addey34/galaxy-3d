@@ -63,16 +63,16 @@
     },
     {
       "kind": "diveTo",
-      "place": "Kertesz",
+      "place": "Kertész",
       "frameKm": 60
     },
     {
       "kind": "caption",
       "text": {
-        "en": "19 June 2027. Kertesz, 32 km wide (IAU), has hollows on its floor too. What digs them? The leading idea: some material in the rock turns straight into gas under the fierce Sun, and the ground above it sinks. Sulphur is a good suspect, but nobody has proved it.",
-        "fr": "19 juin 2027. Kertesz, 32 km de large (UAI), a lui aussi des creux sur son fond. Qu’est-ce qui les creuse ? L’idée la plus suivie : une matière de la roche passe directement à l’état de gaz sous le Soleil écrasant, et le sol s’affaisse au-dessus. Le soufre est un bon suspect, mais personne ne l’a prouvé.",
-        "es": "19 de junio de 2027. Kertesz, de 32 km de ancho (UAI), también tiene huecos en su fondo. ¿Qué los excava? La idea más aceptada: algún material de la roca pasa directamente a gas bajo el Sol abrasador, y el suelo de encima se hunde. El azufre es un buen sospechoso, pero nadie lo ha demostrado.",
-        "pt-BR": "19 de junho de 2027. Kertesz, de 32 km de largura (UAI), também tem covas no fundo. O que as escava? A ideia mais aceita: algum material da rocha passa direto a gás sob o Sol escaldante, e o solo acima afunda. O enxofre é um bom suspeito, mas ninguém provou isso."
+        "en": "19 June 2027. Kertész, 32 km wide (IAU), has hollows on its floor too. What digs them? The leading idea: some material in the rock turns straight into gas under the fierce Sun, and the ground above it sinks. Sulphur is a good suspect, but nobody has proved it.",
+        "fr": "19 juin 2027. Kertész, 32 km de large (UAI), a lui aussi des creux sur son fond. Qu’est-ce qui les creuse ? L’idée la plus suivie : une matière de la roche passe directement à l’état de gaz sous le Soleil écrasant, et le sol s’affaisse au-dessus. Le soufre est un bon suspect, mais personne ne l’a prouvé.",
+        "es": "19 de junio de 2027. Kertész, de 32 km de ancho (UAI), también tiene huecos en su fondo. ¿Qué los excava? La idea más aceptada: algún material de la roca pasa directamente a gas bajo el Sol abrasador, y el suelo de encima se hunde. El azufre es un buen sospechoso, pero nadie lo ha demostrado.",
+        "pt-BR": "19 de junho de 2027. Kertész, de 32 km de largura (UAI), também tem covas no fundo. O que as escava? A ideia mais aceita: algum material da rocha passa direto a gás sob o Sol escaldante, e o solo acima afunda. O enxofre é um bom suspeito, mas ninguém provou isso."
       }
     },
     {
@@ -120,10 +120,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: names and widths come from the IAU, the lighting is the one of each date, and the ground is made of MESSENGER images and heights. At Sholem Aleichem, Kertesz and Raditladi, a small area is much sharper than the rest: zoom in to find it.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les noms et les largeurs viennent de l’UAI, l’éclairage est celui de chaque date, et le sol est fait des images et des hauteurs de MESSENGER. À Sholem Aleichem, Kertesz et Raditladi, une petite zone est bien plus nette que le reste : zoomez pour la trouver.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: los nombres y las anchuras vienen de la UAI, la luz es la de cada fecha, y el suelo está hecho con las imágenes y las alturas de MESSENGER. En Sholem Aleichem, Kertesz y Raditladi, una pequeña zona es mucho más nítida que el resto: acércate para encontrarla.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: os nomes e as larguras vêm da UAI, a luz é a de cada data, e o solo é feito com as imagens e as alturas da MESSENGER. Em Sholem Aleichem, Kertesz e Raditladi, uma pequena área é bem mais nítida que o resto: aproxime-se para encontrá-la."
+        "en": "What this tour measured and what it represented: names and widths come from the IAU, the lighting is the one of each date, and the ground is made of MESSENGER images and heights. At Sholem Aleichem, Kertész and Raditladi, a small area is much sharper than the rest: zoom in to find it.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les noms et les largeurs viennent de l’UAI, l’éclairage est celui de chaque date, et le sol est fait des images et des hauteurs de MESSENGER. À Sholem Aleichem, Kertész et Raditladi, une petite zone est bien plus nette que le reste : zoomez pour la trouver.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los nombres y las anchuras vienen de la UAI, la luz es la de cada fecha, y el suelo está hecho con las imágenes y las alturas de MESSENGER. En Sholem Aleichem, Kertész y Raditladi, una pequeña zona es mucho más nítida que el resto: acércate para encontrarla.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os nomes e as larguras vêm da UAI, a luz é a de cada data, e o solo é feito com as imagens e as alturas da MESSENGER. Em Sholem Aleichem, Kertész e Raditladi, uma pequena área é bem mais nítida que o resto: aproxime-se para encontrá-la."
       }
     }
   ]

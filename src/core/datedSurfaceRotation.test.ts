@@ -662,7 +662,7 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
     // Potiszil et al. 2023 (PMC10381145) : premier contact à 4,30° N et 206,47° E ; JAXA : 22 h 29 UTC.
     ['ryugu', '2019-02-21T22:29:00Z', { lat: 4.3, lon: 206.47 }],
     // Hayabusa n'a pas de trajectoire chez Horizons avant 2009 : le lieu est la région que l'UAI a nommée d'après elle.
-    ['itokawa', '2005-11-19T21:10:00Z', place('itokawa', 'MUSES C Regio')],
+    ['itokawa', '2005-11-19T21:10:00Z', place('itokawa', 'MUSES-C Regio')],
   ] as const)(
     '%s : la sonde descendait face au Soleil, il est donc midi là où elle se pose',
     (name, iso, site) => {

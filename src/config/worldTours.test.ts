@@ -776,7 +776,7 @@ describe('« Europe : la glace de près » et « Io : des montagnes qui ne sont 
     expect(radiusKm('europa')).toBeLessThan(radiusKm('moon'));
     expect(place('europa', 'Tyre').diameterKm).toBe(149);
     says('europa-ice-up-close', 4, 149);
-    expect(place('io', 'Boosaule Montes').diameterKm).toBe(540);
+    expect(place('io', 'Boösaule Montes').diameterKm).toBe(540);
     says('io-mountains', 2, 540);
     expect(radiusKm('io') / radiusKm('moon')).toBeLessThan(1.06);
     expect(radiusKm('io')).toBeGreaterThan(radiusKm('moon'));

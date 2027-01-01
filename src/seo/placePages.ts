@@ -358,9 +358,9 @@ const fill = (
   );
 
 /**
- * Les sources publient des entités HTML dans leurs textes : le gazetteer (« &quot;Sea of
- * Showers.&quot; ») comme l'ODE (« Chang&apos;e »). Décodées ICI, avant tout échappement, sans
- * quoi la page les afficherait telles quelles (`&amp;quot;`, vu au rendu le 2026-10-17).
+ * L'ODE publie des entités HTML dans ses textes (« Chang&apos;e »). Décodées ICI, avant tout échappement, sans quoi la
+ * page les afficherait telles quelles (`&amp;quot;`, vu au rendu le 2026-10-17). Celles du gazetteer le sont par son
+ * générateur depuis le 2027-01-01.
  */
 export function decodeEntities(text: string): string {
   return text
@@ -428,11 +428,7 @@ export function allGreatPlaces(inputs: PlacePageInputs): GreatPlace[] {
         bodyConfig: cfg,
         radius,
         placed: !unplaced.has(feature),
-        feature: {
-          ...feature,
-          name: decodeEntities(feature.name),
-          origin: decodeEntities(feature.origin),
-        },
+        feature,
       });
   }
   return out;

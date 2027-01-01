@@ -172,7 +172,7 @@ describe('les distances dites sont celles des positions livrées', () => {
 describe('les largeurs dites sont celles du répertoire de l’UAI', () => {
   it.each([
     ['mercury-up-close', 2, 'mercury', 'Sholem Aleichem'],
-    ['mercury-up-close', 3, 'mercury', 'Kertesz'],
+    ['mercury-up-close', 3, 'mercury', 'Kertész'],
     ['mercury-up-close', 4, 'mercury', 'Raditladi'],
     ['mercury-up-close', 5, 'mercury', 'Rachmaninoff'],
     ['titan-by-radar', 2, 'titan', 'Menrva'],

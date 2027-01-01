@@ -92,10 +92,10 @@ test('Lune : un site d’atterrissage dans la nuit propose le prochain matin, et
   );
   // La troisième, les lieux nommés par l'UAI, avec leur phrase.
   await page
-    .locator('.bi-notable-list .bi-notable-place[data-place="Linne"]')
+    .locator('.bi-notable-list .bi-notable-place[data-place="Linné"]')
     .last()
     .dispatchEvent('click');
-  await expect(page.locator('.bi-notable-title')).toHaveText(/^Linne · /);
+  await expect(page.locator('.bi-notable-title')).toHaveText(/^Linné · /);
 });
 
 test('un corps sans lieu remarquable n’affiche pas le bloc', async ({

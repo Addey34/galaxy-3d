@@ -56,6 +56,9 @@ describe('fold', () => {
     expect(fold('  Rhéa ')).toBe('rhea');
     expect(fold('ʻOumuamua')).toBe('oumuamua');
     expect(fold('Cassini-Huygens')).toBe('cassini huygens');
+    expect(fold('T. Mayer')).toBe('t mayer');
+    expect(fold('Nöther (Noether) X')).toBe('nother noether x');
+    expect(fold('Puławy')).toBe('pulawy');
   });
 });
 

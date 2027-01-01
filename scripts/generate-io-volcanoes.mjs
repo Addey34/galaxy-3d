@@ -96,7 +96,11 @@ const apartKm = (a, b) =>
 const gazetteer = JSON.parse(
   readFileSync(join(ROOT, 'public/assets/gazetteer/io.json'), 'utf8')
 );
-const letters = (name) => name.toLowerCase().replace(/[^a-z]/g, '');
+const letters = (name) =>
+  name
+    .normalize('NFD')
+    .toLowerCase()
+    .replace(/[^a-z]/g, '');
 const official = new Map(
   gazetteer.map((place) => [
     `${letters(place.name)}${place.code === 'ER' ? '!' : ''}`,
@@ -125,7 +129,8 @@ function nameOf(raw, place) {
     return {};
   if (/E\.C\.$/.test(text)) {
     const name = text.replace(/\s*E\.C\.$/, '');
-    return { name, centre: true, known: official.get(`${letters(name)}!`) };
+    const known = official.get(`${letters(name)}!`);
+    return { name: known?.name ?? name, centre: true, known };
   }
   const [, base, kind, part = ''] = text.match(
     /^(.*?)(?:\s+([PF]\.))?(?:\s+('?[A-Z]'?|\([A-Z]+\)|East))?$/
@@ -150,7 +155,10 @@ function nameOf(raw, place) {
     );
   const suffix = part.replace(/[()']/g, '').replace('East', 'E');
   return {
-    name: [base, word, suffix && `(${suffix})`].filter(Boolean).join(' '),
+    // L'orthographe de l'UAI quand elle le connaît (« Ülgen Patera », que l'article écrit « Ulgen »).
+    name: [known?.name ?? base, known ? '' : word, suffix && `(${suffix})`]
+      .filter(Boolean)
+      .join(' '),
     known,
   };
 }
