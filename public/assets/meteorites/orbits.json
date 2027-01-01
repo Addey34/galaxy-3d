@@ -1,0 +1,517 @@
+{
+ "source": {
+  "publisher": "arXiv",
+  "title": "Identification of meteorite source regions in the Solar System (Granvik, Brown 2018)",
+  "url": "https://arxiv.org/abs/1804.07229",
+  "licence": "CC BY 4.0"
+ },
+ "retrieved": "2027-01-01",
+ "belt": {
+  "fromAU": 2,
+  "toAU": 3.2,
+  "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_filter.html"
+ },
+ "known": 46,
+ "stones": [
+  {
+   "id": "pribram",
+   "name": "Příbram",
+   "country": "CZ",
+   "fell": "1959-04-07T19:30Z",
+   "a": 2.405,
+   "e": 0.6717,
+   "i": 10.4841,
+   "node": 17.8019,
+   "peri": 241.723,
+   "at": 298.3,
+   "nearest": [
+    0.7896,
+    0.0001
+   ],
+   "farthest": [
+    4.0204,
+    0.0087
+   ]
+  },
+  {
+   "id": "lost-city",
+   "name": "Lost City",
+   "country": "US",
+   "fell": "1970-01-04T02:14Z",
+   "a": 1.6486,
+   "e": 0.4133,
+   "i": 11.94,
+   "node": 283.7568,
+   "peri": 160.67,
+   "at": 19.3,
+   "nearest": [
+    0.9672,
+    0.0002
+   ],
+   "farthest": [
+    2.33,
+    0.0074
+   ]
+  },
+  {
+   "id": "innisfree",
+   "name": "Innisfree",
+   "country": "CA",
+   "fell": "1977-02-06T02:17Z",
+   "a": 1.866,
+   "e": 0.472,
+   "i": 12.25,
+   "node": 317.5223,
+   "peri": 177.97,
+   "at": 2,
+   "nearest": [
+    0.986,
+    0
+   ],
+   "farthest": [
+    2.75,
+    0.1
+   ]
+  },
+  {
+   "id": "benesov",
+   "name": "Benešov",
+   "country": "CZ",
+   "fell": "1991-05-07T23:03Z",
+   "a": 2.4826,
+   "e": 0.6273,
+   "i": 23.9807,
+   "node": 47.0004,
+   "peri": 218.369,
+   "at": 321.6,
+   "nearest": [
+    0.9252,
+    0.0001
+   ],
+   "farthest": [
+    4.0401,
+    0.0048
+   ]
+  },
+  {
+   "id": "peekskill",
+   "name": "Peekskill",
+   "country": "US",
+   "fell": "1992-10-09T23:48Z",
+   "a": 1.489,
+   "e": 0.4052,
+   "i": 4.88,
+   "node": 17.0289,
+   "peri": 307.46,
+   "at": 52.5,
+   "nearest": [
+    0.8856,
+    0.0018
+   ],
+   "farthest": [
+    2.093,
+    0.029
+   ]
+  },
+  {
+   "id": "tagish-lake",
+   "name": "Tagish Lake",
+   "country": "CA",
+   "fell": "2000-01-18T16:43Z",
+   "a": 1.98,
+   "e": 0.554,
+   "i": 2.06,
+   "node": 297.9013,
+   "peri": 224.3,
+   "at": 315.7,
+   "nearest": [
+    0.884,
+    0.011
+   ],
+   "farthest": [
+    3.08,
+    0.39
+   ]
+  },
+  {
+   "id": "moravka",
+   "name": "Morávka",
+   "country": "CZ",
+   "fell": "2000-05-06T11:51Z",
+   "a": 1.851,
+   "e": 0.469,
+   "i": 32.28,
+   "node": 46.2573,
+   "peri": 203.5,
+   "at": 336.5,
+   "nearest": [
+    0.9822,
+    0.0038
+   ],
+   "farthest": [
+    2.72,
+    0.16
+   ]
+  },
+  {
+   "id": "neuschwanstein",
+   "name": "Neuschwanstein",
+   "country": "DE",
+   "fell": "2002-04-06T20:20Z",
+   "a": 2.398,
+   "e": 0.6693,
+   "i": 11.416,
+   "node": 16.8257,
+   "peri": 241.185,
+   "at": 298.8,
+   "nearest": [
+    0.793,
+    0.0004
+   ],
+   "farthest": [
+    4.003,
+    0.033
+   ]
+  },
+  {
+   "id": "park-forest",
+   "name": "Park Forest",
+   "country": "US",
+   "fell": "2003-03-27T05:50Z",
+   "a": 2.53,
+   "e": 0.68,
+   "i": 3.25,
+   "node": 6.1153,
+   "peri": 237.5,
+   "at": 302.5,
+   "nearest": [
+    0.8107,
+    0.0098
+   ],
+   "farthest": [
+    4.251,
+    0.419
+   ]
+  },
+  {
+   "id": "villalbeto-de-la-pena",
+   "name": "Villalbeto de la Peña",
+   "country": "ES",
+   "fell": "2004-01-04T16:46Z",
+   "a": 2.3,
+   "e": 0.627,
+   "i": 0.02,
+   "node": 282,
+   "peri": 134,
+   "at": 47.6,
+   "nearest": [
+    0.8596,
+    0.0074
+   ],
+   "farthest": [
+    3.75,
+    0.45
+   ]
+  },
+  {
+   "id": "bunburra-rockhole",
+   "name": "Bunburra Rockhole",
+   "country": "AU",
+   "fell": "2007-07-20T19:13Z",
+   "a": 0.853,
+   "e": 0.2425,
+   "i": 8.937,
+   "node": 297.5945,
+   "peri": 210.04,
+   "at": 150,
+   "nearest": [
+    0.6461,
+    0.0019
+   ],
+   "farthest": [
+    1.0599,
+    0.0003
+   ]
+  },
+  {
+   "id": "almahata-sitta",
+   "name": "Almahata Sitta",
+   "country": "SD",
+   "fell": "2008-10-07T02:45Z",
+   "a": 1.3085,
+   "e": 0.306,
+   "i": 2.4373,
+   "node": 194.0822,
+   "peri": 232.405,
+   "at": 307.6,
+   "nearest": [
+    0.9081,
+    0
+   ],
+   "farthest": [
+    1.7088,
+    0.0005
+   ]
+  },
+  {
+   "id": "buzzard-coulee",
+   "name": "Buzzard Coulee",
+   "country": "CA",
+   "fell": "2008-11-21T00:26Z",
+   "a": 1.246,
+   "e": 0.228,
+   "i": 25.07,
+   "node": 238.9374,
+   "peri": 211.3,
+   "at": 328.7,
+   "nearest": [
+    0.9612,
+    0.0015
+   ],
+   "farthest": [
+    1.53,
+    0.058
+   ]
+  },
+  {
+   "id": "maribo",
+   "name": "Maribo",
+   "country": "DK",
+   "fell": "2009-01-17T19:08Z",
+   "a": 2.48,
+   "e": 0.807,
+   "i": 0.1,
+   "node": 297,
+   "peri": 279,
+   "at": 261.7,
+   "nearest": [
+    0.478,
+    0.018
+   ],
+   "farthest": [
+    4.48,
+    0.52
+   ]
+  },
+  {
+   "id": "jesenice",
+   "name": "Jesenice",
+   "country": "SI",
+   "fell": "2009-04-09T00:59Z",
+   "a": 1.744,
+   "e": 0.429,
+   "i": 9.58,
+   "node": 19.195,
+   "peri": 190.49,
+   "at": 349.5,
+   "nearest": [
+    0.9965,
+    0.0007
+   ],
+   "farthest": [
+    2.49,
+    0.14
+   ]
+  },
+  {
+   "id": "grimsby",
+   "name": "Grimsby",
+   "country": "CA",
+   "fell": "2009-09-26T01:02Z",
+   "a": 2.035,
+   "e": 0.518,
+   "i": 28.08,
+   "node": 182.956,
+   "peri": 159.85,
+   "at": 20.1,
+   "nearest": [
+    0.9817,
+    0.0003
+   ],
+   "farthest": [
+    3.088,
+    0.096
+   ]
+  },
+  {
+   "id": "kosice",
+   "name": "Košice",
+   "country": "SK",
+   "fell": "2010-02-28T22:24Z",
+   "a": 2.73,
+   "e": 0.65,
+   "i": 1.99,
+   "node": 340.0713,
+   "peri": 204.2,
+   "at": 335.8,
+   "nearest": [
+    0.9563,
+    0.0042
+   ],
+   "farthest": [
+    4.5,
+    0.47
+   ]
+  },
+  {
+   "id": "mason-gully",
+   "name": "Mason Gully",
+   "country": "AU",
+   "fell": "2010-04-13T10:36Z",
+   "a": 2.5566,
+   "e": 0.6159,
+   "i": 0.895,
+   "node": 203.2134,
+   "peri": 19.01,
+   "at": 341,
+   "nearest": [
+    0.982,
+    0.0002
+   ],
+   "farthest": [
+    4.131,
+    0.019
+   ]
+  },
+  {
+   "id": "krizevci",
+   "name": "Križevci",
+   "country": "HR",
+   "fell": "2011-02-04T23:20Z",
+   "a": 1.5428,
+   "e": 0.5205,
+   "i": 0.638,
+   "node": 315.5544,
+   "peri": 254.383,
+   "at": 285.7,
+   "nearest": [
+    0.7397,
+    0.0012
+   ],
+   "farthest": [
+    2.346,
+    0.019
+   ]
+  },
+  {
+   "id": "sutter-s-mill",
+   "name": "Sutter's Mill",
+   "country": "US",
+   "fell": "2012-04-22T14:36Z",
+   "a": 2.57,
+   "e": 0.823,
+   "i": 2.4,
+   "node": 32.716,
+   "peri": 77.9,
+   "at": 102.1,
+   "nearest": [
+    0.456,
+    0.022
+   ],
+   "farthest": [
+    4.69,
+    0.74
+   ]
+  },
+  {
+   "id": "novato",
+   "name": "Novato",
+   "country": "US",
+   "fell": "2012-10-18T02:44Z",
+   "a": 2.091,
+   "e": 0.528,
+   "i": 5.52,
+   "node": 24.9625,
+   "peri": 347.36,
+   "at": 12.6,
+   "nearest": [
+    0.9879,
+    0.0004
+   ],
+   "farthest": [
+    3.19,
+    0.16
+   ]
+  },
+  {
+   "id": "chelyabinsk",
+   "name": "Chelyabinsk",
+   "country": "RU",
+   "fell": "2013-02-15T03:20Z",
+   "a": 1.77,
+   "e": 0.5792,
+   "i": 4.78,
+   "node": 326.4136,
+   "peri": 109.22,
+   "at": 70.8,
+   "nearest": [
+    0.7447,
+    0.0021
+   ],
+   "farthest": [
+    2.795,
+    0.045
+   ]
+  },
+  {
+   "id": "annama",
+   "name": "Annama",
+   "country": "RU",
+   "fell": "2014-04-18T22:14Z",
+   "a": 2.08,
+   "e": 0.69,
+   "i": 14.23,
+   "node": 28.599,
+   "peri": 263.08,
+   "at": 276.9,
+   "nearest": [
+    0.6436,
+    0.0054
+   ],
+   "farthest": [
+    3.51,
+    0.26
+   ]
+  },
+  {
+   "id": "zdar-nad-sazavou",
+   "name": "Žďár nad Sázavou",
+   "country": "CZ",
+   "fell": "2014-12-09T16:16Z",
+   "a": 2.102,
+   "e": 0.6808,
+   "i": 2.809,
+   "node": 257.2618,
+   "peri": 257.748,
+   "at": 282.3,
+   "nearest": [
+    0.6709,
+    0.0003
+   ],
+   "farthest": [
+    3.533,
+    0.018
+   ]
+  },
+  {
+   "id": "ejby",
+   "name": "Ejby",
+   "country": "DK",
+   "fell": "2016-02-06T21:04Z",
+   "a": 2.805,
+   "e": 0.655,
+   "i": 0.958,
+   "node": 317.2078,
+   "peri": 197.75,
+   "at": 342.3,
+   "nearest": [
+    0.9677,
+    0.0006
+   ],
+   "farthest": [
+    4.64,
+    0.19
+   ]
+  }
+ ]
+}

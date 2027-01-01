@@ -22,6 +22,7 @@ export interface EarthEventActions {
   selectBody(name: string): void;
   getSelectedBody(): string | null;
   sync(): void;
+  showStones(stone: string): void;
 }
 
 /** Largeur de terrain cadrée, km : assez pour reconnaître la région et voir arriver une boule de feu. */

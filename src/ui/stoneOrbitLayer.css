@@ -1,0 +1,26 @@
+/* La carte des pierres filmées (lot 53) ; la toile et le reste : `instrumentCanvas.css`. */
+#stone-card label {
+  display: grid;
+  gap: var(--sp-1);
+}
+#stone-card select {
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: var(--surface-bg, rgb(12, 16, 28));
+  color: var(--ink);
+  font: inherit;
+}
+#stone-card .instrument-close + label + p + button {
+  margin-top: var(--sp-2);
+}
+.stone-note {
+  color: var(--ink-dim);
+}
+#stone-card details {
+  margin-top: var(--sp-2);
+}
+#stone-card summary {
+  cursor: pointer;
+}

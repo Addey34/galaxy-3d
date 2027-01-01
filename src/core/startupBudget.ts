@@ -688,6 +688,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'les noms des vues de frontières et des six boucliers magnétiques (lots 36 et 40), partagés par la couche `ui/frontierLayer` et le bouton de la fiche `ui/labBlock` : aucun des deux n’est du démarrage.',
   },
   {
+    chunk: 'instrumentCanvas',
+    reason:
+      'la toile, la carte et le cadrage des couches peintes à plat, partagés par `ui/frontierLayer` et `ui/stoneOrbitLayer` : aucune des deux n’est du démarrage.',
+  },
+  {
+    chunk: 'stoneOrbitLayer',
+    reason:
+      'les chemins des pierres filmées (lot 53), peints en 2D, et leur carte, importés par `ui/stoneOrbits` à la première demande (la fiche de la Terre, la couche des météorites, une visite).',
+  },
+  {
     chunk: 'frontierLayer',
     reason:
       'les frontières du Système solaire (lots 36 et 40) : points de Lagrange, bulle du vent solaire, nuage d’Oort et boucliers magnétiques peints en 2D, et leur carte, importées par `ui/frontierToggle` à la première activation de la case ou par une visite, éteintes au démarrage.',

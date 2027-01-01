@@ -72,7 +72,8 @@ export function mountEarthEvents(
       layers,
       overlay,
       coordinator,
-      actions && createEarthEventVisit(api, actions)
+      actions && createEarthEventVisit(api, actions),
+      actions && (() => actions.showStones('all'))
     );
     undo.push(panel.dispose);
     return {

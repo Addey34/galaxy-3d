@@ -29,7 +29,8 @@ export function tourXRLimits(steps: readonly unknown[]): StaticXRLimit[] {
       found.add('craft');
     else if (
       (step.kind === 'flyTo' && (step.from || step.side)) ||
-      step.kind === 'showFrontiers'
+      step.kind === 'showFrontiers' ||
+      step.kind === 'showStoneOrbit'
     )
       found.add('view');
     else if (

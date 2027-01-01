@@ -74,6 +74,7 @@ import { METEORITE_FILE } from './activityMeteorites';
 import { formatIsoDay } from '@/core/dateText';
 import { CRATER_FILE } from './impactCraterFile';
 import { DUST_FILE } from './marsDustFile';
+import { STONE_FILE, STONES_TO_BELT } from './stoneOrbitFile';
 import ROUTES from '../../public/assets/routes/mars.json';
 import WALKS from '../../public/assets/routes/moon.json';
 import { landingSitesOf } from '@/config/landingSites';
@@ -2201,6 +2202,47 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Une couche facultative des événements terrestres, éteinte par défaut. Les pierres viennent de ${meteoriteLink}, par ${meteoriteAuthor}, partagé sous licence ${meteoriteLicence} et lu le ${meteoriteRead} : ${meteoriteAll} fiches, jusqu’en juin 2002. La couche garde les ${meteoriteFalls} qu’on a vues tomber et dont on connaît le lieu et l’année, plus ${meteoriteFinds} trouvées par hasard : les plus lourdes (une tonne ou plus) et celles de la Lune et de Mars. Elle dessine celles qu’on connaissait à la date de la scène. Notre sélection (mois en nombres, poids en grammes, coordonnées arrondies) est partagée sous la même licence. Avant 1583, le catalogue mêle deux calendriers : seule l’année est affichée. Le lien entre une famille de pierres et son monde vient de la NASA : certain pour la Lune et Mars, probable pour Vesta.`,
         es: `Una capa opcional de los eventos terrestres, apagada por defecto. Las piedras proceden de ${meteoriteLink}, de ${meteoriteAuthor}, compartido con licencia ${meteoriteLicence} y leído el ${meteoriteRead}: ${meteoriteAll} fichas, hasta junio de 2002. La capa conserva las ${meteoriteFalls} que se vieron caer y cuyo lugar y año se conocen, más ${meteoriteFinds} encontradas por azar: las más pesadas (una tonelada o más) y las de la Luna y Marte. Dibuja las que se conocían en la fecha de la escena. Nuestra selección (meses en números, pesos en gramos, coordenadas redondeadas) se comparte con la misma licencia. Antes de 1583 el catálogo mezcla dos calendarios: solo se muestra el año. El vínculo entre una familia de piedras y su mundo viene de la NASA: seguro para la Luna y Marte, probable para Vesta.`,
         'pt-BR': `Uma camada opcional dos eventos terrestres, desligada por padrão. As pedras vêm de ${meteoriteLink}, de ${meteoriteAuthor}, compartilhado sob licença ${meteoriteLicence} e lido em ${meteoriteRead}: ${meteoriteAll} fichas, até junho de 2002. A camada guarda as ${meteoriteFalls} que foram vistas caindo e cujo lugar e ano são conhecidos, mais ${meteoriteFinds} encontradas por acaso: as mais pesadas (uma tonelada ou mais) e as da Lua e de Marte. Ela desenha as que eram conhecidas na data da cena. Nossa seleção (meses em números, pesos em gramas, coordenadas arredondadas) é compartilhada sob a mesma licença. Antes de 1583 o catálogo mistura dois calendários: só o ano é mostrado. O vínculo entre uma família de pedras e seu mundo vem da NASA: certo para a Lua e Marte, provável para Vesta.`,
+      })}</p>`
+    )
+  );
+
+  const [stoneAll, stoneBelt, stoneKnown] = [
+    STONE_FILE.stones.length,
+    STONES_TO_BELT,
+    STONE_FILE.known,
+  ].map(fireballCount);
+  const stoneLink = link(STONE_FILE.source.url, 'Granvik, Brown 2018');
+  const stoneLicence = link(
+    'https://creativecommons.org/licenses/by/4.0/',
+    STONE_FILE.source.licence
+  );
+  const stoneOther = link('https://arxiv.org/abs/2508.08409', 'Shober 2025');
+  const stoneBeltLink = link(STONE_FILE.belt.url, 'NASA/JPL');
+  const stoneRead = formatIsoDay(
+    STONE_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const [beltFrom, beltTo] = [STONE_FILE.belt.fromAU, STONE_FILE.belt.toAU].map(
+    (au) =>
+      new Intl.NumberFormat(INTL_LOCALE[locale], {
+        minimumFractionDigits: 1,
+      }).format(au)
+  );
+  sections.push(
+    docSection(
+      'stone-orbits',
+      L({
+        en: 'Where filmed meteorites came from',
+        fr: 'D’où venaient les météorites filmées',
+        es: 'De dónde venían los meteoritos filmados',
+        'pt-BR': 'De onde vinham os meteoritos filmados',
+      }),
+      `<p>${L({
+        en: `The card of the Earth draws the path that ${stoneAll} stones followed around the Sun before they fell, ${stoneBelt} of which went as far as the asteroid belt. The orbits come from ${stoneLink}, shared under ${stoneLicence} and read on ${stoneRead}: the authors worked them all out again in the same way, from the measurements published for each fall. Another list, ${stoneOther}, counts ${stoneKnown} falls measured like this and confirms each date and country. We checked that every orbit passes where the Earth was at the time of the fall, which a wrongly copied number would not do. The line is the path before the Earth pulled on the stone; the stone itself is not drawn. The belt is the one defined by ${stoneBeltLink}: average distances of ${beltFrom} to ${beltTo} AU.`,
+        fr: `La fiche de la Terre dessine le chemin que ${stoneAll} pierres suivaient autour du Soleil avant de tomber ; ${stoneBelt} allaient jusqu’à la ceinture d’astéroïdes. Les orbites viennent de ${stoneLink}, partagé sous licence ${stoneLicence} et lu le ${stoneRead} : les auteurs les ont toutes recalculées de la même façon, à partir des mesures publiées pour chaque chute. Une autre liste, ${stoneOther}, compte ${stoneKnown} chutes ainsi mesurées et confirme chaque date et chaque pays. Nous avons vérifié que chaque orbite passe là où se trouvait la Terre au moment de la chute, ce qu’un nombre mal recopié ne ferait pas. Le trait est le chemin d’avant l’attraction de la Terre ; la pierre elle-même n’est pas dessinée. La ceinture est celle que définit ${stoneBeltLink} : des distances moyennes de ${beltFrom} à ${beltTo} UA.`,
+        es: `La ficha de la Tierra dibuja el camino que ${stoneAll} piedras seguían alrededor del Sol antes de caer; ${stoneBelt} llegaban hasta el cinturón de asteroides. Las órbitas proceden de ${stoneLink}, compartido con licencia ${stoneLicence} y leído el ${stoneRead}: los autores las recalcularon todas del mismo modo, a partir de las medidas publicadas de cada caída. Otra lista, ${stoneOther}, cuenta ${stoneKnown} caídas medidas así y confirma cada fecha y cada país. Comprobamos que cada órbita pasa por donde estaba la Tierra en el momento de la caída, cosa que un número mal copiado no haría. La línea es el camino anterior a la atracción de la Tierra; la piedra en sí no se dibuja. El cinturón es el que define ${stoneBeltLink}: distancias medias de ${beltFrom} a ${beltTo} UA.`,
+        'pt-BR': `A ficha da Terra desenha o caminho que ${stoneAll} pedras seguiam ao redor do Sol antes de cair; ${stoneBelt} iam até o cinturão de asteroides. As órbitas vêm de ${stoneLink}, compartilhado sob licença ${stoneLicence} e lido em ${stoneRead}: os autores as recalcularam todas da mesma maneira, a partir das medidas publicadas de cada queda. Outra lista, ${stoneOther}, conta ${stoneKnown} quedas medidas assim e confirma cada data e cada país. Verificamos que cada órbita passa onde a Terra estava no momento da queda, o que um número mal copiado não faria. A linha é o caminho anterior à atração da Terra; a pedra em si não é desenhada. O cinturão é o definido por ${stoneBeltLink}: distâncias médias de ${beltFrom} a ${beltTo} UA.`,
       })}</p>`
     )
   );

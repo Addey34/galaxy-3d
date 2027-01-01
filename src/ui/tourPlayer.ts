@@ -49,6 +49,7 @@ import type { SurfaceChoiceId } from './surfaceChoices';
 import type { SurfacePanelHandle } from './surfacePanel';
 import type { EarthEventsLauncher } from './earthEventsLauncher';
 import type { RoverRoutesToggle } from './roverRoutesToggle';
+import type { StoneOrbits } from './stoneOrbits';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import type { PlaybackControls } from './playback';
@@ -74,6 +75,8 @@ export interface TourExpeditionHost {
   frontiers: Pick<FrontierToggle, 'show' | 'endTour'>;
   /** Les routes des rovers sur Mars (lot 41), celles de leur case. */
   roverRoutes: Pick<RoverRoutesToggle, 'show' | 'endTour'>;
+  /** Les chemins des pierres filmées (lot 53), ceux de la fiche de la Terre. */
+  stones: StoneOrbits;
   /** Les boules de feu et les météorites : montrées par une visite, rendues à la fin. */
   earthEvents: Pick<EarthEventsLauncher, 'showEvents' | 'endTour'>;
   scene: { getBody(name: string): CelestialObject | undefined };
@@ -430,6 +433,7 @@ export function setupTourPlayer(
       case 'setEdition':
       case 'showFrontiers':
       case 'showRoute':
+      case 'showStoneOrbit':
       case 'showEvents':
       case 'inspectCraft':
       case 'approachCraft':
@@ -539,6 +543,7 @@ export function setupTourPlayer(
   const restoreEditions = (): void => {
     expedition.frontiers.endTour();
     expedition.roverRoutes.endTour();
+    expedition.stones.endTour();
     expedition.earthEvents.endTour();
     for (const body of editionBodies) {
       const cat = editionCatalogue?.[body];
@@ -783,6 +788,10 @@ export function setupTourPlayer(
         // Une vue peinte à plat sur l'écran : un casque ne la montre pas, la visite le dit.
         if (xrTourBridge.isPresenting()) limit('view');
         else await expedition.frontiers.show(view);
+      },
+      showStoneOrbit: async (stone) => {
+        if (xrTourBridge.isPresenting()) limit('view');
+        else await expedition.stones.show(stone);
       },
       showEvents: (layer, dive, frameKm) => {
         if (xrTourBridge.isPresenting()) {

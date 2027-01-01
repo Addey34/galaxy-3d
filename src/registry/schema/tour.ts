@@ -213,6 +213,16 @@ const step = z.discriminatedUnion('kind', [
     })
     .strict(),
   /**
+   * `showStoneOrbit` (lot 53) dessine le chemin qu'une pierre filmée suivait autour du Soleil avant de tomber (`all` : toutes), vu de haut.
+   * Un test compare le nom au relevé livré. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showStoneOrbit'),
+      stone: z.string().regex(/^[a-z]+(-[a-z]+)*$/),
+    })
+    .strict(),
+  /**
    * `showRoute` (lot 41) allume les routes des rovers sur Mars, cadre celle d'un rover à la date de la scène et la dessine depuis son
    * arrivée. Mars est déjà la cible. L'hôte rend la couche éteinte à la fin si la visite l'a allumée.
    */

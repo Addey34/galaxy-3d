@@ -29,19 +29,19 @@ import {
 } from '@/core/frontierView';
 import { MAGNETIC_SHIELDS } from '@/config/magneticShields';
 import { placeInstrument } from '@/core/instrumentPlacement';
-import {
-  MARKER_LABEL_HEIGHT,
-  markerLabelCandidates,
-  overlayLabelBounds,
-  type LabelSpace,
-} from '@/core/labelSpace';
+import type { LabelSpace } from '@/core/labelSpace';
 import { lagrangePosition, type LagrangePoint } from '@/core/lagrange';
 import { morphedSceneRadius, scaleToScene } from '@/core/overlayScale';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import type { MessageKey } from '@/i18n/locales';
-import { drawShield, shieldReach, type OverlayText } from './magneticShield';
+import {
+  createInstrumentCanvas,
+  frameAroundSun,
+  type OverlayText,
+} from './instrumentCanvas';
+import { drawShield, shieldReach } from './magneticShield';
 import './frontierLayer.css';
 
 export interface FrontierEnvironment {
@@ -128,31 +128,20 @@ export async function setupFrontierLayer(
 ): Promise<FrontierLayer> {
   await loadDeferredMessages();
   const three = env.camera.camera;
-  const canvas = document.createElement('canvas');
-  canvas.id = 'frontier-overlay';
-  canvas.setAttribute('aria-hidden', 'true');
-  canvas.hidden = true;
-  document.body.append(canvas);
-  const ctx = canvas.getContext('2d');
-  const resize = (): void => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
-    ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
+  const sky = createInstrumentCanvas('frontier-overlay', three);
+  const { canvas, ctx } = sky;
 
   // ---- la carte : quatre vues, et ce que la vue choisie montre
   const card = document.createElement('section');
   card.id = 'frontier-card';
+  card.className = 'instrument-card';
   card.hidden = true;
   card.setAttribute('aria-labelledby', 'frontier-title');
   const title = document.createElement('h2');
   title.id = 'frontier-title';
   const close = document.createElement('button');
   close.type = 'button';
-  close.className = 'frontier-close';
+  close.className = 'instrument-close';
   close.textContent = '×';
   close.addEventListener('click', () => {
     onClose();
@@ -325,58 +314,32 @@ export async function setupFrontierLayer(
             : OORT_OUTER_AU,
         shownMorph
       );
-    const half = THREE.MathUtils.degToRad(three.fov) / 2;
-    const narrow = Math.min(half, Math.atan(Math.tan(half) * three.aspect));
-    direction.normalize();
-    // Sur un téléphone la carte prend le bas de l'écran, et pendant une visite sa légende aussi : viser plus bas remonte la scène.
-    const lift = three.aspect < 1 ? 0.45 : card.hidden ? 0.4 : 0;
-    const centre = new THREE.Vector3();
-    if (lift)
-      centre
-        .copy(direction)
-        .multiplyScalar(direction.y)
-        .sub(THREE.Object3D.DEFAULT_UP)
-        .normalize()
-        .multiplyScalar(radius * lift);
-    camera.viewWide({
+    // Autour de la Terre, sa fiche est ouverte à côté : il faut plus de marge.
+    await frameAroundSun(
+      camera,
       direction,
-      centre,
-      // De quoi dégager la carte et, autour de la Terre, sa fiche ouverte à côté.
-      distance:
-        (radius *
-          (view === 'earthPoints'
-            ? 1.9
-            : three.aspect < 1
-              ? 1.35
-              : card.hidden
-                ? 1.7
-                : 1.2)) /
-        Math.sin(narrow),
-    });
-    await new Promise<void>((done) => camera.whenSettled(done));
+      radius,
+      card.hidden !== false,
+      view === 'earthPoints' ? 1.9 : undefined
+    );
   };
 
   // ---- le dessin
   const p = new THREE.Vector3();
-  const q = new THREE.Vector3();
   const side = new THREE.Vector3();
   const up = new THREE.Vector3();
   const screen = { x: 0, y: 0 };
-  /** Projette un point de la scène ; `false` derrière la caméra. Le plan lointain ne compte pas : rien ici n'est un mesh. */
   const project = (v: THREE.Vector3): boolean => {
-    q.copy(v).applyMatrix4(three.matrixWorldInverse);
-    if (q.z >= 0) return false;
-    q.applyMatrix4(three.projectionMatrix);
-    screen.x = (q.x * 0.5 + 0.5) * window.innerWidth;
-    screen.y = (-q.y * 0.5 + 0.5) * window.innerHeight;
-    return true;
+    const at = sky.project(v);
+    if (at) Object.assign(screen, at);
+    return at !== null;
   };
 
   const update: FrontierLayer['update'] = (date, morph, space) => {
     if (!active || !ctx) return;
     const width = window.innerWidth;
     const height = window.innerHeight;
-    ctx.clearRect(0, 0, width, height);
+    sky.begin();
     // Changer de mode change toutes les distances : la vue choisie se recadre une fois les corps arrivés.
     if (shown && (morph === 0 || morph === 1) && morph !== shownMorph) {
       const again = shown;
@@ -386,45 +349,6 @@ export async function setupFrontierLayer(
         env.camera.viewWide(null);
       } else if (!card.hidden) void show(again);
     }
-    three.updateMatrixWorld();
-    ctx.font = '12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const bounds = overlayLabelBounds(width, height);
-    const names: string[] = [];
-    const label = (
-      text: string,
-      x: number,
-      y: number,
-      ink: string,
-      above = false
-    ): void => {
-      const w = ctx.measureText(text).width;
-      const around = markerLabelCandidates(w);
-      if (above) around.unshift([0, -MARKER_LABEL_HEIGHT / 2]);
-      for (const [dx, dy] of around) {
-        const rect = {
-          left: x + dx - w / 2,
-          right: x + dx + w / 2,
-          top: y + dy - MARKER_LABEL_HEIGHT / 2,
-          bottom: y + dy + MARKER_LABEL_HEIGHT / 2,
-        };
-        if (
-          rect.left < bounds.side ||
-          rect.right > width - bounds.side ||
-          rect.top < bounds.top ||
-          rect.bottom > height - bounds.bottom ||
-          space?.collides(rect)
-        )
-          continue;
-        space?.add(rect);
-        ctx.fillStyle = ink;
-        ctx.fillText(text, x + dx, y + dy);
-        names.push(text);
-        return;
-      }
-    };
-
     const eye = three.position;
     const eyeDistance = eye.length();
     const au = (n: number): string =>
@@ -577,7 +501,7 @@ export async function setupFrontierLayer(
       }
     }
     // Les noms en dernier : aucun trait ne les barre.
-    for (const text of texts) label(...text);
+    const names = sky.write(texts, space);
     canvas.dataset['bubbles'] = String(bubbles);
     canvas.dataset['points'] = String(points);
     canvas.dataset['shield'] = texts.length && shield ? shield : '';

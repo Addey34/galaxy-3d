@@ -53,7 +53,9 @@ export function setupEarthEvents(
   layers: readonly EarthEventLayer[],
   overlay: EarthEventsOverlay,
   coordinator?: OverlayCoordinator,
-  visit?: (event: EarthEvent) => void
+  visit?: (event: EarthEvent) => void,
+  /** Montre d'où venaient les météorites dont on connaît le chemin (lot 53). */
+  showStones?: () => void
 ): EarthEventsPanel {
   const panel = document.getElementById('earth-events');
   const triggerBtn = document.querySelector<HTMLButtonElement>(
@@ -291,10 +293,19 @@ export function setupEarthEvents(
       list.className = 'ee-list';
 
       const search = visit ? searchField(layer, visit) : null;
+      const paths = document.createElement('button');
+      paths.type = 'button';
+      paths.className = 'ee-event';
+      paths.textContent = t('stones.title');
+      paths.addEventListener('click', () => {
+        setOpen(false);
+        showStones?.();
+      });
       detail.append(
         note,
         badge,
         ...(search ? [search.field] : []),
+        ...(showStones && layer.id === 'meteorites' ? [paths] : []),
         empty,
         list
       );

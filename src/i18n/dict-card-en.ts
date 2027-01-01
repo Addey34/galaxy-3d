@@ -2527,6 +2527,28 @@ export const cardEn = {
   'journal.sources':
     'Events come from Galaxy’s derived records (flybys, orbit insertions, contacts, perihelia, perijoves); observations come from its product records and atmosphere profiles.',
   'journal.back': 'Back to the journal',
+  'stones.title': 'Where these stones came from',
+  'stones.close': 'Close the stones’ orbits',
+  'stones.pick': 'Choose a stone',
+  'stones.all': 'All together',
+  'stones.lead':
+    'Cameras, radars and once a telescope measured the fall of these stones well enough to work out the path they followed around the Sun.',
+  'stones.open': 'See their paths',
+  'stones.about.all':
+    'The paths of {count} stones before they hit the Earth. {reach} of them went as far as the asteroid belt, between Mars and Jupiter; the others stayed closer to the Sun.',
+  'stones.about.one':
+    '{name}, {country}, {date}. Its path ran from {near} to {far} AU from the Sun (1 AU: the distance from the Earth to the Sun). One lap took {years} years.',
+  'stones.margin':
+    'The farthest point is known to within {margin} AU: that is the thick stroke.',
+  'stones.inner': 'It did not reach the asteroid belt.',
+  'stones.day': 'Go to the day it fell',
+  'stones.note':
+    'The line is the path computed as it was before the Earth pulled on the stone; dotted, the part below the plane of the Earth’s orbit. The stone itself is not drawn. A 2025 list counts {known} falls measured this way; these ones were all computed by the same method.',
+  'stones.more': 'How we know',
+  'stones.belt': 'asteroid belt',
+  'stones.belt.source': 'asteroid belt: JPL',
+  'stones.far': 'farthest: {au} AU',
+  'stones.meet': 'the Earth, {date}',
   'journal.back.dismiss': 'Forget the way back',
 };
 

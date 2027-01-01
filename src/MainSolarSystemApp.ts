@@ -96,6 +96,7 @@ import {
   setupPlaceDive,
 } from './ui/placeDive';
 import { setupRoverRoutesToggle } from './ui/roverRoutesToggle';
+import { setupStoneOrbits } from './ui/stoneOrbits';
 import { setupOrbitOptions } from './ui/orbitOptions';
 import { setupRenderExposure } from './ui/renderExposure';
 import { setupColorblindToggle } from './ui/colorblindToggle';
@@ -486,6 +487,7 @@ function wireChrome(): {
       showSatellites: () => satellites?.show(),
       showFrontier: (view) => void frontiers?.open(view),
       showRoute: (route) => roverRoutes.open(route),
+      showStones: (stone) => void stones.show(stone, true),
       openNeighbourhood: () => stellarAddress.openNeighbourhood(),
       openLab: (request) => lab?.open(request),
       openMeasure: (body) => surfaceMeasure.open(body),
@@ -742,15 +744,25 @@ function wireChrome(): {
           camera: cameraSystem,
         })
       : null;
-    frontiers = setupFrontierToggle({
+    const sky = {
       camera: cameraSystem,
-      select: (name) => planetNav.selectBody(name),
+      select: (name: string) => planetNav.selectBody(name),
+      morph: () => orbitalMechanics.scaleMorph,
+      foldCard: () => bodyInfo.fold(),
+      selected: () => planetNav.getSelectedBody(),
+    };
+    const stones = setupStoneOrbits({
+      ...sky,
+      goTo: (date) => {
+        playback.pause();
+        orbitalMechanics.jumpToDate(date);
+      },
+    });
+    frontiers = setupFrontierToggle({
+      ...sky,
       helioAU: (name, date) => orbitalMechanics.heliocentricAU(name, date),
       simulationDate: () => orbitalMechanics.simulationDate,
-      morph: () => orbitalMechanics.scaleMorph,
       requestExplo: () => modeSwitcher.setMode('explo'),
-      selected: () => planetNav.getSelectedBody(),
-      foldCard: () => bodyInfo.fold(),
       spin: (name, out) =>
         sceneSystem.getBody(name)?.getSpinQuaternion(out) ?? null,
     });
@@ -1145,6 +1157,7 @@ function wireChrome(): {
         labelSpace
       );
       frontiers.update(orbitalMechanics.simulationDate, morph, labelSpace);
+      stones.update(morph, labelSpace);
       // APRÈS les couches globales : leurs libellés sont prioritaires dans la place commune,
       // et les événements terrestres ne se peignent de toute façon qu'une fois la Terre assez
       // grande à l'écran (zoom sémantique, cf. `EarthEventLayer.minEarthRadiusPx`).
@@ -1301,6 +1314,7 @@ function wireChrome(): {
         openCraft,
         frontiers,
         roverRoutes,
+        stones,
         earthEvents,
         scene: sceneSystem,
         craft: {
