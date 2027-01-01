@@ -6,6 +6,7 @@
   "title": "HiRISE orthoimage, Cerberus Fossae, 1 m (ESP_018985_1900), tile edges completed with the global mosaic",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       157.5,

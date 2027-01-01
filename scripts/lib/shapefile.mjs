@@ -1,6 +1,7 @@
 /**
  * LIRE UN FICHIER DE FORMES (shapefile) DANS SON ARCHIVE ZIP : la table dBase III et les points, sans dépendance. Sert aux routes des rovers
- * (`generate-rover-routes.mjs`) et aux pas d'Apollo (`generate-moon-walks.mjs`).
+ * (`generate-rover-routes.mjs`) et aux pas d'Apollo (`generate-moon-walks.mjs`). Un tableau XLSX est lui aussi une archive ZIP : sa feuille
+ * se lit ici de la même façon.
  */
 import { inflateRawSync } from 'node:zlib';
 
@@ -68,4 +69,28 @@ export function readPoints(bytes) {
     at += 8 + size;
   }
   return points;
+}
+
+/** Les lignes d'une feuille XLSX : une liste de textes par ligne, les cellules vides comprises. */
+export function readSheet(bytes, number = 1) {
+  const shared = [
+    ...unzip(bytes, 'xl/sharedStrings.xml')
+      .toString('utf8')
+      .matchAll(/<si>(.*?)<\/si>/gs),
+  ].map(([, cell]) =>
+    [...cell.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((m) => m[1]).join('')
+  );
+  const sheet = unzip(bytes, `xl/worksheets/sheet${number}.xml`).toString(
+    'utf8'
+  );
+  return [...sheet.matchAll(/<row [^>]*>(.*?)<\/row>/gs)].map(([, row]) =>
+    [...row.matchAll(/<c ([^>]*?)(?:\/>|>(.*?)<\/c>)/gs)].map(
+      ([, attributes, content]) => {
+        const value = /<v>([^<]*)<\/v>/.exec(content ?? '')?.[1] ?? '';
+        return attributes.includes('t="s"') && value !== ''
+          ? shared[Number(value)]
+          : value;
+      }
+    )
+  );
 }

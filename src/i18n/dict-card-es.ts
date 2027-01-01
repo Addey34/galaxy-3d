@@ -717,10 +717,14 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.walk.show': 'Ver los pasos de los astronautas',
   'bi.walk.state':
     '{people}, {day}. Cada línea une los lugares donde estuvo uno de ellos, hallados en las fotos, las películas y las palabras de la misión. Vuelva a ese día y acelere el reloj: caminan.',
+  'bi.walk.drove':
+    'La línea verde es la ruta de su coche; cuando van a bordo, su propia línea se interrumpe.',
+  'bi.walk.untimed': 'Las horas de {people} ese día no están publicadas.',
   'bi.walk.before': 'En esta fecha, nadie ha caminado aquí todavía.',
   'bi.route.show': 'Ver su ruta',
   'bi.route.state':
     'Hasta el {day}: {distance} recorridos en {sols} días marcianos. Trazado:',
+  'bi.route.partial': 'Su última posición publicada; después rodó más lejos.',
   'bi.route.before': 'En esta fecha, {rover} aún no ha llegado a Marte.',
   'bi.landing.hint':
     'Dónde se posaron las naves, por orden de fecha. Elija una para descender hasta ella. La nave en sí no está dibujada.',

@@ -402,12 +402,12 @@
       },
       {
         "name": "Zhurong",
-        "lat": 25.066,
-        "lon": 109.925,
+        "lat": 25.06722,
+        "lon": 109.92675,
         "date": "2021-05-15",
         "source": {
-          "label": "Localization and Surface Characterization by Zhurong (2021)",
-          "url": "https://doi.org/10.21203/rs.3.rs-836162/v1"
+          "label": "HiRISE ESP_069665_2055, NASA/JPL-Caltech/University of Arizona",
+          "url": "https://www.uahirise.org/dtm/"
         },
         "imageM": 1
       }

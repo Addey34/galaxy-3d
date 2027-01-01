@@ -756,6 +756,10 @@
           "type": "boolean",
           "const": true
         },
+        "tintFromBase": {
+          "type": "boolean",
+          "const": true
+        },
         "whiteWhereMissing": {
           "type": "boolean",
           "const": true

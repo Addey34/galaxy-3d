@@ -6,6 +6,7 @@
   "title": "Murray Lab Global CTX Mosaic V01, Melas Chasma, Valles Marineris, 5 m (quad E-076_N-12)",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       -75.937748,

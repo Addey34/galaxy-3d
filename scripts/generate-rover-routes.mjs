@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* global AbortSignal, Buffer, console, fetch, process */
 /**
- * LES ROUTES DES ROVERS SUR MARS (lot 41, 2026-12-31), ET LES VOLS D'INGENUITY (lot 44) : le tracé que Spirit, Opportunity, Curiosity et Perseverance ont suivi, jour
+ * LES ROUTES DES ROVERS SUR MARS (lot 41, 2026-12-31), LES VOLS D'INGENUITY (lot 44) ET LE DÉBUT DE ZHURONG (lot 47) : le tracé que Spirit, Opportunity, Curiosity et Perseverance ont suivi, jour
  * martien par jour martien, et la distance parcourue à la fin de chacun.
  *
  *   node scripts/generate-rover-routes.mjs [--check] [--refresh]
@@ -11,6 +11,12 @@
  *    distance publiée). La ligne de Curiosity n'est pas datée : chaque arrêt y est retrouvé, dans l'ordre, à moins de 2 m ;
  *  - Spirit et Opportunity : les tracés corrigés du PDS (Geosciences Node), une archive dont la table porte la longitude et la latitude
  *    de chaque point. La distance est la longueur du tracé corrigé : les roues, qui patinent, en comptent une autre.
+ *  - Zhurong : ses positions à la fin de 34 jours martiens, du 8e au 60e, en mètres à l'est et au nord de son atterrisseur (Ding et al. 2022,
+ *    données de la figure 2a). Le reste de sa route n'est publié que sur des cartes.
+ *    L'atterrisseur est MESURÉ sur l'image livrée (HiRISE ESP_069665_2055, 6 juin 2021), à 2 m près : entre ses deux panaches clairs, au
+ *    pied de son ombre. La position de l'article, à trois décimales, tombe 120 m au sud-ouest. TÉMOINS : sur cette image, l'ombre du rover
+ *    est là où la table le met ce jour-là (sol 23 : 6 m à l'est, 22 m au sud) ; la descente de sa rampe, le 22 mai 2021 à 10 h 40 de
+ *    Pékin, tombe au sol 8.
  *
  * RIEN N'EST DÉPLACÉ. Le 2026-12-31, un premier essai calait Spirit sur le point d'atterrissage de l'ODE : la route s'arrêtait à 150 m du
  * bord de Bonneville, que le rover a longé. Les positions de la source tombent, elles, sur les cratères de l'image livrée ; le point
@@ -28,7 +34,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readDbf, unzip } from './lib/shapefile.mjs';
+import { readDbf, readSheet, unzip } from './lib/shapefile.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public/assets/routes/mars.json');
@@ -80,6 +86,20 @@ const ROVERS = [
     source: {
       label: 'NASA/JPL-Caltech, Perseverance',
       url: `${MMGIS}/M20/Layers/json/M20_waypoints.json`,
+    },
+  },
+  {
+    name: 'Zhurong',
+    // 7 h 18, heure de Pékin : le jour que la Chine a publié.
+    landed: '2021-05-15T07:18:00+08:00',
+    landingSol: 1,
+    sheet:
+      'https://static-content.springer.com/esm/art%3A10.1038%2Fs41561-022-00905-6/MediaObjects/41561_2022_905_MOESM2_ESM.xlsx',
+    lander: [109.92675, 25.06722],
+    partial: true,
+    source: {
+      label: 'Ding et al. 2022, Nature Geoscience',
+      url: 'https://doi.org/10.1038/s41561-022-00905-6',
     },
   },
   {
@@ -268,6 +288,7 @@ async function fromFlights(rover, refresh) {
   const midnight = landingMidnight(rover.landed, first.Lon);
   const days = [];
   const total = new Map();
+  const seconds = [];
   // L'horloge, le terrain de départ et le terrain d'arrivée font foi. Le numéro et le sol du tracé, non : ceux des vols 12 et 13 sont
   // intervertis dans la source (lu le 2027-01-01).
   let swapped = 0;
@@ -286,6 +307,9 @@ async function fromFlights(rover, refresh) {
     if (p.Flight !== to.Flight || p.Sol !== to.Sol) swapped += 1;
     days.push({ sol, points });
     total.set(sol, to.Total_m / 1000);
+    if (Math.abs(p.SCLK_END - p.SCLK_START - to.Duration_s) > 1)
+      fail(`${rover.name} : durée du vol ${to.Flight}`);
+    seconds.push(to.Duration_s);
   });
   if (swapped > 2)
     fail(`${rover.name} : ${swapped} tracés portent un autre numéro`);
@@ -293,6 +317,7 @@ async function fromFlights(rover, refresh) {
     asOf: track.asOf,
     start: [first.Lon, first.Lat],
     lastSol: fields.at(-1).Sol,
+    flightSeconds: seconds,
     days,
     kmAt: (sol) => total.get(sol) ?? null,
   };
@@ -338,6 +363,48 @@ async function fromPds(rover, refresh) {
   };
 }
 
+/** Zhurong : une position par ligne, en mètres depuis l'atterrisseur. */
+async function fromSheet(rover, refresh) {
+  const file = await read(rover.sheet, refresh);
+  const rows = readSheet(file.bytes)
+    .slice(1)
+    .filter((row) => row[0])
+    .map((row) => row.map(Number));
+  const midnight = landingMidnight(rover.landed, rover.lander[0]);
+  const onGround =
+    Math.floor((Date.parse('2021-05-22T10:40:00+08:00') - midnight) / SOL_MS) +
+    rover.landingSol;
+  if (
+    rows.length !== 34 ||
+    rows.some((row) => row.length !== 3 || !row.every(Number.isFinite)) ||
+    rows[0][0] !== onGround
+  )
+    fail(`${rover.name} : ${rows.length} positions, dès le sol ${onGround}`);
+  const [lon0, lat0] = rover.lander;
+  let previous = [lon0, lat0];
+  let run = 0;
+  const km = new Map();
+  const days = rows.map(([sol, east, north]) => {
+    const lat = lat0 + north / M_PER_DEGREE;
+    const point = [
+      lon0 + east / M_PER_DEGREE / Math.cos((lat0 * Math.PI) / 180),
+      lat,
+    ];
+    run += metres(previous, point);
+    km.set(sol, run / 1000);
+    const points = [previous, point];
+    previous = point;
+    return { sol, points };
+  });
+  return {
+    asOf: file.asOf,
+    start: rover.lander,
+    lastSol: rows.at(-1)[0],
+    days,
+    kmAt: (sol) => km.get(sol) ?? null,
+  };
+}
+
 const refresh = process.argv.includes('--refresh');
 const routes = [];
 for (const rover of ROVERS) {
@@ -345,7 +412,9 @@ for (const rover of ROVERS) {
     ? await fromPds(rover, refresh)
     : rover.flights
       ? await fromFlights(rover, refresh)
-      : await fromMmgis(rover, refresh);
+      : rover.sheet
+        ? await fromSheet(rover, refresh)
+        : await fromMmgis(rover, refresh);
   const [lon, lat] = route.start;
   const unit = 1e6;
   let last = [Math.round(lon * unit), Math.round(lat * unit)];
@@ -370,8 +439,10 @@ for (const rover of ROVERS) {
     landingSol: rover.landingSol,
     firstMidnight: landingMidnight(rover.landed, lon),
     lastSol: route.lastSol,
+    ...(rover.partial ? { partial: true } : {}),
     source: rover.source,
     asOf: route.asOf,
+    ...(route.flightSeconds ? { flightSeconds: route.flightSeconds } : {}),
     days,
   });
   console.log(

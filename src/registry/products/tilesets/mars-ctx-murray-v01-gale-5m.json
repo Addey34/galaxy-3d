@@ -6,6 +6,7 @@
   "title": "Murray Lab Global CTX Mosaic V01, Gale crater region, 5 m (quad E136_N-08)",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       136.757571,

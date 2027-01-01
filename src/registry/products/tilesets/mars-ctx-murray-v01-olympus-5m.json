@@ -6,6 +6,7 @@
   "title": "Murray Lab Global CTX Mosaic V01, Olympus Mons western flank, 5 m (quad E-136_N16)",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       -134.29709,

@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import TOUR from '@/registry/tours/walk-drive-fly.json';
+import { catalogueRouteReader } from '@/seo/activityRoutes';
 import { landingSitesOf } from '@/config/landingSites';
 import {
   decodeRoute,
@@ -36,7 +38,7 @@ function nearestKm(name: string, lat: number, lon: number): number {
 }
 
 describe('les routes des rovers', () => {
-  it('sont les quatre annoncées, et partent du site d’atterrissage livré', () => {
+  it('sont les cinq annoncées, et partent du site d’atterrissage livré', () => {
     expect(routes.map((r) => r.name)).toEqual([...ROVER_NAMES, 'Ingenuity']);
     for (const r of routes) {
       if (r.name === 'Ingenuity') continue;
@@ -136,5 +138,34 @@ describe('les routes des rovers', () => {
     const whole = routeFrame(r, r.latitudes.length);
     expect(whole.km).toBeGreaterThan(20);
     expect(whole.km).toBeLessThan(25);
+  });
+});
+
+describe('la visite « À pied, en voiture, par les airs »', () => {
+  const text = TOUR.steps
+    .flatMap((step) => ('text' in step && step.text ? [step.text.fr] : []))
+    .join(' ');
+  it('dit les nombres des données', () => {
+    const drive = catalogueRouteReader(
+      'Apollo 17',
+      '1972-12-13T00:25:11Z',
+      '1972-12-13T01:37:27Z'
+    )!;
+    expect(drive.metres / 1000).toBeCloseTo(9, 0);
+    expect(Math.round(drive.minutes!)).toBe(72);
+    expect(text).toContain('9 km en 72 minutes');
+    const zhurong = catalogueRouteReader('Zhurong', 8, 60)!;
+    expect(Math.round(zhurong.metres / 10) * 10).toBe(440);
+    expect(text).toContain('440 m lui a pris 52 jours');
+    const { days } = route('Zhurong');
+    const best = Math.max(...days.slice(1).map((d, i) => d.km - days[i]!.km));
+    expect(Math.round(best * 1000)).toBe(21);
+    const perseverance = catalogueRouteReader('Perseverance', 1539, 1540)!;
+    expect(perseverance.metres).toBeGreaterThan(400);
+    expect(perseverance.metres).toBeLessThan(420);
+    const flight = catalogueRouteReader('Ingenuity', 398, 403)!;
+    expect(Math.round(flight.metres / 100) * 100).toBe(700);
+    expect(flight.minutes).toBeLessThan(3);
+    expect(Math.round((flight.metres / flight.minutes!) * 0.06)).toBe(16);
   });
 });

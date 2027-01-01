@@ -6,6 +6,7 @@
   "title": "HiRISE orthoimage, Spirit, Columbia Hills, 1 m (PSP_001513_1655), tile edges completed with the global mosaic",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       175.078125,

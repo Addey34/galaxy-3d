@@ -6,6 +6,7 @@
   "title": "Murray Lab Global CTX Mosaic V01, Jezero crater region, 5 m (quad E076_N16)",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       76.991902,

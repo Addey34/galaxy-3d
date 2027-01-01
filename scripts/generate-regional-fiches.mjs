@@ -41,6 +41,8 @@ export function buildFiche(id, target, manifest) {
     title: fiche.title,
     providerId: 'galaxy-data-tiles',
     regional: true,
+    // Seule base COLORÉE parmi les mondes servis ici : ses photos grises lui prennent sa teinte (`core/toneMatch`).
+    ...(target.body === 'mars' ? { tintFromBase: true } : {}),
     coverage: {
       bbox: [west, south, east, north].map((v) => round(v, digits)),
     },

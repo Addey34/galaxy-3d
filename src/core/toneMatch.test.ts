@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { cellMeans, cropCells, hasWhiteCell, matchTone } from './toneMatch';
+import {
+  cellMeans,
+  cropCells,
+  hasWhiteCell,
+  matchTone,
+  regionalTint,
+  tintGrey,
+} from './toneMatch';
 
 const image = (
   size: number,
@@ -79,5 +86,83 @@ describe('l’eau de la photo accordée à la base', () => {
     );
     expect(new Set(cropCells(grid, 8, 4, 4, 4))).toEqual(new Set([200, 0]));
     expect(new Set(cropCells(grid, 8, 0, 4, 4))).toEqual(new Set([0]));
+  });
+});
+
+describe('la photo grise teintée par la carte générale', () => {
+  const whole = { offset: [0, 0] as const, repeat: 1 };
+  const red = (cells: number) =>
+    cellMeans(
+      image(cells * 4, () => [180, 110, 90]),
+      cells * 4,
+      cells
+    );
+  const luma = (at: ArrayLike<number>) =>
+    0.2126 * at[0]! + 0.7152 * at[1]! + 0.0722 * at[2]!;
+
+  it('garde la clarté de chaque pixel et prend la teinte de la base', () => {
+    const photo = image(16, (x) => [60 + x * 7, 60 + x * 7, 60 + x * 7]);
+    tintGrey(photo, 16, red(4), whole);
+    for (let x = 0; x < 16; x += 1) {
+      const pixel = photo.slice(x * 4, x * 4 + 3);
+      expect(Math.abs(luma(pixel) - (60 + x * 7))).toBeLessThan(1);
+      expect(pixel[0]! / pixel[2]!).toBeCloseTo(2, 1);
+    }
+  });
+
+  it('ne touche pas un pixel qui a déjà sa couleur', () => {
+    const photo = image(16, () => [150, 100, 80]);
+    tintGrey(photo, 16, red(4), whole);
+    expect([...photo.slice(0, 3)]).toEqual([150, 100, 80]);
+  });
+
+  it('un pixel presque blanc perd de la teinte, jamais de la clarté', () => {
+    const photo = image(16, () => [240, 240, 240]);
+    tintGrey(photo, 16, red(4), whole);
+    expect(photo[0]).toBe(255);
+    expect(Math.abs(luma(photo) - 240)).toBeLessThan(1);
+  });
+
+  it('lit la base à la place de la tuile dans son ancêtre', () => {
+    // Base : bleue dans sa première moitié, rouge dans la seconde.
+    const base = cellMeans(
+      image(64, (x) => (x < 32 ? [90, 110, 180] : [180, 110, 90])),
+      64,
+      16
+    );
+    const photo = image(16, () => [100, 100, 100]);
+    tintGrey(photo, 16, base, { offset: [0.75, 0], repeat: 0.25 });
+    expect(photo[0]!).toBeGreaterThan(photo[2]! + 50);
+  });
+
+  it('une ombre saturée ne colore pas ses environs', () => {
+    const size = 128;
+    const base = cellMeans(
+      image(size, (x, y) =>
+        x >= 56 && x < 72 && y >= 56 && y < 72 ? [60, 10, 5] : [180, 130, 110]
+      ),
+      size,
+      32
+    );
+    const at = (16 * 32 + 16) * 3;
+    expect(base[at]! / base[at + 2]!).toBeCloseTo(12, 0);
+    const nobody = [null, null, null, null];
+    const tint = regionalTint([...nobody, base, ...nobody]);
+    expect(tint[at]! / tint[at + 2]!).toBeLessThan(1.75);
+  });
+
+  it('passe d’un carreau de la base à son voisin sans frontière', () => {
+    const plain = (colour: readonly [number, number, number]) =>
+      Float32Array.from({ length: 32 * 32 * 3 }, (_, i) => colour[i % 3]!);
+    const [west, east] = [plain([180, 130, 110]), plain([110, 100, 130])];
+    const tintOf = (tiles: (Float32Array | null)[]) =>
+      regionalTint([null, null, null, ...tiles, null, null, null]);
+    const left = tintOf([null, west, east]);
+    const right = tintOf([west, east, null]);
+    const row = 10 * 32 * 3;
+    // La dernière case de l'un et la première de l'autre : un dix-septième de l'écart, pas l'écart entier.
+    expect(left[row + 31 * 3]! - right[row]!).toBeCloseTo(70 / 17, 3);
+    // Au bord ouest, le voisin manque : la couleur ne s'assombrit pas.
+    expect(left[row]!).toBeCloseTo(180, 3);
   });
 });

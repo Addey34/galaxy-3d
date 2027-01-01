@@ -59,7 +59,7 @@ const regions = readdirSync(resolve(ROOT, 'public/assets/imagery'))
         `scripts/pending-publication/${id}/objects.json`
       )
         // Une tuile complétée par la carte générale ne prouve pas que l'image montre ce point.
-        .objects.filter((o) => o.share === undefined)
+        .objects.filter((o) => (o.share ?? 1) === 1)
         .map((o) => o.path)
     ),
   }));
