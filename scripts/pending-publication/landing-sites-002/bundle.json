@@ -5,18 +5,18 @@
   "totals": {
     "regions": 26,
     "objects": 77447,
-    "bytes": 550507682
+    "bytes": 550094652
   },
   "regions": [
     {
       "id": "mars-hirise-insight-1m",
       "body": "mars",
-      "hash": "4717d96c2f8a",
-      "destination": "assets/imagery/mars-hirise-insight-1m/4717d96c2f8a/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-insight-1m/4717d96c2f8a/",
+      "hash": "938fb3605f5a",
+      "destination": "assets/imagery/mars-hirise-insight-1m/938fb3605f5a/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-insight-1m/938fb3605f5a/",
       "mime": "image/jpeg",
       "count": 6173,
-      "totalBytes": 37787750,
+      "totalBytes": 37719127,
       "tilesPerLevel": {
         "8": 1,
         "9": 2,
@@ -34,17 +34,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-insight-1m/objects.json",
-      "inventorySha256": "7fdef7d3213086fcfe83a4bb615d6773b3ea02ece0e6e4618eb5069bbf729570"
+      "inventorySha256": "5a4ea018d5e0f5bb4a4ddc3a5f59486f22e3c8d63b4113f7a369a0087d6249b5"
     },
     {
       "id": "mars-hirise-opportunity-1m",
       "body": "mars",
-      "hash": "96acfadeb177",
-      "destination": "assets/imagery/mars-hirise-opportunity-1m/96acfadeb177/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-opportunity-1m/96acfadeb177/",
+      "hash": "4c6f927d2c78",
+      "destination": "assets/imagery/mars-hirise-opportunity-1m/4c6f927d2c78/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-opportunity-1m/4c6f927d2c78/",
       "mime": "image/jpeg",
       "count": 3667,
-      "totalBytes": 25134471,
+      "totalBytes": 25098597,
       "tilesPerLevel": {
         "8": 2,
         "9": 2,
@@ -62,17 +62,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-opportunity-1m/objects.json",
-      "inventorySha256": "0953c77e0c3739b1cdeede084e9cfb177c8d8757761ee8221443e56297097d31"
+      "inventorySha256": "2cf4f0ac56ca4ea76e0f45c5cb5d0e53f09604bba45ca846c24a57a25db166dd"
     },
     {
       "id": "mars-hirise-pathfinder-1m",
       "body": "mars",
-      "hash": "d7bd24b44063",
-      "destination": "assets/imagery/mars-hirise-pathfinder-1m/d7bd24b44063/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-pathfinder-1m/d7bd24b44063/",
+      "hash": "c95e01a2dc46",
+      "destination": "assets/imagery/mars-hirise-pathfinder-1m/c95e01a2dc46/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-pathfinder-1m/c95e01a2dc46/",
       "mime": "image/jpeg",
       "count": 3849,
-      "totalBytes": 22584405,
+      "totalBytes": 22411747,
       "tilesPerLevel": {
         "8": 2,
         "9": 2,
@@ -90,17 +90,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-pathfinder-1m/objects.json",
-      "inventorySha256": "4f24ba38ac62a9e1f6a8bd1fe15c0cc2c2719a3ebfc53d77b776d8f376db34bc"
+      "inventorySha256": "0d3a9f137f0e7a11d1312d804ab5203cfb16bd8c10126d3dc121c0d067f0f078"
     },
     {
       "id": "mars-hirise-phoenix-1m",
       "body": "mars",
-      "hash": "63d76ef2c468",
-      "destination": "assets/imagery/mars-hirise-phoenix-1m/63d76ef2c468/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-phoenix-1m/63d76ef2c468/",
+      "hash": "8363724f1cba",
+      "destination": "assets/imagery/mars-hirise-phoenix-1m/8363724f1cba/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-phoenix-1m/8363724f1cba/",
       "mime": "image/jpeg",
       "count": 8374,
-      "totalBytes": 70673543,
+      "totalBytes": 70673504,
       "tilesPerLevel": {
         "8": 3,
         "9": 4,
@@ -118,17 +118,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-phoenix-1m/objects.json",
-      "inventorySha256": "73b691b836d3f8c099029a2cef54c7da84451e58752854f78e86c0718754c810"
+      "inventorySha256": "9d2f7cbc2d230b3faa91bae36350c0a102a04121a4e284c96321737c44f39a30"
     },
     {
       "id": "mars-hirise-spirit-1m",
       "body": "mars",
-      "hash": "09e17d950618",
-      "destination": "assets/imagery/mars-hirise-spirit-1m/09e17d950618/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-spirit-1m/09e17d950618/",
+      "hash": "25511c65a42f",
+      "destination": "assets/imagery/mars-hirise-spirit-1m/25511c65a42f/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-spirit-1m/25511c65a42f/",
       "mime": "image/jpeg",
       "count": 3050,
-      "totalBytes": 17357740,
+      "totalBytes": 17294260,
       "tilesPerLevel": {
         "8": 1,
         "9": 1,
@@ -146,17 +146,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-spirit-1m/objects.json",
-      "inventorySha256": "e88016b8e2a3d27c1bda568b4148cf49fb334b6b8c8a8bab039846410b299604"
+      "inventorySha256": "89fd5a2899b60326d450fb67f4309015b7ef55256fcc02318b0d74b653968226"
     },
     {
       "id": "mars-hirise-viking1-1m",
       "body": "mars",
-      "hash": "12b737c3be49",
-      "destination": "assets/imagery/mars-hirise-viking1-1m/12b737c3be49/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-viking1-1m/12b737c3be49/",
+      "hash": "28ab05ead256",
+      "destination": "assets/imagery/mars-hirise-viking1-1m/28ab05ead256/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-viking1-1m/28ab05ead256/",
       "mime": "image/jpeg",
       "count": 6686,
-      "totalBytes": 53258053,
+      "totalBytes": 53230390,
       "tilesPerLevel": {
         "8": 1,
         "9": 2,
@@ -174,17 +174,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-viking1-1m/objects.json",
-      "inventorySha256": "7b70eefd61425463159bf835c4155fb3f15969b47e117db791e64db16b25438c"
+      "inventorySha256": "90b57daa31112a710ce090cc71fa22d3e8b4bf2bfe85ea51e44c0cca45160a28"
     },
     {
       "id": "mars-hirise-viking2-1m",
       "body": "mars",
-      "hash": "b23f47f2b6c9",
-      "destination": "assets/imagery/mars-hirise-viking2-1m/b23f47f2b6c9/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-viking2-1m/b23f47f2b6c9/",
+      "hash": "ba061b2254ba",
+      "destination": "assets/imagery/mars-hirise-viking2-1m/ba061b2254ba/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-viking2-1m/ba061b2254ba/",
       "mime": "image/jpeg",
       "count": 5769,
-      "totalBytes": 48376293,
+      "totalBytes": 48368167,
       "tilesPerLevel": {
         "8": 2,
         "9": 2,
@@ -202,17 +202,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-viking2-1m/objects.json",
-      "inventorySha256": "8cab9cd2c457218db6a2af7ecc4a7b607b4a00ffe76cbf3dfe3e316ebec205f5"
+      "inventorySha256": "1e62dce78ba429509a0a0cecf19b95ab34b7c54be7f3575892eff6a2cd81825e"
     },
     {
       "id": "mars-hirise-zhurong-1m",
       "body": "mars",
-      "hash": "f5e3bf795319",
-      "destination": "assets/imagery/mars-hirise-zhurong-1m/f5e3bf795319/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-zhurong-1m/f5e3bf795319/",
+      "hash": "ad6e1df57a5f",
+      "destination": "assets/imagery/mars-hirise-zhurong-1m/ad6e1df57a5f/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-zhurong-1m/ad6e1df57a5f/",
       "mime": "image/jpeg",
       "count": 4756,
-      "totalBytes": 24541638,
+      "totalBytes": 24505071,
       "tilesPerLevel": {
         "8": 1,
         "9": 1,
@@ -230,7 +230,7 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-zhurong-1m/objects.json",
-      "inventorySha256": "b8af44e0e66bf6ec02442e5eea9e154025d5e0b9f83e3dc18fee30f74d7ea4c0"
+      "inventorySha256": "8744d087d9108ba1e9507fc645df81888823d327cbdc1056aa948113e4594a0b"
     },
     {
       "id": "moon-lroc-nac-aristarchus-5m",

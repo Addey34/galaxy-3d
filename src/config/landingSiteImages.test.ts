@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { SHADOW_RIM_DN } from '../../scripts/hirise-ortho.mjs';
 import {
   fillEnclosedShadows,
   fillShadows,
@@ -100,6 +101,25 @@ it('un trou entouré d’image devient une ombre, un trou ouvert sur le bord res
   expect(data[4 * width + 3]).toBe(1);
   expect(data[7 * width + 7]).toBeNaN();
   expect(data[7 * width + 8]).toBeNaN();
+});
+
+it('un trou à bord clair est une vraie absence d’image, pas une ombre', () => {
+  const width = 8;
+  const around = (value: number, side: number) =>
+    Float32Array.from({ length: width * width }, (_, i) =>
+      (i % width) - 1 < side &&
+      i % width > 0 &&
+      Math.floor(i / width) - 1 < side &&
+      i >= width
+        ? NaN
+        : value
+    );
+  const fill = (value: number, side: number) =>
+    fillEnclosedShadows(around(value, side), width, SHADOW_RIM_DN).filled;
+  expect(fill(4, 5)).toBe(25);
+  expect(fill(90, 5)).toBe(0);
+  // L'ombre d'une pierre : trop petite pour avoir un bord sombre.
+  expect(fill(90, 3)).toBe(9);
 });
 
 describe('projection stéréographique polaire', () => {

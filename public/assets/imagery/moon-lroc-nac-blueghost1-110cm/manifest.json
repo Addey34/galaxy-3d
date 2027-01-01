@@ -1,0 +1,116 @@
+{
+  "id": "moon-lroc-nac-blueghost1-110cm",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CRISHORSE/NAC_DTM_CRISHORSE_MOSAIC_110CM.IMG",
+    "bytes": 97988072,
+    "sha256": "2d694ef9d3c0410738dd4cd3b66176e1583fea9a1a520c241eaec9558832ef61",
+    "width": 3454,
+    "height": 3642,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_CRISHORSE_MOSAIC_110CM",
+    "productVersion": "v1.9",
+    "productCreated": "2021-02-24T05:14:18",
+    "productWidth": 13412,
+    "productHeight": 26173,
+    "window": {
+      "west": 61.743019,
+      "east": 61.8751451,
+      "south": 18.5008315,
+      "north": 18.6329576
+    },
+    "rows": {
+      "first": 12649,
+      "count": 3652
+    },
+    "pixelsPerDegree": 27566.68220377,
+    "standardParallel": 18.5,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.000008243314649547528,
+      "MINIMUM_LATITUDE": 0.000011544812338115662,
+      "WESTERNMOST_LONGITUDE": 0.00001120467123172375,
+      "EASTERNMOST_LONGITUDE": -2.7952638248507355e-7
+    }
+  },
+  "region": {
+    "bbox": [
+      61.7431640625,
+      18.5009765625,
+      61.875,
+      18.6328125
+    ],
+    "levels": [
+      14,
+      15
+    ],
+    "writtenLevels": [
+      14,
+      15
+    ],
+    "fill": {
+      "base": "moon-lroc-nac-blueghost1-4m",
+      "level": 13
+    },
+    "dnPerUnit": 1517.3,
+    "toneMatch": {
+      "reference": "moon-lroc-nac-blueghost1-4m, niveau 13",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 43.238,
+      "regionMean": 0.0284969,
+      "samples": 2359296,
+      "correlation": 0.938,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 12579468,
+      "nullSamples": 0,
+      "meanReflectance": 0.02849715649301864,
+      "maxReflectance": 0.06717956811189651,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "14": {
+        "written": 144,
+        "skipped": 0
+      },
+      "15": {
+        "written": 576,
+        "skipped": 0
+      }
+    },
+    "probes": [
+      {
+        "level": 14,
+        "row": 6501,
+        "column": 22009
+      },
+      {
+        "level": 15,
+        "row": 13003,
+        "column": 44019
+      }
+    ],
+    "provenance": {
+      "site": "Blue Ghost 1 landing site before landing",
+      "imageStart": "2011-02-16T05:09:33",
+      "imageStop": "2020-09-30T11:11:14"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 14,
+  "maxLevel": 15,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "09dfacebfeef",
+  "tileCount": 720,
+  "totalBytes": 2104067
+}

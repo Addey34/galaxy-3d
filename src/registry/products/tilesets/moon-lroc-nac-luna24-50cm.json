@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "moon-lroc-nac-luna24-50cm",
+  "type": "tileset",
+  "body": "moon",
+  "title": "LROC NAC orthoimage, Luna 24 landing site, 0.5 m (NAC_DTM_LUNA24_M144219225_50CM v1.9), tile edges completed with the 2 m mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      62.182617188,
+      12.65625,
+      62.270507813,
+      12.744140625
+    ]
+  },
+  "mission": "Lunar Reconnaissance Orbiter",
+  "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-luna24-50cm/c023f73cfde5/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 15,
+    "maxLevel": 16
+  },
+  "publishedPixelsPerDegree": 60646.7,
+  "acquired": {
+    "interval": [
+      [
+        "2010-11-12T16:39:17Z",
+        "2010-11-12T16:39:35Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://lroc.im-ldi.com/about/terms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/moon-lroc-nac-luna24-50cm/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_LUNA24_M144219225_50CM"
+    },
+    {
+      "rel": "via",
+      "href": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/LUNA24/NAC_DTM_LUNA24_M144219225_50CM.IMG"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2027-01-01"
+}

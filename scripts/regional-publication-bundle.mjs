@@ -36,6 +36,7 @@ export const BUNDLES = [
   'europa-galileo-005',
   'closer-ground-021',
   'apollo-sites-044',
+  'landers-048',
 ];
 const outOf = (id) =>
   join(ROOT, `scripts/pending-publication/${id}/bundle.json`);

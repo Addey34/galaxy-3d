@@ -9498,6 +9498,1427 @@
         ],
         "verified": "2027-01-01"
       }
+    },
+    "moon-lroc-nac-change3-160cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE3/NAC_DTM_CHANGE3_M1144922100_160CM.IMG",
+        "rows": {
+          "first": 26871,
+          "count": 2517
+        },
+        "productId": "NAC_DTM_CHANGE3_M1144922100_160CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": -19.5998204,
+          "east": -19.4236171,
+          "south": 44.0769374,
+          "north": 44.2091954
+        },
+        "bytes": 56257156,
+        "sha256": "d8010a2ff4781e5b613520e15076679574347fcf812193a399f934367f01f65c"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-change3-5m",
+        "limit": {
+          "west": -19.599609375,
+          "east": -19.423828125,
+          "south": 44.0771484375,
+          "north": 44.208984375
+        }
+      },
+      "levels": [
+        13,
+        14
+      ],
+      "dnPerUnit": 2190.3,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Chang'e 3 landing site",
+        "imageStart": "2014-01-21T05:40:33",
+        "imageStop": "2014-01-21T05:41:25"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-change3-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 42.172,
+        "regionMean": 0.0192539,
+        "samples": 786432,
+        "correlation": 0.959,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Chang'e 3 landing site, 1.6 m (NAC_DTM_CHANGE3_M1144922100_160CM v1.9), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2014-01-21T05:40:33Z",
+            "2014-01-21T05:41:25Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_CHANGE3_M1144922100_160CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE3/NAC_DTM_CHANGE3_M1144922100_160CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-change4-140cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/CHANGE4_LOA/NAC_ROI_CHANGE4_LOA_E458S1776.IMG",
+        "rows": {
+          "first": 19351,
+          "count": 2873
+        },
+        "productId": "NAC_ROI_CHANGE4_LOA_E458S1776",
+        "productVersion": "v1.3",
+        "window": {
+          "west": 177.4949325,
+          "east": 177.6710831,
+          "south": -45.5275284,
+          "north": -45.3953231
+        },
+        "bytes": 163898472,
+        "sha256": "0598d7799215944705cf43102bdc8024c162058dde2ba370c8c69c384dcb368e"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-change4-5m",
+        "limit": {
+          "west": 177.4951171875,
+          "east": 177.6708984375,
+          "south": -45.52734375,
+          "north": -45.3955078125
+        }
+      },
+      "levels": [
+        13,
+        14
+      ],
+      "dnPerUnit": 1010.6,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Chang'e 4 landing site",
+        "imageStart": "2019-04-10T11:12:59",
+        "imageStop": "2019-04-10T13:10:51"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-change4-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 66.714,
+        "regionMean": 0.0660112,
+        "samples": 786418,
+        "correlation": 0.937,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC controlled mosaic, Chang'e 4 landing site, 1.4 m (NAC_ROI_CHANGE4_LOA_E458S1776 v1.3), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2019-04-10T11:12:59Z",
+            "2019-04-10T13:10:51Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_CHANGE4_LOA_E458S1776",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/CHANGE4_LOA/NAC_ROI_CHANGE4_LOA_E458S1776.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-change5-120cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/CHANGE5_LOA/NAC_ROI_CHANGE5_LOA_E432N3091.IMG",
+        "rows": {
+          "first": 28581,
+          "count": 3349
+        },
+        "productId": "NAC_ROI_CHANGE5_LOA_E432N3091",
+        "productVersion": "v1.3",
+        "window": {
+          "west": -51.987463,
+          "east": -51.8113651,
+          "south": 42.9783573,
+          "north": 43.1105099
+        },
+        "bytes": 624319400,
+        "sha256": "cd8be2c9bd1b768696eb0edf51b6abba7b8a1eca8afcc79f2916c495f2f70d48"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-change5-5m",
+        "limit": {
+          "west": -51.9873046875,
+          "east": -51.8115234375,
+          "south": 42.978515625,
+          "north": 43.1103515625
+        }
+      },
+      "levels": [
+        13,
+        14,
+        15
+      ],
+      "dnPerUnit": 941.34,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Chang'e 5 landing site",
+        "imageStart": "2020-12-02T07:04:10",
+        "imageStop": "2020-12-02T14:54:19"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-change5-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 45.027,
+        "regionMean": 0.047833,
+        "samples": 786405,
+        "correlation": 0.926,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC controlled mosaic, Chang'e 5 landing site, 1.2 m (NAC_ROI_CHANGE5_LOA_E432N3091 v1.3), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2020-12-02T07:04:10Z",
+            "2020-12-02T14:54:19Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_CHANGE5_LOA_E432N3091",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/CHANGE5_LOA/NAC_ROI_CHANGE5_LOA_E432N3091.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-change6-110cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE6/NAC_DTM_CHANGE6_M1487691414_110CM.IMG",
+        "rows": {
+          "first": 5797,
+          "count": 3653
+        },
+        "productId": "NAC_DTM_CHANGE6_M1487691414_110CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": -154.0724107,
+          "east": -153.8963393,
+          "south": -41.7042467,
+          "north": -41.5721205
+        },
+        "bytes": 111213144,
+        "sha256": "7e60a8e386e7ccd5084e13bf270205c0aba46e2063c0081f1d3aa2d174538f7d"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-change6-4m",
+        "limit": {
+          "west": -154.072265625,
+          "east": -153.896484375,
+          "south": -41.7041015625,
+          "north": -41.572265625
+        }
+      },
+      "levels": [
+        14,
+        15
+      ],
+      "dnPerUnit": 1699.6,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Chang'e 6 landing site",
+        "imageStart": "2024-12-01T11:22:27",
+        "imageStop": "2024-12-01T11:23:02"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-change6-4m, niveau 13",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 41.853,
+        "regionMean": 0.0246253,
+        "samples": 3145728,
+        "correlation": 0.862,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Chang'e 6 landing site, 1.1 m (NAC_DTM_CHANGE6_M1487691414_110CM v1.9), tile edges completed with the 4 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2024-12-01T11:22:27Z",
+            "2024-12-01T11:23:02Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_CHANGE6_M1487691414_110CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE6/NAC_DTM_CHANGE6_M1487691414_110CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-slim-90cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/THEOPHILUS/NAC_DTM_THEOPHILUS_MOSAIC_90CM.IMG",
+        "rows": {
+          "first": 23231,
+          "count": 4460
+        },
+        "productId": "NAC_DTM_THEOPHILUS_MOSAIC_90CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": 25.1805453,
+          "east": 25.3126187,
+          "south": -13.403439,
+          "north": -13.2713657
+        },
+        "bytes": 161354370,
+        "sha256": "ecf5e3efefa2d8e75b18718f2b93525bad3fdf6346dec108abc4884e7ff8d11d"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-slim-3m",
+        "limit": {
+          "west": 25.1806640625,
+          "east": 25.3125,
+          "south": -13.4033203125,
+          "north": -13.271484375
+        }
+      },
+      "levels": [
+        14,
+        15
+      ],
+      "dnPerUnit": 1713.2,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "SLIM landing site before landing",
+        "imageStart": "2016-12-15T08:31:18",
+        "imageStop": "2018-02-23T21:38:12"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-slim-3m, niveau 13",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 94.166,
+        "regionMean": 0.0549648,
+        "samples": 2359296,
+        "correlation": 0.991,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, SLIM landing site before landing, 0.9 m (NAC_DTM_THEOPHILUS_MOSAIC_90CM v1.9), tile edges completed with the 3 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2016-12-15T08:31:18Z",
+            "2018-02-23T21:38:12Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_THEOPHILUS_MOSAIC_90CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/THEOPHILUS/NAC_DTM_THEOPHILUS_MOSAIC_90CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-chandrayaan3-1m": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/VIKRAMSITE1/NAC_DTM_VIKRAMSITE1_M1442997156_100CM.IMG",
+        "rows": {
+          "first": 24176,
+          "count": 4019
+        },
+        "productId": "NAC_DTM_VIKRAMSITE1_M1442997156_100CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": 32.1238915,
+          "east": 32.5196632,
+          "south": -69.4337257,
+          "north": -69.3016259
+        },
+        "bytes": 184944120,
+        "sha256": "717318e5c885c604949f1a79383a79ef73919631bed89d61de82c7ed8818d06d"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-chandrayaan3-3m",
+        "limit": {
+          "west": 32.1240234375,
+          "east": 32.51953125,
+          "south": -69.43359375,
+          "north": -69.3017578125
+        }
+      },
+      "levels": [
+        14,
+        15
+      ],
+      "dnPerUnit": 4027.2,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Chandrayaan-3 landing site before landing",
+        "imageStart": "2023-07-03T04:18:08",
+        "imageStop": "2023-07-03T04:18:38"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-chandrayaan3-3m, niveau 13",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 98.139,
+        "regionMean": 0.0243691,
+        "samples": 7043005,
+        "correlation": 0.809,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Chandrayaan-3 landing site before landing,  (NAC_DTM_VIKRAMSITE1_M1442997156_100CM v1.9), tile edges completed with the 3 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2023-07-03T04:18:08Z",
+            "2023-07-03T04:18:38Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_VIKRAMSITE1_M1442997156_100CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/VIKRAMSITE1/NAC_DTM_VIKRAMSITE1_M1442997156_100CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-luna16-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/LUNA16/NAC_DTM_LUNA16_M159582808_50CM.IMG",
+        "rows": {
+          "first": 27850,
+          "count": 5348
+        },
+        "productId": "NAC_DTM_LUNA16_M159582808_50CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": 56.3378247,
+          "east": 56.4038745,
+          "south": -0.571355,
+          "north": -0.4833325
+        },
+        "bytes": 97448082,
+        "sha256": "108c6342855bb4dad0ed5ed9d75aaa9df98bebc461f940fc704b90840fca49ba"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-luna16-2m",
+        "limit": {
+          "west": 56.337890625,
+          "east": 56.40380859375,
+          "south": -0.5712890625,
+          "north": -0.4833984375
+        }
+      },
+      "levels": [
+        15,
+        16
+      ],
+      "dnPerUnit": 0.19024,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Luna 16 landing site",
+        "imageStart": "2011-05-09T12:19:01",
+        "imageStop": "2011-05-09T12:19:18"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-luna16-2m, niveau 14",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 37.867,
+        "regionMean": 199.048,
+        "samples": 2972990,
+        "correlation": 0.919,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Luna 16 landing site, 0.5 m (NAC_DTM_LUNA16_M159582808_50CM v1.9), tile edges completed with the 2 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2011-05-09T12:19:01Z",
+            "2011-05-09T12:19:18Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_LUNA16_M159582808_50CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/LUNA16/NAC_DTM_LUNA16_M159582808_50CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-luna20-120cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNA_20_LOA/NAC_ROI_LUNA_20_LOA_E034N0566.IMG",
+        "rows": {
+          "first": 15173,
+          "count": 3350
+        },
+        "productId": "NAC_ROI_LUNA_20_LOA_E034N0566",
+        "productVersion": "v1.3",
+        "window": {
+          "west": 56.5574589,
+          "east": 56.6896114,
+          "south": 3.7351933,
+          "north": 3.8673458
+        },
+        "bytes": 280250832,
+        "sha256": "cbc0961d96cf22e427be7555d39a16482ded36f0f4b16a227965ebf94da5ee8f"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-luna20-5m",
+        "limit": {
+          "west": 56.5576171875,
+          "east": 56.689453125,
+          "south": 3.7353515625,
+          "north": 3.8671875
+        }
+      },
+      "levels": [
+        13,
+        14,
+        15
+      ],
+      "dnPerUnit": 1040,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Luna 20 landing site",
+        "imageStart": "2012-07-05T10:13:32",
+        "imageStop": "2012-07-05T12:13:21"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-luna20-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 61.301,
+        "regionMean": 0.0589407,
+        "samples": 589426,
+        "correlation": 0.988,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC controlled mosaic, Luna 20 landing site, 1.2 m (NAC_ROI_LUNA_20_LOA_E034N0566 v1.3), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2012-07-05T10:13:32Z",
+            "2012-07-05T12:13:21Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_LUNA_20_LOA_E034N0566",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNA_20_LOA/NAC_ROI_LUNA_20_LOA_E034N0566.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-luna24-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/LUNA24/NAC_DTM_LUNA24_M144219225_50CM.IMG",
+        "rows": {
+          "first": 22028,
+          "count": 5348
+        },
+        "productId": "NAC_DTM_LUNA24_M144219225_50CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": 62.1825512,
+          "east": 62.2705738,
+          "south": 12.656184,
+          "north": 12.7442066
+        },
+        "bytes": 55501224,
+        "sha256": "67260bf3e413c53670557d11e2c6da82e927e6a5937ea354b0cabdd82134dec9"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-luna24-2m",
+        "limit": {
+          "west": 62.1826171875,
+          "east": 62.2705078125,
+          "south": 12.65625,
+          "north": 12.744140625
+        }
+      },
+      "levels": [
+        15,
+        16
+      ],
+      "dnPerUnit": 0.61927,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Luna 24 landing site",
+        "imageStart": "2010-11-12T16:39:17",
+        "imageStop": "2010-11-12T16:39:35"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-luna24-2m, niveau 14",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 45.018,
+        "regionMean": 72.6948,
+        "samples": 3817726,
+        "correlation": 0.975,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Luna 24 landing site, 0.5 m (NAC_DTM_LUNA24_M144219225_50CM v1.9), tile edges completed with the 2 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2010-11-12T16:39:17Z",
+            "2010-11-12T16:39:35Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_LUNA24_M144219225_50CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/LUNA24/NAC_DTM_LUNA24_M144219225_50CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-surveyor7-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/SURVEYOR7/NAC_DTM_SURVEYOR7_M155314525_50CM.IMG",
+        "rows": {
+          "first": 10154,
+          "count": 5348
+        },
+        "productId": "NAC_DTM_SURVEYOR7_M155314525_50CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": -11.5576831,
+          "east": -11.4257153,
+          "south": -41.0449878,
+          "north": -40.9569653
+        },
+        "bytes": 99288138,
+        "sha256": "d5c07d143acc3b4c522b1d194d66394472d9569f2fa469b46e189f664bcff272"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-surveyor7-2m",
+        "limit": {
+          "west": -11.5576171875,
+          "east": -11.42578125,
+          "south": -41.044921875,
+          "north": -40.95703125
+        }
+      },
+      "levels": [
+        15,
+        16
+      ],
+      "dnPerUnit": 0.21232,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Surveyor 7 landing site",
+        "imageStart": "2011-03-21T02:40:58",
+        "imageStop": "2011-03-21T02:41:15"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-surveyor7-2m, niveau 14",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 94.973,
+        "regionMean": 447.319,
+        "samples": 6291456,
+        "correlation": 0.954,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Surveyor 7 landing site, 0.5 m (NAC_DTM_SURVEYOR7_M155314525_50CM v1.9), tile edges completed with the 2 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2011-03-21T02:40:58Z",
+            "2011-03-21T02:41:15Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_SURVEYOR7_M155314525_50CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/SURVEYOR7/NAC_DTM_SURVEYOR7_M155314525_50CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-blueghost1-110cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CRISHORSE/NAC_DTM_CRISHORSE_MOSAIC_110CM.IMG",
+        "rows": {
+          "first": 12649,
+          "count": 3652
+        },
+        "productId": "NAC_DTM_CRISHORSE_MOSAIC_110CM",
+        "productVersion": "v1.9",
+        "window": {
+          "west": 61.743019,
+          "east": 61.8751451,
+          "south": 18.5008315,
+          "north": 18.6329576
+        },
+        "bytes": 97988072,
+        "sha256": "2d694ef9d3c0410738dd4cd3b66176e1583fea9a1a520c241eaec9558832ef61"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-blueghost1-4m",
+        "limit": {
+          "west": 61.7431640625,
+          "east": 61.875,
+          "south": 18.5009765625,
+          "north": 18.6328125
+        }
+      },
+      "levels": [
+        14,
+        15
+      ],
+      "dnPerUnit": 1517.3,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Blue Ghost 1 landing site before landing",
+        "imageStart": "2011-02-16T05:09:33",
+        "imageStop": "2020-09-30T11:11:14"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-blueghost1-4m, niveau 13",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 43.238,
+        "regionMean": 0.0284969,
+        "samples": 2359296,
+        "correlation": 0.938,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Blue Ghost 1 landing site before landing, 1.1 m (NAC_DTM_CRISHORSE_MOSAIC_110CM v1.9), tile edges completed with the 4 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2011-02-16T05:09:33Z",
+            "2020-09-30T11:11:14Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_CRISHORSE_MOSAIC_110CM",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CRISHORSE/NAC_DTM_CRISHORSE_MOSAIC_110CM.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-luna21-130cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNA_21_LOA/NAC_ROI_LUNA_21_LOA_E261N0305.IMG",
+        "rows": {
+          "first": 28102,
+          "count": 3094
+        },
+        "productId": "NAC_ROI_LUNA_21_LOA_E261N0305",
+        "productVersion": "v1.3",
+        "window": {
+          "west": 30.3220941,
+          "east": 30.454273,
+          "south": 25.9275629,
+          "north": 26.0597418
+        },
+        "bytes": 351072040,
+        "sha256": "23738ec4242a506bbe40846b386fbd4ba6c2c726c31b1b838a2e0bde7bd8697c"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-luna21-5m",
+        "limit": {
+          "west": 30.322265625,
+          "east": 30.4541015625,
+          "south": 25.927734375,
+          "north": 26.0595703125
+        }
+      },
+      "levels": [
+        13,
+        14
+      ],
+      "dnPerUnit": 939.3,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Luna 21 landing site",
+        "imageStart": "2013-06-26T21:35:27",
+        "imageStop": "2013-06-27T01:33:15"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-luna21-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 41.654,
+        "regionMean": 0.0443454,
+        "samples": 589739,
+        "correlation": 0.955,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC controlled mosaic, Luna 21 landing site, 1.3 m (NAC_ROI_LUNA_21_LOA_E261N0305 v1.3), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2013-06-26T21:35:27Z",
+            "2013-06-27T01:33:15Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_LUNA_21_LOA_E261N0305",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNA_21_LOA/NAC_ROI_LUNA_21_LOA_E261N0305.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-luna17-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNOKOD1LOA/NAC_ROI_LUNOKOD1LOA_E381N3246.IMG",
+        "rows": {
+          "first": 39795,
+          "count": 5348
+        },
+        "productId": "NAC_ROI_LUNOKOD1LOA_E381N3246",
+        "productVersion": "v1.2",
+        "window": {
+          "west": -35.0684253,
+          "east": -34.9364575,
+          "south": 38.1884106,
+          "north": 38.2764331
+        },
+        "bytes": 1531525680,
+        "sha256": "2eb5f43dcb838182b443c68654838ba70a74251e95f16fbf4ddbc59be2ffc863"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-luna17-5m",
+        "limit": {
+          "west": -35.068359375,
+          "east": -34.9365234375,
+          "south": 38.1884765625,
+          "north": 38.2763671875
+        }
+      },
+      "levels": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 46.813,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Luna 17 landing site",
+        "imageStart": "2009-07-16T14:16:46",
+        "imageStop": "2011-01-27T08:26:08"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-luna17-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 46.106,
+        "regionMean": 0.984884,
+        "samples": 393216,
+        "correlation": 0.902,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC controlled mosaic, Luna 17 landing site, 0.5 m (NAC_ROI_LUNOKOD1LOA_E381N3246 v1.2), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2009-07-16T14:16:46Z",
+            "2011-01-27T08:26:08Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_LUNOKOD1LOA_E381N3246",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNOKOD1LOA/NAC_ROI_LUNOKOD1LOA_E381N3246.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-surveyor1-50cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/FLMSTEEDHIA/NAC_ROI_FLMSTEEDHIA_E023S3168.IMG",
+        "rows": {
+          "first": 74644,
+          "count": 2683
+        },
+        "productId": "NAC_ROI_FLMSTEEDHIA_E023S3168",
+        "productVersion": "v1.2",
+        "window": {
+          "west": -43.3740894,
+          "east": -43.2860669,
+          "south": -2.5049488,
+          "north": -2.4608715
+        },
+        "bytes": 749619728,
+        "sha256": "e5f9c5abf18dc531918ee3ede8f27507c970a43ea1199a5a224c99033a962ea1"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-surveyor1-5m",
+        "limit": {
+          "west": -43.3740234375,
+          "east": -43.2861328125,
+          "south": -2.5048828125,
+          "north": -2.4609375
+        }
+      },
+      "levels": [
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 37.297,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Surveyor 1 landing site",
+        "imageStart": "2009-09-09T17:39:52",
+        "imageStop": "2010-10-24T09:10:15"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-surveyor1-5m, niveau 13",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 35.443,
+        "regionMean": 0.950296,
+        "samples": 472099,
+        "correlation": 0.918,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC controlled mosaic, Surveyor 1 landing site, 0.5 m (NAC_ROI_FLMSTEEDHIA_E023S3168 v1.2), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2009-09-09T17:39:52Z",
+            "2010-10-24T09:10:15Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_FLMSTEEDHIA_E023S3168",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/FLMSTEEDHIA/NAC_ROI_FLMSTEEDHIA_E023S3168.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "moon-lroc-nac-surveyor5-130cm": {
+      "body": "moon",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO11HIA/NAC_ROI_APOLLO11HIA_E010N0234.IMG",
+        "rows": {
+          "first": 13520,
+          "count": 3093
+        },
+        "productId": "NAC_ROI_APOLLO11HIA_E010N0234",
+        "productVersion": "v1.3",
+        "window": {
+          "west": 23.1150629,
+          "east": 23.2032965,
+          "south": 1.4060785,
+          "north": 1.5382574
+        },
+        "bytes": 209525680,
+        "sha256": "1d2cb20b5595493cde7a7c607c6a62cab737c00cf77d1546ad402a39f10c19af"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "moon-lroc-nac-surveyor5-5m",
+        "limit": {
+          "west": 23.115234375,
+          "east": 23.203125,
+          "south": 1.40625,
+          "north": 1.5380859375
+        }
+      },
+      "levels": [
+        13,
+        14
+      ],
+      "dnPerUnit": 962.54,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Surveyor 5 landing site",
+        "imageStart": "2009-09-04T16:08:27",
+        "imageStop": "2009-09-04T18:08:40"
+      },
+      "toneMatch": {
+        "reference": "moon-lroc-nac-surveyor5-5m, niveau 12",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 38.905,
+        "regionMean": 0.0404192,
+        "samples": 589824,
+        "correlation": 0.925,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC controlled mosaic, Surveyor 5 landing site, 1.3 m (NAC_ROI_APOLLO11HIA_E010N0234 v1.3), tile edges completed with the 5 m mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2009-09-04T16:08:27Z",
+            "2009-09-04T18:08:40Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_APOLLO11HIA_E010N0234",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO11HIA/NAC_ROI_APOLLO11HIA_E010N0234.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-curiosity-landing-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018854_1755_ESP_018920_1755/ESP_018854_1755_RED_C_01_ORTHO.tif",
+        "bytes": 79062643,
+        "productId": "ESP_018854_1755_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018854_1755_ESP_018920_1755/ESP_018854_1755_RED_C_01_ORTHO.LBL",
+          "bytes": 5307
+        },
+        "window": {
+          "west": 137.336198,
+          "east": 137.456951,
+          "south": -4.658303,
+          "north": -4.457764
+        },
+        "sha256": "5d1babca898f154a61744ece557cf6736d2df35fa0553c6c1a24e3dca524fdac"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "mars-ctx-murray-v01-gale-5m",
+        "limit": {
+          "west": 137.3291015625,
+          "east": 137.4609375,
+          "south": -4.658203125,
+          "north": -4.4384765625
+        }
+      },
+      "levels": [
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.50691,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "Curiosity, before landing",
+        "imageStart": "2010-08-04T14:49:20Z",
+        "imageStop": "2010-08-04T14:49:25Z",
+        "incidenceDeg": 56.18,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "mars-ctx-murray-v01-gale-5m, niveau 13",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 90.148,
+        "regionMean": 177.841,
+        "samples": 2434370,
+        "correlation": 0.874,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, Curiosity, before landing, 1 m (ESP_018854_1755), tile edges completed with the 5 m mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2010-08-04T14:49:20Z",
+            "2010-08-04T14:49:25Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018854_1755_ESP_018920_1755/ESP_018854_1755_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-curiosity-mount-sharp-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_040770_1755_ESP_039280_1755/ESP_039280_1755_RED_C_01_ORTHO.tif",
+        "bytes": 55949160,
+        "productId": "ESP_039280_1755_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_040770_1755_ESP_039280_1755/ESP_039280_1755_RED_C_01_ORTHO.LBL",
+          "bytes": 5362
+        },
+        "window": {
+          "west": 137.335182,
+          "east": 137.442701,
+          "south": -4.792303,
+          "north": -4.658103
+        },
+        "sha256": "f7a5ba390230c51b3ea59f3d5326bcc5c0deedc9f1f8290e4fc99c825f8e3d4c"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "mars-ctx-murray-v01-gale-5m",
+        "limit": {
+          "west": 137.3291015625,
+          "east": 137.4609375,
+          "south": -4.833984375,
+          "north": -4.658203125
+        }
+      },
+      "levels": [
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.73261,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "Curiosity, foot of Mount Sharp",
+        "imageStart": "2014-12-13T04:58:02Z",
+        "imageStop": "2014-12-13T04:58:07Z",
+        "incidenceDeg": 50.58,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "mars-ctx-murray-v01-gale-5m, niveau 13",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 66.723,
+        "regionMean": 91.0748,
+        "samples": 1458625,
+        "correlation": 0.695,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, Curiosity, foot of Mount Sharp, 1 m (ESP_039280_1755), tile edges completed with the 5 m mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2014-12-13T04:58:02Z",
+            "2014-12-13T04:58:07Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_040770_1755_ESP_039280_1755/ESP_039280_1755_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
+    },
+    "mars-hirise-perseverance-1m": {
+      "body": "mars",
+      "region": true,
+      "publication": "landers-048",
+      "source": {
+        "format": "hirise-ortho-cog",
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045994_1985_ESP_046060_1985/ESP_045994_1985_RED_C_01_ORTHO.tif",
+        "bytes": 76566178,
+        "productId": "ESP_045994_1985_RED_C_01_ORTHO",
+        "label": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045994_1985_ESP_046060_1985/ESP_045994_1985_RED_C_01_ORTHO.LBL",
+          "bytes": 5432
+        },
+        "window": {
+          "west": 77.38338,
+          "east": 77.501095,
+          "south": 18.305194,
+          "north": 18.548491
+        },
+        "sha256": "3e081a80c795dd88b0331f17c63c1cc2dcd87c59dd0bcf14c779f8162cd99175"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {
+        "region": "mars-ctx-murray-v01-jezero-5m",
+        "limit": {
+          "west": 77.34375,
+          "east": 77.51953125,
+          "south": 18.28125,
+          "north": 18.5888671875
+        }
+      },
+      "levels": [
+        14,
+        15,
+        16
+      ],
+      "dnPerUnit": 0.59951,
+      "jpegQuality": 85,
+      "provenance": {
+        "site": "Perseverance, before landing",
+        "imageStart": "2016-05-19T08:25:36Z",
+        "imageStop": "2016-05-19T08:25:41Z",
+        "incidenceDeg": 47.58,
+        "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+      },
+      "toneMatch": {
+        "reference": "mars-ctx-murray-v01-jezero-5m, niveau 13",
+        "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 62.619,
+        "regionMean": 104.45,
+        "samples": 2856566,
+        "correlation": 0.493,
+        "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "HiRISE orthoimage, Perseverance, before landing, 1 m (ESP_045994_1985), tile edges completed with the 5 m mosaic",
+        "mission": "Mars Reconnaissance Orbiter",
+        "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+        "acquired": [
+          [
+            "2016-05-19T08:25:36Z",
+            "2016-05-19T08:25:41Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms",
+        "via": [
+          "https://www.uahirise.org/dtm/",
+          "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045994_1985_ESP_046060_1985/ESP_045994_1985_RED_C_01_ORTHO.tif"
+        ],
+        "providers": [
+          {
+            "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+            "roles": [
+              "producer"
+            ],
+            "url": "https://www.uahirise.org/"
+          }
+        ],
+        "verified": "2027-01-01"
+      }
     }
   }
 }

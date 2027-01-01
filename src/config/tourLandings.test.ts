@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import { AU_KM } from '@/core/satellites';
@@ -27,6 +28,60 @@ const after = (
 };
 const contact = (probe: string) =>
   surfaceContacts.contacts.find((c) => c.probe === probe)!;
+
+describe('« Retrouver les robots restés sur la Lune et sur Mars »', () => {
+  const list = steps('spot-the-landers');
+  let body = '';
+  const stops = list.flatMap((step) => {
+    if (step.kind === 'flyTo') body = step.body;
+    if (step.kind !== 'diveTo') return [];
+    return [landingSitesOf(body).find((s) => s.name === step.place)!];
+  });
+  const acquired = (id: string): string =>
+    (
+      JSON.parse(
+        readFileSync(`src/registry/products/tilesets/${id}.json`, 'utf8')
+      ) as { acquired: { interval: string[][] } }
+    ).acquired.interval[0]![0]!;
+  const hoursAfter = (image: string, landing: string) =>
+    (Date.parse(image) - Date.parse(landing)) / 3_600_000;
+
+  it('ne mène qu’à des engins lus sur l’image, ou qui y tombent, et dit l’année de leur arrivée', () => {
+    expect(stops.length).toBe(7);
+    for (const site of stops) {
+      expect(site.imageM!, site.name).toBeLessThan(1.5);
+      // Luna 24 tombe d'elle-même sur son point publié.
+      if (site.name !== 'Luna 24') expect(site.movedM).toBeGreaterThan(0);
+      for (const locale of LOCALES)
+        expect(after('spot-the-landers', site.name, locale)).toContain(
+          site.date.slice(0, 4)
+        );
+    }
+  });
+
+  it('les dates des photos dites sont celles des images servies', () => {
+    const change5 = landingSitesOf('moon').find((s) => s.name === "Chang'e 5")!;
+    expect(change5.date).toBe('2020-12-01');
+    expect(acquired('moon-lroc-nac-change5-120cm')).toMatch(/^2020-12-02/);
+    expect(
+      Math.round(
+        hoursAfter(
+          acquired('mars-hirise-phoenix-1m'),
+          // L'heure du contact, celle où « Se poser sur la Lune et sur Mars » place la scène.
+          '2008-05-25T23:38:38Z'
+        )
+      )
+    ).toBe(22);
+    expect(
+      Number(acquired('mars-hirise-viking1-1m').slice(0, 4)) -
+        Number(
+          landingSitesOf('mars')
+            .find((s) => s.name === 'Viking 1')!
+            .date.slice(0, 4)
+        )
+    ).toBe(30);
+  });
+});
 
 describe('les visites des atterrissages lointains', () => {
   it.each(['venus-titan-landings', 'touching-small-worlds'])(

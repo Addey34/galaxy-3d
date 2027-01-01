@@ -5,18 +5,18 @@
   "totals": {
     "regions": 29,
     "objects": 39054,
-    "bytes": 219867330
+    "bytes": 218950277
   },
   "regions": [
     {
       "id": "mars-hirise-becquerel-1m",
       "body": "mars",
-      "hash": "fc754c32ebf4",
-      "destination": "assets/imagery/mars-hirise-becquerel-1m/fc754c32ebf4/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-becquerel-1m/fc754c32ebf4/",
+      "hash": "46efdfb97973",
+      "destination": "assets/imagery/mars-hirise-becquerel-1m/46efdfb97973/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-becquerel-1m/46efdfb97973/",
       "mime": "image/jpeg",
       "count": 3285,
-      "totalBytes": 19003708,
+      "totalBytes": 18908808,
       "tilesPerLevel": {
         "8": 1,
         "9": 2,
@@ -34,17 +34,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-becquerel-1m/objects.json",
-      "inventorySha256": "7b81a062caf46132e6366bab5b579f92bb80f45cb607aaab2d02e20c1903fca7"
+      "inventorySha256": "a904d07391074c8982f985fc4cd475ce6878fc52bb2016ca823d6f2a579543f5"
     },
     {
       "id": "mars-hirise-candor-1m",
       "body": "mars",
-      "hash": "dcb8eb8812fd",
-      "destination": "assets/imagery/mars-hirise-candor-1m/dcb8eb8812fd/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-candor-1m/dcb8eb8812fd/",
+      "hash": "40f353e68c2d",
+      "destination": "assets/imagery/mars-hirise-candor-1m/40f353e68c2d/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-candor-1m/40f353e68c2d/",
       "mime": "image/jpeg",
       "count": 2127,
-      "totalBytes": 14933072,
+      "totalBytes": 14843448,
       "tilesPerLevel": {
         "8": 1,
         "9": 1,
@@ -62,17 +62,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-candor-1m/objects.json",
-      "inventorySha256": "cc6c043d1f4ea35ddd2d7c5046d06c844b0556831671bb95ce2af0385e8190e3"
+      "inventorySha256": "67f5caf9a48972db8c03edff93058ad94d77fea6f038bd49a8f612ca2c036060"
     },
     {
       "id": "mars-hirise-cerberus-1m",
       "body": "mars",
-      "hash": "c452938de4a7",
-      "destination": "assets/imagery/mars-hirise-cerberus-1m/c452938de4a7/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-cerberus-1m/c452938de4a7/",
+      "hash": "908a910845ce",
+      "destination": "assets/imagery/mars-hirise-cerberus-1m/908a910845ce/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-cerberus-1m/908a910845ce/",
       "mime": "image/jpeg",
       "count": 7056,
-      "totalBytes": 33571610,
+      "totalBytes": 33345675,
       "tilesPerLevel": {
         "8": 2,
         "9": 2,
@@ -90,17 +90,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-cerberus-1m/objects.json",
-      "inventorySha256": "3c0aabd724e20dc40c79253620304f4f01e872dff1205bdec7f41acb3a1eebb2"
+      "inventorySha256": "9e3017c719905a6c41353f23900646c7ddb80ef845f9f06a0d78f7ee22793111"
     },
     {
       "id": "mars-hirise-eberswalde-1m",
       "body": "mars",
-      "hash": "aa88716e565d",
-      "destination": "assets/imagery/mars-hirise-eberswalde-1m/aa88716e565d/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-eberswalde-1m/aa88716e565d/",
+      "hash": "b9e791ae0577",
+      "destination": "assets/imagery/mars-hirise-eberswalde-1m/b9e791ae0577/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-eberswalde-1m/b9e791ae0577/",
       "mime": "image/jpeg",
       "count": 6387,
-      "totalBytes": 30769380,
+      "totalBytes": 30656600,
       "tilesPerLevel": {
         "8": 2,
         "9": 2,
@@ -118,17 +118,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-eberswalde-1m/objects.json",
-      "inventorySha256": "1bfd861cfda919d276a27b2edb87416c0c6b991d618e77c57dd9d5ffceab567b"
+      "inventorySha256": "ca3382dad4996d356e60e562dbf1c76721f11b33fb96c789914d94c9690c2b46"
     },
     {
       "id": "mars-hirise-hale-1m",
       "body": "mars",
-      "hash": "efe4e60e1d99",
-      "destination": "assets/imagery/mars-hirise-hale-1m/efe4e60e1d99/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-hale-1m/efe4e60e1d99/",
+      "hash": "e4ec90bbedd0",
+      "destination": "assets/imagery/mars-hirise-hale-1m/e4ec90bbedd0/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-hale-1m/e4ec90bbedd0/",
       "mime": "image/jpeg",
       "count": 4168,
-      "totalBytes": 15441217,
+      "totalBytes": 15322680,
       "tilesPerLevel": {
         "8": 1,
         "9": 2,
@@ -146,17 +146,17 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-hale-1m/objects.json",
-      "inventorySha256": "e36d6bd044b5f4fe6a8205c8b74240e4d0b0283398cfa7342d167dacea561b17"
+      "inventorySha256": "2ec6b26f66c197fb3318e9a4732778af52c63579e1181acb7ce446b37478b968"
     },
     {
       "id": "mars-hirise-mawrth-1m",
       "body": "mars",
-      "hash": "9b9f1b43500a",
-      "destination": "assets/imagery/mars-hirise-mawrth-1m/9b9f1b43500a/",
-      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-mawrth-1m/9b9f1b43500a/",
+      "hash": "aa0de4dc607a",
+      "destination": "assets/imagery/mars-hirise-mawrth-1m/aa0de4dc607a/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-mawrth-1m/aa0de4dc607a/",
       "mime": "image/jpeg",
       "count": 5568,
-      "totalBytes": 39662194,
+      "totalBytes": 39386917,
       "tilesPerLevel": {
         "8": 2,
         "9": 2,
@@ -174,7 +174,7 @@
         "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0"
       ],
       "inventory": "scripts/pending-publication/mars-hirise-mawrth-1m/objects.json",
-      "inventorySha256": "895cda001e9143e1e072e71722c823b072389e90a1807a0f860c672ec0783104"
+      "inventorySha256": "c2c192e4421f9ff6f94be70ce2333535b49227765c517132298bcbfcc6b72339"
     },
     {
       "id": "mercury-messenger-aksakov-29m",

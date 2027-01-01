@@ -1,0 +1,123 @@
+{
+  "id": "mars-hirise-curiosity-mount-sharp-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_040770_1755_ESP_039280_1755/ESP_039280_1755_RED_C_01_ORTHO.tif",
+    "bytes": 55949160,
+    "sha256": "f7a5ba390230c51b3ea59f3d5326bcc5c0deedc9f1f8290e4fc99c825f8e3d4c",
+    "width": 6300,
+    "height": 7860,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_039280_1755_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 6300,
+    "productHeight": 12238,
+    "window": {
+      "west": 137.335182,
+      "east": 137.442701,
+      "south": -4.792303,
+      "north": -4.658103
+    },
+    "pixelsPerDegree": 58585.55467457033,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.000004726864570869793,
+      "MINIMUM_LATITUDE": -0.000010995034894101252,
+      "EASTERNMOST_LONGITUDE": 0.000016903470850593294,
+      "WESTERNMOST_LONGITUDE": 6.228794404705695e-7
+    }
+  },
+  "region": {
+    "bbox": [
+      137.3291015625,
+      -4.833984375,
+      137.4609375,
+      -4.658203125
+    ],
+    "levels": [
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-ctx-murray-v01-gale-5m",
+      "level": 13
+    },
+    "dnPerUnit": 0.73261,
+    "toneMatch": {
+      "reference": "mars-ctx-murray-v01-gale-5m, niveau 13",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 66.723,
+      "regionMean": 91.0748,
+      "samples": 1458625,
+      "correlation": 0.695,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 37011438,
+      "nullSamples": 12506562,
+      "meanReflectance": 91.06261304951188,
+      "maxReflectance": 254,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "14": {
+        "written": 192,
+        "skipped": 0,
+        "filled": 123
+      },
+      "15": {
+        "written": 768,
+        "skipped": 0,
+        "filled": 452
+      },
+      "16": {
+        "written": 3072,
+        "skipped": 0,
+        "filled": 1720
+      }
+    },
+    "probes": [
+      {
+        "level": 14,
+        "row": 8623,
+        "column": 28889
+      },
+      {
+        "level": 16,
+        "row": 34495,
+        "column": 115559
+      }
+    ],
+    "provenance": {
+      "site": "Curiosity, foot of Mount Sharp",
+      "imageStart": "2014-12-13T04:58:02Z",
+      "imageStop": "2014-12-13T04:58:07Z",
+      "incidenceDeg": 50.58,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 14,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "287364e3ace0",
+  "tileCount": 4032,
+  "totalBytes": 15195952
+}

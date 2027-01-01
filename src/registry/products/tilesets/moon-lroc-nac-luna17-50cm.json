@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "moon-lroc-nac-luna17-50cm",
+  "type": "tileset",
+  "body": "moon",
+  "title": "LROC NAC controlled mosaic, Luna 17 landing site, 0.5 m (NAC_ROI_LUNOKOD1LOA_E381N3246 v1.2), tile edges completed with the 5 m mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      -35.068359375,
+      38.188476563,
+      -34.936523438,
+      38.276367188
+    ]
+  },
+  "mission": "Lunar Reconnaissance Orbiter",
+  "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-luna17-50cm/b9ab70f4d086/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 13,
+    "maxLevel": 16
+  },
+  "publishedPixelsPerDegree": 60646.7,
+  "acquired": {
+    "interval": [
+      [
+        "2009-07-16T14:16:46Z",
+        "2011-01-27T08:26:08Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://lroc.im-ldi.com/about/terms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/moon-lroc-nac-luna17-50cm/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_LUNOKOD1LOA_E381N3246"
+    },
+    {
+      "rel": "via",
+      "href": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNOKOD1LOA/NAC_ROI_LUNOKOD1LOA_E381N3246.IMG"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2027-01-01"
+}

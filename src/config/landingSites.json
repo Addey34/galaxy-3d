@@ -4,14 +4,15 @@
     "moon": [
       {
         "name": "Surveyor 1",
-        "lat": -2.4745,
-        "lon": 316.6602,
+        "lat": -2.47471,
+        "lon": 316.65999,
         "date": "1966-06-02",
         "source": {
-          "label": "NASA NSSDCA",
+          "label": "NASA NSSDCA, LROC NAC (NASA/GSFC/Arizona State University)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 5
+        "movedM": 9,
+        "imageM": 0.5
       },
       {
         "name": "Surveyor 3",
@@ -33,7 +34,7 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 5
+        "imageM": 1.3
       },
       {
         "name": "Surveyor 6",
@@ -55,7 +56,7 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 2
+        "imageM": 0.5
       },
       {
         "name": "Apollo 11",
@@ -81,25 +82,27 @@
       },
       {
         "name": "Luna 16",
-        "lat": -0.5137,
-        "lon": 56.3638,
+        "lat": -0.51259,
+        "lon": 56.36385,
         "date": "1970-09-20",
         "source": {
-          "label": "NASA NSSDCA",
+          "label": "NASA NSSDCA, LROC NAC (NASA/GSFC/Arizona State University)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 2
+        "movedM": 34,
+        "imageM": 0.5
       },
       {
         "name": "Luna 17",
-        "lat": 38.23764,
-        "lon": 324.99837,
+        "lat": 38.23681,
+        "lon": 325.00055,
         "date": "1970-11-17",
         "source": {
-          "label": "NASA NSSDCA",
+          "label": "NASA NSSDCA, LROC NAC (NASA/GSFC/Arizona State University)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 5
+        "movedM": 58,
+        "imageM": 0.5
       },
       {
         "name": "Apollo 14",
@@ -132,7 +135,7 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 5
+        "imageM": 1.2
       },
       {
         "name": "Apollo 16",
@@ -165,7 +168,7 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 5
+        "imageM": 1.3
       },
       {
         "name": "Luna 23",
@@ -187,18 +190,19 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 2
+        "imageM": 0.5
       },
       {
         "name": "Chang'e 3",
-        "lat": 44.1214,
-        "lon": 340.4883,
+        "lat": 44.12105,
+        "lon": 340.48879,
         "date": "2013-12-14",
         "source": {
-          "label": "NASA NSSDCA",
+          "label": "NASA NSSDCA, LROC NAC (NASA/GSFC/Arizona State University)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 5
+        "movedM": 15,
+        "imageM": 1.6
       },
       {
         "name": "Chang'e 4",
@@ -209,18 +213,19 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 5
+        "imageM": 1.4
       },
       {
         "name": "Chang'e 5",
-        "lat": 43.0576,
-        "lon": 308.0839,
+        "lat": 43.05864,
+        "lon": 308.08523,
         "date": "2020-12-01",
         "source": {
-          "label": "NASA NSSDCA",
+          "label": "NASA NSSDCA, LROC NAC (NASA/GSFC/Arizona State University)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 5
+        "movedM": 43,
+        "imageM": 1.2
       },
       {
         "name": "Chandrayaan-3",
@@ -231,7 +236,7 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 3
+        "imageM": 1
       },
       {
         "name": "SLIM",
@@ -242,7 +247,7 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 3
+        "imageM": 0.9
       },
       {
         "name": "Odysseus",
@@ -257,14 +262,15 @@
       },
       {
         "name": "Chang'e 6",
-        "lat": -41.6385,
-        "lon": 206.0148,
+        "lat": -41.6383,
+        "lon": 206.01441,
         "date": "2024-06-01",
         "source": {
-          "label": "NASA NSSDCA",
+          "label": "NASA NSSDCA, LROC NAC (NASA/GSFC/Arizona State University)",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 4
+        "movedM": 11,
+        "imageM": 1.1
       },
       {
         "name": "Blue Ghost 1",
@@ -275,7 +281,7 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": 4
+        "imageM": 1.1
       },
       {
         "name": "Athena (IM-2)",
@@ -292,34 +298,37 @@
     "mars": [
       {
         "name": "Viking 1",
-        "lat": 22.269,
-        "lon": 312.049,
+        "lat": 22.27293,
+        "lon": 312.04856,
         "date": "1976-07-20",
+        "movedM": 234,
         "source": {
-          "label": "NASA PDS, Orbital Data Explorer",
-          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+          "label": "HiRISE PSP_001521_2025, NASA/JPL-Caltech/University of Arizona",
+          "url": "https://science.nasa.gov/photojournal/viking-lander-1-thomas-a-mutch-memorial-station-imaged-from-orbit/"
         },
         "imageM": 1
       },
       {
         "name": "Viking 2",
-        "lat": 47.668,
-        "lon": 134.28,
+        "lat": 47.669,
+        "lon": 134.2802,
         "date": "1976-09-03",
+        "movedM": 60,
         "source": {
-          "label": "NASA PDS, Orbital Data Explorer",
-          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+          "label": "HiRISE PSP_001501_2280, NASA/JPL-Caltech/University of Arizona",
+          "url": "https://science.nasa.gov/photojournal/viking-lander-2-gerald-a-soffen-memorial-station-imaged-from-orbit/"
         },
         "imageM": 1.1
       },
       {
         "name": "Mars Pathfinder",
-        "lat": 19.095,
-        "lon": 326.747,
+        "lat": 19.07387,
+        "lon": 326.74138,
         "date": "1997-07-04",
+        "movedM": 1292,
         "source": {
-          "label": "NASA PDS, Orbital Data Explorer",
-          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+          "label": "HiRISE PSP_001890_1995, NASA/JPL-Caltech/University of Arizona",
+          "url": "https://science.nasa.gov/photojournal/mars-pathfinder-landing-site-and-surroundings/"
         },
         "imageM": 1
       },
@@ -358,12 +367,13 @@
       },
       {
         "name": "Phoenix",
-        "lat": 68.22,
-        "lon": 234.25,
+        "lat": 68.21782,
+        "lon": 234.25009,
         "date": "2008-05-25",
+        "movedM": 129,
         "source": {
-          "label": "NASA PDS, Orbital Data Explorer",
-          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+          "label": "HiRISE PSP_008591_2485, NASA/JPL-Caltech/University of Arizona",
+          "url": "https://www.uahirise.org/dtm/"
         },
         "imageM": 1
       },
@@ -376,7 +386,7 @@
           "label": "NASA/JPL-Caltech, Curiosity",
           "url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints.json"
         },
-        "imageM": 5
+        "imageM": 1
       },
       {
         "name": "InSight",
@@ -398,7 +408,7 @@
           "label": "NASA/JPL-Caltech, Perseverance",
           "url": "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json"
         },
-        "imageM": 5
+        "imageM": 1
       },
       {
         "name": "Zhurong",

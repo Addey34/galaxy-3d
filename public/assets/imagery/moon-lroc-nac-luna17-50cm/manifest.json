@@ -1,0 +1,128 @@
+{
+  "id": "moon-lroc-nac-luna17-50cm",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNOKOD1LOA/NAC_ROI_LUNOKOD1LOA_E381N3246.IMG",
+    "bytes": 1531525680,
+    "sha256": "2eb5f43dcb838182b443c68654838ba70a74251e95f16fbf4ddbc59be2ffc863",
+    "width": 6264,
+    "height": 5338,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_LUNOKOD1LOA_E381N3246",
+    "productVersion": "v1.2",
+    "productCreated": "2011-03-11T00:51:23",
+    "productWidth": 71580,
+    "productHeight": 99017,
+    "window": {
+      "west": -35.0684253,
+      "east": -34.9364575,
+      "south": 38.1884106,
+      "north": 38.2764331
+    },
+    "rows": {
+      "first": 39795,
+      "count": 5348
+    },
+    "pixelsPerDegree": 60646.700848299,
+    "standardParallel": 38.5,
+    "centerLongitude": 0,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.000004263439407736769,
+      "MINIMUM_LATITUDE": 0.000009206740678280312,
+      "WESTERNMOST_LONGITUDE": -0.0000067535403331930866,
+      "EASTERNMOST_LONGITUDE": -0.000013831081503212772
+    }
+  },
+  "region": {
+    "bbox": [
+      -35.068359375,
+      38.1884765625,
+      -34.9365234375,
+      38.2763671875
+    ],
+    "levels": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "moon-lroc-nac-luna17-5m",
+      "level": 12
+    },
+    "dnPerUnit": 46.813,
+    "toneMatch": {
+      "reference": "moon-lroc-nac-luna17-5m, niveau 12",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 46.106,
+      "regionMean": 0.984884,
+      "samples": 393216,
+      "correlation": 0.902,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 33437232,
+      "nullSamples": 0,
+      "meanReflectance": 0.984921145286074,
+      "maxReflectance": 3.6328110694885254,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0.000011544017758407753
+    },
+    "tilesPerLevel": {
+      "13": {
+        "written": 24,
+        "skipped": 0
+      },
+      "14": {
+        "written": 96,
+        "skipped": 0
+      },
+      "15": {
+        "written": 384,
+        "skipped": 0
+      },
+      "16": {
+        "written": 1536,
+        "skipped": 0
+      }
+    },
+    "probes": [
+      {
+        "level": 13,
+        "row": 2355,
+        "column": 6598
+      },
+      {
+        "level": 16,
+        "row": 18847,
+        "column": 52791
+      }
+    ],
+    "provenance": {
+      "site": "Luna 17 landing site",
+      "imageStart": "2009-07-16T14:16:46",
+      "imageStop": "2011-01-27T08:26:08"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 13,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "b9ab70f4d086",
+  "tileCount": 2040,
+  "totalBytes": 8767943
+}

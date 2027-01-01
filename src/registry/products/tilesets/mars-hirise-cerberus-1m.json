@@ -18,7 +18,7 @@
   "mission": "Mars Reconnaissance Orbiter",
   "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
   "service": {
-    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-cerberus-1m/c452938de4a7/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-cerberus-1m/908a910845ce/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
     "style": "default",
     "tileMatrixSet": "galaxy-eq2x1",
     "format": "image/jpeg",

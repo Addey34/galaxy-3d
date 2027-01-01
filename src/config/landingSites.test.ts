@@ -7,6 +7,7 @@ import type { NamedFeature } from '@/core/gazetteer';
 import {
   IMPACT_FRAME_KM,
   IMPACT_POINT_CODE,
+  LANDER_FRAME_KM,
   LANDING_FRAME_KM,
   impactPointsOf,
   LANDING_SITE_CODE,
@@ -122,6 +123,16 @@ describe.each(BODIES)('%s : la liste des noms', (body) => {
 
   it('aucun atterrissage ne porte le nom d’un impact', () => {
     expect(new Set(sites.map((s) => s.name)).size).toBe(sites.length);
+  });
+
+  it('un engin se cadre d’autant plus près que son image est fine', () => {
+    const merged = withLandingSites(body, []);
+    for (const s of landingSitesOf(body)) {
+      const image = s.imageM ?? Infinity;
+      expect(merged.find((f) => f.name === s.name)?.diameterKm, s.name).toBe(
+        s.frameKm ?? (image < 2 ? LANDER_FRAME_KM : LANDING_FRAME_KM)
+      );
+    }
   });
 
   it('un impact sous une image fine se cadre de plus près, un petit monde aussi', () => {

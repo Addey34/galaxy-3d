@@ -1,0 +1,123 @@
+{
+  "id": "mars-hirise-curiosity-landing-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018854_1755_ESP_018920_1755/ESP_018854_1755_RED_C_01_ORTHO.tif",
+    "bytes": 79062643,
+    "sha256": "5d1babca898f154a61744ece557cf6736d2df35fa0553c6c1a24e3dca524fdac",
+    "width": 7075,
+    "height": 11746,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_018854_1755_RED_C_01_ORTHO",
+    "productVersion": "1.0",
+    "productCreated": null,
+    "productWidth": 7075,
+    "productHeight": 15040,
+    "window": {
+      "west": 137.336198,
+      "east": 137.456951,
+      "south": -4.658303,
+      "north": -4.457764
+    },
+    "pixelsPerDegree": 58585.554674571395,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.0000015087252291934306,
+      "MINIMUM_LATITUDE": -0.000006601369331171725,
+      "EASTERNMOST_LONGITUDE": 0.000017017932350427145,
+      "WESTERNMOST_LONGITUDE": 0.0000068604427951868274
+    }
+  },
+  "region": {
+    "bbox": [
+      137.3291015625,
+      -4.658203125,
+      137.4609375,
+      -4.4384765625
+    ],
+    "levels": [
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-ctx-murray-v01-gale-5m",
+      "level": 13
+    },
+    "dnPerUnit": 0.50691,
+    "toneMatch": {
+      "reference": "mars-ctx-murray-v01-gale-5m, niveau 13",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 90.148,
+      "regionMean": 177.841,
+      "samples": 2434370,
+      "correlation": 0.874,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 61683984,
+      "nullSamples": 21418966,
+      "meanReflectance": 177.74515520917066,
+      "maxReflectance": 254,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "14": {
+        "written": 240,
+        "skipped": 0,
+        "filled": 118
+      },
+      "15": {
+        "written": 960,
+        "skipped": 0,
+        "filled": 415
+      },
+      "16": {
+        "written": 3840,
+        "skipped": 0,
+        "filled": 1559
+      }
+    },
+    "probes": [
+      {
+        "level": 14,
+        "row": 8605,
+        "column": 28889
+      },
+      {
+        "level": 16,
+        "row": 34423,
+        "column": 115559
+      }
+    ],
+    "provenance": {
+      "site": "Curiosity, before landing",
+      "imageStart": "2010-08-04T14:49:20Z",
+      "imageStop": "2010-08-04T14:49:25Z",
+      "incidenceDeg": 56.18,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 14,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "e53b7e77f972",
+  "tileCount": 5040,
+  "totalBytes": 15161004
+}

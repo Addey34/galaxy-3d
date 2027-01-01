@@ -18,7 +18,7 @@
   "mission": "Mars Reconnaissance Orbiter",
   "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
   "service": {
-    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-eberswalde-1m/aa88716e565d/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-eberswalde-1m/b9e791ae0577/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
     "style": "default",
     "tileMatrixSet": "galaxy-eq2x1",
     "format": "image/jpeg",

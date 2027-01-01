@@ -1,0 +1,123 @@
+{
+  "id": "mars-hirise-perseverance-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045994_1985_ESP_046060_1985/ESP_045994_1985_RED_C_01_ORTHO.tif",
+    "bytes": 76566178,
+    "sha256": "3e081a80c795dd88b0331f17c63c1cc2dcd87c59dd0bcf14c779f8162cd99175",
+    "width": 6864,
+    "height": 14175,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_045994_1985_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 6864,
+    "productHeight": 14175,
+    "window": {
+      "west": 77.38338,
+      "east": 77.501095,
+      "south": 18.305194,
+      "north": 18.548491
+    },
+    "pixelsPerDegree": 58309.48303958761,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.0000033254569089535835,
+      "MINIMUM_LATITUDE": -0.0000051736197939078465,
+      "EASTERNMOST_LONGITUDE": 0.0000012835742069228218,
+      "WESTERNMOST_LONGITUDE": -8.77761323181403e-7
+    }
+  },
+  "region": {
+    "bbox": [
+      77.34375,
+      18.28125,
+      77.51953125,
+      18.5888671875
+    ],
+    "levels": [
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-ctx-murray-v01-jezero-5m",
+      "level": 13
+    },
+    "dnPerUnit": 0.59951,
+    "toneMatch": {
+      "reference": "mars-ctx-murray-v01-jezero-5m, niveau 13",
+      "method": "facteur = niveau moyen de la région plus large / valeur moyenne de l'image réduite à sa maille, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 62.619,
+      "regionMean": 104.45,
+      "samples": 2856566,
+      "correlation": 0.493,
+      "note": "Appariement de continuité à la région qui l'entoure (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 71686601,
+      "nullSamples": 25610599,
+      "meanReflectance": 104.41733626064932,
+      "maxReflectance": 259,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "14": {
+        "written": 448,
+        "skipped": 0,
+        "filled": 309
+      },
+      "15": {
+        "written": 1792,
+        "skipped": 0,
+        "filled": 1161
+      },
+      "16": {
+        "written": 7168,
+        "skipped": 0,
+        "filled": 4509
+      }
+    },
+    "probes": [
+      {
+        "level": 14,
+        "row": 6513,
+        "column": 23431
+      },
+      {
+        "level": 16,
+        "row": 26055,
+        "column": 93727
+      }
+    ],
+    "provenance": {
+      "site": "Perseverance, before landing",
+      "imageStart": "2016-05-19T08:25:36Z",
+      "imageStop": "2016-05-19T08:25:41Z",
+      "incidenceDeg": 47.58,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 14,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "128c927f9832",
+  "tileCount": 9408,
+  "totalBytes": 32221109
+}
