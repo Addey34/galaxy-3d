@@ -1,0 +1,45 @@
+.bi-launches-legend {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+  padding: 0;
+  list-style: none;
+}
+.bi-launches-legend[hidden] {
+  display: none;
+}
+.bi-launches-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.bi-launches-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.bi-launches-chart {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+.bi-launches-chart[hidden] {
+  display: none;
+}
+.bi-launches-chart rect {
+  fill: #6ec1ff;
+}
+.bi-launches-chart .bi-launches-bar-now {
+  fill: #ffb24a;
+}
+.bi-launches-year {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+}
+.bi-launches-year input {
+  width: 100%;
+  margin: 0;
+  accent-color: rgb(var(--accent));
+}

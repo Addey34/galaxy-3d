@@ -65,6 +65,7 @@ function makeHost(overrides: Partial<TourRuntimeHost> = {}): TourRuntimeHost {
     showLightning: vi.fn(() => Promise.resolve(true)),
     showEruptions: vi.fn(() => Promise.resolve(true)),
     showSeaLevel: vi.fn(() => Promise.resolve(true)),
+    showLaunches: vi.fn(() => Promise.resolve(true)),
     showTsunamis: vi.fn(() => Promise.resolve(true)),
     showTransit: vi.fn(() => Promise.resolve()),
     showAncientEarth: vi.fn(() => Promise.resolve(true)),

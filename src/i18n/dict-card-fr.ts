@@ -2851,6 +2851,61 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Si vous entendez le tonnerre, la foudre peut déjà vous atteindre. Aucun endroit n’est sûr dehors : rentrez à l’abri.',
   // fin de la foudre
   // ── les grandes éruptions (lot 69) ──
+  'launches.label': 'D’où partent les fusées',
+  'launches.reading': 'Lecture de la liste des lancements.',
+  'launches.failed':
+    'La liste des lancements n’a pas pu être lue. Fermez et rouvrez pour réessayer.',
+  'launches.lead':
+    'Depuis {year}, {total} fusées ont essayé de mettre quelque chose en orbite, ou de l’envoyer plus loin encore. Elles sont parties de {sites} endroits.',
+  'launches.show': 'Les montrer sur le globe',
+  'launches.key.total': 'Tous les lancements depuis {year}',
+  'launches.key.year': 'Ceux de l’année montrée',
+  'launches.pick': 'Aller à une base',
+  'launches.pick.none': 'Aucune',
+  'launches.option': '{site} ({country}) : {total}',
+  'launches.sea': 'En mer',
+  'launches.plate': '{year} : {count} lancements',
+  'launches.slider': 'Année',
+  'launches.year': 'Lancements en {year} : {count}.',
+  'launches.chart':
+    'Les lancements année par année. Le plus : {count}, en {year}.',
+  'launches.chart.site':
+    '{site}, année par année. Le plus : {count}, en {year}.',
+  'launches.play': 'Dérouler les années',
+  'launches.pause': 'Pause',
+  'launches.fact.count': 'Lancements : {total}, dont {failed} ratés.',
+  'launches.fact.first': 'Premier succès : {day}, avec une fusée {rocket}.',
+  'launches.fact.none': 'Aucun n’a encore réussi.',
+  'launches.fact.speed':
+    'Comme la Terre tourne, le sol avance ici vers l’est à {speed} : un élan pour une fusée qui part de ce côté.',
+  'launches.story.baikonur':
+    'Le premier satellite, Spoutnik, est parti d’ici le 4 octobre 1957. La première personne dans l’espace, Youri Gagarine, aussi, le 12 avril 1961, du même pas de tir.',
+  'launches.story.canaveral':
+    'Apollo 11 est parti d’ici pour la Lune le 16 juillet 1969, avec trois personnes à bord. Le centre spatial Kennedy, juste à côté, est compté avec.',
+  'launches.story.plesetsk':
+    'Aucun autre endroit n’a vu autant de départs : {total}. L’année la plus chargée, il y en a eu {count}, plus d’un par semaine.',
+  'launches.story.vandenberg':
+    'D’ici, la plupart des fusées partent vers le sud, au-dessus de l’océan, pour mettre des satellites sur un chemin qui passe au-dessus des pôles.',
+  'launches.story.kourou':
+    'La base de l’Europe, tout près de l’équateur. La première fusée Ariane est partie d’ici le 24 décembre 1979, et le télescope James Webb le 25 décembre 2021.',
+  'launches.story.jiuquan':
+    'Le premier satellite chinois est parti d’ici le 24 avril 1970, et la première personne envoyée dans l’espace par la Chine, Yang Liwei, le 15 octobre 2003.',
+  'launches.story.sriharikota':
+    'Une île de la côte est de l’Inde. Chandrayaan-1, la première sonde indienne vers la Lune, est partie d’ici le 22 octobre 2008.',
+  'launches.story.mahia':
+    'Une seule sorte de fusée part d’ici, l’Electron. La base appartient à la société qui la fabrique, Rocket Lab.',
+  'launches.story.starbase':
+    'C’est d’ici que part le Starship. Le catalogue ne compte pas ses trois premiers vols, qui ne visaient pas l’orbite.',
+  'launches.story.sea-launch':
+    'Pas de terre ici : les fusées partaient d’une plateforme flottant sur le Pacifique, en plein sur l’équateur, là où la Terre tourne le plus vite.',
+  'launches.story.san-marco':
+    'Deux plateformes italiennes posées dans la mer, au large du Kenya. Neuf satellites en sont partis entre 1967 et 1988.',
+  'launches.story.hammaguir':
+    'Dans le Sahara, en Algérie. La France a mis d’ici son premier satellite en orbite, le 26 novembre 1965. C’était le troisième pays à le faire avec sa propre fusée, après l’Union soviétique et les États-Unis.',
+  'launches.story.woomera':
+    'Un désert du sud de l’Australie. WRESAT, le premier satellite du pays, est parti d’ici le 29 novembre 1967.',
+  'launches.note':
+    'Compte arrêté au {last}, échecs compris. Ne sont pas comptées les fusées qui ne visaient pas l’orbite, ni celles qui ont explosé avant de quitter le sol. Une fusée lâchée par un avion est comptée là d’où l’avion a décollé. En mer, la place est approximative.',
   'sea.label': 'La mer qui monte et qui descend',
   'sea.reading': 'Lecture de la carte des fonds marins.',
   'sea.failed':

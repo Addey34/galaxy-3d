@@ -85,6 +85,7 @@ import { landChange } from '@/core/seaLevel';
 import { ICE_JET_FILE } from './iceJetFile';
 import { ERUPTION_FILE } from './eruptionFile';
 import { SEA_LEVEL_FILE } from './seaLevelFile';
+import { LAUNCH_FILE } from './launchFile';
 import { EARTH_LIGHTNING, JUPITER_LIGHTNING } from './lightningFile';
 import { TSUNAMI_FILE } from './tsunamiFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
@@ -2543,6 +2544,40 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Pour les ${waveTold} tsunamis racontés un par un, Galaxy calcule la route de la vague avec la seule profondeur de la mer (${waveDepths}), puis la compare aux marégraphes ; la fiche de la Terre donne l’écart. Une heure relevée passe toujours avant une heure calculée. Autres faits : ${waveFacts}.`,
         es: `Para los ${waveTold} tsunamis contados uno a uno, Galaxy calcula el camino de la ola solo con la profundidad del mar (${waveDepths}) y luego lo compara con los mareógrafos; la ficha de la Tierra da la diferencia. Una hora medida siempre va antes que una calculada. Otros datos: ${waveFacts}.`,
         'pt-BR': `Para os ${waveTold} tsunamis contados um a um, o Galaxy calcula o caminho da onda só com a profundidade do mar (${waveDepths}) e depois o compara com os marégrafos; a ficha da Terra dá a diferença. Uma hora medida sempre vem antes de uma calculada. Outros fatos: ${waveFacts}.`,
+      })}</p>`
+    )
+  );
+  const [launchRead, launchLast] = [
+    LAUNCH_FILE.retrieved,
+    LAUNCH_FILE.last,
+  ].map((day) => formatIsoDay(day, locale, INTL_LOCALE[locale]));
+  const [launchTotal, launchFailed, launchSites] = [
+    LAUNCH_FILE.total,
+    LAUNCH_FILE.failed,
+    LAUNCH_FILE.sites.length,
+  ].map((count) => count.toLocaleString(INTL_LOCALE[locale]));
+  const launchCatalogue = link(
+    LAUNCH_FILE.source,
+    'GCAT (J. McDowell, planet4589.org/space/gcat)'
+  );
+  const launchPages = [
+    link(LAUNCH_FILE.pages.south, 'The Planetary Society'),
+    link(LAUNCH_FILE.pages.platform, 'ASI'),
+  ] as const;
+  sections.push(
+    docSection(
+      'launches',
+      L({
+        en: 'Where rockets leave from',
+        fr: 'D’où partent les fusées',
+        es: 'De dónde salen los cohetes',
+        'pt-BR': 'De onde partem os foguetes',
+      }),
+      `<p>${L({
+        en: `Every launch meant for orbit or deep space since ${LAUNCH_FILE.firstYear}, from the catalogue ${launchCatalogue}, CC BY, in its edition of ${launchRead}: ${launchTotal} launches up to ${launchLast}, ${launchFailed} of them failed, from ${launchSites} places. Galaxy groups the successive names of one place, and puts it at the middle of the launch pads used. A rocket that blew up before leaving the ground is not counted. The speed of the ground is computed from the latitude. The way south from Vandenberg is described by ${launchPages[0]}, the platforms off Kenya by ${launchPages[1]}.`,
+        fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
+        es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
+        'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
       })}</p>`
     )
   );

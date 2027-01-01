@@ -1,0 +1,159 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "rocket-ports",
+  "title": {
+    "en": "Where rockets leave from",
+    "fr": "D’où partent les fusées",
+    "es": "De dónde salen los cohetes",
+    "pt-BR": "De onde partem os foguetes"
+  },
+  "steps": [
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showLaunches",
+      "year": 2026
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Since 1957, more than 7,400 rockets have tried to put something into orbit or to send it farther still. They left from 45 places. The bigger the blue circle, the more rockets. In orange, those of 2026.",
+        "fr": "Depuis 1957, plus de 7 400 fusées ont essayé de mettre quelque chose en orbite, ou de l’envoyer plus loin encore. Elles sont parties de 45 endroits. Plus le rond bleu est grand, plus il y a eu de fusées. En orange, celles de 2026.",
+        "es": "Desde 1957, más de 7400 cohetes han intentado poner algo en órbita o enviarlo aún más lejos. Salieron de 45 lugares. Cuanto más grande es el círculo azul, más cohetes. En naranja, los de 2026.",
+        "pt-BR": "Desde 1957, mais de 7.400 foguetes tentaram pôr algo em órbita ou enviá-lo ainda mais longe. Eles partiram de 45 lugares. Quanto maior o círculo azul, mais foguetes. Em laranja, os de 2026."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T07:30:00Z"
+      }
+    },
+    {
+      "kind": "showLaunches",
+      "year": 1961,
+      "site": "baikonur"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Baikonur, in Kazakhstan. On 4 October 1957 the first satellite, Sputnik, left from here. On 12 April 1961 the first person in space, Yuri Gagarin, left from the same launch pad.",
+        "fr": "Baïkonour, au Kazakhstan. Le 4 octobre 1957, le premier satellite, Spoutnik, est parti d’ici. Le 12 avril 1961, la première personne dans l’espace, Youri Gagarine, est partie du même pas de tir.",
+        "es": "Baikonur, en Kazajistán. El 4 de octubre de 1957 salió de aquí el primer satélite, Sputnik. El 12 de abril de 1961, la primera persona en el espacio, Yuri Gagarin, salió de la misma plataforma.",
+        "pt-BR": "Baikonur, no Cazaquistão. Em 4 de outubro de 1957, o primeiro satélite, o Sputnik, partiu daqui. Em 12 de abril de 1961, a primeira pessoa no espaço, Iuri Gagarin, partiu da mesma plataforma."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-04-18T17:00:00Z"
+      }
+    },
+    {
+      "kind": "showLaunches",
+      "year": 1969,
+      "site": "canaveral"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Cape Canaveral, in Florida. On 16 July 1969, Apollo 11 left from here for the Moon, with three people on board.",
+        "fr": "Le cap Canaveral, en Floride. Le 16 juillet 1969, Apollo 11 est parti d’ici pour la Lune, avec trois personnes à bord.",
+        "es": "Cabo Cañaveral, en Florida. El 16 de julio de 1969 salió de aquí Apolo 11 hacia la Luna, con tres personas a bordo.",
+        "pt-BR": "Cabo Canaveral, na Flórida. Em 16 de julho de 1969, a Apollo 11 partiu daqui para a Lua, com três pessoas a bordo."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T15:00:00Z"
+      }
+    },
+    {
+      "kind": "showLaunches",
+      "year": 2021,
+      "site": "kourou"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Kourou, in French Guiana, near the equator. As the Earth turns, the ground here moves east at 1,670 km/h: a good push for a rocket. The James Webb telescope left from here on 25 December 2021.",
+        "fr": "Kourou, en Guyane, près de l’équateur. Comme la Terre tourne, le sol avance ici vers l’est à 1 670 km/h : un bon élan pour une fusée. Le télescope James Webb est parti d’ici le 25 décembre 2021.",
+        "es": "Kurú, en la Guayana Francesa, cerca del ecuador. Como la Tierra gira, aquí el suelo avanza hacia el este a 1670 km/h: un buen impulso para un cohete. El telescopio James Webb salió de aquí el 25 de diciembre de 2021.",
+        "pt-BR": "Kourou, na Guiana Francesa, perto do equador. Como a Terra gira, aqui o solo avança para o leste a 1.670 km/h: um bom impulso para um foguete. O telescópio James Webb partiu daqui em 25 de dezembro de 2021."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T09:00:00Z"
+      }
+    },
+    {
+      "kind": "showLaunches",
+      "year": 1977,
+      "site": "plesetsk"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Plesetsk, in the north of Russia. So far from the equator, the ground moves at only 760 km/h. Yet no other place has seen so many launches: 1,690 rockets.",
+        "fr": "Plessetsk, dans le nord de la Russie. Si loin de l’équateur, le sol n’avance qu’à 760 km/h. Pourtant, aucun autre endroit n’a vu autant de départs : 1 690 fusées.",
+        "es": "Plesetsk, en el norte de Rusia. Tan lejos del ecuador, el suelo solo avanza a 760 km/h. Sin embargo, ningún otro lugar ha visto tantos lanzamientos: 1690 cohetes.",
+        "pt-BR": "Plesetsk, no norte da Rússia. Tão longe do equador, o solo avança a apenas 760 km/h. Mesmo assim, nenhum outro lugar viu tantos lançamentos: 1.690 foguetes."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T20:00:00Z"
+      }
+    },
+    {
+      "kind": "showLaunches",
+      "year": 2026,
+      "site": "vandenberg"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Vandenberg, in California. From here most rockets go south, over the ocean, to put satellites on a path that passes over the poles.",
+        "fr": "Vandenberg, en Californie. D’ici, la plupart des fusées partent vers le sud, au-dessus de l’océan, pour mettre des satellites sur un chemin qui passe au-dessus des pôles.",
+        "es": "Vandenberg, en California. Desde aquí, la mayoría de los cohetes van hacia el sur, sobre el océano, para poner satélites en un camino que pasa sobre los polos.",
+        "pt-BR": "Vandenberg, na Califórnia. Daqui, a maioria dos foguetes vai para o sul, sobre o oceano, para pôr satélites num caminho que passa sobre os polos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T12:00:00Z"
+      }
+    },
+    {
+      "kind": "showLaunches",
+      "year": 1957,
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Now watch the years go by. There were 54 launches in 2004 and 329 in 2025. More than half of those of 2025 left from Cape Canaveral and Vandenberg.",
+        "fr": "Regardez maintenant passer les années. Il y a eu 54 lancements en 2004, et 329 en 2025. Plus de la moitié de ceux de 2025 sont partis du cap Canaveral et de Vandenberg.",
+        "es": "Mire ahora pasar los años. Hubo 54 lanzamientos en 2004 y 329 en 2025. Más de la mitad de los de 2025 salieron de Cabo Cañaveral y de Vandenberg.",
+        "pt-BR": "Veja agora os anos passarem. Houve 54 lançamentos em 2004 e 329 em 2025. Mais da metade dos de 2025 partiram do Cabo Canaveral e de Vandenberg."
+      }
+    }
+  ]
+}

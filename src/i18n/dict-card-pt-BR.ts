@@ -2825,6 +2825,59 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Se você ouve o trovão, o raio já pode atingir você. Nenhum lugar ao ar livre é seguro: entre em um abrigo.',
   // fin de la foudre
   // ── les grandes éruptions (lot 69) ──
+  'launches.label': 'De onde partem os foguetes',
+  'launches.reading': 'Lendo a lista de lançamentos.',
+  'launches.failed':
+    'Não foi possível ler a lista de lançamentos. Feche e abra de novo para tentar outra vez.',
+  'launches.lead':
+    'Desde {year}, {total} foguetes tentaram pôr algo em órbita ou enviá-lo ainda mais longe. Eles partiram de {sites} lugares.',
+  'launches.show': 'Mostrar no globo',
+  'launches.key.total': 'Todos os lançamentos desde {year}',
+  'launches.key.year': 'Os do ano mostrado',
+  'launches.pick': 'Ir a uma base',
+  'launches.pick.none': 'Nenhuma',
+  'launches.option': '{site} ({country}): {total}',
+  'launches.sea': 'No mar',
+  'launches.plate': '{year}: {count} lançamentos',
+  'launches.slider': 'Ano',
+  'launches.year': 'Lançamentos em {year}: {count}.',
+  'launches.chart': 'Os lançamentos ano a ano. O máximo: {count}, em {year}.',
+  'launches.chart.site': '{site}, ano a ano. O máximo: {count}, em {year}.',
+  'launches.play': 'Passar os anos',
+  'launches.pause': 'Pausa',
+  'launches.fact.count': 'Lançamentos: {total}, dos quais {failed} falharam.',
+  'launches.fact.first': 'Primeiro sucesso: {day}, com um foguete {rocket}.',
+  'launches.fact.none': 'Nenhum teve sucesso até agora.',
+  'launches.fact.speed':
+    'Como a Terra gira, aqui o solo avança para o leste a {speed}: um impulso para um foguete que parta para esse lado.',
+  'launches.story.baikonur':
+    'O primeiro satélite, o Sputnik, partiu daqui em 4 de outubro de 1957. A primeira pessoa no espaço, Iuri Gagarin, também, em 12 de abril de 1961, da mesma plataforma.',
+  'launches.story.canaveral':
+    'A Apollo 11 partiu daqui para a Lua em 16 de julho de 1969, com três pessoas a bordo. O centro espacial Kennedy, logo ao lado, é contado junto.',
+  'launches.story.plesetsk':
+    'Nenhum outro lugar viu tantos lançamentos: {total}. No ano mais movimentado foram {count}, mais de um por semana.',
+  'launches.story.vandenberg':
+    'Daqui, a maioria dos foguetes vai para o sul, sobre o oceano, para pôr satélites num caminho que passa sobre os polos.',
+  'launches.story.kourou':
+    'A base da Europa, bem perto do equador. O primeiro foguete Ariane partiu daqui em 24 de dezembro de 1979, e o telescópio James Webb em 25 de dezembro de 2021.',
+  'launches.story.jiuquan':
+    'O primeiro satélite chinês partiu daqui em 24 de abril de 1970, e a primeira pessoa que a China enviou ao espaço, Yang Liwei, em 15 de outubro de 2003.',
+  'launches.story.sriharikota':
+    'Uma ilha na costa leste da Índia. A Chandrayaan-1, a primeira sonda indiana à Lua, partiu daqui em 22 de outubro de 2008.',
+  'launches.story.mahia':
+    'Daqui parte um só modelo de foguete, o Electron. A base é da empresa que o fabrica, a Rocket Lab.',
+  'launches.story.starbase':
+    'É daqui que parte o Starship. O catálogo não conta seus três primeiros voos, que não visavam a órbita.',
+  'launches.story.sea-launch':
+    'Aqui não há terra: os foguetes partiam de uma plataforma flutuando no Pacífico, bem no equador, onde a Terra gira mais depressa.',
+  'launches.story.san-marco':
+    'Duas plataformas italianas apoiadas no mar, diante do Quênia. Nove satélites partiram delas entre 1967 e 1988.',
+  'launches.story.hammaguir':
+    'No Saara, na Argélia. A França pôs daqui seu primeiro satélite em órbita em 26 de novembro de 1965. Foi o terceiro país a fazer isso com o próprio foguete, depois da União Soviética e dos Estados Unidos.',
+  'launches.story.woomera':
+    'Um deserto no sul da Austrália. O WRESAT, o primeiro satélite do país, partiu daqui em 29 de novembro de 1967.',
+  'launches.note':
+    'Contagem até {last}, com as falhas. Não são contados os foguetes que não visavam a órbita, nem os que explodiram antes de sair do chão. Um foguete solto por um avião é contado no lugar de onde o avião decolou. No mar, o lugar é aproximado.',
   'sea.label': 'O mar que sobe e desce',
   'sea.reading': 'Lendo o mapa do fundo do mar.',
   'sea.failed':

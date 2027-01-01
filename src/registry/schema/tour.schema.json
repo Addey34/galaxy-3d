@@ -614,6 +614,46 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showLaunches"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1957,
+                "maximum": 2100
+              },
+              "site": {
+                "type": "string",
+                "enum": [
+                  "baikonur",
+                  "canaveral",
+                  "plesetsk",
+                  "vandenberg",
+                  "kourou",
+                  "jiuquan",
+                  "sriharikota",
+                  "mahia",
+                  "starbase",
+                  "sea-launch",
+                  "san-marco",
+                  "hammaguir",
+                  "woomera"
+                ]
+              },
+              "play": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "year"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showSeaLevel"
               },
               "metres": {

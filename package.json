@@ -87,6 +87,7 @@
     "lightning:generate": "node scripts/generate-lightning.mjs",
     "eruptions:generate": "node scripts/generate-eruptions.mjs",
     "sealevel:generate": "node scripts/generate-sea-level.mjs",
+    "launches:generate": "node scripts/generate-launches.mjs",
     "tsunamis:generate": "node scripts/generate-tsunamis.mjs",
     "icejets:generate": "node scripts/generate-ice-jets.mjs",
     "marscraters:generate": "node scripts/generate-mars-new-craters.mjs",

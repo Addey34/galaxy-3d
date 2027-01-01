@@ -128,6 +128,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
       ).toBeLessThan(120);
     });
 
+    it('les lancements de fusées ont moins de 180 jours', () => {
+      const { retrieved } = JSON.parse(
+        readFileSync('public/assets/launches/sites.json', 'utf8')
+      ) as { retrieved: string };
+      expect(
+        snapshotAgeDays(retrieved, new Date()),
+        `relevé du ${retrieved} : relancer « pnpm launches:generate --refresh »`
+      ).toBeLessThan(180);
+    });
+
     it('les tsunamis ont moins d’un an', () => {
       const { retrieved } = JSON.parse(
         readFileSync('public/assets/tsunamis/index.json', 'utf8')

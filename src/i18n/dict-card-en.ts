@@ -2839,6 +2839,59 @@ export const cardEn = {
     'If you hear thunder, lightning can already reach you. Nowhere outside is safe: go indoors.',
   // fin de la foudre
   // ── les grandes éruptions (lot 69) ──
+  'launches.label': 'Where rockets leave from',
+  'launches.reading': 'Reading the list of launches.',
+  'launches.failed':
+    'The list of launches could not be read. Close this and open it again to retry.',
+  'launches.lead':
+    'Since {year}, {total} rockets have tried to put something into orbit or to send it farther still. They left from {sites} places.',
+  'launches.show': 'Show them on the globe',
+  'launches.key.total': 'All launches since {year}',
+  'launches.key.year': 'Those of the year shown',
+  'launches.pick': 'Go to a launch site',
+  'launches.pick.none': 'None',
+  'launches.option': '{site} ({country}): {total}',
+  'launches.sea': 'At sea',
+  'launches.plate': '{year}: {count} launches',
+  'launches.slider': 'Year',
+  'launches.year': 'Launches in {year}: {count}.',
+  'launches.chart': 'Launches year by year. The most: {count}, in {year}.',
+  'launches.chart.site': '{site}, year by year. The most: {count}, in {year}.',
+  'launches.play': 'Play the years',
+  'launches.pause': 'Pause',
+  'launches.fact.count': 'Launches: {total}, of which {failed} failed.',
+  'launches.fact.first': 'First success: {day}, on a {rocket} rocket.',
+  'launches.fact.none': 'None has succeeded so far.',
+  'launches.fact.speed':
+    'As the Earth turns, the ground here moves east at {speed}: a push for a rocket that leaves that way.',
+  'launches.story.baikonur':
+    'The first satellite, Sputnik, left from here on 4 October 1957. So did the first person in space, Yuri Gagarin, on 12 April 1961, from the same launch pad.',
+  'launches.story.canaveral':
+    'Apollo 11 left from here for the Moon on 16 July 1969, with three people on board. The Kennedy Space Center, next door, is counted with it.',
+  'launches.story.plesetsk':
+    'No other place has seen so many launches: {total}. In its busiest year there were {count}, more than one a week.',
+  'launches.story.vandenberg':
+    'From here most rockets go south, over the ocean, to put satellites on a path that passes over the poles.',
+  'launches.story.kourou':
+    'Europe’s launch site, close to the equator. The first Ariane rocket left from here on 24 December 1979, and the James Webb telescope on 25 December 2021.',
+  'launches.story.jiuquan':
+    'China’s first satellite left from here on 24 April 1970, and its first person in space, Yang Liwei, on 15 October 2003.',
+  'launches.story.sriharikota':
+    'An island on the east coast of India. Chandrayaan-1, the first Indian probe to the Moon, left from here on 22 October 2008.',
+  'launches.story.mahia':
+    'A single model of rocket leaves from here, the Electron. Its company, Rocket Lab, owns the site.',
+  'launches.story.starbase':
+    'This is where Starship leaves from. The catalogue does not count its first three flights, which were not meant to reach orbit.',
+  'launches.story.sea-launch':
+    'No land here: the rockets left from a platform floating in the Pacific, right on the equator, where the ground turns fastest.',
+  'launches.story.san-marco':
+    'Two Italian platforms standing in the sea, off Kenya. Nine satellites left from them between 1967 and 1988.',
+  'launches.story.hammaguir':
+    'In the Sahara, in Algeria. France put its first satellite into orbit from here on 26 November 1965. It was the third country to do so with its own rocket, after the Soviet Union and the United States.',
+  'launches.story.woomera':
+    'A desert in the south of Australia. WRESAT, the country’s first satellite, left from here on 29 November 1967.',
+  'launches.note':
+    'Counted up to {last}, failures included. Not counted: rockets that were not meant to reach orbit, and those that blew up before leaving the ground. A rocket dropped by a plane is counted where the plane took off. At sea, the place is approximate.',
   'sea.label': 'When the sea rises and falls',
   'sea.reading': 'Reading the map of the sea floor.',
   'sea.failed':

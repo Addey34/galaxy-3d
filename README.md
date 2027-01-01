@@ -85,6 +85,8 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
   choix, celui de la Terre vue de Mars, et refait la mesure de 1769 qui a donné la distance du Soleil.
 - **Tsunamis et grands séismes** : la fiche de la Terre fait courir la vague de onze tsunamis, une heure par seconde, et
   chaque côte s'allume à l'heure où l'eau est arrivée ; plus tous les tsunamis connus et les grands séismes.
+- **D'où partent les fusées** : la fiche de la Terre montre toutes les bases de lancement depuis 1957, année par année, de Baïkonour à
+  Kourou, avec le premier départ réussi de chacune et l'élan que son sol donne à une fusée.
 - **Niveau de la mer** : la fiche de la Terre fait descendre la mer de 130 m ou monter de 70 m ; on voit la Manche à sec, l'Asie et
   l'Alaska se toucher, la Floride disparaître, et 800 000 ans de mer qui monte et qui descend.
 - **Grandes éruptions** : la fiche de la Terre montre onze éruptions, du Vésuve à Hunga Tonga, avec leur cendre dessinée à sa vraie
