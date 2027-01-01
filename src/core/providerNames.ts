@@ -17,6 +17,7 @@ export const PROVIDER_NAMES = {
   cneos: 'NASA/JPL CNEOS',
   nhm: 'NHM London',
   craters: 'Schmieder & Kring',
+  ibtracs: 'NOAA IBTrACS',
 } as const;
 
 export type ProviderId = keyof typeof PROVIDER_NAMES;

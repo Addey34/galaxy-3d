@@ -72,6 +72,7 @@ import { FIREBALL_FILE } from './activityFireballs';
 import { decodeCrater } from '@/core/impactCraters';
 import { METEORITE_FILE } from './activityMeteorites';
 import { formatIsoDay } from '@/core/dateText';
+import { CYCLONE_FILE } from './cycloneFile';
 import { CRATER_FILE } from './impactCraterFile';
 import { DUST_FILE } from './marsDustFile';
 import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
@@ -2349,6 +2350,36 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Pour Mars, le relevé est le ${marsLink} (${marsCite}, 2023 ; lu le ${marsRead}) : ${marsAll} secousses, dont ${marsPlaced} ont un lieu. Il ne déclare pas de licence et demande à être cité. Quand on ne connaît que la direction d’un séisme, la source écrit la position de l’atterrisseur : Galaxy ne les dessine pas. Quand une sonde a photographié le cratère d’une pierre tombée, le point est le cratère, et le rond vide l’endroit où le sismomètre l’avait placée.`,
         es: `Para Marte, el registro es el ${marsLink} (${marsCite}, 2023; leído el ${marsRead}): ${marsAll} sacudidas, ${marsPlaced} de ellas con un lugar. No declara licencia y pide que se lo cite. Cuando solo se conoce la dirección de un sismo, la fuente escribe la posición del módulo: Galaxy no los dibuja. Cuando una sonda fotografió el cráter de una piedra caída, el punto es el cráter, y el círculo vacío es donde la había situado el sismómetro.`,
         'pt-BR': `Para Marte, o registro é o ${marsLink} (${marsCite}, 2023; lido em ${marsRead}): ${marsAll} tremores, ${marsPlaced} deles com um lugar. Ele não declara licença e pede para ser citado. Quando só se conhece a direção de um tremor, a fonte escreve a posição do módulo: o Galaxy não os desenha. Quando uma sonda fotografou a cratera de uma pedra caída, o ponto é a cratera, e o círculo vazio é onde o sismômetro a havia situado.`,
+      })}</p>`
+    )
+  );
+
+  const stormLink = link(
+    CYCLONE_FILE.source.url,
+    `${escapeHtml(CYCLONE_FILE.source.title)}, ${escapeHtml(CYCLONE_FILE.source.publisher)}`
+  );
+  const stormAgencies = escapeHtml(CYCLONE_FILE.source.agencies);
+  const stormCount = fireballCount(CYCLONE_FILE.storms.length);
+  const stormRead = escapeHtml(CYCLONE_FILE.retrieved);
+  const stormScale = link(CYCLONE_FILE.scale, 'Saffir-Simpson');
+  const stormPaper = link(
+    'https://doi.org/10.1175/2009BAMS2755.1',
+    'Knapp et al. 2010'
+  );
+  sections.push(
+    docSection(
+      'cyclones',
+      L({
+        en: 'Hurricanes, typhoons and cyclones',
+        fr: 'Ouragans, typhons et cyclones',
+        es: 'Huracanes, tifones y ciclones',
+        'pt-BR': 'Furacões, tufões e ciclones',
+      }),
+      `<p>${L({
+        en: `An optional layer of the Earth events, off by default. The ${stormCount} storms that have reached hurricane force since 2000 come from ${stormLink} (Gahtan et al. 2024, ${stormPaper}), in the public domain, read on ${stormRead}. We keep only the values of the American services (${stormAgencies}): their wind is averaged over one minute, and other services average it over ten, which gives lower numbers. Mixing them would make two storms impossible to compare. The category is that of the American ${stormScale} scale, used here for every ocean. The route has one point every six hours; between two points, the position is drawn in a straight line. Storms of the latest seasons are still provisional, and each one says so. The record starts in 2000 because the daily satellite photographs of the clouds start that year.`,
+        fr: `Une couche facultative des événements terrestres, éteinte par défaut. Les ${stormCount} tempêtes qui ont atteint la force d’un ouragan depuis 2000 viennent d’${stormLink} (Gahtan et al. 2024, ${stormPaper}), dans le domaine public, lu le ${stormRead}. Nous ne gardons que les valeurs des services américains (${stormAgencies}) : leur vent est une moyenne sur une minute, et d’autres services font la moyenne sur dix, ce qui donne des nombres plus petits. Les mélanger empêcherait de comparer deux tempêtes. La catégorie est celle de l’échelle américaine de ${stormScale}, employée ici pour tous les océans. La route a un point toutes les six heures ; entre deux points, la position est tracée en ligne droite. Les tempêtes des dernières saisons sont encore provisoires, et chacune le dit. Le relevé commence en 2000 parce que les photos quotidiennes des nuages commencent cette année-là.`,
+        es: `Una capa opcional de los eventos terrestres, apagada por defecto. Las ${stormCount} tormentas que alcanzaron la fuerza de un huracán desde 2000 proceden de ${stormLink} (Gahtan et al. 2024, ${stormPaper}), de dominio público, leído el ${stormRead}. Solo conservamos los valores de los servicios estadounidenses (${stormAgencies}): su viento es una media de un minuto, y otros servicios hacen la media de diez, lo que da números más bajos. Mezclarlos impediría comparar dos tormentas. La categoría es la de la escala estadounidense de ${stormScale}, usada aquí para todos los océanos. La ruta tiene un punto cada seis horas; entre dos puntos, la posición se traza en línea recta. Las tormentas de las últimas temporadas aún son provisionales, y cada una lo dice. El registro empieza en 2000 porque las fotos diarias de las nubes empiezan ese año.`,
+        'pt-BR': `Uma camada opcional dos eventos terrestres, desligada por padrão. As ${stormCount} tempestades que atingiram a força de um furacão desde 2000 vêm de ${stormLink} (Gahtan et al. 2024, ${stormPaper}), em domínio público, lido em ${stormRead}. Mantemos só os valores dos serviços americanos (${stormAgencies}): o vento deles é uma média de um minuto, e outros serviços fazem a média de dez, o que dá números menores. Misturá-los impediria comparar duas tempestades. A categoria é a da escala americana de ${stormScale}, usada aqui para todos os oceanos. A rota tem um ponto a cada seis horas; entre dois pontos, a posição é traçada em linha reta. As tempestades das últimas temporadas ainda são provisórias, e cada uma o diz. O registro começa em 2000 porque as fotos diárias das nuvens começam nesse ano.`,
       })}</p>`
     )
   );

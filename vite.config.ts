@@ -2002,6 +2002,7 @@ export default defineConfig({
               url.pathname.startsWith('/assets/routes/') ||
               url.pathname.startsWith('/assets/fireballs/') ||
               url.pathname.startsWith('/assets/meteorites/') ||
+              url.pathname.startsWith('/assets/cyclones/') ||
               url.pathname.startsWith('/assets/craters/') ||
               url.pathname.startsWith('/assets/quakes/') ||
               url.pathname.startsWith('/assets/io-volcanoes/') ||

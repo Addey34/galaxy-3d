@@ -484,6 +484,13 @@ function wireChrome(): {
       sync: () => syncPermalink(),
       pause: () => playback.pause(),
       startTour: (id) => tourPlayer.start(id),
+      showClouds: () => {
+        const before = weatherPanel
+          .states()
+          .filter(({ id }) => id.startsWith('clouds'));
+        weatherPanel.apply([{ id: 'clouds', on: true }]);
+        return () => weatherPanel.apply(before);
+      },
       showSatellites: () => satellites?.show(),
       showFrontier: (view) => void frontiers?.open(view),
       showRoute: (route) => roverRoutes.open(route),

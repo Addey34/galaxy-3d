@@ -1,0 +1,140 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "great-storms",
+  "title": {
+    "en": "Hurricanes, typhoons, cyclones: the great storms",
+    "fr": "Ouragans, typhons, cyclones : les grandes tempêtes",
+    "es": "Huracanes, tifones, ciclones: las grandes tormentas",
+    "pt-BR": "Furacões, tufões, ciclones: as grandes tempestades"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-09-10T15:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "distanceRadii": 4.5
+    },
+    {
+      "kind": "showCyclones"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "On 10 September 2018, five storms had the force of a hurricane at the same time: three in the Atlantic, two in the Pacific, one of them behind the globe. Norman, to the west, had already weakened. The clouds are those photographed by satellites that day. Each line is the route of a storm, redder where its wind was stronger.",
+        "fr": "Le 10 septembre 2018, cinq tempêtes avaient en même temps la force d’un ouragan : trois dans l’Atlantique, deux dans le Pacifique, dont une derrière le globe. Norman, à l’ouest, avait déjà faibli. Les nuages sont ceux que les satellites ont photographiés ce jour-là. Chaque ligne est la route d’une tempête, plus rouge là où son vent était plus fort.",
+        "es": "El 10 de septiembre de 2018, cinco tormentas tenían a la vez la fuerza de un huracán: tres en el Atlántico, dos en el Pacífico, una de ellas detrás del globo. Norman, al oeste, ya se había debilitado. Las nubes son las que fotografiaron los satélites ese día. Cada línea es la ruta de una tormenta, más roja donde su viento era más fuerte.",
+        "pt-BR": "Em 10 de setembro de 2018, cinco tempestades tinham ao mesmo tempo a força de um furacão: três no Atlântico, duas no Pacífico, uma delas atrás do globo. Norman, a oeste, já tinha enfraquecido. As nuvens são as que os satélites fotografaram naquele dia. Cada linha é a rota de uma tempestade, mais vermelha onde o vento era mais forte."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2005-08-28T18:00:00Z"
+      }
+    },
+    {
+      "kind": "showCyclones",
+      "dive": "Katrina (2005)"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Katrina, 28 August 2005, over the Gulf of Mexico: 280 km/h of wind. Twenty-four hours earlier it was 185. The next morning it reached the coast of Louisiana, a little weaker: 205 km/h. Hurricane, typhoon or cyclone: it is the same phenomenon, its name changes with the ocean.",
+        "fr": "Katrina, le 28 août 2005, au-dessus du golfe du Mexique : 280 km/h de vent. Vingt-quatre heures plus tôt, c’était 185. Le lendemain matin, il atteignait la côte de Louisiane, un peu affaibli : 205 km/h. Ouragan, typhon ou cyclone : c’est le même phénomène, son nom change avec l’océan.",
+        "es": "Katrina, el 28 de agosto de 2005, sobre el golfo de México: 280 km/h de viento. Veinticuatro horas antes eran 185. A la mañana siguiente alcanzaba la costa de Luisiana, algo debilitado: 205 km/h. Huracán, tifón o ciclón: es el mismo fenómeno, su nombre cambia con el océano.",
+        "pt-BR": "Katrina, em 28 de agosto de 2005, sobre o golfo do México: 280 km/h de vento. Vinte e quatro horas antes eram 185. Na manhã seguinte ele atingia a costa da Louisiana, um pouco mais fraco: 205 km/h. Furacão, tufão ou ciclone: é o mesmo fenômeno, o nome muda com o oceano."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2015-10-23T18:00:00Z"
+      }
+    },
+    {
+      "kind": "showCyclones",
+      "dive": "Patricia (2015)",
+      "frameKm": 1800
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Patricia, off Mexico on 23 October 2015: 345 km/h at its peak, the strongest wind of this whole record since 2000. In a single day, its wind had gained 195 km/h. On this photo it is lost in a long band of clouds: clouds alone do not tell the strength of a storm, the wind must be measured.",
+        "fr": "Patricia, au large du Mexique le 23 octobre 2015 : 345 km/h à son maximum, le vent le plus fort de tout ce relevé depuis 2000. En une seule journée, son vent avait gagné 195 km/h. Sur cette photo, il se perd dans une longue bande de nuages : les nuages seuls ne disent pas la force d’une tempête, il faut mesurer le vent.",
+        "es": "Patricia, frente a México el 23 de octubre de 2015: 345 km/h en su máximo, el viento más fuerte de todo este registro desde 2000. En un solo día, su viento había ganado 195 km/h. En esta foto se pierde en una larga banda de nubes: las nubes solas no dicen la fuerza de una tormenta, hay que medir el viento.",
+        "pt-BR": "Patricia, perto do México em 23 de outubro de 2015: 345 km/h no auge, o vento mais forte de todo este registro desde 2000. Em um só dia, o vento tinha ganhado 195 km/h. Nesta foto ele se perde em uma longa faixa de nuvens: as nuvens sozinhas não dizem a força de uma tempestade, é preciso medir o vento."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-11-07T06:00:00Z"
+      }
+    },
+    {
+      "kind": "showCyclones",
+      "dive": "Haiyan (2013)"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Haiyan, 7 November 2013. A few hours later it reached the Philippines with a wind of 305 km/h: no other storm of this record was so strong over land. North of the equator, storms turn anticlockwise, as here.",
+        "fr": "Haiyan, le 7 novembre 2013. Quelques heures plus tard, il touchait les Philippines avec un vent de 305 km/h : aucune autre tempête de ce relevé n’a été aussi forte au-dessus d’une terre. Au nord de l’équateur, les tempêtes tournent dans le sens inverse des aiguilles d’une montre, comme ici.",
+        "es": "Haiyan, el 7 de noviembre de 2013. Unas horas después tocaba Filipinas con un viento de 305 km/h: ninguna otra tormenta de este registro fue tan fuerte sobre tierra. Al norte del ecuador, las tormentas giran en sentido contrario a las agujas del reloj, como aquí.",
+        "pt-BR": "Haiyan, em 7 de novembro de 2013. Poucas horas depois, atingia as Filipinas com um vento de 305 km/h: nenhuma outra tempestade deste registro foi tão forte sobre terra. Ao norte do equador, as tempestades giram no sentido anti-horário, como aqui."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2023-02-15T06:00:00Z"
+      }
+    },
+    {
+      "kind": "showCyclones",
+      "dive": "Freddy (2023)",
+      "frameKm": 5000
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Freddy, 15 February 2023. This one is south of the equator, so it turns the other way. It is the longest-lived of this record: 37 days. Born near Australia, it crossed the whole Indian Ocean and ended in Africa, where it turned back and returned.",
+        "fr": "Freddy, le 15 février 2023. Celui-ci est au sud de l’équateur : il tourne donc dans l’autre sens. C’est celui qui a vécu le plus longtemps de ce relevé : 37 jours. Né près de l’Australie, il a traversé tout l’océan Indien et fini en Afrique, où il est reparti en mer avant de revenir.",
+        "es": "Freddy, el 15 de febrero de 2023. Este está al sur del ecuador: gira, pues, al revés. Es el que más tiempo vivió de este registro: 37 días. Nacido cerca de Australia, cruzó todo el océano Índico y acabó en África, donde volvió al mar antes de regresar.",
+        "pt-BR": "Freddy, em 15 de fevereiro de 2023. Este fica ao sul do equador: por isso gira ao contrário. É o que viveu mais tempo deste registro: 37 dias. Nascido perto da Austrália, atravessou todo o oceano Índico e terminou na África, onde voltou ao mar antes de retornar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2001-12-27T06:00:00Z"
+      }
+    },
+    {
+      "kind": "showCyclones",
+      "dive": "Vamei (2001)"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Vamei, 27 December 2001, next to Singapore: barely 1.5 degrees from the equator. It is the Earth’s rotation that makes storms turn, and on the equator itself that push vanishes. Of the 1,246 routes of this record, not one crosses it. To find another storm, type its name in “Earth events”.",
+        "fr": "Vamei, le 27 décembre 2001, à côté de Singapour : à 1,5 degré de l’équateur à peine. C’est la rotation de la Terre qui fait tourner les tempêtes, et sur l’équateur même cette poussée disparaît. Sur les 1 246 routes de ce relevé, pas une ne le traverse. Pour retrouver une autre tempête, tapez son nom dans « Événements terrestres ».",
+        "es": "Vamei, el 27 de diciembre de 2001, junto a Singapur: a apenas 1,5 grados del ecuador. Es la rotación de la Tierra la que hace girar las tormentas, y en el propio ecuador ese empuje desaparece. De las 1246 rutas de este registro, ninguna lo cruza. Para encontrar otra tormenta, escriba su nombre en «Eventos terrestres».",
+        "pt-BR": "Vamei, em 27 de dezembro de 2001, ao lado de Singapura: a apenas 1,5 grau do equador. É a rotação da Terra que faz as tempestades girarem, e no próprio equador esse empurrão desaparece. Das 1.246 rotas deste registro, nenhuma o atravessa. Para achar outra tempestade, digite o nome em “Eventos terrestres”."
+      }
+    }
+  ]
+}

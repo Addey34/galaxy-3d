@@ -159,6 +159,23 @@ export const CRATER_PAGES = [
   },
 ];
 
+/** Les pages que `cyclones:generate` lit (lot 59), et celle de la NASA qui dit dans quel sens tournent les tempêtes. */
+export const CYCLONE_PAGES = [
+  {
+    url: 'https://www.ncei.noaa.gov/products/international-best-track-archive',
+    word: 'IBTrACS',
+  },
+  { url: 'https://www.nhc.noaa.gov/aboutsshws.php', word: 'Saffir-Simpson' },
+  {
+    url: 'https://oceanservice.noaa.gov/facts/cyclone.html',
+    word: 'North Atlantic',
+  },
+  {
+    url: 'https://spaceplace.nasa.gov/hurricanes/en/',
+    word: 'counterclockwise',
+  },
+];
+
 /** Le dépôt que `marsdust:generate` lit (lot 52) : sa fiche, servie par l'API de figshare. */
 export const DUST_PAGES = [
   {
@@ -235,6 +252,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: "page d'échantillons",
+  })),
+  ...CYCLONE_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'page des cyclones',
   })),
   ...CRATER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -762,6 +784,7 @@ export function derivedSources() {
     ...samplePages(),
     ...meteoritePages(),
     ...CRATER_PAGES,
+    ...CYCLONE_PAGES,
     ...DUST_PAGES,
     ...FRONTIER_PAGES,
   ])

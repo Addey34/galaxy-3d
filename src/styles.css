@@ -2262,7 +2262,7 @@ button {
 /* ÉVÉNEMENTS TERRESTRES — même habillage que le panneau météo, dont il reprend la structure
    (interrupteur, note, badge de traçabilité). Seule la liste des événements est nouvelle. */
 .ee-body {
-  max-height: min(42vh, 16rem);
+  max-height: min(56vh, 28rem);
   padding: 0.35rem 0.45rem 0.45rem;
   overflow-y: auto;
   scrollbar-width: thin;

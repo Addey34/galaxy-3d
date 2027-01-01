@@ -1,7 +1,7 @@
 /**
  * Événements terrestres : MODULE DIFFÉRÉ (GAL-PERF-001B-02), importé par `ui/earthEventsLauncher`
  * au premier survol, focus ou clic sur `#earth-events-trigger`. Il regroupe tout ce qui n'a de sens
- * que pour ces couches : les cinq sources (`core/earthEventLayers` : USGS, NASA EONET, et les relevés livrés des boules de feu, des météorites et des cratères), le canvas
+ * que pour ces couches : les six sources (`core/earthEventLayers` : USGS, NASA EONET, et les relevés livrés des cyclones, des boules de feu, des météorites et des cratères), le canvas
  * d'instrument, le panneau et le réglage des étiquettes. Rien de tout cela n'est dans le démarrage.
  *
  * `mountEarthEvents` est ATOMIQUE : tout ce qu'il pose (canvas, écouteurs, abonnements, rangée du
@@ -12,6 +12,7 @@
 import type { PublicAPI } from '@/SolarSystemApp';
 import {
   craterLayer,
+  cycloneLayer,
   earthquakeLayer,
   fireballLayer,
   meteoriteLayer,
@@ -59,6 +60,7 @@ export function mountEarthEvents(
     const layers = [
       earthquakeLayer(),
       naturalEventLayer(),
+      cycloneLayer(),
       fireballLayer(),
       meteoriteLayer(),
       craterLayer(),
@@ -89,7 +91,7 @@ export function mountEarthEvents(
         const nearest = name
           ? events.find((event) => event.label === name)
           : [...events].sort((a, b) => gap(a) - gap(b))[0];
-        return nearest ? eventPlace(nearest) : null;
+        return nearest ? eventPlace(nearest, date.getTime()) : null;
       },
       dispose: rollBack,
     };

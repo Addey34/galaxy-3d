@@ -1229,6 +1229,20 @@ export const cardEs: Record<CardMessageKey, string> = {
   'earthEvents.meteorites.mars': 'venido de Marte',
   'earthEvents.meteorites.vesta': 'venido probablemente de Vesta',
   'earthEvents.meteorites.unweighed': 'peso no publicado',
+  'earthEvents.cyclones.label': 'Huracanes, tifones, ciclones',
+  'earthEvents.cyclones.note':
+    'Un solo fenómeno, tres nombres: cambia con el océano. Primero los de la fecha mostrada, luego los más fuertes desde 2000. Su ruta enrojece con el viento, con la misma escala estadounidense en todas partes.',
+  'earthEvents.cyclones.none':
+    'Ninguna tormenta de esta fuerza en esta fecha. Las más fuertes desde 2000:',
+  'earthEvents.cyclones.search': 'Buscar una tormenta por su nombre',
+  'earthEvents.cyclones.unnamed': 'Sin nombre',
+  'earthEvents.cyclones.hurricane': 'huracán de categoría {category}',
+  'earthEvents.cyclones.typhoon': 'tifón de categoría {category}',
+  'earthEvents.cyclones.cyclone': 'ciclón de categoría {category}',
+  'earthEvents.cyclones.wind': 'viento de hasta {wind}',
+  'earthEvents.cyclones.land': 'hasta {wind} sobre tierra',
+  'earthEvents.cyclones.days': '{days} días de vida',
+  'earthEvents.cyclones.provisional': 'registro provisional',
   'earthEvents.craters.label': 'Cráteres de impacto',
   'earthEvents.craters.note':
     'Los 200 cráteres de los que se ha probado que son obra de una roca venida del espacio. De lejos, una marca; de cerca, el círculo tiene el tamaño publicado del cráter, aunque no se vea nada en el suelo. Su edad va de unos años a dos mil millones de años: por eso se dibujan en cualquier fecha. La mayoría están gastados o enterrados.',

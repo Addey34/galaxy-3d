@@ -1235,6 +1235,20 @@ export const cardFr: Record<CardMessageKey, string> = {
   'earthEvents.meteorites.mars': 'venue de Mars',
   'earthEvents.meteorites.vesta': 'venue sans doute de Vesta',
   'earthEvents.meteorites.unweighed': 'poids non publié',
+  'earthEvents.cyclones.label': 'Ouragans, typhons, cyclones',
+  'earthEvents.cyclones.note':
+    'Un seul phénomène, trois noms : il change avec l’océan. D’abord ceux de la date affichée, puis les plus forts depuis 2000. Leur route rougit avec le vent, sur la même échelle américaine partout.',
+  'earthEvents.cyclones.none':
+    'Aucune tempête de cette force à cette date. Les plus fortes depuis 2000 :',
+  'earthEvents.cyclones.search': 'Chercher une tempête par son nom',
+  'earthEvents.cyclones.unnamed': 'Sans nom',
+  'earthEvents.cyclones.hurricane': 'ouragan de catégorie {category}',
+  'earthEvents.cyclones.typhoon': 'typhon de catégorie {category}',
+  'earthEvents.cyclones.cyclone': 'cyclone de catégorie {category}',
+  'earthEvents.cyclones.wind': 'vent jusqu’à {wind}',
+  'earthEvents.cyclones.land': 'jusqu’à {wind} au-dessus d’une terre',
+  'earthEvents.cyclones.days': '{days} jours de vie',
+  'earthEvents.cyclones.provisional': 'relevé provisoire',
   'earthEvents.craters.label': 'Cratères d’impact',
   'earthEvents.craters.note':
     'Les 200 cratères dont on a prouvé qu’ils sont l’œuvre d’un rocher venu de l’espace. De loin, un repère ; de près, le cercle a la taille publiée du cratère, même quand rien ne se voit au sol. Leur âge va de quelques années à deux milliards d’années : ils sont donc dessinés à toute date. La plupart sont usés ou enterrés.',

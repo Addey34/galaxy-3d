@@ -273,6 +273,17 @@ const step = z.discriminatedUnion('kind', [
       frameKm: z.number().positive().optional(),
     })
     .strict(),
+  /**
+   * `showCyclones` (lot 59) allume les cyclones du jour de la scène, leur route et les nuages photographiés ce jour-là. La Terre est déjà la
+   * cible. `dive` : la caméra plonge sur celui de ce nom, « Katrina (2005) », où il est à cet instant ; il doit exister ce jour-là (un test).
+   */
+  z
+    .object({
+      kind: z.literal('showCyclones'),
+      dive: z.string().min(1).optional(),
+      frameKm: z.number().positive().optional(),
+    })
+    .strict(),
   /** `showCraters` (lot 51) allume les cratères d'impact. La Terre est déjà la cible. `dive` : la caméra plonge sur celui de ce nom. */
   z
     .object({

@@ -82,10 +82,17 @@ function toStep(step: TourStepRecord, where: string): TourStep {
     case 'showFireballs':
       return { kind: 'showEvents', layer: 'fireballs', dive: step.dive };
     case 'showMeteorites':
+    case 'showCyclones':
     case 'showCraters':
       return {
         kind: 'showEvents',
-        layer: step.kind === 'showCraters' ? 'craters' : 'meteorites',
+        layer: (
+          {
+            showCraters: 'craters',
+            showCyclones: 'cyclones',
+            showMeteorites: 'meteorites',
+          } as const
+        )[step.kind],
         dive: step.dive,
         frameKm: step.frameKm,
       };

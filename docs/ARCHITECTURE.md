@@ -3159,6 +3159,17 @@ cratère avance l'heure jusqu'au matin du lieu s'il y fait nuit (`placeDaylight.
 L'étape de visite `showCraters` plonge sur un cratère nommé. La visite `earth-craters` est datée du 2 septembre 2026 parce que le ciel était
 clair au-dessus du Québec ce jour-là : les nuages dessinés sont les vrais.
 
+**Les cyclones (lot 59, 2027-01-01).** Une couche de plus (`earthEventLayers.cycloneLayer`, sixième et troisième à l'écran) : `pnpm
+cyclones:generate` tire d'IBTrACS (NOAA, domaine public) les tempêtes qui ont atteint 64 nœuds depuis 2000, par les SEULES colonnes `USA_*` : les
+services américains moyennent le vent sur une minute, les autres sur dix, et les mélanger fausserait toute comparaison. Un lot rend deux listes :
+`events`, celles du jour de la scène, et `known`, toutes celles du relevé, où puisent la recherche par nom et la fin de la liste. Un nom désigne une
+seule tempête : l'année le suit, ou le mois quand deux océans l'ont employé la même année. Le repère AVANCE : `earthEventsOverlay` reçoit l'heure de
+la scène et demande sa place à `core/cyclones.cycloneAt` (ligne droite entre deux points de six heures) ; la route est peinte à la couleur du vent,
+liserée de sombre parce qu'elle passe sur des nuages blancs. En choisir une va à `bestMoment`, le point le plus fort parmi ceux où il fait jour sur
+place, et allume les nuages photographiés ce jour-là (`ObservationActions.showClouds`), éteints au départ sur un téléphone. L'étape de visite
+`showCyclones` les allume aussi, et la fin de la visite les remet comme ils étaient. Les crédits de la Lune, de Mars et de Io, qui n'ont rien à
+faire dans le panneau de la Terre, sont dans l'aide (`credits.worlds`).
+
 **Les morceaux rapportés sur Terre (lot 49, 2027-01-01).** `scripts/returned-sample-targets.json` déclare, mission par mission, la quantité
 et le jour du retour AVEC la phrase qui les donne ; `pnpm samples:generate` refuse une phrase absente de la page lue, un nombre ou un jour
 qu'aucune phrase ne porte, et un lieu absent de `landingSites.json`. Quatre sortes de quantité : pesée, moins de, plus de tant de grains, plus

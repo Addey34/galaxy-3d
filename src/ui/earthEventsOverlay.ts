@@ -22,7 +22,12 @@
  */
 import { entryPoint, ENTRY_ALTITUDE_KM } from '@/core/fireballs';
 import { craterRim } from '@/core/impactCraters';
-import { eventName } from './earthEventVisit';
+import {
+  cycloneCategory,
+  HURRICANE_KNOTS,
+  type CyclonePoint,
+} from '@/core/cyclones';
+import { eventName, eventSpot } from './earthEventVisit';
 import * as THREE from 'three';
 import {
   MARKER_LABEL_HEIGHT,
@@ -44,6 +49,17 @@ const SAME_GROUND_COS = Math.cos((2 * Math.PI) / 180);
 /** Longueur à l'écran sous laquelle l'arrivée d'une boule de feu ne se lit pas (px). */
 const MIN_ARRIVAL_PX = 24;
 const EARTH_RADIUS_KM = 6371;
+/** Un cyclone est au milieu de la vue, là où le nom de la Terre a déjà réservé sa place : le sien s'écarte. */
+const FURTHER = [-30, 30, -46, 46].map((dy) => [0, dy] as const);
+/** La route d'un cyclone : avant la force d'un ouragan, puis ses cinq catégories, du clair au foncé. */
+const WIND_INKS = [
+  '#dfe9f5',
+  '#ffe08a',
+  '#ffbe4d',
+  '#ff9433',
+  '#ff5f2e',
+  '#e0245e',
+] as const;
 const MARKER_MIN_RADIUS_PX = 2;
 const MARKER_MAX_RADIUS_PX = 7;
 
@@ -119,7 +135,9 @@ export class EarthEventsOverlay {
   update(
     camera: THREE.PerspectiveCamera,
     earth: CelestialObject | null,
-    space: LabelSpace | null = null
+    space: LabelSpace | null = null,
+    /** L'instant de la scène : un cyclone avance. */
+    simulationMs = 0
   ): void {
     if (!this.active || !this.ctx || !earth) return;
 
@@ -156,9 +174,12 @@ export class EarthEventsOverlay {
 
       let labelled = 0;
       for (const event of events) {
+        if (event.cyclone)
+          this._drawRoute(event.cyclone.track, earth, camera, w, h);
+        const spot = eventSpot(event, simulationMs);
         earth.surfacePointToWorld(
-          event.latitudeDeg,
-          event.longitudeDeg,
+          spot.latitudeDeg,
+          spot.longitudeDeg,
           this._point
         );
 
@@ -206,7 +227,9 @@ export class EarthEventsOverlay {
               y,
               textWidth,
               MARKER_LABEL_HEIGHT,
-              markerLabelCandidates(textWidth),
+              event.cyclone
+                ? [...markerLabelCandidates(textWidth), ...FURTHER]
+                : markerLabelCandidates(textWidth),
               bounds
             )
           : { dx: 8 + textWidth / 2, dy: 0, rect: null };
@@ -221,6 +244,16 @@ export class EarthEventsOverlay {
         });
         if (!placed) continue;
         if (placed.rect) space?.add(placed.rect);
+        // Un cyclone est nommé SUR ses nuages, blancs : sans liseré, son nom disparaît.
+        if (event.cyclone) {
+          this.ctx.lineWidth = 3;
+          this.ctx.strokeStyle = 'rgba(8, 10, 18, 0.85)';
+          this.ctx.strokeText(
+            name,
+            x + placed.dx - textWidth / 2,
+            y + placed.dy + 4
+          );
+        }
         this.ctx.fillStyle = 'rgba(225, 238, 255, 0.9)';
         this.ctx.fillText(
           name,
@@ -230,6 +263,51 @@ export class EarthEventsOverlay {
         labelled++;
       }
     }
+  }
+
+  /**
+   * LA ROUTE d'un cyclone, d'un point officiel au suivant, de la couleur du vent qu'il y faisait. Un liseré sombre dessous : elle passe sur des
+   * nuages blancs comme sur la mer. Le bout qui est derrière le globe n'est pas dessiné.
+   */
+  private _drawRoute(
+    track: readonly CyclonePoint[],
+    earth: CelestialObject,
+    camera: THREE.PerspectiveCamera,
+    w: number,
+    h: number
+  ): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const spots = track.map(({ latitudeDeg, longitudeDeg }) => {
+      earth.surfacePointToWorld(latitudeDeg, longitudeDeg, this._point);
+      this._normal.subVectors(this._point, this._earth).normalize();
+      this._toCamera.subVectors(this._camera, this._point).normalize();
+      if (this._normal.dot(this._toCamera) <= 0) return null;
+      this._point.project(camera);
+      return Math.abs(this._point.z) > 1
+        ? null
+        : {
+            x: (this._point.x / 2 + 0.5) * w,
+            y: (0.5 - this._point.y / 2) * h,
+          };
+    });
+    ctx.lineCap = 'round';
+    for (const halo of [true, false])
+      for (let i = 1; i < spots.length; i++) {
+        const [from, to] = [spots[i - 1], spots[i]];
+        if (!from || !to) continue;
+        const knots = Math.max(track[i - 1]!.knots, track[i]!.knots);
+        const strong = knots >= HURRICANE_KNOTS;
+        ctx.strokeStyle = halo
+          ? 'rgba(8, 10, 18, 0.6)'
+          : WIND_INKS[cycloneCategory(knots)]!;
+        ctx.lineWidth = (strong ? 3 : 1.6) + (halo ? 2 : 0);
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      }
+    ctx.lineCap = 'butt';
   }
 
   /**

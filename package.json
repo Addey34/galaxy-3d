@@ -84,6 +84,7 @@
     "quakes:generate": "node scripts/generate-quakes.mjs",
     "stones:generate": "node scripts/generate-stone-orbits.mjs",
     "meteorites:generate": "node scripts/generate-meteorites.mjs",
+    "cyclones:generate": "node scripts/generate-cyclones.mjs",
     "craters:generate": "node scripts/generate-impact-craters.mjs",
     "marsdust:generate": "python scripts/mars-dust-openmars.py",
     "interiors:generate": "node scripts/generate-interiors.mjs",

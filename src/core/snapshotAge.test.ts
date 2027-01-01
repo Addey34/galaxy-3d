@@ -108,6 +108,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
       ).toBeLessThan(120);
     });
 
+    it('les cyclones ont moins de 120 jours', () => {
+      const { retrieved } = JSON.parse(
+        readFileSync('public/assets/cyclones/tracks.json', 'utf8')
+      ) as { retrieved: string };
+      expect(
+        snapshotAgeDays(retrieved, new Date()),
+        `relevé du ${retrieved} : relancer « pnpm cyclones:generate --refresh »`
+      ).toBeLessThan(120);
+    });
+
     // Curiosity et Perseverance roulent encore : leurs lignes s'arrêtent au jour du relevé.
     it('les routes des rovers de Mars ont moins de 120 jours', () => {
       const { routes } = JSON.parse(

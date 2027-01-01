@@ -796,6 +796,14 @@ CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), read on 2027-01-01. 
 left out, sorted by power. World electricity demand in 2025: Ember, Global Electricity Review 2026
 (<https://ember-energy.org/latest-insights/global-electricity-review-2026/>), CC BY 4.0.
 
+**Tropical cyclones** (`public/assets/cyclones/tracks.json`). Derived from the International Best Track Archive for
+Climate Stewardship (IBTrACS), version v04r01, NOAA National Centers for Environmental Information
+(<https://doi.org/10.25921/82ty-9e16>), public domain, read on 2027-01-01. Requested citations: Gahtan, J., K. R. Knapp,
+C. J. Schreck, H. J. Diamond, J. P. Kossin, M. C. Kruk (2024); Knapp, K. R., M. C. Kruk, D. H. Levinson, H. J. Diamond,
+C. J. Neumann (2010), Bulletin of the American Meteorological Society 91, 363-376 (<https://doi.org/10.1175/2009BAMS2755.1>).
+Changes made by `scripts/generate-cyclones.mjs`: values of the American services only, storms of hurricane force since
+2000, one point every six hours, short gaps filled in a straight line.
+
 **Impact craters** (`public/assets/craters/earth.json`). Adapted from Table 1 of M. Schmieder and
 D. A. Kring, "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial
 Impact Structures and Deposits", Astrobiology 20, 91-141 (2020)

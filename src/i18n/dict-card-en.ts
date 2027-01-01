@@ -1246,6 +1246,20 @@ export const cardEn = {
   'earthEvents.meteorites.mars': 'from Mars',
   'earthEvents.meteorites.vesta': 'probably from Vesta',
   'earthEvents.meteorites.unweighed': 'weight not published',
+  'earthEvents.cyclones.label': 'Hurricanes, typhoons, cyclones',
+  'earthEvents.cyclones.note':
+    'One phenomenon, three names: it changes with the ocean. First those of the date shown, then the strongest since 2000. Their route reddens with the wind, on the same American scale everywhere.',
+  'earthEvents.cyclones.none':
+    'No storm of this strength on this date. The strongest since 2000:',
+  'earthEvents.cyclones.search': 'Find a storm by name',
+  'earthEvents.cyclones.unnamed': 'Unnamed',
+  'earthEvents.cyclones.hurricane': 'category {category} hurricane',
+  'earthEvents.cyclones.typhoon': 'category {category} typhoon',
+  'earthEvents.cyclones.cyclone': 'category {category} cyclone',
+  'earthEvents.cyclones.wind': 'wind up to {wind}',
+  'earthEvents.cyclones.land': 'up to {wind} over land',
+  'earthEvents.cyclones.days': '{days} days long',
+  'earthEvents.cyclones.provisional': 'provisional record',
   'earthEvents.craters.label': 'Impact craters',
   'earthEvents.craters.note':
     'The 200 craters proven to be the work of a rock from space. From afar, a mark; up close, the circle has the published size of the crater, even when nothing shows on the ground. Their ages run from a few years to two billion years, so they are drawn at any date. Most are worn away or buried.',

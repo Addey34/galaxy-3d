@@ -1,6 +1,6 @@
 /**
  * Panneau des ÉVÉNEMENTS TERRESTRES (`#earth-events`) : un interrupteur par couche
- * (séismes USGS, événements naturels NASA EONET, boules de feu du CNEOS, météorites du Muséum de Londres, cratères d'impact), son badge de traçabilité et la liste des
+ * (séismes USGS, événements naturels NASA EONET, cyclones de la NOAA, boules de feu du CNEOS, météorites du Muséum de Londres, cratères d'impact), son badge de traçabilité et la liste des
  * événements réellement peints.
  *
  * Calqué sur `weatherLayers.ts` — surface contextuelle du dock, rangées construites en JS,
@@ -27,6 +27,7 @@ import {
   type EarthEventLayer,
   type EarthEventLayerId,
 } from '@/core/earthEvents';
+import { bestMoment } from '@/core/cyclones';
 import { createDatedDataLayer } from './datedDataLayer';
 import { craterWidth, eventMeasures, eventName } from './earthEventVisit';
 import { sourceBadgeText } from './sourceBadge';
@@ -67,6 +68,8 @@ export function setupEarthEvents(
     layers.map((layer) => [layer.id, false])
   );
   const loaded = new Map<EarthEventLayerId, EarthEvent[]>();
+  /** Tout ce que la couche connaît, quand ce n'est pas ce qu'elle montre à cette date. */
+  const known = new Map<EarthEventLayerId, EarthEvent[]>();
   const candidates = new Map<EarthEventLayerId, SourceCandidate | null>();
   const loading = new Set<EarthEventLayerId>();
   /** Socle daté vivant d'une couche allumée — absent tant qu'elle ne l'a jamais été. */
@@ -88,6 +91,7 @@ export function setupEarthEvents(
       fetchForKey: (_key, signal) => layer.fetch(keyDate, new Date(), signal),
       apply: (batch) => {
         loaded.set(layer.id, batch.events);
+        known.set(layer.id, batch.known ?? batch.events);
         candidates.set(layer.id, batch.candidate);
         overlay.setEvents(layer.id, batch.events);
         syncAll();
@@ -112,6 +116,7 @@ export function setupEarthEvents(
     // d'une autre date si l'horloge a bougé entre-temps — pendant la seconde que met le
     // rechargement, la couche affirmerait quelque chose de faux.
     loaded.delete(layerId);
+    known.delete(layerId);
     candidates.delete(layerId);
     overlay.setEvents(layerId, []);
   };
@@ -131,9 +136,18 @@ export function setupEarthEvents(
     input.setAttribute('list', names.id);
     input.addEventListener('change', () => {
       const wanted = input.value.trim().toLowerCase();
-      const event = loaded
-        .get(layer.id)
-        ?.find((e) => eventName(e).toLowerCase() === wanted);
+      const all = known.get(layer.id) ?? [];
+      const named = (test: (name: string) => boolean): EarthEvent[] =>
+        all.filter((e) => test(eventName(e).toLowerCase()));
+      // « Katrina » suffit : sans nom exact, le plus fort de ceux qui commencent ainsi.
+      const event =
+        named((name) => name === wanted)[0] ??
+        (wanted.length > 2
+          ? topEvents(
+              named((name) => name.startsWith(wanted)),
+              1
+            )[0]
+          : undefined);
       if (event) go(event);
     });
     field.append(t(layer.searchKey), input, names);
@@ -148,6 +162,8 @@ export function setupEarthEvents(
     // Un cratère n'a pas de date : sa taille d'abord, son âge sur la ligne d'en dessous.
     if (event.crater)
       return `${eventName(event)} · ${craterWidth(event.crater)}`;
+    if (event.cyclone)
+      return `${eventName(event)} · ${formatDate(bestMoment(event.cyclone).timeMs)}`;
     const stamp = classifyTemporal(
       event.product,
       api.orbitalMechanics.simulationDate,
@@ -176,6 +192,8 @@ export function setupEarthEvents(
     empty: HTMLElement;
     /** Les noms proposés par le champ de recherche, si la couche en a un. */
     names: HTMLDataListElement | null;
+    /** La liste dont ils viennent : elle compte mille noms, et la ligne se refait à chaque jour de la scène. */
+    named: EarthEvent[] | null;
   }
   const rows = new Map<EarthEventLayerId, Row>();
 
@@ -199,9 +217,13 @@ export function setupEarthEvents(
 
     const events = loaded.get(layer.id) ?? [];
     row.empty.hidden = events.length > 0;
-    row.names?.replaceChildren(
-      ...events.map((event) => new Option('', eventName(event)))
-    );
+    const all = known.get(layer.id) ?? [];
+    if (row.names && row.named !== all) {
+      row.named = all;
+      row.names.replaceChildren(
+        ...all.map((event) => new Option('', eventName(event)))
+      );
+    }
     // Y aller change la date, donc refait la liste : la ligne cliquée garde le focus du clavier.
     const active = document.activeElement;
     const focused =
@@ -209,7 +231,12 @@ export function setupEarthEvents(
         ? active.dataset['event']
         : undefined;
     row.list.replaceChildren();
-    for (const event of topEvents(events, LISTED_EVENTS)) {
+    const shown = topEvents(events, LISTED_EVENTS);
+    // Ceux du jour, puis les plus forts de tous : un jour sans cyclone montre quand même où aller.
+    for (const event of topEvents(all, LISTED_EVENTS * 2))
+      if (shown.length < LISTED_EVENTS && !shown.includes(event))
+        shown.push(event);
+    for (const event of shown) {
       const entry = document.createElement('li');
       if (visit) {
         const go = document.createElement('button');
@@ -287,7 +314,7 @@ export function setupEarthEvents(
 
       const empty = document.createElement('p');
       empty.className = 'ee-note ee-empty';
-      empty.textContent = t('earthEvents.empty');
+      empty.textContent = t(layer.emptyKey ?? 'earthEvents.empty');
 
       const list = document.createElement('ul');
       list.className = 'ee-list';
@@ -325,6 +352,7 @@ export function setupEarthEvents(
         list,
         empty,
         names: search?.names ?? null,
+        named: null,
       });
       syncRow(layer);
     }

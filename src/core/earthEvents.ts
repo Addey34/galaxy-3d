@@ -30,6 +30,7 @@ import type { MessageKey } from '@/i18n/dict-en';
 import type { CardMessageKey } from '@/i18n/dict-card-en';
 import type { Fireball } from './fireballs';
 import type { Crater } from './impactCraters';
+import type { Cyclone } from './cyclones';
 import type { Meteorite } from './meteorites';
 
 /** Un point daté à la surface de la Terre, prêt à être peint. */
@@ -56,18 +57,27 @@ export interface EarthEvent {
   meteorite?: Meteorite;
   /** Un cratère d'impact : sa taille, dessinée vraie dès qu'elle dépasse son repère, son âge et sa roche. */
   crater?: Crater;
+  /** Un cyclone : sa route et son vent. Son repère suit l'heure de la scène ; `latitudeDeg` et `longitudeDeg` sont ceux de l'heure où le regarder. */
+  cyclone?: Cyclone;
 }
 
 /** Un lot d'événements chargé pour une clé, avec sa traçabilité. */
 export interface EarthEventBatch {
   events: EarthEvent[];
+  /** Ce que la couche connaît à TOUTE date, quand `events` n'est que du jour : la recherche par nom et la fin de la liste y puisent. */
+  known?: EarthEvent[];
   /** Source, date réelle, nature du lot : ce que le badge du panneau affiche. */
   candidate: SourceCandidate;
 }
 
 /** Identifiant de couche d'événements. */
 export type EarthEventLayerId =
-  'earthquakes' | 'natural-events' | 'fireballs' | 'meteorites' | 'craters';
+  | 'earthquakes'
+  | 'natural-events'
+  | 'cyclones'
+  | 'fireballs'
+  | 'meteorites'
+  | 'craters';
 
 /**
  * Déclaration d'une couche d'événements. C'est la forme minimale qu'il a fallu pour que le
@@ -91,6 +101,8 @@ export interface EarthEventLayer {
   noteVars: Record<string, string | number>;
   /** La liste est trop longue pour ses cinq lignes : un champ cherche par le nom. Son libellé. */
   searchKey?: CardMessageKey;
+  /** Ce qui se dit un jour sans rien ; par défaut, la phrase commune. */
+  emptyKey?: CardMessageKey;
   /**
    * ZOOM SÉMANTIQUE : rayon apparent minimal de la Terre, en pixels, sous lequel la couche ne
    * peint rien. Vue depuis Saturne, la Terre fait moins d'un pixel ; y empiler des centaines

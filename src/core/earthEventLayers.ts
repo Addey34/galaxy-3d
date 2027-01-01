@@ -1,5 +1,5 @@
 /**
- * Les cinq couches d'événements terrestres, déclarées sur la forme commune d'`earthEvents.ts`.
+ * Les six couches d'événements terrestres, déclarées sur la forme commune d'`earthEvents.ts`.
  *
  * Un fichier par fournisseur aurait dupliqué quatre lignes de déclaration ; ce module est le
  * point où les deux clients bruts (`usgsEarthquakes`, `nasaEonet`) deviennent des couches que
@@ -49,6 +49,15 @@ import {
   type Crater,
   type CraterFile,
 } from './impactCraters';
+import {
+  bestMoment,
+  cyclonesOn,
+  cycloneWeight,
+  decodeCyclone,
+  CYCLONES_START,
+  type Cyclone,
+  type CycloneFile,
+} from './cyclones';
 import { PROVIDER_NAMES } from './providerNames';
 
 /** Magnitude au-delà de laquelle un marqueur atteint son poids maximal. */
@@ -82,6 +91,9 @@ const EONET_FALLBACK_COLOR = 0xc8d4e6;
 
 /** Un jaune clair, loin du rouge des séismes et des incendies. */
 const FIREBALL_COLOR = 0xffe98a;
+
+/** Le blanc bleuté d'un tourbillon ; la couleur de la route, elle, dit le vent. */
+const CYCLONE_COLOR = 0xdbeaff;
 
 /** Un vert d'eau : aucune autre couche ne l'emploie. */
 const METEORITE_COLOR = 0x8ff0c4;
@@ -285,7 +297,7 @@ export function fireballLayer(
     noteKey: 'earthEvents.fireballs.note',
     noteVars: { days: FIREBALL_WINDOW_DAYS },
     minEarthRadiusPx: 40,
-    priority: 2,
+    priority: 3,
     maxMarkers: 120,
     keyForDate: (simulationTime) =>
       simulationTime.getTime() < FIREBALLS_START
@@ -306,6 +318,97 @@ export function fireballLayer(
           product: {
             kind: 'measurement',
             validTime: { from: window.from, to: window.to },
+            offsetToleranceMs: DAY_MS,
+          },
+        },
+      };
+    },
+  };
+}
+
+/** Un cyclone → un événement peint. `label` est le nom de secours, l'interface nomme ceux qui n'en ont pas. */
+export function cycloneToEvent(
+  cyclone: Cyclone,
+  /** Ce qui suit son nom : l'année, ou le mois quand un autre porte le même nom cette année-là. */
+  when = String(cyclone.year)
+): EarthEvent {
+  const { track, name } = cyclone;
+  const { latitudeDeg, longitudeDeg } = bestMoment(cyclone);
+  return {
+    id: `cyclone-${track[0]!.timeMs}-${name || track[0]!.longitudeDeg}`,
+    latitudeDeg,
+    longitudeDeg,
+    label: `${name} (${when})`,
+    weight: cycloneWeight(cyclone.peakKnots),
+    color: CYCLONE_COLOR,
+    product: {
+      kind: 'measurement',
+      validTime: { from: track[0]!.timeMs, to: track.at(-1)!.timeMs },
+    },
+    cyclone,
+  };
+}
+
+/** Tout le relevé, chacun sous un nom qui ne désigne que lui : trois noms servent à deux océans la même année, et quelques-uns n'en ont pas. */
+export function cycloneEvents(file: Pick<CycloneFile, 'storms'>): EarthEvent[] {
+  const storms = file.storms.map(decodeCyclone);
+  const key = ({ name, year }: Cyclone): string => `${name} ${year}`;
+  const seen = new Map<string, number>();
+  for (const storm of storms)
+    seen.set(key(storm), (seen.get(key(storm)) ?? 0) + 1);
+  return storms.map((storm) =>
+    cycloneToEvent(
+      storm,
+      storm.name && seen.get(key(storm)) === 1
+        ? undefined
+        : new Date(storm.track[0]!.timeMs).toISOString().slice(0, 7)
+    )
+  );
+}
+
+/** Couche des cyclones (NOAA, IBTrACS) : un relevé livré. Ceux qui existent le jour de la scène ; tous les autres par leur nom. */
+export function cycloneLayer(fetchImpl: typeof fetch = fetch): EarthEventLayer {
+  const load = snapshot<CycloneFile>('/assets/cyclones/tracks.json', fetchImpl);
+  let known: { file: CycloneFile; all: EarthEvent[] } | null = null;
+  return {
+    id: 'cyclones',
+    labelKey: 'earthEvents.cyclones.label',
+    noteKey: 'earthEvents.cyclones.note',
+    noteVars: {},
+    searchKey: 'earthEvents.cyclones.search',
+    emptyKey: 'earthEvents.cyclones.none',
+    minEarthRadiusPx: 40,
+    priority: 2,
+    maxMarkers: 30,
+    keyForDate: (simulationTime) => simulationTime.toISOString().slice(0, 10),
+    async fetch(simulationTime): Promise<EarthEventBatch> {
+      const file = await load();
+      const label = PROVIDER_NAMES.ibtracs;
+      if (!file) return emptyBatch(label);
+      if (known?.file !== file) known = { file, all: cycloneEvents(file) };
+      const { all } = known;
+      const today = new Set(
+        cyclonesOn(
+          all.map(({ cyclone }) => cyclone!),
+          simulationTime
+        )
+      );
+      const to = Math.min(
+        Math.max(simulationTime.getTime(), CYCLONES_START),
+        Date.parse(`${file.retrieved}T00:00:00Z`)
+      );
+      return {
+        events: all.filter(({ cyclone }) => today.has(cyclone!)),
+        known: all,
+        candidate: {
+          id: `ibtracs-${to}`,
+          label,
+          url: '',
+          realDate: new Date(to).toISOString(),
+          approx: false,
+          product: {
+            kind: 'measurement',
+            validTime: { from: CYCLONES_START, to },
             offsetToleranceMs: DAY_MS,
           },
         },
@@ -350,7 +453,7 @@ export function meteoriteLayer(
     noteVars: {},
     searchKey: 'earthEvents.meteorites.search',
     minEarthRadiusPx: 40,
-    priority: 3,
+    priority: 4,
     // Toutes : la carte EST l'information, et un repère ne coûte qu'un cercle.
     maxMarkers: 1200,
     keyForDate: (simulationTime) =>
@@ -411,7 +514,7 @@ export function craterLayer(fetchImpl: typeof fetch = fetch): EarthEventLayer {
     noteVars: {},
     searchKey: 'earthEvents.craters.search',
     minEarthRadiusPx: 40,
-    priority: 4,
+    priority: 5,
     maxMarkers: 200,
     keyForDate: () => 'craters',
     async fetch(): Promise<EarthEventBatch> {

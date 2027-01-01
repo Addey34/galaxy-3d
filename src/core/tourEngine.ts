@@ -15,7 +15,7 @@ import type { FrontierView } from './frontierView';
 import type { ScaleMode } from './ScaleService';
 
 /** Les couches de ce qui tombe du ciel, qu'une visite sait allumer. */
-export type GroundLayer = 'fireballs' | 'meteorites' | 'craters';
+export type GroundLayer = 'cyclones' | 'fireballs' | 'meteorites' | 'craters';
 
 export type TourStep =
   /**
