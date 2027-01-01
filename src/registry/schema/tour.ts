@@ -13,6 +13,7 @@
  */
 import { JET_WORLDS } from '@/core/iceJets';
 import { ERUPTION_VIEWS } from '@/core/eruptions';
+import { SEA_MAX_M, SEA_MIN_M, SEA_PLACE_IDS } from '@/core/seaLevel';
 import { LIGHTNING_PLACE_IDS, LIGHTNING_WORLDS } from '@/core/lightning';
 import { TSUNAMI_VIEWS } from '@/core/tsunamis';
 import { z } from 'zod';
@@ -291,6 +292,19 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showSeaLevel` (lot 70) pose sur la Terre la mer à un autre niveau, en mètres. `place` : l'un des lieux à voir ; sans lui, le globe entier.
+   * `playFrom` : l'histoire du niveau se déroule de cette époque (en milliers d'années) à aujourd'hui. La Terre est déjà la cible. L'hôte rend la
+   * mer d'aujourd'hui à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showSeaLevel'),
+      metres: z.number().int().min(SEA_MIN_M).max(SEA_MAX_M),
+      place: z.enum(SEA_PLACE_IDS).optional(),
+      playFrom: z.number().int().min(1).max(798).optional(),
     })
     .strict(),
   /**

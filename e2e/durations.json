@@ -99,6 +99,7 @@
     "e2e/iceJets.spec.ts": 60,
     "e2e/tsunamis.spec.ts": 70,
     "e2e/eruptions.spec.ts": 70,
+    "e2e/seaLevel.spec.ts": 60,
     "e2e/lightning.spec.ts": 70,
     "e2e/newCraters.spec.ts": 60,
     "e2e/sunTransits.spec.ts": 60,

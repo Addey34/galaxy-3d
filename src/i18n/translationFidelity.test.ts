@@ -68,6 +68,10 @@ const UNTRANSLATABLE = [
 const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   // Les tsunamis et les grands séismes : des noms de lieux écrits pareil.
   'tsunamis.fact.magnitude': '« magnitude » est le même mot',
+  'sea.pause': '« pause » est le même mot en français',
+  'sea.place.florida': 'la Floride s’écrit pareil en espagnol',
+  'sea.place.sunda': 'le nom du pays est le même en espagnol',
+  'sea.place.bengal': 'le nom du pays est le même en portugais',
   'eruptions.view.santorini': 'nom de volcan identique',
   'eruptions.view.tambora-1815': 'nom de volcan identique, et une année',
   'eruptions.view.krakatoa-1883': 'nom de volcan identique, et une année',

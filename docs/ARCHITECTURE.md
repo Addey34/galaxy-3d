@@ -11634,6 +11634,16 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## La mer qui monte et qui descend (lot 70, 2027-01-01)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `rising-seas` (étape `showSeaLevel`). Un curseur baisse la mer de 130 m ou la monte de 70 m ; neuf endroits à voir ; la courbe des 800 000 dernières années, qu'on remonte ou qu'on fait défiler. Le trait clair est la côte d'aujourd'hui.
+
+**Une seule image porte tout.** `relief.webp` (sans perte, une case toutes les 5 minutes d'arc) ne code pas l'altitude mais le SEUIL : le niveau de la mer à partir duquel l'eau couvre la case. Sous l'eau, c'est le fond ; à terre, c'est le plus bas des passages qui mènent à la mer, si bien qu'une cuvette ne se remplit pas toute seule. Le nuanceur de `components/celestial/SeaLevel` n'a plus qu'à comparer ce nombre au curseur. Le vert porte le même seuil une fois la glace ôtée (plus petit que le rouge sous une calotte d'aujourd'hui), le bleu la glace d'il y a 20 000 ans. Ne jamais l'écrire avec l'option `effort` de `sharp` en PNG : elle réduit l'image à une palette et fausse les mètres.
+
+**La glace d'autrefois** est lue sur la figure 3a d'un article en CC BY 4.0, les contours du dépôt OSF n'ayant pas de licence déclarée. La carte est calée en comparant ses mers et ses terres à celles d'ETOPO1 (99 % des points d'accord, échec sous 95 %). Elle ne vaut que pour le dernier maximum et pour l'hémisphère nord : `core/seaLevel.iceAgeShown` ne la montre pas aux autres âges glaciaires.
+
+**Ce que le calcul ignore, et que la fiche dit** : le sol enfoncé par la glace, qui remonte encore ; les détroits plus étroits qu'une case. C'est pourquoi aucun « niveau où l'on passe à pied » n'est publié : calculé pour quatre détroits, il sortait trop haut pour ceux de Torres et de la Sonde.
+
 ## Les grandes éruptions de la Terre (lot 69, 2027-01-01)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `great-eruptions` (étape `showEruptions`). Onze éruptions, chacune à sa place et à midi le jour où elle a eu lieu ; quand la hauteur de son panache est publiée, la cendre monte à cette hauteur, l'Everest marqué sur une règle. Une vue d'ensemble montre tous les volcans de la base et les bords où deux plaques se rapprochent. Une liste compare les panaches. À ne pas confondre avec `volcanoes:generate`, `showVolcanoes` et `ui/volcanoLayer`, qui sont ceux de Io.

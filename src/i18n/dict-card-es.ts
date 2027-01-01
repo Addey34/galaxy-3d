@@ -2845,6 +2845,60 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Si oye el trueno, el rayo ya puede alcanzarle. Ningún lugar al aire libre es seguro: entre a resguardarse.',
   // fin de la foudre
   // ── les grandes éruptions (lot 69) ──
+  'sea.label': 'El mar que sube y baja',
+  'sea.reading': 'Leyendo el mapa del fondo del mar.',
+  'sea.failed':
+    'No se pudo leer el mapa del fondo del mar. Cierre y vuelva a abrir para intentarlo de nuevo.',
+  'sea.lead':
+    'Hace {years} años había tanta agua atrapada en el hielo sobre la tierra que el mar estaba {height} más bajo. Mueva el mar y mire cómo cambian las costas. La línea clara es la costa de hoy.',
+  'sea.slider': 'Nivel del mar',
+  'sea.today': 'El mar de hoy',
+  'sea.lower': 'Mar {height} más bajo',
+  'sea.higher': 'Mar {height} más alto',
+  'sea.now': 'Hoy',
+  'sea.ago': 'Hace {years} años',
+  'sea.melted': 'Si todo el hielo se derritiera',
+  'sea.state.today': 'El mar está en su nivel de hoy.',
+  'sea.state.lower': '{level}: la tierra firme gana {land} millones de km².',
+  'sea.state.higher':
+    '{level}: {land} millones de km² de tierras quedan bajo el agua.',
+  'sea.pick': 'Ir a un lugar',
+  'sea.pick.none': 'Ninguno',
+  'sea.place.channel': 'El canal de la Mancha y el mar del Norte',
+  'sea.place.bering': 'De Asia a Alaska',
+  'sea.place.sahul': 'Australia y Nueva Guinea',
+  'sea.place.sunda': 'Indonesia',
+  'sea.place.provence': 'La cueva Cosquer, cerca de Marsella',
+  'sea.place.florida': 'Florida',
+  'sea.place.lowlands': 'Los Países Bajos y Dinamarca',
+  'sea.place.bengal': 'Bangladés',
+  'sea.place.antarctica': 'La Antártida',
+  'sea.story.channel':
+    'El canal de la Mancha estaba seco, y también gran parte del mar del Norte. Más tarde, cuando el hielo empezó a derretirse, hubo gente que cazó y vivió en aldeas donde hoy pescan los barcos.',
+  'sea.story.bering':
+    'Una llanura de hierba unía Asia con Alaska. Medía 1 600 km de norte a sur: se podía cruzar a pie sin ver nunca el mar.',
+  'sea.story.sahul':
+    'Australia y Nueva Guinea eran una sola tierra, llamada Sahul. Ya vivía gente allí: parte de su país está hoy bajo el mar.',
+  'sea.story.sunda':
+    'Borneo, Java y Sumatra no eran islas: eran el extremo de Asia. El mar poco profundo que las separa era tierra.',
+  'sea.story.provence':
+    'La entrada de esta cueva pintada está hoy a {entrance} bajo el mar. Cuando se dibujaron sus animales, entre ellos focas y alcas gigantes, la orilla estaba a entre 6 y 10 km.',
+  'sea.story.florida':
+    'Con todo el hielo derretido, Florida ha desaparecido y el mar sube muy adentro por el valle del Misisipi.',
+  'sea.story.lowlands':
+    'Con todo el hielo derretido, los Países Bajos y casi toda Dinamarca quedan bajo el agua, y también el norte de Alemania.',
+  'sea.story.bengal':
+    'Con todo el hielo derretido, el mar cubre casi todo Bangladés, un país construido por el barro de grandes ríos.',
+  'sea.story.antarctica':
+    'Sin su hielo, la Antártida sería una tierra más pequeña, rodeada de islas. En realidad, el suelo, libre de ese peso, subiría despacio.',
+  'sea.history': '800 000 años de mar',
+  'sea.history.text':
+    'El mar baja cuando crecen los grandes hielos y vuelve a subir cuando se derriten. Ha pasado muchas veces en {years} años. En su punto más bajo estaba {height} por debajo del de hoy.',
+  'sea.time': 'Retroceder en el tiempo',
+  'sea.play': 'Avanzar el tiempo',
+  'sea.pause': 'Pausa',
+  'sea.note':
+    'Es un mapa sencillo: conserva el fondo del mar y las costas de hoy. En realidad, el peso del hielo hundió el suelo, que todavía sube. Una casilla mide 9 km: puede faltar un estrecho angosto. La curva es fiable con un margen de unos {spread}. Los grandes hielos solo se dibujan para la última edad de hielo y solo en el norte; los de Groenlandia y la Antártida solo se van en el último paso. Desde 1880 el mar ha subido entre {since} y {until} cm.',
   'eruptions.label': 'Las grandes erupciones',
   'eruptions.lead':
     'Un volcán puede lanzar su ceniza más alto que los aviones. Elija una erupción: irá al volcán, ese día, y la ceniza sube hasta su altura real.',

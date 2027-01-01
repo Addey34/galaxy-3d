@@ -227,6 +227,46 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `sealevel:generate` lit (lot 70) : les pages qui portent les niveaux et les faits cités. */
+export const SEA_LEVEL_PAGES = [
+  {
+    url: 'https://www.usgs.gov/faqs/how-would-sea-level-change-if-all-glaciers-melted',
+    word: 'rise approximately 70 meters',
+  },
+  {
+    url: 'https://pubs.usgs.gov/fs/fs2-00/',
+    word: 'last glacial maximum',
+  },
+  {
+    url: 'https://www.climate.gov/news-features/understanding-climate/climate-change-global-sea-level',
+    word: 'since 1880',
+  },
+  {
+    url: 'https://utmsi.utexas.edu/?p=1796',
+    word: 'Doggerland',
+  },
+  {
+    url: 'https://news.griffith.edu.au/2023/12/21/australian-atlantis-ancient-submerged-landscapes-reveal-a-mosaic-of-human-habitation/',
+    word: 'Sahul',
+  },
+  {
+    url: 'https://news.cnrs.fr/articles/the-mysteries-of-the-cosquer-cave',
+    word: 'a depth of 37 metres',
+  },
+  {
+    url: 'https://oceanservice.noaa.gov/facts/glacial-adjustment.html',
+    word: 'glacial isostatic adjustment',
+  },
+  {
+    url: 'https://www.nps.gov/bela/learn/beringia.htm',
+    word: 'flat grassy treeless plain',
+  },
+  {
+    url: 'https://www.ncei.noaa.gov/pub/data/paleo/contributions_by_author/spratt2016/spratt2016.txt',
+    word: 'Spratt',
+  },
+];
+
 /** Ce que `eruptions:generate` lit (lot 69) : les pages qui portent les hauteurs et les bilans cités. */
 export const ERUPTION_PAGES = [
   {
@@ -447,6 +487,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...SEA_LEVEL_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'niveau de la mer',
   })),
   ...ERUPTION_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1009,6 +1054,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...SEA_LEVEL_PAGES,
     ...ERUPTION_PAGES,
     ...LIGHTNING_PAGES,
     ...TSUNAMI_PAGES,

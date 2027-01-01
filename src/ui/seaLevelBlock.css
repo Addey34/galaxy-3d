@@ -1,0 +1,49 @@
+.bi-sea-slider {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+}
+.bi-sea-slider input {
+  width: 100%;
+  margin: 0;
+  accent-color: rgb(var(--accent));
+}
+.bi-sea-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  color: var(--ink-dim);
+  font-size: 0.85em;
+}
+.bi-sea-buttons {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+}
+.bi-sea-chart {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin-top: var(--sp-2);
+  overflow: visible;
+}
+.bi-sea-chart[hidden] {
+  display: none;
+}
+.bi-sea-chart * {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.bi-sea-curve {
+  stroke: #6ec1ff;
+  stroke-width: 1.5px;
+}
+.bi-sea-zero {
+  stroke: var(--ink-dim);
+  stroke-width: 1px;
+  stroke-dasharray: 3 4;
+}
+.bi-sea-cursor {
+  stroke: #ffffff;
+  stroke-width: 2px;
+}

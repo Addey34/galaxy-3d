@@ -1,0 +1,161 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "rising-seas",
+  "title": {
+    "en": "When the sea rises and falls",
+    "fr": "La mer qui monte et qui descend",
+    "es": "El mar que sube y baja",
+    "pt-BR": "O mar que sobe e desce"
+  },
+  "steps": [
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showSeaLevel",
+      "metres": -125
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20,000 years ago, in the last Ice Age, ice covered Canada and the north of Europe. All that water came from the sea, which was 125 m lower. In sand colour, the land it uncovered. The pale line is today’s coast.",
+        "fr": "Il y a 20 000 ans, pendant le dernier âge glaciaire, la glace couvrait le Canada et le nord de l’Europe. Toute cette eau venait de la mer, qui était 125 m plus bas. Couleur sable, les terres découvertes. Le trait clair est la côte d’aujourd’hui.",
+        "es": "Hace 20 000 años, en la última edad de hielo, el hielo cubría Canadá y el norte de Europa. Toda esa agua venía del mar, que estaba 125 m más bajo. En color arena, las tierras descubiertas. La línea clara es la costa de hoy.",
+        "pt-BR": "Há 20.000 anos, na última era do gelo, o gelo cobria o Canadá e o norte da Europa. Toda essa água vinha do mar, que estava 125 m mais baixo. Em cor de areia, as terras descobertas. A linha clara é a costa de hoje."
+      }
+    },
+    {
+      "kind": "showSeaLevel",
+      "metres": -125,
+      "place": "channel"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Channel was dry. You could walk from France to England. When the ice began to melt, people hunted where the North Sea is today, and had villages there. The last dry way vanished about 8,500 years ago.",
+        "fr": "La Manche était à sec. On passait à pied de France en Angleterre. Quand la glace a commencé à fondre, des gens ont chassé là où est aujourd’hui la mer du Nord, et y ont eu des villages. Le dernier passage à sec a disparu il y a environ 8 500 ans.",
+        "es": "El canal de la Mancha estaba seco. Se pasaba a pie de Francia a Inglaterra. Cuando el hielo empezó a derretirse, hubo gente que cazó donde hoy está el mar del Norte, y tuvo aldeas allí. El último paso seco desapareció hace unos 8500 años.",
+        "pt-BR": "O canal da Mancha estava seco. Dava para ir a pé da França à Inglaterra. Quando o gelo começou a derreter, pessoas caçaram onde hoje está o mar do Norte, e tiveram aldeias ali. A última passagem seca desapareceu há uns 8.500 anos."
+      }
+    },
+    {
+      "kind": "showSeaLevel",
+      "metres": -125,
+      "place": "provence"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Near Marseille, a cave was painted at that time, 6 to 10 km from the shore. Its walls show seals and great auks. Today the way in is 37 m under the sea: only divers can enter.",
+        "fr": "Près de Marseille, une grotte a été peinte à cette époque, à 6 à 10 km du rivage. On y voit des phoques et des grands pingouins. Aujourd’hui, l’entrée est à 37 m sous la mer : seuls des plongeurs peuvent y entrer.",
+        "es": "Cerca de Marsella, en aquella época se pintó una cueva, a entre 6 y 10 km de la orilla. En ella se ven focas y alcas gigantes. Hoy la entrada está a 37 m bajo el mar: solo pueden entrar buzos.",
+        "pt-BR": "Perto de Marselha, uma gruta foi pintada naquela época, a entre 6 e 10 km da praia. Nela se veem focas e grandes araus. Hoje a entrada está a 37 m debaixo do mar: só mergulhadores podem entrar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T23:30:00Z"
+      }
+    },
+    {
+      "kind": "showSeaLevel",
+      "metres": -125,
+      "place": "bering"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Here Asia and America touched. Between them lay a flat plain of grass, 1,600 km from north to south. Today it is the Bering Strait.",
+        "fr": "Ici, l’Asie et l’Amérique se touchaient. Entre les deux, une plaine d’herbe toute plate, longue de 1 600 km du nord au sud. Aujourd’hui, c’est le détroit de Béring.",
+        "es": "Aquí se tocaban Asia y América. Entre ellas había una llanura de hierba de 1600 km de norte a sur. Hoy es el estrecho de Bering.",
+        "pt-BR": "Aqui a Ásia e a América se tocavam. Entre elas havia uma planície de capim de 1.600 km de norte a sul. Hoje é o estreito de Bering."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T03:00:00Z"
+      }
+    },
+    {
+      "kind": "showSeaLevel",
+      "metres": -125,
+      "place": "sahul"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Australia and New Guinea were a single land, and people already lived there. Look at today’s coast, far inside: a large part of their country is now under the sea.",
+        "fr": "L’Australie et la Nouvelle-Guinée ne faisaient qu’une seule terre, et des gens y vivaient déjà. Regardez la côte d’aujourd’hui, loin à l’intérieur : une grande partie de leur pays est maintenant sous la mer.",
+        "es": "Australia y Nueva Guinea eran una sola tierra, y ya vivía gente allí. Mire la costa de hoy, muy adentro: gran parte de su país está ahora bajo el mar.",
+        "pt-BR": "A Austrália e a Nova Guiné eram uma só terra, e já havia gente ali. Veja a costa de hoje, bem para dentro: grande parte do seu país está agora debaixo do mar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T12:00:00Z"
+      }
+    },
+    {
+      "kind": "showSeaLevel",
+      "metres": -27,
+      "playFrom": 798
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Now watch 800,000 years go by. Each time the cold comes back, the sea falls and the land grows. Each time the ice melts, the sea returns.",
+        "fr": "Regardez maintenant passer 800 000 ans. À chaque retour du froid, la mer descend et la terre s’agrandit. À chaque fonte des glaces, la mer revient.",
+        "es": "Mire ahora pasar 800 000 años. Cada vez que vuelve el frío, el mar baja y la tierra crece. Cada vez que se derrite el hielo, el mar regresa.",
+        "pt-BR": "Veja agora passarem 800.000 anos. Cada vez que o frio volta, o mar desce e a terra cresce. Cada vez que o gelo derrete, o mar retorna."
+      }
+    },
+    {
+      "kind": "showSeaLevel",
+      "metres": 70,
+      "place": "lowlands"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "There is still ice on Earth, in Greenland and Antarctica above all. If all of it melted, the sea would rise by about 70 m. The Netherlands, Denmark and the north of Germany would be under water.",
+        "fr": "Il reste de la glace sur Terre, surtout au Groenland et en Antarctique. Si elle fondait toute, la mer monterait d’environ 70 m. Les Pays-Bas, le Danemark et le nord de l’Allemagne seraient sous l’eau.",
+        "es": "Aún queda hielo en la Tierra, sobre todo en Groenlandia y la Antártida. Si se derritiera todo, el mar subiría unos 70 m. Los Países Bajos, Dinamarca y el norte de Alemania quedarían bajo el agua.",
+        "pt-BR": "Ainda há gelo na Terra, sobretudo na Groenlândia e na Antártida. Se todo ele derretesse, o mar subiria cerca de 70 m. Os Países Baixos, a Dinamarca e o norte da Alemanha ficariam debaixo d’água."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T18:00:00Z"
+      }
+    },
+    {
+      "kind": "showSeaLevel",
+      "metres": 70,
+      "place": "florida"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Florida would be gone. That will not happen this century. But the sea is already rising: 21 to 24 cm since 1880, and faster now than a hundred years ago.",
+        "fr": "La Floride aurait disparu. Ce n’est pas pour ce siècle. Mais la mer monte déjà : de 21 à 24 cm depuis 1880, et plus vite aujourd’hui qu’il y a cent ans.",
+        "es": "Florida habría desaparecido. Eso no pasará en este siglo. Pero el mar ya está subiendo: entre 21 y 24 cm desde 1880, y hoy más deprisa que hace cien años.",
+        "pt-BR": "A Flórida teria desaparecido. Isso não vai acontecer neste século. Mas o mar já está subindo: de 21 a 24 cm desde 1880, e hoje mais depressa do que há cem anos."
+      }
+    }
+  ]
+}

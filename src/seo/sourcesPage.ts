@@ -81,8 +81,10 @@ import { IO_VOLCANO_FILE } from './ioVolcanoFile';
 import { ANCIENT_EARTH } from './ancientEarthFile';
 import { MOON_FLASH_FILE } from './moonFlashFile';
 import { jetsOf } from '@/core/iceJets';
+import { landChange } from '@/core/seaLevel';
 import { ICE_JET_FILE } from './iceJetFile';
 import { ERUPTION_FILE } from './eruptionFile';
+import { SEA_LEVEL_FILE } from './seaLevelFile';
 import { EARTH_LIGHTNING, JUPITER_LIGHTNING } from './lightningFile';
 import { TSUNAMI_FILE } from './tsunamiFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
@@ -2541,6 +2543,67 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Pour les ${waveTold} tsunamis racontés un par un, Galaxy calcule la route de la vague avec la seule profondeur de la mer (${waveDepths}), puis la compare aux marégraphes ; la fiche de la Terre donne l’écart. Une heure relevée passe toujours avant une heure calculée. Autres faits : ${waveFacts}.`,
         es: `Para los ${waveTold} tsunamis contados uno a uno, Galaxy calcula el camino de la ola solo con la profundidad del mar (${waveDepths}) y luego lo compara con los mareógrafos; la ficha de la Tierra da la diferencia. Una hora medida siempre va antes que una calculada. Otros datos: ${waveFacts}.`,
         'pt-BR': `Para os ${waveTold} tsunamis contados um a um, o Galaxy calcula o caminho da onda só com a profundidade do mar (${waveDepths}) e depois o compara com os marégrafos; a ficha da Terra dá a diferença. Uma hora medida sempre vem antes de uma calculada. Outros fatos: ${waveFacts}.`,
+      })}</p>`
+    )
+  );
+  const seaPages = SEA_LEVEL_FILE.pages;
+  const seaRead = formatIsoDay(
+    SEA_LEVEL_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const [seaYears, seaSpread, seaLow, seaHigh, seaGain, seaLoss] = [
+    Math.round((SEA_LEVEL_FILE.history.length - 1) / 100) * 100_000,
+    SEA_LEVEL_FILE.spreadM,
+    -SEA_LEVEL_FILE.iceAge.metres,
+    SEA_LEVEL_FILE.allMelted,
+    landChange(SEA_LEVEL_FILE, SEA_LEVEL_FILE.iceAge.metres),
+    -landChange(SEA_LEVEL_FILE, SEA_LEVEL_FILE.allMelted),
+  ].map((count) => count.toLocaleString(INTL_LOCALE[locale]));
+  const seaRelief = link(SEA_LEVEL_FILE.sources.relief, 'ETOPO1');
+  const seaCurve = link(
+    SEA_LEVEL_FILE.sources.history,
+    'Spratt & Lisiecki, 2016'
+  );
+  const seaIce = link(
+    SEA_LEVEL_FILE.sources.ice,
+    'Nature Communications 10, 3713, fig. 3'
+  );
+  const seaUsgs = [
+    link(seaPages['iceAge']!, 'USGS 1'),
+    link(seaPages['future']!, 'USGS 2'),
+  ] as const;
+  const seaFacts = (
+    [
+      ['doggerland', 'University of Texas'],
+      ['bridge', 'National Park Service'],
+      ['sahul', 'Griffith University'],
+      ['cosquer', 'CNRS'],
+      ['rebound', 'NOAA 1'],
+      ['today', 'NOAA 2'],
+    ] as const
+  )
+    .map(([name, text]) => link(seaPages[name]!, text))
+    .join(', ');
+  sections.push(
+    docSection(
+      'sea-level',
+      L({
+        en: 'When the sea rises and falls',
+        fr: 'La mer qui monte et qui descend',
+        es: 'El mar que sube y baja',
+        'pt-BR': 'O mar que sobe e desce',
+      }),
+      `<p>${L({
+        en: `The sea floor, the land and the ground under the ice come from ${seaRelief} (NOAA, public domain), read on ${seaRead}, one point every 9 km. Galaxy moves the sea over today’s ground: ${seaLow} m lower 20,000 years ago (${seaUsgs[0]}) uncovers ${seaGain} million km², and ${seaHigh} m higher if all the ice melted (${seaUsgs[1]}) covers ${seaLoss} million km², Greenland and Antarctica left out. Water only enters a hollow once the sea is higher than the pass that leads to it. The ground pushed down by the weight of the ice is not computed.`,
+        fr: `Le fond des mers, les terres et le sol sous la glace viennent d’${seaRelief} (NOAA, domaine public), lu le ${seaRead}, un point tous les 9 km. Galaxy déplace la mer sur le sol d’aujourd’hui : ${seaLow} m plus bas il y a 20 000 ans (${seaUsgs[0]}), elle découvre ${seaGain} millions de km² ; ${seaHigh} m plus haut si toute la glace fondait (${seaUsgs[1]}), elle couvre ${seaLoss} millions de km², Groenland et Antarctique non comptés. L’eau n’entre dans un creux que si la mer dépasse le passage qui y mène. Le sol enfoncé par le poids de la glace n’est pas calculé.`,
+        es: `El fondo del mar, las tierras y el suelo bajo el hielo proceden de ${seaRelief} (NOAA, dominio público), leído el ${seaRead}, un punto cada 9 km. Galaxy mueve el mar sobre el suelo de hoy: ${seaLow} m más bajo hace 20 000 años (${seaUsgs[0]}), descubre ${seaGain} millones de km²; ${seaHigh} m más alto si todo el hielo se derritiera (${seaUsgs[1]}), cubre ${seaLoss} millones de km², sin contar Groenlandia ni la Antártida. El agua solo entra en una hondonada cuando el mar supera el paso que lleva a ella. No se calcula el suelo hundido por el peso del hielo.`,
+        'pt-BR': `O fundo do mar, as terras e o solo sob o gelo vêm do ${seaRelief} (NOAA, domínio público), lido em ${seaRead}, um ponto a cada 9 km. O Galaxy move o mar sobre o solo de hoje: ${seaLow} m mais baixo há 20.000 anos (${seaUsgs[0]}), ele descobre ${seaGain} milhões de km²; ${seaHigh} m mais alto se todo o gelo derretesse (${seaUsgs[1]}), ele cobre ${seaLoss} milhões de km², sem contar a Groenlândia e a Antártida. A água só entra numa baixada quando o mar passa do caminho que leva a ela. O solo afundado pelo peso do gelo não é calculado.`,
+      })}</p><p>${L({
+        en: `The level over ${seaYears} years is the average of several records read in mud from the sea floor (${seaCurve}), good to about ${seaSpread} m; the last 5,000 years are drawn flat. The ice of 20,000 years ago is read on a printed map (${seaIce}, CC BY 4.0), which shows only the north of the Earth. Other facts: ${seaFacts}.`,
+        fr: `Le niveau sur ${seaYears} ans est la moyenne de plusieurs relevés lus dans la boue du fond des mers (${seaCurve}), bonne à ${seaSpread} m près environ ; les 5 000 dernières années sont dessinées plates. La glace d’il y a 20 000 ans est lue sur une carte imprimée (${seaIce}, CC BY 4.0), qui ne montre que le nord de la Terre. Autres faits : ${seaFacts}.`,
+        es: `El nivel en ${seaYears} años es la media de varios registros leídos en el barro del fondo del mar (${seaCurve}), fiable con un margen de unos ${seaSpread} m; los últimos 5000 años se dibujan planos. El hielo de hace 20 000 años se lee en un mapa impreso (${seaIce}, CC BY 4.0), que solo muestra el norte de la Tierra. Otros datos: ${seaFacts}.`,
+        'pt-BR': `O nível em ${seaYears} anos é a média de vários registros lidos na lama do fundo do mar (${seaCurve}), boa com margem de uns ${seaSpread} m; os últimos 5.000 anos são desenhados planos. O gelo de 20.000 anos atrás é lido num mapa impresso (${seaIce}, CC BY 4.0), que só mostra o norte da Terra. Outros fatos: ${seaFacts}.`,
       })}</p>`
     )
   );
