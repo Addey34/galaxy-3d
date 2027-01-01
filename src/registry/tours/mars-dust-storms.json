@@ -1,0 +1,209 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mars-dust-storms",
+  "title": {
+    "en": "The storm that swallowed Mars",
+    "fr": "La tempête qui a avalé Mars",
+    "es": "La tormenta que se tragó Marte",
+    "pt-BR": "A tempestade que engoliu Marte"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-05-15T21:46:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 May 2018. Mars as its probes know it: dark plains, bright deserts, canyons. There is always a little dust in the air, and today it is quiet. In the middle of this face, a small rover called Opportunity has been at work for 14 years. It was built to last three months, and it lives on sunlight.",
+        "fr": "15 mai 2018. Mars telle que ses sondes la connaissent : des plaines sombres, des déserts clairs, des canyons. Il y a toujours un peu de poussière dans l’air, et aujourd’hui tout est calme. Au milieu de cette face, un petit rover, Opportunity, travaille depuis 14 ans. Il était prévu pour trois mois, et il vit de la lumière du Soleil.",
+        "es": "15 de mayo de 2018. Marte tal como lo conocen sus sondas: llanuras oscuras, desiertos claros, cañones. Siempre hay un poco de polvo en el aire, y hoy todo está en calma. En medio de esta cara trabaja desde hace 14 años un pequeño róver, Opportunity. Estaba pensado para tres meses, y vive de la luz del Sol.",
+        "pt-BR": "15 de maio de 2018. Marte como suas sondas o conhecem: planícies escuras, desertos claros, cânions. Há sempre um pouco de poeira no ar, e hoje tudo está calmo. No meio desta face, um pequeno jipe, o Opportunity, trabalha há 14 anos. Foi feito para durar três meses, e vive da luz do Sol."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-06-06T11:37:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "6 June 2018. A week ago, on 30 May, a probe saw a dust storm being born in the north. It has run south and is now over the rover: that is the pale patch in the middle. The Sun heats the ground, the wind lifts a dust as fine as talcum powder, and the dusty air warms up in turn.",
+        "fr": "6 juin 2018. Il y a une semaine, le 30 mai, une sonde a vu naître une tempête de poussière dans le nord. Elle a filé vers le sud et se trouve maintenant au-dessus du rover : c’est la tache pâle, au milieu. Le Soleil chauffe le sol, le vent soulève une poussière fine comme du talc, et l’air chargé de poussière chauffe à son tour.",
+        "es": "6 de junio de 2018. Hace una semana, el 30 de mayo, una sonda vio nacer una tormenta de polvo en el norte. Ha corrido hacia el sur y ya está sobre el róver: es la mancha pálida, en el centro. El Sol calienta el suelo, el viento levanta un polvo fino como el talco, y el aire cargado de polvo se calienta a su vez.",
+        "pt-BR": "6 de junho de 2018. Há uma semana, em 30 de maio, uma sonda viu nascer uma tempestade de poeira no norte. Ela correu para o sul e já está sobre o jipe: é a mancha pálida, no meio. O Sol aquece o solo, o vento levanta uma poeira fina como talco, e o ar carregado de poeira também se aquece."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-06-10T14:16:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 June 2018. Opportunity sends its last message. Around it, day has turned into night: the Sun no longer shows through. Our map smooths the cloud over 300 km, so it was even darker down there than what you see here. Without light, its batteries run down.",
+        "fr": "10 juin 2018. Opportunity envoie son dernier message. Autour de lui, le jour est devenu la nuit : le Soleil ne perce plus. Notre carte adoucit le nuage sur 300 km, il faisait donc encore plus sombre en bas que ce que vous voyez ici. Sans lumière, ses batteries se vident.",
+        "es": "10 de junio de 2018. Opportunity envía su último mensaje. A su alrededor, el día se ha vuelto noche: el Sol ya no atraviesa el polvo. Nuestro mapa suaviza la nube en 300 km, así que allí abajo estaba aún más oscuro de lo que se ve aquí. Sin luz, sus baterías se agotan.",
+        "pt-BR": "10 de junho de 2018. O Opportunity envia sua última mensagem. Em volta dele, o dia virou noite: o Sol não atravessa mais a poeira. Nosso mapa suaviza a nuvem ao longo de 300 km, então lá embaixo estava ainda mais escuro do que se vê aqui. Sem luz, suas baterias se esgotam."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-06-20T11:27:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 June 2018, the other side of Mars. The storm has gone all the way round the planet. The Curiosity rover is here, in the dust as well, but it carries a nuclear battery: it keeps working, and photographs the sky getting thicker day after day.",
+        "fr": "20 juin 2018, l’autre côté de Mars. La tempête a fait le tour de la planète. Le rover Curiosity est ici, lui aussi dans la poussière, mais il porte une pile nucléaire : il continue de travailler, et photographie le ciel qui s’épaissit de jour en jour.",
+        "es": "20 de junio de 2018, el otro lado de Marte. La tormenta ha dado la vuelta al planeta. El róver Curiosity está aquí, también entre el polvo, pero lleva una pila nuclear: sigue trabajando y fotografía el cielo, que se espesa día tras día.",
+        "pt-BR": "20 de junho de 2018, o outro lado de Marte. A tempestade deu a volta no planeta. O jipe Curiosity está aqui, também na poeira, mas leva uma pilha nuclear: continua trabalhando e fotografa o céu, que fica mais denso a cada dia."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-07-08T08:04:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "8 July 2018, the worst day. The plains and canyons of the first picture are still there, under the veil. On average over the whole planet, dust stops or deflects 97% of the sunlight coming straight down. Such clouds can climb 60 km high, and more.",
+        "fr": "8 juillet 2018, le pire jour. Les plaines et les canyons de la première image sont toujours là, sous le voile. En moyenne sur toute la planète, la poussière arrête ou détourne 97 % de la lumière du Soleil venue d’aplomb. De tels nuages peuvent monter à 60 km, et plus.",
+        "es": "8 de julio de 2018, el peor día. Las llanuras y los cañones de la primera imagen siguen ahí, bajo el velo. De media en todo el planeta, el polvo detiene o desvía el 97 % de la luz del Sol que llega en vertical. Nubes así pueden subir a 60 km, y más.",
+        "pt-BR": "8 de julho de 2018, o pior dia. As planícies e os cânions da primeira imagem continuam ali, sob o véu. Em média no planeta inteiro, a poeira detém ou desvia 97% da luz do Sol que chega na vertical. Nuvens assim podem subir a 60 km, e mais."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-08-15T08:29:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 August 2018. No rain washes the air of Mars. The dust has to fall by itself, grain by grain, and it takes weeks. The dark plains begin to show again.",
+        "fr": "15 août 2018. Aucune pluie ne lave l’air de Mars. La poussière doit retomber toute seule, grain par grain, et il lui faut des semaines. Les plaines sombres commencent à reparaître.",
+        "es": "15 de agosto de 2018. Ninguna lluvia lava el aire de Marte. El polvo tiene que caer solo, grano a grano, y tarda semanas. Las llanuras oscuras empiezan a reaparecer.",
+        "pt-BR": "15 de agosto de 2018. Nenhuma chuva lava o ar de Marte. A poeira precisa cair sozinha, grão por grão, e leva semanas. As planícies escuras começam a reaparecer."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-10-16T00:04:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "16 October 2018. Mars is itself again. NASA calls Opportunity, again and again, more than a thousand times. The last call leaves on 12 February 2019. Nobody answers. The rover had driven 45 km, when it was built to drive one.",
+        "fr": "16 octobre 2018. Mars est redevenue elle-même. La NASA appelle Opportunity, encore et encore, plus de mille fois. Le dernier appel part le 12 février 2019. Personne ne répond. Le rover avait roulé 45 km, alors qu’il était prévu pour un seul.",
+        "es": "16 de octubre de 2018. Marte vuelve a ser el de siempre. La NASA llama a Opportunity, una y otra vez, más de mil veces. La última llamada sale el 12 de febrero de 2019. Nadie responde. El róver había recorrido 45 km, cuando estaba pensado para uno solo.",
+        "pt-BR": "16 de outubro de 2018. Marte voltou a ser ele mesmo. A NASA chama o Opportunity, de novo e de novo, mais de mil vezes. A última chamada parte em 12 de fevereiro de 2019. Ninguém responde. O jipe tinha rodado 45 km, quando fora feito para um só."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2007-07-16T00:55:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "16 July 2007, eleven years earlier. Opportunity had already lived through a storm like that one. Dust blocked up to 99% of the direct sunlight above it. Two days after this picture it was told to keep silent, to save its strength. That time, it woke up.",
+        "fr": "16 juillet 2007, onze ans plus tôt. Opportunity avait déjà vécu une tempête pareille. La poussière bloquait jusqu’à 99 % de la lumière directe au-dessus de lui. Deux jours après cette image, on lui demande de se taire, pour garder ses forces. Cette fois-là, il s’est réveillé.",
+        "es": "16 de julio de 2007, once años antes. Opportunity ya había vivido una tormenta así. El polvo bloqueaba hasta el 99 % de la luz directa sobre él. Dos días después de esta imagen se le pide que calle, para guardar fuerzas. Aquella vez, despertó.",
+        "pt-BR": "16 de julho de 2007, onze anos antes. O Opportunity já tinha vivido uma tempestade assim. A poeira bloqueava até 99% da luz direta acima dele. Dois dias depois desta imagem, pedem que fique em silêncio, para poupar forças. Daquela vez, ele acordou."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2014-10-29T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "sun",
+      "distanceRadii": 4.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "29 October 2014, an ordinary stormy season. Dust comes back every Martian year, mostly when the planet is closest to the Sun. But from 2006 to 2021, the years this record covers, it hid the whole planet only twice. We still do not know well why one storm dies in a week and another swallows a world. On the card of Mars, one line draws the whole year: try another date.",
+        "fr": "29 octobre 2014, une saison de tempêtes ordinaire. La poussière revient chaque année martienne, surtout quand la planète est au plus près du Soleil. Mais de 2006 à 2021, les années que couvre ce relevé, elle n’a caché la planète entière que deux fois. On ne sait pas encore bien pourquoi une tempête meurt en une semaine et une autre avale un monde. Sur la fiche de Mars, un trait dessine toute l’année : essayez une autre date.",
+        "es": "29 de octubre de 2014, una temporada de tormentas corriente. El polvo vuelve cada año marciano, sobre todo cuando el planeta está más cerca del Sol. Pero de 2006 a 2021, los años que abarca este registro, solo ocultó el planeta entero dos veces. Aún no se sabe bien por qué una tormenta muere en una semana y otra se traga un mundo. En la ficha de Marte, un trazo dibuja todo el año: pruebe otra fecha.",
+        "pt-BR": "29 de outubro de 2014, uma temporada de tempestades comum. A poeira volta a cada ano marciano, sobretudo quando o planeta está mais perto do Sol. Mas de 2006 a 2021, os anos que este registro cobre, ela só escondeu o planeta inteiro duas vezes. Ainda não se sabe bem por que uma tempestade morre em uma semana e outra engole um mundo. Na ficha de Marte, um traço desenha o ano inteiro: experimente outra data."
+      }
+    }
+  ]
+}

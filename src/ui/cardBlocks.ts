@@ -26,6 +26,7 @@ import { setupInstrumentsBlock } from './instrumentsBlock';
 import { setupInteriorBlock } from './interiorBlock';
 import { setupLabBlock } from './labBlock';
 import { setupLifespanBlock } from './lifespanBlock';
+import { setupMarsDustBlock } from './marsDustBlock';
 import { setupMissionJournalBlock } from './missionJournalBlock';
 import { setupMissionsBlock } from './missionsBlock';
 import { setupMoonShadowsBlock } from './moonShadowsBlock';
@@ -57,6 +58,7 @@ export function setupCardBlocks(
   setupNotablePlacesBlock(api, bodyInfo, observation);
   setupRingBlock(api, bodyInfo);
   setupSunSpotsBlock(api, bodyInfo);
+  setupMarsDustBlock(api, bodyInfo);
   setupCometTailsBlock(api, bodyInfo);
   setupMoonShadowsBlock(api, bodyInfo);
   setupInteriorBlock(api, bodyInfo);

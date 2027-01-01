@@ -211,6 +211,33 @@ export const cardFr: Record<CardMessageKey, string> = {
   'comet.tail.show': 'Montrer les queues et la chevelure',
   'comet.tail.note':
     'En ivoire, la poussière : chaque grain suit l’orbite calculée que lui laisse la poussée de la lumière. En bleu, le gaz, emporté par un vent solaire pris à 400 km/s. Direction et courbure sont calculées ; l’éclat et les couleurs sont choisis pour qu’on les voie.',
+  'mars.dust.label': 'La poussière dans l’air à cette date',
+  'mars.dust.reading': 'Lecture du relevé…',
+  'mars.dust.failed': 'Le relevé est illisible pour l’instant.',
+  'mars.dust.outside':
+    'Le relevé va du {from} au {to} : en dehors, Galaxy ne dessine aucune poussière.',
+  'mars.dust.level.clear':
+    '{day} : un ciel clair. En moyenne sur la planète, la poussière arrête ou détourne {share} % de la lumière du Soleil venue d’aplomb.',
+  'mars.dust.level.hazy':
+    '{day} : un ciel voilé. En moyenne sur la planète, la poussière arrête ou détourne {share} % de la lumière du Soleil venue d’aplomb.',
+  'mars.dust.level.storm':
+    '{day} : beaucoup de poussière. En moyenne sur la planète, elle arrête ou détourne {share} % de la lumière du Soleil venue d’aplomb.',
+  'mars.dust.level.hidden':
+    '{day} : une tempête sur toute la planète. En moyenne, la poussière arrête ou détourne {share} % de la lumière du Soleil venue d’aplomb.',
+  'mars.dust.unseen':
+    'La sonde n’a rien relevé ces jours-là : cette carte vient du modèle informatique seul.',
+  'mars.dust.face': 'Voir la face éclairée',
+  'mars.dust.year':
+    'Année martienne {year}, du {from} au {to}. Jour le plus chargé : {peak}.',
+  'mars.dust.show': 'Montrer la poussière',
+  'mars.dust.days': 'Des jours à voir',
+  'mars.dust.day.before': 'avant la tempête',
+  'mars.dust.day.opportunity': 'le dernier message du rover Opportunity',
+  'mars.dust.day.peak': 'le plus fort de la tempête',
+  'mars.dust.day.after': 'la poussière est retombée',
+  'mars.dust.day.storm2007': 'l’autre grande tempête, en 2007',
+  'mars.dust.note':
+    'Une carte par jour martien, reconstituée par un modèle informatique nourri des relevés d’une sonde en orbite. Chaque point couvre environ 300 km, donc les nuages les plus épais sont adoucis : au sol, l’air peut être plus sombre. Tout près de la surface, le voile s’efface. Sa couleur est notre choix.',
   'sun.spots.label': 'Les taches à cette date',
   'sun.spots.reading': 'Lecture du relevé…',
   'sun.spots.failed':

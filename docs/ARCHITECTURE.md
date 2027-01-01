@@ -11544,6 +11544,20 @@ Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc d�
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
 
+## La poussière de Mars, jour par jour (lot 52, 2027-01-01)
+
+**Ce que voit l'utilisateur.** La fiche de Mars porte un bloc « La poussière dans l'air à cette date » : un mot sur le ciel du jour, la part de lumière que la poussière arrête, l'année martienne en un trait, cinq jours à voir, une case pour retirer le voile. Le globe se voile à la date de la scène ; hors du relevé (septembre 2006 à février 2021), il est nu et la fiche le dit. Une visite, `mars-dust-storms`, raconte juin 2018.
+
+**La donnée** (`scripts/mars-dust-openmars.py`, `public/assets/mars-dust/`, un fichier par soixante jours martiens). OpenMARS, réanalyse de l'Open University, CC BY 4.0 : 73 Go, dont le script ne lit que la poussière, par plages d'octets (5 Mo par fichier de 407). Trois serveurs ou jeux ont été écartés : celui du LMD ne répond pas d'ici, les versions antérieures d'OpenMARS interdisent les dérivés, MDAD s'arrête avant 2018.
+- **La date se retrouve, elle ne se lit pas** : la source compte des jours depuis le début de l'année martienne 24. Le décalage est celui qui rend à chaque jour sa longitude solaire ; 0,07 degré d'écart au pire sur quinze ans, et le script échoue au-delà de 0,1.
+- **Les jours sans relevé** sont listés (`unobserved`), à partir de la table de couverture de la source ; avant le premier relevé, rien n'est livré.
+- **Témoins indépendants** (`core/marsDust.test.ts`) : la carte MARCI du 6 juin 2018 (la tempête est entre 75° O et 130° E au nord, pas ailleurs), celle du 9 juillet (le pôle nord est clair, l'équateur au-dessus de 3), les deux seules tempêtes planétaires de la période, en 2007 et 2018.
+- **La carte dit moins que le sol** : Opportunity a mesuré 10,8 le 10 juin 2018, la maille de 300 km donne 2 à 4 ce jour-là, 5 au plus fort. L'instrument regarde l'horizon et ne perce pas le cœur d'un nuage. C'est écrit sur la fiche et sur la page des sources.
+
+**Le dessin** (`components/celestial/MarsDust.ts`). Une coque à 40 km, au-dessus du plus haut volcan, avec le matériau éclairé du sol (`createShadowAwareStandardMaterial`, `adoptOverlayMaterial`) : même Soleil, même atténuation. La part cachée est `1 - T(tau) T(tau/cos)`, `T = 1/(1 + 0,32 tau)`, comptée à partir d'un air calme (`calm`), puisque la carte du sol a été faite à travers cet air-là. Au-delà du bord du sol, un liseré qui décroît. De 500 à 90 km d'altitude le voile s'efface : une maille y couvrirait tout l'écran.
+
+**Un piège payé** : un carreau d'imagerie porte un `polygonOffset` qui grandit avec son niveau ; au bord du disque il perçait la coque en dents de scie, à 40 km sous elle. Une coque posée au-dessus du sol avance donc plus que le plus fin des carreaux.
+
 ## Les queues des comètes (lot 30, 2026-12-31)
 
 **Ce que voit l'utilisateur.** La fiche d'une comète porte un bloc « Ses queues à cette date » : leur longueur et d'où elle vient, deux cadrages (entières, du côté de la Terre), le passage au plus près du Soleil, le jour du relevé, une case pour les retirer. Seule la comète choisie en porte. Une visite, `comet-tails`, les cadre par `flyTo` avec `tails: 'whole' | 'earth'` : une queue mesure des millions de rayons du noyau, aucun `distanceRadii` n'y suffit.

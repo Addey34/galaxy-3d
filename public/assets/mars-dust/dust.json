@@ -1,0 +1,480 @@
+{
+ "generatedBy": "scripts/mars-dust-openmars.py",
+ "source": "https://doi.org/10.21954/ou.rd.24573205.v3",
+ "licence": "CC BY 4.0",
+ "asOf": "2027-01-01",
+ "columns": 72,
+ "rows": 36,
+ "maxTau": 12,
+ "calm": 0.204,
+ "noonJd": 2451009.78038,
+ "solDays": 1.0274912517,
+ "firstSol": 2912,
+ "sols": 5129,
+ "first": "2006-09-22T19:41Z",
+ "last": "2021-02-25T19:45Z",
+ "solsPerFile": 60,
+ "years": [
+  [
+   29,
+   3343
+  ],
+  [
+   30,
+   4012
+  ],
+  [
+   31,
+   4680
+  ],
+  [
+   32,
+   5349
+  ],
+  [
+   33,
+   6017
+  ],
+  [
+   34,
+   6686
+  ],
+  [
+   35,
+   7355
+  ],
+  [
+   36,
+   8023
+  ]
+ ],
+ "unobserved": [
+  [
+   3036,
+   3045
+  ],
+  [
+   3082,
+   3091
+  ],
+  [
+   3204,
+   3207
+  ],
+  [
+   3314,
+   3317
+  ],
+  [
+   3336,
+   3343
+  ],
+  [
+   3776,
+   3777
+  ],
+  [
+   3934,
+   3935
+  ],
+  [
+   3954,
+   4057
+  ],
+  [
+   4830,
+   4831
+  ],
+  [
+   5002,
+   5029
+  ],
+  [
+   5056,
+   5081
+  ],
+  [
+   5586,
+   5601
+  ],
+  [
+   6234,
+   6239
+  ],
+  [
+   6768,
+   6773
+  ],
+  [
+   6966,
+   6977
+  ],
+  [
+   7202,
+   7215
+  ],
+  [
+   7680,
+   7683
+  ],
+  [
+   7734,
+   7737
+  ],
+  [
+   7792,
+   7793
+  ],
+  [
+   7912,
+   7913
+  ]
+ ],
+ "mean": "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",
+ "files": [
+  {
+   "sol": 2912,
+   "sha256": "afb430b17b284718"
+  },
+  {
+   "sol": 2972,
+   "sha256": "a256be1b19d772c4"
+  },
+  {
+   "sol": 3032,
+   "sha256": "e6223737efeea098"
+  },
+  {
+   "sol": 3092,
+   "sha256": "dba9316bd1da3033"
+  },
+  {
+   "sol": 3152,
+   "sha256": "c5f0cce68f6644c4"
+  },
+  {
+   "sol": 3212,
+   "sha256": "f7053be5b3ef96aa"
+  },
+  {
+   "sol": 3272,
+   "sha256": "3239dc1c69cc749c"
+  },
+  {
+   "sol": 3332,
+   "sha256": "ef02b35b4ed77a07"
+  },
+  {
+   "sol": 3392,
+   "sha256": "28e3a6de68b9f3f5"
+  },
+  {
+   "sol": 3452,
+   "sha256": "29f8b79abc8504f5"
+  },
+  {
+   "sol": 3512,
+   "sha256": "087dc2f3f12b56d7"
+  },
+  {
+   "sol": 3572,
+   "sha256": "5419f2f7ac2d176a"
+  },
+  {
+   "sol": 3632,
+   "sha256": "4ce99b9113109e58"
+  },
+  {
+   "sol": 3692,
+   "sha256": "97ec514f922c1915"
+  },
+  {
+   "sol": 3752,
+   "sha256": "a214c2179db786bd"
+  },
+  {
+   "sol": 3812,
+   "sha256": "d45ea62fddd01709"
+  },
+  {
+   "sol": 3872,
+   "sha256": "8444379171fe3500"
+  },
+  {
+   "sol": 3932,
+   "sha256": "5ea39722e1da7b1a"
+  },
+  {
+   "sol": 3992,
+   "sha256": "225d0217e5ca26f1"
+  },
+  {
+   "sol": 4052,
+   "sha256": "257d30c39493763b"
+  },
+  {
+   "sol": 4112,
+   "sha256": "52b6ee7ff78c05ed"
+  },
+  {
+   "sol": 4172,
+   "sha256": "f1e8d41d980ec151"
+  },
+  {
+   "sol": 4232,
+   "sha256": "e4b258ed6b15594a"
+  },
+  {
+   "sol": 4292,
+   "sha256": "01229489b1504c21"
+  },
+  {
+   "sol": 4352,
+   "sha256": "56c6652100437d3f"
+  },
+  {
+   "sol": 4412,
+   "sha256": "c47cf6c1e9ebeba2"
+  },
+  {
+   "sol": 4472,
+   "sha256": "90fe244ea87ade15"
+  },
+  {
+   "sol": 4532,
+   "sha256": "34c70c24ec114038"
+  },
+  {
+   "sol": 4592,
+   "sha256": "c7e61fd0533029a2"
+  },
+  {
+   "sol": 4652,
+   "sha256": "4b620a444db71731"
+  },
+  {
+   "sol": 4712,
+   "sha256": "f4b6e47783349347"
+  },
+  {
+   "sol": 4772,
+   "sha256": "9e894eb095bea1b8"
+  },
+  {
+   "sol": 4832,
+   "sha256": "8dc34d2605e57215"
+  },
+  {
+   "sol": 4892,
+   "sha256": "029d4524501dae0e"
+  },
+  {
+   "sol": 4952,
+   "sha256": "275f498386799349"
+  },
+  {
+   "sol": 5012,
+   "sha256": "e7c9e9f450052064"
+  },
+  {
+   "sol": 5072,
+   "sha256": "ef9c4854866d46ba"
+  },
+  {
+   "sol": 5132,
+   "sha256": "09aa2ee1ae188e97"
+  },
+  {
+   "sol": 5192,
+   "sha256": "0bfabd488e28f305"
+  },
+  {
+   "sol": 5252,
+   "sha256": "bcafec4ad46cc747"
+  },
+  {
+   "sol": 5312,
+   "sha256": "e409b8ad244c025c"
+  },
+  {
+   "sol": 5372,
+   "sha256": "516468017f02a8e0"
+  },
+  {
+   "sol": 5432,
+   "sha256": "c2c6862c3bcbe9eb"
+  },
+  {
+   "sol": 5492,
+   "sha256": "50ab14ce36fb17c5"
+  },
+  {
+   "sol": 5552,
+   "sha256": "0a2e18d6b1fc4e3e"
+  },
+  {
+   "sol": 5612,
+   "sha256": "db7f804600bcf39b"
+  },
+  {
+   "sol": 5672,
+   "sha256": "b1dbb84bf84bb656"
+  },
+  {
+   "sol": 5732,
+   "sha256": "d30a2bece902e81e"
+  },
+  {
+   "sol": 5792,
+   "sha256": "ddf705a41a4e1f6b"
+  },
+  {
+   "sol": 5852,
+   "sha256": "e88737611fc2e18f"
+  },
+  {
+   "sol": 5912,
+   "sha256": "f0c631c6d3ec359c"
+  },
+  {
+   "sol": 5972,
+   "sha256": "b11e2dfd4a09f7e3"
+  },
+  {
+   "sol": 6032,
+   "sha256": "9cfeae82ac816062"
+  },
+  {
+   "sol": 6092,
+   "sha256": "69a4a3d53bbd5ba9"
+  },
+  {
+   "sol": 6152,
+   "sha256": "eae20188f72ccf6d"
+  },
+  {
+   "sol": 6212,
+   "sha256": "7dbbb0e4ba5ba4d3"
+  },
+  {
+   "sol": 6272,
+   "sha256": "8e92fdd8b9d15066"
+  },
+  {
+   "sol": 6332,
+   "sha256": "26dc7db5382d7ce0"
+  },
+  {
+   "sol": 6392,
+   "sha256": "67ddffae985210c1"
+  },
+  {
+   "sol": 6452,
+   "sha256": "adf92e2509dbb4a6"
+  },
+  {
+   "sol": 6512,
+   "sha256": "67cff9ed09b940c6"
+  },
+  {
+   "sol": 6572,
+   "sha256": "b9f4f5f9aafa2852"
+  },
+  {
+   "sol": 6632,
+   "sha256": "55e20e448e8e1369"
+  },
+  {
+   "sol": 6692,
+   "sha256": "5e286effc132a54d"
+  },
+  {
+   "sol": 6752,
+   "sha256": "bc359b99d73d84d8"
+  },
+  {
+   "sol": 6812,
+   "sha256": "d9267ac7c5a0cb53"
+  },
+  {
+   "sol": 6872,
+   "sha256": "e1156dc1e6b73802"
+  },
+  {
+   "sol": 6932,
+   "sha256": "51c529f73e65eebf"
+  },
+  {
+   "sol": 6992,
+   "sha256": "14ed77a8772b99c7"
+  },
+  {
+   "sol": 7052,
+   "sha256": "06721039a5d9bfb7"
+  },
+  {
+   "sol": 7112,
+   "sha256": "10e4da7afc72ed28"
+  },
+  {
+   "sol": 7172,
+   "sha256": "bd61ed5422ff8760"
+  },
+  {
+   "sol": 7232,
+   "sha256": "dc4d7edb5e500a32"
+  },
+  {
+   "sol": 7292,
+   "sha256": "34082e0dd758a141"
+  },
+  {
+   "sol": 7352,
+   "sha256": "7a04e3c7b969c814"
+  },
+  {
+   "sol": 7412,
+   "sha256": "f330deeefee6acb8"
+  },
+  {
+   "sol": 7472,
+   "sha256": "22e9d466c1b75a91"
+  },
+  {
+   "sol": 7532,
+   "sha256": "90b14b7171aba35d"
+  },
+  {
+   "sol": 7592,
+   "sha256": "8fdc87d4f4378ece"
+  },
+  {
+   "sol": 7652,
+   "sha256": "a269d74d456caff8"
+  },
+  {
+   "sol": 7712,
+   "sha256": "e968947448b28ec3"
+  },
+  {
+   "sol": 7772,
+   "sha256": "b1a8bbbd3f98ca37"
+  },
+  {
+   "sol": 7832,
+   "sha256": "6a6f7901ea379f2d"
+  },
+  {
+   "sol": 7892,
+   "sha256": "946e081ea2205e35"
+  },
+  {
+   "sol": 7952,
+   "sha256": "1d213b28fbaf1f3e"
+  },
+  {
+   "sol": 8012,
+   "sha256": "97d2d8ab516d4ceb"
+  }
+ ]
+}

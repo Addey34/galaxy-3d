@@ -208,6 +208,33 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'comet.tail.show': 'Mostrar as caudas e a coma',
   'comet.tail.note':
     'Em marfim, a poeira: cada grão segue a órbita calculada que o empurrão da luz lhe deixa. Em azul, o gás, levado por um vento solar tomado a 400 km/s. A direção e a curvatura são calculadas; o brilho e as cores foram escolhidos para que se possa vê-las.',
+  'mars.dust.label': 'A poeira no ar nesta data',
+  'mars.dust.reading': 'Lendo o registro…',
+  'mars.dust.failed': 'O registro não pode ser lido agora.',
+  'mars.dust.outside':
+    'O registro vai de {from} a {to}: fora dele, o Galaxy não desenha poeira.',
+  'mars.dust.level.clear':
+    '{day}: um céu limpo. Em média no planeta, a poeira detém ou desvia {share}% da luz do Sol que chega na vertical.',
+  'mars.dust.level.hazy':
+    '{day}: um céu enevoado. Em média no planeta, a poeira detém ou desvia {share}% da luz do Sol que chega na vertical.',
+  'mars.dust.level.storm':
+    '{day}: muita poeira. Em média no planeta, ela detém ou desvia {share}% da luz do Sol que chega na vertical.',
+  'mars.dust.level.hidden':
+    '{day}: uma tempestade no planeta inteiro. Em média, a poeira detém ou desvia {share}% da luz do Sol que chega na vertical.',
+  'mars.dust.unseen':
+    'A sonda não registrou nada nesses dias: este mapa vem apenas do modelo de computador.',
+  'mars.dust.face': 'Ver a face iluminada',
+  'mars.dust.year':
+    'Ano marciano {year}, de {from} a {to}. Dia com mais poeira: {peak}.',
+  'mars.dust.show': 'Mostrar a poeira',
+  'mars.dust.days': 'Dias para ver',
+  'mars.dust.day.before': 'antes da tempestade',
+  'mars.dust.day.opportunity': 'a última mensagem do jipe Opportunity',
+  'mars.dust.day.peak': 'o auge da tempestade',
+  'mars.dust.day.after': 'a poeira assentou',
+  'mars.dust.day.storm2007': 'a outra grande tempestade, em 2007',
+  'mars.dust.note':
+    'Um mapa por dia marciano, reconstruído por um modelo de computador alimentado com os registros de uma sonda em órbita. Cada ponto cobre cerca de 300 km, então as nuvens mais densas ficam suavizadas: no solo, o ar pode estar mais escuro. Bem perto da superfície, o véu desaparece. A cor é escolha nossa.',
   'sun.spots.label': 'As manchas nesta data',
   'sun.spots.reading': 'Lendo o registro…',
   'sun.spots.failed': 'O registro das manchas não pode ser lido no momento.',
