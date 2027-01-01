@@ -1,0 +1,152 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "drifting-continents",
+  "title": {
+    "en": "The drifting continents",
+    "fr": "Les continents qui dérivent",
+    "es": "Los continentes a la deriva",
+    "pt-BR": "Os continentes à deriva"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-20T14:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "showPlates",
+      "place": "iceland"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The ground of the Earth is broken into large pieces, the plates. Here are their edges. In orange, two plates move apart: in Iceland, by 1.9 cm a year. Lava comes up and fills the gap.",
+        "fr": "Le sol de la Terre est cassé en grands morceaux, les plaques. Voici leurs bords. En orange, deux plaques s’écartent : en Islande, de 1,9 cm par an. De la lave monte et comble l’écart.",
+        "es": "El suelo de la Tierra está roto en grandes trozos, las placas. Estos son sus bordes. En naranja, dos placas se separan: en Islandia, 1,9 cm al año. La lava sube y llena el hueco.",
+        "pt-BR": "O solo da Terra está quebrado em grandes pedaços, as placas. Estas são suas bordas. Em laranja, duas placas se afastam: na Islândia, 1,9 cm por ano. A lava sobe e preenche o vão."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T02:00:00Z"
+      }
+    },
+    {
+      "kind": "showPlates",
+      "place": "japan"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In blue, two plates move closer. The floor of the Pacific dives under Japan, by 9.2 cm a year. The edge sticks, then gives way all at once: that is an earthquake.",
+        "fr": "En bleu, deux plaques se rapprochent. Le fond du Pacifique plonge sous le Japon, de 9,2 cm par an. Le bord reste coincé, puis lâche d’un coup : c’est un séisme.",
+        "es": "En azul, dos placas se acercan. El fondo del Pacífico se hunde bajo Japón, 9,2 cm al año. El borde se queda atascado y luego cede de golpe: es un terremoto.",
+        "pt-BR": "Em azul, duas placas se aproximam. O fundo do Pacífico mergulha sob o Japão, 9,2 cm por ano. A borda fica presa e depois cede de uma vez: é um terremoto."
+      }
+    },
+    {
+      "kind": "showAncientEarth",
+      "age": 65,
+      "lat": 22,
+      "lon": -60,
+      "city": "Paris"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "A few centimetres a year, for a very long time. Here is the Earth 65 million years ago, just after an asteroid hit Mexico and the dinosaurs died out, except for the birds. The Atlantic is narrower than today. This map is a reconstruction, worked out from the rocks.",
+        "fr": "Quelques centimètres par an, pendant très longtemps. Voici la Terre il y a 65 millions d’années, juste après qu’un astéroïde a frappé le Mexique et que les dinosaures ont disparu, sauf les oiseaux. L’Atlantique est plus étroit qu’aujourd’hui. Cette carte est une reconstitution, tirée des roches.",
+        "es": "Unos centímetros al año, durante muchísimo tiempo. Esta es la Tierra hace 65 millones de años, justo después de que un asteroide golpeara México y desaparecieran los dinosaurios, salvo las aves. El Atlántico es más estrecho que hoy. Este mapa es una reconstrucción, deducida de las rocas.",
+        "pt-BR": "Alguns centímetros por ano, durante muitíssimo tempo. Esta é a Terra há 65 milhões de anos, logo depois que um asteroide atingiu o México e os dinossauros desapareceram, exceto as aves. O Atlântico é mais estreito do que hoje. Este mapa é uma reconstituição, deduzida das rochas."
+      }
+    },
+    {
+      "kind": "showAncientEarth",
+      "age": 90,
+      "lat": 40,
+      "lon": -25,
+      "city": "Paris"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "90 million years ago, the sea is high. It cuts North America in two, and Europe is a scatter of islands. The place where Paris stands today is under water.",
+        "fr": "Il y a 90 millions d’années, la mer est haute. Elle coupe l’Amérique du Nord en deux, et l’Europe est un semis d’îles. L’endroit où se trouve Paris aujourd’hui est sous l’eau.",
+        "es": "Hace 90 millones de años, el mar está alto. Parte América del Norte en dos, y Europa es un puñado de islas. El lugar donde hoy está París se encuentra bajo el agua.",
+        "pt-BR": "Há 90 milhões de anos, o mar está alto. Ele corta a América do Norte em duas, e a Europa é um punhado de ilhas. O lugar onde hoje fica Paris está debaixo d’água."
+      }
+    },
+    {
+      "kind": "showAncientEarth",
+      "age": 255,
+      "lat": 0,
+      "lon": 30,
+      "city": "Paris"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "255 million years ago, there is only one land: Pangaea. You could walk from one pole almost to the other without crossing an ocean. Africa touches the Americas, and India is stuck to Antarctica.",
+        "fr": "Il y a 255 millions d’années, il n’y a qu’une seule terre : la Pangée. On pourrait marcher presque d’un pôle à l’autre sans traverser d’océan. L’Afrique touche les Amériques, et l’Inde est collée à l’Antarctique.",
+        "es": "Hace 255 millones de años, solo hay una tierra: Pangea. Se podría caminar casi de un polo al otro sin cruzar un océano. África toca las Américas, y la India está pegada a la Antártida.",
+        "pt-BR": "Há 255 milhões de anos, só existe uma terra: a Pangeia. Daria para caminhar quase de um polo ao outro sem atravessar um oceano. A África encosta nas Américas, e a Índia está colada à Antártida."
+      }
+    },
+    {
+      "kind": "showAncientEarth",
+      "age": 300,
+      "lat": 5,
+      "lon": 15,
+      "city": "Paris"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "300 million years ago, the continents have just run into each other. Where Paris stands today there are mountains, close to the equator. In the hot, swampy forests of the time, the dead plants will turn into coal.",
+        "fr": "Il y a 300 millions d’années, les continents viennent de se heurter. À la place de Paris, il y a des montagnes, tout près de l’équateur. Dans les forêts chaudes et marécageuses de l’époque, les plantes mortes deviendront du charbon.",
+        "es": "Hace 300 millones de años, los continentes acaban de chocar. En el lugar de París hay montañas, muy cerca del ecuador. En los bosques cálidos y pantanosos de la época, las plantas muertas se convertirán en carbón.",
+        "pt-BR": "Há 300 milhões de anos, os continentes acabam de colidir. No lugar de Paris há montanhas, bem perto do equador. Nas florestas quentes e pantanosas da época, as plantas mortas vão virar carvão."
+      }
+    },
+    {
+      "kind": "showAncientEarth",
+      "age": 540,
+      "lat": -25,
+      "lon": -30,
+      "playTo": 0
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "We start again 540 million years ago, when almost all the major groups of animals were about to appear. Watch the lands gather, then scatter, until today.",
+        "fr": "On repart d’il y a 540 millions d’années, au moment où presque tous les grands groupes d’animaux vont apparaître. Regardez les terres se rassembler, puis se disperser, jusqu’à aujourd’hui.",
+        "es": "Volvemos a empezar hace 540 millones de años, cuando casi todos los grandes grupos de animales están a punto de aparecer. Mira cómo las tierras se reúnen y luego se dispersan, hasta hoy.",
+        "pt-BR": "Recomeçamos há 540 milhões de anos, quando quase todos os grandes grupos de animais estão prestes a aparecer. Veja as terras se juntarem e depois se espalharem, até hoje."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "And it goes on. To travel through time yourself, or to follow another city, open the Earth’s card and choose “The Earth of long ago”.",
+        "fr": "Et cela continue. Pour voyager vous-même dans le temps, ou suivre une autre ville, ouvrez la fiche de la Terre et choisissez « La Terre d’autrefois ».",
+        "es": "Y sigue. Para viajar tú mismo en el tiempo, o seguir otra ciudad, abre la ficha de la Tierra y elige «La Tierra de antaño».",
+        "pt-BR": "E continua. Para viajar você mesmo no tempo, ou acompanhar outra cidade, abra a ficha da Terra e escolha “A Terra de antigamente”."
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import type { PlatePlaceId } from './ancientEarth';
 import type { LocalizedText } from '@/types';
 import type { AstronomicalEventKind } from './astronomicalEvents';
 import type { MissionEventKind, MissionEventSelector } from './missionEvents';
@@ -88,6 +89,10 @@ export type TourStep =
   | { kind: 'showVolcanoes'; volcano?: string | undefined }
   /** Les éclairs d'impact sur la Lune ; `place` : un éclair ou un cratère neuf, nommé comme dans le relevé livré. */
   | { kind: 'showMoonFlashes'; place?: string | undefined }
+  /** La Terre d'un autre âge, ce point du globe en face ; `playTo` : le temps se déroule jusqu'à cet âge. */
+  | ({ kind: 'showAncientEarth' } & AncientEarthView)
+  /** Les bords des plaques d'aujourd'hui, et l'un d'eux de près. */
+  | { kind: 'showPlates'; place: PlatePlaceId }
   /** Les éruptions du Soleil du jour de la scène ; celle de cette heure est entourée. */
   | { kind: 'showFlares' }
   /** Le chemin autour du Soleil d'une pierre filmée pendant sa chute, ou de toutes (`all`). */
@@ -107,6 +112,15 @@ export type TourStep =
    * carte de la visite le dit (`TourRuntimeHost.craftApproachEnded`).
    */
   | { kind: 'approachCraft'; craft: string };
+
+/** Ce que montre une étape `showAncientEarth`. */
+export interface AncientEarthView {
+  age: number;
+  lat: number;
+  lon: number;
+  city?: string | undefined;
+  playTo?: number | undefined;
+}
 
 /** Le sélecteur d'une étape `jumpToMissionEvent`, sans l'étiquette de l'étape. */
 export type MissionStepSelector = Omit<MissionEventSelector, 'event'> & {
@@ -134,6 +148,8 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
     if (step.kind === 'showQuakes') names.add(step.world);
     if (step.kind === 'showVolcanoes') names.add('io');
     if (step.kind === 'showMoonFlashes') names.add('moon');
+    if (step.kind === 'showAncientEarth' || step.kind === 'showPlates')
+      names.add('earth');
     if (step.kind === 'showFlares') names.add('sun');
     if (step.kind === 'showRoute') names.add(routeBody(step.route));
     if (step.kind === 'showEvents') names.add('earth');
@@ -228,6 +244,9 @@ export interface TourRuntimeHost {
   showVolcanoes(volcano?: string): Promise<boolean>;
   /** Marque les éruptions du jour sur le Soleil, sans bouger la caméra. */
   showMoonFlashes(place?: string): Promise<boolean>;
+  /** `again` : la même étape rejoue son vol, la carte est déjà posée. */
+  showAncientEarth(view: AncientEarthView, again: boolean): Promise<boolean>;
+  showPlates(place: PlatePlaceId): Promise<boolean>;
   showFlares(): Promise<void>;
   /**
    * Résout l'événement de mission sur les relevés (chargés à la demande) et, s'il est UNIQUE, demande le saut à
@@ -508,6 +527,8 @@ export async function runTour(
       case 'showQuakes':
       case 'showVolcanoes':
       case 'showMoonFlashes':
+      case 'showAncientEarth':
+      case 'showPlates':
       case 'showEvents':
         if (
           (step.kind === 'showEvents' && !step.dive) ||
@@ -539,7 +560,15 @@ export async function runTour(
                     ? host.showVolcanoes(step.volcano)
                     : step.kind === 'showMoonFlashes'
                       ? host.showMoonFlashes(step.place)
-                      : host.showEvents(step.layer, step.dive, step.frameKm)))
+                      : step.kind === 'showAncientEarth'
+                        ? host.showAncientEarth(step, attempt > 0)
+                        : step.kind === 'showPlates'
+                          ? host.showPlates(step.place)
+                          : host.showEvents(
+                              step.layer,
+                              step.dive,
+                              step.frameKm
+                            )))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

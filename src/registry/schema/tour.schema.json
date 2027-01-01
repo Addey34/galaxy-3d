@@ -516,6 +516,77 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showAncientEarth"
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 540,
+                "multipleOf": 5
+              },
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "city": {
+                "type": "string",
+                "minLength": 2
+              },
+              "playTo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 540,
+                "multipleOf": 5
+              }
+            },
+            "required": [
+              "kind",
+              "age",
+              "lat",
+              "lon"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "showPlates"
+              },
+              "place": {
+                "type": "string",
+                "enum": [
+                  "iceland",
+                  "east-africa",
+                  "east-pacific",
+                  "california",
+                  "istanbul",
+                  "new-zealand",
+                  "himalaya",
+                  "japan",
+                  "chile",
+                  "tonga"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "place"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showFlares"
               }
             },

@@ -188,6 +188,13 @@ export const FLARE_PAGES = [
   },
 ];
 
+/** Ce que `ancientearth:generate` lit (lot 63), hors archives : les deux fiches de Zenodo, et la page des plaques. */
+export const ANCIENT_PAGES = [
+  { url: 'https://zenodo.org/records/5460860', word: 'PALEOMAP' },
+  { url: 'https://zenodo.org/records/10596610', word: 'PALEOMAP' },
+  { url: 'https://github.com/fraxen/tectonicplates', word: 'Nordpil' },
+];
+
 /** Ce que `flashes:generate` lit (lot 62), hors PDF : la liste de la NASA, et les pages des cratères neufs. */
 export const FLASH_PAGES = [
   {
@@ -286,6 +293,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éruptions du Soleil',
+  })),
+  ...ANCIENT_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'page de la Terre d’autrefois',
   })),
   ...FLASH_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -821,6 +833,7 @@ export function derivedSources() {
     ...CYCLONE_PAGES,
     ...DUST_PAGES,
     ...FLARE_PAGES,
+    ...ANCIENT_PAGES,
     ...FLASH_PAGES,
     ...FRONTIER_PAGES,
   ])

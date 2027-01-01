@@ -11595,6 +11595,16 @@ qui a lieu à l'heure de la scène.
 
 **La distance de la vue** : à 5 rayons du Soleil, le bord visible est à 78° du centre, pas à 90°. Une visite qui montre un groupe le choisit à moins de 60°.
 
+## La Terre d'autrefois et les plaques (lot 63, 2027-01-01)
+
+**Ce que voit l'utilisateur.** La fiche de la Terre a un bloc « La Terre d'autrefois » : un curseur de 540 millions d'années, neuf moments à voir, un bouton qui déroule le temps, une ville d'aujourd'hui à suivre (sa latitude d'alors, et si son sol était une terre, une montagne ou une mer), et les bords des plaques d'aujourd'hui avec leur vitesse. La visite `drifting-continents` s'en sert (étapes `showAncientEarth` et `showPlates`).
+
+**La donnée** (`scripts/generate-ancient-earth.mjs`, `scripts/ancient-earth-relief.py` pour lire les netCDF, `public/assets/ancient-earth/`). Les reliefs de Scotese et Wright (109 grilles au dixième de degré) deviennent des images 2048 x 1024, colorées et ombrées par Galaxy. Le mouvement de chaque morceau de croûte utile est livré en quaternions, un par carte ; `core/ancientEarth.ancientPlace` l'applique. Témoins : soixante lieux comparés au service public de GPlates ; les villes ne tombent presque jamais dans un grand fond, leurs positions en miroir si. Les bords sont ceux de Bird (2003).
+
+**Le dessin.** `components/celestial/AncientEarth` est une coque opaque au-dessus des nuages, sous l'atmosphère ; elle fond une carte dans la suivante, garde la nuit lisible (c'est une carte), et s'efface sous 300 km environ. Tant qu'elle est à l'écran, `group.userData.otherAge` fait taire les noms et les marqueurs d'aujourd'hui (`globeMarks`, `gazetteerOverlay`, `earthEventsOverlay`). Une couche neuve posée sur la Terre doit le lire aussi.
+
+**Limites.** Ce sont des reconstitutions. Aux âges anciens la longitude est un choix du modèle : la fiche ne donne que la latitude. Un sol plus jeune que l'âge montré n'a pas de place (`born`), et la fiche le dit.
+
 ## Les éclairs d'impact sur la Lune (lot 62, 2027-01-01)
 
 **Ce que voit l'utilisateur.** La fiche de la Lune a un bloc « Éclairs d'impact » : les éclairs filmés depuis la Terre, en points sur le globe (la taille suit la durée, le bleu dit une pluie nommée), et trois cratères neufs cerclés. En choisir un y plonge ; un bouton mène à l'instant de l'éclair, un autre au matin du lieu. La visite `moon-flashes` s'en sert (étape `showMoonFlashes`, avec ou sans `place`).

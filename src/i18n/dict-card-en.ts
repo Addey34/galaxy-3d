@@ -2758,6 +2758,123 @@ export const cardEn = {
   'stones.far': 'farthest: {au} AU',
   'stones.meet': 'the Earth, {date}',
   'journal.back.dismiss': 'Forget the way back',
+  'ancient.label': 'The Earth of long ago',
+  'ancient.reading': 'Loading the maps…',
+  'ancient.failed':
+    'The maps did not arrive. Close and reopen this section to try again.',
+  'ancient.lead':
+    'The continents move, a few centimetres a year. Over millions of years they meet, join and tear apart. Move the slider to go back in time.',
+  'ancient.show': 'Show this age on the globe',
+  'ancient.slider': 'How long ago',
+  'ancient.today': 'today',
+  'ancient.age': '{age} million years ago',
+  'ancient.state':
+    '{age}: {period}. {land}% of the globe is above water ({now}% today).',
+  'ancient.state.now': '{age}: {period}. {land}% of the globe is above water.',
+  'ancient.between': 'between {a} and {b}',
+  'ancient.play': 'Run time to today',
+  'ancient.pause': 'Pause',
+  'ancient.city.pick': 'Follow a city of today',
+  'ancient.city.none': 'No city',
+  'ancient.city': '{city}, {age}: {then}, {ground}. Today: {today}.',
+  'ancient.city.now': '{city} today: {today}.',
+  'ancient.city.unborn':
+    '{city}: this ground did not exist yet. It formed about {born} million years ago.',
+  'ancient.city.unknown': '{city}: nobody knows where this ground was.',
+  'ancient.north': '{deg}° north',
+  'ancient.south': '{deg}° south',
+  'ancient.equator': 'on the equator',
+  'ancient.ground.land': 'on dry land',
+  'ancient.ground.mountain': 'in the mountains',
+  'ancient.ground.sea': 'under the sea',
+  'ancient.ground.deep': 'under a deep ocean',
+  'ancient.moments': 'Moments to see',
+  'ancient.moment': '{age}: {what}',
+  'ancient.moment.540':
+    'almost all the major groups of animals appear, in about 40 million years.',
+  'ancient.moment.375': 'the first forests, and the first four-legged animals.',
+  'ancient.moment.305':
+    'the continents gather. Huge swampy forests will turn into coal.',
+  'ancient.moment.255':
+    'Pangaea, a single land stretching from pole to pole. Soon afterwards comes the greatest extinction of all.',
+  'ancient.moment.200': 'Pangaea starts to tear apart.',
+  'ancient.moment.150':
+    'the Atlantic opens. It is the time of Brachiosaurus and Archaeopteryx, one of the first known birds.',
+  'ancient.moment.90':
+    'the sea is high. It cuts North America in two, and Europe is a scatter of islands.',
+  'ancient.moment.65':
+    'an asteroid has just hit Mexico. The dinosaurs are gone, except for the birds.',
+  'ancient.moment.45':
+    'India, come from the south, runs into Asia. The Himalayas start to rise.',
+  'ancient.note':
+    'These maps are reconstructions, not photos. The rocks tell where there was sea, desert or mountain; the magnetism frozen in them tells how far from the equator they formed. The further back, the less certain: at the oldest ages, geologists know the latitude of a land better than its longitude. The colours show height, not plants. The cities mark today’s places, to find your way.',
+  'ancient.land.africa': 'Africa',
+  'ancient.land.south-america': 'South America',
+  'ancient.land.north-america': 'North America',
+  'ancient.land.antarctica': 'Antarctica',
+  'ancient.land.australia': 'Australia',
+  'ancient.land.india': 'India',
+  'ancient.land.europe': 'Europe',
+  'ancient.land.siberia': 'Siberia',
+  'ancient.land.china': 'China',
+  'ancient.land.arabia': 'Arabia',
+  'ancient.land.greenland': 'Greenland',
+  'ancient.period.cambrian': 'Cambrian',
+  'ancient.period.ordovician': 'Ordovician',
+  'ancient.period.silurian': 'Silurian',
+  'ancient.period.devonian': 'Devonian',
+  'ancient.period.carboniferous': 'Carboniferous',
+  'ancient.period.permian': 'Permian',
+  'ancient.period.triassic': 'Triassic',
+  'ancient.period.jurassic': 'Jurassic',
+  'ancient.period.cretaceous': 'Cretaceous',
+  'ancient.period.paleogene': 'Paleogene',
+  'ancient.period.neogene': 'Neogene',
+  'ancient.period.quaternary': 'Quaternary',
+  'plates.label': 'The plates of today',
+  'plates.show': 'Draw their edges on the globe',
+  'plates.kind.apart': 'The plates move apart',
+  'plates.kind.slide': 'They slide past each other',
+  'plates.kind.close':
+    'They move closer: one dives under the other, or they fold',
+  'plates.pick': 'Go and see an edge',
+  'plates.none': 'Choose a place',
+  'plates.place.iceland': 'Iceland',
+  'plates.place.east-africa': 'Rift Valley, Ethiopia',
+  'plates.place.east-pacific': 'Pacific floor, near Easter Island',
+  'plates.place.california': 'San Andreas Fault, California',
+  'plates.place.istanbul': 'Istanbul',
+  'plates.place.new-zealand': 'Alpine Fault, New Zealand',
+  'plates.place.himalaya': 'Himalayas',
+  'plates.place.japan': 'Japan Trench',
+  'plates.place.chile': 'Coast of Chile',
+  'plates.place.tonga': 'Tonga Trench',
+  'plates.story.iceland':
+    'Iceland sits astride two plates, North America and Eurasia.',
+  'plates.story.east-africa':
+    'East Africa is coming away from the rest of the continent. A new ocean may open here one day.',
+  'plates.story.east-pacific':
+    'The floor of the Pacific is made here, by lava that fills the gap, and it is one of the fastest places on Earth.',
+  'plates.story.california':
+    'Los Angeles is on the Pacific plate, San Francisco on the North American one.',
+  'plates.story.istanbul':
+    'The great fault of northern Turkey passes just south of the city, under the sea.',
+  'plates.story.new-zealand':
+    'This fault runs along the Southern Alps and cuts the South Island in two.',
+  'plates.story.himalaya':
+    'India is still pushing against Asia, and the Himalayas are still rising.',
+  'plates.story.japan':
+    'The floor of the Pacific dives under Japan. The great earthquake of March 2011 struck along this edge.',
+  'plates.story.chile':
+    'The ocean floor dives under South America. The strongest earthquake ever measured, magnitude 9.5, struck along this edge in 1960.',
+  'plates.story.tonga':
+    'Nowhere else does the ocean floor dive faster than here.',
+  'plates.speed.apart': 'The two plates move apart by {speed} a year.',
+  'plates.speed.slide':
+    'The two sides slide past each other by {speed} a year.',
+  'plates.speed.close': 'The two plates move closer by {speed} a year.',
+  'plates.note':
+    'The edges and the speeds come from a model of 2003 that gathers the measurements. On land, an edge is often a wide belt of faults rather than a clean line.',
 };
 
 export type CardMessageKey = keyof typeof cardEn;

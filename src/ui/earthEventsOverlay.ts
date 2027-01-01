@@ -145,6 +145,8 @@ export class EarthEventsOverlay {
     const h = window.innerHeight;
     this._clear();
 
+    if (earth.group.userData['otherAge']) return;
+
     earth.group.getWorldPosition(this._earth);
     camera.getWorldPosition(this._camera);
     const distance = this._camera.distanceTo(this._earth);
