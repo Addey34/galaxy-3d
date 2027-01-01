@@ -419,6 +419,11 @@ const imageryTileset = z
      * la photo cesse de finir par un carré d'une autre couleur. La terre n'est pas touchée.
      */
     waterFromBase: z.literal(true).optional(),
+    /**
+     * Donner à cette imagerie GRISE la teinte de la carte générale du même monde (lot 46, `core/toneMatch`) : la clarté
+     * reste celle de la photo, la couleur est empruntée et le bandeau le dit.
+     */
+    tintFromBase: z.literal(true).optional(),
     /** Cette imagerie rend du BLANC opaque là où elle n'a pas de photo : la tuile montre alors la base. */
     whiteWhereMissing: z.literal(true).optional(),
     /**

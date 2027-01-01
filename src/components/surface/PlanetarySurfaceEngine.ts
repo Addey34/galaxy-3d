@@ -77,11 +77,12 @@ import {
 import { geographicToLocalDirection } from '@/core/frames';
 import { mercatorTileUrl, tileUrl, type TileService } from '@/core/tileUrl';
 import { mercatorPieces } from '@/core/webMercator';
-import { TONE_CELL_BASE_PX } from '@/core/toneMatch';
+import { regionalTint, TONE_CELL_BASE_PX } from '@/core/toneMatch';
 import {
   baseTones,
   composeMercator,
   isWhiteSomewhere,
+  tinted,
   toneMatched,
 } from './regionalImage';
 import {
@@ -272,6 +273,8 @@ export interface SurfaceImageryState {
   edition: number | null;
   /** L'océan de la mosaïque est-il ramené à celui de la base ? Le bandeau le dit (retouche). */
   oceanMatched: boolean;
+  /** La couleur de cette photo grise vient-elle de la carte générale (`core/toneMatch`) ? Le bandeau le dit. */
+  tintFromBase: boolean;
   /** L'absence de mesure laisse-t-elle voir le globe (`core/missingData`) ? Le bandeau le dit : ce n'est pas l'image du jour. */
   gapsShowBase: boolean;
   /**
@@ -1688,6 +1691,7 @@ export class PlanetarySurfaceEngine {
       oceanMatched:
         (tileset.oceanMatch !== undefined || !!tileset.waterFromBase) &&
         (this._host?.hasOceanMask?.() ?? false),
+      tintFromBase: !!tileset.tintFromBase,
       gapsShowBase: tileset.noData !== undefined,
       compare: compare
         ? {
@@ -2783,14 +2787,15 @@ export class PlanetarySurfaceEngine {
    * la base est trop grossière pour en donner au moins deux cases par côté à la tuile la plus fine, ou si elle manque :
    * la photo se montre alors telle quelle.
    */
-  private async _waterTonesFor(
+  private async _baseTonesFor(
     index: TileIndex,
     base: SurfaceTileset,
     entry: RegionalBinding,
     signal: AbortSignal,
     silences: number
   ): Promise<Float32Array | null> {
-    if (!entry.tileset.waterFromBase) return null;
+    const { waterFromBase, tintFromBase } = entry.tileset;
+    if (!waterFromBase && !tintFromBase) return null;
     const finest = regionalMaxLevel(
       base.matrix,
       entry.source.publishedPixelsPerDegree
@@ -2799,14 +2804,15 @@ export class PlanetarySurfaceEngine {
       base.matrix.tileSizePx /
       TONE_CELL_BASE_PX /
       2 ** (finest - base.maxLevel);
-    if (cells < 2) return null;
+    if (waterFromBase && cells < 2) return null;
     const ancestor = baseCrop(index, base.maxLevel)!.ancestor;
     const key = tileUrl(base.service, ancestor);
     const known = this._baseTones.get(key);
     if (known) return known;
     try {
       const image = await this._fetchBounded(key, signal, silences);
-      const tones = baseTones(image);
+      const means = baseTones(image);
+      const tones = means && tintFromBase ? regionalTint(means) : means;
       image.close?.();
       if (tones) {
         this._baseTones.set(key, tones);
@@ -2919,7 +2925,7 @@ export class PlanetarySurfaceEngine {
             isWhiteSomewhere(loaded.image!)
           )
             throw new RegionalMiss(`pas de photo dans ${serving.tileset.id}`);
-          const tones = await this._waterTonesFor(
+          const tones = await this._baseTonesFor(
             index,
             tileset,
             serving,
@@ -2927,11 +2933,9 @@ export class PlanetarySurfaceEngine {
             silences
           );
           if (tones) {
-            const matched = await toneMatched(
-              loaded.image!,
-              tones,
-              baseCrop(index, tileset.maxLevel)!
-            );
+            const matched = await (
+              serving.tileset.tintFromBase ? tinted : toneMatched
+            )(loaded.image!, tones, baseCrop(index, tileset.maxLevel)!);
             if (matched !== loaded.image) {
               loaded.image!.close?.();
               bitmaps[bitmaps.indexOf(loaded.image!)] = matched;
@@ -2939,10 +2943,9 @@ export class PlanetarySurfaceEngine {
               loaded = {
                 ...loaded,
                 image: matched,
-                primary: {
-                  ...loaded.primary,
-                  oceanMatch: tileset.oceanMatch,
-                },
+                primary: serving.tileset.waterFromBase
+                  ? { ...loaded.primary, oceanMatch: tileset.oceanMatch }
+                  : loaded.primary,
               };
             }
           }

@@ -411,6 +411,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     if (state.effectiveResolution === 'varies-gap-filled')
       parts.push(t('surface.imagery.sampledNotObserved'));
     if (state.oceanMatched) parts.push(t('surface.imagery.oceanMatched'));
+    if (state.tintFromBase) parts.push(t('surface.imagery.tintFromBase'));
     if (state.gapsShowBase) parts.push(t('surface.imagery.gapsShowBase'));
     detail.textContent = parts.join(' · ');
     // Lus par les tests et `?debug-surface` : ce que le bandeau a dit de la nature des données.

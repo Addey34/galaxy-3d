@@ -6,6 +6,7 @@
   "title": "HiRISE orthoimage, Viking 1, 1 m (PSP_001719_2025), tile edges completed with the global mosaic",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       -48.515625,

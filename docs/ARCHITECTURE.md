@@ -10459,7 +10459,9 @@ Les dix régions antérieures gardent leurs tuiles.
 
 **Publication.** `scripts/regional-publication-bundle.mjs --bundle <id>` : un paquet par lot, le nom est dans le champ `publication` de la recette. État : `scripts/pending-publication/landing-sites-002/PUBLICATION.md`.
 
-**Limites.** Contraste franc entre l'image grise et la base colorée de Mars ; l'éclairage des images est celui du jour de la prise de vue ; quelques trous de la source montrent la base (Viking 2, Chandrayaan-3) ; relief bien plus grossier que l'image ; pas de téléphone réel.
+**La couleur des photos grises de Mars** (lot 46, 2027-01-01 ; `tintFromBase`, `core/toneMatch.tintGrey`). HiRISE et la mosaïque de CTX n'ont qu'un filtre : elles faisaient un carré gris dans un sol rouge. Chaque pixel gris garde sa clarté et prend la teinte de la carte de Viking autour de lui, lissée sur 8 km (`regionalTint`) : au point même, une falaise éclairée prenait le rouge saturé d'une ombre de Viking. Un pixel déjà coloré, le bord complété par la base, ne change pas. La couleur est EMPRUNTÉE, pas mesurée à cette finesse : le bandeau le dit. Les dix-huit régions de Mars l'ont ; la Lune, Mercure, Europe et Titan ont une base grise et n'en ont pas besoin.
+
+**Limites.** La photo et la base n'ont pas la même clarté, le bord se voit encore ; l'éclairage des images est celui du jour de la prise de vue ; quelques trous de la source montrent la base (Viking 2, Chandrayaan-3) ; relief bien plus grossier que l'image ; pas de téléphone réel.
 
 ## Les missions se visitent : événements de mission, approche d'un engin, trois visites (GAL-MISSION-EXPLORATION-002, 2026-12-05)
 

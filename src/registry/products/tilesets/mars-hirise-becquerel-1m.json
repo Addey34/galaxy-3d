@@ -6,6 +6,7 @@
   "title": "HiRISE orthoimage, Becquerel crater, 1 m (ESP_045140_2015), tile edges completed with the global mosaic",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       -8.4375,

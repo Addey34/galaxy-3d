@@ -6,6 +6,7 @@
   "title": "HiRISE orthoimage, InSight, before landing, 1 m (ESP_036761_1845), tile edges completed with the global mosaic",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       135,

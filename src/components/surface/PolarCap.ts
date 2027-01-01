@@ -826,6 +826,7 @@ export class PolarCap implements GroundPatch {
         },
         edition: null,
         oceanMatched: false,
+        tintFromBase: false,
         gapsShowBase: false,
         compare: null,
         others: [],

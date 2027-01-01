@@ -455,6 +455,8 @@ export const en = {
   'surface.imagery.also': 'Also on screen: {title} · {period}',
   'surface.imagery.oceanMatched':
     'ocean colour brought back to that of the base texture',
+  'surface.imagery.tintFromBase':
+    'grey photograph, tinted with the colour of the global map',
   'surface.imagery.gapsShowBase':
     'where the image has no data, the base texture shows',
   'surface.relief.headline': 'Relief {title} at {resolution}/pixel',

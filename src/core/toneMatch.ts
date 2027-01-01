@@ -176,3 +176,100 @@ export function matchTone(
     }
   }
 }
+
+/** Rayon du lissage de la teinte, en cases de la base : 8 km au sol sur la carte de Viking (232 m par pixel). */
+const TINT_RADIUS_CELLS = 8;
+
+/**
+ * La teinte des ENVIRONS, pas celle du point : la carte de Viking a des ombres d'un rouge saturé et des crêtes presque
+ * blanches, et une falaise que la photo montre éclairée y prenait la couleur d'une ombre (flanc d'Olympus Mons). La somme des
+ * clartés pèse chaque case : une ombre compte peu.
+ */
+export function regionalTint(base: Float32Array): Float32Array {
+  const cells = Math.sqrt(base.length / 3);
+  const blur = (from: Float32Array, step: number, line: number) => {
+    const out = new Float32Array(from.length);
+    for (let i = 0; i < cells; i += 1)
+      for (let j = 0; j < cells; j += 1) {
+        const low = Math.max(0, j - TINT_RADIUS_CELLS);
+        const high = Math.min(cells - 1, j + TINT_RADIUS_CELLS);
+        for (let k = 0; k < 3; k += 1) {
+          let sum = 0;
+          for (let n = low; n <= high; n += 1)
+            sum += from[(i * line + n * step) * 3 + k]!;
+          out[(i * line + j * step) * 3 + k] = sum / (high - low + 1);
+        }
+      }
+    return out;
+  };
+  return blur(blur(base, 1, cells), cells, 1);
+}
+
+/** Écart entre canaux sous lequel un pixel est gris, et au-dessus duquel il a déjà sa couleur. */
+const GREY_SPREAD = 4;
+const COLOUR_SPREAD = 20;
+
+/**
+ * UNE PHOTO GRISE SUR UN SOL COLORÉ (lot 46, 2027-01-01). Les photos fines de Mars (HiRISE, CTX) n'ont qu'un filtre : posées
+ * sur la carte générale, elles faisaient un carré gris dans un sol rouge. Chaque pixel gris garde sa CLARTÉ et prend la
+ * teinte de la base autour de lui (`regionalTint`), interpolée d'une case à l'autre. Un pixel déjà coloré (le bord d'une tuile complété par
+ * la base) ne change pas. `offset` et `repeat` sont ceux de `baseCrop`. Le bandeau dit que la couleur vient de la base.
+ */
+export function tintGrey(
+  rgba: Uint8ClampedArray,
+  size: number,
+  base: Float32Array,
+  crop: { offset: readonly [number, number]; repeat: number }
+): void {
+  const cells = Math.sqrt(base.length / 3);
+  const place = (i: number, offset: number): [number, number, number] => {
+    const at = Math.min(
+      cells - 1,
+      Math.max(0, (offset + ((i + 0.5) / size) * crop.repeat) * cells - 0.5)
+    );
+    const low = Math.floor(at);
+    return [low, Math.min(cells - 1, low + 1), at - low];
+  };
+  const columns = Array.from({ length: size }, (_, x) =>
+    place(x, crop.offset[0])
+  );
+  for (let y = 0; y < size; y += 1) {
+    const [top, bottom, v] = place(y, crop.offset[1]);
+    for (let x = 0; x < size; x += 1) {
+      const to = (y * size + x) * 4;
+      const red = rgba[to]!;
+      const green = rgba[to + 1]!;
+      const blue = rgba[to + 2]!;
+      const share = fades(
+        Math.max(red, green, blue) - Math.min(red, green, blue),
+        GREY_SPREAD,
+        COLOUR_SPREAD
+      );
+      if (share === 0) continue;
+      const [left, right, u] = columns[x]!;
+      const tint = (k: number): number =>
+        (1 - v) *
+          ((1 - u) * base[(top * cells + left) * 3 + k]! +
+            u * base[(top * cells + right) * 3 + k]!) +
+        v *
+          ((1 - u) * base[(bottom * cells + left) * 3 + k]! +
+            u * base[(bottom * cells + right) * 3 + k]!);
+      const r = tint(0);
+      const g = tint(1);
+      const b = tint(2);
+      const baseLuma = luma(r, g, b);
+      if (baseLuma < 1) continue;
+      const own = luma(red, green, blue);
+      const gain = own / baseLuma;
+      // Une clarté proche du blanc ne peut pas porter toute la teinte : elle en perd, jamais sa clarté.
+      const over = Math.max(r, g, b) * gain;
+      const keep = over > 255 ? (255 - own) / (over - own) : 1;
+      rgba[to] = red + share * (own + keep * (r * gain - own) - red);
+      rgba[to + 1] = green + share * (own + keep * (g * gain - own) - green);
+      rgba[to + 2] = blue + share * (own + keep * (b * gain - own) - blue);
+    }
+  }
+}
+
+const luma = (red: number, green: number, blue: number): number =>
+  0.2126 * red + 0.7152 * green + 0.0722 * blue;

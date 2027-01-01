@@ -8,6 +8,7 @@ import {
   cropCells,
   hasWhiteCell,
   matchTone,
+  tintGrey,
   TONE_CELL_BASE_PX,
 } from '@/core/toneMatch';
 import type { MercatorPiece } from '@/core/webMercator';
@@ -113,6 +114,21 @@ export function toneMatched(
     ),
     cells
   );
+  ctx.putImageData(pixels, 0, 0);
+  return bitmapOf(ctx);
+}
+
+/** La photo grise, à la teinte de la base (`core/toneMatch`, `tintGrey`). */
+export function tinted(
+  image: ImageBitmap,
+  tones: Float32Array,
+  crop: { offset: readonly [number, number]; repeat: number }
+): Promise<ImageBitmap> {
+  const ctx = canvasOf(image.width, true);
+  if (!ctx) return Promise.resolve(image);
+  ctx.drawImage(image, 0, 0);
+  const pixels = ctx.getImageData(0, 0, image.width, image.width);
+  tintGrey(pixels.data, image.width, tones, crop);
   ctx.putImageData(pixels, 0, 0);
   return bitmapOf(ctx);
 }

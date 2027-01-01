@@ -6,6 +6,7 @@
   "title": "HiRISE orthoimage, Zhurong, 1 m (ESP_069665_2055), tile edges completed with the global mosaic",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       109.6875,

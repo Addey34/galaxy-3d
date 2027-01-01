@@ -92,6 +92,8 @@ export interface SurfaceTileset {
   coverageFeather?: boolean;
   /** Couleur de l'eau prise à la base (`core/toneMatch`), pour une photo aérienne nationale. */
   waterFromBase?: true;
+  /** Photo grise qui prend la teinte de la carte générale (`core/toneMatch`, `tintGrey`). */
+  tintFromBase?: true;
   /** Un carré tout blanc est une absence de photo (`core/toneMatch`, `hasWhiteCell`). */
   whiteWhereMissing?: true;
   /** Le noir de l'image est une absence de mesure (`core/missingData`), pas du sol sombre. */
@@ -141,6 +143,7 @@ function toTileset(fiche: ImageryTilesetProduct): SurfaceTileset {
     ...(fiche.oceanMatch ? { oceanMatch: fiche.oceanMatch } : {}),
     ...(fiche.coverageFeather ? { coverageFeather: true } : {}),
     ...(fiche.waterFromBase ? { waterFromBase: true as const } : {}),
+    ...(fiche.tintFromBase ? { tintFromBase: true as const } : {}),
     ...(fiche.whiteWhereMissing ? { whiteWhereMissing: true as const } : {}),
     ...(fiche.noData ? { noData: fiche.noData } : {}),
     ...(fiche.optIn ? { optIn: true as const } : {}),

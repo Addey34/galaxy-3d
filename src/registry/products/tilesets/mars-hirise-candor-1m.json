@@ -6,6 +6,7 @@
   "title": "HiRISE orthoimage, Ceti Mensa, Candor Chasma, 1 m (ESP_051986_1750), tile edges completed with the global mosaic",
   "providerId": "galaxy-data-tiles",
   "regional": true,
+  "tintFromBase": true,
   "coverage": {
     "bbox": [
       -76.640625,
