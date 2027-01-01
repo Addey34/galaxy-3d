@@ -2838,6 +2838,66 @@ export const cardEn = {
   'lightning.safety':
     'If you hear thunder, lightning can already reach you. Nowhere outside is safe: go indoors.',
   // fin de la foudre
+  // ── les grandes éruptions (lot 69) ──
+  'eruptions.label': 'The great eruptions',
+  'eruptions.lead':
+    'A volcano can throw ash higher than planes fly. Choose an eruption: you go to the volcano, on that day, and the ash rises to its real height.',
+  'eruptions.pick': 'Choose what to look at',
+  'eruptions.none': 'Nothing',
+  'eruptions.view.all': 'All the volcanoes at once',
+  'eruptions.view.santorini': 'Santorini',
+  'eruptions.view.vesuvius-79': 'Vesuvius, 79',
+  'eruptions.view.tambora-1815': 'Tambora, 1815',
+  'eruptions.view.krakatoa-1883': 'Krakatoa, 1883',
+  'eruptions.view.pelee-1902': 'Mount Pelée, 1902',
+  'eruptions.view.katmai-1912': 'Novarupta, 1912',
+  'eruptions.view.st-helens-1980': 'Mount St. Helens, 1980',
+  'eruptions.view.ruiz-1985': 'Nevado del Ruiz, 1985',
+  'eruptions.view.pinatubo-1991': 'Pinatubo, 1991',
+  'eruptions.view.eyjafjallajokull-2010': 'Eyjafjallajökull, 2010',
+  'eruptions.view.tonga-2022': 'Hunga Tonga, 2022',
+  'eruptions.story.all':
+    'The {volcanoes} volcanoes in NOAA’s list of notable eruptions. {near} of them are less than {km} km from an edge where two plates of the Earth’s crust move towards each other. Around the Pacific, they draw the Ring of Fire.',
+  'eruptions.story.santorini':
+    'In the Bronze Age, this Greek island blew up. The middle of the volcano collapsed, and the sea filled the hole: that is the round bay you see today.',
+  'eruptions.story.vesuvius-79':
+    'About 3 m of ash and light stones fell on Pompeii. Then burning clouds rolled down the slopes. The Roman towns of Pompeii and Herculaneum stayed buried for centuries.',
+  'eruptions.story.tambora-1815':
+    'The largest eruption in recorded history. Its haze dimmed the Sun all over the world. In the summer of 1816 it snowed in New England, and cold rain spoiled the harvests of Europe. Most of the dead were killed by hunger.',
+  'eruptions.story.krakatoa-1883':
+    'The island blew itself apart. Most of the dead were killed by the waves it raised: you can follow them in “Tsunamis and great earthquakes”.',
+  'eruptions.story.pelee-1902':
+    'A burning cloud of gas and ash raced down the slope and destroyed the town of Saint-Pierre, on the island of Martinique. No volcano killed more people in the 20th century.',
+  'eruptions.story.katmai-1912':
+    'The largest eruption of the 20th century lasted nearly three days, in an almost empty corner of Alaska.',
+  'eruptions.story.st-helens-1980':
+    'An earthquake made a whole side of the mountain slide away: the largest landslide ever recorded. The volcano, suddenly open, exploded sideways. Look at its crater: one side is missing.',
+  'eruptions.story.ruiz-1985':
+    'A modest eruption, on a mountain capped with snow and ice. The ice melted, and rivers of mud ran down the valleys to the town of Armero.',
+  'eruptions.story.pinatubo-1991':
+    'Scientists saw it coming, and people left in time: at least 5,000 lives were saved. Its haze cooled the Earth by about half a degree Celsius until 1993.',
+  'eruptions.story.eyjafjallajokull-2010':
+    'A small cloud next to the others, but the wind carried it over Europe. Much of the sky of northern Europe was closed to planes.',
+  'eruptions.story.tonga-2022':
+    'The highest volcanic cloud ever measured by satellites. The volcano is under the sea: water turned to steam all at once helped push the cloud up to the third layer of the air.',
+  'eruptions.when.santorini': 'About 3,600 years ago',
+  'eruptions.when.vesuvius': 'The year 79',
+  'eruptions.fact.vei': 'strength {vei} out of 8',
+  'eruptions.fact.deaths': '{count} dead',
+  'eruptions.fact.deathsAbout': 'about {count} dead',
+  'eruptions.side': 'See the ash from the side (Exploration mode)',
+  'eruptions.everest': 'Mount Everest',
+  'eruptions.plume.over': 'at least {height}',
+  'eruptions.key.deadly': 'an eruption killed {count} people or more',
+  'eruptions.key.other': 'the others',
+  'eruptions.key.edge': 'two plates move towards each other',
+  'eruptions.heights': 'How high the ash rose',
+  'eruptions.note.all':
+    'The bigger the dot, the stronger its strongest eruption. The list keeps the eruptions that left a mark: deaths, damage, a tsunami or great strength. The dead of an earthquake or a wave that came with it are counted too.',
+  'eruptions.note.plume':
+    'Only the height of the cloud is measured; its shape and width are drawn. The ground is the one of today. For ancient eruptions, scientists work out the height from the stones that fell.',
+  'eruptions.note.none':
+    'No page we could read gives the height of this cloud: it is not drawn. The ground is the one of today.',
   // ── les jets des mondes glacés (lot 66) ──
   'icejets.label.enceladus': 'Geysers',
   'icejets.label.triton': 'Geysers seen in 1989',

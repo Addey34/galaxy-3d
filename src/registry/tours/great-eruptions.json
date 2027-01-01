@@ -1,0 +1,175 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "great-eruptions",
+  "title": {
+    "en": "The great eruptions",
+    "fr": "Les grandes éruptions",
+    "es": "Las grandes erupciones",
+    "pt-BR": "As grandes erupções"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-21T01:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showEruptions",
+      "view": "all"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Each dot is a volcano whose eruptions left a mark in history. The bigger it is, the stronger its strongest eruption. In red, those where one eruption killed a thousand people or more.",
+        "fr": "Chaque point est un volcan dont les éruptions ont marqué l’histoire. Plus il est gros, plus sa plus forte éruption l’a été. En rouge, ceux où une éruption a tué mille personnes ou plus.",
+        "es": "Cada punto es un volcán cuyas erupciones marcaron la historia. Cuanto más grande es, más fuerte fue su mayor erupción. En rojo, aquellos donde una erupción mató a mil personas o más.",
+        "pt-BR": "Cada ponto é um vulcão cujas erupções marcaram a história. Quanto maior, mais forte foi sua maior erupção. Em vermelho, aqueles onde uma erupção matou mil pessoas ou mais."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "See how they line up around the Pacific: this is the Ring of Fire. They follow the blue lines, where two plates of the Earth’s crust move towards each other. One slides under the other, and the rock above it melts.",
+        "fr": "Regardez comme ils s’alignent autour du Pacifique : c’est la ceinture de feu. Ils suivent les lignes bleues, là où deux plaques de la croûte terrestre se rapprochent. L’une glisse sous l’autre, et la roche fond au-dessus.",
+        "es": "Vea cómo se alinean alrededor del Pacífico: es el Cinturón de Fuego. Siguen las líneas azules, donde dos placas de la corteza terrestre se acercan. Una se desliza bajo la otra, y la roca de encima se funde.",
+        "pt-BR": "Veja como eles se alinham em volta do Pacífico: é o Círculo de Fogo. Eles seguem as linhas azuis, onde duas placas da crosta terrestre se aproximam. Uma desliza sob a outra, e a rocha acima dela derrete."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-08-24T11:00:00Z"
+      }
+    },
+    {
+      "kind": "showEruptions",
+      "view": "vesuvius-79"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Italy, Vesuvius. In the year 79, its ash rose about 32 km, more than three times the height of Mount Everest. About 3 m of ash and light stones fell on Pompeii. The cloud is drawn, but its height is real.",
+        "fr": "L’Italie, le Vésuve. En l’an 79, sa cendre est montée à environ 32 km, plus de trois fois la hauteur de l’Everest. Environ 3 m de cendre et de pierres légères sont tombés sur Pompéi. Le nuage est dessiné, mais sa hauteur est vraie.",
+        "es": "Italia, el Vesubio. En el año 79, su ceniza subió unos 32 km, más de tres veces la altura del Everest. Unos 3 m de ceniza y piedras ligeras cayeron sobre Pompeya. La nube es un dibujo, pero su altura es real.",
+        "pt-BR": "Itália, o Vesúvio. No ano 79, sua cinza subiu cerca de 32 km, mais de três vezes a altura do Everest. Cerca de 3 m de cinza e pedras leves caíram sobre Pompeia. A nuvem é um desenho, mas sua altura é real."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1815-04-10T04:08:00Z"
+      }
+    },
+    {
+      "kind": "showEruptions",
+      "view": "tambora-1815"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Indonesia, 1815. Tambora, the largest eruption in recorded history. Its ash went up at least 43 km. The top of the mountain then fell in: it left a hole 6 km across.",
+        "fr": "L’Indonésie, 1815. Le Tambora, la plus grande éruption jamais racontée par des témoins. Sa cendre est montée à au moins 43 km. Le sommet s’est ensuite effondré : il reste un trou de 6 km de large.",
+        "es": "Indonesia, 1815. El Tambora, la mayor erupción de la historia escrita. Su ceniza subió al menos 43 km. Después la cima se hundió: queda un agujero de 6 km de ancho.",
+        "pt-BR": "Indonésia, 1815. O Tambora, a maior erupção da história escrita. Sua cinza subiu pelo menos 43 km. Depois o topo desabou: resta um buraco de 6 km de largura."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Its haze went round the Earth and hid part of the Sun. The next year, 1816, had no summer: snow in New England, cold rain all over Europe. The harvests failed, and people went hungry far from the volcano.",
+        "fr": "Son voile a fait le tour de la Terre et caché une part du Soleil. L’année suivante, 1816, n’a pas eu d’été : de la neige en Nouvelle-Angleterre, des pluies froides dans toute l’Europe. Les récoltes ont manqué, et on a eu faim très loin du volcan.",
+        "es": "Su velo dio la vuelta a la Tierra y tapó parte del Sol. El año siguiente, 1816, no tuvo verano: nieve en Nueva Inglaterra, lluvias frías en toda Europa. Faltaron las cosechas, y se pasó hambre muy lejos del volcán.",
+        "pt-BR": "Seu véu deu a volta na Terra e tapou parte do Sol. O ano seguinte, 1816, não teve verão: neve na Nova Inglaterra, chuvas frias em toda a Europa. As colheitas falharam, e passou-se fome muito longe do vulcão."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1883-08-27T04:58:00Z"
+      }
+    },
+    {
+      "kind": "showEruptions",
+      "view": "krakatoa-1883"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Krakatoa, 1883. The island blew itself apart. The waves it raised killed about 36,000 people on the coasts nearby. No page we could read gives the height of its cloud, so it is not drawn.",
+        "fr": "Le Krakatoa, 1883. L’île s’est détruite elle-même. Les vagues soulevées ont tué environ 36 000 personnes sur les côtes voisines. Aucune page que nous avons pu lire ne donne la hauteur de son nuage : il n’est donc pas dessiné.",
+        "es": "El Krakatoa, 1883. La isla se destruyó a sí misma. Las olas que levantó mataron a unas 36.000 personas en las costas vecinas. Ninguna página que hayamos podido leer da la altura de su nube: por eso no se dibuja.",
+        "pt-BR": "O Krakatoa, 1883. A ilha se destruiu. As ondas que ela levantou mataram cerca de 36.000 pessoas nas costas vizinhas. Nenhuma página que pudemos ler dá a altura da sua nuvem: por isso ela não é desenhada."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1902-05-08T16:04:00Z"
+      }
+    },
+    {
+      "kind": "showEruptions",
+      "view": "pelee-1902"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Martinique, 1902. This time the cloud did not go up: burning gas and ash raced down the slope of Mount Pelée, onto the town of Saint-Pierre. About 30,000 people died.",
+        "fr": "La Martinique, 1902. Cette fois, le nuage n’est pas monté : du gaz et de la cendre brûlants ont dévalé la pente de la montagne Pelée, sur la ville de Saint-Pierre. Environ 30 000 personnes sont mortes.",
+        "es": "Martinica, 1902. Esta vez la nube no subió: gas y ceniza ardientes bajaron a toda velocidad por la ladera del monte Pelée, sobre la ciudad de Saint-Pierre. Murieron unas 30.000 personas.",
+        "pt-BR": "Martinica, 1902. Desta vez a nuvem não subiu: gás e cinza ardentes desceram a encosta do monte Pelée, sobre a cidade de Saint-Pierre. Cerca de 30.000 pessoas morreram."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1991-06-15T03:58:00Z"
+      }
+    },
+    {
+      "kind": "showEruptions",
+      "view": "pinatubo-1991"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Philippines, 1991. Pinatubo threw its ash 35 km high. But scientists had seen it coming, and people left in time: at least 5,000 lives were saved.",
+        "fr": "Les Philippines, 1991. Le Pinatubo a lancé sa cendre à 35 km de haut. Mais les scientifiques l’avaient vu venir, et les habitants sont partis à temps : au moins 5 000 vies sauvées.",
+        "es": "Filipinas, 1991. El Pinatubo lanzó su ceniza a 35 km de altura. Pero los científicos lo habían visto venir, y la gente se fue a tiempo: al menos 5.000 vidas salvadas.",
+        "pt-BR": "Filipinas, 1991. O Pinatubo lançou sua cinza a 35 km de altura. Mas os cientistas o tinham visto chegar, e as pessoas saíram a tempo: pelo menos 5.000 vidas salvas."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2022-01-15T23:41:00Z"
+      }
+    },
+    {
+      "kind": "showEruptions",
+      "view": "tonga-2022"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Tonga, 2022. The highest volcanic cloud ever measured by satellites: 58 km. This volcano is under the sea, and the steam helped push the cloud higher than all the others. Today, satellites watch eruptions everywhere, by day and by night.",
+        "fr": "Les Tonga, 2022. Le plus haut nuage de volcan jamais mesuré par des satellites : 58 km. Ce volcan est sous la mer, et la vapeur a aidé à pousser le nuage plus haut que tous les autres. Aujourd’hui, des satellites guettent les éruptions partout, de jour comme de nuit.",
+        "es": "Tonga, 2022. La nube volcánica más alta jamás medida por satélites: 58 km. Este volcán está bajo el mar, y el vapor ayudó a empujar la nube más alto que todas las demás. Hoy, los satélites vigilan las erupciones en todas partes, de día y de noche.",
+        "pt-BR": "Tonga, 2022. A nuvem vulcânica mais alta já medida por satélites: 58 km. Este vulcão fica sob o mar, e o vapor ajudou a empurrar a nuvem mais alto que todas as outras. Hoje, satélites vigiam as erupções em toda parte, de dia e de noite."
+      }
+    }
+  ]
+}

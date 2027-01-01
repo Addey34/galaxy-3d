@@ -1,4 +1,5 @@
 import type { JetWorld } from './iceJets';
+import type { EruptionView } from './eruptions';
 import type { LightningPlaceId, LightningWorld } from './lightning';
 import type { TsunamiView } from './tsunamis';
 import type { PlatePlaceId } from './ancientEarth';
@@ -97,6 +98,8 @@ export type TourStep =
   /** Un séisme de la Lune ou de Mars, nommé comme dans le relevé livré. */
   | { kind: 'showQuakes'; world: 'moon' | 'mars'; quake: string }
   | { kind: 'showVolcanoes'; volcano?: string | undefined }
+  /** Une grande éruption de la Terre, ou tous ses volcans. */
+  | { kind: 'showEruptions'; view: EruptionView }
   /** Les éclairs d'impact sur la Lune ; `place` : un éclair ou un cratère neuf, nommé comme dans le relevé livré. */
   | { kind: 'showMoonFlashes'; place?: string | undefined }
   /** Les cratères neufs de Mars ; `crater` : l'un d'eux, nommé comme dans le relevé livré. */
@@ -175,7 +178,8 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
     if (step.kind === 'showMoonFlashes') names.add('moon');
     if (step.kind === 'showNewCraters') names.add('mars');
     if (step.kind === 'showIceJets') names.add(step.world);
-    if (step.kind === 'showTsunamis') names.add('earth');
+    if (step.kind === 'showTsunamis' || step.kind === 'showEruptions')
+      names.add('earth');
     if (step.kind === 'showLightning') names.add(step.world);
     // Le passage raconte aussi la planète qui traverse.
     if (step.kind === 'showTransit')
@@ -283,6 +287,8 @@ export interface TourRuntimeHost {
   showLightning(
     view: Omit<Extract<TourStep, { kind: 'showLightning' }>, 'kind'>
   ): Promise<boolean>;
+  /** Montre cette éruption, et la regarde de côté ; la date est une étape à part. */
+  showEruptions(view: EruptionView): Promise<boolean>;
   /** Montre cette vue sur la Terre, et s'en approche. La date et la vitesse sont des étapes à part. */
   showTsunamis(view: TsunamiView): Promise<boolean>;
   /** Ouvre le cadre et le fait jouer ; rend la main dès qu'il est dessiné. */
@@ -580,6 +586,7 @@ export async function runTour(
       case 'showNewCraters':
       case 'showIceJets':
       case 'showTsunamis':
+      case 'showEruptions':
       case 'showLightning':
       case 'showAncientEarth':
       case 'showPlates':
@@ -626,17 +633,19 @@ export async function runTour(
                           ? host.showIceJets(step.world, step.place)
                           : step.kind === 'showTsunamis'
                             ? host.showTsunamis(step.view)
-                            : step.kind === 'showLightning'
-                              ? host.showLightning(step)
-                              : step.kind === 'showAncientEarth'
-                                ? host.showAncientEarth(step, attempt > 0)
-                                : step.kind === 'showPlates'
-                                  ? host.showPlates(step.place)
-                                  : host.showEvents(
-                                      step.layer,
-                                      step.dive,
-                                      step.frameKm
-                                    )))
+                            : step.kind === 'showEruptions'
+                              ? host.showEruptions(step.view)
+                              : step.kind === 'showLightning'
+                                ? host.showLightning(step)
+                                : step.kind === 'showAncientEarth'
+                                  ? host.showAncientEarth(step, attempt > 0)
+                                  : step.kind === 'showPlates'
+                                    ? host.showPlates(step.place)
+                                    : host.showEvents(
+                                        step.layer,
+                                        step.dive,
+                                        step.frameKm
+                                      )))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

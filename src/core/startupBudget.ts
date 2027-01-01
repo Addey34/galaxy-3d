@@ -728,6 +728,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la Terre d’autrefois et les bords des plaques (lot 63), importés par les blocs de la fiche et par une visite qui les montre.',
   },
   {
+    chunk: 'eruptionLayer',
+    reason:
+      'les grandes éruptions de la Terre (lot 69), importées par un bloc de la fiche et par une visite qui les montre.',
+  },
+  {
     chunk: 'lightningLayer',
     reason:
       'la foudre de la Terre et de Jupiter (lot 68), importée par les blocs de la fiche et par une visite qui la montre.',

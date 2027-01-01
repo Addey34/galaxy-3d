@@ -227,6 +227,54 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `eruptions:generate` lit (lot 69) : les pages qui portent les hauteurs et les bilans cités. */
+export const ERUPTION_PAGES = [
+  {
+    url: 'https://www.usgs.gov/faqs/which-volcanic-eruptions-were-deadliest',
+    word: 'Major Cause',
+  },
+  {
+    url: 'https://volcano.oregonstate.edu/santorini',
+    word: '23 miles (36 km) high',
+  },
+  {
+    url: 'https://volcano.oregonstate.edu/vesuvius',
+    word: '20 miles (32 km) tall',
+  },
+  {
+    url: 'https://volcano.oregonstate.edu/pelee',
+    word: 'destroyed the city of St. Pierre',
+  },
+  {
+    url: 'https://volcano.oregonstate.edu/nevado-del-ruiz',
+    word: 'reached the town of Armero',
+  },
+  {
+    url: 'https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer',
+    word: 'Snow fell in New England',
+  },
+  {
+    url: 'https://science.nasa.gov/earth/earth-observatory/mount-tambora-volcano-sumbawa-island-indonesia-39412/',
+    word: '6 kilometers (3.7 miles) in diameter',
+  },
+  {
+    url: 'https://www.nps.gov/articles/000/plinian-eruptions.htm',
+    word: 'more than 100,000 feet (30 km)',
+  },
+  {
+    url: 'https://pubs.usgs.gov/fs/2000/fs036-00/',
+    word: 'about 80,000 feet',
+  },
+  {
+    url: 'https://pubs.usgs.gov/fs/1997/fs113-97/',
+    word: '22 miles (35 kilometers) into the air',
+  },
+  {
+    url: 'https://science.nasa.gov/earth/earth-observatory/tonga-volcano-plume-reached-the-mesosphere-149474/',
+    word: '58 kilometers',
+  },
+];
+
 /** Ce que `lightning:generate` lit (lot 68) : les pages qui portent les phrases citées. */
 export const LIGHTNING_PAGES = [
   {
@@ -399,6 +447,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...ERUPTION_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'grandes éruptions',
   })),
   ...LIGHTNING_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -956,6 +1009,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...ERUPTION_PAGES,
     ...LIGHTNING_PAGES,
     ...TSUNAMI_PAGES,
     ...ICE_JET_PAGES,

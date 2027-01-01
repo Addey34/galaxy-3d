@@ -34,6 +34,8 @@ export type DivePlace = Pick<
    * caméra ne regarde jamais l'horizon.
    */
   arriveKm?: number;
+  /** Arriver de côté d'emblée, sans passer à la verticale du lieu : pour une arrivée haute, où la hauteur du sol ne compte guère. */
+  sideways?: boolean;
   /** Sans repère : le point visé n'est pas un lieu, mais le centre de ce qu'on cadre (la route d'un rover). */
   unmarked?: boolean;
   /** Décalage du centre de l'image, px : ce qu'on cadre tient dans la partie libre de l'écran. Rendu à la plongée suivante. */
@@ -119,6 +121,10 @@ export function setupPlaceDive(
   ) => Promise<boolean>;
   /** Vrai tant que l'animation d'approche court : le fait qu'une visite attend. */
   isDiving: () => boolean;
+  /** Vrai tant qu'une plongée persistante n'est pas au bout de son approche. */
+  isApproaching: () => boolean;
+  /** Renonce à l'approche persistante en cours. */
+  halt: () => void;
   /**
    * La caméra est-elle arrivée à la distance voulue ? Pas toujours : ses bornes d'approche suivent
    * la finesse de l'imagerie DÉJÀ servie, qui ne s'affine qu'en approchant. La première plongée
@@ -410,12 +416,17 @@ export function setupPlaceDive(
   const diveUntilReached = (place: DivePlace): boolean => {
     if (persistTimer !== null) window.clearInterval(persistTimer);
     persistTimer = null;
-    if (!dive(place)) return false;
+    let oblique = !!place.sideways && cameraSystem.looksAtHorizon;
+    if (!dive(place, false, oblique)) return false;
     halted = false;
     const startedAt = performance.now();
-    let oblique = false;
+    const followed = cameraSystem.currentTarget;
     persistTimer = window.setInterval(() => {
-      if (halted || performance.now() - startedAt > PERSIST_MS) {
+      if (
+        halted ||
+        performance.now() - startedAt > PERSIST_MS ||
+        cameraSystem.currentTarget !== followed
+      ) {
         halt();
         return;
       }
@@ -434,10 +445,16 @@ export function setupPlaceDive(
   };
 
   return {
-    dive,
+    // Une nouvelle plongée remplace l'approche en cours, qui rejouerait sinon l'ancien lieu.
+    dive: (place) => {
+      halt();
+      return dive(place);
+    },
     diveUntilReached,
     diveToName,
     isDiving: () => frame !== 0,
+    isApproaching: () => persistTimer !== null,
+    halt,
     reached,
   };
 }

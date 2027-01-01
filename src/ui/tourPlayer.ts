@@ -56,6 +56,7 @@ import type { AncientEarthLayer } from './ancientEarthLayer';
 import type { MoonFlashLayer } from './moonFlashLayer';
 import type { NewCraterLayer } from './newCraterLayer';
 import type { IceJetLayer } from './iceJetLayer';
+import type { EruptionLayer } from './eruptionLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { TransitStage } from './transitStage';
@@ -317,6 +318,7 @@ export function setupTourPlayer(
   let iceJets: IceJetLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let lightning: LightningLayer | undefined;
+  let eruptions: EruptionLayer | undefined;
   let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
@@ -493,6 +495,7 @@ export function setupTourPlayer(
       case 'showNewCraters':
       case 'showIceJets':
       case 'showTsunamis':
+      case 'showEruptions':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -616,6 +619,8 @@ export function setupTourPlayer(
     iceJets?.hide();
     tsunamis?.hide();
     lightning?.hide();
+    eruptions?.hide();
+    placeDive.halt();
     transitStage?.hide();
     ancientEarth?.hide();
     ancientEarth?.hidePlates();
@@ -906,6 +911,20 @@ export function setupTourPlayer(
         if (!shown || run.cancelled) return false;
         return placeDive.dive(lightning.dive(world, picked, true));
       },
+      showEruptions: async (view) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./eruptionLayer').catch(() => null);
+        eruptions ??= chunk?.eruptionLayer(globeEnvironment);
+        const index = await eruptions?.load().catch(() => null);
+        if (!index || run.cancelled) return false;
+        eruptions!.show(index, view);
+        return placeDive.diveUntilReached(eruptions!.dive(index, view, true));
+      },
       showTsunamis: async (view) => {
         if (xrTourBridge.isPresenting()) {
           limit('dive');
@@ -1003,7 +1022,7 @@ export function setupTourPlayer(
         if (!record || run.cancelled) return;
         flares!.show(record, chunk!.flareNow(record, om.simulationDate));
       },
-      isDiving: () => placeDive.isDiving(),
+      isDiving: () => placeDive.isDiving() || placeDive.isApproaching(),
       diveReached: () => placeDive.reached(),
       isDatePending: () => om.pendingJumpDate !== null,
       isSurfaceBusy: () =>

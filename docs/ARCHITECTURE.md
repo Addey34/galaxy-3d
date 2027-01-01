@@ -11634,6 +11634,16 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Les grandes éruptions de la Terre (lot 69, 2027-01-01)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `great-eruptions` (étape `showEruptions`). Onze éruptions, chacune à sa place et à midi le jour où elle a eu lieu ; quand la hauteur de son panache est publiée, la cendre monte à cette hauteur, l'Everest marqué sur une règle. Une vue d'ensemble montre tous les volcans de la base et les bords où deux plaques se rapprochent. Une liste compare les panaches. À ne pas confondre avec `volcanoes:generate`, `showVolcanoes` et `ui/volcanoLayer`, qui sont ceux de Io.
+
+**Les données.** La base de la NOAA donne le lieu, la date, la force et les morts ; `eruptions:generate` cherche chaque hauteur et chaque bilan revu dans la page citée. Écarts relevés et tranchés dans le script : Novarupta est datée de septembre dans la base (c'était en juin) ; Santorin y a la force 7, la page citée 6 ; l'Islande y a la force de la petite éruption de mars 2010. Aucune hauteur lisible pour Krakatoa, la montagne Pelée et le Ruiz : rien n'est dessiné, et la fiche le dit.
+
+**Le panache** est une couche d'instrument 2D (`ui/eruptionLayer`), jamais un objet de la scène : seule sa HAUTEUR est mesurée, `core/eruptions.plumePuffs` dessine sa forme et n'en dépasse jamais le sommet. Il se regarde de côté, ce qui demande le mode Exploration : en Éducatif, la caméra reste à la verticale et un bouton propose de changer de mode.
+
+**Arriver de côté.** `DivePlace.sideways` fait arriver la plongée en oblique d'emblée. Une visite attend désormais la fin d'une approche persistante (`placeDive.isApproaching`), et toute nouvelle plongée, la fin d'une visite ou un changement de monde arrête la précédente, qui rejouait sinon l'ancien lieu.
+
 ## La foudre de la Terre et de Jupiter (lot 68, 2027-01-01)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et dans celle de Jupiter, et la visite `lightning-worlds` (étape `showLightning`). Terre : la carte de l'année, d'un mois ou du mois de la scène, douze mois à faire défiler, et un endroit à la fois avec ses douze barres. Jupiter : les endroits d'où Juno a entendu la foudre.

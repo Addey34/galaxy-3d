@@ -12,6 +12,7 @@
  * choisit parmi des formes que le moteur (`core/tourEngine.ts`) sait exécuter.
  */
 import { JET_WORLDS } from '@/core/iceJets';
+import { ERUPTION_VIEWS } from '@/core/eruptions';
 import { LIGHTNING_PLACE_IDS, LIGHTNING_WORLDS } from '@/core/lightning';
 import { TSUNAMI_VIEWS } from '@/core/tsunamis';
 import { z } from 'zod';
@@ -290,6 +291,16 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showEruptions` (lot 69) montre sur la Terre une grande éruption, son panache vu de côté en Exploration, ou tous les volcans (`all`). La Terre
+   * est déjà la cible ; la date est une étape `jumpToDate`. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showEruptions'),
+      view: z.enum(ERUPTION_VIEWS),
     })
     .strict(),
   /**
