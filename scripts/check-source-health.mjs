@@ -316,7 +316,7 @@ const MARKERS = [
     prefix: url,
     marker: () =>
       url.endsWith('.json')
-        ? '_waypoints_sol'
+        ? 'FeatureCollection'
         : 'Traverse Data and Crater DTMs',
     what: 'route d’un rover sur Mars',
   })),
@@ -346,8 +346,8 @@ const MARKERS = [
   },
   {
     prefix: 'https://echo.jpl.nasa.gov/asteroids/4179_Toutatis/',
-    // Lu le 2026-12-29 : la phrase qui donne ses dimensions.
-    marker: () => 'maximum extents along the principal axes',
+    // Lu le 2027-01-01 : la phrase qui donne ses dimensions, coupée par un retour à la ligne dans la page.
+    marker: () => 'maximum extents along the',
     what: 'page radar de Toutatis (JPL)',
   },
   {
