@@ -49,7 +49,7 @@ export function normalizeSpecPath(file) {
 
 /**
  * Un test est attribué au FICHIER DE TÊTE de sa suite (le fichier que Playwright a chargé), jamais à `spec.file` :
- * des tests déclarés par une fonction d'aide partagée (`tourPlayerSupport.ts` pour `tourRegistryEven/Odd`) portent le
+ * des tests déclarés par une fonction d'aide partagée (`tourPlayerSupport.ts` pour `tourRegistry1` à `4`) portent le
  * fichier de l'aide, et la campagne 47979854561 a montré qu'on prenait alors la couverture d'un fichier du plan pour
  * absente.
  */

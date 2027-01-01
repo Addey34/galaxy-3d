@@ -47,7 +47,7 @@ const TEST_LINE =
 
 /**
  * Des tests DÉFINIS dans un fichier d'aides mais LANCÉS par un spec : Playwright imprime le fichier qui les porte,
- * pas celui qui les appelle (`tourPlayerSupport.ts` pour `tourRegistryEven.spec.ts` et `tourRegistryOdd.spec.ts`,
+ * pas celui qui les appelle (`tourPlayerSupport.ts` pour `tourRegistry1.spec.ts` à `tourRegistry4.spec.ts`,
  * GAL-ICE-GIANTS-001). Le titre dit lequel : sans cette table, leur durée resterait une estimation pour toujours.
  *
  * Même règle pour un test DÉPLACÉ d'un spec vers un autre (GAL-UNIVERSE-CONTINUITY-001, la Terre coupée en trois) :
@@ -71,13 +71,23 @@ export const HOSTED_SPECS = [
   { host: EARTH, marker: 'never asks VIIRS', spec: VIIRS },
   {
     host: 'e2e/tourPlayerSupport.ts',
-    marker: '(even positions)',
-    spec: 'e2e/tourRegistryEven.spec.ts',
+    marker: '(group 1 of 4)',
+    spec: 'e2e/tourRegistry1.spec.ts',
   },
   {
     host: 'e2e/tourPlayerSupport.ts',
-    marker: '(odd positions)',
-    spec: 'e2e/tourRegistryOdd.spec.ts',
+    marker: '(group 2 of 4)',
+    spec: 'e2e/tourRegistry2.spec.ts',
+  },
+  {
+    host: 'e2e/tourPlayerSupport.ts',
+    marker: '(group 3 of 4)',
+    spec: 'e2e/tourRegistry3.spec.ts',
+  },
+  {
+    host: 'e2e/tourPlayerSupport.ts',
+    marker: '(group 4 of 4)',
+    spec: 'e2e/tourRegistry4.spec.ts',
   },
 ];
 
