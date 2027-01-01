@@ -83,6 +83,8 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
   cratères neufs, photographiés depuis l'orbite.
 - **Devant le Soleil** : le laboratoire rejoue chaque passage de Mercure et de Vénus de 1600 à 2200 depuis le lieu de son
   choix, celui de la Terre vue de Mars, et refait la mesure de 1769 qui a donné la distance du Soleil.
+- **Geysers des mondes glacés** : la fiche d'Encelade dresse un trait de lumière sur chacun des 100 geysers placés grâce à
+  Cassini, plus vif quand la lune est loin de Saturne ; Triton montre ses deux panaches, Europe ses points d'interrogation.
 - **Cratères neufs de Mars** : la fiche de Mars place les trous nés entre deux photos prises depuis l'orbite, avec leurs
   dates et leur largeur ; cinq se voient de près, dont celui du 24 décembre 2021.
 - **La Terre d'autrefois** : la fiche de la Terre remonte 540 millions d'années, la Pangée comprise, suit une ville

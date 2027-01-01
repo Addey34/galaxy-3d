@@ -54,17 +54,17 @@
       }
     },
     {
-      "kind": "diveTo",
-      "place": "Hili",
-      "frameKm": 900
+      "kind": "showIceJets",
+      "world": "triton",
+      "place": "hili"
     },
     {
       "kind": "caption",
       "text": {
-        "en": "Hili, listed by the IAU as a plume at 57° S. Observation: Voyager 2 found active geysers on Triton in 1989, and NASA says they spew icy material more than 8 km upward. A JPL image shows about 50 dark plumes or wind streaks on the south polar surface, thought to come from geysers. Galaxy does not draw plumes or streaks: only the Voyager 2 map and the names are shown. The Voyager 2 flyby tour shows the pass itself.",
-        "fr": "Hili, listée par l’UAI comme un panache à 57° S. Observation : Voyager 2 a trouvé des geysers actifs sur Triton en 1989, et la NASA indique qu’ils projettent de la matière glacée à plus de 8 km de haut. Une image du JPL montre une cinquantaine de panaches sombres ou de traînées de vent sur la surface polaire sud, que l’on pense issues de geysers. Galaxy ne dessine ni panaches ni traînées : seuls la carte de Voyager 2 et les noms sont montrés. La visite du survol de Voyager 2 montre le passage lui-même.",
-        "es": "Hili, catalogada por la UAI como una pluma a 57° S. Observación: la Voyager 2 encontró géiseres activos en Tritón en 1989, y la NASA indica que lanzan material helado a más de 8 km de altura. Una imagen del JPL muestra unas 50 plumas oscuras o estelas de viento en la superficie polar sur, que se cree proceden de géiseres. Galaxy no dibuja plumas ni estelas: solo se muestran el mapa de la Voyager 2 y los nombres. La visita del sobrevuelo de la Voyager 2 muestra el paso en sí.",
-        "pt-BR": "Hili, catalogada pela UAI como uma pluma a 57° S. Observação: a Voyager 2 encontrou gêiseres ativos em Tritão em 1989, e a NASA diz que lançam material gelado a mais de 8 km de altura. Uma imagem do JPL mostra cerca de 50 plumas escuras ou rastros de vento na superfície polar sul, que se acredita virem de gêiseres. O Galaxy não desenha plumas nem rastros: apenas o mapa da Voyager 2 e os nomes são mostrados. A visita do sobrevoo da Voyager 2 mostra a passagem em si."
+        "en": "Hili, listed by the IAU as a plume at 57° S. Observation: Voyager 2 found active geysers on Triton in 1989, and NASA says they spew icy material more than 8 km upward. A JPL image shows about 50 dark plumes or wind streaks on the south polar surface, thought to come from geysers. Galaxy draws a dark line, at its real height, on the two confirmed plumes; the streaks are only those of the Voyager 2 map. The Voyager 2 flyby tour shows the pass itself.",
+        "fr": "Hili, listée par l’UAI comme un panache à 57° S. Observation : Voyager 2 a trouvé des geysers actifs sur Triton en 1989, et la NASA indique qu’ils projettent de la matière glacée à plus de 8 km de haut. Une image du JPL montre une cinquantaine de panaches sombres ou de traînées de vent sur la surface polaire sud, que l’on pense issues de geysers. Galaxy dessine un trait sombre, à sa vraie hauteur, sur les deux panaches confirmés ; les traînées sont seulement celles de la carte de Voyager 2. La visite du survol de Voyager 2 montre le passage lui-même.",
+        "es": "Hili, catalogada por la UAI como una pluma a 57° S. Observación: la Voyager 2 encontró géiseres activos en Tritón en 1989, y la NASA indica que lanzan material helado a más de 8 km de altura. Una imagen del JPL muestra unas 50 plumas oscuras o estelas de viento en la superficie polar sur, que se cree proceden de géiseres. Galaxy dibuja una línea oscura, a su altura real, en las dos plumas confirmadas; las estelas son solo las del mapa de la Voyager 2. La visita del sobrevuelo de la Voyager 2 muestra el paso en sí.",
+        "pt-BR": "Hili, catalogada pela UAI como uma pluma a 57° S. Observação: a Voyager 2 encontrou gêiseres ativos em Tritão em 1989, e a NASA diz que lançam material gelado a mais de 8 km de altura. Uma imagem do JPL mostra cerca de 50 plumas escuras ou rastros de vento na superfície polar sul, que se acredita virem de gêiseres. O Galaxy desenha uma linha escura, na altura real, nas duas plumas confirmadas; os rastros são apenas os do mapa da Voyager 2. A visita do sobrevoo da Voyager 2 mostra a passagem em si."
       }
     }
   ]

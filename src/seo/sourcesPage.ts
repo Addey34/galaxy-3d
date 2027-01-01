@@ -80,6 +80,8 @@ import { MARS_QUAKES, MOON_QUAKES } from './quakeFiles';
 import { IO_VOLCANO_FILE } from './ioVolcanoFile';
 import { ANCIENT_EARTH } from './ancientEarthFile';
 import { MOON_FLASH_FILE } from './moonFlashFile';
+import { jetsOf } from '@/core/iceJets';
+import { ICE_JET_FILE } from './iceJetFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
 import {
   NASA_TRANSITS,
@@ -2490,6 +2492,44 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Les durées mesurées en 1769 à Tahiti et en Norvège sont celles que les observateurs ont publiées, citées d’après ${transitOld}.`,
         es: `Las duraciones medidas en 1769 en Tahití y en Noruega son las que publicaron los observadores, citadas según ${transitOld}.`,
         'pt-BR': `As durações medidas em 1769 no Taiti e na Noruega são as que os observadores publicaram, citadas de ${transitOld}.`,
+      })}</p>`
+    )
+  );
+  const { pages: jetPages, papers: jetPapers } = ICE_JET_FILE;
+  const jetMap = link(jetPages.map, 'PIA17188');
+  const jetRead = formatIsoDay(
+    ICE_JET_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const jetCount = jetsOf(ICE_JET_FILE).length.toLocaleString(
+    INTL_LOCALE[locale]
+  );
+  const jetFit = ICE_JET_FILE.enceladus.alignmentKm.toLocaleString(
+    INTL_LOCALE[locale]
+  );
+  const jetPulse = link(jetPapers.brightness, 'Sharma et al., 2023');
+  const jetTriton = `${link(jetPages.triton, 'NASA/JPL')}, ${link(jetPapers.triton, 'Hofgartner et al., 2022')}`;
+  const jetEuropa = `${link(jetPages.hubble, 'NASA/ESA')}, ${link(jetPapers.europa, 'McGrath & Sparks, 2017')}, ${link(jetPages.galileo, 'NASA 1')}, ${link(jetPages.webb, 'NASA 2')}, ${link(jetPages.doubt, 'SwRI, 2026')}`;
+  sections.push(
+    docSection(
+      'ice-jets',
+      L({
+        en: 'The geysers of the icy worlds',
+        fr: 'Les geysers des mondes glacés',
+        es: 'Los géiseres de los mundos helados',
+        'pt-BR': 'Os gêiseres dos mundos gelados',
+      }),
+      `<p>${L({
+        en: `Enceladus: the places of ${jetCount} geysers are read on NASA’s map ${jetMap} (NASA/JPL-Caltech/Space Science Institute), on ${jetRead}. A script finds each circle on the picture, then fits the map to the image of Enceladus that Galaxy shows; what is left between the two is about ${jetFit} km. The size of a circle is the uncertainty given by the map. The height of the rays is chosen by Galaxy, and the map does not say how the jets lean. That the plume holds about four times more ice when the moon is farthest from Saturn comes from ${jetPulse}.`,
+        fr: `Encelade : les places de ${jetCount} geysers sont lues sur la carte ${jetMap} de la NASA (NASA/JPL-Caltech/Space Science Institute), le ${jetRead}. Un script retrouve chaque cercle sur l’image, puis cale la carte sur l’image d’Encelade que montre Galaxy ; il reste environ ${jetFit} km d’écart entre les deux. La taille d’un cercle est l’incertitude donnée par la carte. La hauteur des traits est choisie par Galaxy, et la carte ne dit pas comment les jets penchent. Que le panache contienne environ quatre fois plus de glace quand la lune est au plus loin de Saturne vient de ${jetPulse}.`,
+        es: `Encélado: los lugares de ${jetCount} géiseres se leen en el mapa ${jetMap} de la NASA (NASA/JPL-Caltech/Space Science Institute), el ${jetRead}. Un programa encuentra cada círculo en la imagen y luego ajusta el mapa a la imagen de Encélado que muestra Galaxy; entre ambos queda una diferencia de unos ${jetFit} km. El tamaño de un círculo es la incertidumbre que da el mapa. La altura de los rayos la elige Galaxy, y el mapa no dice cómo se inclinan los chorros. Que el penacho contenga unas cuatro veces más hielo cuando la luna está más lejos de Saturno procede de ${jetPulse}.`,
+        'pt-BR': `Encélado: os lugares de ${jetCount} gêiseres são lidos no mapa ${jetMap} da NASA (NASA/JPL-Caltech/Space Science Institute), em ${jetRead}. Um programa encontra cada círculo na imagem e depois ajusta o mapa à imagem de Encélado que o Galaxy mostra; resta entre os dois uma diferença de cerca de ${jetFit} km. O tamanho de um círculo é a incerteza dada pelo mapa. A altura dos raios é escolhida pelo Galaxy, e o mapa não diz como os jatos se inclinam. Que a pluma contenha cerca de quatro vezes mais gelo quando a lua está mais longe de Saturno vem de ${jetPulse}.`,
+      })}</p><p>${L({
+        en: `Triton: the two plumes stand where the IAU names them; their height and the trail come from ${jetTriton}. Europa: nobody has confirmed a geyser there. The two suspected places and what is known of them come from ${jetEuropa}.`,
+        fr: `Triton : les deux panaches sont là où l’UAI les nomme ; leur hauteur et la traînée viennent de ${jetTriton}. Europe : personne n’y a confirmé de geyser. Les deux endroits soupçonnés, et ce qu’on en sait, viennent de ${jetEuropa}.`,
+        es: `Tritón: los dos penachos están donde la UAI los nombra; su altura y la estela proceden de ${jetTriton}. Europa: nadie ha confirmado allí un géiser. Los dos lugares sospechosos, y lo que se sabe de ellos, proceden de ${jetEuropa}.`,
+        'pt-BR': `Tritão: as duas plumas estão onde a UAI as nomeia; sua altura e o rastro vêm de ${jetTriton}. Europa: ninguém confirmou um gêiser ali. Os dois lugares suspeitos, e o que se sabe deles, vêm de ${jetEuropa}.`,
       })}</p>`
     )
   );

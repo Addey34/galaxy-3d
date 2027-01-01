@@ -55,6 +55,7 @@ import type { FlareLayer } from './sunFlareLayer';
 import type { AncientEarthLayer } from './ancientEarthLayer';
 import type { MoonFlashLayer } from './moonFlashLayer';
 import type { NewCraterLayer } from './newCraterLayer';
+import type { IceJetLayer } from './iceJetLayer';
 import type { TransitStage } from './transitStage';
 import type { VolcanoLayer } from './volcanoLayer';
 import type { setupPlaceDive } from './placeDive';
@@ -303,11 +304,14 @@ export function setupTourPlayer(
     body: (name: string) => expedition.scene.getBody(name),
     onFrame: expedition.onFrame,
     now: () => om.simulationDate,
+    positionAU: (name: string, date: Date) => om.heliocentricAU(name, date),
+    recentre: () => camera.setLensShift(0, 0),
   };
   let quakes: QuakeLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
   let moonFlashes: MoonFlashLayer | undefined;
   let newCraters: NewCraterLayer | undefined;
+  let iceJets: IceJetLayer | undefined;
   let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
@@ -482,6 +486,7 @@ export function setupTourPlayer(
       case 'showVolcanoes':
       case 'showMoonFlashes':
       case 'showNewCraters':
+      case 'showIceJets':
       case 'showTransit':
       case 'showAncientEarth':
       case 'showPlates':
@@ -601,6 +606,7 @@ export function setupTourPlayer(
     volcanoes?.hide();
     moonFlashes?.hide();
     newCraters?.hide();
+    iceJets?.hide();
     transitStage?.hide();
     ancientEarth?.hide();
     ancientEarth?.hidePlates();
@@ -865,6 +871,21 @@ export function setupTourPlayer(
         if (!chunk || run.cancelled) return;
         transitStage ??= chunk.createTransitStage();
         transitStage.show(view);
+      },
+      showIceJets: async (world, id) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./iceJetLayer').catch(() => null);
+        iceJets ??= chunk?.iceJetLayer(globeEnvironment);
+        const file = await iceJets?.load().catch(() => null);
+        if (!chunk || !file || run.cancelled) return false;
+        iceJets!.show(file, world, chunk.jetPlaceNamed(file, world, id));
+        const view = id && iceJets!.view(file, world, id, true);
+        return !!view && placeDive.dive(view);
       },
       showNewCraters: async (id) => {
         if (xrTourBridge.isPresenting()) {

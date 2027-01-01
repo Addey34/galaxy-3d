@@ -533,6 +533,32 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showIceJets"
+              },
+              "world": {
+                "type": "string",
+                "enum": [
+                  "enceladus",
+                  "triton",
+                  "europa"
+                ]
+              },
+              "place": {
+                "type": "string",
+                "minLength": 2
+              }
+            },
+            "required": [
+              "kind",
+              "world"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showTransit"
               },
               "transit": {

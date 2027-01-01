@@ -96,6 +96,7 @@
     "e2e/modelLod.spec.ts": 76,
     "e2e/modes.spec.ts": 205,
     "e2e/moonFlashes.spec.ts": 60,
+    "e2e/iceJets.spec.ts": 60,
     "e2e/newCraters.spec.ts": 60,
     "e2e/sunTransits.spec.ts": 60,
     "e2e/ancientEarth.spec.ts": 60,

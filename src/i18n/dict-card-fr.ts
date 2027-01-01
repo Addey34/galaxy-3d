@@ -2725,6 +2725,55 @@ export const cardFr: Record<CardMessageKey, string> = {
   'journal.sources':
     'Les événements viennent des relevés dérivés de Galaxy (survols, mises en orbite, contacts, périhélies, périjoves) ; les observations, de ses fiches de produits et profils atmosphériques.',
   'journal.back': 'Revenir au journal',
+  // ── les jets des mondes glacés (lot 66) ──
+  'icejets.label.enceladus': 'Geysers',
+  'icejets.label.triton': 'Geysers vus en 1989',
+  'icejets.label.europa': 'Des geysers ? On ne sait pas',
+  'icejets.lead.enceladus':
+    '{count} geysers de glace et de vapeur, placés un par un grâce aux photos de la sonde Cassini. Presque tous sortent de quatre longues fissures, les rayures de tigre. Ils viennent sans doute de la mer cachée sous la glace.',
+  'icejets.lead.triton':
+    'En 1989, la sonde Voyager 2 a vu deux panaches sombres sur Triton. L’un montait tout droit jusqu’à {height} environ, puis le vent l’emportait. La sonde a vu aussi environ 120 traînées sombres sur le sol, peut-être laissées par d’autres panaches.',
+  'icejets.lead.europa':
+    'Europe a-t-elle des geysers ? On ne sait pas. Le télescope Hubble a cru en voir plusieurs fois, à la limite de ce qu’il sait mesurer. Voici deux de ces endroits.',
+  'icejets.legend.enceladus':
+    'Un trait de lumière par geyser ; sa source est quelque part dans le cercle. Cercle en pointillé : un geyser vu peu de temps. Les traits font {height} de haut et sont droits : c’est un choix de dessin. Le vrai nuage monte bien plus haut, et beaucoup de jets penchent.',
+  'icejets.legend.triton':
+    'Un trait sombre monte à la vraie hauteur, et la traînée part vers l’ouest. C’est petit : approchez-vous pour le voir.',
+  'icejets.legend.europa':
+    'Un point d’interrogation montre chaque endroit soupçonné. Galaxy n’y dessine aucun jet.',
+  'icejets.orbit':
+    'À la date affichée, Encelade est à {now} de Saturne. Cette distance va de {near} à {far}.',
+  'icejets.orbit.now':
+    'Elle est au plus loin : les fissures crachent environ quatre fois plus de glace qu’ailleurs sur son orbite.',
+  'icejets.orbit.wait':
+    'Elle sera au plus loin dans {hours} h : les fissures crachent alors environ quatre fois plus de glace qu’ailleurs sur son orbite.',
+  'icejets.peak': 'Aller au moment le plus fort',
+  'icejets.pick': 'Choisir un endroit',
+  'icejets.none': 'Aucun',
+  'icejets.place.damascus': 'Rayure Damascus',
+  'icejets.place.baghdad': 'Rayure Baghdad',
+  'icejets.place.cairo': 'Rayure Cairo',
+  'icejets.place.alexandria': 'Rayure Alexandria',
+  'icejets.place.mahilani': 'Mahilani',
+  'icejets.place.hili': 'Hili',
+  'icejets.place.hubble-2012': 'Soupçonné en 2012',
+  'icejets.place.hubble-2014': 'Soupçonné en 2014 et 2016',
+  'icejets.story.stripe': '{count} des {all} geysers sont sur cette rayure.',
+  'icejets.story.mahilani':
+    'Un panache confirmé par Voyager 2. Sa traînée s’étirait sur plus de {trail} vers l’ouest.',
+  'icejets.story.hili':
+    'L’autre panache confirmé par Voyager 2. Il avait lui aussi une traînée vers l’ouest.',
+  'icejets.story.hubble-2012':
+    'En 2012, Hubble a vu une faible lueur au-dessus du sud d’Europe, entre 55 et 75° sud. Ses découvreurs étaient sûrs à 99,9 % d’y voir de la vapeur d’eau. En 2026, ils ont refait leur calcul avec quatorze ans d’observations : moins de 90 %. Pour eux, ce n’est plus une preuve.',
+  'icejets.story.hubble-2014':
+    'En mars 2014, puis en février 2016, Hubble a vu une tache sombre au même endroit, au bord d’Europe qui passait devant Jupiter. Si c’était un jet, il faisait environ {low}, puis {high} de haut. La nuit, le sol y est aussi un peu plus chaud qu’ailleurs.',
+  'icejets.margin.enceladus':
+    'Galaxy a lu ces places sur la carte de la NASA, puis a calé cette carte sur sa propre image d’Encelade, à {width} près environ.',
+  'icejets.margin.triton':
+    'Aucune sonde n’y est retournée depuis : on ne sait pas si ces panaches jaillissent encore.',
+  'icejets.margin.europa':
+    'En 1997, la sonde Galileo a peut-être traversé un jet : ses instruments ont senti un bref sursaut du champ magnétique. Le télescope Webb, lui, n’a rien vu. La sonde Europa Clipper cherchera de près à partir de 2030.',
+  // ── fin des jets ──
   'newcraters.label': 'Cratères neufs',
   'newcraters.lead':
     '{count} trous repérés en comparant des photos prises depuis l’orbite : sur la première, le sol est intact ; sur la suivante, un caillou est tombé. D’après les secousses senties par la sonde InSight, il se creuse chaque année, sur toute la planète, {least} à {most} trous de plus de {width} de large.',

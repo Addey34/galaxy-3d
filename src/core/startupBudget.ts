@@ -728,6 +728,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la Terre d’autrefois et les bords des plaques (lot 63), importés par les blocs de la fiche et par une visite qui les montre.',
   },
   {
+    chunk: 'iceJetLayer',
+    reason:
+      'les jets des mondes glacés (lot 66), peints en 2D, importés par les blocs de la fiche et par les visites qui les montrent.',
+  },
+  {
     chunk: 'newCraterLayer',
     reason:
       'les cratères neufs de Mars (lot 64), peints en 2D, importés par les blocs de la fiche et par une visite qui les montre.',

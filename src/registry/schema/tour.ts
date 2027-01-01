@@ -11,6 +11,7 @@
  * déclarées du registre d'entités (`{"$deg": …}`) : une fiche ne porte pas d'expression, elle
  * choisit parmi des formes que le moteur (`core/tourEngine.ts`) sait exécuter.
  */
+import { JET_WORLDS } from '@/core/iceJets';
 import { z } from 'zod';
 import { ASTRONOMICAL_EVENT_KINDS } from '@/core/astronomicalEvents';
 import {
@@ -264,6 +265,17 @@ const step = z.discriminatedUnion('kind', [
     .object({
       kind: z.literal('showNewCraters'),
       crater: z.string().min(2).optional(),
+    })
+    .strict(),
+  /**
+   * `showIceJets` (lot 66) allume les jets d'un monde glacé et, si `place` est donné, plonge dessus : une rayure de tigre, un panache de Triton, un
+   * endroit soupçonné d'Europe. Ce monde est déjà la cible. Un test compare le nom au relevé livré. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showIceJets'),
+      world: z.enum(JET_WORLDS),
+      place: z.string().min(2).optional(),
     })
     .strict(),
   /**

@@ -2008,6 +2008,7 @@ export default defineConfig({
               url.pathname.startsWith('/assets/io-volcanoes/') ||
               url.pathname.startsWith('/assets/moon-flashes/') ||
               url.pathname.startsWith('/assets/mars-new-craters/') ||
+              url.pathname.startsWith('/assets/ice-jets/') ||
               url.pathname.startsWith('/assets/ancient-earth/') ||
               url.pathname.startsWith('/assets/mars-sky/') ||
               url.pathname.startsWith('/assets/mars-dust/') ||

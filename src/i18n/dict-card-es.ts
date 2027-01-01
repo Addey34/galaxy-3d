@@ -2719,6 +2719,55 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.sources':
     'Los eventos proceden de los registros derivados de Galaxy (sobrevuelos, inserciones en órbita, contactos, perihelios, perijovios); las observaciones, de sus fichas de productos y perfiles atmosféricos.',
   'journal.back': 'Volver al diario',
+  // ── les jets des mondes glacés (lot 66) ──
+  'icejets.label.enceladus': 'Géiseres',
+  'icejets.label.triton': 'Géiseres vistos en 1989',
+  'icejets.label.europa': '¿Géiseres? No se sabe',
+  'icejets.lead.enceladus':
+    '{count} géiseres de hielo y vapor, situados uno por uno gracias a las fotos de la sonda Cassini. Casi todos salen de cuatro largas grietas, las rayas de tigre. Probablemente vienen del mar oculto bajo el hielo.',
+  'icejets.lead.triton':
+    'En 1989, la sonda Voyager 2 vio dos penachos oscuros en Tritón. Uno subía recto hasta unos {height} y luego el viento se lo llevaba. La sonda vio también unas 120 estelas oscuras en el suelo, quizá dejadas por otros penachos.',
+  'icejets.lead.europa':
+    '¿Tiene Europa géiseres? No se sabe. El telescopio Hubble creyó verlos varias veces, al límite de lo que puede medir. Aquí están dos de esos lugares.',
+  'icejets.legend.enceladus':
+    'Un rayo de luz por géiser; su fuente está en algún punto del círculo. Círculo de puntos: un géiser visto poco tiempo. Los rayos miden {height} de alto y son rectos: es una elección de dibujo. La nube real sube mucho más, y muchos chorros están inclinados.',
+  'icejets.legend.triton':
+    'Una línea oscura sube a la altura real, y la estela se va hacia el oeste. Es pequeño: acérquese para verlo.',
+  'icejets.legend.europa':
+    'Un signo de interrogación muestra cada lugar sospechoso. Galaxy no dibuja allí ningún chorro.',
+  'icejets.orbit':
+    'En la fecha mostrada, Encélado está a {now} de Saturno. Esa distancia va de {near} a {far}.',
+  'icejets.orbit.now':
+    'Está en su punto más lejano: las grietas lanzan unas cuatro veces más hielo que en el resto de su órbita.',
+  'icejets.orbit.wait':
+    'Estará en su punto más lejano dentro de {hours} h: las grietas lanzan entonces unas cuatro veces más hielo que en el resto de su órbita.',
+  'icejets.peak': 'Ir al momento más fuerte',
+  'icejets.pick': 'Elegir un lugar',
+  'icejets.none': 'Ninguno',
+  'icejets.place.damascus': 'Raya Damascus',
+  'icejets.place.baghdad': 'Raya Baghdad',
+  'icejets.place.cairo': 'Raya Cairo',
+  'icejets.place.alexandria': 'Raya Alexandria',
+  'icejets.place.mahilani': 'Mahilani',
+  'icejets.place.hili': 'Hili',
+  'icejets.place.hubble-2012': 'Sospechoso en 2012',
+  'icejets.place.hubble-2014': 'Sospechoso en 2014 y 2016',
+  'icejets.story.stripe': '{count} de los {all} géiseres están en esta raya.',
+  'icejets.story.mahilani':
+    'Un penacho confirmado por la Voyager 2. Su estela se extendía más de {trail} hacia el oeste.',
+  'icejets.story.hili':
+    'El otro penacho confirmado por la Voyager 2. También tenía una estela hacia el oeste.',
+  'icejets.story.hubble-2012':
+    'En 2012, el Hubble vio un débil resplandor sobre el sur de Europa, entre 55 y 75° sur. Sus descubridores estaban seguros al 99,9 % de que era vapor de agua. En 2026 rehicieron su cálculo con catorce años de observaciones: menos del 90 %. Para ellos, ya no es una prueba.',
+  'icejets.story.hubble-2014':
+    'En marzo de 2014, y luego en febrero de 2016, el Hubble vio una mancha oscura en el mismo lugar, en el borde de Europa cuando pasaba delante de Júpiter. Si era un chorro, medía unos {low}, y luego {high} de alto. De noche, el suelo allí está además algo más cálido que en otras partes.',
+  'icejets.margin.enceladus':
+    'Galaxy leyó estos lugares en el mapa de la NASA y luego ajustó ese mapa a su propia imagen de Encélado, con un margen de unos {width}.',
+  'icejets.margin.triton':
+    'Ninguna sonda ha vuelto desde entonces: no se sabe si estos penachos siguen saliendo.',
+  'icejets.margin.europa':
+    'En 1997, la sonda Galileo quizá atravesó un chorro: sus instrumentos notaron un breve sobresalto del campo magnético. El telescopio Webb, en cambio, no vio nada. La sonda Europa Clipper buscará de cerca a partir de 2030.',
+  // ── fin des jets ──
   'newcraters.label': 'Cráteres nuevos',
   'newcraters.lead':
     '{count} agujeros encontrados al comparar fotos tomadas desde la órbita: en la primera, el suelo está intacto; en la siguiente, ha caído una piedra. Según los temblores que sintió la sonda InSight, cada año se abren en todo el planeta de {least} a {most} agujeros de más de {width} de ancho.',

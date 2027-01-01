@@ -66,6 +66,10 @@ const UNTRANSLATABLE = [
  * d'exceptions qui couvre autre chose que ce qu'elle dit.
  */
 const IDENTICAL_TO_ENGLISH: Record<string, string> = {
+  // Les jets des mondes glacés.
+  'icejets.label.enceladus': '« Geysers » est le même mot en français',
+  'icejets.place.mahilani': 'nom propre de l’UAI',
+  'icejets.place.hili': 'nom propre de l’UAI',
   // La Terre d'autrefois : un mot commun, et des noms de lieux écrits pareil.
   'ancient.pause': '« pause » est le même mot en français',
   'ancient.moment': 'un nom et un âge, mis en forme sans mot',

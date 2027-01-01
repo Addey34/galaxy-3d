@@ -2701,6 +2701,55 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.sources':
     'Os eventos vêm dos registros derivados do Galaxy (sobrevoos, entradas em órbita, contatos, periélios, perijovos); as observações vêm de suas fichas de produtos e perfis atmosféricos.',
   'journal.back': 'Voltar ao diário',
+  // ── les jets des mondes glacés (lot 66) ──
+  'icejets.label.enceladus': 'Gêiseres',
+  'icejets.label.triton': 'Gêiseres vistos em 1989',
+  'icejets.label.europa': 'Gêiseres? Não se sabe',
+  'icejets.lead.enceladus':
+    '{count} gêiseres de gelo e vapor, localizados um a um nas fotos da sonda Cassini. Quase todos saem de quatro longas fendas, as listras de tigre. Provavelmente vêm do mar escondido sob o gelo.',
+  'icejets.lead.triton':
+    'Em 1989, a sonda Voyager 2 viu duas plumas escuras em Tritão. Uma subia reta até cerca de {height}, e depois o vento a levava. A sonda viu também cerca de 120 rastros escuros no solo, talvez deixados por outras plumas.',
+  'icejets.lead.europa':
+    'Europa tem gêiseres? Não se sabe. O telescópio Hubble achou que os viu várias vezes, no limite do que consegue medir. Aqui estão dois desses lugares.',
+  'icejets.legend.enceladus':
+    'Um raio de luz por gêiser; sua fonte está em algum ponto do círculo. Círculo tracejado: um gêiser visto por pouco tempo. Os raios têm {height} de altura e são retos: é uma escolha de desenho. A nuvem real sobe muito mais, e muitos jatos são inclinados.',
+  'icejets.legend.triton':
+    'Uma linha escura sobe até a altura real, e o rastro segue para oeste. É pequeno: aproxime-se para ver.',
+  'icejets.legend.europa':
+    'Um ponto de interrogação mostra cada lugar suspeito. O Galaxy não desenha nenhum jato ali.',
+  'icejets.orbit':
+    'Na data mostrada, Encélado está a {now} de Saturno. Essa distância vai de {near} a {far}.',
+  'icejets.orbit.now':
+    'Está no ponto mais distante: as fendas lançam cerca de quatro vezes mais gelo do que no resto da órbita.',
+  'icejets.orbit.wait':
+    'Estará no ponto mais distante em {hours} h: as fendas lançam então cerca de quatro vezes mais gelo do que no resto da órbita.',
+  'icejets.peak': 'Ir ao momento mais forte',
+  'icejets.pick': 'Escolher um lugar',
+  'icejets.none': 'Nenhum',
+  'icejets.place.damascus': 'Listra Damascus',
+  'icejets.place.baghdad': 'Listra Baghdad',
+  'icejets.place.cairo': 'Listra Cairo',
+  'icejets.place.alexandria': 'Listra Alexandria',
+  'icejets.place.mahilani': 'Mahilani',
+  'icejets.place.hili': 'Hili',
+  'icejets.place.hubble-2012': 'Suspeito em 2012',
+  'icejets.place.hubble-2014': 'Suspeito em 2014 e 2016',
+  'icejets.story.stripe': '{count} dos {all} gêiseres estão nesta listra.',
+  'icejets.story.mahilani':
+    'Uma pluma confirmada pela Voyager 2. Seu rastro se estendia por mais de {trail} para oeste.',
+  'icejets.story.hili':
+    'A outra pluma confirmada pela Voyager 2. Ela também tinha um rastro para oeste.',
+  'icejets.story.hubble-2012':
+    'Em 2012, o Hubble viu um brilho fraco sobre o sul de Europa, entre 55 e 75° sul. Seus descobridores tinham 99,9% de certeza de que era vapor de água. Em 2026, refizeram o cálculo com catorze anos de observações: menos de 90%. Para eles, já não é uma prova.',
+  'icejets.story.hubble-2014':
+    'Em março de 2014, e depois em fevereiro de 2016, o Hubble viu uma mancha escura no mesmo lugar, na borda de Europa quando ela passava na frente de Júpiter. Se era um jato, tinha cerca de {low}, e depois {high} de altura. À noite, o solo ali também é um pouco mais quente do que em outros lugares.',
+  'icejets.margin.enceladus':
+    'O Galaxy leu esses lugares no mapa da NASA e depois ajustou esse mapa à sua própria imagem de Encélado, com margem de cerca de {width}.',
+  'icejets.margin.triton':
+    'Nenhuma sonda voltou lá desde então: não se sabe se essas plumas ainda jorram.',
+  'icejets.margin.europa':
+    'Em 1997, a sonda Galileo talvez tenha atravessado um jato: seus instrumentos sentiram um breve solavanco do campo magnético. Já o telescópio Webb não viu nada. A sonda Europa Clipper vai procurar de perto a partir de 2030.',
+  // ── fin des jets ──
   'newcraters.label': 'Crateras novas',
   'newcraters.lead':
     '{count} buracos encontrados ao comparar fotos tiradas da órbita: na primeira, o solo está intacto; na seguinte, uma pedra caiu. Pelos tremores que a sonda InSight sentiu, abrem-se a cada ano, em todo o planeta, de {least} a {most} buracos com mais de {width} de largura.',
