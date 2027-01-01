@@ -13,7 +13,7 @@ import { blockExternalNetwork } from './netBlock';
  *   - un téléchargement refusé est annoncé, ne démarre rien, et le clic suivant réessaie ;
  *   - changer de langue pendant une visite ne télécharge rien (les quatre langues sont dans la
  *     fiche) ;
- *   - le précache du service worker contient TOUTES les fiches, et une visite s'ouvre HORS LIGNE.
+ *   - la réserve hors ligne contient une réunion par groupe de visites et aucune fiche seule (lot 43), et une visite s'ouvre HORS LIGNE.
  * Les trois premiers bloquent le service worker : son précache masquerait ce qu'on contrôle.
  */
 // Le service worker adresse lui-même ses requêtes `galaxy-data` au réseau, hors de portée de
@@ -34,12 +34,14 @@ test.use({
 });
 
 const DIST = join(import.meta.dirname, '..', 'dist');
-const ORDER: string[] = JSON.parse(
+const { order: ORDER, sections: SECTIONS } = JSON.parse(
   readFileSync(
     join(import.meta.dirname, '..', 'src', 'registry', 'tours', 'order.json'),
     'utf-8'
   )
-).order;
+) as { order: string[]; sections: { from: string }[] };
+/** La réunion de visites qui remplace une fiche absente. */
+const PACK_ROUTE = /\/assets\/tours-[a-z0-9-]+-[A-Za-z0-9_-]{8}\.js(\?.*)?$/;
 const TOUR_CHUNK = /\/assets\/tour-([a-z0-9-]+?)-[A-Za-z0-9_-]{8}\.js(\?.*)?$/;
 const chunkRoute = (id: string): RegExp =>
   new RegExp(`/assets/tour-${id}-[A-Za-z0-9_-]{8}\\.js(\\?.*)?$`);
@@ -97,20 +99,25 @@ test.describe('le précache', () => {
     (m) => m[1]!
   );
 
-  test('contient le lecteur et UNE fiche par visite déclarée', () => {
+  test('contient le lecteur et UNE réunion par groupe de visites, aucune fiche seule', () => {
     expect(precached.length, 'manifeste lu dans dist/sw.js').toBeGreaterThan(
       50
     );
     expect(
       precached.some((url) => /assets\/tourPlayer-.*\.js$/.test(url))
     ).toBe(true);
-    for (const id of ORDER)
+    expect(precached.filter((url) => url.startsWith('assets/tour-'))).toEqual(
+      []
+    );
+    for (const { from } of SECTIONS)
       expect(
         precached.filter((url) =>
-          new RegExp(`assets/tour-${id}-[A-Za-z0-9_-]{8}\\.js$`).test(url)
+          new RegExp(`assets/tours-${from}-[A-Za-z0-9_-]{8}\\.js$`).test(url)
         ),
-        `fiche ${id} dans le précache`
+        `groupe ${from} dans le précache`
       ).toHaveLength(1);
+    // Rien deux fois : `favicon.ico` et `icon.svg` y étaient en double jusqu'au lot 43.
+    expect(new Set(precached).size).toBe(precached.length);
   });
 });
 
@@ -154,6 +161,7 @@ test.describe('à la demande, sans service worker', () => {
     await boot(page);
     await openPicker(page);
     await page.route(chunkRoute('seasons'), (route) => route.abort());
+    await page.route(PACK_ROUTE, (route) => route.abort());
     const item = page
       .locator('.stour-picker-item')
       .nth(ORDER.indexOf('seasons'));
@@ -170,6 +178,7 @@ test.describe('à la demande, sans service worker', () => {
     );
     await expect(item).toBeEnabled();
     await page.unroute(chunkRoute('seasons'));
+    await page.unroute(PACK_ROUTE);
     if (test.info().project.name === 'iphone') {
       // WebKit garde l'échec du module en mémoire (mesuré, `built-lazyLaunchers.spec.ts`) : le
       // texte le dit au lieu de répéter « réessayez ».
@@ -180,6 +189,19 @@ test.describe('à la demande, sans service worker', () => {
       return;
     }
     await item.click();
+    await expect(page.locator('.stour-card')).toBeVisible({ timeout: 30_000 });
+  });
+
+  test('une fiche qui n’arrive pas est prise dans la réunion de son groupe', async ({
+    page,
+  }) => {
+    await boot(page);
+    await openPicker(page);
+    await page.route(chunkRoute('seasons'), (route) => route.abort());
+    await page
+      .locator('.stour-picker-item')
+      .nth(ORDER.indexOf('seasons'))
+      .click();
     await expect(page.locator('.stour-card')).toBeVisible({ timeout: 30_000 });
   });
 
@@ -353,7 +375,7 @@ test.describe('hors ligne, avec le service worker', () => {
     const asked = watchTourChunks(page);
     await boot(page, '/earth/');
     await page.evaluate(() => navigator.serviceWorker.ready);
-    // Installation COMPLÈTE : la fiche de la visite et le lecteur sont dans le cache du worker.
+    // Installation COMPLÈTE : la réunion qui porte la visite et le lecteur sont dans le cache du worker.
     await expect
       .poll(
         () =>
@@ -363,11 +385,11 @@ test.describe('hors ligne, avec le service worker', () => {
               for (const request of await (await caches.open(key)).keys())
                 urls.push(request.url);
             return (
-              urls.some((u) => /\/assets\/tour-seasons-/.test(u)) &&
+              urls.some((u) => /\/assets\/tours-eclipse-/.test(u)) &&
               urls.some((u) => /\/assets\/tourPlayer-/.test(u))
             );
           }),
-        { timeout: 90_000, message: 'lecteur et fiche précachés' }
+        { timeout: 90_000, message: 'lecteur et réunion précachés' }
       )
       .toBe(true);
     expect(asked, 'la page ne demande aucune fiche avant le choix').toEqual([]);

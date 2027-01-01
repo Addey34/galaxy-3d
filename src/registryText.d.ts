@@ -57,6 +57,15 @@ declare module 'virtual:tour-catalogue' {
   export default catalogue;
 }
 
+// Les visites réunies par groupe du sélecteur, pour la réserve hors ligne (`src/build/tourPacks.ts`).
+declare module 'virtual:tour-packs' {
+  import type { TourRecord } from '@/registry/schema/tour';
+  export const PACKS: readonly (readonly [
+    ids: readonly string[],
+    load: () => Promise<{ default: readonly TourRecord[] }>,
+  ])[];
+}
+
 // Les événements de mission, dérivés des relevés par le greffon (GAL-MISSION-EXPLORATION-002) : lus par le
 // lecteur de visites à la première étape `jumpToMissionEvent`.
 declare module 'virtual:mission-events' {

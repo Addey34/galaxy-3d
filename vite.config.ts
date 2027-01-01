@@ -32,6 +32,7 @@ import {
   readRegistry,
   worldsPlugin,
 } from './src/build/worldsPlugin';
+import { tourPacksPlugin } from './src/build/tourPacks';
 import type {
   BuildingManifestSummary,
   HeightManifestSummary,
@@ -502,7 +503,11 @@ function bodyLandingPages() {
         // avertissement qui dit « Error » sans rien casser est exactement ce qui fera rater le
         // prochain vrai message, donc on le supprime à la source : le greffon pour que les
         // modules virtuels se résolvent, et pas d'exploration pour ne rien pré-empaqueter.
-        plugins: [worldsPlugin(__dirname), deriveRegistryText()],
+        plugins: [
+          worldsPlugin(__dirname),
+          tourPacksPlugin(__dirname),
+          deriveRegistryText(),
+        ],
         optimizeDeps: { noDiscovery: true, include: [] },
       });
       try {
@@ -1799,6 +1804,7 @@ export default defineConfig({
     stripGlslComments(),
     stripThreeIndent(),
     worldsPlugin(__dirname),
+    tourPacksPlugin(__dirname),
     stripRegistryNotes(),
     deriveRegistryText(),
     // Après `deriveRegistryText` : la règle passe sur les textes français déjà séparés des fiches.
@@ -1814,7 +1820,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       // Servi comme fichier statique : pas de précache, on n'auto-inclut donc pas index.html.
-      includeAssets: ['favicon.ico', 'icon.svg', 'icons/apple-touch-icon.png'],
+      // `favicon.ico` et `icon.svg` y sont déjà par `globPatterns`.
+      includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
         name: 'Galaxy: 3D Solar System',
         short_name: 'Galaxy',
@@ -1858,6 +1865,8 @@ export default defineConfig({
           ...LANDING_PAGE_GLOB_IGNORES,
           ...ONLINE_ONLY_GLOB_IGNORES,
           'assets/late-*.js',
+          // Les visites une par une : leurs réunions par thème (`tours-*`) les remplacent hors ligne.
+          'assets/tour-*.js',
         ],
         // SPA : toute navigation retombe sur index.html (déjà rewrité côté Firebase).
         navigateFallback: '/index.html',
@@ -2062,6 +2071,8 @@ export default defineConfig({
           const id = (chunk.facadeModuleId ?? '').replace(/\\/g, '/');
           if (/\/src\/registry\/tours\/[^/]+\.json$/.test(id))
             return 'assets/tour-[name]-[hash].js';
+          const pack = /virtual:tour-pack\/([^/]+)$/.exec(id)?.[1];
+          if (pack) return `assets/tours-${pack}-[hash].js`;
           const [, part, name] =
             /virtual:late-(world|shelf)\/([^/]+)$/.exec(id) ?? [];
           return name

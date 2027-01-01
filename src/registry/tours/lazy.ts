@@ -8,8 +8,11 @@
  * Les quatre langues voyagent DANS la fiche : changer de langue pendant une visite ne télécharge
  * rien et ne peut donc pas rendre un état obsolète après une résolution tardive.
  *
+ * Une fiche qui n'arrive pas (hors ligne, ou ancienne page après une publication) est cherchée dans la réunion de son groupe, la seule que
+ * la réserve hors ligne garde (`src/build/tourPacks.ts`, lot 43).
+ *
  * Un identifiant inconnu rend `null` (le lien `?tour=` d'une visite retirée retombe sur la
- * découverte) ; un échec de téléchargement REJETTE, et l'appelant décide de le dire et de réessayer.
+ * découverte) ; un échec des DEUX téléchargements REJETTE, et l'appelant décide de le dire et de réessayer.
  */
 import type { TourScript } from '@/core/tourEngine';
 import type { TourRecord } from '../schema/tour';
@@ -26,7 +29,12 @@ export const lazyTourIds = (): string[] =>
 export async function loadTourScript(id: string): Promise<TourScript | null> {
   const key = `./${id}.json`;
   if (!TOUR_ORDER.includes(id) || !Object.hasOwn(LOADERS, key)) return null;
-  const record = await LOADERS[key]!();
+  const record = await LOADERS[key]!().catch((error: unknown) =>
+    import('./offlinePack')
+      .then((m) => m.recordFromPack(id))
+      // L'échec dit est celui de la fiche : c'est elle que le visiteur a demandée.
+      .catch(() => Promise.reject(error))
+  );
   if (record.id !== id)
     throw new Error(`visite ${id} : la fiche porte l'identifiant ${record.id}`);
   return toTourScript(record);
