@@ -215,6 +215,33 @@ export const cardEn = {
   'comet.tail.show': 'Show the tails and the coma',
   'comet.tail.note':
     'In ivory, the dust: each grain follows the computed orbit that the push of sunlight leaves it. In blue, the gas, carried by a solar wind taken at 400 km/s. Direction and curvature are computed; brightness and colours are chosen so that they can be seen.',
+  'mars.dust.label': 'Dust in the air at this date',
+  'mars.dust.reading': 'Reading the record…',
+  'mars.dust.failed': 'The record cannot be read right now.',
+  'mars.dust.outside':
+    'The record runs from {from} to {to}: outside it, Galaxy draws no dust.',
+  'mars.dust.level.clear':
+    '{day}: a clear sky. On average over the planet, dust stops or deflects {share}% of the sunlight coming straight down.',
+  'mars.dust.level.hazy':
+    '{day}: a hazy sky. On average over the planet, dust stops or deflects {share}% of the sunlight coming straight down.',
+  'mars.dust.level.storm':
+    '{day}: a great deal of dust. On average over the planet, it stops or deflects {share}% of the sunlight coming straight down.',
+  'mars.dust.level.hidden':
+    '{day}: a planet-wide storm. On average, dust stops or deflects {share}% of the sunlight coming straight down.',
+  'mars.dust.unseen':
+    'The probe recorded nothing on those days: this map comes from the computer model alone.',
+  'mars.dust.face': 'See the sunlit side',
+  'mars.dust.year':
+    'Martian year {year}, from {from} to {to}. Dustiest day: {peak}.',
+  'mars.dust.show': 'Show the dust',
+  'mars.dust.days': 'Days worth seeing',
+  'mars.dust.day.before': 'before the storm',
+  'mars.dust.day.opportunity': 'the Opportunity rover’s last message',
+  'mars.dust.day.peak': 'the height of the storm',
+  'mars.dust.day.after': 'the dust has settled',
+  'mars.dust.day.storm2007': 'the other great storm, in 2007',
+  'mars.dust.note':
+    'One map per Martian day, rebuilt by a computer model fed with the readings of a probe in orbit. Each point covers about 300 km, so the thickest clouds are smoothed: on the ground, the air can be darker. Close to the surface the veil fades out. Its colour is our choice.',
   'sun.spots.label': 'Sunspots at this date',
   'sun.spots.reading': 'Reading the record…',
   'sun.spots.failed': 'The sunspot record cannot be read right now.',

@@ -159,6 +159,14 @@ export const CRATER_PAGES = [
   },
 ];
 
+/** Le dépôt que `marsdust:generate` lit (lot 52) : sa fiche, servie par l'API de figshare. */
+export const DUST_PAGES = [
+  {
+    url: 'https://api.figshare.com/v2/articles/24573205',
+    word: 'OpenMARS',
+  },
+];
+
 /** Les pages des météorites (lot 50), hors PDF : le catalogue, et le début de la première phrase que `meteorites:generate` cherche. */
 export function meteoritePages() {
   const { sources, worlds } = JSON.parse(
@@ -209,6 +217,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'liste des cratères',
+  })),
+  ...DUST_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'poussière de Mars',
   })),
   ...meteoritePages().map(({ url, word }) => ({
     prefix: url,
@@ -726,6 +739,7 @@ export function derivedSources() {
     ...samplePages(),
     ...meteoritePages(),
     ...CRATER_PAGES,
+    ...DUST_PAGES,
     ...FRONTIER_PAGES,
   ])
     urls.add(url);

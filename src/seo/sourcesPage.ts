@@ -71,7 +71,9 @@ import METEORS from '../../public/assets/sky/meteors.json';
 import { FIREBALL_FILE } from './activityFireballs';
 import { decodeCrater } from '@/core/impactCraters';
 import { METEORITE_FILE } from './activityMeteorites';
+import { formatIsoDay } from '@/core/dateText';
 import { CRATER_FILE } from './impactCraterFile';
+import { DUST_FILE } from './marsDustFile';
 import ROUTES from '../../public/assets/routes/mars.json';
 import WALKS from '../../public/assets/routes/moon.json';
 import { landingSitesOf } from '@/config/landingSites';
@@ -2032,6 +2034,46 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Le relevé donne la place et l’aire d’un groupe, pas sa forme : Galaxy dessine une seule tache ronde de même aire, dont le cœur sombre occupe ${umbra} % quand il n’a pas été mesuré, la part moyenne des groupes où il l’a été. Pour ${spotRedated} jours, l’heure publiée est fausse d’une demi-journée ou d’une journée, ce que montrent les longitudes du même jour ; elle a été rétablie. Seule la face tournée vers la Terre est relevée. Le disque uni, plus sombre au bord, suit l’assombrissement de la lumière visible que donne le livre Allen’s Astrophysical Quantities ; sa teinte orangée est un choix d’affichage, car le Soleil est blanc.`,
         es: `El registro da el lugar y el área de un grupo, no su forma: Galaxy dibuja una sola mancha redonda de la misma área, con un núcleo oscuro que ocupa el ${umbra} % cuando no se midió, la parte media de los grupos en que sí se midió. En ${spotRedated} días la hora publicada está equivocada en medio día o un día, como muestran las longitudes del mismo día; se ha corregido. Solo se registra la cara vuelta hacia la Tierra. El disco uniforme, más oscuro en el borde, sigue el oscurecimiento de la luz visible que da el libro Allen’s Astrophysical Quantities; su tono anaranjado es una elección de presentación, pues el Sol es blanco.`,
         'pt-BR': `O registro dá o lugar e a área de um grupo, não a sua forma: o Galaxy desenha uma única mancha redonda de mesma área, com um núcleo escuro que ocupa ${umbra}% quando não foi medido, a parte média dos grupos em que foi. Em ${spotRedated} dias a hora publicada está errada em meio dia ou um dia, como mostram as longitudes do mesmo dia; ela foi corrigida. Só a face voltada para a Terra é registrada. O disco uniforme, mais escuro na borda, segue o escurecimento da luz visível dado no livro Allen’s Astrophysical Quantities; seu tom alaranjado é uma escolha de exibição, pois o Sol é branco.`,
+      })}</p>`
+    )
+  );
+
+  const dustSet = link(
+    DUST_FILE.source,
+    'OpenMARS, The Open University (Holmes, Lewis, Patel)'
+  );
+  const dustLicence = link(
+    'https://creativecommons.org/licenses/by/4.0/',
+    DUST_FILE.licence
+  );
+  const [dustFrom, dustTo, dustRead] = [
+    DUST_FILE.first,
+    DUST_FILE.last,
+    DUST_FILE.asOf,
+  ].map((iso) => formatIsoDay(iso, locale, INTL_LOCALE[locale]));
+  const [dustDays, dustBlind] = [DUST_FILE.days, DUST_FILE.unobservedDays].map(
+    spotCount
+  );
+  sections.push(
+    docSection(
+      'mars-dust',
+      L({
+        en: 'The dust in the air of Mars',
+        fr: 'La poussière dans l’air de Mars',
+        es: 'El polvo en el aire de Marte',
+        'pt-BR': 'A poeira no ar de Marte',
+      }),
+      `<p>${L({
+        en: `The card of Mars draws the dust in the air on the day of the scene, from ${dustFrom} to ${dustTo}: ${dustDays} Martian days, one map each. They come from ${dustSet}, shared under ${dustLicence} and read on ${dustRead}. It is a reanalysis: the readings of the Mars Climate Sounder, aboard the Mars Reconnaissance Orbiter, are given to a computer model of the atmosphere, which fills in between them. It is therefore not a photograph. On ${dustBlind} of those days the instrument recorded nothing, the map is the model’s alone, and the card says so.`,
+        fr: `La fiche de Mars dessine la poussière dans l’air le jour de la scène, du ${dustFrom} au ${dustTo} : ${dustDays} jours martiens, une carte chacun. Elles viennent du jeu ${dustSet}, partagé sous licence ${dustLicence} et lu le ${dustRead}. C’est une réanalyse : les relevés de l’instrument Mars Climate Sounder, à bord de la sonde Mars Reconnaissance Orbiter, sont donnés à un modèle informatique de l’atmosphère, qui comble entre eux. Ce n’est donc pas une photographie. Pour ${dustBlind} de ces jours, l’instrument n’a rien relevé, la carte est celle du modèle seul, et la fiche le dit.`,
+        es: `La ficha de Marte dibuja el polvo en el aire el día de la escena, del ${dustFrom} al ${dustTo}: ${dustDays} días marcianos, un mapa cada uno. Proceden de ${dustSet}, compartido con licencia ${dustLicence} y leído el ${dustRead}. Es un reanálisis: los registros del instrumento Mars Climate Sounder, a bordo de la sonda Mars Reconnaissance Orbiter, se entregan a un modelo informático de la atmósfera, que rellena entre ellos. No es, por tanto, una fotografía. En ${dustBlind} de esos días el instrumento no registró nada, el mapa es solo del modelo, y la ficha lo dice.`,
+        'pt-BR': `A ficha de Marte desenha a poeira no ar no dia da cena, de ${dustFrom} a ${dustTo}: ${dustDays} dias marcianos, um mapa para cada um. Eles vêm de ${dustSet}, compartilhado sob licença ${dustLicence} e lido em ${dustRead}. É uma reanálise: os registros do instrumento Mars Climate Sounder, a bordo da sonda Mars Reconnaissance Orbiter, são dados a um modelo de computador da atmosfera, que preenche entre eles. Não é, portanto, uma fotografia. Em ${dustBlind} desses dias o instrumento não registrou nada, o mapa é só do modelo, e a ficha diz isso.`,
+      })}</p><p>${L({
+        en: 'We averaged the twelve maps of each Martian day and kept one value per point, each about 300 km across. The veil hides the ground all the more as the air is loaded, counted from a calm sky: the map of the ground was made through one. Its colour and its height are choices of display, and it fades out when the camera comes down close. On 10 June 2018 the Opportunity rover measured air more than twice as thick as our map gives there: the densest part of a cloud is smaller than one point.',
+        fr: 'Nous avons fait la moyenne des douze cartes de chaque jour martien et gardé une valeur par point, large de 300 km environ. Le voile cache d’autant plus le sol que l’air est chargé, compté à partir d’un ciel calme : la carte du sol a été faite à travers un tel ciel. Sa couleur et sa hauteur sont des choix d’affichage, et il s’efface quand la caméra descend tout près. Le 10 juin 2018, le rover Opportunity a mesuré un air plus de deux fois plus épais que ce que donne notre carte à cet endroit : le cœur d’un nuage est plus petit qu’un point.',
+        es: 'Hicimos la media de los doce mapas de cada día marciano y guardamos un valor por punto, de unos 300 km de ancho. El velo oculta más el suelo cuanto más cargado está el aire, contado a partir de un cielo en calma: el mapa del suelo se hizo a través de uno así. Su color y su altura son elecciones de presentación, y se desvanece cuando la cámara baja muy cerca. El 10 de junio de 2018, el róver Opportunity midió un aire más de dos veces más denso que el que da nuestro mapa en ese lugar: el corazón de una nube es más pequeño que un punto.',
+        'pt-BR':
+          'Fizemos a média dos doze mapas de cada dia marciano e guardamos um valor por ponto, com cerca de 300 km de largura. O véu esconde mais o solo quanto mais carregado está o ar, contado a partir de um céu calmo: o mapa do solo foi feito através de um céu assim. Sua cor e sua altura são escolhas de exibição, e ele desaparece quando a câmera desce bem perto. Em 10 de junho de 2018, o jipe Opportunity mediu um ar mais de duas vezes mais denso do que o nosso mapa indica naquele lugar: o coração de uma nuvem é menor do que um ponto.',
       })}</p>`
     )
   );

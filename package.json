@@ -81,6 +81,7 @@
     "samples:generate": "node scripts/generate-returned-samples.mjs",
     "meteorites:generate": "node scripts/generate-meteorites.mjs",
     "craters:generate": "node scripts/generate-impact-craters.mjs",
+    "marsdust:generate": "python scripts/mars-dust-openmars.py",
     "interiors:generate": "node scripts/generate-interiors.mjs",
     "instruments:generate": "node scripts/generate-instrument-index.mjs",
     "inventory:gaps": "node scripts/inventory-gaps.mjs",

@@ -814,6 +814,13 @@ NOAA Space Weather Prediction Center (<https://www.swpc.noaa.gov/products/solar-
 time of some days corrected by half a day where the published longitudes require it. Galaxy is not
 affiliated with NASA or NOAA.
 
+**Dust in the air of Mars** (`public/assets/mars-dust/`). Adapted from J. Holmes, S. Lewis and M. Patel,
+"OpenMARS MY28-35 standard database", The Open University
+(<https://doi.org/10.21954/ou.rd.24573205>), published under Creative Commons Attribution 4.0
+(CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>, read on 2027-01-01). Changes made by
+`scripts/mars-dust-openmars.py`: only the visible column dust optical depth is kept, averaged over each
+Martian day and rounded to one byte; the days before the first reading of the instrument are left out.
+
 **Meteor showers.** The radiants come from the IAU Meteor Data Center, established meteor showers
 (<https://www.ta3.sk/IAUC22DB/MDC2022/index.php>, file `streamestablisheddata2026.txt`, last
 updated by the Data Center on 2026-10-23, read on 2026-11-03; SHA-256 sealed in

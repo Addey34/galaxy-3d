@@ -209,6 +209,33 @@ export const cardEs: Record<CardMessageKey, string> = {
   'comet.tail.show': 'Mostrar las colas y la cabellera',
   'comet.tail.note':
     'En marfil, el polvo: cada grano sigue la órbita calculada que le deja el empuje de la luz. En azul, el gas, arrastrado por un viento solar tomado a 400 km/s. La dirección y la curvatura están calculadas; el brillo y los colores se han elegido para que se vean.',
+  'mars.dust.label': 'El polvo en el aire en esta fecha',
+  'mars.dust.reading': 'Leyendo el registro…',
+  'mars.dust.failed': 'El registro no se puede leer por ahora.',
+  'mars.dust.outside':
+    'El registro va del {from} al {to}: fuera de él, Galaxy no dibuja polvo.',
+  'mars.dust.level.clear':
+    '{day}: un cielo despejado. De media en el planeta, el polvo detiene o desvía el {share} % de la luz del Sol que llega en vertical.',
+  'mars.dust.level.hazy':
+    '{day}: un cielo velado. De media en el planeta, el polvo detiene o desvía el {share} % de la luz del Sol que llega en vertical.',
+  'mars.dust.level.storm':
+    '{day}: mucho polvo. De media en el planeta, detiene o desvía el {share} % de la luz del Sol que llega en vertical.',
+  'mars.dust.level.hidden':
+    '{day}: una tormenta en todo el planeta. De media, el polvo detiene o desvía el {share} % de la luz del Sol que llega en vertical.',
+  'mars.dust.unseen':
+    'La sonda no registró nada esos días: este mapa procede solo del modelo informático.',
+  'mars.dust.face': 'Ver la cara iluminada',
+  'mars.dust.year':
+    'Año marciano {year}, del {from} al {to}. Día con más polvo: {peak}.',
+  'mars.dust.show': 'Mostrar el polvo',
+  'mars.dust.days': 'Días que ver',
+  'mars.dust.day.before': 'antes de la tormenta',
+  'mars.dust.day.opportunity': 'el último mensaje del róver Opportunity',
+  'mars.dust.day.peak': 'lo peor de la tormenta',
+  'mars.dust.day.after': 'el polvo se ha asentado',
+  'mars.dust.day.storm2007': 'la otra gran tormenta, en 2007',
+  'mars.dust.note':
+    'Un mapa por día marciano, reconstruido por un modelo informático alimentado con los registros de una sonda en órbita. Cada punto abarca unos 300 km, así que las nubes más densas quedan suavizadas: en el suelo, el aire puede ser más oscuro. Muy cerca de la superficie, el velo se desvanece. Su color es elección nuestra.',
   'sun.spots.label': 'Las manchas en esta fecha',
   'sun.spots.reading': 'Leyendo el registro…',
   'sun.spots.failed': 'El registro de manchas no se puede leer por ahora.',

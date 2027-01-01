@@ -1,0 +1,23 @@
+/* La poussière de Mars (lot 52) : une année martienne en un trait, et la barre de la date de la scène. */
+.bi-dust-curve {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  margin: var(--sp-2) 0 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+.bi-dust-curve[hidden] {
+  display: none;
+}
+.bi-dust-area {
+  fill: #daa673;
+}
+.bi-dust-cursor {
+  stroke: #fff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.bi-dust-state,
+.bi-dust-year {
+  margin: var(--sp-1) 0;
+}

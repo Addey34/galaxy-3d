@@ -71,6 +71,9 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
   en orbite ont observé une formation nommée, combien de fois et de quand à quand, d'après les
   empreintes de l'Orbital Data Explorer. Les autres corps nommés disent que ce service ne les
   couvre pas.
+- **Poussière de Mars** : de 2006 à 2021, le globe se voile à la date de la scène comme la réanalyse
+  OpenMARS le dit, jour martien par jour martien ; hors de ces dates, la fiche le dit et rien n'est
+  dessiné.
 - **Découverte** : la fiche dit ce que les sources primaires déclarent de la découverte d'un corps
   (table des satellites du JPL, Small-Body Database, fiches du NSSDCA), chaque affirmation avec sa
   source et sa date de lecture, et ce qu'on en savait à la date de la scène. Pour un corps qui a
