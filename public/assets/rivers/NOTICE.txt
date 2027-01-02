@@ -1,0 +1,14 @@
+UNE GOUTTE DE PLUIE JUSQU'À LA MER / A RAINDROP'S WAY TO THE SEA
+
+This folder is an adapted database made from MERIT Hydro IHU (D. Eilander et al.,
+https://zenodo.org/records/7936280, derived from MERIT Hydro by D. Yamazaki et al.).
+Copyright of the original is held by its developers, 2020, all rights reserved.
+MERIT Hydro IHU is offered under CC BY-NC 4.0 or the Open Database License (ODbL) v1.0;
+Galaxy uses it under the ODbL.
+
+This adapted database (flow.webp, bed.webp, index.json) is itself made available under the
+Open Database License v1.0: https://opendatacommons.org/licenses/odbl/1-0/
+
+Changes: flow directions recoded 0 to 9 and multiplied by 28; water stops at the shore of the
+Caspian Sea; outlets of large rivers rounded to a quarter of a cell; names of rivers and seas
+joined from Natural Earth (public domain).

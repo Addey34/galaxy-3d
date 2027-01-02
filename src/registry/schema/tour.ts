@@ -19,6 +19,7 @@ import { HEAT_VIEWS } from '@/core/moonHeat';
 import { DRIFT_PLACES } from '@/core/drift';
 import { GRAVITY_PLACES, GRAVITY_WORLDS } from '@/core/gravityMap';
 import { PEOPLE_VIEWS } from '@/core/population';
+import { RAIN_PLACES } from '@/core/rivers';
 import { TRAVELLERS } from '@/core/travellers';
 import { COMPASS_PLACES } from '@/core/magneticPole';
 import { ICE_POLES } from '@/core/seaIce';
@@ -302,6 +303,15 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showRain` (lot 81) colore chaque terre de l'océan où finit son eau ; avec `place`, des gouttes tombent là et coulent jusqu'à la mer.
+   */
+  z
+    .object({
+      kind: z.literal('showRain'),
+      place: z.enum(RAIN_PLACES).optional(),
     })
     .strict(),
   /**

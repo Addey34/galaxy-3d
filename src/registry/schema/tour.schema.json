@@ -614,6 +614,29 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showRain"
+              },
+              "place": {
+                "type": "string",
+                "enum": [
+                  "alps",
+                  "montana",
+                  "itasca",
+                  "amazon",
+                  "moscow"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showPeople"
               },
               "view": {

@@ -3131,6 +3131,28 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'rain.label': 'A raindrop’s way to the sea',
+  'rain.lead':
+    'A raindrop runs downhill, from stream to river. Touch a piece of land to see where it goes.',
+  'rain.show': 'Show where rain flows',
+  'rain.ocean.closed': 'No way out: the water evaporates',
+  'rain.ocean.atlantic': 'To the Atlantic Ocean',
+  'rain.ocean.pacific': 'To the Pacific Ocean',
+  'rain.ocean.indian': 'To the Indian Ocean',
+  'rain.ocean.arctic': 'To the Arctic Ocean',
+  'rain.place': 'Let it rain on',
+  'rain.choose': 'Choose a place',
+  'rain.place.alps': 'The Swiss Alps: four drops, four seas',
+  'rain.place.montana': 'Montana, USA: three drops, three oceans',
+  'rain.place.itasca': 'Lake Itasca, where the Mississippi begins',
+  'rain.place.amazon': 'Peru, where the Amazon begins',
+  'rain.place.moscow': 'Moscow, far from any ocean',
+  'rain.by': 'Rivers: {rivers}.',
+  'rain.ends': 'End: {sea}, after about {length}.',
+  'rain.stays': 'It stops after about {length}, in a hollow with no way out.',
+  'rain.replay': 'Let it rain again',
+  'rain.note':
+    'The brighter region is all the land whose water ends at the same place. The map follows the shape of the ground in squares of about 9 km (6 miles): small streams, dams and canals are not in it.',
   'people.label': 'The Earth fills up',
   'people.lead':
     'Each dot is one million people. Watch them appear, from 12,000 years ago to today.',

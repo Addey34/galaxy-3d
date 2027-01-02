@@ -825,6 +825,12 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Where rivers flow** (`public/assets/rivers/`, adapted database under ODbL v1.0, see its `NOTICE.txt`). MERIT Hydro IHU (D. Eilander et al.), derived from
+MERIT Hydro (D. Yamazaki et al.), <https://zenodo.org/records/7936280>, offered under CC BY-NC 4.0 or the Open Database License v1.0 and used here
+under the ODbL, <https://opendatacommons.org/licenses/odbl/1-0/>. Changes made by `scripts/generate-rivers.mjs`: flow directions recoded, water
+stopped at the shore of the Caspian Sea, outlets of large rivers rounded to a quarter of a cell, names of rivers and seas joined from Natural
+Earth (public domain).
+
 **People through time** (`public/assets/population/`). HYDE 3.3, History Database of the Global Environment (Klein Goldewijk et al., Utrecht
 University and PBL), CC BY, <https://doi.org/10.24416/UU01-94FNH0>, read from the unmodified copy published by the authors of pastclim,
 <https://zenodo.org/records/23208896>. Changes made by `scripts/generate-population.mjs`: one dot per million people, population summed over

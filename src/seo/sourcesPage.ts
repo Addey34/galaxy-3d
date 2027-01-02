@@ -92,6 +92,7 @@ import { DRIFT_FILE } from './driftFile';
 import { GRAVITY_FILE } from './gravityFile';
 import { TRAVELLERS_FILE } from './travellersFile';
 import { POPULATION_FILE } from './populationFile';
+import { RIVERS_FILE } from './riversFile';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
@@ -2587,6 +2588,45 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const riversRead = formatIsoDay(
+    RIVERS_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const riversSource = link(
+    RIVERS_FILE.source,
+    'MERIT Hydro IHU (Eilander et al.)'
+  );
+  const riversLicence = link(
+    RIVERS_FILE.licence,
+    'Open Database License (ODbL) v1.0'
+  );
+  const riversFolder = link('/assets/rivers/NOTICE.txt', '/assets/rivers/');
+  const riversNames = link(RIVERS_FILE.names, 'Natural Earth');
+  const riversWhy = [
+    link(RIVERS_FILE.pages.alps, 'About Switzerland'),
+    link(RIVERS_FILE.pages.montana, 'Glacier National Park'),
+    link(RIVERS_FILE.pages.mississippi, 'Mississippi National River'),
+    link(RIVERS_FILE.pages.amazon, 'Wikipedia (Amazon)'),
+    link(RIVERS_FILE.pages.closed, 'Wikipedia (endorheic basins)'),
+  ].join(', ');
+  sections.push(
+    docSection(
+      'rivers',
+      L({
+        en: 'A raindrop’s way to the sea',
+        fr: 'Une goutte de pluie jusqu’à la mer',
+        es: 'Una gota de lluvia hasta el mar',
+        'pt-BR': 'Uma gota de chuva até o mar',
+      }),
+      `<p>${L({
+        en: `The way water runs, square by square, is that of ${riversSource}, read on ${riversRead} and used under the ${riversLicence}. It is worked out from the height of the ground, in squares of about 9 km. Galaxy follows the squares one after another, adds up the land that drains into each of them, and lengthens the path by the bends measured inside the squares. The adapted file is published in ${riversFolder}, under the same license. The names of rivers and seas come from ${riversNames}. Small streams, dams and canals are not in it. The explanations come from: ${riversWhy}.`,
+        fr: `Le chemin de l’eau, carré par carré, est celui de ${riversSource}, lu le ${riversRead} et utilisé sous la licence ${riversLicence}. Il est calculé d’après la hauteur du sol, par carrés d’environ 9 km. Galaxy suit les carrés l’un après l’autre, additionne les terres qui se vident dans chacun, et allonge le trajet des détours mesurés à l’intérieur des carrés. Le fichier adapté est publié dans ${riversFolder}, sous la même licence. Les noms des fleuves et des mers viennent de ${riversNames}. Les petits ruisseaux, les barrages et les canaux n’y sont pas. Les explications viennent de : ${riversWhy}.`,
+        es: `El camino del agua, cuadrado por cuadrado, es el de ${riversSource}, leído el ${riversRead} y usado con la licencia ${riversLicence}. Está calculado según la altura del suelo, en cuadrados de unos 9 km. Galaxy sigue los cuadrados uno tras otro, suma las tierras que desaguan en cada uno, y alarga el trayecto con las curvas medidas dentro de los cuadrados. El archivo adaptado se publica en ${riversFolder}, con la misma licencia. Los nombres de los ríos y de los mares vienen de ${riversNames}. Los arroyos pequeños, las presas y los canales no están. Las explicaciones vienen de: ${riversWhy}.`,
+        'pt-BR': `O caminho da água, quadrado por quadrado, é o do ${riversSource}, lido em ${riversRead} e usado com a licença ${riversLicence}. Ele é calculado pela altura do solo, em quadrados de cerca de 9 km. O Galaxy segue os quadrados um após o outro, soma as terras que escoam para cada um, e alonga o trajeto com as curvas medidas dentro dos quadrados. O arquivo adaptado é publicado em ${riversFolder}, com a mesma licença. Os nomes dos rios e dos mares vêm do ${riversNames}. Os riachos, as barragens e os canais não estão nele. As explicações vêm de: ${riversWhy}.`,
       })}</p>`
     )
   );

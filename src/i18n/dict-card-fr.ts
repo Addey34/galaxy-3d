@@ -3146,6 +3146,29 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
   'devils.hours':
     'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
+  'rain.label': 'Une goutte de pluie jusqu’à la mer',
+  'rain.lead':
+    'Une goutte de pluie descend, de ruisseau en fleuve. Touchez une terre pour voir où elle va.',
+  'rain.show': 'Montrer où va la pluie',
+  'rain.ocean.closed': 'Sans sortie : l’eau s’évapore',
+  'rain.ocean.atlantic': 'Vers l’océan Atlantique',
+  'rain.ocean.pacific': 'Vers l’océan Pacifique',
+  'rain.ocean.indian': 'Vers l’océan Indien',
+  'rain.ocean.arctic': 'Vers l’océan Arctique',
+  'rain.place': 'Faire pleuvoir sur',
+  'rain.choose': 'Choisir un endroit',
+  'rain.place.alps': 'Les Alpes suisses : quatre gouttes, quatre mers',
+  'rain.place.montana': 'Le Montana, États-Unis : trois gouttes, trois océans',
+  'rain.place.itasca': 'Le lac Itasca, où naît le Mississippi',
+  'rain.place.amazon': 'Le Pérou, où naît l’Amazone',
+  'rain.place.moscow': 'Moscou, loin de tout océan',
+  'rain.by': 'Rivières et fleuves : {rivers}.',
+  'rain.ends': 'Arrivée : {sea}, après environ {length}.',
+  'rain.stays':
+    'Elle s’arrête après environ {length}, dans un creux sans sortie.',
+  'rain.replay': 'Faire pleuvoir encore',
+  'rain.note':
+    'La région plus claire est toute la terre dont l’eau finit au même endroit. La carte suit la forme du sol par carrés d’environ 9 km (6 miles) : les petits ruisseaux, les barrages et les canaux n’y sont pas.',
   'people.label': 'La Terre se remplit',
   'people.lead':
     'Chaque point est un million de personnes. Regardez-les apparaître, d’il y a 12 000 ans à aujourd’hui.',

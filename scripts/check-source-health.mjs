@@ -227,6 +227,34 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `rivers:generate` lit (lot 81). */
+export const RIVER_PAGES = [
+  {
+    url: 'https://zenodo.org/records/7936280',
+    word: 'Hydro IHU',
+  },
+  {
+    url: 'https://www.nps.gov/miss/riverfacts.htm',
+    word: 'about three months',
+  },
+  {
+    url: 'https://www.nps.gov/places/triple-divide-exhibit-geology-tour.htm',
+    word: 'Hudson Bay',
+  },
+  {
+    url: 'https://www.aboutswitzerland.eda.admin.ch/en/lakes-and-rivers',
+    word: 'Inn into the Black Sea',
+  },
+  {
+    url: 'https://en.wikipedia.org/wiki/Amazon_River',
+    word: 'global riverine',
+  },
+  {
+    url: 'https://en.wikipedia.org/wiki/Endorheic_basin',
+    word: 'Caspian Sea',
+  },
+];
+
 /** Ce que `population:generate` lit (lot 80). */
 export const POPULATION_PAGES = [
   {
@@ -731,6 +759,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...RIVER_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'chemin de la pluie',
   })),
   ...POPULATION_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1348,6 +1381,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...RIVER_PAGES,
     ...POPULATION_PAGES,
     ...TRAVELLER_PAGES,
     ...GRAVITY_PAGES,
