@@ -15,6 +15,7 @@ import { JET_WORLDS } from '@/core/iceJets';
 import { ERUPTION_VIEWS } from '@/core/eruptions';
 import { TOLD_SITES } from '@/core/launchSites';
 import { DEVIL_VIEWS } from '@/core/dustDevils';
+import { HEAT_VIEWS } from '@/core/moonHeat';
 import { SEA_MAX_M, SEA_MIN_M, SEA_PLACE_IDS } from '@/core/seaLevel';
 import { LIGHTNING_PLACE_IDS, LIGHTNING_WORLDS } from '@/core/lightning';
 import { TSUNAMI_VIEWS } from '@/core/tsunamis';
@@ -294,6 +295,16 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showMoonHeat` (lot 73) montre la température du sol de la Lune à l'heure de la scène, sur le globe entier (`world`) ou en un lieu. La
+   * Lune est déjà la cible ; la date est une étape `jumpToDate`. L'hôte efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showMoonHeat'),
+      view: z.enum(HEAT_VIEWS),
     })
     .strict(),
   /**

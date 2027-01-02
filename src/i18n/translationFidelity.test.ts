@@ -71,6 +71,10 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   'sea.pause': '« pause » est le même mot en français',
   'devils.time':
     'une heure et des minutes : l’espagnol les écrit comme l’anglais',
+  'moonheat.plate': 'un lieu et sa température : la même mise en forme',
+  'moonheat.place.apollo-11': 'le nom de la mission est le même',
+  'moonheat.place.tycho':
+    'le nom du cratère est le même dans les quatre langues',
   'devils.view.wind': 'un jour et une vitesse : la même mise en forme',
   'devils.fact.wind': 'une vitesse et une direction : la même mise en forme',
   'devils.everest': 'le nom est le même dans les quatre langues',

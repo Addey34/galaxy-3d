@@ -102,6 +102,7 @@
     "e2e/seaLevel.spec.ts": 60,
     "e2e/launches.spec.ts": 55,
     "e2e/dustDevils.spec.ts": 55,
+    "e2e/moonHeat.spec.ts": 55,
     "e2e/lightning.spec.ts": 70,
     "e2e/newCraters.spec.ts": 60,
     "e2e/sunTransits.spec.ts": 60,

@@ -825,6 +825,12 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Moon surface temperatures** (`public/assets/moon-heat/`). Lunar Reconnaissance Orbiter Diviner Lunar Radiometer Experiment, Global Cumulative
+Products (GCP), NASA Planetary Data System, Geosciences Node, <https://pds-geosciences.wustl.edu/missions/lro/diviner.htm>, public domain. Described in
+J.-P. Williams et al., "The global surface temperatures of the Moon as measured by the Diviner Lunar Radiometer Experiment", Icarus, 2017,
+<https://doi.org/10.1016/j.icarus.2016.08.012>. Changes made by `scripts/generate-moon-heat.mjs`: only the bolometric temperature is kept, as the mean
+day of each latitude plus the difference of each cell every two lunar hours.
+
 **Mars dust devils** (`public/assets/dust-devils/`). V. T. Bickel, M. Almeida, M. Read, A. Schriever, D. Tirsch, E. Hauber, K. Gwinner, N. Thomas, T. Roatsch,
 "Dust devil migration patterns reveal strong near-surface winds across Mars", Science Advances, 2025, <https://doi.org/10.1126/sciadv.adw5170>,
 Creative Commons Attribution (CC BY). Changes made by `scripts/generate-dust-devils.mjs`: the dots of figure 1C were read on the image (those that

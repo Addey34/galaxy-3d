@@ -614,6 +614,32 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showMoonHeat"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "world",
+                  "apollo-11",
+                  "pit",
+                  "tycho",
+                  "chang-e-4",
+                  "hermite",
+                  "haworth"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "view"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showDustDevils"
               },
               "view": {

@@ -11634,6 +11634,18 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Le chaud et le froid de la Lune (lot 73, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Lune et la visite `moon-hot-cold` (étape `showMoonHeat`). La température du sol couvre le globe, de nuit comme de jour ; un lieu choisi ou TOUCHÉ donne la sienne à l'heure de la scène, sa courbe de minuit à minuit et ses extrêmes ; deux boutons mènent à midi et à la fin de la nuit de ce lieu.
+
+**La donnée.** Les moyennes de Diviner (PDS, domaine public) sont 2,8 Go de texte ; `moonheat:generate` n'en garde qu'une colonne. Deux morceaux s'additionnent : la journée moyenne de chaque latitude, au quart d'heure (`hours.bin`), et l'écart de chaque case à cette moyenne toutes les deux heures (`ground.webp`, sans perte, un octet par kelvin). Au total 1,6 Mo. Erreur mesurée face à la table : 0,6 K en médiane la nuit, 2,5 K le jour, 6 K aux heures du lever et du coucher.
+
+**L'heure** (`config/moonHour`) se calcule sur les vraies positions, pas sur la scène : en mode Éducatif la Lune est dessinée plus loin de la Terre, et le Soleil de la scène y est à trois degrés du vrai. L'ombreur de `components/celestial/MoonHeatShell` en déduit l'heure de chaque point, donc la carte suit la date sans rien recharger.
+
+**Les couleurs.** Le rendu passe tout par la courbe ACES, qui délave : la carte ne montrait pas les couleurs de sa légende. `core/filmicInk` remonte cette courbe, pour le réglage de lumière du moment. À reprendre pour toute carte à légende.
+
+**L'image est relue par un canevas.** Un navigateur réglé contre le pistage brouille ce qu'on y relit : la moyenne des octets, écrite dans `index.json`, le fait voir, et la carte est refusée plutôt que fausse.
+
 ## Les tourbillons de poussière de Mars (lot 72, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de Mars et la visite `mars-dust-devils` (étape `showDustDevils`). Cinq tourbillons vus de près montent à leur vraie hauteur, la tour Eiffel ou l'Everest sur la règle ; neuf autres portent une flèche, le chemin qu'ils feraient en une heure ; les autres sont des points à la couleur de leur saison. Choisir un tourbillon met la scène à SON jour et à SON heure : `core/dustDevils.test.ts` recalcule l'heure solaire du lieu par les orientations de la scène.

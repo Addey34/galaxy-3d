@@ -87,6 +87,7 @@ import { ERUPTION_FILE } from './eruptionFile';
 import { SEA_LEVEL_FILE } from './seaLevelFile';
 import { LAUNCH_FILE } from './launchFile';
 import { DUST_DEVIL_FILE } from './dustDevilFile';
+import { MOON_HEAT_FILE } from './moonHeatFile';
 import { EARTH_LIGHTNING, JUPITER_LIGHTNING } from './lightningFile';
 import { TSUNAMI_FILE } from './tsunamiFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
@@ -2579,6 +2580,40 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const heatRead = formatIsoDay(
+    MOON_HEAT_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const { from: heatFrom, to: heatTo } = MOON_HEAT_FILE;
+  const heatData = link(MOON_HEAT_FILE.source, 'NASA PDS, LRO Diviner');
+  const heatTeam = link(MOON_HEAT_FILE.team, 'UCLA');
+  const [heatPit, heatHermite, heatHaworth] = (
+    [
+      ['pit', 'NASA'],
+      ['hermite', 'NASA'],
+      ['haworth', 'CU Boulder'],
+    ] as const
+  ).map(([place, name]) =>
+    link(MOON_HEAT_FILE.places.find(({ id }) => id === place)!.page!, name)
+  );
+  sections.push(
+    docSection(
+      'moon-heat',
+      L({
+        en: 'The temperature of the Moon',
+        fr: 'La température de la Lune',
+        es: 'La temperatura de la Luna',
+        'pt-BR': 'A temperatura da Lua',
+      }),
+      `<p>${L({
+        en: `The map comes from the averages published by the team of the Diviner instrument (${heatTeam}) on the LRO probe, public domain, read on ${heatRead} (${heatData}). They bring together the measurements made from ${heatFrom} to ${heatTo}, by half degrees and quarters of a lunar hour. Galaxy keeps the average day of each latitude in full, and the difference of each place every two lunar hours: half of the night values stay within 1 degree of the original table, and half of the day values within 3. The hour of a place is computed from the true positions of the Sun and the Moon. The temperature of the pit (${heatPit}), the record of Hermite (${heatHermite}) and the shadow of Haworth (${heatHaworth}) come from the pages named here.`,
+        fr: `La carte vient des moyennes publiées par l’équipe de l’instrument Diviner (${heatTeam}) de la sonde LRO, domaine public, lues le ${heatRead} (${heatData}). Elles réunissent les mesures faites de ${heatFrom} à ${heatTo}, par demi-degré et par quart d’heure lunaire. Galaxy garde entière la journée moyenne de chaque latitude, et l’écart de chaque endroit toutes les deux heures lunaires : la moitié des valeurs de nuit restent à moins de 1 degré de la table d’origine, et la moitié des valeurs de jour à moins de 3. L’heure d’un endroit est calculée avec les vraies positions du Soleil et de la Lune. La température du puits (${heatPit}), le record de Hermite (${heatHermite}) et l’ombre de Haworth (${heatHaworth}) viennent des pages citées ici.`,
+        es: `El mapa viene de las medias publicadas por el equipo del instrumento Diviner (${heatTeam}) de la sonda LRO, dominio público, leídas el ${heatRead} (${heatData}). Reúnen las mediciones hechas de ${heatFrom} a ${heatTo}, por medio grado y por cuarto de hora lunar. Galaxy conserva entero el día medio de cada latitud, y la diferencia de cada lugar cada dos horas lunares: la mitad de los valores de noche quedan a menos de 1 grado de la tabla original, y la mitad de los de día a menos de 3. La hora de un lugar se calcula con las posiciones reales del Sol y de la Luna. La temperatura del pozo (${heatPit}), el récord de Hermite (${heatHermite}) y la sombra de Haworth (${heatHaworth}) vienen de las páginas citadas aquí.`,
+        'pt-BR': `O mapa vem das médias publicadas pela equipe do instrumento Diviner (${heatTeam}) da sonda LRO, domínio público, lidas em ${heatRead} (${heatData}). Elas reúnem as medições feitas de ${heatFrom} a ${heatTo}, por meio grau e por quarto de hora lunar. O Galaxy guarda inteiro o dia médio de cada latitude, e a diferença de cada lugar a cada duas horas lunares: metade dos valores da noite fica a menos de 1 grau da tabela original, e metade dos valores do dia a menos de 3. A hora de um lugar é calculada com as posições reais do Sol e da Lua. A temperatura do poço (${heatPit}), o recorde de Hermite (${heatHermite}) e a sombra de Haworth (${heatHaworth}) vêm das páginas citadas aqui.`,
       })}</p>`
     )
   );

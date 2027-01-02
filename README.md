@@ -85,6 +85,8 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
   choix, celui de la Terre vue de Mars, et refait la mesure de 1769 qui a donné la distance du Soleil.
 - **Tsunamis et grands séismes** : la fiche de la Terre fait courir la vague de onze tsunamis, une heure par seconde, et
   chaque côte s'allume à l'heure où l'eau est arrivée ; plus tous les tsunamis connus et les grands séismes.
+- **Le chaud et le froid de la Lune** : la température du sol mesurée par la sonde LRO, à l'heure de la scène, sur tout le globe ; toucher la
+  Lune donne celle de l'endroit, et sa journée de minuit à minuit.
 - **Tourbillons de poussière de Mars** : la fiche de Mars montre ceux vus depuis l'orbite, saison par saison, le vent qui les pousse, et cinq
   d'entre eux de côté, à leur vraie hauteur, jusqu'au géant de 20 km.
 - **D'où partent les fusées** : la fiche de la Terre montre toutes les bases de lancement depuis 1957, année par année, de Baïkonour à

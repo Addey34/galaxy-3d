@@ -48,6 +48,7 @@ export function tourXRLimits(steps: readonly unknown[]): StaticXRLimit[] {
       step.kind === 'showSeaLevel' ||
       step.kind === 'showLaunches' ||
       step.kind === 'showDustDevils' ||
+      step.kind === 'showMoonHeat' ||
       step.kind === 'showLightning' ||
       step.kind === 'showAncientEarth' ||
       step.kind === 'showPlates' ||

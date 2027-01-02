@@ -3131,6 +3131,42 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'moonheat.label': 'Hot and cold',
+  'moonheat.lead':
+    'With no air to soften anything, the ground near the equator goes from {high} at noon to {low} before dawn. Show the map, then touch the Moon to read any spot.',
+  'moonheat.show': 'Show the temperature of the ground',
+  'moonheat.pick': 'Go to a place',
+  'moonheat.pick.none': 'The whole Moon',
+  'moonheat.noon': 'Under the Sun',
+  'moonheat.plate': '{place}: {heat}',
+  'moonheat.place.apollo-11': 'Apollo 11',
+  'moonheat.place.pit': 'The Tranquility pit',
+  'moonheat.place.tycho': 'Tycho',
+  'moonheat.place.chang-e-4': 'Chang’e 4, on the far side',
+  'moonheat.place.hermite': 'Hermite, near the north pole',
+  'moonheat.place.haworth': 'Haworth, near the south pole',
+  'moonheat.place.touched': 'The spot you touched',
+  'moonheat.story.apollo-11':
+    'The first two people on the Moon landed here early in the lunar morning, long before the heat of noon.',
+  'moonheat.story.pit':
+    'A hole about 100 m deep. At the bottom, in the shade, it is always about {pit}, according to NASA: one day, a shelter. It is too small for this map, which shows the ground around it.',
+  'moonheat.story.tycho':
+    'A young crater full of rocks. Rocks keep the heat of the day better than dust: just before dawn, this ground is {more} warmer than the average at its latitude.',
+  'moonheat.story.chang-e-4':
+    'The far side is not a dark side: we never see it from Earth, but the Sun warms it just as much.',
+  'moonheat.story.hermite':
+    'In 2009, at the bottom of this crater, the LRO probe measured {record}. NASA calls it the lowest temperature then measured anywhere in the Solar System.',
+  'moonheat.story.haworth':
+    'The floor of this crater has probably been in shadow for more than 3 billion years. Ice that falls there stays: it is one of the best places to look for water.',
+  'moonheat.now': '{heat} now: it is {time} there.',
+  'moonheat.range':
+    'In one lunar day: from {low} to {high}. The dotted line is {zero}.',
+  'moonheat.axis.midnight': 'midnight',
+  'moonheat.axis.noon': 'noon',
+  'moonheat.go.noon': 'Go to noon there',
+  'moonheat.go.dawn': 'Go to the end of the night there',
+  'moonheat.note':
+    'A lunar day lasts 29 and a half of ours; we split it into 24 hours. The values are averages of measurements from {from} to {to}, good to a few degrees, less so at sunrise and sunset. A hollow narrower than 15 km blends into its surroundings, and eclipses are not shown.',
   'newcraters.label': 'New craters',
   'newcraters.lead':
     '{count} holes found by comparing photos taken from orbit: in the first one the ground is untouched, in the next one a stone has fallen. From the tremors felt by the InSight probe, {least} to {most} holes more than {width} wide are dug each year across the whole planet.',

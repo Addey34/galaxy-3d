@@ -227,6 +227,30 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `moonheat:generate` lit (lot 73). */
+export const MOON_HEAT_PAGES = [
+  {
+    url: 'https://pds-geosciences.wustl.edu/missions/lro/diviner.htm',
+    word: 'Diviner',
+  },
+  {
+    url: 'https://www.diviner.ucla.edu/single-post/2018/04/20/new-diviner-level-4-data-products',
+    word: 'Diviner',
+  },
+  {
+    url: 'https://science.nasa.gov/image-detail/hermite/',
+    word: 'the coldest place ever measured in the Solar System',
+  },
+  {
+    url: 'https://www.nasa.gov/missions/lro/nasas-lro-finds-lunar-pits-harbor-comfortable-temperatures/',
+    word: 'remaining at around 63 F or 17 C',
+  },
+  {
+    url: 'https://www.colorado.edu/today/2026/04/07/water-moon-new-study-narrows-down-most-likely-locations',
+    word: 'Haworth',
+  },
+];
+
 /** Ce que `dustdevils:generate` lit (lot 72). */
 export const DUST_DEVIL_PAGES = [
   {
@@ -531,6 +555,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...MOON_HEAT_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'température de la Lune',
   })),
   ...DUST_DEVIL_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1108,6 +1137,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...MOON_HEAT_PAGES,
     ...DUST_DEVIL_PAGES,
     ...LAUNCH_PAGES,
     ...SEA_LEVEL_PAGES,
