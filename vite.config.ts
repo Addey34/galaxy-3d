@@ -2028,6 +2028,7 @@ export default defineConfig({
               url.pathname.startsWith('/assets/orbit-crowd/') ||
               url.pathname.startsWith('/assets/ozone-hole/') ||
               url.pathname.startsWith('/assets/forest-loss/') ||
+              url.pathname.startsWith('/assets/belt-gaps/') ||
               url.pathname.startsWith('/assets/tsunamis/') ||
               url.pathname.startsWith('/assets/ancient-earth/') ||
               url.pathname.startsWith('/assets/mars-sky/') ||

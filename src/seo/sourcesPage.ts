@@ -98,6 +98,8 @@ import { NIGHT_LIGHTS_FILE } from './nightLightsFile';
 import { ORBIT_CROWD_FILE } from './orbitCrowdFile';
 import { OZONE_FILE } from './ozoneFile';
 import { FOREST_FILE } from './forestFile';
+import { BELT_FILE } from './beltFile';
+import { beltYears } from '@/core/beltGaps';
 import { RED_SPOT } from '@/core/redSpot';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
@@ -2594,6 +2596,38 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const beltRead = formatIsoDay(
+    BELT_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const beltCount = BELT_FILE.objects.toLocaleString(INTL_LOCALE[locale]);
+  const [gapsFrom, gapsTo] = beltYears(BELT_FILE);
+  const beltSpan = BELT_FILE.rangeAu.map((au) =>
+    au.toLocaleString(INTL_LOCALE[locale])
+  );
+  const beltData = link(BELT_FILE.source, 'JPL Small-Body Database');
+  const beltJpl = link(BELT_FILE.pages['gaps']!, 'JPL');
+  const beltNasa = link(BELT_FILE.pages['mass']!, 'NASA');
+  const beltDawn = link(BELT_FILE.pages['empty']!, 'NASA, Dawn');
+  const beltMore = `${link(BELT_FILE.pages['kirkwood']!, 'Kirkwood gap')}, ${link(BELT_FILE.pages['hildas']!, 'Hilda asteroid')}, ${link(BELT_FILE.pages['trojans']!, 'Jupiter trojan')}`;
+  sections.push(
+    docSection(
+      'belt-gaps',
+      L({
+        en: 'The asteroid belt and its gaps',
+        fr: 'La ceinture d’astéroïdes et ses trous',
+        es: 'El cinturón de asteroides y sus huecos',
+        'pt-BR': 'O cinturão de asteroides e suas lacunas',
+      }),
+      `<p>${L({
+        en: `The orbits of ${beltCount} asteroids, all those of magnitude ${BELT_FILE.faintest} or brighter between ${beltSpan[0]} and ${beltSpan[1]} times the distance from the Earth to the Sun: ${beltData}, read on ${beltRead}. Each one is a simple ellipse, the one it followed on a single day; Jupiter slowly bends it. Compared with nine paths computed by JPL Horizons, the places drawn are good to ${BELT_FILE.driftDeg} degrees from ${gapsFrom} to ${gapsTo}; Galaxy draws nothing outside those years. The cause of the gaps comes from ${beltJpl}, the total mass and the role of the young Jupiter from ${beltNasa}, the distance between asteroids from ${beltDawn}, the names and the dates from Wikipedia (${beltMore}).`,
+        fr: `Les orbites de ${beltCount} astéroïdes, tous ceux de magnitude ${BELT_FILE.faintest} ou plus brillants entre ${beltSpan[0]} et ${beltSpan[1]} fois la distance de la Terre au Soleil : ${beltData}, lu le ${beltRead}. Chacune est une ellipse simple, celle d’un seul jour ; Jupiter la déforme peu à peu. Comparées à neuf trajectoires calculées par JPL Horizons, les places dessinées sont justes à ${BELT_FILE.driftDeg} degrés près de ${gapsFrom} à ${gapsTo} ; hors de ces années, Galaxy ne dessine rien. La cause des vides vient du ${beltJpl}, la masse totale et le rôle de Jupiter jeune de la ${beltNasa}, la distance entre astéroïdes de la ${beltDawn}, les noms et les dates de Wikipédia (${beltMore}).`,
+        es: `Las órbitas de ${beltCount} asteroides, todos los de magnitud ${BELT_FILE.faintest} o más brillantes entre ${beltSpan[0]} y ${beltSpan[1]} veces la distancia de la Tierra al Sol: ${beltData}, leído el ${beltRead}. Cada una es una elipse simple, la de un solo día; Júpiter la deforma poco a poco. Comparados con nueve trayectorias calculadas por JPL Horizons, los lugares dibujados son correctos con un margen de ${BELT_FILE.driftDeg} grados de ${gapsFrom} a ${gapsTo}; fuera de esos años, Galaxy no dibuja nada. La causa de los huecos viene del ${beltJpl}, la masa total y el papel del joven Júpiter de la ${beltNasa}, la distancia entre asteroides de la ${beltDawn}, los nombres y las fechas de Wikipedia (${beltMore}).`,
+        'pt-BR': `As órbitas de ${beltCount} asteroides, todos os de magnitude ${BELT_FILE.faintest} ou mais brilhantes entre ${beltSpan[0]} e ${beltSpan[1]} vezes a distância da Terra ao Sol: ${beltData}, lido em ${beltRead}. Cada uma é uma elipse simples, a de um único dia; Júpiter a deforma pouco a pouco. Comparados com nove trajetórias calculadas pelo JPL Horizons, os lugares desenhados são corretos com margem de ${BELT_FILE.driftDeg} graus de ${gapsFrom} a ${gapsTo}; fora desses anos, o Galaxy não desenha nada. A causa das lacunas vem do ${beltJpl}, a massa total e o papel do jovem Júpiter da ${beltNasa}, a distância entre asteroides da ${beltDawn}, os nomes e as datas da Wikipedia (${beltMore}).`,
       })}</p>`
     )
   );

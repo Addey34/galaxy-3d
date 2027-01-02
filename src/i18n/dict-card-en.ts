@@ -3139,6 +3139,36 @@ export const cardEn = {
   'redspot.now': '{year}: {width} wide, or {count} times the Earth.',
   'redspot.note':
     'The first four widths were published by NASA. Galaxy measured the last three on the Hubble maps it shows, to within about 500 km (300 miles). The planet is turned so that the Spot is in sunlight. For a year without a map, the old width is drawn on the newest map. Nobody knows if the storm will stop shrinking or disappear.',
+  'belt.label': 'The asteroid belt and its gaps',
+  'belt.lead':
+    'Between Mars and Jupiter, more than a million asteroids circle the Sun. Jupiter, far away, has carved empty rings among them.',
+  'belt.show': 'Show the asteroids',
+  'belt.scenes': 'What to look at',
+  'belt.scene.cloud': 'The belt as it is',
+  'belt.scene.gaps': 'The same asteroids, sorted',
+  'belt.scene.side': 'Seen from the side',
+  'belt.scene.hildas': 'The triangle of the Hildas',
+  'belt.scene.trojans': 'The two swarms of Jupiter',
+  'belt.story.cloud':
+    '{count} asteroids, each in its real place today. Seen like this, no gap anywhere. And almost nothing but empty space: from one asteroid to the next, about 3 million km (2 million miles).',
+  'belt.story.gaps':
+    'Each asteroid now sits at its average distance from the Sun, and the gaps appear. At “3 for 1”, it would go around exactly three times while Jupiter goes around once. Jupiter would always pull it at the same places, until its path changed.',
+  'belt.story.side':
+    'The belt is not a flat ring: it is thick, like a tire. Many asteroids climb above the planets, then dive below them.',
+  'belt.story.hildas':
+    'In orange, {hildas} Hildas: three laps while Jupiter does two. Here, the same clockwork protects them: when they go far from the Sun, Jupiter is always elsewhere. Together they draw a triangle that turns with Jupiter.',
+  'belt.story.trojans':
+    'In blue, the Trojans share the path of Jupiter: {ahead} ahead of it, {behind} behind. They follow it all around the Sun without ever catching up.',
+  'belt.run': 'Let twelve years go by',
+  'belt.gap': '{laps} for {of}',
+  'belt.ahead': 'Ahead of Jupiter',
+  'belt.behind': 'Behind Jupiter',
+  'belt.outside': 'Shown from {from} to {to} only',
+  'belt.kind.belt': '{count} in the belt and around it',
+  'belt.kind.hilda': '{count} Hildas',
+  'belt.kind.trojan': '{count} Trojans',
+  'belt.note':
+    'Only the brightest {count} are drawn, larger than 3 to 6 km (2 to 4 miles) depending on how dark they are; {known} are known in all. Their places come from simple orbits, good to {drift} degrees from {from} to {to}: nothing is drawn outside those years. Every dot has the same size; at their real size, they could not be seen.',
   'forest.label': 'Vanishing forests, and why',
   'forest.lead':
     'Since {year}, satellites have spotted every patch of trees that disappears. Here is the map, with one color for each cause. Losing trees does not always mean losing the forest: in some places it grows back, in others never.',

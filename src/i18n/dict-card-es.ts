@@ -3147,6 +3147,36 @@ export const cardEs: Record<CardMessageKey, string> = {
   'redspot.now': '{year}: {width} de ancho, es decir, {count} veces la Tierra.',
   'redspot.note':
     'Los cuatro primeros anchos los publicó la NASA. Galaxy midió los tres últimos en los mapas de Hubble que muestra, con un margen de unos 500 km (300 millas). El planeta se gira para que la Mancha esté al sol. Para un año sin mapa, el ancho de entonces se dibuja sobre el mapa más reciente. Nadie sabe si la tormenta dejará de encogerse o desaparecerá.',
+  'belt.label': 'El cinturón de asteroides y sus huecos',
+  'belt.lead':
+    'Entre Marte y Júpiter, más de un millón de asteroides giran alrededor del Sol. Desde lejos, Júpiter ha abierto vacíos en él.',
+  'belt.show': 'Mostrar los asteroides',
+  'belt.scenes': 'Qué mirar',
+  'belt.scene.cloud': 'El cinturón tal como es',
+  'belt.scene.gaps': 'Los mismos asteroides, ordenados',
+  'belt.scene.side': 'Visto de lado',
+  'belt.scene.hildas': 'El triángulo de los Hilda',
+  'belt.scene.trojans': 'Los dos enjambres de Júpiter',
+  'belt.story.cloud':
+    '{count} asteroides, cada uno en su lugar real ese día. Vistos así, ningún hueco. Y casi todo es vacío: de un asteroide a su vecino, unos 3 millones de km (2 millones de millas).',
+  'belt.story.gaps':
+    'Cada asteroide está ahora a su distancia media del Sol, y aparecen los vacíos. En « 3 por 1 », daría exactamente tres vueltas mientras Júpiter da una. Júpiter tiraría de él siempre en los mismos lugares, hasta cambiar su camino.',
+  'belt.story.side':
+    'El cinturón no es un anillo plano: es grueso, como un neumático. Muchos asteroides suben por encima de los planetas y luego bajan por debajo.',
+  'belt.story.hildas':
+    'En naranja, {hildas} Hilda: tres vueltas mientras Júpiter da dos. Aquí, el mismo mecanismo los protege: cuando se alejan del Sol, Júpiter siempre está en otra parte. Juntos dibujan un triángulo que gira con Júpiter.',
+  'belt.story.trojans':
+    'En azul, los troyanos comparten el camino de Júpiter: {ahead} por delante, {behind} por detrás. Lo acompañan alrededor del Sol sin alcanzarlo nunca.',
+  'belt.run': 'Dejar pasar doce años',
+  'belt.gap': '{laps} por {of}',
+  'belt.ahead': 'Delante de Júpiter',
+  'belt.behind': 'Detrás de Júpiter',
+  'belt.outside': 'Solo se muestra de {from} a {to}',
+  'belt.kind.belt': '{count} en el cinturón y alrededor',
+  'belt.kind.hilda': '{count} Hilda',
+  'belt.kind.trojan': '{count} troyanos',
+  'belt.note':
+    'Solo se dibujan los {count} más brillantes, mayores de 3 a 6 km (2 a 4 millas) según sean claros u oscuros; se conocen {known} en total. Su lugar viene de órbitas simples, con un error de hasta {drift} grados de {from} a {to}: fuera de esos años no se dibuja nada. Todos los puntos tienen el mismo tamaño; a su tamaño real, no se verían.',
   'forest.label': 'Los bosques que desaparecen, y por qué',
   'forest.lead':
     'Desde {year}, los satélites detectan cada trozo de bosque que desaparece. Este es el mapa, con un color por causa. Perder árboles no siempre es perder el bosque: en unos lugares vuelve a crecer, en otros nunca.',

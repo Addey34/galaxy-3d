@@ -11634,6 +11634,16 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## La ceinture d'astéroïdes et ses trous (lot 89, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche du Soleil et la visite `belt-gaps` (étape `showBelt`) : la ceinture vue de dessus, sans aucun trou ; les mêmes astéroïdes rangés par distance MOYENNE, et les vides de Kirkwood apparaissent ; la vue de côté ; le triangle des Hilda ; les deux essaims de Troyens ; et douze ans, un tour de Jupiter, en douze secondes.
+
+**Les données** (`scripts/generate-belt-gaps.mjs`) : toutes les orbites du JPL (SBDB) jusqu'à la magnitude 15 entre 1,9 et 5,5 UA, treize octets chacune, ramenées à une même date. Ce sont les ellipses d'UN jour, que Jupiter déforme : l'écart est mesuré contre neuf trajectoires d'Horizons livrées, et la couche s'efface au-delà de vingt ans de chaque côté (`beltHolds`). Le vide 7:3 n'est qu'à moitié vide, un test le garde.
+
+**Le dessin** (`components/celestial/BeltCloud.ts`) : un point de taille fixe par astéroïde, dont le nuanceur résout l'orbite. C'est un instrument, comme la foule autour de la Terre (lot 85), pas un maillage : à leur vraie taille, rien ne se verrait. Il suit l'échelle des planètes, passage Éducatif-Exploration compris. Rangé, un point garde sa direction dans le plan et prend le demi-grand axe pour distance.
+
+**À ne pas confondre** avec le champ de petits corps (`ui/smallBodyOverlay`) : deux mille par famille, en Exploration seulement, filtrables, sans histoire.
+
 ## Le nord en haut près d'un sol (lot 88, 2027-01-02)
 
 **Le défaut.** La caméra gardait partout l'axe de la scène (le pôle de l'écliptique) en haut. Un lieu de l'équateur terrestre arrivait penché de 23 degrés, la Suède couchée (elle est près du pôle de l'écliptique), un lieu d'Uranus presque à l'horizontale.

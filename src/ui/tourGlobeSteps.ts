@@ -4,6 +4,7 @@
  */
 import { oceanPlace } from '@/core/oceanFloor';
 import { redSpotSize } from '@/core/redSpot';
+import { beltScene } from '@/core/beltGaps';
 import { crowdScene } from '@/core/orbitCrowd';
 import { ozoneMap } from '@/core/ozoneHole';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
@@ -33,6 +34,7 @@ import type { NightLightsLayer } from './nightLightsLayer';
 import type { CrowdEnvironment, OrbitCrowdLayer } from './orbitCrowdLayer';
 import type { OzoneLayer } from './ozoneLayer';
 import type { ForestLayer } from './forestLayer';
+import type { BeltEnvironment, BeltLayer } from './beltLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -56,6 +58,7 @@ export type GlobeStepName =
   | 'showCrowd'
   | 'showOzone'
   | 'showForest'
+  | 'showBelt'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -76,7 +79,10 @@ export function createGlobeSteps({
   placeDive,
   signal,
 }: {
-  globeEnvironment: DevilEnvironment & IceJetEnvironment & CrowdEnvironment;
+  globeEnvironment: DevilEnvironment &
+    IceJetEnvironment &
+    CrowdEnvironment &
+    BeltEnvironment;
   placeDive: ReturnType<typeof setupPlaceDive>;
   /** La visite en cours. */
   signal: () => TourSignal;
@@ -105,6 +111,7 @@ export function createGlobeSteps({
   let crowd: OrbitCrowdLayer | undefined;
   let ozone: OzoneLayer | undefined;
   let forest: ForestLayer | undefined;
+  let belt: BeltLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -156,6 +163,17 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    showBelt: async ({ view }, again) => {
+      const run = signal();
+      const chunk = await import('./beltLayer').catch(() => null);
+      belt ??= chunk?.beltLayer(globeEnvironment);
+      const file = await belt?.load().catch(() => null);
+      const scene = beltScene(view);
+      if (!file || !scene || run.cancelled) return false;
+      if (!again) belt!.show(file, scene);
+      await belt!.frame('caption');
+      return !run.cancelled && belt!.isShown();
     },
     showForest: async ({ view }, again) => {
       const run = signal();
@@ -477,6 +495,7 @@ export function createGlobeSteps({
         crowd,
         ozone,
         forest,
+        belt,
         lightning,
         tsunamis,
         volcanoes,

@@ -1,0 +1,21 @@
+.bi-belt-legend {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+  padding: 0;
+  list-style: none;
+}
+.bi-belt-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.bi-belt-legend i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.bi-belt-legend[hidden] {
+  display: none;
+}
