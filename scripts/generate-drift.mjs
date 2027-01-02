@@ -17,6 +17,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { paintCountries } from './lib/country-grid.mjs';
 import sharp from 'sharp';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -69,17 +70,6 @@ const KEPT = 12;
 const REACH_KM = 1500;
 const KM_PER_DEGREE = 111.195;
 const STEP_MS = 5 * 86_400_000;
-/** Des côtes lointaines que Natural Earth range sous leur pays : leur code à elles, et leur cadre (sud, nord, ouest, est). */
-const OVERSEAS = [
-  ['GF', 2, 6, -55, -51],
-  ['MQ', 14.2, 15, -61.4, -60.6],
-  ['GP', 15.7, 16.7, -62, -60.9],
-  ['RE', -21.6, -20.7, 55, 56],
-  ['YT', -13.2, -12.5, 44.9, 45.4],
-  ['IC', 27, 30, -19, -13],
-  ['SJ', 70, 82, -10, 35],
-];
-const OWNERS = { IC: 'ES', SJ: 'NO' };
 /** Les terres : des mailles d'un quart de degré, terre dès que la moitié l'est. */
 const LAND_PER_DEGREE = 4;
 const FINE = 4;
@@ -272,67 +262,11 @@ for (let cell = 0; cell < cells; cell++) {
 
 // --- Les terres et leur pays : le trait des côtes coupé par des lignes fines, puis ramené au quart de degré.
 const world = JSON.parse(await cached('countries.geojson', COASTS));
-const countries = [];
 const landColumns = COLUMNS * LAND_PER_DEGREE;
 const landRows = ROWS * LAND_PER_DEGREE;
 const fineColumns = landColumns * FINE;
 const fineRows = landRows * FINE;
-const fine = new Uint8Array(fineColumns * fineRows);
-for (const { properties, geometry } of world.features) {
-  const code = [properties.ISO_A2_EH, properties.ISO_A2].find((value) =>
-    /^[A-Z]{2}$/.test(value)
-  );
-  let index = 255;
-  if (code) {
-    if (!countries.includes(code)) countries.push(code);
-    index = countries.indexOf(code) + 1;
-  }
-  const polygons =
-    geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
-  for (const rings of polygons) {
-    const lats = rings[0].map(([, lat]) => lat);
-    const lons = rings[0].map(([lon]) => lon);
-    const far = OVERSEAS.find(
-      ([own, south, north, west, east]) =>
-        code === (OWNERS[own] ?? 'FR') &&
-        Math.min(...lats) > south &&
-        Math.max(...lats) < north &&
-        Math.min(...lons) > west &&
-        Math.max(...lons) < east &&
-        (own !== 'SJ' || Math.min(...lats) > 72 || Math.max(...lons) < 0)
-    )?.[0];
-    if (far && !countries.includes(far)) countries.push(far);
-    const ink = far ? countries.indexOf(far) + 1 : index;
-    const from = Math.max(
-      0,
-      Math.floor(((Math.min(...lats) + 90) * fineRows) / 180)
-    );
-    const to = Math.min(
-      fineRows - 1,
-      Math.ceil(((Math.max(...lats) + 90) * fineRows) / 180)
-    );
-    for (let r = from; r <= to; r++) {
-      const lat = ((r + 0.5) * 180) / fineRows - 90;
-      const cuts = [];
-      for (const ring of rings)
-        for (let i = 1; i < ring.length; i++) {
-          const [x0, y0] = ring[i - 1];
-          const [x1, y1] = ring[i];
-          if (y0 > lat !== y1 > lat)
-            cuts.push(x0 + ((lat - y0) / (y1 - y0)) * (x1 - x0));
-        }
-      cuts.sort((a, b) => a - b);
-      for (let i = 0; i + 1 < cuts.length; i += 2)
-        for (
-          let c = Math.ceil(((cuts[i] + 180) * fineColumns) / 360 - 0.5);
-          c < ((cuts[i + 1] + 180) * fineColumns) / 360 - 0.5;
-          c++
-        )
-          fine[r * fineColumns + ((c + fineColumns) % fineColumns)] = ink;
-    }
-  }
-}
-if (countries.length > 250) throw new Error('trop de pays pour un octet');
+const { countries, paint: fine } = paintCountries(world, fineColumns, fineRows);
 const lands = new Uint8Array(landColumns * landRows);
 for (let r = 0; r < landRows; r++)
   for (let c = 0; c < landColumns; c++) {

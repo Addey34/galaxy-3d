@@ -614,6 +614,47 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showLights"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "world",
+                  "china",
+                  "india",
+                  "koreas",
+                  "syria",
+                  "ukraine",
+                  "france"
+                ]
+              },
+              "from": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "change": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "view",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showRedSpot"
               },
               "size": {

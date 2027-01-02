@@ -27,6 +27,7 @@ import type { PeopleLayer } from './peopleLayer';
 import type { RainLayer } from './rainLayer';
 import type { OceanFloorLayer } from './oceanFloorLayer';
 import type { RedSpotLayer } from './redSpotLayer';
+import type { NightLightsLayer } from './nightLightsLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -46,6 +47,7 @@ export type GlobeStepName =
   | 'showRain'
   | 'drainOcean'
   | 'showRedSpot'
+  | 'showLights'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -91,6 +93,7 @@ export function createGlobeSteps({
   let rain: RainLayer | undefined;
   let ocean: OceanFloorLayer | undefined;
   let redSpot: RedSpotLayer | undefined;
+  let lights: NightLightsLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -142,6 +145,19 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    showLights: async ({ view, from, to, change }, again) => {
+      const run = signal();
+      const chunk = await import('./nightLightsLayer').catch(() => null);
+      lights ??= chunk?.nightLightsLayer(globeEnvironment);
+      const file = await lights?.load().catch(() => null);
+      if (!chunk || !file || run.cancelled) return false;
+      if (!again)
+        lights!.show(file, change ? to : from, { since: change ? from : null });
+      const arrived = await placeDive.dive(chunk.lightsDive(view, 'caption'));
+      // Les années ne défilent qu'une fois arrivé, sinon on les manquerait en route.
+      if (arrived && !run.cancelled && !change && to !== from) lights!.play(to);
+      return arrived;
     },
     showRedSpot: async ({ size }) => {
       const run = signal();
@@ -409,6 +425,7 @@ export function createGlobeSteps({
         rain,
         ocean,
         redSpot,
+        lights,
         lightning,
         tsunamis,
         volcanoes,

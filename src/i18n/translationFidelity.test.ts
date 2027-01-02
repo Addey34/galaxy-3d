@@ -73,6 +73,9 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   'sea.pause': '« pause » est le même mot en français',
   'devils.time':
     'une heure et des minutes : l’espagnol les écrit comme l’anglais',
+  'lights.now': 'qui, quand, combien : la même mise en forme',
+  'lights.period': 'deux années',
+  'lights.change': 'deux périodes et une flèche',
   'gravity.plate': 'un lieu et un poids : la même mise en forme',
   'drift.country': 'un pays et un nombre : la même mise en forme',
   'compass.plate': 'une année et une direction : la même mise en forme',

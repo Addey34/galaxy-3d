@@ -2024,6 +2024,7 @@ export default defineConfig({
               url.pathname.startsWith('/assets/population/') ||
               url.pathname.startsWith('/assets/rivers/') ||
               url.pathname.startsWith('/assets/ocean-floor/') ||
+              url.pathname.startsWith('/assets/night-lights/') ||
               url.pathname.startsWith('/assets/tsunamis/') ||
               url.pathname.startsWith('/assets/ancient-earth/') ||
               url.pathname.startsWith('/assets/mars-sky/') ||

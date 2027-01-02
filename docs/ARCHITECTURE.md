@@ -11634,6 +11634,16 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Les lumières de la nuit depuis 1992 (lot 84, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `night-lights` (étape `showLights`) : onze périodes qui se fondent l'une dans l'autre, une comparaison (jaune : plus éclairé, bleu : plus sombre, gris : éclairé sans grand changement), et la lumière d'un pays touché, en onze barres.
+
+**Les données** (`scripts/generate-night-lights.mjs`) : une image par période, chargée quand on la demande (trois au plus en mémoire graphique), un octet par case de 5 minutes d'arc, racine de la lumière. L'horloge de lecture attend les images. La comparaison porte sur la PART de lumière gagnée ou perdue, pas sur l'écart brut : sans cela, une ville qui perd un cinquième ne se voit pas à côté d'une ville neuve.
+
+**Les pays** sont tracés par `scripts/lib/country-grid.mjs`, commun avec `drift:generate`. Une case de mer voisine d'une terre compte avec elle (les ports). La Crimée, que Natural Earth range en Russie, n'est comptée à personne.
+
+**Ce qui n'est pas sûr, et qui est dit** : le total mondial dépend des équipes (ce relevé double là où un autre trouve au moins 49 %), et ces satellites ne voient pas le bleu des LED.
+
 ## La Grande Tache rouge rétrécit (lot 83, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de Jupiter et la visite `shrinking-red-spot` (étape `showRedSpot`) : la largeur de la Tache à sept dates, posée sur la planète, avec autant de Terres qu'elle en contient, à la même échelle. Pour 2015, 2020 et 2025, la carte de Hubble de cette année-là.

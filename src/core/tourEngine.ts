@@ -11,6 +11,7 @@ import type { PeopleView } from './population';
 import type { RainPlaceId } from './rivers';
 import type { OceanView } from './oceanFloor';
 import type { RedSpotId } from './redSpot';
+import type { LightView } from './nightLights';
 import type { CompassPlaceId } from './magneticPole';
 import type { IcePole } from './seaIce';
 import type { WarmingPlaceId } from './warming';
@@ -112,6 +113,14 @@ export type TourStep =
   /** Un séisme de la Lune ou de Mars, nommé comme dans le relevé livré. */
   | { kind: 'showQuakes'; world: 'moon' | 'mars'; quake: string }
   | { kind: 'showVolcanoes'; volcano?: string | undefined }
+  /** Les lumières de la nuit, d'une période à une autre ; `change` : seulement ce qui s'est allumé ou éteint. */
+  | {
+      kind: 'showLights';
+      view: LightView;
+      from: number;
+      to: number;
+      change?: boolean;
+    }
   /** La largeur de la Grande Tache rouge cette année-là, posée sur Jupiter. */
   | { kind: 'showRedSpot'; size: RedSpotId }
   /** La mer qui descend (ou remonte) de `from` à `to`, en mètres sous celle d'aujourd'hui, vue d'ici. */
@@ -266,7 +275,8 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
       step.kind === 'showPeople' ||
       step.kind === 'showRain' ||
       step.kind === 'drainOcean' ||
-      step.kind === 'showRedSpot'
+      step.kind === 'showRedSpot' ||
+      step.kind === 'showLights'
     )
       names.add('earth');
     if (step.kind === 'showLightning' || step.kind === 'showGravity')
@@ -376,6 +386,11 @@ export interface TourRuntimeHost {
   /** Montre la foudre de ce monde, et s'en approche. */
   showLightning(
     view: Omit<Extract<TourStep, { kind: 'showLightning' }>, 'kind'>
+  ): Promise<boolean>;
+  /** Montre les lumières de la nuit, d'une période à une autre. */
+  showLights(
+    view: { view: LightView; from: number; to: number; change?: boolean },
+    again: boolean
   ): Promise<boolean>;
   /** Montre la Grande Tache rouge à sa taille de cette année-là. */
   showRedSpot(view: { size: RedSpotId }): Promise<boolean>;
@@ -754,6 +769,7 @@ export async function runTour(
       case 'showRain':
       case 'drainOcean':
       case 'showRedSpot':
+      case 'showLights':
       case 'showLightning':
       case 'showAncientEarth':
       case 'showPlates':
@@ -828,48 +844,54 @@ export async function runTour(
                                                   )
                                                 : step.kind === 'showRedSpot'
                                                   ? host.showRedSpot(step)
-                                                  : step.kind === 'showMoonHeat'
-                                                    ? host.showMoonHeat(
-                                                        step.view
+                                                  : step.kind === 'showLights'
+                                                    ? host.showLights(
+                                                        step,
+                                                        attempt > 0
                                                       )
                                                     : step.kind ===
-                                                        'showDustDevils'
-                                                      ? host.showDustDevils(
+                                                        'showMoonHeat'
+                                                      ? host.showMoonHeat(
                                                           step.view
                                                         )
                                                       : step.kind ===
-                                                          'showLaunches'
-                                                        ? host.showLaunches(
-                                                            step,
-                                                            attempt > 0
+                                                          'showDustDevils'
+                                                        ? host.showDustDevils(
+                                                            step.view
                                                           )
                                                         : step.kind ===
-                                                            'showSeaLevel'
-                                                          ? host.showSeaLevel(
+                                                            'showLaunches'
+                                                          ? host.showLaunches(
                                                               step,
                                                               attempt > 0
                                                             )
                                                           : step.kind ===
-                                                              'showLightning'
-                                                            ? host.showLightning(
-                                                                step
+                                                              'showSeaLevel'
+                                                            ? host.showSeaLevel(
+                                                                step,
+                                                                attempt > 0
                                                               )
                                                             : step.kind ===
-                                                                'showAncientEarth'
-                                                              ? host.showAncientEarth(
-                                                                  step,
-                                                                  attempt > 0
+                                                                'showLightning'
+                                                              ? host.showLightning(
+                                                                  step
                                                                 )
                                                               : step.kind ===
-                                                                  'showPlates'
-                                                                ? host.showPlates(
-                                                                    step.place
+                                                                  'showAncientEarth'
+                                                                ? host.showAncientEarth(
+                                                                    step,
+                                                                    attempt > 0
                                                                   )
-                                                                : host.showEvents(
-                                                                    step.layer,
-                                                                    step.dive,
-                                                                    step.frameKm
-                                                                  )))
+                                                                : step.kind ===
+                                                                    'showPlates'
+                                                                  ? host.showPlates(
+                                                                      step.place
+                                                                    )
+                                                                  : host.showEvents(
+                                                                      step.layer,
+                                                                      step.dive,
+                                                                      step.frameKm
+                                                                    )))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

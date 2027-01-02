@@ -1,0 +1,43 @@
+.bi-lights-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 64px;
+  margin: var(--sp-2) 0 2px;
+}
+.bi-lights-bars[hidden],
+.bi-lights-legend[hidden],
+.bi-lights-ends[hidden] {
+  display: none;
+}
+.bi-lights-bars span {
+  flex: 1;
+  min-height: 1px;
+  border-radius: 3px 3px 0 0;
+  background: #8a6a34;
+}
+.bi-lights-bars .bi-lights-now {
+  background: #ffc23d;
+}
+.bi-lights-ends {
+  display: flex;
+  justify-content: space-between;
+}
+.bi-lights-legend {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-1) 0 var(--sp-2);
+  padding: 0;
+  list-style: none;
+}
+.bi-lights-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.bi-lights-legend i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}

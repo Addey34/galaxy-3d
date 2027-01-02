@@ -1,0 +1,140 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "night-lights",
+  "title": {
+    "en": "The lights of the night",
+    "fr": "Les lumières de la nuit",
+    "es": "Las luces de la noche",
+    "pt-BR": "As luzes da noite"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showLights",
+      "view": "world",
+      "from": 0,
+      "to": 10
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This is the Earth at night. Almost every bright dot is a town. Watch the years go by, from 1992 to today: the night is filling with light.",
+        "fr": "Voici la Terre la nuit. Presque chaque point brillant est une ville. Regardez passer les années, de 1992 à aujourd’hui : la nuit se remplit de lumière.",
+        "es": "Esta es la Tierra de noche. Casi cada punto brillante es una ciudad. Mire pasar los años, de 1992 a hoy: la noche se llena de luz.",
+        "pt-BR": "Esta é a Terra à noite. Quase cada ponto brilhante é uma cidade. Veja os anos passarem, de 1992 até hoje: a noite se enche de luz."
+      }
+    },
+    {
+      "kind": "showLights",
+      "view": "china",
+      "from": 0,
+      "to": 10
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "China gives ten times more light than thirty years ago. Its cities have grown until they touch each other.",
+        "fr": "La Chine donne dix fois plus de lumière qu’il y a trente ans. Ses villes ont grandi jusqu’à se toucher.",
+        "es": "China da diez veces más luz que hace treinta años. Sus ciudades han crecido hasta tocarse.",
+        "pt-BR": "A China dá dez vezes mais luz do que há trinta anos. Suas cidades cresceram até se tocarem."
+      }
+    },
+    {
+      "kind": "showLights",
+      "view": "india",
+      "from": 0,
+      "to": 10,
+      "change": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "India, with new lights in yellow. Electricity has reached villages that had none. The country shines six times more.",
+        "fr": "L’Inde, avec les lumières nouvelles en jaune. L’électricité est arrivée dans des villages qui n’en avaient pas. Le pays brille six fois plus.",
+        "es": "La India, con las luces nuevas en amarillo. La electricidad ha llegado a pueblos que no la tenían. El país brilla seis veces más.",
+        "pt-BR": "A Índia, com as luzes novas em amarelo. A eletricidade chegou a aldeias que não a tinham. O país brilha seis vezes mais."
+      }
+    },
+    {
+      "kind": "showLights",
+      "view": "koreas",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "South Korea shines. Just above it, North Korea is almost black: it gives more than fifty times less light. The border can be seen from space.",
+        "fr": "La Corée du Sud brille. Juste au-dessus, la Corée du Nord est presque noire : elle donne plus de cinquante fois moins de lumière. La frontière se voit de l’espace.",
+        "es": "Corea del Sur brilla. Justo encima, Corea del Norte está casi negra: da más de cincuenta veces menos luz. La frontera se ve desde el espacio.",
+        "pt-BR": "A Coreia do Sul brilha. Logo acima, a Coreia do Norte é quase preta: dá mais de cinquenta vezes menos luz. A fronteira pode ser vista do espaço."
+      }
+    },
+    {
+      "kind": "showLights",
+      "view": "syria",
+      "from": 5,
+      "to": 7,
+      "change": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Syria went to war in 2011. In blue, the lights that went out. More than two thirds of its light disappeared.",
+        "fr": "En 2011, la Syrie entre en guerre. En bleu, les lumières qui se sont éteintes. Plus des deux tiers de sa lumière ont disparu.",
+        "es": "En 2011, Siria entra en guerra. En azul, las luces que se apagaron. Desaparecieron más de dos tercios de su luz.",
+        "pt-BR": "Em 2011, a Síria entra em guerra. Em azul, as luzes que se apagaram. Mais de dois terços de sua luz desapareceram."
+      }
+    },
+    {
+      "kind": "showLights",
+      "view": "ukraine",
+      "from": 9,
+      "to": 10,
+      "change": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Ukraine, after the invasion of 2022. Power plants were destroyed, towns switched off their street lights, and many people fled.",
+        "fr": "L’Ukraine, après l’invasion de 2022. Des centrales électriques ont été détruites, des villes ont éteint leurs rues, et beaucoup de gens ont fui.",
+        "es": "Ucrania, tras la invasión de 2022. Se destruyeron centrales eléctricas, las ciudades apagaron sus calles y mucha gente huyó.",
+        "pt-BR": "A Ucrânia, depois da invasão de 2022. Usinas elétricas foram destruídas, cidades apagaram suas ruas, e muita gente fugiu."
+      }
+    },
+    {
+      "kind": "showLights",
+      "view": "france",
+      "from": 9,
+      "to": 10,
+      "change": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Going dark can also be a choice. In France, many towns now switch off their street lights in the middle of the night, to save energy and let animals live in the dark.",
+        "fr": "S’éteindre peut aussi être un choix. En France, beaucoup de communes éteignent maintenant leurs rues au milieu de la nuit, pour économiser l’énergie et laisser les animaux vivre dans le noir.",
+        "es": "Apagarse también puede ser una elección. En Francia, muchos municipios apagan ahora sus calles en mitad de la noche, para ahorrar energía y dejar que los animales vivan a oscuras.",
+        "pt-BR": "Apagar também pode ser uma escolha. Na França, muitos municípios agora apagam suas ruas no meio da noite, para economizar energia e deixar os animais viverem no escuro."
+      }
+    },
+    {
+      "kind": "showLights",
+      "view": "world",
+      "from": 10,
+      "to": 10
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Because of all this light, more than one person in three can no longer see the Milky Way from home. Can you?",
+        "fr": "À cause de toute cette lumière, plus d’une personne sur trois ne voit plus la Voie lactée de chez elle. Et vous ?",
+        "es": "Por culpa de toda esta luz, más de una persona de cada tres ya no ve la Vía Láctea desde su casa. ¿Y usted?",
+        "pt-BR": "Por causa de toda essa luz, mais de uma pessoa em cada três já não vê a Via Láctea de casa. E você?"
+      }
+    }
+  ]
+}

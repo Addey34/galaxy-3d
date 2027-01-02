@@ -748,6 +748,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'une hauteur en mètres ou en pieds, partagée par le niveau de la mer et le fond des océans (lot 82).',
   },
   {
+    chunk: 'nightLightsLayer',
+    reason:
+      'les lumières de la nuit depuis 1992 (lot 84), importées par un bloc de la fiche de la Terre et par une visite.',
+  },
+  {
     chunk: 'redSpot',
     reason:
       'les largeurs de la Grande Tache rouge (lot 83), partagées par la couche, le bloc de Jupiter et les étapes de visite.',
