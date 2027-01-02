@@ -150,6 +150,9 @@ export function reachesAGestureCaption(index: number): boolean {
  */
 export function defineRegistryTours(group: 1 | 2 | 3 | 4): void {
   test.describe(`every tour of the registry (group ${group} of 4)`, () => {
+    // Ces tests jugent le câblage (la visite part, son compte est juste, elle se ferme), pas l'image : en rendu logiciel, 800 x 450 les joue
+    // deux fois plus vite que 1024 x 576 (dix visites : 3,2 min puis 1,5). L'image du bureau est jugée par les autres fichiers de visites.
+    test.use({ viewport: { width: 800, height: 450 } });
     installTourHooks();
     for (const [index, id] of ORDER.entries()) {
       if (index % 4 !== group - 1) continue;
