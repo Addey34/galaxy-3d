@@ -3139,6 +3139,37 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cada punto se leyó en el mapa del estudio. Las sondas no miran todos los lugares por igual: un vacío no prueba que no los haya.',
   'devils.hours':
     'Viven de día: se ven de {first} a {last}, sobre todo entre {from} y {to}, cuando el Sol está alto.',
+  'drift.label': 'Una botella en el mar',
+  'drift.lead':
+    'Toque el mar: 200 botellas salen de allí. Cada una avanza a saltos de diez días, y cada salto es un trayecto que una boya de verdad hizo en esas aguas.',
+  'drift.show': 'Mostrar las botellas',
+  'drift.pick': 'Lanzarlas desde',
+  'drift.pick.none': 'Elija un lugar, o toque el mar',
+  'drift.time': 'Tiempo en el mar',
+  'drift.play': 'Dejarlas a la deriva',
+  'drift.now': 'Botellas en la costa después de {time}: {count} de {all}.',
+  'drift.plate': '{time}: {count} de {all} en la costa',
+  'drift.country': '{country}: {count}',
+  'drift.arrived': '{country}, tras {time}',
+  'drift.coast': 'Una costa remota',
+  'drift.far':
+    'La línea blanca sigue a la primera que termina un gran viaje: {country}, tras {time}.',
+  'drift.none': 'En diez años, ninguna llega a una costa lejana.',
+  'drift.nowhere': 'Tierra, o aguas que ninguna boya ha cruzado',
+  'drift.place.florida': 'Miami, en Florida',
+  'drift.place.ducks': 'Los patos perdidos, en el norte del Pacífico',
+  'drift.place.paula': 'La botella de 1886, frente a Australia',
+  'drift.place.patch': 'La isla de basura del Pacífico',
+  'drift.story.florida':
+    'Una niña de Florida lanzó una botella entre Miami y las Bahamas. Dos años después, alguien la recogió en una playa de Normandía, en Francia.',
+  'drift.story.ducks':
+    'En enero de 1992, un carguero perdió aquí 28.800 juguetes de baño: patos, tortugas, castores y ranas. Los primeros aparecieron en Alaska en noviembre.',
+  'drift.story.paula':
+    'El 12 de junio de 1886, un velero alemán lanzó aquí una botella para estudiar las corrientes. Apareció en la arena de Australia casi 132 años después. La mayoría de las nuestras se van hacia África.',
+  'drift.story.patch':
+    'Aquí las corrientes giran en un gran círculo y retienen lo que flota: la basura se acumula aquí. Después de diez años, la mayoría de las botellas siguen en el mar.',
+  'drift.note':
+    'Los saltos vienen de {buoys} boyas seguidas desde {first}. Nuestras botellas nunca se hunden; una de verdad puede llenarse o romperse.',
   'compass.label': 'El polo Norte que se pasea',
   'compass.lead':
     'Una brújula no señala el polo Norte. Sigue el campo magnético de la Tierra, y este nunca se está quieto. Toque el globo para poner allí una brújula.',

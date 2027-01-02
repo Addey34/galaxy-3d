@@ -3131,6 +3131,37 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'drift.label': 'A bottle in the sea',
+  'drift.lead':
+    'Touch the sea: 200 bottles set off from there. Each one moves in hops of ten days, and every hop is a trip that a real buoy made in those waters.',
+  'drift.show': 'Show the bottles',
+  'drift.pick': 'Throw them from',
+  'drift.pick.none': 'Choose a place, or touch the sea',
+  'drift.time': 'Time at sea',
+  'drift.play': 'Let them drift',
+  'drift.now': 'Bottles ashore after {time}: {count} out of {all}.',
+  'drift.plate': '{time}: {count} of {all} ashore',
+  'drift.country': '{country}: {count}',
+  'drift.arrived': '{country}, after {time}',
+  'drift.coast': 'A remote coast',
+  'drift.far':
+    'The white line follows the first one to finish a great voyage: {country}, after {time}.',
+  'drift.none': 'In ten years, none of them lands far from here.',
+  'drift.nowhere': 'Land, or waters no buoy has crossed',
+  'drift.place.florida': 'Miami, in Florida',
+  'drift.place.ducks': 'The lost ducks, in the North Pacific',
+  'drift.place.paula': 'The bottle of 1886, off Australia',
+  'drift.place.patch': 'The garbage patch of the Pacific',
+  'drift.story.florida':
+    'A girl from Florida threw a bottle between Miami and the Bahamas. Two years later, someone picked it up on a beach in Normandy, in France.',
+  'drift.story.ducks':
+    'In January 1992, a ship lost 28,800 bath toys here: ducks, turtles, beavers and frogs. The first ones were found in Alaska in November.',
+  'drift.story.paula':
+    'On June 12, 1886, a German sailing ship threw a bottle overboard here to study the currents. It was found in the sand of Australia nearly 132 years later. Most of ours leave for Africa.',
+  'drift.story.patch':
+    'Here the currents turn in a great circle and hold on to whatever floats: garbage gathers here. After ten years, most of the bottles are still at sea.',
+  'drift.note':
+    'The hops come from {buoys} buoys followed since {first}. Our bottles never sink; a real one can fill up, or break.',
   'compass.label': 'The wandering North Pole',
   'compass.lead':
     'A compass does not point to the North Pole. It follows the magnetic field of the Earth, and that one never stays still. Touch the globe to put a compass there.',

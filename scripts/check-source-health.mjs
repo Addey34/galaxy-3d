@@ -227,6 +227,30 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `drift:generate` lit (lot 77). */
+export const DRIFT_PAGES = [
+  {
+    url: 'https://erddap.aoml.noaa.gov/gdp/erddap/info/drifter_6hour_qc/index.html',
+    word: 'Global Drifter Program',
+  },
+  {
+    url: 'https://wsvn.com/news/local/2015-message-in-a-bottle-written-by-palmetto-bay-girl-reaches-france/',
+    word: 'Normandy, France',
+  },
+  {
+    url: 'https://en.wikipedia.org/wiki/Friendly_Floatees_spill',
+    word: '28,800',
+  },
+  {
+    url: 'https://visit.museum.wa.gov.au/learn/news-stories/132-year-old-message-bottle-found-on-wa-beach',
+    word: '12 June 1886',
+  },
+  {
+    url: 'https://marinedebris.noaa.gov/discover-marine-debris/garbage-patches',
+    word: 'gyres',
+  },
+];
+
 /** Ce que `magneticpole:generate` lit (lot 76). */
 export const MAGNETIC_PAGES = [
   {
@@ -627,6 +651,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...DRIFT_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'bouteilles à la mer',
   })),
   ...MAGNETIC_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1224,6 +1253,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...DRIFT_PAGES,
     ...MAGNETIC_PAGES,
     ...SEA_ICE_PAGES,
     ...WARMING_PAGES,

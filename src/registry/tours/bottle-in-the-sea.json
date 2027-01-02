@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "bottle-in-the-sea",
+  "title": {
+    "en": "A bottle in the sea",
+    "fr": "Une bouteille à la mer",
+    "es": "Una botella en el mar",
+    "pt-BR": "Uma garrafa no mar"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showDrift",
+      "place": "florida",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "A girl from Florida threw a bottle into the sea. Two years later, it was picked up in Normandy, in France. Let us throw 200 from the same waters. The Gulf Stream takes them north, and they scatter.",
+        "fr": "Une fillette de Floride a lancé une bouteille à la mer. Deux ans plus tard, on l’a ramassée en Normandie. Lançons-en 200 des mêmes eaux. Le Gulf Stream les emporte vers le nord, puis elles s’éparpillent.",
+        "es": "Una niña de Florida lanzó una botella al mar. Dos años después, apareció en Normandía, en Francia. Lancemos 200 desde las mismas aguas. La corriente del Golfo las lleva hacia el norte, y luego se dispersan.",
+        "pt-BR": "Uma menina da Flórida lançou uma garrafa ao mar. Dois anos depois, ela foi apanhada na Normandia, na França. Lancemos 200 das mesmas águas. A corrente do Golfo as leva para o norte, e depois elas se espalham."
+      }
+    },
+    {
+      "kind": "showDrift",
+      "place": "florida",
+      "months": 14
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The first one reaches Europe after 13 months: follow the white line. Each hop of this voyage was really made by a buoy. But many go nowhere: one in four is already back on a beach in the United States.",
+        "fr": "La première touche l’Europe après 13 mois : suivez le trait blanc. Chaque bond de ce voyage a vraiment été fait par une bouée. Mais beaucoup ne vont nulle part : une sur quatre est déjà revenue sur une plage des États-Unis.",
+        "es": "La primera llega a Europa después de 13 meses: siga la línea blanca. Cada salto de este viaje lo hizo de verdad una boya. Pero muchas no van a ninguna parte: una de cada cuatro ya ha vuelto a una playa de Estados Unidos.",
+        "pt-BR": "A primeira chega à Europa depois de 13 meses: siga a linha branca. Cada salto desta viagem foi feito de verdade por uma boia. Mas muitas não vão a lugar nenhum: uma em cada quatro já voltou a uma praia dos Estados Unidos."
+      }
+    },
+    {
+      "kind": "showDrift",
+      "place": "ducks",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In January 1992, a ship lost 28,800 bath toys here. Scientists used them to follow the currents: the first ones were found in Alaska after 10 months. Our first bottle takes 11.",
+        "fr": "En janvier 1992, un cargo a perdu ici 28 800 jouets de bain. Des savants s’en sont servis pour suivre les courants : on a trouvé les premiers en Alaska après 10 mois. Notre première bouteille en met 11.",
+        "es": "En enero de 1992, un carguero perdió aquí 28.800 juguetes de baño. Unos científicos los usaron para seguir las corrientes: los primeros aparecieron en Alaska después de 10 meses. Nuestra primera botella tarda 11.",
+        "pt-BR": "Em janeiro de 1992, um cargueiro perdeu aqui 28.800 brinquedos de banho. Cientistas os usaram para seguir as correntes: os primeiros foram encontrados no Alasca depois de 10 meses. A nossa primeira garrafa leva 11."
+      }
+    },
+    {
+      "kind": "showDrift",
+      "place": "paula",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "On June 12, 1886, a German sailing ship threw this bottle off Australia, to study the currents. It was found in the sand nearly 132 years later. Most of ours leave for Africa, on the other side of the ocean.",
+        "fr": "Le 12 juin 1886, un voilier allemand a jeté cette bouteille au large de l’Australie, pour étudier les courants. On ne l’a retrouvée dans le sable que près de 132 ans plus tard. La plupart des nôtres partent vers l’Afrique, de l’autre côté de l’océan.",
+        "es": "El 12 de junio de 1886, un velero alemán lanzó esta botella frente a Australia, para estudiar las corrientes. No apareció en la arena hasta casi 132 años después. La mayoría de las nuestras se van hacia África, al otro lado del océano.",
+        "pt-BR": "Em 12 de junho de 1886, um veleiro alemão lançou esta garrafa ao largo da Austrália, para estudar as correntes. Ela só foi encontrada na areia quase 132 anos depois. A maioria das nossas vai para a África, do outro lado do oceano."
+      }
+    },
+    {
+      "kind": "showDrift",
+      "place": "patch",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "And here, almost nothing gets out. The currents turn in a great circle and hold on to what floats: this is where garbage gathers. After ten years, more than eight bottles out of ten are still at sea. There are five such circles in the oceans.",
+        "fr": "Et ici, presque rien ne ressort. Les courants tournent en un grand cercle et retiennent ce qui flotte : c’est là que s’amassent les déchets. Après dix ans, plus de huit bouteilles sur dix sont encore en mer. Il y a cinq cercles comme celui-là dans les océans.",
+        "es": "Y aquí casi nada sale. Las corrientes giran en un gran círculo y retienen lo que flota: aquí se acumula la basura. Después de diez años, más de ocho botellas de cada diez siguen en el mar. Hay cinco círculos así en los océanos.",
+        "pt-BR": "E aqui quase nada sai. As correntes giram em um grande círculo e seguram o que flutua: é aqui que o lixo se acumula. Depois de dez anos, mais de oito garrafas em cada dez ainda estão no mar. Há cinco círculos como este nos oceanos."
+      }
+    }
+  ]
+}

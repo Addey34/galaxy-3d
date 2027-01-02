@@ -614,6 +614,38 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showDrift"
+              },
+              "place": {
+                "type": "string",
+                "enum": [
+                  "florida",
+                  "ducks",
+                  "paula",
+                  "patch"
+                ]
+              },
+              "months": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 119
+              },
+              "play": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "kind",
+              "place"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showMagneticPole"
               },
               "year": {

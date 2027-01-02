@@ -3117,6 +3117,37 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
   'devils.hours':
     'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
+  'drift.label': 'Uma garrafa no mar',
+  'drift.lead':
+    'Toque no mar: 200 garrafas partem dali. Cada uma avança em saltos de dez dias, e cada salto é um trajeto que uma boia de verdade fez nessas águas.',
+  'drift.show': 'Mostrar as garrafas',
+  'drift.pick': 'Lançá-las de',
+  'drift.pick.none': 'Escolha um lugar, ou toque no mar',
+  'drift.time': 'Tempo no mar',
+  'drift.play': 'Deixá-las à deriva',
+  'drift.now': 'Garrafas na costa depois de {time}: {count} de {all}.',
+  'drift.plate': '{time}: {count} de {all} na costa',
+  'drift.country': '{country}: {count}',
+  'drift.arrived': '{country}, após {time}',
+  'drift.coast': 'Uma costa remota',
+  'drift.far':
+    'A linha branca segue a primeira a terminar uma grande viagem: {country}, após {time}.',
+  'drift.none': 'Em dez anos, nenhuma chega a uma costa distante.',
+  'drift.nowhere': 'Terra, ou águas que nenhuma boia atravessou',
+  'drift.place.florida': 'Miami, na Flórida',
+  'drift.place.ducks': 'Os patos perdidos, no norte do Pacífico',
+  'drift.place.paula': 'A garrafa de 1886, ao largo da Austrália',
+  'drift.place.patch': 'A mancha de lixo do Pacífico',
+  'drift.story.florida':
+    'Uma menina da Flórida lançou uma garrafa entre Miami e as Bahamas. Dois anos depois, alguém a apanhou em uma praia da Normandia, na França.',
+  'drift.story.ducks':
+    'Em janeiro de 1992, um cargueiro perdeu aqui 28.800 brinquedos de banho: patos, tartarugas, castores e rãs. Os primeiros foram encontrados no Alasca em novembro.',
+  'drift.story.paula':
+    'Em 12 de junho de 1886, um veleiro alemão lançou aqui uma garrafa para estudar as correntes. Ela foi encontrada na areia da Austrália quase 132 anos depois. A maioria das nossas vai para a África.',
+  'drift.story.patch':
+    'Aqui as correntes giram em um grande círculo e seguram o que flutua: o lixo se acumula aqui. Depois de dez anos, a maioria das garrafas ainda está no mar.',
+  'drift.note':
+    'Os saltos vêm de {buoys} boias seguidas desde {first}. Nossas garrafas nunca afundam; uma de verdade pode se encher ou se quebrar.',
   'compass.label': 'O polo Norte que passeia',
   'compass.lead':
     'Uma bússola não aponta para o polo Norte. Ela segue o campo magnético da Terra, e este nunca fica parado. Toque no globo para colocar uma bússola ali.',

@@ -16,6 +16,7 @@ import { ERUPTION_VIEWS } from '@/core/eruptions';
 import { TOLD_SITES } from '@/core/launchSites';
 import { DEVIL_VIEWS } from '@/core/dustDevils';
 import { HEAT_VIEWS } from '@/core/moonHeat';
+import { DRIFT_PLACES } from '@/core/drift';
 import { COMPASS_PLACES } from '@/core/magneticPole';
 import { ICE_POLES } from '@/core/seaIce';
 import { WARMING_PLACES } from '@/core/warming';
@@ -298,6 +299,18 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showDrift` (lot 77) lance deux cents bouteilles du lieu `place` et les montre `months` mois après (sans lui, au départ) ; `play` : elles
+   * dérivent à partir de là. La Terre est déjà la cible. L'hôte efface tout à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showDrift'),
+      place: z.enum(DRIFT_PLACES),
+      months: z.number().int().min(0).max(119).optional(),
+      play: z.literal(true).optional(),
     })
     .strict(),
   /**

@@ -50,6 +50,8 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/newCraterLayer.ts': 'newCraterLayer',
   'ui/iceJetsBlock.ts': 'cardBlocks',
   'ui/tsunamisBlock.ts': 'cardBlocks',
+  'ui/driftBlock.ts': 'cardBlocks',
+  'ui/driftLayer.ts': 'driftLayer',
   'ui/magneticBlock.ts': 'cardBlocks',
   'ui/magneticLayer.ts': 'magneticLayer',
   'ui/seaIceBlock.ts': 'cardBlocks',

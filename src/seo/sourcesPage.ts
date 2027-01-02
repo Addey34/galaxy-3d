@@ -88,6 +88,7 @@ import { SEA_LEVEL_FILE } from './seaLevelFile';
 import { LAUNCH_FILE } from './launchFile';
 import { DUST_DEVIL_FILE } from './dustDevilFile';
 import { MOON_HEAT_FILE } from './moonHeatFile';
+import { DRIFT_FILE } from './driftFile';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
@@ -2583,6 +2584,52 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const driftRead = formatIsoDay(
+    DRIFT_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const driftNumber = (value: number): string =>
+    value.toLocaleString(INTL_LOCALE[locale]);
+  const buoys = driftNumber(DRIFT_FILE.buoys);
+  const driftHops = driftNumber(DRIFT_FILE.hops.measured);
+  const { first: driftFirst } = DRIFT_FILE;
+  const { kept: driftKept, days: driftDays } = DRIFT_FILE.hops;
+  const driftSource = link(
+    DRIFT_FILE.source,
+    'Lumpkin &amp; Centurioni, NOAA Global Drifter Program (CC BY 4.0)'
+  );
+  const driftLands = link('https://www.naturalearthdata.com/', 'Natural Earth');
+  const driftTales = DRIFT_FILE.places
+    .map(({ id, page }) =>
+      link(
+        page,
+        {
+          florida: 'WSVN',
+          ducks: 'Wikipedia',
+          paula: 'Western Australian Museum',
+          patch: 'NOAA Marine Debris Program',
+        }[id]
+      )
+    )
+    .join(', ');
+  sections.push(
+    docSection(
+      'drift',
+      L({
+        en: 'The bottles in the sea',
+        fr: 'Les bouteilles à la mer',
+        es: 'Las botellas en el mar',
+        'pt-BR': 'As garrafas no mar',
+      }),
+      `<p>${L({
+        en: `The voyages of the bottles are made from the tracks of ${buoys} drifting buoys followed by satellite since ${driftFirst}: ${driftSource}, read on ${driftRead}. Galaxy cut these tracks into ${driftHops} hops of ${driftDays} days and keeps ${driftKept} for each square of one degree of sea, first those of buoys that had lost the sea anchor holding them to the water below. A bottle draws one hop after another, and washes ashore as often as the buoys did there. The result shows what may happen, not what will: the hops of one voyage come from different buoys and different years, and a real bottle catches the wind in its own way. Coasts and countries: ${driftLands} (public domain). The stories come from: ${driftTales}.`,
+        fr: `Les voyages des bouteilles sont faits avec les trajets de ${buoys} bouées dérivantes suivies par satellite depuis ${driftFirst} : ${driftSource}, lu le ${driftRead}. Galaxy a coupé ces trajets en ${driftHops} bonds de ${driftDays} jours et en garde ${driftKept} par carré de mer d’un degré, d’abord ceux des bouées qui avaient perdu l’ancre flottante qui les tenait à l’eau du dessous. Une bouteille tire un bond après l’autre, et s’échoue aussi souvent que les bouées à cet endroit. Le résultat montre ce qui peut arriver, pas ce qui arrivera : les bonds d’un même voyage viennent de bouées et d’années différentes, et une vraie bouteille prend le vent à sa façon. Côtes et pays : ${driftLands} (domaine public). Les histoires viennent de : ${driftTales}.`,
+        es: `Los viajes de las botellas se hacen con los trayectos de ${buoys} boyas a la deriva seguidas por satélite desde ${driftFirst}: ${driftSource}, leído el ${driftRead}. Galaxy cortó esos trayectos en ${driftHops} saltos de ${driftDays} días y guarda ${driftKept} por cada cuadrado de mar de un grado, primero los de las boyas que habían perdido el ancla flotante que las sujetaba al agua de abajo. Una botella saca un salto tras otro, y llega a la costa tan a menudo como las boyas en ese lugar. El resultado muestra lo que puede pasar, no lo que pasará: los saltos de un mismo viaje vienen de boyas y años distintos, y una botella de verdad toma el viento a su manera. Costas y países: ${driftLands} (dominio público). Las historias vienen de: ${driftTales}.`,
+        'pt-BR': `As viagens das garrafas são feitas com os trajetos de ${buoys} boias à deriva seguidas por satélite desde ${driftFirst}: ${driftSource}, lido em ${driftRead}. O Galaxy cortou esses trajetos em ${driftHops} saltos de ${driftDays} dias e guarda ${driftKept} para cada quadrado de mar de um grau, primeiro os das boias que tinham perdido a âncora flutuante que as prendia à água de baixo. Uma garrafa sorteia um salto depois do outro, e chega à costa tantas vezes quanto as boias naquele lugar. O resultado mostra o que pode acontecer, não o que vai acontecer: os saltos de uma mesma viagem vêm de boias e anos diferentes, e uma garrafa de verdade pega o vento do seu jeito. Costas e países: ${driftLands} (domínio público). As histórias vêm de: ${driftTales}.`,
       })}</p>`
     )
   );
