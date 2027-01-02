@@ -520,6 +520,7 @@ export function setupTourPlayer(
       case 'showRedSpot':
       case 'showLights':
       case 'showCrowd':
+      case 'showOzone':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -875,6 +876,7 @@ export function setupTourPlayer(
       showRedSpot: onGlobe('showRedSpot'),
       showLights: onGlobe('showLights'),
       showCrowd: onGlobe('showCrowd'),
+      showOzone: onGlobe('showOzone'),
       showMoonHeat: onGlobe('showMoonHeat'),
       showDustDevils: onGlobe('showDustDevils'),
       showLaunches: onGlobe('showLaunches'),

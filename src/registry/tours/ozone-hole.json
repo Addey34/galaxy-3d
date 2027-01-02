@@ -1,0 +1,95 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "ozone-hole",
+  "title": {
+    "en": "The hole in the ozone layer",
+    "fr": "Le trou dans la couche d’ozone",
+    "es": "El agujero de la capa de ozono",
+    "pt-BR": "O buraco na camada de ozônio"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showOzone",
+      "view": "before"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "High above us, a gas stops most of the harmful rays of the Sun: ozone. At ground level, all of it would make a layer only 3 mm (0.12 inch) thick. Here it is over the South Pole in spring 1979: it covers everything.",
+        "fr": "Très haut au-dessus de nous, un gaz arrête la plupart des rayons dangereux du Soleil : l’ozone. Au niveau du sol, il ne ferait qu’une couche de 3 mm (0,12 pouce). Le voici au-dessus du pôle Sud, au printemps 1979 : il couvre tout.",
+        "es": "Muy por encima de nosotros, un gas detiene la mayoría de los rayos dañinos del Sol: el ozono. Al nivel del suelo, formaría una capa de solo 3 mm (0,12 pulgadas). Aquí está sobre el Polo Sur, en la primavera de 1979: lo cubre todo.",
+        "pt-BR": "Bem acima de nós, um gás detém a maioria dos raios nocivos do Sol: o ozônio. Ao nível do chão, ele formaria uma camada de apenas 3 mm (0,12 polegada). Aqui está ele sobre o Polo Sul, na primavera de 1979: cobre tudo."
+      }
+    },
+    {
+      "kind": "showOzone",
+      "view": "alarm"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1985. Three British scientists raise the alarm: every spring, the ozone goes away. In purple, circled in white, the hole. The cause: gases from refrigerators and spray cans, which climb up there and destroy it.",
+        "fr": "1985. Trois scientifiques britanniques donnent l’alerte : chaque printemps, l’ozone s’en va. En violet, entouré de blanc, le trou. La cause : des gaz de réfrigérateurs et de bombes aérosols, qui montent là-haut et le détruisent.",
+        "es": "1985. Tres científicos británicos dan la alerta: cada primavera, el ozono se va. En morado, rodeado de blanco, el agujero. La causa: gases de refrigeradores y aerosoles, que suben hasta allí y lo destruyen.",
+        "pt-BR": "1985. Três cientistas britânicos dão o alerta: toda primavera, o ozônio vai embora. Em roxo, contornado de branco, o buraco. A causa: gases de geladeiras e aerossóis, que sobem até lá e o destroem."
+      }
+    },
+    {
+      "kind": "showOzone",
+      "view": "before",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In 1987, countries sign a treaty in Montreal to stop making these gases. In the end, every country in the world joins. Watch the years go by: the hole widens until about 2000, then stops growing.",
+        "fr": "En 1987, des pays signent un traité à Montréal pour arrêter de fabriquer ces gaz. Tous les pays du monde finissent par le rejoindre. Regardez passer les années : le trou s’élargit jusque vers 2000, puis cesse de grandir.",
+        "es": "En 1987, varios países firman un tratado en Montreal para dejar de fabricar esos gases. Al final, se unen todos los países del mundo. Mire pasar los años: el agujero se ensancha hasta cerca de 2000 y luego deja de crecer.",
+        "pt-BR": "Em 1987, vários países assinam um tratado em Montreal para parar de fabricar esses gases. No fim, todos os países do mundo aderem. Veja os anos passarem: o buraco se alarga até por volta de 2000 e depois para de crescer."
+      }
+    },
+    {
+      "kind": "showOzone",
+      "view": "record"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "September 9, 2000: the largest hole ever seen, almost the size of Africa. In the middle, the pole is still in the dark: the satellite needs sunlight and sees nothing there.",
+        "fr": "Le 9 septembre 2000 : le plus grand trou jamais vu, presque la taille de l’Afrique. Au milieu, le pôle est encore dans la nuit : le satellite a besoin du Soleil et n’y voit rien.",
+        "es": "9 de septiembre de 2000: el agujero más grande jamás visto, casi del tamaño de África. En el centro, el polo sigue en la oscuridad: el satélite necesita la luz del Sol y no ve nada allí.",
+        "pt-BR": "9 de setembro de 2000: o maior buraco já visto, quase do tamanho da África. No meio, o polo ainda está no escuro: o satélite precisa da luz do Sol e não vê nada ali."
+      }
+    },
+    {
+      "kind": "showOzone",
+      "view": "split"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "September 24, 2002: unusual winds and warmth, high in the air, cut the hole in two. From one year to the next, the weather up there makes it larger or smaller.",
+        "fr": "Le 24 septembre 2002 : des vents et une chaleur inhabituels, très haut dans l’air, coupent le trou en deux. D’une année à l’autre, le temps qu’il fait là-haut le rend plus grand ou plus petit.",
+        "es": "24 de septiembre de 2002: vientos y un calor inusuales, muy alto en el aire, parten el agujero en dos. De un año a otro, el tiempo allí arriba lo hace más grande o más pequeño.",
+        "pt-BR": "24 de setembro de 2002: ventos e um calor incomuns, bem alto no ar, dividem o buraco em dois. De um ano para outro, o tempo lá em cima o deixa maior ou menor."
+      }
+    },
+    {
+      "kind": "showOzone",
+      "view": "now"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Today, the hole still comes back every spring, because the gases take decades to leave the air. But it is less deep than twenty years ago, and it is expected to close around 2066. Together, we stopped the damage.",
+        "fr": "Aujourd’hui, le trou revient encore chaque printemps, car ces gaz mettent des dizaines d’années à quitter l’air. Mais il est moins profond qu’il y a vingt ans, et on attend sa fin vers 2066. Ensemble, on a arrêté les dégâts.",
+        "es": "Hoy, el agujero sigue volviendo cada primavera, porque esos gases tardan décadas en dejar el aire. Pero es menos profundo que hace veinte años, y se espera que se cierre hacia 2066. Juntos, detuvimos el daño.",
+        "pt-BR": "Hoje, o buraco ainda volta toda primavera, porque esses gases levam décadas para deixar o ar. Mas é menos profundo do que há vinte anos, e espera-se que se feche por volta de 2066. Juntos, paramos o estrago."
+      }
+    }
+  ]
+}

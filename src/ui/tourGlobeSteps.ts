@@ -5,6 +5,7 @@
 import { oceanPlace } from '@/core/oceanFloor';
 import { redSpotSize } from '@/core/redSpot';
 import { crowdScene } from '@/core/orbitCrowd';
+import { ozoneMap } from '@/core/ozoneHole';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import type { TourRuntimeHost, TourSignal } from '@/core/tourEngine';
 import type { setupPlaceDive } from './placeDive';
@@ -30,6 +31,7 @@ import type { OceanFloorLayer } from './oceanFloorLayer';
 import type { RedSpotLayer } from './redSpotLayer';
 import type { NightLightsLayer } from './nightLightsLayer';
 import type { CrowdEnvironment, OrbitCrowdLayer } from './orbitCrowdLayer';
+import type { OzoneLayer } from './ozoneLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -51,6 +53,7 @@ export type GlobeStepName =
   | 'showRedSpot'
   | 'showLights'
   | 'showCrowd'
+  | 'showOzone'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -98,6 +101,7 @@ export function createGlobeSteps({
   let redSpot: RedSpotLayer | undefined;
   let lights: NightLightsLayer | undefined;
   let crowd: OrbitCrowdLayer | undefined;
+  let ozone: OzoneLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -149,6 +153,20 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    showOzone: async ({ view, play }, again) => {
+      const run = signal();
+      const chunk = await import('./ozoneLayer').catch(() => null);
+      ozone ??= chunk?.ozoneLayer(globeEnvironment);
+      const maps = await ozone?.load().catch(() => null);
+      if (!maps || run.cancelled) return false;
+      const map = ozoneMap(maps.file, view);
+      if (!again) ozone!.show(maps, map, null);
+      await ozone!.frame('caption');
+      if (run.cancelled || !ozone!.isShown()) return false;
+      // Les années ne défilent qu'une fois arrivé, sinon on les manquerait en route.
+      if (play) ozone!.play(maps, map);
+      return true;
     },
     showCrowd: async ({ view, play }, again) => {
       const run = signal();
@@ -445,6 +463,7 @@ export function createGlobeSteps({
         redSpot,
         lights,
         crowd,
+        ozone,
         lightning,
         tsunamis,
         volcanoes,

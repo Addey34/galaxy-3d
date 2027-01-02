@@ -22,6 +22,8 @@ import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { prefersReducedMotion } from '@/utils/reducedMotion';
 import {
   createGlobeMarks,
+  type FrameEnvironment,
+  frameGlobe,
   takeGlobe,
   type GlobeEnvironment,
   type GlobeMarks,
@@ -37,9 +39,7 @@ export const CROWD_HASTE = 120;
 /** La durée d'un défilement, selon le nombre de mois. */
 const PLAY_MS = { month: 27, least: 11_000 };
 
-export interface CrowdEnvironment extends GlobeEnvironment {
-  cameraSystem: CameraSystem;
-}
+export type CrowdEnvironment = FrameEnvironment;
 
 export interface OrbitCrowdLayer {
   /** Lit les comptes et les objets, une seule fois ; rejette s'ils ne sont pas venus. */
@@ -190,20 +190,7 @@ function create(env: CrowdEnvironment): OrbitCrowdLayer {
     async frame(over) {
       const globe = env.body(CROWD_WORLD);
       if (!globe || !scene) return;
-      const { innerWidth: width, innerHeight: height } = window;
-      const wide = width > 900;
-      const tour = document.querySelector('.stour-card');
-      const right = over === 'card' && wide ? width * 0.32 : 0;
-      const top = over === 'card' && !wide ? height * 0.35 : 56;
-      const bottom =
-        (over === 'caption' && tour?.getBoundingClientRect().top) ||
-        height - 60;
-      env.cameraSystem.setLensShift(-right / 2, (top + bottom - height) / 2);
       framed = true;
-      // Le rayon AFFICHÉ : en Exploration, la Terre est bien plus petite.
-      const radius =
-        (globe.group.userData['radius'] as number | undefined) ??
-        globe.layerRadius;
       const centre = globe.group.getWorldPosition(new THREE.Vector3());
       const direction = env.camera.position.clone().sub(centre).setY(0);
       if (direction.lengthSq() === 0) direction.set(0, 0, 1);
@@ -211,13 +198,11 @@ function create(env: CrowdEnvironment): OrbitCrowdLayer {
         .normalize()
         .setY(Math.tan((scene.lat * Math.PI) / 180))
         .normalize();
-      const free = Math.min(bottom - top, width - right) / 2;
-      const half = Math.tan(THREE.MathUtils.degToRad(env.camera.fov) / 2);
-      env.cameraSystem.viewWide({
+      await frameGlobe(env.cameraSystem, globe, {
+        over,
         direction,
-        distance: (((scene.reach * radius) / half) * (height / 2)) / free,
+        reach: scene.reach,
       });
-      await new Promise<void>((done) => env.cameraSystem.whenSettled(done));
     },
     seek(month) {
       at = month;

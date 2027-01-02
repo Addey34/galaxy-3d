@@ -23,6 +23,7 @@ import { PEOPLE_VIEWS } from '@/core/population';
 import { RED_SPOT_IDS } from '@/core/redSpot';
 import { LIGHT_VIEWS } from '@/core/nightLights';
 import { CROWD_VIEWS } from '@/core/orbitCrowd';
+import { OZONE_VIEWS } from '@/core/ozoneHole';
 import { RAIN_PLACES } from '@/core/rivers';
 import { TRAVELLERS } from '@/core/travellers';
 import { COMPASS_PLACES } from '@/core/magneticPole';
@@ -307,6 +308,17 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showOzone` (lot 86) montre l'ozone au-dessus du pôle Sud à un moment raconté. `play` : les années défilent ensuite jusqu'à la
+   * dernière.
+   */
+  z
+    .object({
+      kind: z.literal('showOzone'),
+      view: z.enum(OZONE_VIEWS),
+      play: z.boolean().optional(),
     })
     .strict(),
   /**

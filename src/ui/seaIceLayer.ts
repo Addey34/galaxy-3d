@@ -17,7 +17,6 @@ import {
   type SeaIce,
   type SeaIceFile,
 } from '@/core/seaIce';
-import { getUnitSystem } from '@/core/units';
 import { intlLocale, t } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import {
@@ -27,6 +26,7 @@ import {
   takeGlobe,
 } from './globeMarks';
 import { greyBytes } from './greyImage';
+import { extentText } from './heightText';
 import type { DivePlace } from './placeDive';
 
 export const ICE_WORLD = 'earth';
@@ -34,7 +34,6 @@ const DATA = '/assets/sea-ice';
 /** La durée d'une année qui passe, et d'un mois. */
 const STEP_MS = { years: 320, months: 650 } as const;
 export type IcePlay = keyof typeof STEP_MS;
-const SQUARE_MILES = 0.386102;
 const BAR_PX = 112;
 
 export interface IceView extends IceMonth {
@@ -53,19 +52,6 @@ export interface SeaIceLayer {
   view(): IceView | null;
 }
 
-/** « 7,1 millions de km² ». */
-export function extentText(millions: number): string {
-  const imperial = getUnitSystem() === 'imperial';
-  return t(imperial ? 'seaice.extent.imperial' : 'seaice.extent.metric', {
-    extent: (imperial ? millions * SQUARE_MILES : millions).toLocaleString(
-      intlLocale(),
-      {
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1,
-      }
-    ),
-  });
-}
 /** « Septembre 1979 ». */
 export function monthText({ month, year }: IceMonth): string {
   const text = new Intl.DateTimeFormat(intlLocale(), {

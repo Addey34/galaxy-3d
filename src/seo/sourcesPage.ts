@@ -96,6 +96,7 @@ import { RIVERS_FILE } from './riversFile';
 import { OCEAN_FLOOR_FILE } from './oceanFloorFile';
 import { NIGHT_LIGHTS_FILE } from './nightLightsFile';
 import { ORBIT_CROWD_FILE } from './orbitCrowdFile';
+import { OZONE_FILE } from './ozoneFile';
 import { RED_SPOT } from '@/core/redSpot';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
@@ -2592,6 +2593,35 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const ozoneRead = formatIsoDay(
+    OZONE_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const ozoneData = link(OZONE_FILE.source, 'NASA Ozone Watch');
+  const ozoneTable = link(OZONE_FILE.table, 'NASA');
+  const ozoneWmo = link(
+    OZONE_FILE.pages['recovery']!,
+    L({ en: 'WMO', fr: 'OMM', es: 'OMM', 'pt-BR': 'OMM' })
+  );
+  const ozoneEpa = link(OZONE_FILE.pages['everyone']!, 'EPA');
+  sections.push(
+    docSection(
+      'ozone-hole',
+      L({
+        en: 'The hole in the ozone layer',
+        fr: 'Le trou dans la couche d’ozone',
+        es: 'El agujero de la capa de ozono',
+        'pt-BR': 'O buraco na camada de ozônio',
+      }),
+      `<p>${L({
+        en: `The ozone above every point of the Earth, day after day since ${OZONE_FILE.first}, measured by five satellites in turn: ${ozoneData}, public data, read on ${ozoneRead}. Galaxy averages the days from September 7 to October 13 of each year, the season NASA uses to compare one year with another. The size of the hole, where less than 220 Dobson units remain, is the one published by ${ozoneTable}; Galaxy measures it again on its own maps and refuses a difference of more than 1.5 million km². For September 24, 2002, the size is computed by Galaxy. In 1995, no satellite was measuring. The expected end of the hole comes from the ${ozoneWmo}, the signature of the treaty by every country from the ${ozoneEpa}.`,
+        fr: `L’ozone au-dessus de chaque point de la Terre, jour après jour depuis ${OZONE_FILE.first}, mesuré par cinq satellites qui se sont relayés : ${ozoneData}, données publiques, lues le ${ozoneRead}. Galaxy fait la moyenne des jours du 7 septembre au 13 octobre de chaque année, la saison que la NASA retient pour comparer les années. La taille du trou, là où il reste moins de 220 unités Dobson, est celle que publie la ${ozoneTable} ; Galaxy la remesure sur ses propres cartes et refuse un écart de plus de 1,5 million de km². Pour le 24 septembre 2002, elle est calculée par Galaxy. En 1995, aucun satellite ne mesurait. La fin attendue du trou vient de l’${ozoneWmo}, la signature du traité par tous les pays de l’${ozoneEpa}.`,
+        es: `El ozono sobre cada punto de la Tierra, día tras día desde ${OZONE_FILE.first}, medido por cinco satélites que se relevaron: ${ozoneData}, datos públicos, leídos el ${ozoneRead}. Galaxy promedia los días del 7 de septiembre al 13 de octubre de cada año, la temporada que la NASA usa para comparar los años. El tamaño del agujero, donde quedan menos de 220 unidades Dobson, es el que publica la ${ozoneTable}; Galaxy lo vuelve a medir en sus propios mapas y rechaza una diferencia de más de 1,5 millones de km². Para el 24 de septiembre de 2002, lo calcula Galaxy. En 1995, ningún satélite medía. El final previsto del agujero viene de la ${ozoneWmo}; la firma del tratado por todos los países, de la ${ozoneEpa}.`,
+        'pt-BR': `O ozônio acima de cada ponto da Terra, dia após dia desde ${OZONE_FILE.first}, medido por cinco satélites que se revezaram: ${ozoneData}, dados públicos, lidos em ${ozoneRead}. O Galaxy faz a média dos dias de 7 de setembro a 13 de outubro de cada ano, a temporada que a NASA usa para comparar os anos. O tamanho do buraco, onde restam menos de 220 unidades Dobson, é o publicado pela ${ozoneTable}; o Galaxy o mede de novo em seus próprios mapas e recusa uma diferença de mais de 1,5 milhão de km². Para 24 de setembro de 2002, ele é calculado pelo Galaxy. Em 1995, nenhum satélite media. O fim esperado do buraco vem da ${ozoneWmo}; a assinatura do tratado por todos os países, da ${ozoneEpa}.`,
       })}</p>`
     )
   );

@@ -3147,6 +3147,41 @@ export const cardEs: Record<CardMessageKey, string> = {
   'redspot.now': '{year}: {width} de ancho, es decir, {count} veces la Tierra.',
   'redspot.note':
     'Los cuatro primeros anchos los publicó la NASA. Galaxy midió los tres últimos en los mapas de Hubble que muestra, con un margen de unos 500 km (300 millas). El planeta se gira para que la Mancha esté al sol. Para un año sin mapa, el ancho de entonces se dibuja sobre el mapa más reciente. Nadie sabe si la tormenta dejará de encogerse o desaparecerá.',
+  'ozone.label': 'El agujero de la capa de ozono',
+  'ozone.lead':
+    'Muy por encima de nosotros, un gas detiene la mayoría de los rayos dañinos del Sol: el ozono. Reunido al nivel del suelo, formaría una capa de solo {thickness}. Cada primavera desde los años 1980, gran parte desaparece sobre la Antártida.',
+  'ozone.show': 'Mostrar el ozono en el globo',
+  'ozone.legend': 'Menos de {thickness}, rodeado de blanco: es el agujero.',
+  'ozone.views': 'Ver',
+  'ozone.view.before': '{year}, antes del agujero',
+  'ozone.view.alarm': '{year}, la alerta',
+  'ozone.view.record': '{year}, el más grande jamás visto',
+  'ozone.view.split': '{year}, el agujero se parte en dos',
+  'ozone.view.small': '{year}, un agujero sorprendentemente pequeño',
+  'ozone.view.now': '{year}, el último',
+  'ozone.view.other': 'Otro año',
+  'ozone.story.before':
+    'La capa es más delgada sobre el polo que a su alrededor, pero todavía lo cubre todo.',
+  'ozone.story.alarm':
+    'Tres científicos británicos publican lo que miden desde el suelo, en la Antártida: cada primavera, el ozono se va. Pronto se encuentra la causa: los gases de los refrigeradores y de los aerosoles, que suben hasta allí y lo destruyen.',
+  'ozone.story.record':
+    'Ese día, el agujero era casi tan grande como África. Ninguno ha sido más grande desde entonces.',
+  'ozone.story.split':
+    'Vientos y un calor inusuales, muy alto en el aire, estiran el agujero y lo parten en dos: nunca se había visto. De un año a otro, su tamaño cambia mucho, según el tiempo que hace allí arriba.',
+  'ozone.story.small':
+    'Ese año hizo un calor inusual sobre la Antártida, y el ozono solo se destruye con mucho frío. Un golpe de suerte del tiempo, todavía no una curación: al año siguiente, el agujero volvió a ser grande.',
+  'ozone.story.now':
+    'El agujero sigue siendo ancho, pero es menos profundo que hace veinte años. En 1987, varios países decidieron dejar de fabricar los gases que lo abren, y todos los países del mundo acabaron firmando. Estos gases tardan décadas en dejar el aire: se espera que el agujero se cierre hacia 2066.',
+  'ozone.now': '{date}: {area}',
+  'ozone.unknown': 'sin medida',
+  'ozone.chart': 'Tamaño del agujero, año por año',
+  'ozone.touch': 'Toque el globo para saber cuánto ozono hay sobre un lugar.',
+  'ozone.here':
+    'Sobre el lugar que tocó: {thickness} de ozono ({dobson} unidades Dobson).',
+  'ozone.here.unknown': 'Sin medida sobre el lugar que tocó.',
+  'ozone.wmo': 'Organización Meteorológica Mundial',
+  'ozone.note':
+    'Cada mapa es la media del 7 de septiembre al 13 de octubre, la primavera en el sur, cuando el agujero es más grande. Los satélites que miden el ozono necesitan la luz del Sol: en el mapa de un solo día, el corazón de la noche polar queda vacío. En 1995, ningún satélite medía.',
   'crowd.label': 'La multitud alrededor de la Tierra',
   'crowd.lead':
     'Satélites, trozos de cohetes, desechos: vea todo lo que gira alrededor de la Tierra, mes a mes desde el Sputnik, en 1957.',
@@ -3435,6 +3470,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'seaice.month': 'Mes',
   'seaice.plate': '{month}: {extent}',
   'seaice.unknown': 'sin medición',
+  'seaice.extent.metric.one': '{extent} millón de km²',
+  'seaice.extent.imperial.one': '{extent} millón de millas cuadradas',
   'seaice.extent.metric': '{extent} millones de km²',
   'seaice.extent.imperial': '{extent} millones de millas cuadradas',
   'seaice.play.years': 'Cada mes de {month}, año tras año',

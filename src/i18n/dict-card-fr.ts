@@ -3154,6 +3154,42 @@ export const cardFr: Record<CardMessageKey, string> = {
   'redspot.now': '{year} : {width} de large, soit {count} fois la Terre.',
   'redspot.note':
     'Les quatre premières largeurs sont publiées par la NASA. Galaxy a mesuré les trois dernières sur les cartes de Hubble qu’il montre, à 500 km (300 miles) près. La planète est tournée pour que la Tache soit au soleil. Pour une année sans carte, la largeur d’alors est dessinée sur la carte la plus récente. Personne ne sait si la tempête cessera de rétrécir ou disparaîtra.',
+  'ozone.label': 'Le trou dans la couche d’ozone',
+  'ozone.lead':
+    'Très haut au-dessus de nous, un gaz arrête la plupart des rayons dangereux du Soleil : l’ozone. Rassemblé au niveau du sol, il ne ferait qu’une couche de {thickness}. Chaque printemps depuis les années 1980, une grande part disparaît au-dessus de l’Antarctique.',
+  'ozone.show': 'Montrer l’ozone sur le globe',
+  'ozone.legend': 'Moins de {thickness}, entouré de blanc : c’est le trou.',
+  'ozone.views': 'Voir',
+  'ozone.view.before': '{year}, avant le trou',
+  'ozone.view.alarm': '{year}, l’alerte',
+  'ozone.view.record': '{year}, le plus grand jamais vu',
+  'ozone.view.split': '{year}, le trou se coupe en deux',
+  'ozone.view.small': '{year}, un trou étonnamment petit',
+  'ozone.view.now': '{year}, le dernier',
+  'ozone.view.other': 'Une autre année',
+  'ozone.story.before':
+    'La couche est plus mince au-dessus du pôle qu’autour, mais elle couvre encore tout.',
+  'ozone.story.alarm':
+    'Trois scientifiques britanniques publient ce qu’ils mesurent depuis le sol, en Antarctique : chaque printemps, l’ozone s’en va. On trouve bientôt la cause : les gaz des réfrigérateurs et des bombes aérosols, qui montent jusque là-haut et le détruisent.',
+  'ozone.story.record':
+    'Ce jour-là, le trou était presque aussi grand que l’Afrique. Aucun n’a été plus grand depuis.',
+  'ozone.story.split':
+    'Des vents et une chaleur inhabituels, très haut dans l’air, étirent le trou et le coupent en deux : on n’avait jamais vu cela. D’une année à l’autre, sa taille change beaucoup, avec le temps qu’il fait là-haut.',
+  'ozone.story.small':
+    'Il a fait étonnamment doux au-dessus de l’Antarctique cette année-là, et l’ozone n’est détruit que par grand froid. Un coup de chance du temps, pas encore une guérison : l’année suivante, le trou était de nouveau grand.',
+  'ozone.story.now':
+    'Le trou est encore large, mais il est moins profond qu’il y a vingt ans. En 1987, des pays ont décidé d’arrêter de fabriquer les gaz qui le creusent, et tous les pays du monde ont fini par signer. Ces gaz mettent des dizaines d’années à quitter l’air : on attend la fin du trou vers 2066.',
+  'ozone.now': '{date} : {area}',
+  'ozone.unknown': 'pas de mesure',
+  'ozone.chart': 'Taille du trou, année par année',
+  'ozone.touch':
+    'Touchez le globe pour savoir combien d’ozone il y a au-dessus d’un endroit.',
+  'ozone.here':
+    'Au-dessus de l’endroit touché : {thickness} d’ozone ({dobson} unités Dobson).',
+  'ozone.here.unknown': 'Pas de mesure au-dessus de l’endroit touché.',
+  'ozone.wmo': 'Organisation météorologique mondiale',
+  'ozone.note':
+    'Chaque carte est la moyenne du 7 septembre au 13 octobre, le printemps au sud, quand le trou est le plus grand. Les satellites qui mesurent l’ozone ont besoin de la lumière du Soleil : sur la carte d’un seul jour, le cœur de la nuit polaire reste vide. En 1995, aucun satellite ne mesurait.',
   'crowd.label': 'La foule autour de la Terre',
   'crowd.lead':
     'Satellites, morceaux de fusées, débris : voyez tout ce qui tourne autour de la Terre, mois après mois depuis Spoutnik, en 1957.',
@@ -3444,6 +3480,8 @@ export const cardFr: Record<CardMessageKey, string> = {
   'seaice.month': 'Mois',
   'seaice.plate': '{month} : {extent}',
   'seaice.unknown': 'pas de mesure',
+  'seaice.extent.metric.one': '{extent} million de km²',
+  'seaice.extent.imperial.one': '{extent} million de milles carrés',
   'seaice.extent.metric': '{extent} millions de km²',
   'seaice.extent.imperial': '{extent} millions de milles carrés',
   'seaice.play.years': 'Chaque mois de {month}, année après année',

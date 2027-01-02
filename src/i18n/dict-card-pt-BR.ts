@@ -3125,6 +3125,42 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'redspot.now': '{year}: {width} de largura, ou seja, {count} vezes a Terra.',
   'redspot.note':
     'As quatro primeiras larguras foram publicadas pela NASA. O Galaxy mediu as três últimas nos mapas do Hubble que mostra, com margem de cerca de 500 km (300 milhas). O planeta é girado para que a Mancha fique ao sol. Para um ano sem mapa, a largura da época é desenhada sobre o mapa mais recente. Ninguém sabe se a tempestade vai parar de encolher ou desaparecer.',
+  'ozone.label': 'O buraco na camada de ozônio',
+  'ozone.lead':
+    'Bem acima de nós, um gás detém a maioria dos raios nocivos do Sol: o ozônio. Reunido ao nível do chão, ele formaria uma camada de apenas {thickness}. Toda primavera desde os anos 1980, grande parte dele desaparece sobre a Antártida.',
+  'ozone.show': 'Mostrar o ozônio no globo',
+  'ozone.legend': 'Menos de {thickness}, contornado de branco: é o buraco.',
+  'ozone.views': 'Ver',
+  'ozone.view.before': '{year}, antes do buraco',
+  'ozone.view.alarm': '{year}, o alerta',
+  'ozone.view.record': '{year}, o maior já visto',
+  'ozone.view.split': '{year}, o buraco se divide em dois',
+  'ozone.view.small': '{year}, um buraco surpreendentemente pequeno',
+  'ozone.view.now': '{year}, o mais recente',
+  'ozone.view.other': 'Outro ano',
+  'ozone.story.before':
+    'A camada é mais fina sobre o polo do que ao redor, mas ainda cobre tudo.',
+  'ozone.story.alarm':
+    'Três cientistas britânicos publicam o que medem do chão, na Antártida: toda primavera, o ozônio vai embora. Logo se descobre a causa: os gases das geladeiras e dos aerossóis, que sobem até lá e o destroem.',
+  'ozone.story.record':
+    'Nesse dia, o buraco era quase tão grande quanto a África. Nenhum foi maior desde então.',
+  'ozone.story.split':
+    'Ventos e um calor incomuns, bem alto no ar, esticam o buraco e o dividem em dois: isso nunca tinha sido visto. De um ano para outro, seu tamanho muda muito, conforme o tempo lá em cima.',
+  'ozone.story.small':
+    'Fez um calor incomum sobre a Antártida naquele ano, e o ozônio só é destruído com muito frio. Um golpe de sorte do tempo, ainda não uma cura: no ano seguinte, o buraco voltou a ser grande.',
+  'ozone.story.now':
+    'O buraco ainda é largo, mas é menos profundo do que há vinte anos. Em 1987, vários países decidiram parar de fabricar os gases que o cavam, e todos os países do mundo acabaram assinando. Esses gases levam décadas para deixar o ar: espera-se que o buraco se feche por volta de 2066.',
+  'ozone.now': '{date}: {area}',
+  'ozone.unknown': 'sem medida',
+  'ozone.chart': 'Tamanho do buraco, ano a ano',
+  'ozone.touch':
+    'Toque no globo para saber quanto ozônio há acima de um lugar.',
+  'ozone.here':
+    'Acima do lugar tocado: {thickness} de ozônio ({dobson} unidades Dobson).',
+  'ozone.here.unknown': 'Sem medida acima do lugar tocado.',
+  'ozone.wmo': 'Organização Meteorológica Mundial',
+  'ozone.note':
+    'Cada mapa é a média de 7 de setembro a 13 de outubro, a primavera no sul, quando o buraco é maior. Os satélites que medem o ozônio precisam da luz do Sol: no mapa de um único dia, o coração da noite polar fica vazio. Em 1995, nenhum satélite media.',
   'crowd.label': 'A multidão ao redor da Terra',
   'crowd.lead':
     'Satélites, pedaços de foguetes, detritos: veja tudo o que gira ao redor da Terra, mês a mês desde o Sputnik, em 1957.',
@@ -3414,6 +3450,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'seaice.month': 'Mês',
   'seaice.plate': '{month}: {extent}',
   'seaice.unknown': 'sem medição',
+  'seaice.extent.metric.one': '{extent} milhão de km²',
+  'seaice.extent.imperial.one': '{extent} milhão de milhas quadradas',
   'seaice.extent.metric': '{extent} milhões de km²',
   'seaice.extent.imperial': '{extent} milhões de milhas quadradas',
   'seaice.play.years': 'Todo mês de {month}, ano após ano',

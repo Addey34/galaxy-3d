@@ -55,6 +55,10 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/oceanFloorBlock.ts': 'cardBlocks',
   'ui/redSpotBlock.ts': 'cardBlocks',
   'ui/nightLightsBlock.ts': 'cardBlocks',
+  // Une grande surface en toutes lettres : ses lecteurs (banquise, ozone) ont attendu `loadDeferredMessages()` dans leur `load`.
+  'ui/heightText.ts': 'heightText',
+  'ui/ozoneBlock.ts': 'cardBlocks',
+  'ui/ozoneLayer.ts': 'ozoneLayer',
   'ui/orbitCrowdBlock.ts': 'cardBlocks',
   'ui/orbitCrowdLayer.ts': 'orbitCrowdLayer',
   'ui/nightLightsLayer.ts': 'nightLightsLayer',

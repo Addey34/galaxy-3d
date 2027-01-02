@@ -3139,6 +3139,42 @@ export const cardEn = {
   'redspot.now': '{year}: {width} wide, or {count} times the Earth.',
   'redspot.note':
     'The first four widths were published by NASA. Galaxy measured the last three on the Hubble maps it shows, to within about 500 km (300 miles). The planet is turned so that the Spot is in sunlight. For a year without a map, the old width is drawn on the newest map. Nobody knows if the storm will stop shrinking or disappear.',
+  'ozone.label': 'The hole in the ozone layer',
+  'ozone.lead':
+    'High above us, a gas stops most of the harmful rays of the Sun: ozone. Gathered at ground level, all of it would make a layer only {thickness} thick. Every spring since the 1980s, much of it disappears above Antarctica.',
+  'ozone.show': 'Show the ozone on the globe',
+  'ozone.legend': 'Below {thickness}, circled in white: this is the hole.',
+  'ozone.views': 'See',
+  'ozone.view.before': '{year}, before the hole',
+  'ozone.view.alarm': '{year}, the alarm',
+  'ozone.view.record': '{year}, the largest ever seen',
+  'ozone.view.split': '{year}, the hole splits in two',
+  'ozone.view.small': '{year}, an unusually small hole',
+  'ozone.view.now': '{year}, the latest',
+  'ozone.view.other': 'Another year',
+  'ozone.story.before':
+    'The layer is thinner over the pole than around it, but it still covers everything.',
+  'ozone.story.alarm':
+    'Three British scientists publish what they measure from the ground in Antarctica: every spring, the ozone goes away. The cause is found soon after: the gases in refrigerators and spray cans, which climb up there and destroy it.',
+  'ozone.story.record':
+    'That day, the hole was almost as large as Africa. None has been larger since.',
+  'ozone.story.split':
+    'Unusually strong winds and warmth, high in the air, stretch the hole and cut it in two: it had never been seen before. The size changes a lot from one year to the next, with the weather up there.',
+  'ozone.story.small':
+    'It was unusually warm above Antarctica that year, and ozone is destroyed only in great cold. A stroke of luck with the weather, not yet a recovery: the next year, the hole was large again.',
+  'ozone.story.now':
+    'The hole is still wide, but it is less deep than twenty years ago. In 1987, countries agreed to stop making the gases that dig it, and every country in the world ended up signing. These gases take decades to leave the air: the hole is expected to close around 2066.',
+  'ozone.now': '{date}: {area}',
+  'ozone.unknown': 'not measured',
+  'ozone.chart': 'Size of the hole, year by year',
+  'ozone.touch':
+    'Touch the globe to see how much ozone there is above a place.',
+  'ozone.here':
+    'Above the spot you touched: {thickness} of ozone ({dobson} Dobson units).',
+  'ozone.here.unknown': 'No measurement above the spot you touched.',
+  'ozone.wmo': 'World Meteorological Organization',
+  'ozone.note':
+    'Each map is the average from September 7 to October 13, spring in the south, when the hole is at its largest. The satellites that measure ozone need sunlight: on a single day, the heart of the polar night stays empty. In 1995, no satellite was measuring.',
   'crowd.label': 'The crowd around the Earth',
   'crowd.lead':
     'Satellites, pieces of rockets, debris: see everything that circles the Earth, month after month since Sputnik, in 1957.',
@@ -3427,6 +3463,8 @@ export const cardEn = {
   'seaice.month': 'Month',
   'seaice.plate': '{month}: {extent}',
   'seaice.unknown': 'no measurement',
+  'seaice.extent.metric.one': '{extent} million km²',
+  'seaice.extent.imperial.one': '{extent} million square miles',
   'seaice.extent.metric': '{extent} million km²',
   'seaice.extent.imperial': '{extent} million square miles',
   'seaice.play.years': 'Every {month}, year after year',
