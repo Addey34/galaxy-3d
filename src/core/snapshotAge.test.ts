@@ -128,6 +128,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
       ).toBeLessThan(120);
     });
 
+    it('la banquise a moins de 200 jours', () => {
+      const { retrieved } = JSON.parse(
+        readFileSync('public/assets/sea-ice/index.json', 'utf8')
+      ) as { retrieved: string };
+      expect(
+        snapshotAgeDays(retrieved, new Date()),
+        `relevé du ${retrieved} : relancer « pnpm seaice:generate --refresh »`
+      ).toBeLessThan(200);
+    });
+
     it('le réchauffement de la Terre a moins de 380 jours', () => {
       const { retrieved } = JSON.parse(
         readFileSync('public/assets/warming/index.json', 'utf8')

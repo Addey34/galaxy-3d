@@ -91,6 +91,7 @@
     "dustdevils:generate": "node scripts/generate-dust-devils.mjs",
     "moonheat:generate": "node scripts/generate-moon-heat.mjs",
     "warming:generate": "node scripts/generate-warming.mjs",
+    "seaice:generate": "node scripts/generate-sea-ice.mjs",
     "tsunamis:generate": "node scripts/generate-tsunamis.mjs",
     "icejets:generate": "node scripts/generate-ice-jets.mjs",
     "marscraters:generate": "node scripts/generate-mars-new-craters.mjs",

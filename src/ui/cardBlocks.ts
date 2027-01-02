@@ -45,6 +45,7 @@ import { setupLaunchesBlock } from './launchesBlock';
 import { setupDustDevilsBlock } from './dustDevilsBlock';
 import { setupMoonHeatBlock } from './moonHeatBlock';
 import { setupWarmingBlock } from './warmingBlock';
+import { setupSeaIceBlock } from './seaIceBlock';
 import { setupLightningBlock } from './lightningBlock';
 import { setupTsunamisBlock } from './tsunamisBlock';
 import { setupNewCratersBlock } from './newCratersBlock';
@@ -91,6 +92,7 @@ export function setupCardBlocks(
   setupDustDevilsBlock(api, bodyInfo, observation);
   setupMoonHeatBlock(api, bodyInfo);
   setupWarmingBlock(api, bodyInfo);
+  setupSeaIceBlock(api, bodyInfo);
   setupSeaLevelBlock(api, bodyInfo);
   setupEruptionsBlock(api, bodyInfo, observation);
   setupTsunamisBlock(api, bodyInfo, observation.playback);

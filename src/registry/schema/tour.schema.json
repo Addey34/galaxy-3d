@@ -614,6 +614,46 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showSeaIce"
+              },
+              "pole": {
+                "type": "string",
+                "enum": [
+                  "north",
+                  "south"
+                ]
+              },
+              "month": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1979,
+                "maximum": 2100
+              },
+              "play": {
+                "type": "string",
+                "enum": [
+                  "years",
+                  "months"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "pole",
+              "month",
+              "year"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showWarming"
               },
               "year": {

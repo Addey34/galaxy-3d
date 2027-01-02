@@ -16,6 +16,7 @@ import { ERUPTION_VIEWS } from '@/core/eruptions';
 import { TOLD_SITES } from '@/core/launchSites';
 import { DEVIL_VIEWS } from '@/core/dustDevils';
 import { HEAT_VIEWS } from '@/core/moonHeat';
+import { ICE_POLES } from '@/core/seaIce';
 import { WARMING_PLACES } from '@/core/warming';
 import { SEA_MAX_M, SEA_MIN_M, SEA_PLACE_IDS } from '@/core/seaLevel';
 import { LIGHTNING_PLACE_IDS, LIGHTNING_WORLDS } from '@/core/lightning';
@@ -296,6 +297,20 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showSeaIce` (lot 75) montre la banquise du mois `month` (1 à 12) de l'année `year`, vue au-dessus du pôle `pole`. `play: 'years'` : le même
+   * mois, d'année en année jusqu'à la dernière ; `'months'` : les mois suivants de cette année. La Terre est déjà la cible. L'hôte efface la
+   * glace à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showSeaIce'),
+      pole: z.enum(ICE_POLES),
+      month: z.number().int().min(1).max(12),
+      year: z.number().int().min(1979).max(2100),
+      play: z.enum(['years', 'months']).optional(),
     })
     .strict(),
   /**

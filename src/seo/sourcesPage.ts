@@ -88,6 +88,7 @@ import { SEA_LEVEL_FILE } from './seaLevelFile';
 import { LAUNCH_FILE } from './launchFile';
 import { DUST_DEVIL_FILE } from './dustDevilFile';
 import { MOON_HEAT_FILE } from './moonHeatFile';
+import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
 import { EARTH_LIGHTNING, JUPITER_LIGHTNING } from './lightningFile';
 import { TSUNAMI_FILE } from './tsunamiFile';
@@ -2581,6 +2582,38 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const iceRead = formatIsoDay(
+    SEA_ICE_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const iceFirst = SEA_ICE_FILE.first;
+  const iceData = link(
+    'https://doi.org/10.7265/a98x-0f50',
+    'Sea Ice Index, Version 4 (G02135), National Snow and Ice Data Center'
+  );
+  const iceWhy = [
+    link(SEA_ICE_FILE.pages.threshold, 'NSIDC'),
+    link(SEA_ICE_FILE.pages.poles, 'NOAA Climate.gov'),
+    link(SEA_ICE_FILE.pages.level, 'NASA Earth Observatory'),
+  ].join(', ');
+  sections.push(
+    docSection(
+      'sea-ice',
+      L({
+        en: 'Sea ice at the two poles',
+        fr: 'La banquise aux deux pôles',
+        es: 'El hielo marino en los dos polos',
+        'pt-BR': 'O gelo marinho nos dois polos',
+      }),
+      `<p>${L({
+        en: `The monthly maps come from the ${iceData}, a work of the United States government, read on ${iceRead}. Since ${iceFirst}, satellites have measured how much of the sea is covered with ice, on squares of 25 km; a square counts once ice covers 15% of it. The extent given is the one published, the average of the days of the month. The map is that of the whole month: in autumn, when the ice spreads fast, it shows up to 1.2 million square kilometers more. Two months are missing, December 1987 and January 1988. The coast is drawn finer than the measurement. The explanations come from: ${iceWhy}.`,
+        fr: `Les cartes de chaque mois viennent du ${iceData}, œuvre du gouvernement des États-Unis, lues le ${iceRead}. Depuis ${iceFirst}, des satellites mesurent quelle part de la mer est couverte de glace, par cases de 25 km ; une case compte dès que la glace en couvre 15 %. L’étendue donnée est celle qui est publiée, la moyenne des jours du mois. La carte est celle du mois entier : en automne, quand la glace gagne vite, elle en montre jusqu’à 1,2 million de kilomètres carrés de plus. Il manque deux mois, décembre 1987 et janvier 1988. La côte est dessinée plus finement que la mesure. Les explications viennent de : ${iceWhy}.`,
+        es: `Los mapas de cada mes vienen del ${iceData}, obra del gobierno de Estados Unidos, leídos el ${iceRead}. Desde ${iceFirst}, unos satélites miden qué parte del mar está cubierta de hielo, en casillas de 25 km; una casilla cuenta en cuanto el hielo cubre el 15 %. La extensión indicada es la publicada, la media de los días del mes. El mapa es el del mes entero: en otoño, cuando el hielo avanza rápido, muestra hasta 1,2 millones de kilómetros cuadrados más. Faltan dos meses, diciembre de 1987 y enero de 1988. La costa está dibujada con más detalle que la medición. Las explicaciones vienen de: ${iceWhy}.`,
+        'pt-BR': `Os mapas de cada mês vêm do ${iceData}, obra do governo dos Estados Unidos, lidos em ${iceRead}. Desde ${iceFirst}, satélites medem que parte do mar está coberta de gelo, em quadrados de 25 km; um quadrado conta assim que o gelo cobre 15% dele. A extensão indicada é a publicada, a média dos dias do mês. O mapa é o do mês inteiro: no outono, quando o gelo avança rápido, ele mostra até 1,2 milhão de quilômetros quadrados a mais. Faltam dois meses, dezembro de 1987 e janeiro de 1988. A costa é desenhada com mais detalhe do que a medição. As explicações vêm de: ${iceWhy}.`,
       })}</p>`
     )
   );

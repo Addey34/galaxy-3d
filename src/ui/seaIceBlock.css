@@ -1,0 +1,22 @@
+.bi-sea-ice-plays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-1) 0 var(--sp-2);
+}
+.bi-sea-ice-plays[hidden],
+.bi-sea-ice-chart[hidden] {
+  display: none;
+}
+.bi-sea-ice-chart {
+  display: block;
+  width: 100%;
+  height: 80px;
+  fill: #8fcbee;
+}
+.bi-sea-ice-chart .is-now {
+  fill: #ffffff;
+  stroke: #ffffff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}

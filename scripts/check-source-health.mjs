@@ -227,6 +227,26 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `seaice:generate` lit (lot 75). */
+export const SEA_ICE_PAGES = [
+  {
+    url: 'https://nsidc.org/data/g02135/versions/4',
+    word: 'a98x-0f50',
+  },
+  {
+    url: 'https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice',
+    word: 'threshold of 15 percent',
+  },
+  {
+    url: 'https://www.climate.gov/news-features/understanding-climate/understanding-climate-antarctic-sea-ice-extent',
+    word: 'The Antarctic is a continent surrounded by a vast ocean',
+  },
+  {
+    url: 'https://science.nasa.gov/earth/earth-observatory/sea-ice/',
+    word: 'raise ocean levels',
+  },
+];
+
 /** Ce que `warming:generate` lit (lot 74). */
 export const WARMING_PAGES = [
   {
@@ -575,6 +595,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...SEA_ICE_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'banquise',
   })),
   ...WARMING_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1162,6 +1187,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...SEA_ICE_PAGES,
     ...WARMING_PAGES,
     ...MOON_HEAT_PAGES,
     ...DUST_DEVIL_PAGES,

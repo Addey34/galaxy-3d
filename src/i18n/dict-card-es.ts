@@ -3139,6 +3139,33 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cada punto se leyó en el mapa del estudio. Las sondas no miran todos los lugares por igual: un vacío no prueba que no los haya.',
   'devils.hours':
     'Viven de día: se ven de {first} a {last}, sobre todo entre {from} y {to}, cuando el Sol está alto.',
+  'seaice.label': 'El hielo marino desde 1979',
+  'seaice.lead':
+    'Alrededor de los polos, el propio mar se congela. Los satélites dibujan su hielo cada mes desde {first}.',
+  'seaice.show': 'Mostrar el hielo del mes',
+  'seaice.pole': 'Polo',
+  'seaice.pole.north': 'El Ártico',
+  'seaice.pole.south': 'La Antártida',
+  'seaice.month': 'Mes',
+  'seaice.plate': '{month}: {extent}',
+  'seaice.unknown': 'sin medición',
+  'seaice.extent.metric': '{extent} millones de km²',
+  'seaice.extent.imperial': '{extent} millones de millas cuadradas',
+  'seaice.play.years': 'Cada mes de {month}, año tras año',
+  'seaice.play.months': 'Los doce meses de un año',
+  'seaice.chart': '{pole} en {month}, una barra por año',
+  'seaice.change.less':
+    'De {from} a {to}, el hielo de este mes cubre un {share} menos que de {first} a {last}.',
+  'seaice.change.more':
+    'De {from} a {to}, el hielo de este mes cubre un {share} más que de {first} a {last}.',
+  'seaice.change.same':
+    'De {from} a {to}, el hielo de este mes cubre lo mismo que de {first} a {last}.',
+  'seaice.story.north':
+    'Un océano, y tierras alrededor. El hielo claro devuelve más de la mitad de la luz del Sol; el agua oscura, solo un 6 %. Menos hielo significa, pues, más calor guardado.',
+  'seaice.story.south':
+    'Un continente, y el océano alrededor: casi todo el hielo se derrite cada verano y vuelve cada invierno. Resistió mucho tiempo, hasta un récord en 2014; los veranos en que menos queda han llegado todos desde 2017.',
+  'seaice.note':
+    'La línea naranja es el borde del hielo en {first}, el mismo mes. Una casilla de 25 km cuenta en cuanto el hielo cubre el 15 % de su agua; el número es la media de los días del mes. El hielo marino ya flota: cuando se derrite, el mar no sube.',
   'warming.label': 'La Tierra se calienta',
   'warming.lead':
     'Cada color dice cuánto más cálido o más frío fue un año que la media de {from} a {to}, en ese lugar. Muestre el mapa y toque el globo para leer cualquier lugar.',
