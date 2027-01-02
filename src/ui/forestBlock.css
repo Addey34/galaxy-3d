@@ -1,0 +1,43 @@
+.bi-forest-causes {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-1) 0 var(--sp-2);
+  padding: 0;
+  list-style: none;
+}
+.bi-forest-causes li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.bi-forest-causes i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.bi-forest-causes b {
+  margin-left: auto;
+  font-weight: 600;
+}
+.bi-forest-years {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 84px;
+  margin: var(--sp-2) 0 2px;
+}
+.bi-forest-years > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+}
+.bi-forest-ends {
+  display: flex;
+  justify-content: space-between;
+}
+.bi-forest-causes[hidden],
+.bi-forest-years[hidden],
+.bi-forest-ends[hidden] {
+  display: none;
+}

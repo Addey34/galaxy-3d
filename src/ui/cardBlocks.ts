@@ -56,6 +56,7 @@ import { setupOceanFloorBlock } from './oceanFloorBlock';
 import { setupNightLightsBlock } from './nightLightsBlock';
 import { setupOrbitCrowdBlock } from './orbitCrowdBlock';
 import { setupOzoneBlock } from './ozoneBlock';
+import { setupForestBlock } from './forestBlock';
 import { setupRedSpotBlock } from './redSpotBlock';
 import { setupLightningBlock } from './lightningBlock';
 import { setupTsunamisBlock } from './tsunamisBlock';
@@ -114,6 +115,7 @@ export function setupCardBlocks(
   setupNightLightsBlock(api, bodyInfo);
   setupOrbitCrowdBlock(api, bodyInfo);
   setupOzoneBlock(api, bodyInfo);
+  setupForestBlock(api, bodyInfo);
   setupRedSpotBlock(api, bodyInfo);
   setupSeaLevelBlock(api, bodyInfo);
   setupEruptionsBlock(api, bodyInfo, observation);

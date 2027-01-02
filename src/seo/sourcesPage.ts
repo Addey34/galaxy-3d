@@ -97,6 +97,7 @@ import { OCEAN_FLOOR_FILE } from './oceanFloorFile';
 import { NIGHT_LIGHTS_FILE } from './nightLightsFile';
 import { ORBIT_CROWD_FILE } from './orbitCrowdFile';
 import { OZONE_FILE } from './ozoneFile';
+import { FOREST_FILE } from './forestFile';
 import { RED_SPOT } from '@/core/redSpot';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
@@ -2593,6 +2594,41 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const forestRead = formatIsoDay(
+    FOREST_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const forestMap = link(
+    FOREST_FILE.source,
+    'Global drivers of forest loss at 1 km resolution'
+  );
+  const forestPaper = link(
+    FOREST_FILE.paper,
+    'Sims et al. 2025, Environmental Research Letters'
+  );
+  const forestTable = link(FOREST_FILE.table, 'Our World in Data');
+  const forestWri = link(
+    FOREST_FILE.pages['causes']!,
+    'World Resources Institute'
+  );
+  sections.push(
+    docSection(
+      'forest-loss',
+      L({
+        en: 'Vanishing forests, and why',
+        fr: 'Les forêts qui disparaissent, et pourquoi',
+        es: 'Los bosques que desaparecen, y por qué',
+        'pt-BR': 'As florestas que desaparecem, e por quê',
+      }),
+      `<p>${L({
+        en: `The main cause of the trees lost from ${FOREST_FILE.first} to ${FOREST_FILE.mapLast}, square kilometer by square kilometer: ${forestMap}, World Resources Institute and Google DeepMind, CC BY 4.0 (${forestPaper}), read on ${forestRead}. Galaxy groups these squares five by five, or eight by eight on a phone, and keeps the most common cause. A computer names the cause, after training on places that people checked by eye: it can be wrong in one spot and right for a region. The areas lost by each country, year by year until ${FOREST_FILE.last}, come from ${forestTable}, based on Global Forest Watch, CC BY 4.0. The sentences about places come from the ${forestWri}. Lost trees are not always a lost forest: after logging, a fire or a small field later abandoned, trees can grow back, and this regrowth is not counted.`,
+        fr: `La cause principale des arbres perdus de ${FOREST_FILE.first} à ${FOREST_FILE.mapLast}, kilomètre carré par kilomètre carré : ${forestMap}, World Resources Institute et Google DeepMind, CC BY 4.0 (${forestPaper}), lu le ${forestRead}. Galaxy regroupe ces carrés cinq par cinq, ou huit par huit sur un téléphone, et garde la cause la plus fréquente. C’est un ordinateur qui nomme la cause, entraîné sur des endroits vérifiés à l’œil : il peut se tromper en un point et avoir raison pour une région. Les surfaces perdues par chaque pays, année par année jusqu’en ${FOREST_FILE.last}, viennent d’${forestTable}, d’après Global Forest Watch, CC BY 4.0. Ce qui est dit des endroits vient du ${forestWri}. Des arbres perdus ne sont pas toujours une forêt perdue : après une coupe, un feu ou un petit champ abandonné, les arbres peuvent repousser, et cette repousse n’est pas comptée.`,
+        es: `La causa principal de los árboles perdidos de ${FOREST_FILE.first} a ${FOREST_FILE.mapLast}, kilómetro cuadrado a kilómetro cuadrado: ${forestMap}, World Resources Institute y Google DeepMind, CC BY 4.0 (${forestPaper}), leído el ${forestRead}. Galaxy agrupa esos cuadrados de cinco en cinco, o de ocho en ocho en un teléfono, y conserva la causa más frecuente. Una computadora nombra la causa, entrenada con lugares revisados a simple vista: puede equivocarse en un punto y acertar en una región. Las superficies perdidas por cada país, año tras año hasta ${FOREST_FILE.last}, vienen de ${forestTable}, según Global Forest Watch, CC BY 4.0. Lo que se dice de los lugares viene del ${forestWri}. Perder árboles no siempre es perder un bosque: después de una tala, un incendio o un campo pequeño abandonado, los árboles pueden volver a crecer, y eso no se cuenta.`,
+        'pt-BR': `A causa principal das árvores perdidas de ${FOREST_FILE.first} a ${FOREST_FILE.mapLast}, quilômetro quadrado a quilômetro quadrado: ${forestMap}, World Resources Institute e Google DeepMind, CC BY 4.0 (${forestPaper}), lido em ${forestRead}. O Galaxy agrupa esses quadrados de cinco em cinco, ou de oito em oito em um telefone, e guarda a causa mais frequente. Um computador nomeia a causa, treinado com lugares verificados a olho: ele pode errar em um ponto e acertar em uma região. As áreas perdidas por cada país, ano após ano até ${FOREST_FILE.last}, vêm de ${forestTable}, com base no Global Forest Watch, CC BY 4.0. O que se diz dos lugares vem do ${forestWri}. Perder árvores nem sempre é perder uma floresta: depois de um corte, de um incêndio ou de uma pequena roça abandonada, as árvores podem voltar a crescer, e isso não é contado.`,
       })}</p>`
     )
   );

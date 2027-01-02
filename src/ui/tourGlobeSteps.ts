@@ -32,6 +32,7 @@ import type { RedSpotLayer } from './redSpotLayer';
 import type { NightLightsLayer } from './nightLightsLayer';
 import type { CrowdEnvironment, OrbitCrowdLayer } from './orbitCrowdLayer';
 import type { OzoneLayer } from './ozoneLayer';
+import type { ForestLayer } from './forestLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -54,6 +55,7 @@ export type GlobeStepName =
   | 'showLights'
   | 'showCrowd'
   | 'showOzone'
+  | 'showForest'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -102,6 +104,7 @@ export function createGlobeSteps({
   let lights: NightLightsLayer | undefined;
   let crowd: OrbitCrowdLayer | undefined;
   let ozone: OzoneLayer | undefined;
+  let forest: ForestLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -153,6 +156,15 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    showForest: async ({ view }, again) => {
+      const run = signal();
+      const chunk = await import('./forestLayer').catch(() => null);
+      forest ??= chunk?.forestLayer(globeEnvironment);
+      const file = await forest?.load().catch(() => null);
+      if (!chunk || !file || run.cancelled) return false;
+      if (!again) forest!.show(file, null, view);
+      return placeDive.dive(chunk.forestDive(view, 'caption'));
     },
     showOzone: async ({ view, play }, again) => {
       const run = signal();
@@ -464,6 +476,7 @@ export function createGlobeSteps({
         lights,
         crowd,
         ozone,
+        forest,
         lightning,
         tsunamis,
         volcanoes,

@@ -3125,6 +3125,56 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'redspot.now': '{year}: {width} de largura, ou seja, {count} vezes a Terra.',
   'redspot.note':
     'As quatro primeiras larguras foram publicadas pela NASA. O Galaxy mediu as três últimas nos mapas do Hubble que mostra, com margem de cerca de 500 km (300 milhas). O planeta é girado para que a Mancha fique ao sol. Para um ano sem mapa, a largura da época é desenhada sobre o mapa mais recente. Ninguém sabe se a tempestade vai parar de encolher ou desaparecer.',
+  'forest.label': 'As florestas que desaparecem, e por quê',
+  'forest.lead':
+    'Desde {year}, satélites detectam cada pedaço de floresta que desaparece. Este é o mapa, com uma cor por causa. Perder árvores nem sempre é perder a floresta: em alguns lugares ela volta a crescer, em outros nunca.',
+  'forest.show': 'Mostrar o mapa no globo',
+  'forest.only': 'Causas mostradas',
+  'forest.all': 'Todas',
+  'forest.group.farms': 'Campos e pastos que ficam',
+  'forest.group.fire': 'Fogo',
+  'forest.group.logging': 'Corte de madeira',
+  'forest.group.shifting': 'Pequenas roças, logo abandonadas',
+  'forest.group.built': 'Minas, cidades e estradas',
+  'forest.group.nature': 'Tempestades, cheias, insetos',
+  'forest.cause.farms': 'campos ou pastos',
+  'forest.cause.mines': 'minas ou energia',
+  'forest.cause.shifting': 'pequenas roças, logo abandonadas',
+  'forest.cause.logging': 'corte de madeira',
+  'forest.cause.fire': 'fogo',
+  'forest.cause.towns': 'cidades ou estradas',
+  'forest.cause.nature': 'tempestades, cheias ou insetos',
+  'forest.now': '{who}, de {first} a {last}: {area} de árvores perdidas',
+  'forest.area.metric': '{area} km²',
+  'forest.area.imperial': '{area} milhas quadradas',
+  'forest.none': '{who}: nenhuma floresta contada aqui',
+  'forest.few': 'menos de {percent}',
+  'forest.touch': 'Toque em um país para ver o que ele perdeu, e por quê.',
+  'forest.here': 'Causa principal no lugar tocado: {cause}.',
+  'forest.here.none': 'Nenhuma perda detectada bem onde você tocou.',
+  'forest.place.world': 'O mundo',
+  'forest.place.amazon': 'O Brasil, desmatado para campos e pastos',
+  'forest.place.indonesia': 'A Indonésia, transformada em plantações',
+  'forest.place.congo': 'O Congo, à beira das estradas',
+  'forest.place.sweden': 'A Suécia, cortada e replantada',
+  'forest.place.siberia': 'A Sibéria em chamas',
+  'forest.place.gold': 'O Peru, pelo ouro',
+  'forest.story.world':
+    'Cerca de um terço das árvores perdidas não vai voltar a crescer: sobretudo campos e pastos tomaram seu lugar. O resto pode voltar a crescer, às vezes depois de décadas.',
+  'forest.story.amazon':
+    'Em rosa, a floresta roída pelo sul para dar lugar a campos e pastos. Mais ao norte, seu coração ainda está de pé. Em 2025, o Brasil perdeu bem menos floresta antiga do que no ano anterior.',
+  'forest.story.indonesia':
+    'Campos e plantações substituíram a floresta, em Sumatra e Bornéu. Neste mapa, os dendezeiros e as seringueiras contam como lavoura, não como floresta.',
+  'forest.story.congo':
+    'Esses fios verdes seguem as estradas e os rios. Famílias abrem uma pequena roça, cultivam por alguns anos, depois deixam a floresta voltar e vão um pouco mais longe. Mas há cada vez mais gente para alimentar, e a floresta antiga também é derrubada.',
+  'forest.story.sweden':
+    'Quase tudo é azul: corta-se a madeira para papel e tábuas, depois a floresta é replantada ou volta a crescer sozinha. O mapa mostra uma perda, mas a floresta fica.',
+  'forest.story.siberia':
+    'Incêndios imensos, longe de qualquer cidade. Essas florestas sempre queimaram e voltaram a crescer, mas o calor e a seca tornam os incêndios mais frequentes e mais violentos.',
+  'forest.story.gold':
+    'Em branco, a cicatriz deixada pelos garimpeiros à beira dos rios, na região de Madre de Dios: quase um terço das árvores perdidas ali.',
+  'forest.note':
+    'O mapa vai de {first} a {last}. Cada ponto toma a cor de sua causa principal, encontrada por um computador treinado com lugares verificados a olho. Os satélites veem cada vez melhor: os anos recentes não se comparam totalmente com os primeiros. As árvores que voltam a crescer não são contadas.',
   'ozone.label': 'O buraco na camada de ozônio',
   'ozone.lead':
     'Bem acima de nós, um gás detém a maioria dos raios nocivos do Sol: o ozônio. Reunido ao nível do chão, ele formaria uma camada de apenas {thickness}. Toda primavera desde os anos 1980, grande parte dele desaparece sobre a Antártida.',

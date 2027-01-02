@@ -866,6 +866,8 @@ generation (IGRF-14), International Association of Geomagnetism and Aeronomy, co
 <https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field>. Both free to use. Changes made by
 `scripts/generate-magnetic-pole.mjs`: positions and coefficients repacked as JSON.
 
+**Trees lost since 2001, by cause** (`public/assets/forest-loss/`). Michelle Sims et al., "Global drivers of forest loss at 1 km resolution" v1.3, World Resources Institute and Google DeepMind, <https://doi.org/10.5281/zenodo.19485190>, CC BY 4.0; paper: <https://doi.org/10.1088/1748-9326/add606>. Areas by country: "Tree Cover Loss by Dominant Driver", Global Forest Watch (Hansen et al. 2013, Sims et al. 2025), processed by Our World in Data, <https://ourworldindata.org/grapher/tree-cover-loss-by-dominant-driver>, CC BY 4.0. Read 2027-01-02. Changes made by `scripts/generate-forest-loss.mjs`: each cell of 5 (or 8) squares a side keeps its most common cause and the share of squares touched; areas rounded to square kilometers and grouped in six causes.
+
 **Ozone over the Earth since 1979** (`public/assets/ozone-hole/`). NASA Ozone Watch, NASA Goddard Space Flight Center (<https://ozonewatch.gsfc.nasa.gov>): "public data whose release is authorized by NASA" (`data/README.txt`, read 2027-01-02). Changes made by `scripts/generate-ozone-hole.mjs`: the daily maps from September 7 to October 13 are averaged year by year on a grid of 2 by 1 degrees, in steps of two Dobson units.
 
 **Sea ice at the two poles** (`public/assets/sea-ice/`). Sea Ice Index, Version 4 (G02135), National Snow and Ice Data Center, Boulder, Colorado USA,

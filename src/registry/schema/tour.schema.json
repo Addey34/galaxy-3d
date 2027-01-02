@@ -614,6 +614,32 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showForest"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "world",
+                  "amazon",
+                  "indonesia",
+                  "congo",
+                  "sweden",
+                  "siberia",
+                  "gold"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "view"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showOzone"
               },
               "view": {

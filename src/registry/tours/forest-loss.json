@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "forest-loss",
+  "title": {
+    "en": "Vanishing forests, and why",
+    "fr": "Les forêts qui disparaissent, et pourquoi",
+    "es": "Los bosques que desaparecen, y por qué",
+    "pt-BR": "As florestas que desaparecem, e por quê"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showForest",
+      "view": "world"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Every colored dot is a place where trees have disappeared since 2001: more than 5 million km² (2 million square miles), larger than the European Union. Each color is a cause. And not all of them mean the same thing.",
+        "fr": "Chaque point coloré est un endroit où des arbres ont disparu depuis 2001 : plus de 5 millions de km² (2 millions de milles carrés), plus que l’Union européenne. Chaque couleur est une cause. Et toutes ne veulent pas dire la même chose.",
+        "es": "Cada punto de color es un lugar donde han desaparecido árboles desde 2001: más de 5 millones de km² (2 millones de millas cuadradas), más que la Unión Europea. Cada color es una causa. Y no todas significan lo mismo.",
+        "pt-BR": "Cada ponto colorido é um lugar onde árvores desapareceram desde 2001: mais de 5 milhões de km² (2 milhões de milhas quadradas), mais do que a União Europeia. Cada cor é uma causa. E nem todas querem dizer a mesma coisa."
+      }
+    },
+    {
+      "kind": "showForest",
+      "view": "amazon"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Brazil. In pink, fields and pastures have taken the place of the forest, for good. Across the world, they are the leading cause.",
+        "fr": "Le Brésil. En rose, des champs et des pâturages ont pris la place de la forêt, pour de bon. Dans le monde entier, c’est la première cause.",
+        "es": "Brasil. En rosa, campos y pastos han ocupado el lugar del bosque, para siempre. En el mundo entero, es la primera causa.",
+        "pt-BR": "O Brasil. Em rosa, campos e pastos tomaram o lugar da floresta, para sempre. No mundo inteiro, é a primeira causa."
+      }
+    },
+    {
+      "kind": "showForest",
+      "view": "indonesia"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Indonesia, on Sumatra and Borneo: pink again. Here it also means plantations, such as oil palms. Seen from above, they look like a forest. They are not one.",
+        "fr": "L’Indonésie, à Sumatra et à Bornéo : du rose encore. Ce sont aussi des plantations, comme les palmiers à huile. Vues d’en haut, elles ressemblent à une forêt. Ce n’en est pas une.",
+        "es": "Indonesia, en Sumatra y Borneo: rosa otra vez. Aquí también son plantaciones, como las palmas aceiteras. Vistas desde arriba, parecen un bosque. No lo son.",
+        "pt-BR": "A Indonésia, em Sumatra e Bornéu: rosa de novo. Aqui são também plantações, como os dendezeiros. Vistas de cima, parecem uma floresta. Não são."
+      }
+    },
+    {
+      "kind": "showForest",
+      "view": "congo"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Congo. Green threads follow the roads and the rivers: small fields, farmed for a few years and then left to the forest, which grows back.",
+        "fr": "Le Congo. Des fils verts suivent les routes et les rivières : de petits champs, cultivés quelques années puis rendus à la forêt, qui repousse.",
+        "es": "El Congo. Hilos verdes siguen los caminos y los ríos: campos pequeños, cultivados unos años y luego devueltos al bosque, que vuelve a crecer.",
+        "pt-BR": "O Congo. Fios verdes seguem as estradas e os rios: pequenas roças, cultivadas por alguns anos e depois devolvidas à floresta, que volta a crescer."
+      }
+    },
+    {
+      "kind": "showForest",
+      "view": "sweden"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Sweden is almost all blue: trees are cut for paper and planks, then replanted or left to grow back. Trees are lost, the forest stays.",
+        "fr": "La Suède est presque toute bleue : on coupe les arbres pour le papier et les planches, puis on replante, ou on laisse repousser. Des arbres perdus, mais la forêt reste.",
+        "es": "Suecia es casi toda azul: se talan los árboles para papel y tablas, y luego se replanta o se deja volver a crecer. Se pierden árboles, pero el bosque se queda.",
+        "pt-BR": "A Suécia é quase toda azul: cortam-se as árvores para papel e tábuas, depois se replanta ou se deixa crescer de novo. Perdem-se árvores, mas a floresta fica."
+      }
+    },
+    {
+      "kind": "showForest",
+      "view": "siberia"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Siberia, in orange: fire. These forests have always burned and grown back. But heat and drought make the fires more frequent and more severe.",
+        "fr": "La Sibérie, en orange : le feu. Ces forêts ont toujours brûlé, puis repoussé. Mais la chaleur et la sécheresse rendent les incendies plus fréquents et plus violents.",
+        "es": "Siberia, en naranja: el fuego. Estos bosques siempre han ardido y vuelto a crecer. Pero el calor y la sequía hacen que los incendios sean más frecuentes y más violentos.",
+        "pt-BR": "A Sibéria, em laranja: o fogo. Essas florestas sempre queimaram e voltaram a crescer. Mas o calor e a seca tornam os incêndios mais frequentes e mais violentos."
+      }
+    },
+    {
+      "kind": "showForest",
+      "view": "amazon"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Back to Brazil, for some good news. In 2025, tropical rainforests lost a third less than the year before, mostly because Brazil protected its own better. Forests can be saved when people decide to.",
+        "fr": "Retour au Brésil, pour une bonne nouvelle. En 2025, les forêts tropicales ont perdu un tiers de moins que l’année d’avant, surtout parce que le Brésil a mieux protégé la sienne. Quand on le décide, une forêt se sauve.",
+        "es": "De vuelta a Brasil, con una buena noticia. En 2025, las selvas tropicales perdieron un tercio menos que el año anterior, sobre todo porque Brasil protegió mejor la suya. Cuando se decide, un bosque se salva.",
+        "pt-BR": "De volta ao Brasil, com uma boa notícia. Em 2025, as florestas tropicais perderam um terço a menos do que no ano anterior, sobretudo porque o Brasil protegeu melhor a sua. Quando se decide, uma floresta se salva."
+      }
+    }
+  ]
+}

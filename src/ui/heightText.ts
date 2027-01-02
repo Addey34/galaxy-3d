@@ -31,3 +31,16 @@ export function extentText(millions: number): string {
     { extent: value.toLocaleString(intlLocale(), digits) }
   );
 }
+
+/** « 730 000 km² », à deux chiffres près ; en millions au-delà d'un million. */
+export function areaText(km2: number): string {
+  if (km2 >= 1e6) return extentText(km2 / 1e6);
+  const imperial = getUnitSystem() === 'imperial';
+  const value = (imperial ? km2 * SQUARE_MILES : km2).toLocaleString(
+    intlLocale(),
+    { maximumSignificantDigits: 2 }
+  );
+  return t(imperial ? 'forest.area.imperial' : 'forest.area.metric', {
+    area: value,
+  });
+}
