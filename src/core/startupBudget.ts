@@ -728,6 +728,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la Terre d’autrefois et les bords des plaques (lot 63), importés par les blocs de la fiche et par une visite qui les montre.',
   },
   {
+    chunk: 'dustDevilLayer',
+    reason:
+      'les tourbillons de Mars (lot 72), importés par un bloc de la fiche et par une visite qui les montre.',
+  },
+  {
     chunk: 'launchLayer',
     reason:
       'les bases de lancement (lot 71), importées par un bloc de la fiche et par une visite qui les montre.',

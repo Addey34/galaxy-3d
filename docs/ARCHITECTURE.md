@@ -11634,6 +11634,16 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Les tourbillons de poussière de Mars (lot 72, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de Mars et la visite `mars-dust-devils` (étape `showDustDevils`). Cinq tourbillons vus de près montent à leur vraie hauteur, la tour Eiffel ou l'Everest sur la règle ; neuf autres portent une flèche, le chemin qu'ils feraient en une heure ; les autres sont des points à la couleur de leur saison. Choisir un tourbillon met la scène à SON jour et à SON heure : `core/dustDevils.test.ts` recalcule l'heure solaire du lieu par les orientations de la scène.
+
+**La table de l'article n'est pas lue.** Elle est sur un dépôt qui oppose un contrôle anti-robot, sans licence déclarée. L'article, lui, est en CC BY : `dustdevils:generate` sort la figure 1 de son PDF (dépôt ouvert de PubMed Central) et retrouve les ronds de la carte, du dessus vers le dessous, un rond caché en partie étant jugé sur ce qui reste visible. Témoins : les étoiles des engins posés tombent à 0,25° de leur lieu. À Amazonis, des centaines de ronds s'empilent ; leur part vient de l'histogramme imprimé au-dessus.
+
+**Les neuf vents** sont recopiés des figures S10 à S12. Leur témoin : la longitude solaire calculée au jour imprimé (Allison et McEwen 2000) doit être celle qui est imprimée, à 1° près. « LST 1.9 » y veut dire 13,9 h. L'horloge elle-même est tenue par deux images HiRISE : saison à 0,01° et hauteur du Soleil à 0,03° de ce que dit le PDS.
+
+**La colonne** est une couche d'instrument 2D (`ui/dustDevilLayer`) : seule sa HAUTEUR est mesurée. Plus mince que 5 % de sa hauteur, elle est élargie, et la note le dit. « Le serpent » est le seul dessiné AGRANDI (`enlarged`) : la mosaïque Viking y arrête la descente vers 30 km, d'où ses 800 m ne se verraient pas. Celles que Perseverance filmait de loin sont posées à la place du robot, ce que la note dit aussi.
+
 ## D'où partent les fusées (lot 71, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `rocket-ports` (étape `showLaunches`). Un disque par base : en bleu tous ses lancements depuis 1957, en orange ceux de l'année montrée, à la même échelle, l'AIRE disant le nombre. Le curseur ou la lecture passe les années ; une base choisie montre ses années, son premier succès et la vitesse de son sol. De près, le disque devient un anneau pour laisser voir les pas de tir.

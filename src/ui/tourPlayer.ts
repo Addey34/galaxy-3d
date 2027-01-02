@@ -59,6 +59,7 @@ import type { IceJetLayer } from './iceJetLayer';
 import type { EruptionLayer } from './eruptionLayer';
 import type { SeaLevelLayer } from './seaLevelLayer';
 import type { LaunchLayer } from './launchLayer';
+import type { DevilLayer } from './dustDevilLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { TransitStage } from './transitStage';
@@ -323,6 +324,7 @@ export function setupTourPlayer(
   let eruptions: EruptionLayer | undefined;
   let seaLevel: SeaLevelLayer | undefined;
   let launches: LaunchLayer | undefined;
+  let devils: DevilLayer | undefined;
   let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
@@ -502,6 +504,7 @@ export function setupTourPlayer(
       case 'showEruptions':
       case 'showSeaLevel':
       case 'showLaunches':
+      case 'showDustDevils':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -628,6 +631,7 @@ export function setupTourPlayer(
     eruptions?.hide();
     seaLevel?.hide();
     launches?.hide();
+    devils?.hide();
     placeDive.halt();
     transitStage?.hide();
     ancientEarth?.hide();
@@ -918,6 +922,20 @@ export function setupTourPlayer(
           .catch(() => false);
         if (!shown || run.cancelled) return false;
         return placeDive.dive(lightning.dive(world, picked, true));
+      },
+      showDustDevils: async (view) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./dustDevilLayer').catch(() => null);
+        devils ??= chunk?.dustDevilLayer(globeEnvironment);
+        const file = await devils?.load().catch(() => null);
+        if (!file || run.cancelled) return false;
+        devils!.show(file, view);
+        return placeDive.diveUntilReached(devils!.dive(file, view, true));
       },
       showLaunches: async ({ year, site: id, play }, again) => {
         if (xrTourBridge.isPresenting()) {

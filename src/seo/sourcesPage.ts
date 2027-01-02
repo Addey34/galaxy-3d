@@ -86,6 +86,7 @@ import { ICE_JET_FILE } from './iceJetFile';
 import { ERUPTION_FILE } from './eruptionFile';
 import { SEA_LEVEL_FILE } from './seaLevelFile';
 import { LAUNCH_FILE } from './launchFile';
+import { DUST_DEVIL_FILE } from './dustDevilFile';
 import { EARTH_LIGHTNING, JUPITER_LIGHTNING } from './lightningFile';
 import { TSUNAMI_FILE } from './tsunamiFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
@@ -2578,6 +2579,43 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const devilRead = formatIsoDay(
+    DUST_DEVIL_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const [devilSeen, devilDots] = [
+    DUST_DEVIL_FILE.seen,
+    DUST_DEVIL_FILE.devils.length,
+  ].map((count) => count.toLocaleString(INTL_LOCALE[locale]));
+  const devilWinds = DUST_DEVIL_FILE.told.filter(
+    ({ tallM }) => tallM === undefined
+  ).length;
+  const devilPaper = link(
+    DUST_DEVIL_FILE.source,
+    'Bickel et al. 2025, Science Advances'
+  );
+  const devilSound = link(
+    DUST_DEVIL_FILE.told.find(({ id }) => id === 'sound')!.page,
+    'Murdoch et al. 2022, Nature Communications'
+  );
+  sections.push(
+    docSection(
+      'dust-devils',
+      L({
+        en: 'The dust devils of Mars',
+        fr: 'Les tourbillons de poussière de Mars',
+        es: 'Los remolinos de polvo de Marte',
+        'pt-BR': 'Os redemoinhos de poeira de Marte',
+      }),
+      `<p>${L({
+        en: `The map comes from the study by ${devilPaper}, CC BY, read on ${devilRead}. It shows ${devilSeen} dust devils; Galaxy read the dots on the published image, and ${devilDots} can be told apart where they do not hide one another. The share of Amazonis is measured on the bar chart printed above that map. The day, hour, place and speed of ${devilWinds} others are those written on its figures, and their direction is read from the arrow, within about 5 degrees. Galaxy computed the season of Mars on each of those days and found the one the study gives. The heights come from NASA pages and from ${devilSound}. The comparison with a wind on Earth uses the density of the air that Perseverance measured.`,
+        fr: `La carte vient de l’étude de ${devilPaper}, CC BY, lue le ${devilRead}. Elle montre ${devilSeen} tourbillons ; Galaxy a lu les points sur l’image publiée, et on en distingue ${devilDots}, là où ils ne se cachent pas les uns les autres. La part d’Amazonis est mesurée sur l’histogramme imprimé au-dessus de cette carte. Le jour, l’heure, le lieu et la vitesse de ${devilWinds} autres sont ceux écrits sur ses figures, et leur direction est lue sur la flèche, à environ 5 degrés près. Galaxy a calculé la saison de Mars à chacun de ces jours et retrouvé celle que donne l’étude. Les hauteurs viennent de pages de la NASA et de ${devilSound}. La comparaison avec un vent de la Terre prend la masse de l’air mesurée par Perseverance.`,
+        es: `El mapa viene del estudio de ${devilPaper}, CC BY, leído el ${devilRead}. Muestra ${devilSeen} remolinos; Galaxy leyó los puntos en la imagen publicada, y se distinguen ${devilDots}, donde no se tapan unos a otros. La parte de Amazonis se mide en el histograma impreso encima de ese mapa. El día, la hora, el lugar y la velocidad de otros ${devilWinds} son los escritos en sus figuras, y su dirección se lee en la flecha, con unos 5 grados de margen. Galaxy calculó la estación de Marte en cada uno de esos días y encontró la que da el estudio. Las alturas vienen de páginas de la NASA y de ${devilSound}. La comparación con un viento de la Tierra usa la densidad del aire medida por Perseverance.`,
+        'pt-BR': `O mapa vem do estudo de ${devilPaper}, CC BY, lido em ${devilRead}. Ele mostra ${devilSeen} redemoinhos; o Galaxy leu os pontos na imagem publicada, e distinguem-se ${devilDots}, onde eles não se escondem uns aos outros. A parte de Amazonis é medida no histograma impresso acima desse mapa. O dia, a hora, o lugar e a velocidade de outros ${devilWinds} são os escritos nas figuras, e a direção é lida na seta, com cerca de 5 graus de margem. O Galaxy calculou a estação de Marte em cada um desses dias e encontrou a que o estudo dá. As alturas vêm de páginas da NASA e de ${devilSound}. A comparação com um vento da Terra usa a densidade do ar medida pelo Perseverance.`,
       })}</p>`
     )
   );

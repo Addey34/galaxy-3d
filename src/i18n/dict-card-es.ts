@@ -3061,6 +3061,84 @@ export const cardEs: Record<CardMessageKey, string> = {
   'icejets.margin.europa':
     'En 1997, la sonda Galileo quizá atravesó un chorro: sus instrumentos notaron un breve sobresalto del campo magnético. El telescopio Webb, en cambio, no vio nada. La sonda Europa Clipper buscará de cerca a partir de 2030.',
   // ── fin des jets ──
+  'devils.label': 'Los remolinos de polvo',
+  'devils.lead':
+    'Como en la Tierra, el aire calentado por el suelo sube girando, y el polvo lo hace visible. En Marte, un remolino así puede subir hasta 20 km.',
+  'devils.pick': 'Mostrar un remolino',
+  'devils.none': 'Ninguno',
+  'devils.group.close': 'Vistos de cerca',
+  'devils.group.wind': 'Empujados por el viento, el más rápido primero',
+  'devils.group.map': 'En todo el planeta',
+  'devils.view.giant': 'El gigante de Amazonis',
+  'devils.view.serpent': 'La serpiente',
+  'devils.view.ridge': 'El de la cresta',
+  'devils.view.pair': 'El que se traga a otro',
+  'devils.view.sound': 'El que se ha oído',
+  'devils.view.wind': '{day}, {speed}',
+  'devils.view.all': 'Todos, por estación',
+  'devils.view.spring': 'Primavera en el norte, otoño en el sur',
+  'devils.view.summer': 'Verano en el norte, invierno en el sur',
+  'devils.view.autumn': 'Otoño en el norte, primavera en el sur',
+  'devils.view.winter': 'Invierno en el norte, verano en el sur',
+  'devils.over': 'más de {height}',
+  'devils.hour': '{speed}: su camino en una hora',
+  'devils.enlarged': 'dibujado ampliado',
+  'devils.note.enlarged':
+    'El mapa del suelo es aquí demasiado borroso para bajar cerca: este remolino está dibujado ampliado. Su forma y su giro también están dibujados.',
+  'devils.everest': 'Everest',
+  'devils.eiffel': 'Torre Eiffel',
+  'devils.amazonis': 'Amazonis: {share} de ellos',
+  'devils.time': '{hours}:{minutes}',
+  'devils.fact.hour': '{time} según el Sol del lugar',
+  'devils.fact.tall': 'altura: {height}',
+  'devils.fact.wide': 'anchura: {width}',
+  'devils.fact.wind': '{speed} {way}',
+  'devils.way.n': 'hacia el norte',
+  'devils.way.ne': 'hacia el noreste',
+  'devils.way.e': 'hacia el este',
+  'devils.way.se': 'hacia el sureste',
+  'devils.way.s': 'hacia el sur',
+  'devils.way.sw': 'hacia el suroeste',
+  'devils.way.w': 'hacia el oeste',
+  'devils.way.nw': 'hacia el noroeste',
+  'devils.side': 'Verlo de lado, a su altura real',
+  'devils.story.giant':
+    'Una columna de polvo tan alta como más de dos Everest, fotografiada desde la órbita por la cámara HiRISE, en la llanura de Amazonis.',
+  'devils.story.serpent':
+    'Una brisa del oeste lo curva a media altura, y su sombra ondula en el suelo como una serpiente. La longitud de esa sombra da su altura.',
+  'devils.story.ridge':
+    'El robot Perseverance lo filmó de lejos. En la imagen solo cabe la parte de abajo: su sombra dio el resto de su altura.',
+  'devils.story.pair':
+    'El robot Perseverance filmó este gran remolino mientras se tragaba a uno pequeño, de 5 m de ancho.',
+  'devils.story.sound':
+    'Pasó justo sobre el robot Perseverance mientras su micrófono estaba encendido. Es el primer remolino oído en Marte: el viento y luego granos de polvo que golpean al robot.',
+  'devils.story.fastest':
+    'El más rápido del estudio: {speed}. Pero el aire de Marte es tan tenue que este viento no lo empujaría más que uno de {felt} en la Tierra.',
+  'devils.story.wind':
+    'El viento empujaba a este a {speed}. Unas sondas lo vieron moverse entre dos imágenes tomadas con segundos de diferencia: así se midió el viento.',
+  'devils.story.all':
+    '{seen} remolinos vistos desde la órbita entre {from} y {to}. El {share} está en la llanura de Amazonis, donde los puntos se amontonan: en el mapa publicado se distinguen {read}.',
+  'devils.story.spring':
+    'Es primavera en el norte: la llanura de Amazonis se llena de remolinos.',
+  'devils.story.summer':
+    'Es verano en el norte, y la mayoría de los remolinos están en ese lado.',
+  'devils.story.autumn':
+    'Es otoño en el norte y primavera en el sur: los remolinos han cambiado de lado.',
+  'devils.story.winter':
+    'Es verano en el sur: los remolinos dibujan un cinturón alrededor del planeta, sobre todo entre 50 y 60 grados sur.',
+  'devils.note.column':
+    'La altura es la real; la forma y el giro están dibujados.',
+  'devils.note.thin':
+    'La altura es la real; la forma y el giro están dibujados, y la columna se ha ensanchado para que se vea.',
+  'devils.note.away': 'Está puesto en el lugar del robot, que estaba a {away}.',
+  'devils.note.hour':
+    'La fuente no da la hora: la escena muestra el comienzo de la tarde allí.',
+  'devils.note.wind':
+    'La flecha es el camino que haría en una hora a esa velocidad. Un remolino no siempre dura tanto.',
+  'devils.note.map':
+    'Cada punto se leyó en el mapa del estudio. Las sondas no miran todos los lugares por igual: un vacío no prueba que no los haya.',
+  'devils.hours':
+    'Viven de día: se ven de {first} a {last}, sobre todo entre {from} y {to}, cuando el Sol está alto.',
   'newcraters.label': 'Cráteres nuevos',
   'newcraters.lead':
     '{count} agujeros encontrados al comparar fotos tomadas desde la órbita: en la primera, el suelo está intacto; en la siguiente, ha caído una piedra. Según los temblores que sintió la sonda InSight, cada año se abren en todo el planeta de {least} a {most} agujeros de más de {width} de ancho.',

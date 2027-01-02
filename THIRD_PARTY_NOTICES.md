@@ -825,6 +825,13 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Mars dust devils** (`public/assets/dust-devils/`). V. T. Bickel, M. Almeida, M. Read, A. Schriever, D. Tirsch, E. Hauber, K. Gwinner, N. Thomas, T. Roatsch,
+"Dust devil migration patterns reveal strong near-surface winds across Mars", Science Advances, 2025, <https://doi.org/10.1126/sciadv.adw5170>,
+Creative Commons Attribution (CC BY). Changes made by `scripts/generate-dust-devils.mjs`: the dots of figure 1C were read on the image (those that
+can be told apart), and the values printed on figures S10 to S12 were copied, the direction being read from the arrows. N. Murdoch et al., "The sound
+of a Martian dust devil", Nature Communications, 2022, <https://doi.org/10.1038/s41467-022-35100-z>, CC BY 4.0. Heights of the others: NASA/JPL-Caltech
+(public domain). No image is shipped.
+
 **Rocket launches** (`public/assets/launches/`). Data from GCAT (J. McDowell, planet4589.org/space/gcat): Jonathan C. McDowell, 2020, General
 Catalog of Artificial Space Objects, <https://planet4589.org/space/gcat>, released under the Creative Commons CC-BY licence. Changes made by
 `scripts/generate-launches.mjs`: only launches aimed at orbit or deep space are kept, without pad explosions and aborts; they are counted by

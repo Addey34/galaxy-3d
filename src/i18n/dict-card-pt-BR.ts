@@ -3040,6 +3040,83 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'icejets.margin.europa':
     'Em 1997, a sonda Galileo talvez tenha atravessado um jato: seus instrumentos sentiram um breve solavanco do campo magnético. Já o telescópio Webb não viu nada. A sonda Europa Clipper vai procurar de perto a partir de 2030.',
   // ── fin des jets ──
+  'devils.label': 'Os redemoinhos de poeira',
+  'devils.lead':
+    'Como na Terra, o ar aquecido pelo solo sobe girando, e a poeira o torna visível. Em Marte, um redemoinho assim pode subir a 20 km.',
+  'devils.pick': 'Mostrar um redemoinho',
+  'devils.none': 'Nenhum',
+  'devils.group.close': 'Vistos de perto',
+  'devils.group.wind': 'Empurrados pelo vento, o mais rápido primeiro',
+  'devils.group.map': 'No planeta inteiro',
+  'devils.view.giant': 'O gigante de Amazonis',
+  'devils.view.serpent': 'A serpente',
+  'devils.view.ridge': 'O da crista',
+  'devils.view.pair': 'O que engole outro',
+  'devils.view.sound': 'O que foi ouvido',
+  'devils.view.wind': '{day}, {speed}',
+  'devils.view.all': 'Todos, por estação',
+  'devils.view.spring': 'Primavera no norte, outono no sul',
+  'devils.view.summer': 'Verão no norte, inverno no sul',
+  'devils.view.autumn': 'Outono no norte, primavera no sul',
+  'devils.view.winter': 'Inverno no norte, verão no sul',
+  'devils.over': 'mais de {height}',
+  'devils.hour': '{speed}: seu caminho em uma hora',
+  'devils.enlarged': 'desenhado ampliado',
+  'devils.note.enlarged':
+    'O mapa do solo aqui é borrado demais para descer perto: este redemoinho está desenhado ampliado. A forma e o giro também são desenhados.',
+  'devils.everest': 'Everest',
+  'devils.eiffel': 'Torre Eiffel',
+  'devils.amazonis': 'Amazonis: {share} deles',
+  'devils.time': '{hours}h{minutes}',
+  'devils.fact.hour': '{time} pelo Sol do lugar',
+  'devils.fact.tall': 'altura: {height}',
+  'devils.fact.wide': 'largura: {width}',
+  'devils.fact.wind': '{speed} {way}',
+  'devils.way.n': 'para o norte',
+  'devils.way.ne': 'para o nordeste',
+  'devils.way.e': 'para o leste',
+  'devils.way.se': 'para o sudeste',
+  'devils.way.s': 'para o sul',
+  'devils.way.sw': 'para o sudoeste',
+  'devils.way.w': 'para o oeste',
+  'devils.way.nw': 'para o noroeste',
+  'devils.side': 'Vê-lo de lado, na altura real',
+  'devils.story.giant':
+    'Uma coluna de poeira da altura de mais de dois Everests, fotografada da órbita pela câmera HiRISE, na planície de Amazonis.',
+  'devils.story.serpent':
+    'Uma brisa do oeste o curva a meia altura, e sua sombra ondula no chão como uma serpente. O comprimento dessa sombra dá a sua altura.',
+  'devils.story.ridge':
+    'O robô Perseverance o filmou de longe. Só a parte de baixo cabe na imagem: a sombra revelou o resto da altura.',
+  'devils.story.pair':
+    'O robô Perseverance filmou este grande redemoinho enquanto ele engolia um pequeno, de 5 m de largura.',
+  'devils.story.sound':
+    'Ele passou bem em cima do robô Perseverance enquanto o microfone estava ligado. É o primeiro redemoinho ouvido em Marte: o vento e, depois, grãos de poeira batendo no robô.',
+  'devils.story.fastest':
+    'O mais rápido do estudo: {speed}. Mas o ar de Marte é tão rarefeito que esse vento não empurraria você mais do que um de {felt} na Terra.',
+  'devils.story.wind':
+    'O vento empurrava este a {speed}. Sondas o viram se mover entre duas imagens feitas com segundos de diferença: foi assim que se mediu o vento.',
+  'devils.story.all':
+    '{seen} redemoinhos vistos da órbita entre {from} e {to}. {share} estão na planície de Amazonis, onde os pontos se amontoam: no mapa publicado distinguem-se {read}.',
+  'devils.story.spring':
+    'É primavera no norte: a planície de Amazonis se enche de redemoinhos.',
+  'devils.story.summer':
+    'É verão no norte, e a maioria dos redemoinhos está desse lado.',
+  'devils.story.autumn':
+    'É outono no norte e primavera no sul: os redemoinhos mudaram de lado.',
+  'devils.story.winter':
+    'É verão no sul: os redemoinhos desenham um cinturão ao redor do planeta, sobretudo entre 50 e 60 graus sul.',
+  'devils.note.column': 'A altura é a real; a forma e o giro são desenhados.',
+  'devils.note.thin':
+    'A altura é a real; a forma e o giro são desenhados, e a coluna foi alargada para que se veja.',
+  'devils.note.away': 'Ele está no lugar do robô, que estava a {away} dele.',
+  'devils.note.hour':
+    'A fonte não diz a hora: a cena mostra o começo da tarde lá.',
+  'devils.note.wind':
+    'A flecha é o caminho que ele faria em uma hora nessa velocidade. Um redemoinho nem sempre dura tanto.',
+  'devils.note.map':
+    'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
+  'devils.hours':
+    'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
   'newcraters.label': 'Crateras novas',
   'newcraters.lead':
     '{count} buracos encontrados ao comparar fotos tiradas da órbita: na primeira, o solo está intacto; na seguinte, uma pedra caiu. Pelos tremores que a sonda InSight sentiu, abrem-se a cada ano, em todo o planeta, de {least} a {most} buracos com mais de {width} de largura.',
