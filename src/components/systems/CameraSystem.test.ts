@@ -858,3 +858,99 @@ describe('CameraSystem.viewFromBody : la référence peut être une sonde (GAL-T
     expect(cameraSystem.camera.position.toArray()).toEqual([0, 0, 5]);
   });
 });
+
+describe('le nord en haut près d’un sol (lot 88)', () => {
+  /** Un monde d'un rayon, couché comme Uranus, et la vraie commande d'orbite. */
+  function above(latitudeDeg: number, distance: number) {
+    const noop = (): void => {};
+    const canvas = {
+      addEventListener: noop,
+      removeEventListener: noop,
+      getRootNode: () => ({
+        addEventListener: noop,
+        removeEventListener: noop,
+      }),
+      style: {},
+      clientHeight: 800,
+      clientWidth: 1280,
+    } as unknown as HTMLCanvasElement;
+    const spin = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(1, 0, 0),
+      1.7
+    );
+    const body = {
+      ...bodyAt(35),
+      getSpinQuaternion: (q: THREE.Quaternion) => q.copy(spin),
+    };
+    const system = new CameraSystem();
+    system.init(
+      new THREE.PerspectiveCamera(65),
+      { domElement: canvas, xr: { isPresenting: false } } as never,
+      { uranus: body } as never
+    );
+    Reflect.set(system, 'currentTarget', { name: 'uranus', group: body.group });
+    const latitude = THREE.MathUtils.degToRad(latitudeDeg);
+    const place = new THREE.Vector3(Math.cos(latitude), Math.sin(latitude), 0);
+    system.controls.minDistance = 0;
+    system.controls.target.copy(body.group.position);
+    system.camera.position
+      .copy(place.applyQuaternion(spin))
+      .multiplyScalar(distance)
+      .add(body.group.position);
+    const pole = new THREE.Vector3(0, 1, 0).applyQuaternion(spin);
+    const settle = (): void => {
+      for (let i = 0; i < 90; i++) system.update(1 / 30);
+      system.camera.updateMatrixWorld();
+    };
+    /** L'angle, à l'écran, entre le haut et le nord du monde. */
+    const lean = (): number => {
+      const north = pole
+        .clone()
+        .transformDirection(system.camera.matrixWorldInverse);
+      return THREE.MathUtils.radToDeg(Math.atan2(north.x, north.y));
+    };
+    return { system, settle, lean };
+  }
+
+  it('redresse le monde de près, et le laisse pencher de loin', () => {
+    const near = above(40, 1.4);
+    const before = near.system.camera.position.clone();
+    const angles = near.system.getViewAngles()!;
+    near.settle();
+    expect(Math.abs(near.lean())).toBeLessThan(0.01);
+    // Ni la place de la caméra ni les angles des liens partagés ne changent.
+    expect(near.system.camera.position.distanceTo(before)).toBeLessThan(1e-9);
+    expect(near.system.getViewAngles()!.azimuthDeg).toBeCloseTo(
+      angles.azimuthDeg,
+      6
+    );
+    expect(near.system.getViewAngles()!.polarDeg).toBeCloseTo(
+      angles.polarDeg,
+      6
+    );
+    const far = above(40, 4);
+    far.settle();
+    expect(Math.abs(far.lean())).toBeGreaterThan(20);
+    expect(far.system.camera.up.toArray()).toEqual([0, 1, 0]);
+    // Une plongée vers un lieu lit une carte, même de haut.
+    far.system.readMap();
+    far.settle();
+    expect(Math.abs(far.lean())).toBeLessThan(0.01);
+  });
+
+  it('un glissé de côté suit le parallèle, d’autant de chemin à toute latitude', () => {
+    const moved = [0, 60].map((latitude) => {
+      const { system, settle, lean } = above(latitude, 1.4);
+      settle();
+      const before = system.camera.position.clone();
+      (
+        system.controls as unknown as { _rotateLeft(angle: number): void }
+      )._rotateLeft(0.02);
+      settle();
+      expect(Math.abs(lean())).toBeLessThan(0.01);
+      return system.camera.position.distanceTo(before);
+    });
+    expect(moved[0]).toBeGreaterThan(0);
+    expect(moved[1]! / moved[0]!).toBeCloseTo(1, 2);
+  });
+});

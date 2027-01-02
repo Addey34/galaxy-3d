@@ -77,7 +77,7 @@ function create(env: GlobeEnvironment): ForestLayer {
   let inked = false;
   let only: ForestGroup | null = null;
   let spot: ForestSpot | null = null;
-  /** Loin de l'équateur, le nord n'est pas toujours en haut : sans son nom, la Suède ne se reconnaît pas. */
+  /** Une carte sans frontières : le nom du pays dit où l'on est. */
   let named: ForestPlace | null = null;
   // Une carte graphique qui ne tient pas la grande en reçoit la moitié.
   const grid = (read: ForestFile): ForestFile['maps'][number] =>

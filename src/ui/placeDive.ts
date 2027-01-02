@@ -271,8 +271,11 @@ export function setupPlaceDive(
         .sub(object.group.getWorldPosition(new THREE.Vector3()))
         .normalize();
       if (oblique) {
-        // Le haut de l'image est l'axe Y de la scène, projeté sur le sol : on recule à l'opposé.
-        const up = new THREE.Vector3(0, 1, 0).addScaledVector(out, -out.y);
+        // Le haut de l'image sera le nord du monde (`CameraSystem._turnNorthUp`), projeté sur le sol : on recule à l'opposé.
+        const up = new THREE.Vector3(0, 1, 0).applyQuaternion(
+          object.getSpinQuaternion(new THREE.Quaternion())
+        );
+        up.addScaledVector(out, -up.dot(out));
         out.addScaledVector(
           up.normalize(),
           (-ARRIVE_BACK_ALTITUDES * altitude) / km
@@ -316,6 +319,7 @@ export function setupPlaceDive(
     // l'arrivée oblique, c'est ce relevé qu'on veut.
     if (oblique) cameraSystem.releaseLevelView();
     else cameraSystem.holdLevelView();
+    cameraSystem.readMap();
     // Les noms sont sur un canevas : sans cette annonce, la plongée serait muette pour un
     // lecteur d'écran, qui n'a de toute façon aucun moyen de cliquer un nom. Une seule fois : un rejeu
     // n'apprend rien.
