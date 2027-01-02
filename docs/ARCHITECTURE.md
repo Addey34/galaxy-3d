@@ -11634,6 +11634,18 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## La foule autour de la Terre (lot 85, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `orbit-crowd` (étape `showCrowd`) : un point par objet suivi en orbite, mois par mois depuis octobre 1957, en trois couleurs (satellites ; étages et pièces ; débris), et six moments racontés, dont trois casses mises en blanc.
+
+**Les données** (`scripts/generate-orbit-crowd.mjs`, catalogue GCAT) : six entiers de 16 bits par objet. Un objet qui arrive et tombe dans le même mois n'y est pas. Un objet renommé, amarré ou repris quitte sa ligne du catalogue sans quitter l'orbite : au-dessus de 600 km, on le garde.
+
+**Ce qui est vrai, ce qui ne l'est pas.** Périgée, apogée et inclinaison sont ceux du début de la vie de l'objet (« canonical orbit » du catalogue). La direction du plan et la place sur l'orbite n'y sont pas : tirées une fois pour toutes par un hasard fixe. Les morceaux d'une même casse partent du même plan, puis `planeDrift` (renflement de l'équateur, J2) les écarte : l'anneau devient un voile en quelques années, comme en vrai. Seul l'écart entre eux est calculé, pas la direction du plan.
+
+**Le dessin** (`components/celestial/OrbitCrowd.ts`) : tout le mouvement est calculé par la carte graphique, 120 fois plus vite que nature, arrêté sous `prefers-reduced-motion`. Le nuage est accroché au globe qui tourne : l'anneau géostationnaire y reste immobile. C'est une couche d'instrument : un point garde sa taille à l'écran.
+
+**La vue** (`ui/orbitCrowdLayer.frame`) : une plongée s'arrête à quatre rayons, l'anneau en demande davantage ; `CameraSystem.viewWide` lève la borne de recul, et la couche la rend en s'éteignant. En Éducatif, la Lune est plus près que l'anneau : le bloc le dit, et la visite se joue en Exploration.
+
 ## Les lumières de la nuit depuis 1992 (lot 84, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `night-lights` (étape `showLights`) : onze périodes qui se fondent l'une dans l'autre, une comparaison (jaune : plus éclairé, bleu : plus sombre, gris : éclairé sans grand changement), et la lumière d'un pays touché, en onze barres.

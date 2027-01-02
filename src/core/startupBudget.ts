@@ -748,6 +748,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'une hauteur en mètres ou en pieds, partagée par le niveau de la mer et le fond des océans (lot 82).',
   },
   {
+    chunk: 'filmicInk',
+    reason:
+      'la couleur d’une donnée avant la courbe du rendu, partagée par les coques de cartes et la foule en orbite (lot 85).',
+  },
+  {
+    chunk: 'orbitCrowdLayer',
+    reason:
+      'tout ce qui tourne autour de la Terre depuis 1957 (lot 85), importé par un bloc de la fiche de la Terre et par une visite.',
+  },
+  {
     chunk: 'nightLightsLayer',
     reason:
       'les lumières de la nuit depuis 1992 (lot 84), importées par un bloc de la fiche de la Terre et par une visite.',

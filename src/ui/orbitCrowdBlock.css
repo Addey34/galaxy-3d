@@ -1,0 +1,44 @@
+.bi-crowd-legend {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-1) 0 var(--sp-2);
+  padding: 0;
+  list-style: none;
+}
+.bi-crowd-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.bi-crowd-legend i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.bi-crowd-years {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 72px;
+  margin: var(--sp-2) 0 2px;
+}
+.bi-crowd-years > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  height: 100%;
+  opacity: 0.45;
+}
+.bi-crowd-years > .bi-crowd-now {
+  opacity: 1;
+}
+.bi-crowd-ends {
+  display: flex;
+  justify-content: space-between;
+}
+.bi-crowd-legend[hidden],
+.bi-crowd-years[hidden],
+.bi-crowd-ends[hidden] {
+  display: none;
+}

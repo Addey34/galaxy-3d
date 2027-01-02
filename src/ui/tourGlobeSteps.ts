@@ -4,6 +4,7 @@
  */
 import { oceanPlace } from '@/core/oceanFloor';
 import { redSpotSize } from '@/core/redSpot';
+import { crowdScene } from '@/core/orbitCrowd';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import type { TourRuntimeHost, TourSignal } from '@/core/tourEngine';
 import type { setupPlaceDive } from './placeDive';
@@ -28,6 +29,7 @@ import type { RainLayer } from './rainLayer';
 import type { OceanFloorLayer } from './oceanFloorLayer';
 import type { RedSpotLayer } from './redSpotLayer';
 import type { NightLightsLayer } from './nightLightsLayer';
+import type { CrowdEnvironment, OrbitCrowdLayer } from './orbitCrowdLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -48,6 +50,7 @@ export type GlobeStepName =
   | 'drainOcean'
   | 'showRedSpot'
   | 'showLights'
+  | 'showCrowd'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -68,7 +71,7 @@ export function createGlobeSteps({
   placeDive,
   signal,
 }: {
-  globeEnvironment: DevilEnvironment & IceJetEnvironment;
+  globeEnvironment: DevilEnvironment & IceJetEnvironment & CrowdEnvironment;
   placeDive: ReturnType<typeof setupPlaceDive>;
   /** La visite en cours. */
   signal: () => TourSignal;
@@ -94,6 +97,7 @@ export function createGlobeSteps({
   let ocean: OceanFloorLayer | undefined;
   let redSpot: RedSpotLayer | undefined;
   let lights: NightLightsLayer | undefined;
+  let crowd: OrbitCrowdLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -145,6 +149,20 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    showCrowd: async ({ view, play }, again) => {
+      const run = signal();
+      const chunk = await import('./orbitCrowdLayer').catch(() => null);
+      crowd ??= chunk?.orbitCrowdLayer(globeEnvironment);
+      const file = await crowd?.load().catch(() => null);
+      const scene = crowdScene(view);
+      if (!file || !scene || run.cancelled) return false;
+      if (!again) crowd!.show(file, scene);
+      await crowd!.frame('caption');
+      if (run.cancelled || !crowd!.isShown()) return false;
+      // Les mois ne défilent qu'une fois arrivé, sinon on les manquerait en route.
+      if (play) crowd!.play();
+      return true;
     },
     showLights: async ({ view, from, to, change }, again) => {
       const run = signal();
@@ -426,6 +444,7 @@ export function createGlobeSteps({
         ocean,
         redSpot,
         lights,
+        crowd,
         lightning,
         tsunamis,
         volcanoes,

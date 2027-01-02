@@ -889,7 +889,7 @@ can be told apart), and the values printed on figures S10 to S12 were copied, th
 of a Martian dust devil", Nature Communications, 2022, <https://doi.org/10.1038/s41467-022-35100-z>, CC BY 4.0. Heights of the others: NASA/JPL-Caltech
 (public domain). No image is shipped.
 
-**Rocket launches** (`public/assets/launches/`). Data from GCAT (J. McDowell, planet4589.org/space/gcat): Jonathan C. McDowell, 2020, General
+**Rocket launches** (`public/assets/launches/`) **and everything in orbit since 1957** (`public/assets/orbit-crowd/`, satellite catalogue reduced by Galaxy to one month, one orbit and one kind per object). Data from GCAT (J. McDowell, planet4589.org/space/gcat): Jonathan C. McDowell, 2020, General
 Catalog of Artificial Space Objects, <https://planet4589.org/space/gcat>, released under the Creative Commons CC-BY licence. Changes made by
 `scripts/generate-launches.mjs`: only launches aimed at orbit or deep space are kept, without pad explosions and aborts; they are counted by
 year and by place, the successive names of one place being grouped and its position taken at the middle of the pads used. Edition of 2027-01-01.

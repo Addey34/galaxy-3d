@@ -55,6 +55,8 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/oceanFloorBlock.ts': 'cardBlocks',
   'ui/redSpotBlock.ts': 'cardBlocks',
   'ui/nightLightsBlock.ts': 'cardBlocks',
+  'ui/orbitCrowdBlock.ts': 'cardBlocks',
+  'ui/orbitCrowdLayer.ts': 'orbitCrowdLayer',
   'ui/nightLightsLayer.ts': 'nightLightsLayer',
   'ui/redSpotLayer.ts': 'redSpotLayer',
   'ui/oceanFloorLayer.ts': 'oceanFloorLayer',

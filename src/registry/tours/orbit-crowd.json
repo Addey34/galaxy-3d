@@ -1,0 +1,127 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "orbit-crowd",
+  "title": {
+    "en": "The crowd around the Earth",
+    "fr": "La foule autour de la Terre",
+    "es": "La multitud alrededor de la Tierra",
+    "pt-BR": "A multidão ao redor da Terra"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "showCrowd",
+      "view": "sputnik"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "October 1957. Two dots circle the Earth: Sputnik, the first satellite, and the rocket stage that carried it. Nothing else.",
+        "fr": "Octobre 1957. Deux points tournent autour de la Terre : Spoutnik, le premier satellite, et l’étage de la fusée qui l’a porté. Rien d’autre.",
+        "es": "Octubre de 1957. Dos puntos giran alrededor de la Tierra: el Sputnik, el primer satélite, y la etapa del cohete que lo llevó. Nada más.",
+        "pt-BR": "Outubro de 1957. Dois pontos giram ao redor da Terra: o Sputnik, o primeiro satélite, e o estágio do foguete que o levou. Mais nada."
+      }
+    },
+    {
+      "kind": "showCrowd",
+      "view": "sputnik",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Watch the months go by. In orange, satellites. In blue, rocket stages and dropped parts. In pink, debris. Each dot is a real object, drawn far too big.",
+        "fr": "Regardez passer les mois. En orange, les satellites. En bleu, les étages de fusée et les pièces larguées. En rose, les débris. Chaque point est un objet réel, dessiné bien trop gros.",
+        "es": "Mire pasar los meses. En naranja, los satélites. En azul, las etapas de cohete y las piezas soltadas. En rosa, los desechos. Cada punto es un objeto real, dibujado demasiado grande.",
+        "pt-BR": "Veja os meses passarem. Em laranja, os satélites. Em azul, os estágios de foguete e as peças soltas. Em rosa, os detritos. Cada ponto é um objeto real, desenhado grande demais."
+      }
+    },
+    {
+      "kind": "showCrowd",
+      "view": "ring"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Seen from farther away, a ring appears. At 35,786 km (22,236 miles), a satellite turns as fast as the ground: it stays above the same place. Television dishes point there.",
+        "fr": "De plus loin, un anneau apparaît. À 35 786 km (22 236 miles), un satellite tourne aussi vite que le sol : il reste au-dessus du même endroit. Les antennes de télévision le visent.",
+        "es": "Desde más lejos, aparece un anillo. A 35 786 km (22 236 millas), un satélite gira tan rápido como el suelo: se queda sobre el mismo lugar. Las antenas de televisión apuntan allí.",
+        "pt-BR": "De mais longe, aparece um anel. A 35.786 km (22.236 milhas), um satélite gira tão rápido quanto o chão: fica acima do mesmo lugar. As antenas de televisão apontam para lá."
+      }
+    },
+    {
+      "kind": "showCrowd",
+      "view": "fengyun",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "January 2007. China destroys one of its own satellites to test a weapon. In white, its pieces: more than 3,000. They start as a ring, and in a few years they wrap the whole Earth. Most are still up there.",
+        "fr": "Janvier 2007. La Chine détruit un de ses propres satellites pour essayer une arme. En blanc, ses morceaux : plus de 3 000. Ils partent en anneau, et en quelques années ils enveloppent toute la Terre. La plupart sont encore là-haut.",
+        "es": "Enero de 2007. China destruye uno de sus propios satélites para probar un arma. En blanco, sus trozos: más de 3 000. Empiezan como un anillo y en unos años envuelven toda la Tierra. La mayoría sigue allí arriba.",
+        "pt-BR": "Janeiro de 2007. A China destrói um de seus próprios satélites para testar uma arma. Em branco, seus pedaços: mais de 3.000. Começam como um anel e em poucos anos envolvem toda a Terra. A maioria ainda está lá em cima."
+      }
+    },
+    {
+      "kind": "showCrowd",
+      "view": "collision"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "February 2009. Two satellites hit each other by accident, the first time this has happened. More than 2,000 pieces spread along two paths.",
+        "fr": "Février 2009. Deux satellites se percutent par accident, pour la première fois. Plus de 2 000 morceaux se répandent sur deux chemins.",
+        "es": "Febrero de 2009. Dos satélites chocan por accidente, por primera vez. Más de 2 000 trozos se reparten por dos caminos.",
+        "pt-BR": "Fevereiro de 2009. Dois satélites colidem por acidente, pela primeira vez. Mais de 2.000 pedaços se espalham por dois caminhos."
+      }
+    },
+    {
+      "kind": "showCrowd",
+      "view": "cosmos",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "November 2021. Russia destroys an old satellite in turn. But it was low, where a little air still slows things down. Watch the white dots: they fall back and burn, almost to the last one.",
+        "fr": "Novembre 2021. La Russie détruit à son tour un vieux satellite. Mais il était bas, là où un peu d’air freine encore. Regardez les points blancs : ils retombent et brûlent, presque jusqu’au dernier.",
+        "es": "Noviembre de 2021. Rusia destruye a su vez un satélite viejo. Pero estaba bajo, donde un poco de aire aún frena. Mire los puntos blancos: caen y se queman, casi hasta el último.",
+        "pt-BR": "Novembro de 2021. A Rússia destrói por sua vez um satélite velho. Mas ele estava baixo, onde um pouco de ar ainda freia. Observe os pontos brancos: eles caem e queimam, quase até o último."
+      }
+    },
+    {
+      "kind": "showCrowd",
+      "view": "starlink"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Today, in white: more than one satellite in two belongs to the same network, Starlink, which carries the internet.",
+        "fr": "Aujourd’hui, en blanc : plus d’un satellite sur deux appartient au même réseau, Starlink, qui transporte internet.",
+        "es": "Hoy, en blanco: más de la mitad de los satélites pertenece a la misma red, Starlink, que transporta internet.",
+        "pt-BR": "Hoje, em branco: mais da metade dos satélites pertence à mesma rede, a Starlink, que transporta a internet."
+      }
+    },
+    {
+      "kind": "showCrowd",
+      "view": "today"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "And these are only the objects big enough to be tracked. The European Space Agency estimates that there are more than 1.2 million pieces larger than 1 cm (0.4 inch). A single one can be enough to destroy a satellite.",
+        "fr": "Et ce ne sont que les objets assez gros pour être suivis. L’Agence spatiale européenne estime qu’il y a plus de 1,2 million de morceaux de plus de 1 cm (0,4 pouce). Un seul peut suffire à détruire un satellite.",
+        "es": "Y estos son solo los objetos bastante grandes para ser seguidos. La Agencia Espacial Europea calcula que hay más de 1,2 millones de trozos de más de 1 cm (0,4 pulgadas). Uno solo puede bastar para destruir un satélite.",
+        "pt-BR": "E esses são apenas os objetos grandes o bastante para serem seguidos. A Agência Espacial Europeia calcula que há mais de 1,2 milhão de pedaços com mais de 1 cm (0,4 polegada). Um só pode bastar para destruir um satélite."
+      }
+    }
+  ]
+}

@@ -22,6 +22,7 @@ import { OCEAN_VIEWS } from '@/core/oceanFloor';
 import { PEOPLE_VIEWS } from '@/core/population';
 import { RED_SPOT_IDS } from '@/core/redSpot';
 import { LIGHT_VIEWS } from '@/core/nightLights';
+import { CROWD_VIEWS } from '@/core/orbitCrowd';
 import { RAIN_PLACES } from '@/core/rivers';
 import { TRAVELLERS } from '@/core/travellers';
 import { COMPASS_PLACES } from '@/core/magneticPole';
@@ -306,6 +307,17 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showCrowd` (lot 85) montre tout ce qui tourne autour de la Terre à un moment raconté. `play` : les mois défilent ensuite jusqu'à
+   * aujourd'hui.
+   */
+  z
+    .object({
+      kind: z.literal('showCrowd'),
+      view: z.enum(CROWD_VIEWS),
+      play: z.boolean().optional(),
     })
     .strict(),
   /**
