@@ -18,6 +18,7 @@ import { DEVIL_VIEWS } from '@/core/dustDevils';
 import { HEAT_VIEWS } from '@/core/moonHeat';
 import { DRIFT_PLACES } from '@/core/drift';
 import { GRAVITY_PLACES, GRAVITY_WORLDS } from '@/core/gravityMap';
+import { OCEAN_VIEWS } from '@/core/oceanFloor';
 import { PEOPLE_VIEWS } from '@/core/population';
 import { RAIN_PLACES } from '@/core/rivers';
 import { TRAVELLERS } from '@/core/travellers';
@@ -303,6 +304,17 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `drainOcean` (lot 82) montre le fond des mers devant `view` : la mer y passe de `from` à `to` mètres sous celle d'aujourd'hui.
+   */
+  z
+    .object({
+      kind: z.literal('drainOcean'),
+      view: z.enum(OCEAN_VIEWS),
+      from: z.number().int().min(0).max(11000),
+      to: z.number().int().min(0).max(11000),
     })
     .strict(),
   /**

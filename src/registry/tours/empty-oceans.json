@@ -1,0 +1,121 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "empty-oceans",
+  "title": {
+    "en": "Empty the oceans",
+    "fr": "Vider les océans",
+    "es": "Vaciar los océanos",
+    "pt-BR": "Esvaziar os oceanos"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "drainOcean",
+      "view": "world",
+      "from": 0,
+      "to": 200
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Let’s pull the plug out of the oceans. At 200 meters (650 feet) lower, the edges of the continents are already dry. You could walk from France to England.",
+        "fr": "Retirons le bouchon des océans. À 200 mètres (650 pieds) plus bas, les bords des continents sont déjà à sec. On irait de France en Angleterre à pied.",
+        "es": "Quitemos el tapón de los océanos. A 200 metros (650 pies) más abajo, los bordes de los continentes ya están secos. Se iría de Francia a Inglaterra a pie.",
+        "pt-BR": "Vamos tirar a tampa dos oceanos. A 200 metros (650 pés) mais abaixo, as bordas dos continentes já estão secas. Daria para ir da França à Inglaterra a pé."
+      }
+    },
+    {
+      "kind": "drainOcean",
+      "view": "zealandia",
+      "from": 200,
+      "to": 2500
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Around New Zealand, a whole continent comes out of the water: Zealandia. Today, 94% of it is under the sea.",
+        "fr": "Autour de la Nouvelle-Zélande, un continent entier sort de l’eau : Zealandia. Aujourd’hui, 94 % de ce continent est sous la mer.",
+        "es": "Alrededor de Nueva Zelanda, un continente entero sale del agua: Zelandia. Hoy, el 94 % de ese continente está bajo el mar.",
+        "pt-BR": "Ao redor da Nova Zelândia, um continente inteiro sai da água: a Zelândia. Hoje, 94% desse continente está debaixo do mar."
+      }
+    },
+    {
+      "kind": "drainOcean",
+      "view": "mediterranean",
+      "from": 2500,
+      "to": 3000
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Mediterranean is almost empty. This really happened, about 6 million years ago: its door to the Atlantic closed, and the Sun dried it up. Later, the Atlantic filled it again.",
+        "fr": "La Méditerranée est presque vide. C’est vraiment arrivé, il y a environ 6 millions d’années : sa porte vers l’Atlantique s’est fermée, et le Soleil l’a asséchée. Plus tard, l’Atlantique l’a remplie de nouveau.",
+        "es": "El Mediterráneo está casi vacío. Ocurrió de verdad, hace unos 6 millones de años: su puerta al Atlántico se cerró, y el Sol lo secó. Más tarde, el Atlántico volvió a llenarlo.",
+        "pt-BR": "O Mediterrâneo está quase vazio. Isso aconteceu de verdade, há cerca de 6 milhões de anos: sua porta para o Atlântico se fechou, e o Sol o secou. Mais tarde, o Atlântico o encheu de novo."
+      }
+    },
+    {
+      "kind": "drainOcean",
+      "view": "atlantic",
+      "from": 3000,
+      "to": 3500
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In the middle of the Atlantic, mountains appear. This range goes all around the Earth, like the seam of a ball. It is the longest of all: 65,000 kilometers (40,000 miles).",
+        "fr": "Au milieu de l’Atlantique, des montagnes apparaissent. Cette chaîne fait le tour de la Terre, comme la couture d’une balle. C’est la plus longue de toutes : 65 000 kilomètres (40 000 miles).",
+        "es": "En medio del Atlántico aparecen montañas. Esta cordillera da la vuelta a la Tierra, como la costura de una pelota. Es la más larga de todas: 65.000 kilómetros (40.000 millas).",
+        "pt-BR": "No meio do Atlântico, aparecem montanhas. Essa cordilheira dá a volta na Terra, como a costura de uma bola. É a mais longa de todas: 65.000 quilômetros (40.000 milhas)."
+      }
+    },
+    {
+      "kind": "drainOcean",
+      "view": "hawaii",
+      "from": 3500,
+      "to": 5500
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The islands of Hawaii are the tops of giants. From its foot, on the sea floor, Mauna Kea rises more than 10,200 meters (33,500 feet): it is taller than Everest.",
+        "fr": "Les îles d’Hawaï sont des sommets de géants. Depuis son pied, au fond de la mer, le Mauna Kea s’élève à plus de 10 200 mètres (33 500 pieds) : il est plus grand que l’Everest.",
+        "es": "Las islas de Hawái son las cimas de unos gigantes. Desde su pie, en el fondo del mar, el Mauna Kea se eleva más de 10.200 metros (33.500 pies): es más alto que el Everest.",
+        "pt-BR": "As ilhas do Havaí são os topos de gigantes. Do seu pé, no fundo do mar, o Mauna Kea se ergue a mais de 10.200 metros (33.500 pés): é mais alto que o Everest."
+      }
+    },
+    {
+      "kind": "drainOcean",
+      "view": "mariana",
+      "from": 5500,
+      "to": 7000
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "At 7,000 meters (23,000 feet) lower, only a few trenches still hold water. The deepest is the Mariana Trench: 10,935 meters (35,876 feet). Everest would disappear in it.",
+        "fr": "À 7 000 mètres (23 000 pieds) plus bas, seules quelques fosses gardent de l’eau. La plus profonde est celle des Mariannes : 10 935 mètres (35 876 pieds). L’Everest y disparaîtrait.",
+        "es": "A 7000 metros (23.000 pies) más abajo, solo unas pocas fosas conservan agua. La más profunda es la de las Marianas: 10.935 metros (35.876 pies). El Everest desaparecería en ella.",
+        "pt-BR": "A 7.000 metros (23.000 pés) mais abaixo, só algumas fossas ainda guardam água. A mais profunda é a das Marianas: 10.935 metros (35.876 pés). O Everest desapareceria nela."
+      }
+    },
+    {
+      "kind": "drainOcean",
+      "view": "world",
+      "from": 7000,
+      "to": 0
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Let’s fill everything up again. The sea floor is still a mystery: in April 2026, ships had mapped less than a third of it in detail. The rest is only known roughly, from satellites.",
+        "fr": "Remplissons tout. Le fond des mers reste un mystère : en avril 2026, les bateaux en avaient cartographié moins d’un tiers en détail. Le reste n’est connu qu’en gros, grâce aux satellites.",
+        "es": "Volvamos a llenarlo todo. El fondo del mar sigue siendo un misterio: en abril de 2026, los barcos habían cartografiado en detalle menos de un tercio. El resto solo se conoce a grandes rasgos, gracias a los satélites.",
+        "pt-BR": "Vamos encher tudo de novo. O fundo do mar ainda é um mistério: em abril de 2026, os navios tinham mapeado em detalhe menos de um terço. O resto só se conhece por alto, graças aos satélites."
+      }
+    }
+  ]
+}

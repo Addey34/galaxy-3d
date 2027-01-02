@@ -825,6 +825,10 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**The sea floor** (`public/assets/ocean-floor/`). ETOPO1 Global Relief Model, ice surface, NOAA National Centers for Environmental Information,
+public domain, <https://doi.org/10.7289/V5C8276M>. Changes made by `scripts/generate-ocean-floor.mjs`: one point every 5 arc minutes, depth
+stored as its square root, hill shading computed with slopes exaggerated nine times, dry area and remaining water computed.
+
 **Where rivers flow** (`public/assets/rivers/`, adapted database under ODbL v1.0, see its `NOTICE.txt`). MERIT Hydro IHU (D. Eilander et al.), derived from
 MERIT Hydro (D. Yamazaki et al.), <https://zenodo.org/records/7936280>, offered under CC BY-NC 4.0 or the Open Database License v1.0 and used here
 under the ODbL, <https://opendatacommons.org/licenses/odbl/1-0/>. Changes made by `scripts/generate-rivers.mjs`: flow directions recoded, water

@@ -20,6 +20,7 @@ import {
   createGlobeMarks,
   type GlobeEnvironment,
   type GlobeMarks,
+  takeGlobe,
 } from './globeMarks';
 import { greyBytes } from './greyImage';
 import type { DivePlace } from './placeDive';
@@ -169,7 +170,7 @@ function create(env: GlobeEnvironment): WarmingLayer {
     paint(view!.year, view!.spot);
   });
 
-  return {
+  const layer: WarmingLayer = {
     load() {
       if (reading) return reading;
       const read = async (name: string): Promise<Response> => {
@@ -192,6 +193,7 @@ function create(env: GlobeEnvironment): WarmingLayer {
       return reading;
     },
     show(next, wanted) {
+      takeGlobe(layer);
       const globe = env.body(WARMING_WORLD);
       if (!globe) return;
       warming = next;
@@ -219,4 +221,5 @@ function create(env: GlobeEnvironment): WarmingLayer {
     year: () => view?.year ?? null,
     spot: () => view?.spot ?? null,
   };
+  return layer;
 }

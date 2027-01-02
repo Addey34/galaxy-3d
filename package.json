@@ -98,6 +98,7 @@
     "travellers:generate": "node scripts/generate-travellers.mjs",
     "population:generate": "node scripts/generate-population.mjs",
     "rivers:generate": "node scripts/generate-rivers.mjs",
+    "oceanfloor:generate": "node scripts/generate-ocean-floor.mjs",
     "tsunamis:generate": "node scripts/generate-tsunamis.mjs",
     "icejets:generate": "node scripts/generate-ice-jets.mjs",
     "marscraters:generate": "node scripts/generate-mars-new-craters.mjs",

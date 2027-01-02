@@ -743,6 +743,21 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la coque d’une carte de mesures (lots 73 à 76), partagée par les couches qui en posent une sur un globe ; aucune au démarrage.',
   },
   {
+    chunk: 'heightText',
+    reason:
+      'une hauteur en mètres ou en pieds, partagée par le niveau de la mer et le fond des océans (lot 82).',
+  },
+  {
+    chunk: 'oceanFloor',
+    reason:
+      'les lieux et le calcul du fond des mers (lot 82), partagés par la couche, le bloc et les étapes de visite.',
+  },
+  {
+    chunk: 'oceanFloorLayer',
+    reason:
+      'le fond des mers et la mer qui baisse (lot 82), importés par un bloc de la fiche de la Terre et par une visite qui les montre.',
+  },
+  {
     chunk: 'rainLayer',
     reason:
       'les bassins et le chemin de la pluie (lot 81), importés par un bloc de la fiche de la Terre et par une visite qui les montre.',

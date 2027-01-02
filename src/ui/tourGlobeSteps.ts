@@ -2,6 +2,7 @@
  * LES ÉTAPES D'UNE VISITE QUI DESSINENT SUR UN GLOBE : chacune charge sa couche, la montre et y mène la caméra. Un morceau à part, demandé par
  * `ui/tourPlayer` à la première de ces étapes : le lecteur, lui, pèse sur chaque ouverture par lien direct.
  */
+import { oceanPlace } from '@/core/oceanFloor';
 import type { TourRuntimeHost, TourSignal } from '@/core/tourEngine';
 import type { setupPlaceDive } from './placeDive';
 import type { QuakeLayer } from './quakeLayer';
@@ -22,6 +23,7 @@ import type { GravityLayer } from './gravityLayer';
 import type { TravellerLayer } from './travellerLayer';
 import type { PeopleLayer } from './peopleLayer';
 import type { RainLayer } from './rainLayer';
+import type { OceanFloorLayer } from './oceanFloorLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -39,6 +41,7 @@ export type GlobeStepName =
   | 'showTravellers'
   | 'showPeople'
   | 'showRain'
+  | 'drainOcean'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -82,6 +85,7 @@ export function createGlobeSteps({
   let travellers: TravellerLayer | undefined;
   let people: PeopleLayer | undefined;
   let rain: RainLayer | undefined;
+  let ocean: OceanFloorLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -133,6 +137,19 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    drainOcean: async ({ view, from, to }, again) => {
+      const run = signal();
+      const chunk = await import('./oceanFloorLayer').catch(() => null);
+      ocean ??= chunk?.oceanFloorLayer(globeEnvironment);
+      const file = await ocean?.load().catch(() => null);
+      if (!chunk || !file || run.cancelled) return false;
+      if (!again)
+        ocean!.show(file, from, { place: oceanPlace(view), above: true });
+      const arrived = await placeDive.dive(chunk.oceanDive(view, 'caption'));
+      // La mer ne bouge qu'une fois arrivé, sinon on la manquerait en route.
+      if (arrived && !run.cancelled) ocean!.drain(to);
+      return arrived;
     },
     showRain: async ({ place }, again) => {
       const run = signal();
@@ -373,6 +390,7 @@ export function createGlobeSteps({
         travellers,
         people,
         rain,
+        ocean,
         lightning,
         tsunamis,
         volcanoes,

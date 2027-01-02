@@ -21,6 +21,7 @@ import {
   OTHER_AGE,
   type GlobeEnvironment,
   type GlobeMarks,
+  takeGlobe,
 } from './globeMarks';
 import { greyBytes } from './greyImage';
 import type { DivePlace } from './placeDive';
@@ -303,7 +304,7 @@ function create(env: GlobeEnvironment): PeopleLayer {
     return reading;
   };
 
-  return {
+  const layer: PeopleLayer = {
     load,
     async around(lat, lon) {
       const read = await load();
@@ -317,6 +318,7 @@ function create(env: GlobeEnvironment): PeopleLayer {
       );
     },
     show(next, from, { half: circled = false, americas = false } = {}) {
+      takeGlobe(layer);
       file = next;
       shown = true;
       half = circled;
@@ -360,4 +362,5 @@ function create(env: GlobeEnvironment): PeopleLayer {
     isPlaying: () => playing !== null,
     stage: () => stage,
   };
+  return layer;
 }

@@ -23,6 +23,7 @@ import {
   createGlobeMarks,
   type GlobeEnvironment,
   type GlobeMarks,
+  takeGlobe,
 } from './globeMarks';
 import { greyBytes } from './greyImage';
 import type { DivePlace } from './placeDive';
@@ -144,7 +145,7 @@ function create(env: HeatEnvironment): MoonHeatLayer {
     );
   });
 
-  return {
+  const layer: MoonHeatLayer = {
     load() {
       if (reading) return reading;
       const read = async (name: string): Promise<Response> => {
@@ -173,6 +174,7 @@ function create(env: HeatEnvironment): MoonHeatLayer {
       return reading;
     },
     show(next, place) {
+      takeGlobe(layer);
       const globe = env.body(HEAT_WORLD);
       if (!globe) return;
       heat = next;
@@ -209,6 +211,7 @@ function create(env: HeatEnvironment): MoonHeatLayer {
     spot: () => spot,
     hour: () => (spot && sunLon !== null ? moonHour(spot.lon, sunLon) : null),
   };
+  return layer;
 }
 
 export const spotOf = (

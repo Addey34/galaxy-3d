@@ -29,6 +29,7 @@ import {
   OTHER_AGE,
   type GlobeEnvironment,
   type GlobeMarks,
+  takeGlobe,
 } from './globeMarks';
 import type { OverlayText } from './instrumentCanvas';
 import type { DivePlace } from './placeDive';
@@ -418,10 +419,11 @@ function create(env: GlobeEnvironment): AncientEarthLayer {
     marks.canvas.hidden = false;
   };
 
-  return {
+  const layer: AncientEarthLayer = {
     load: once<AncientEarthFile>('ancient.json'),
     loadPlates: once<PlateFile>('plates.json'),
     show(data, age, followed = city, ageAbove = false) {
+      takeGlobe(layer);
       open(data);
       above = ageAbove;
       playing = null;
@@ -456,4 +458,5 @@ function create(env: GlobeEnvironment): AncientEarthLayer {
     },
     arePlatesShown: () => plates !== null,
   };
+  return layer;
 }

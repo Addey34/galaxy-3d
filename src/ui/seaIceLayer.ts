@@ -24,6 +24,7 @@ import {
   createGlobeMarks,
   type GlobeEnvironment,
   type GlobeMarks,
+  takeGlobe,
 } from './globeMarks';
 import { greyBytes } from './greyImage';
 import type { DivePlace } from './placeDive';
@@ -174,7 +175,7 @@ function create(env: GlobeEnvironment): SeaIceLayer {
     );
   });
 
-  return {
+  const layer: SeaIceLayer = {
     load() {
       if (reading) return reading;
       const read = async (name: string): Promise<Response> => {
@@ -219,6 +220,7 @@ function create(env: GlobeEnvironment): SeaIceLayer {
       return reading;
     },
     show(next, wanted) {
+      takeGlobe(layer);
       const globe = env.body(ICE_WORLD);
       if (!globe) return;
       ice = next;
@@ -245,6 +247,7 @@ function create(env: GlobeEnvironment): SeaIceLayer {
     playing: () => playing?.kind ?? null,
     view: () => view,
   };
+  return layer;
 }
 
 const pick = ({

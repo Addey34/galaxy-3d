@@ -22,6 +22,7 @@ import {
   createGlobeMarks,
   type GlobeEnvironment,
   type GlobeMarks,
+  takeGlobe,
 } from './globeMarks';
 import { greyBytes } from './greyImage';
 import type { DivePlace } from './placeDive';
@@ -132,7 +133,7 @@ function create(env: GlobeEnvironment): GravityLayer {
     );
   });
 
-  return {
+  const layer: GravityLayer = {
     load(world) {
       const known = readings.get(world);
       if (known) return known;
@@ -159,6 +160,7 @@ function create(env: GlobeEnvironment): GravityLayer {
       return reading;
     },
     show(map, spot) {
+      takeGlobe(layer);
       const globe = env.body(map.world);
       if (!globe) return;
       view = { map, spot };
@@ -177,4 +179,5 @@ function create(env: GlobeEnvironment): GravityLayer {
     shown: () => view?.map.world ?? null,
     spot: () => view?.spot ?? null,
   };
+  return layer;
 }
