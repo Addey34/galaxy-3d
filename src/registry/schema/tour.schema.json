@@ -614,6 +614,43 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showTravellers"
+              },
+              "traveller": {
+                "type": "string",
+                "enum": [
+                  "gull-atlantic",
+                  "gull-pacific",
+                  "godwit",
+                  "whale",
+                  "turtle",
+                  "penguin",
+                  "stork",
+                  "osprey",
+                  "cuckoo",
+                  "zebra"
+                ]
+              },
+              "day": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 500
+              },
+              "play": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showGravity"
               },
               "world": {

@@ -3131,6 +3131,48 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'travellers.label': 'The great travellers',
+  'travellers.lead':
+    'Ten animals wore a small tag that told where they were, day after day. Follow their journeys across the globe.',
+  'travellers.show': 'Show the animals',
+  'travellers.pick': 'Follow',
+  'travellers.all': 'All ten, through the year',
+  'travellers.time': 'Day',
+  'travellers.play': 'Play the journey',
+  'travellers.name.gull-atlantic': 'The Atlantic gull',
+  'travellers.name.gull-pacific': 'The Pacific gull',
+  'travellers.name.godwit': 'The godwit',
+  'travellers.name.whale': 'The humpback whale',
+  'travellers.name.turtle': 'The green turtle',
+  'travellers.name.penguin': 'The young emperor penguin',
+  'travellers.name.stork': 'The young stork',
+  'travellers.name.osprey': 'The osprey',
+  'travellers.name.cuckoo': 'The young cuckoo',
+  'travellers.name.zebra': 'The zebra',
+  'travellers.story.all':
+    'They did not all travel in the same year: here, each one is shown on the same day of its own year. There are some on every side: turn the globe, and touch an animal to follow it.',
+  'travellers.story.gull-atlantic':
+    'He nests on an islet of the Canadian Arctic and spends the winter off South Africa, {far} away. On the same islet, others go to Peru. Scientists even followed a couple who parted this way two years running, and met again at the nest.',
+  'travellers.story.gull-pacific':
+    'Same islet, same summer, same kind of gull, but another ocean: this one spends the winter off Peru, then comes back to the nest in June, after at least {path}.',
+  'travellers.story.godwit':
+    'From Alaska to New Zealand, 11,000 kilometers (6,800 miles) without landing: nine days of flight. A godwit cannot rest on the water. It lives on its fat, and can double its weight before leaving.',
+  'travellers.story.whale':
+    'It leaves the warm coast of Australia for Antarctica, where the krill is: {path} at least. On the way, whales of this group sometimes stop for up to 35 days to eat. Hunting had almost wiped them out.',
+  'travellers.story.turtle':
+    'She laid her eggs on an island in the middle of the Indian Ocean, then swam to the coast of Mozambique, {far} away. Turtles find their way in the open sea, but their map is rough: some miss the island they seek and have to search for it.',
+  'travellers.story.penguin':
+    'It has just left the colony where it was born, at the edge of Antarctica. It spends its whole first year at sea, up to {far} from home, and swims at least {path}.',
+  'travellers.story.stork':
+    'Hatched that year in Germany, it follows the adults to Africa. They go around the Mediterranean: storks glide on rising warm air, and there is almost none above the sea.',
+  'travellers.story.osprey':
+    'He leaves his nest near New York, spends the winter in Brazil, {far} away, and in spring comes back to less than 10 kilometers (6 miles) from where he started. Ospreys return to the same nest year after year.',
+  'travellers.story.cuckoo':
+    'A cuckoo never meets its parents: other birds raise it. Before its first journey, scientists carried this one 1,800 kilometers (1,100 miles) to the east. Alone, it still found the way to Africa.',
+  'travellers.story.zebra':
+    'In Botswana, she follows the rain and the grass, then comes back. From 1968 to 2004, fences cut this route. When they came down, the zebras took it again.',
+  'travellers.note':
+    'The line joins one position a day, sometimes fewer. The places of the two gulls and of the godwit, read from the light of day, can be wrong by about 200 kilometers (120 miles).',
   'gravity.label': 'Heavier here, lighter there',
   'gravity.lead.moon':
     'The Moon does not pull the same everywhere: under its round seas, hidden masses pull harder. Set a scale for the Moon, so that it shows {weight} on average. Here is what it shows elsewhere.',

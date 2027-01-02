@@ -1,0 +1,101 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "great-travellers",
+  "title": {
+    "en": "The great travellers",
+    "fr": "Les grands voyageurs",
+    "es": "Los grandes viajeros",
+    "pt-BR": "Os grandes viajantes"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showTravellers",
+      "day": 235,
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Ten animals wore a small tag that told where they were, day after day. Here they are together, through one year. Each has its own story.",
+        "fr": "Dix animaux ont porté une petite balise qui disait où ils étaient, jour après jour. Les voici ensemble, au fil d’une année. Chacun a son histoire.",
+        "es": "Diez animales llevaron una pequeña baliza que decía dónde estaban, día tras día. Aquí están juntos, a lo largo de un año. Cada uno tiene su historia.",
+        "pt-BR": "Dez animais usaram um pequeno rastreador que dizia onde eles estavam, dia após dia. Aqui estão juntos, ao longo de um ano. Cada um tem sua história."
+      }
+    },
+    {
+      "kind": "showTravellers",
+      "traveller": "godwit",
+      "day": 200,
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In October 2013, this godwit left Alaska and landed in New Zealand nine days later. In between, 11,000 kilometers (6,800 miles) of ocean, with no food and nowhere to rest.",
+        "fr": "En octobre 2013, cette barge a quitté l’Alaska et s’est posée en Nouvelle-Zélande neuf jours plus tard. Entre les deux, 11 000 kilomètres (6 800 miles) d’océan, sans manger et sans pouvoir se reposer.",
+        "es": "En octubre de 2013, esta aguja dejó Alaska y se posó en Nueva Zelanda nueve días después. En medio, 11.000 kilómetros (6.800 millas) de océano, sin comer y sin poder descansar.",
+        "pt-BR": "Em outubro de 2013, este fuselo deixou o Alasca e pousou na Nova Zelândia nove dias depois. No meio, 11.000 quilômetros (6.800 milhas) de oceano, sem comer e sem poder descansar."
+      }
+    },
+    {
+      "kind": "showTravellers",
+      "traveller": "gull-pacific",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Two gulls from the same islet in the Arctic leave the same summer. One goes to South Africa, the other to Peru. And both come back to the same islet.",
+        "fr": "Deux mouettes du même îlot de l’Arctique partent le même été. L’une va en Afrique du Sud, l’autre au Pérou. Et toutes les deux reviennent au même îlot.",
+        "es": "Dos gaviotas del mismo islote del Ártico parten el mismo verano. Una va a Sudáfrica, la otra a Perú. Y las dos vuelven al mismo islote.",
+        "pt-BR": "Duas gaivotas da mesma ilhota do Ártico partem no mesmo verão. Uma vai à África do Sul, a outra ao Peru. E as duas voltam à mesma ilhota."
+      }
+    },
+    {
+      "kind": "showTravellers",
+      "traveller": "cuckoo",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This young cuckoo never met its parents. Scientists carried it 1,800 kilometers (1,100 miles) away from home before its first journey. Alone, it still found Africa.",
+        "fr": "Ce jeune coucou n’a jamais rencontré ses parents. Des savants l’ont emmené à 1 800 kilomètres (1 100 miles) de chez lui avant son premier voyage. Seul, il a quand même trouvé l’Afrique.",
+        "es": "Este joven cuco nunca conoció a sus padres. Unos científicos lo llevaron a 1.800 kilómetros (1.100 millas) de casa antes de su primer viaje. Solo, encontró África igualmente.",
+        "pt-BR": "Este jovem cuco nunca conheceu seus pais. Cientistas o levaram a 1.800 quilômetros (1.100 milhas) de casa antes da sua primeira viagem. Sozinho, ele ainda assim achou a África."
+      }
+    },
+    {
+      "kind": "showTravellers",
+      "traveller": "penguin",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This young emperor penguin has just left its colony, at the edge of Antarctica. It will spend its whole first year at sea.",
+        "fr": "Ce jeune manchot empereur vient de quitter sa colonie, au bord de l’Antarctique. Il va passer toute sa première année en mer.",
+        "es": "Este joven pingüino emperador acaba de dejar su colonia, al borde de la Antártida. Pasará todo su primer año en el mar.",
+        "pt-BR": "Este jovem pinguim-imperador acabou de deixar sua colônia, na borda da Antártida. Ele vai passar todo o seu primeiro ano no mar."
+      }
+    },
+    {
+      "kind": "showTravellers",
+      "traveller": "zebra",
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The zebra does not go as far: about 200 kilometers (120 miles), then back. But fences had closed this route for 36 years. When they came down, the zebras took it again. An open road is enough.",
+        "fr": "Le zèbre va moins loin : environ 200 kilomètres (120 miles), puis il revient. Mais des clôtures ont fermé cette route pendant 36 ans. Quand elles ont disparu, les zèbres l’ont reprise. Il suffit d’un chemin ouvert.",
+        "es": "La cebra no va tan lejos: unos 200 kilómetros (120 millas), y luego vuelve. Pero unas vallas cerraron esta ruta durante 36 años. Cuando desaparecieron, las cebras la retomaron. Basta con un camino abierto.",
+        "pt-BR": "A zebra não vai tão longe: cerca de 200 quilômetros (120 milhas), e depois volta. Mas cercas fecharam essa rota durante 36 anos. Quando elas desapareceram, as zebras voltaram a usá-la. Basta um caminho aberto."
+      }
+    }
+  ]
+}

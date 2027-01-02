@@ -3146,6 +3146,48 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
   'devils.hours':
     'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
+  'travellers.label': 'Les grands voyageurs',
+  'travellers.lead':
+    'Dix animaux ont porté une petite balise qui disait où ils étaient, jour après jour. Suivez leurs voyages sur le globe.',
+  'travellers.show': 'Montrer les animaux',
+  'travellers.pick': 'Suivre',
+  'travellers.all': 'Les dix, au fil de l’année',
+  'travellers.time': 'Jour',
+  'travellers.play': 'Lancer le voyage',
+  'travellers.name.gull-atlantic': 'La mouette de l’Atlantique',
+  'travellers.name.gull-pacific': 'La mouette du Pacifique',
+  'travellers.name.godwit': 'La barge rousse',
+  'travellers.name.whale': 'La baleine à bosse',
+  'travellers.name.turtle': 'La tortue verte',
+  'travellers.name.penguin': 'Le jeune manchot empereur',
+  'travellers.name.stork': 'La jeune cigogne',
+  'travellers.name.osprey': 'Le balbuzard pêcheur',
+  'travellers.name.cuckoo': 'Le jeune coucou',
+  'travellers.name.zebra': 'Le zèbre',
+  'travellers.story.all':
+    'Ils n’ont pas tous voyagé la même année : ici, chacun est montré au même jour de son année à lui. Il y en a de tous les côtés : tournez le globe, et touchez un animal pour le suivre.',
+  'travellers.story.gull-atlantic':
+    'Cette mouette de Sabine niche sur un îlot de l’Arctique canadien et passe l’hiver au large de l’Afrique du Sud, à {far}. Sur le même îlot, d’autres vont au Pérou. Des savants ont même suivi un couple qui se séparait ainsi, deux ans de suite, et se retrouvait au nid.',
+  'travellers.story.gull-pacific':
+    'Même îlot, même été, même espèce, mais un autre océan : cette mouette passe l’hiver au large du Pérou, puis revient au nid en juin, après au moins {path} de route.',
+  'travellers.story.godwit':
+    'De l’Alaska à la Nouvelle-Zélande, 11 000 kilomètres (6 800 miles) sans se poser : neuf jours de vol. La barge ne peut pas se reposer sur l’eau. Elle vit sur sa graisse, et peut doubler son poids avant de partir.',
+  'travellers.story.whale':
+    'Elle quitte les côtes chaudes de l’Australie pour l’Antarctique, où se trouve le krill : au moins {path}. En route, les baleines de ce groupe s’arrêtent parfois jusqu’à 35 jours pour manger. La chasse les avait presque fait disparaître.',
+  'travellers.story.turtle':
+    'Elle a pondu sur une île au milieu de l’océan Indien, puis a nagé jusqu’à la côte du Mozambique, à {far}. Les tortues s’orientent en pleine mer, mais leur carte est grossière : certaines dépassent l’île qu’elles visent et doivent la chercher.',
+  'travellers.story.penguin':
+    'Il vient de quitter la colonie où il est né, au bord de l’Antarctique. Il passe toute sa première année en mer, jusqu’à {far} de chez lui, et nage au moins {path}.',
+  'travellers.story.stork':
+    'Née cette année-là en Allemagne, elle suit les adultes jusqu’en Afrique. Ils contournent la Méditerranée : les cigognes planent sur l’air chaud qui monte, et il n’y en a presque pas au-dessus de la mer.',
+  'travellers.story.osprey':
+    'Il quitte son nid près de New York, passe l’hiver au Brésil, à {far}, et revient au printemps à moins de 10 kilomètres (6 miles) de son départ. Ces oiseaux retrouvent le même nid année après année.',
+  'travellers.story.cuckoo':
+    'Un coucou ne rencontre jamais ses parents : d’autres oiseaux l’élèvent. Avant son premier voyage, des savants ont emmené celui-ci 1 800 kilomètres (1 100 miles) plus à l’est. Seul, il a quand même trouvé la route de l’Afrique.',
+  'travellers.story.zebra':
+    'Au Botswana, cette femelle suit la pluie et l’herbe, puis revient. De 1968 à 2004, des clôtures ont coupé cette route. Quand elles ont disparu, les zèbres l’ont reprise.',
+  'travellers.note':
+    'Le trait relie une position par jour, parfois moins. Les places des deux mouettes et de la barge, lues sur la lumière du jour, peuvent se tromper d’environ 200 kilomètres (120 miles).',
   'gravity.label': 'Plus lourd ici, plus léger là',
   'gravity.lead.moon':
     'La Lune n’attire pas partout pareil : sous ses mers rondes, des masses cachées tirent plus fort. Réglez une balance pour la Lune : elle marque {weight} en moyenne. Voici ce qu’elle marque ailleurs.',

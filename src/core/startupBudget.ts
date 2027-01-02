@@ -743,6 +743,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la coque d’une carte de mesures (lots 73 à 76), partagée par les couches qui en posent une sur un globe ; aucune au démarrage.',
   },
   {
+    chunk: 'travellerLayer',
+    reason:
+      'les voyages des animaux (lot 79), importés par un bloc de la fiche de la Terre et par une visite qui les montre.',
+  },
+  {
     chunk: 'gravityLayer',
     reason:
       'la pesanteur de la Lune et de Mars (lot 78), importée par un bloc de la fiche et par une visite qui la montre.',
