@@ -3139,6 +3139,31 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cada punto se leyó en el mapa del estudio. Las sondas no miran todos los lugares por igual: un vacío no prueba que no los haya.',
   'devils.hours':
     'Viven de día: se ven de {first} a {last}, sobre todo entre {from} y {to}, cuando el Sol está alto.',
+  'warming.label': 'La Tierra se calienta',
+  'warming.lead':
+    'Cada color dice cuánto más cálido o más frío fue un año que la media de {from} a {to}, en ese lugar. Muestre el mapa y toque el globo para leer cualquier lugar.',
+  'warming.show': 'Mostrar el mapa del año',
+  'warming.pick.none': 'El globo entero',
+  'warming.place.arctic': 'El Ártico, en Svalbard',
+  'warming.place.cold-spot': 'La mancha fría del Atlántico',
+  'warming.place.el-nino': 'El Pacífico de El Niño',
+  'warming.plate': '{year}: {heat}',
+  'warming.unknown': 'mediciones insuficientes',
+  'warming.year.part': '{year}, hasta {month}',
+  'warming.story.arctic':
+    'En ningún lugar se calienta la Tierra tan rápido como en el Ártico. Una de las grandes razones: el hielo marino, claro, devolvía la luz del Sol al espacio; el agua oscura que lo reemplaza guarda el calor.',
+  'warming.story.cold-spot':
+    'Uno de los raros lugares que se han enfriado. Los científicos sospechan de las grandes corrientes que traen aquí el agua cálida: se estarían debilitando. El aire también influye.',
+  'warming.story.el-nino':
+    'Cada pocos años, los vientos alisios se debilitan y el agua cálida vuelve hacia América: es El Niño. Las barras rojas más altas son sus años.',
+  'warming.change.warmer':
+    'De {from} a {to} hubo {heat} más que de {first} a {last}.',
+  'warming.change.colder':
+    'De {from} a {to} hubo {heat} menos que de {first} a {last}.',
+  'warming.change.unknown':
+    'Nadie medía aquí en {from}: no se puede decir cuánto ha cambiado desde entonces.',
+  'warming.note':
+    'Un valor cubre unos 200 km y, lejos de las estaciones meteorológicas, se completa con las más cercanas, hasta a 1.200 km. Donde no las hay, el mapa deja la Tierra al desnudo. En el mar, es la temperatura del agua.',
   'moonheat.label': 'El calor y el frío',
   'moonheat.lead':
     'Sin aire que suavice nada, el suelo cerca del ecuador pasa de {high} al mediodía a {low} antes del amanecer. Muestre el mapa y toque la Luna para leer cualquier lugar.',

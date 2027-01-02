@@ -16,6 +16,7 @@ import { ERUPTION_VIEWS } from '@/core/eruptions';
 import { TOLD_SITES } from '@/core/launchSites';
 import { DEVIL_VIEWS } from '@/core/dustDevils';
 import { HEAT_VIEWS } from '@/core/moonHeat';
+import { WARMING_PLACES } from '@/core/warming';
 import { SEA_MAX_M, SEA_MIN_M, SEA_PLACE_IDS } from '@/core/seaLevel';
 import { LIGHTNING_PLACE_IDS, LIGHTNING_WORLDS } from '@/core/lightning';
 import { TSUNAMI_VIEWS } from '@/core/tsunamis';
@@ -295,6 +296,19 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showWarming` (lot 74) montre de combien chaque endroit de la Terre a été plus chaud ou plus froid que d'habitude l'année `year`. `place` :
+   * l'un des lieux racontés ; sans lui, le globe entier. `play` : les années défilent de celle-là à la dernière. La Terre est déjà la cible.
+   * L'hôte efface la carte à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showWarming'),
+      year: z.number().int().min(1880).max(2100),
+      place: z.enum(WARMING_PLACES).optional(),
+      play: z.boolean().optional(),
     })
     .strict(),
   /**

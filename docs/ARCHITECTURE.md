@@ -11634,13 +11634,21 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## La Terre qui se réchauffe (lot 74, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `warming-earth` (étape `showWarming`). La carte d'une année couvre le globe, les années défilent, et une barre par an raconte le globe entier ou l'endroit TOUCHÉ, avec ce qui sépare les dix dernières années complètes des trente premières.
+
+**La donnée.** GISTEMP v4 de la NASA : l'écart à la moyenne de 1951 à 1980, par maille de 2 degrés. `warming:generate` lit le NetCDF classique en Node et n'en garde que les années : un octet par maille, un dixième de degré par pas, 0 = pas assez de mesures (`years.webp`, 0,5 Mo). Une année compte avec neuf mois ; l'année en cours dit jusqu'à quel mois elle va. Témoin : la moyenne recalculée sur la grille retombe sur celle que la NASA publie, chaque année.
+
+**Trois outils partagés** avec la Lune, à reprendre pour toute carte de mesures : `components/celestial/inkShell` (une coque aux couleurs exactes de sa légende ; qui s'en sert n'écrit que la valeur d'un point), `ui/greyImage` (les octets d'une image, refusés si le navigateur les brouille) et `ui/globeTap` (toucher un globe sans bouger la caméra).
+
 ## Le chaud et le froid de la Lune (lot 73, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Lune et la visite `moon-hot-cold` (étape `showMoonHeat`). La température du sol couvre le globe, de nuit comme de jour ; un lieu choisi ou TOUCHÉ donne la sienne à l'heure de la scène, sa courbe de minuit à minuit et ses extrêmes ; deux boutons mènent à midi et à la fin de la nuit de ce lieu.
 
 **La donnée.** Les moyennes de Diviner (PDS, domaine public) sont 2,8 Go de texte ; `moonheat:generate` n'en garde qu'une colonne. Deux morceaux s'additionnent : la journée moyenne de chaque latitude, au quart d'heure (`hours.bin`), et l'écart de chaque case à cette moyenne toutes les deux heures (`ground.webp`, sans perte, un octet par kelvin). Au total 1,6 Mo. Erreur mesurée face à la table : 0,6 K en médiane la nuit, 2,5 K le jour, 6 K aux heures du lever et du coucher.
 
-**L'heure** (`config/moonHour`) se calcule sur les vraies positions, pas sur la scène : en mode Éducatif la Lune est dessinée plus loin de la Terre, et le Soleil de la scène y est à trois degrés du vrai. L'ombreur de `components/celestial/MoonHeatShell` en déduit l'heure de chaque point, donc la carte suit la date sans rien recharger.
+**L'heure** (`config/moonHour`) se calcule sur les vraies positions, pas sur la scène : en mode Éducatif la Lune est dessinée plus loin de la Terre, et le Soleil de la scène y est à trois degrés du vrai. L'ombreur de `components/celestial/MoonHeatShell` (posé par `inkShell`) en déduit l'heure de chaque point, donc la carte suit la date sans rien recharger.
 
 **Les couleurs.** Le rendu passe tout par la courbe ACES, qui délave : la carte ne montrait pas les couleurs de sa légende. `core/filmicInk` remonte cette courbe, pour le réglage de lumière du moment. À reprendre pour toute carte à légende.
 

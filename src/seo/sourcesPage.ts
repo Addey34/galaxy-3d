@@ -88,6 +88,7 @@ import { SEA_LEVEL_FILE } from './seaLevelFile';
 import { LAUNCH_FILE } from './launchFile';
 import { DUST_DEVIL_FILE } from './dustDevilFile';
 import { MOON_HEAT_FILE } from './moonHeatFile';
+import { WARMING_FILE } from './warmingFile';
 import { EARTH_LIGHTNING, JUPITER_LIGHTNING } from './lightningFile';
 import { TSUNAMI_FILE } from './tsunamiFile';
 import { NEW_CRATER_FILE } from './newCraterFile';
@@ -2580,6 +2581,46 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const warmRead = formatIsoDay(
+    WARMING_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const warmFirst = WARMING_FILE.first;
+  const warmData = link(
+    WARMING_FILE.source,
+    'GISTEMP Team, GISS Surface Temperature Analysis (GISTEMP), version 4, NASA Goddard Institute for Space Studies'
+  );
+  const warmPaper = link(
+    'https://doi.org/10.1029/2023JD040179',
+    'Lenssen et al. 2024'
+  );
+  const [warmArctic, warmCold, warmNino] = (
+    [
+      ['arctic', 'NASA Earth Observatory'],
+      ['cold-spot', 'Penn State'],
+      ['el-nino', 'NOAA'],
+    ] as const
+  ).map(([place, name]) =>
+    link(WARMING_FILE.places.find(({ id }) => id === place)!.page, name)
+  );
+  sections.push(
+    docSection(
+      'warming-earth',
+      L({
+        en: 'The warming of the Earth',
+        fr: 'Le réchauffement de la Terre',
+        es: 'El calentamiento de la Tierra',
+        'pt-BR': 'O aquecimento da Terra',
+      }),
+      `<p>${L({
+        en: `The map and the average of the globe come from ${warmData} (${warmPaper}), read on ${warmRead}. NASA gives, month by month since ${warmFirst}, the difference between the temperature of each place and its average from 1951 to 1980. Galaxy averages the months of each year, when at least nine were measured, and rounds to a tenth of a degree. As a check, the average of the globe computed again from this map falls within 0.04 °C of the one NASA publishes, every year. The explanations come from ${warmArctic}, ${warmCold} and ${warmNino}.`,
+        fr: `La carte et la moyenne du globe viennent de ${warmData} (${warmPaper}), lues le ${warmRead}. La NASA donne, mois par mois depuis ${warmFirst}, l’écart entre la température de chaque endroit et sa moyenne de 1951 à 1980. Galaxy fait la moyenne des mois de chaque année, quand au moins neuf ont été mesurés, et arrondit au dixième de degré. Comme contrôle, la moyenne du globe recalculée sur cette carte tombe chaque année à moins de 0,04 °C de celle que publie la NASA. Les explications viennent de ${warmArctic}, ${warmCold} et ${warmNino}.`,
+        es: `El mapa y la media del globo vienen de ${warmData} (${warmPaper}), leídos el ${warmRead}. La NASA da, mes a mes desde ${warmFirst}, la diferencia entre la temperatura de cada lugar y su media de 1951 a 1980. Galaxy promedia los meses de cada año, cuando se midieron al menos nueve, y redondea a la décima de grado. Como control, la media del globo calculada de nuevo sobre este mapa queda cada año a menos de 0,04 °C de la que publica la NASA. Las explicaciones vienen de ${warmArctic}, ${warmCold} y ${warmNino}.`,
+        'pt-BR': `O mapa e a média do globo vêm de ${warmData} (${warmPaper}), lidos em ${warmRead}. A NASA dá, mês a mês desde ${warmFirst}, a diferença entre a temperatura de cada lugar e a sua média de 1951 a 1980. O Galaxy faz a média dos meses de cada ano, quando pelo menos nove foram medidos, e arredonda para um décimo de grau. Como controle, a média do globo recalculada neste mapa fica todo ano a menos de 0,04 °C da que a NASA publica. As explicações vêm de ${warmArctic}, ${warmCold} e ${warmNino}.`,
       })}</p>`
     )
   );

@@ -825,6 +825,11 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Surface temperature of the Earth since 1880** (`public/assets/warming/`). GISTEMP Team, 2026: GISS Surface Temperature Analysis (GISTEMP), version 4,
+NASA Goddard Institute for Space Studies, dataset accessed 2027-01-02 at <https://data.giss.nasa.gov/gistemp/>. N. Lenssen et al., "A NASA GISTEMPv4
+observational uncertainty ensemble", J. Geophys. Res. Atmos., 2024, <https://doi.org/10.1029/2023JD040179>. Work of the United States government, public
+domain. Changes made by `scripts/generate-warming.mjs`: the months are averaged by year and rounded to a tenth of a degree.
+
 **Moon surface temperatures** (`public/assets/moon-heat/`). Lunar Reconnaissance Orbiter Diviner Lunar Radiometer Experiment, Global Cumulative
 Products (GCP), NASA Planetary Data System, Geosciences Node, <https://pds-geosciences.wustl.edu/missions/lro/diviner.htm>, public domain. Described in
 J.-P. Williams et al., "The global surface temperatures of the Moon as measured by the Diviner Lunar Radiometer Experiment", Icarus, 2017,

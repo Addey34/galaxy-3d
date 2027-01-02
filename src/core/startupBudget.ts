@@ -728,6 +728,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la Terre d’autrefois et les bords des plaques (lot 63), importés par les blocs de la fiche et par une visite qui les montre.',
   },
   {
+    chunk: 'greyImage',
+    reason:
+      'la coque de mesures et la lecture de ses images (lots 73 et 74), partagées par les cartes de la Lune et de la Terre.',
+  },
+  {
+    chunk: 'warmingLayer',
+    reason:
+      'la Terre qui se réchauffe (lot 74), importée par un bloc de la fiche et par une visite qui la montre.',
+  },
+  {
     chunk: 'moonHeatLayer',
     reason:
       'la température du sol de la Lune (lot 73), importée par un bloc de la fiche et par une visite qui la montre.',

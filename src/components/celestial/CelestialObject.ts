@@ -919,13 +919,15 @@ export default class CelestialObject {
     value: null,
   };
 
+  /** La carte des mers de la base (`spec`, posée en `roughnessMap`), blanche sur l'eau. */
+  oceanMap(): THREE.Texture | null {
+    const material = this.layers.get('surface')?.material as
+      THREE.MeshStandardMaterial | undefined;
+    return material?.roughnessMap ?? null;
+  }
+
   hasOceanMask(): boolean {
-    const surface = this.layers.get('surface');
-    return !!(
-      surface &&
-      !Array.isArray(surface.material) &&
-      (surface.material as THREE.MeshStandardMaterial).roughnessMap
-    );
+    return !!this.oceanMap();
   }
 
   /** Les uniformes des nuages réels de la coque, partagés avec les nuages régionaux, ou `undefined`. */
@@ -963,11 +965,7 @@ export default class CelestialObject {
     const material = createSurfaceLayerMaterial(this.config, this.name);
     // L'océan de la mosaïque ramené à celui de la base, par le masque d'eau de la base (la carte
     // `spec`, posée en `roughnessMap`). Sans ce masque, la mosaïque reste telle que publiée.
-    const surface = this.layers.get('surface');
-    const mask =
-      surface && !Array.isArray(surface.material)
-        ? (surface.material as THREE.MeshStandardMaterial).roughnessMap
-        : null;
+    const mask = this.oceanMap();
     if (oceanMatch && mask) {
       this._oceanMask.value = mask;
       installOceanMatch(material, oceanMatch, this._oceanMask);

@@ -227,6 +227,26 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `warming:generate` lit (lot 74). */
+export const WARMING_PAGES = [
+  {
+    url: 'https://data.giss.nasa.gov/gistemp/',
+    word: 'GISS Surface Temperature Analysis',
+  },
+  {
+    url: 'https://science.nasa.gov/earth/earth-observatory/arctic-amplification-81214/',
+    word: 'The loss of sea ice is one of the most cited reasons',
+  },
+  {
+    url: 'https://www.psu.edu/news/earth-and-mineral-sciences/story/ocean-atmosphere-equally-responsible-atlantic-cold-blob-scientists',
+    word: 'cold blob',
+  },
+  {
+    url: 'https://oceanservice.noaa.gov/facts/ninonina.html',
+    word: 'trade winds weaken',
+  },
+];
+
 /** Ce que `moonheat:generate` lit (lot 73). */
 export const MOON_HEAT_PAGES = [
   {
@@ -555,6 +575,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...WARMING_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'réchauffement de la Terre',
   })),
   ...MOON_HEAT_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1137,6 +1162,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...WARMING_PAGES,
     ...MOON_HEAT_PAGES,
     ...DUST_DEVIL_PAGES,
     ...LAUNCH_PAGES,

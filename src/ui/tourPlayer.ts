@@ -61,6 +61,7 @@ import type { SeaLevelLayer } from './seaLevelLayer';
 import type { LaunchLayer } from './launchLayer';
 import type { DevilLayer } from './dustDevilLayer';
 import type { MoonHeatLayer } from './moonHeatLayer';
+import type { WarmingLayer } from './warmingLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { TransitStage } from './transitStage';
@@ -327,6 +328,7 @@ export function setupTourPlayer(
   let launches: LaunchLayer | undefined;
   let devils: DevilLayer | undefined;
   let moonHeat: MoonHeatLayer | undefined;
+  let warming: WarmingLayer | undefined;
   let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
@@ -508,6 +510,7 @@ export function setupTourPlayer(
       case 'showLaunches':
       case 'showDustDevils':
       case 'showMoonHeat':
+      case 'showWarming':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -636,6 +639,7 @@ export function setupTourPlayer(
     launches?.hide();
     devils?.hide();
     moonHeat?.hide();
+    warming?.hide();
     placeDive.halt();
     transitStage?.hide();
     ancientEarth?.hide();
@@ -926,6 +930,24 @@ export function setupTourPlayer(
           .catch(() => false);
         if (!shown || run.cancelled) return false;
         return placeDive.dive(lightning.dive(world, picked, true));
+      },
+      showWarming: async ({ year, place, play }, again) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./warmingLayer').catch(() => null);
+        warming ??= chunk?.warmingLayer(globeEnvironment);
+        const map = await warming?.load().catch(() => null);
+        if (!chunk || !map || run.cancelled) return false;
+        const spot = chunk.warmingSpot(map.file, place);
+        if (!again) {
+          warming!.show(map, { year, spot });
+          if (play) warming!.play(map, year);
+        }
+        return placeDive.dive(chunk.warmingDive(spot));
       },
       showMoonHeat: async (view) => {
         if (xrTourBridge.isPresenting()) {

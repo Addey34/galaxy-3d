@@ -614,6 +614,36 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showWarming"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1880,
+                "maximum": 2100
+              },
+              "place": {
+                "type": "string",
+                "enum": [
+                  "arctic",
+                  "cold-spot",
+                  "el-nino"
+                ]
+              },
+              "play": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "year"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showMoonHeat"
               },
               "view": {

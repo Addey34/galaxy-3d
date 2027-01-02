@@ -3146,6 +3146,31 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
   'devils.hours':
     'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
+  'warming.label': 'La Terre se réchauffe',
+  'warming.lead':
+    'Chaque couleur dit de combien une année a été plus chaude ou plus froide que la moyenne de {from} à {to}, à cet endroit. Montrez la carte, puis touchez le globe pour lire n’importe quel endroit.',
+  'warming.show': 'Montrer la carte de l’année',
+  'warming.pick.none': 'Le globe entier',
+  'warming.place.arctic': 'L’Arctique, au Svalbard',
+  'warming.place.cold-spot': 'La tache froide de l’Atlantique',
+  'warming.place.el-nino': 'Le Pacifique d’El Niño',
+  'warming.plate': '{year} : {heat}',
+  'warming.unknown': 'pas assez de mesures',
+  'warming.year.part': '{year}, jusqu’à {month}',
+  'warming.story.arctic':
+    'Nulle part la Terre ne se réchauffe aussi vite que dans l’Arctique. L’une des grandes raisons : la banquise claire renvoyait la lumière du Soleil vers l’espace ; l’eau sombre qui la remplace garde la chaleur.',
+  'warming.story.cold-spot':
+    'L’un des rares endroits qui se sont refroidis. Les scientifiques soupçonnent les grands courants qui amènent ici l’eau chaude : ils faibliraient. L’air y joue aussi son rôle.',
+  'warming.story.el-nino':
+    'Toutes les quelques années, les alizés faiblissent et l’eau chaude revient vers l’Amérique : c’est El Niño. Les plus hautes barres rouges sont ses années.',
+  'warming.change.warmer':
+    'De {from} à {to}, il a fait {heat} de plus que de {first} à {last}.',
+  'warming.change.colder':
+    'De {from} à {to}, il a fait {heat} de moins que de {first} à {last}.',
+  'warming.change.unknown':
+    'Personne ne mesurait ici en {from} : on ne peut pas dire de combien cela a changé depuis.',
+  'warming.note':
+    'Une valeur couvre environ 200 km, et loin des stations météo elle est complétée par les plus proches, jusqu’à 1 200 km. Là où il n’y en a pas, la carte laisse la Terre nue. En mer, c’est la température de l’eau.',
   'moonheat.label': 'Le chaud et le froid',
   'moonheat.lead':
     'Aucun air n’adoucit rien : près de l’équateur, le sol passe de {high} à midi à {low} avant l’aube. Montrez la carte, puis touchez la Lune pour lire n’importe quel endroit.',
