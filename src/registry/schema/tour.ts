@@ -14,6 +14,7 @@
 import { JET_WORLDS } from '@/core/iceJets';
 import { ERUPTION_VIEWS } from '@/core/eruptions';
 import { TOLD_SITES } from '@/core/launchSites';
+import { DEVIL_VIEWS } from '@/core/dustDevils';
 import { SEA_MAX_M, SEA_MIN_M, SEA_PLACE_IDS } from '@/core/seaLevel';
 import { LIGHTNING_PLACE_IDS, LIGHTNING_WORLDS } from '@/core/lightning';
 import { TSUNAMI_VIEWS } from '@/core/tsunamis';
@@ -293,6 +294,17 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showDustDevils` (lot 72) montre sur Mars un tourbillon de poussière (sa colonne de côté en Exploration, ou le chemin que le vent lui fait
+   * faire), tous ceux de la carte (`all`) ou ceux d'une saison du nord. Mars est déjà la cible ; la date est une étape `jumpToDate`. L'hôte efface
+   * la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showDustDevils'),
+      view: z.enum(DEVIL_VIEWS),
     })
     .strict(),
   /**

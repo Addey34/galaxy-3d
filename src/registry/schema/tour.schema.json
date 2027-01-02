@@ -614,6 +614,44 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showDustDevils"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "giant",
+                  "serpent",
+                  "ridge",
+                  "pair",
+                  "sound",
+                  "wind-2007-05-25",
+                  "wind-2010-08-14",
+                  "wind-2010-09-14",
+                  "wind-2010-10-12",
+                  "wind-2019-02-28",
+                  "wind-2019-11-11",
+                  "wind-2020-08-15",
+                  "wind-2020-09-29",
+                  "wind-2021-11-13",
+                  "all",
+                  "spring",
+                  "summer",
+                  "autumn",
+                  "winter"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "view"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showLaunches"
               },
               "year": {

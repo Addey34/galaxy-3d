@@ -227,6 +227,34 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `dustdevils:generate` lit (lot 72). */
+export const DUST_DEVIL_PAGES = [
+  {
+    url: 'https://science.nasa.gov/photojournal/mars-whirling-dust-devil/',
+    word: 'roughly 12 miles (20 kilometers) high',
+  },
+  {
+    url: 'https://science.nasa.gov/photojournal/the-serpent-dust-devil-of-mars/',
+    word: 'more than half a mile (800 meters) in height',
+  },
+  {
+    url: 'https://science.nasa.gov/photojournal/martian-whirlwind-takes-the-thorofare/',
+    word: 'full height at about 1.2 miles (2 kilometers)',
+  },
+  {
+    url: 'https://science.nasa.gov/photojournal/perserverance-captures-crater-rim-dust-devil-eating-its-own/',
+    word: '210 feet (65 meters) wide',
+  },
+  {
+    url: 'https://science.nasa.gov/photojournal/nasas-perseverance-records-a-martian-dust-devil/',
+    word: 'the first time any such recording has been made',
+  },
+  {
+    url: 'https://svs.gsfc.nasa.gov/11265',
+    word: 'Martian dust devils spontaneously form',
+  },
+];
+
 /** Ce que `launches:generate` lit (lot 71). */
 export const LAUNCH_PAGES = [
   {
@@ -503,6 +531,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...DUST_DEVIL_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'tourbillons de Mars',
   })),
   ...LAUNCH_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1075,6 +1108,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...DUST_DEVIL_PAGES,
     ...LAUNCH_PAGES,
     ...SEA_LEVEL_PAGES,
     ...ERUPTION_PAGES,

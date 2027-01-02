@@ -3053,6 +3053,84 @@ export const cardEn = {
   'icejets.margin.europa':
     'In 1997 the Galileo probe may have flown through a jet: its instruments felt a brief jolt in the magnetic field. The Webb telescope, for its part, saw nothing. The Europa Clipper probe will look up close from 2030.',
   // ── fin des jets ──
+  'devils.label': 'Dust devils',
+  'devils.lead':
+    'As on Earth, air warmed by the ground rises and starts to spin, and the dust makes it visible. On Mars, such a whirlwind can climb to 20 km.',
+  'devils.pick': 'Show a dust devil',
+  'devils.none': 'None',
+  'devils.group.close': 'Seen up close',
+  'devils.group.wind': 'Pushed by the wind, the fastest first',
+  'devils.group.map': 'On the whole planet',
+  'devils.view.giant': 'The giant of Amazonis',
+  'devils.view.serpent': 'The serpent',
+  'devils.view.ridge': 'The one on the ridge',
+  'devils.view.pair': 'The one that swallows another',
+  'devils.view.sound': 'The one we have heard',
+  'devils.view.wind': '{day}, {speed}',
+  'devils.view.all': 'All of them, by season',
+  'devils.view.spring': 'Spring in the north, autumn in the south',
+  'devils.view.summer': 'Summer in the north, winter in the south',
+  'devils.view.autumn': 'Autumn in the north, spring in the south',
+  'devils.view.winter': 'Winter in the north, summer in the south',
+  'devils.over': 'more than {height}',
+  'devils.hour': '{speed}: its path in one hour',
+  'devils.enlarged': 'drawn larger than life',
+  'devils.note.enlarged':
+    'The ground map here is too blurred to come down close: this dust devil is drawn larger than life. Its shape and spin are drawn too.',
+  'devils.everest': 'Everest',
+  'devils.eiffel': 'Eiffel Tower',
+  'devils.amazonis': 'Amazonis: {share} of them',
+  'devils.time': '{hours}:{minutes}',
+  'devils.fact.hour': '{time} by the Sun there',
+  'devils.fact.tall': 'height: {height}',
+  'devils.fact.wide': 'width: {width}',
+  'devils.fact.wind': '{speed} {way}',
+  'devils.way.n': 'to the north',
+  'devils.way.ne': 'to the north-east',
+  'devils.way.e': 'to the east',
+  'devils.way.se': 'to the south-east',
+  'devils.way.s': 'to the south',
+  'devils.way.sw': 'to the south-west',
+  'devils.way.w': 'to the west',
+  'devils.way.nw': 'to the north-west',
+  'devils.side': 'See it from the side, at its true height',
+  'devils.story.giant':
+    'A column of dust as high as more than two Everests, photographed from orbit by the HiRISE camera in the plain of Amazonis.',
+  'devils.story.serpent':
+    'A breeze from the west bends it halfway up, and its shadow twists on the ground like a snake. The length of that shadow gives its height.',
+  'devils.story.ridge':
+    'The Perseverance rover filmed it from a distance. Only the bottom fits in the picture: its shadow told the rest of its height.',
+  'devils.story.pair':
+    'The Perseverance rover filmed this big whirlwind as it caught up a small one, 5 m wide, and swallowed it.',
+  'devils.story.sound':
+    'It passed right over the Perseverance rover while its microphone was on. It is the first dust devil ever heard on Mars: the wind, then grains of dust hitting the robot.',
+  'devils.story.fastest':
+    'The fastest of the study: {speed}. But the air of Mars is so thin that this wind would push you no harder than one of {felt} on Earth.',
+  'devils.story.wind':
+    'The wind pushed this one at {speed}. Probes saw it move between two pictures taken seconds apart, and that is how the wind was measured.',
+  'devils.story.all':
+    '{seen} dust devils seen from orbit between {from} and {to}. {share} are in the plain of Amazonis, where the dots pile up: {read} can be told apart on the published map.',
+  'devils.story.spring':
+    'It is spring in the north: the plain of Amazonis fills with whirlwinds.',
+  'devils.story.summer':
+    'It is summer in the north, and most of the whirlwinds are there.',
+  'devils.story.autumn':
+    'It is autumn in the north and spring in the south: the whirlwinds have changed sides.',
+  'devils.story.winter':
+    'It is summer in the south: whirlwinds draw a belt around the planet, mostly between 50 and 60 degrees south.',
+  'devils.note.column':
+    'The height is the real one; the shape and the spin are drawn.',
+  'devils.note.thin':
+    'The height is the real one; the shape and the spin are drawn, and the column is made wider so that it can be seen.',
+  'devils.note.away': 'It is placed where the robot was, {away} away from it.',
+  'devils.note.hour':
+    'The source does not give the hour: the scene shows early afternoon there.',
+  'devils.note.wind':
+    'The arrow is the path it would cover in one hour at that speed. A dust devil does not always last that long.',
+  'devils.note.map':
+    'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
+  'devils.hours':
+    'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
   'newcraters.label': 'New craters',
   'newcraters.lead':
     '{count} holes found by comparing photos taken from orbit: in the first one the ground is untouched, in the next one a stone has fallen. From the tremors felt by the InSight probe, {least} to {most} holes more than {width} wide are dug each year across the whole planet.',

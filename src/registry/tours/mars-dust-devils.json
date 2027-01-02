@@ -1,0 +1,138 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mars-dust-devils",
+  "title": {
+    "en": "The dust devils of Mars",
+    "fr": "Les tourbillons de Mars",
+    "es": "Los remolinos de Marte",
+    "pt-BR": "Os redemoinhos de Marte"
+  },
+  "steps": [
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2025-02-17T08:30:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "showDustDevils",
+      "view": "all"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Each dot is a whirlwind of dust seen from orbit on Mars. Between 2004 and 2024, two probes caught 1,039 of them. A third are here, in the plain of Amazonis.",
+        "fr": "Chaque point est un tourbillon de poussière vu depuis l’orbite, sur Mars. De 2004 à 2024, deux sondes en ont surpris 1 039. Un tiers sont ici, dans la plaine d’Amazonis.",
+        "es": "Cada punto es un remolino de polvo visto desde la órbita, en Marte. De 2004 a 2024, dos sondas sorprendieron 1039. Un tercio está aquí, en la llanura de Amazonis.",
+        "pt-BR": "Cada ponto é um redemoinho de poeira visto da órbita, em Marte. De 2004 a 2024, duas sondas flagraram 1.039. Um terço está aqui, na planície de Amazonis."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2012-03-14T03:38:00Z"
+      }
+    },
+    {
+      "kind": "showDustDevils",
+      "view": "giant"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Here is a giant, on 14 March 2012, at 3 in the afternoon. This column of dust is 20 km high: more than twice Everest. The ruler shows both.",
+        "fr": "Voici un géant, le 14 mars 2012, à 3 heures de l’après-midi. Cette colonne de poussière monte à 20 km : plus de deux fois l’Everest. La règle montre les deux.",
+        "es": "Aquí está un gigante, el 14 de marzo de 2012, a las 3 de la tarde. Esta columna de polvo sube a 20 km: más de dos veces el Everest. La regla muestra los dos.",
+        "pt-BR": "Eis um gigante, em 14 de março de 2012, às 3 da tarde. Esta coluna de poeira sobe a 20 km: mais de duas vezes o Everest. A régua mostra os dois."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2021-09-27T13:15:00Z"
+      }
+    },
+    {
+      "kind": "showDustDevils",
+      "view": "sound"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This one passed right over the Perseverance rover on 27 September 2021. Its microphone was on: it is the first dust devil ever recorded on Mars. It was 25 m wide.",
+        "fr": "Celui-ci est passé juste sur le robot Perseverance, le 27 septembre 2021. Son micro était allumé : c’est le premier tourbillon enregistré sur Mars. Il était large de 25 m.",
+        "es": "Este pasó justo sobre el robot Perseverance el 27 de septiembre de 2021. Su micrófono estaba encendido: es el primer remolino grabado en Marte. Medía 25 m de ancho.",
+        "pt-BR": "Este passou bem em cima do robô Perseverance em 27 de setembro de 2021. O microfone estava ligado: é o primeiro redemoinho gravado em Marte. Tinha 25 m de largura."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2020-08-15T23:12:00Z"
+      }
+    },
+    {
+      "kind": "showDustDevils",
+      "view": "wind-2020-08-15"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The wind carries them along. This one, in August 2020, was moving at 158 km/h: the arrow is its path in one hour. But the air is so thin that this wind would push you like a light breeze of 17 km/h on Earth.",
+        "fr": "Le vent les emporte. Celui-ci, en août 2020, avançait à 158 km/h : la flèche est son chemin en une heure. Mais l’air est si mince que ce vent vous pousserait comme une petite brise de 17 km/h sur Terre.",
+        "es": "El viento se los lleva. Este, en agosto de 2020, avanzaba a 158 km/h: la flecha es su camino en una hora. Pero el aire es tan tenue que este viento lo empujaría como una brisa suave de 17 km/h en la Tierra.",
+        "pt-BR": "O vento os carrega. Este, em agosto de 2020, avançava a 158 km/h: a flecha é o seu caminho em uma hora. Mas o ar é tão rarefeito que esse vento empurraria você como uma brisa leve de 17 km/h na Terra."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-07-09T06:41:00Z"
+      }
+    },
+    {
+      "kind": "showDustDevils",
+      "view": "winter"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "They follow the Sun. When it is summer in the south, they draw a belt there, mostly between 50 and 60 degrees south.",
+        "fr": "Ils suivent le Soleil. Quand c’est l’été au sud, ils y dessinent une ceinture, surtout entre 50 et 60 degrés sud.",
+        "es": "Siguen al Sol. Cuando es verano en el sur, dibujan allí un cinturón, sobre todo entre 50 y 60 grados sur.",
+        "pt-BR": "Eles seguem o Sol. Quando é verão no sul, desenham ali um cinturão, sobretudo entre 50 e 60 graus sul."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2025-09-05T10:22:00Z"
+      }
+    },
+    {
+      "kind": "showDustDevils",
+      "view": "summer"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "When summer comes to the north, most of them are in the north. And everywhere they live by day, mostly between 11 a.m. and 2 p.m.",
+        "fr": "Quand l’été arrive au nord, la plupart sont au nord. Et partout ils vivent le jour, surtout entre 11 h et 14 h.",
+        "es": "Cuando llega el verano al norte, la mayoría están en el norte. Y en todas partes viven de día, sobre todo entre las 11 h y las 14 h.",
+        "pt-BR": "Quando o verão chega ao norte, a maioria está no norte. E em toda parte eles vivem de dia, sobretudo entre 11h e 14h."
+      }
+    }
+  ]
+}

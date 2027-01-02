@@ -3068,6 +3068,84 @@ export const cardFr: Record<CardMessageKey, string> = {
   'icejets.margin.europa':
     'En 1997, la sonde Galileo a peut-être traversé un jet : ses instruments ont senti un bref sursaut du champ magnétique. Le télescope Webb, lui, n’a rien vu. La sonde Europa Clipper cherchera de près à partir de 2030.',
   // ── fin des jets ──
+  'devils.label': 'Les tourbillons de poussière',
+  'devils.lead':
+    'Comme sur Terre, l’air chauffé par le sol monte en tournant, et la poussière le rend visible. Sur Mars, un tel tourbillon peut monter à 20 km.',
+  'devils.pick': 'Montrer un tourbillon',
+  'devils.none': 'Aucun',
+  'devils.group.close': 'Vus de près',
+  'devils.group.wind': 'Poussés par le vent, le plus rapide d’abord',
+  'devils.group.map': 'Sur toute la planète',
+  'devils.view.giant': 'Le géant d’Amazonis',
+  'devils.view.serpent': 'Le serpent',
+  'devils.view.ridge': 'Celui de la crête',
+  'devils.view.pair': 'Celui qui en avale un autre',
+  'devils.view.sound': 'Celui qu’on a entendu',
+  'devils.view.wind': '{day}, {speed}',
+  'devils.view.all': 'Tous, par saison',
+  'devils.view.spring': 'Printemps au nord, automne au sud',
+  'devils.view.summer': 'Été au nord, hiver au sud',
+  'devils.view.autumn': 'Automne au nord, printemps au sud',
+  'devils.view.winter': 'Hiver au nord, été au sud',
+  'devils.over': 'plus de {height}',
+  'devils.hour': '{speed} : son chemin en une heure',
+  'devils.enlarged': 'dessiné agrandi',
+  'devils.note.enlarged':
+    'La carte du sol est ici trop floue pour descendre tout près : ce tourbillon est dessiné agrandi. Sa forme et sa rotation sont dessinées aussi.',
+  'devils.everest': 'Everest',
+  'devils.eiffel': 'Tour Eiffel',
+  'devils.amazonis': 'Amazonis : {share} d’entre eux',
+  'devils.time': '{hours} h {minutes}',
+  'devils.fact.hour': '{time} au Soleil du lieu',
+  'devils.fact.tall': 'hauteur : {height}',
+  'devils.fact.wide': 'largeur : {width}',
+  'devils.fact.wind': '{speed} {way}',
+  'devils.way.n': 'vers le nord',
+  'devils.way.ne': 'vers le nord-est',
+  'devils.way.e': 'vers l’est',
+  'devils.way.se': 'vers le sud-est',
+  'devils.way.s': 'vers le sud',
+  'devils.way.sw': 'vers le sud-ouest',
+  'devils.way.w': 'vers l’ouest',
+  'devils.way.nw': 'vers le nord-ouest',
+  'devils.side': 'Le voir de côté, à sa vraie hauteur',
+  'devils.story.giant':
+    'Une colonne de poussière haute comme plus de deux Everest, photographiée depuis l’orbite par la caméra HiRISE, dans la plaine d’Amazonis.',
+  'devils.story.serpent':
+    'Une brise d’ouest le courbe à mi-hauteur, et son ombre ondule sur le sol comme un serpent. C’est la longueur de cette ombre qui donne sa hauteur.',
+  'devils.story.ridge':
+    'Le robot Perseverance l’a filmé de loin. Seul le bas tient dans l’image : c’est son ombre qui a donné le reste de sa hauteur.',
+  'devils.story.pair':
+    'Le robot Perseverance a filmé ce grand tourbillon pendant qu’il en avalait un petit, large de 5 m.',
+  'devils.story.sound':
+    'Il est passé juste sur le robot Perseverance pendant que son micro était allumé. C’est le premier tourbillon entendu sur Mars : le vent, puis des grains de poussière qui frappent le robot.',
+  'devils.story.fastest':
+    'Le plus rapide de l’étude : {speed}. Mais l’air de Mars est si mince que ce vent ne vous pousserait pas plus fort qu’un vent de {felt} sur Terre.',
+  'devils.story.wind':
+    'Le vent poussait celui-ci à {speed}. Des sondes l’ont vu bouger entre deux images prises à quelques secondes d’écart : c’est ainsi qu’on a mesuré le vent.',
+  'devils.story.all':
+    '{seen} tourbillons vus depuis l’orbite entre {from} et {to}. {share} sont dans la plaine d’Amazonis, où les points s’empilent : on en distingue {read} sur la carte publiée.',
+  'devils.story.spring':
+    'C’est le printemps au nord : la plaine d’Amazonis se remplit de tourbillons.',
+  'devils.story.summer':
+    'C’est l’été au nord, et la plupart des tourbillons sont de ce côté.',
+  'devils.story.autumn':
+    'C’est l’automne au nord et le printemps au sud : les tourbillons ont changé de côté.',
+  'devils.story.winter':
+    'C’est l’été au sud : les tourbillons dessinent une ceinture autour de la planète, surtout entre 50 et 60 degrés sud.',
+  'devils.note.column':
+    'La hauteur est la vraie ; la forme et la rotation sont dessinées.',
+  'devils.note.thin':
+    'La hauteur est la vraie ; la forme et la rotation sont dessinées, et la colonne est élargie pour qu’on la voie.',
+  'devils.note.away': 'Il est posé à la place du robot, qui en était à {away}.',
+  'devils.note.hour':
+    'La source ne dit pas l’heure : la scène montre le début de l’après-midi là-bas.',
+  'devils.note.wind':
+    'La flèche est le chemin qu’il ferait en une heure à cette vitesse. Un tourbillon ne dure pas toujours aussi longtemps.',
+  'devils.note.map':
+    'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
+  'devils.hours':
+    'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
   'newcraters.label': 'Cratères neufs',
   'newcraters.lead':
     '{count} trous repérés en comparant des photos prises depuis l’orbite : sur la première, le sol est intact ; sur la suivante, un caillou est tombé. D’après les secousses senties par la sonde InSight, il se creuse chaque année, sur toute la planète, {least} à {most} trous de plus de {width} de large.',
