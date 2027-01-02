@@ -3131,6 +3131,40 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'compass.label': 'The wandering North Pole',
+  'compass.lead':
+    'A compass does not point to the North Pole. It follows the magnetic field of the Earth, and that one never stays still. Touch the globe to put a compass there.',
+  'compass.show': 'Show the compasses and the path of the pole',
+  'compass.pole.north': 'North Pole',
+  'compass.pole.south': 'South Pole',
+  'compass.pole.now':
+    '{year}: the magnetic pole is {away} from the North Pole, and it moved {speed} in a year.',
+  'compass.pole.first':
+    '{year}: the magnetic pole is {away} from the North Pole.',
+  'compass.speed': '{year}: {km} in a year',
+  'compass.plate': '{year}: {text}',
+  'compass.true': 'due true north',
+  'compass.east': '{angle}° east of true north',
+  'compass.west': '{angle}° west of true north',
+  'compass.unknown': 'compass unknown before {first}',
+  'compass.points': 'The compass points {where}.',
+  'compass.walk':
+    'Walk {walk} straight along the needle: you end up {miss} away from your goal.',
+  'compass.pick.none': 'The whole path of the pole',
+  'compass.place.greenwich': 'Greenwich, in London',
+  'compass.place.fairbanks': 'Fairbanks, in Alaska',
+  'compass.place.resolute': 'Resolute, in northern Canada',
+  'compass.story.greenwich':
+    'In September 2019, for the first time in about 360 years, the compass pointed to true north here. It was only passing through: it now drifts east.',
+  'compass.story.fairbanks':
+    'The number painted on a runway is its heading on the compass, in tens of degrees. In 2009, runway 1 of this airport became runway 2. It had not moved; the compass had.',
+  'compass.story.resolute':
+    'The magnetic pole walked past this island. In 1900, a compass here pointed almost south; today it is nearly right again. So close to the pole, the force that turns the needle is very weak.',
+  'compass.chart': '{place}: east at the top, west at the bottom',
+  'compass.cause':
+    'The field is made far below our feet, by liquid iron that swirls around the heart of the Earth. In the south, the magnetic pole is out at sea, {away} from the South Pole.',
+  'compass.note':
+    'The path comes from models, not from a visit every year. The compasses are calculated from {first} on; magnetic rocks and solar storms can still turn a real one aside.',
   'seaice.label': 'Sea ice since 1979',
   'seaice.lead':
     'Around the poles, the sea itself freezes. Satellites have drawn its ice every month since {first}.',

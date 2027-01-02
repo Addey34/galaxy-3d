@@ -614,6 +614,37 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showMagneticPole"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1590,
+                "maximum": 2100
+              },
+              "place": {
+                "type": "string",
+                "enum": [
+                  "greenwich",
+                  "fairbanks",
+                  "resolute"
+                ]
+              },
+              "play": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "kind",
+              "year"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showSeaIce"
               },
               "pole": {

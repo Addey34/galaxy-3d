@@ -11634,6 +11634,14 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Le pôle Nord qui se promène (lot 76, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `magnetic-pole` (étape `showMagneticPole`) : des aiguilles de boussole partout sur le globe, le chemin du pôle magnétique depuis 1590, et la boussole de l'endroit touché, avec son écart au vrai nord depuis 1900.
+
+**Le calcul** (`core/magneticPole`). Les chemins sont ceux de la NOAA, une place par an. La boussole vient de l'IGRF-14 : harmoniques sphériques de degré 13, fonctions de Legendre normalisées à la façon de Schmidt, coefficients en ligne droite entre deux dates. Les latitudes sont celles de l'ellipsoïde : le champ calculé sur la sphère est retourné de l'angle entre les deux verticales. Témoin : là où la NOAA met les pôles, la force horizontale calculée est nulle (une erreur de signe dans cette correction y laissait 300 nanoteslas).
+
+**Le dessin** (`ui/magneticLayer`) est à plat, sur un fond de carte uni (`components/celestial/PlainMapShell`, posé par `inkShell`) : sans lui, l'hiver, l'Arctique est dans la nuit et les aiguilles flottent sur du noir. Les aiguilles d'une année ne se calculent qu'une fois. Avant 1900, pas de coefficients : pas d'aiguilles, et la fiche le dit.
+
 ## La banquise depuis 1979 (lot 75, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `sea-ice` (étape `showSeaIce`). Le globe vu du pôle, la glace d'un mois en blanc, un trait orange au bord qu'elle avait la première année ; on choisit le pôle, le mois et l'année, ou on laisse défiler (le même mois d'année en année, ou les douze mois d'une année).

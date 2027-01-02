@@ -88,6 +88,7 @@ import { SEA_LEVEL_FILE } from './seaLevelFile';
 import { LAUNCH_FILE } from './launchFile';
 import { DUST_DEVIL_FILE } from './dustDevilFile';
 import { MOON_HEAT_FILE } from './moonHeatFile';
+import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
 import { EARTH_LIGHTNING, JUPITER_LIGHTNING } from './lightningFile';
@@ -2582,6 +2583,41 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const poleRead = formatIsoDay(
+    MAGNETIC_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const { first: poleFirst, fieldFirst } = MAGNETIC_FILE;
+  const polePath = link(MAGNETIC_FILE.pages.source, 'NOAA NCEI');
+  const poleField = link(
+    MAGNETIC_FILE.pages.igrf,
+    'International Geomagnetic Reference Field, IGRF-14 (IAGA)'
+  );
+  const poleWhy = [
+    link(MAGNETIC_FILE.pages.cause, 'ESA'),
+    link(MAGNETIC_FILE.pages.greenwich, 'British Geological Survey'),
+    link(MAGNETIC_FILE.pages.fairbanks, 'NOAA NCEI'),
+    link(MAGNETIC_FILE.pages.resolute, 'Natural Resources Canada'),
+    link(MAGNETIC_FILE.pages.reversal, 'USGS'),
+  ].join(', ');
+  sections.push(
+    docSection(
+      'magnetic-pole',
+      L({
+        en: 'The magnetic pole and the compasses',
+        fr: 'Le pôle magnétique et les boussoles',
+        es: 'El polo magnético y las brújulas',
+        'pt-BR': 'O polo magnético e as bússolas',
+      }),
+      `<p>${L({
+        en: `The path of the two magnetic poles, year by year since ${poleFirst}, is calculated by ${polePath} from models of the field (public domain, read on ${poleRead}). Where a compass points is calculated here, with the ${poleField}, known since ${fieldFirst}: this model gives the large-scale field of the Earth and leaves out magnetic rocks and solar storms, which can turn a real compass aside. At the places where NOAA puts the poles, the calculation finds a needle that no longer has any direction, as it should. The explanations come from: ${poleWhy}.`,
+        fr: `Le chemin des deux pôles magnétiques, année par année depuis ${poleFirst}, est calculé par ${polePath} d’après des modèles du champ (domaine public, lu le ${poleRead}). La direction d’une boussole est calculée ici, avec l’${poleField}, connu depuis ${fieldFirst} : ce modèle donne le champ de la Terre à grande échelle, et laisse de côté les roches aimantées et les tempêtes solaires, qui peuvent dévier une vraie boussole. Là où la NOAA place les pôles, le calcul trouve une aiguille qui n’a plus aucune direction, comme il se doit. Les explications viennent de : ${poleWhy}.`,
+        es: `El camino de los dos polos magnéticos, año por año desde ${poleFirst}, lo calcula ${polePath} a partir de modelos del campo (dominio público, leído el ${poleRead}). La dirección de una brújula se calcula aquí, con el ${poleField}, conocido desde ${fieldFirst}: este modelo da el campo de la Tierra a gran escala y deja de lado las rocas imantadas y las tormentas solares, que pueden desviar una brújula de verdad. Donde la NOAA sitúa los polos, el cálculo encuentra una aguja que ya no tiene ninguna dirección, como debe ser. Las explicaciones vienen de: ${poleWhy}.`,
+        'pt-BR': `O caminho dos dois polos magnéticos, ano a ano desde ${poleFirst}, é calculado por ${polePath} a partir de modelos do campo (domínio público, lido em ${poleRead}). A direção de uma bússola é calculada aqui, com o ${poleField}, conhecido desde ${fieldFirst}: este modelo dá o campo da Terra em grande escala e deixa de lado as rochas magnéticas e as tempestades solares, que podem desviar uma bússola de verdade. Onde a NOAA coloca os polos, o cálculo encontra uma agulha que já não tem nenhuma direção, como deve ser. As explicações vêm de: ${poleWhy}.`,
       })}</p>`
     )
   );

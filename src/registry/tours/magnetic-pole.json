@@ -1,0 +1,98 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "magnetic-pole",
+  "title": {
+    "en": "The wandering North Pole",
+    "fr": "Le pôle Nord qui se promène",
+    "es": "El polo Norte que se pasea",
+    "pt-BR": "O polo Norte que passeia"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showMagneticPole",
+      "year": 2025
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Each needle is a compass. None of them looks at the North Pole: all of them follow the magnetic field of the Earth, which dives straight into the ground at the red dot. That is the magnetic pole.",
+        "fr": "Chaque aiguille est une boussole. Aucune ne regarde le pôle Nord : elles suivent le champ magnétique de la Terre, qui plonge droit dans le sol au point rouge. C’est le pôle magnétique.",
+        "es": "Cada aguja es una brújula. Ninguna mira al polo Norte: siguen el campo magnético de la Tierra, que se hunde recto en el suelo en el punto rojo. Es el polo magnético.",
+        "pt-BR": "Cada agulha é uma bússola. Nenhuma olha para o polo Norte: elas seguem o campo magnético da Terra, que mergulha reto no chão no ponto vermelho. É o polo magnético."
+      }
+    },
+    {
+      "kind": "showMagneticPole",
+      "year": 1590,
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "And this point walks. Here is its path since 1590. For three centuries it strolled through northern Canada, where James Clark Ross found it in 1831.",
+        "fr": "Et ce point marche. Voici son chemin depuis 1590. Pendant trois siècles, il a flâné dans le nord du Canada, où James Clark Ross l’a trouvé en 1831.",
+        "es": "Y este punto camina. Este es su camino desde 1590. Durante tres siglos paseó por el norte de Canadá, donde James Clark Ross lo encontró en 1831.",
+        "pt-BR": "E este ponto anda. Aqui está o seu caminho desde 1590. Durante três séculos ele passeou pelo norte do Canadá, onde James Clark Ross o encontrou em 1831."
+      }
+    },
+    {
+      "kind": "showMagneticPole",
+      "year": 1990,
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Since the 1990s it has been running toward Siberia, up to 58 kilometers in a year. Far below, liquid iron swirls around the heart of the Earth. It makes the field, and it is what moves the pole.",
+        "fr": "Depuis les années 1990, il court vers la Sibérie, jusqu’à 58 kilomètres en un an. Loin en dessous, du fer liquide tourbillonne autour du cœur de la Terre. C’est lui qui crée le champ, et lui qui déplace le pôle.",
+        "es": "Desde los años 1990, corre hacia Siberia, hasta 58 kilómetros en un año. Muy abajo, el hierro líquido se arremolina alrededor del corazón de la Tierra. Es él quien crea el campo, y quien mueve el polo.",
+        "pt-BR": "Desde os anos 1990, ele corre rumo à Sibéria, até 58 quilômetros em um ano. Muito abaixo, o ferro líquido gira em turbilhões ao redor do coração da Terra. É ele que cria o campo, e é ele que move o polo."
+      }
+    },
+    {
+      "kind": "showMagneticPole",
+      "year": 2019,
+      "place": "greenwich"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In London, in September 2019, the compass pointed to true north. That had not happened for about 360 years. In 1900, it was off by 16 degrees.",
+        "fr": "À Londres, en septembre 2019, la boussole a montré le vrai nord. Cela n’était pas arrivé depuis environ 360 ans. En 1900, elle se trompait de 16 degrés.",
+        "es": "En Londres, en septiembre de 2019, la brújula señaló el norte verdadero. No ocurría desde hacía unos 360 años. En 1900 se equivocaba en 16 grados.",
+        "pt-BR": "Em Londres, em setembro de 2019, a bússola apontou para o norte verdadeiro. Isso não acontecia havia cerca de 360 anos. Em 1900, ela errava por 16 graus."
+      }
+    },
+    {
+      "kind": "showMagneticPole",
+      "year": 2009,
+      "place": "fairbanks"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In Alaska, a runway changed its name. The number painted on it is its heading on the compass: in 2009, runway 1 at Fairbanks became runway 2, without moving at all.",
+        "fr": "En Alaska, une piste d’avion a changé de nom. Le numéro peint au sol est son cap à la boussole : en 2009, la piste 1 de Fairbanks est devenue la piste 2, sans avoir bougé.",
+        "es": "En Alaska, una pista de aterrizaje cambió de nombre. El número pintado en el suelo es su rumbo según la brújula: en 2009, la pista 1 de Fairbanks pasó a ser la pista 2, sin haberse movido.",
+        "pt-BR": "No Alasca, uma pista de pouso mudou de nome. O número pintado no chão é o seu rumo na bússola: em 2009, a pista 1 de Fairbanks virou a pista 2, sem ter saído do lugar."
+      }
+    },
+    {
+      "kind": "showMagneticPole",
+      "year": 2025
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "One day, the needles will even turn around. The field has already flipped many times: the last time was about 780,000 years ago. The north of the compass was then in the south.",
+        "fr": "Un jour, les aiguilles feront même demi-tour. Le champ s’est déjà retourné bien des fois : la dernière, c’était il y a environ 780 000 ans. Le nord de la boussole était alors au sud.",
+        "es": "Un día, las agujas incluso darán media vuelta. El campo ya se ha invertido muchas veces: la última fue hace unos 780.000 años. El norte de la brújula estaba entonces en el sur.",
+        "pt-BR": "Um dia, as agulhas até darão meia-volta. O campo já se inverteu muitas vezes: a última foi há cerca de 780.000 anos. O norte da bússola ficava então no sul."
+      }
+    }
+  ]
+}

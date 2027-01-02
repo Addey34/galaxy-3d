@@ -16,6 +16,7 @@ import type { DevilEnvironment, DevilLayer } from './dustDevilLayer';
 import type { MoonHeatLayer } from './moonHeatLayer';
 import type { WarmingLayer } from './warmingLayer';
 import type { SeaIceLayer } from './seaIceLayer';
+import type { MagneticLayer } from './magneticLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -27,6 +28,7 @@ export type GlobeStepName =
   | 'showLightning'
   | 'showWarming'
   | 'showSeaIce'
+  | 'showMagneticPole'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -64,6 +66,7 @@ export function createGlobeSteps({
   let moonHeat: MoonHeatLayer | undefined;
   let warming: WarmingLayer | undefined;
   let seaIce: SeaIceLayer | undefined;
+  let magnetic: MagneticLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -115,6 +118,19 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    showMagneticPole: async ({ year, place, play }, again) => {
+      const run = signal();
+      const chunk = await import('./magneticLayer').catch(() => null);
+      magnetic ??= chunk?.magneticLayer(globeEnvironment);
+      const file = await magnetic?.load().catch(() => null);
+      if (!chunk || !file || run.cancelled) return false;
+      const spot = chunk.compassSpot(file, place);
+      if (!again) {
+        magnetic!.show(file, { year, spot });
+        if (play) magnetic!.play(file, year);
+      }
+      return placeDive.dive(chunk.compassDive(spot));
     },
     showSeaIce: async ({ pole, month, year, play }, again) => {
       const run = signal();
@@ -269,6 +285,7 @@ export function createGlobeSteps({
         moonHeat,
         warming,
         seaIce,
+        magnetic,
         lightning,
         tsunamis,
         volcanoes,

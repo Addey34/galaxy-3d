@@ -16,6 +16,7 @@ import { ERUPTION_VIEWS } from '@/core/eruptions';
 import { TOLD_SITES } from '@/core/launchSites';
 import { DEVIL_VIEWS } from '@/core/dustDevils';
 import { HEAT_VIEWS } from '@/core/moonHeat';
+import { COMPASS_PLACES } from '@/core/magneticPole';
 import { ICE_POLES } from '@/core/seaIce';
 import { WARMING_PLACES } from '@/core/warming';
 import { SEA_MAX_M, SEA_MIN_M, SEA_PLACE_IDS } from '@/core/seaLevel';
@@ -297,6 +298,18 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showMagneticPole` (lot 76) montre les boussoles de la Terre et le chemin du pôle magnétique jusqu'à l'année `year` ; `place` : la boussole de
+   * ce lieu, de près ; `play` : les années défilent jusqu'à la dernière. La Terre est déjà la cible. L'hôte efface tout à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showMagneticPole'),
+      year: z.number().int().min(1590).max(2100),
+      place: z.enum(COMPASS_PLACES).optional(),
+      play: z.literal(true).optional(),
     })
     .strict(),
   /**

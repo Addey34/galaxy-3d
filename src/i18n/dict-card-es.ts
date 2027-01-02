@@ -3139,6 +3139,40 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cada punto se leyó en el mapa del estudio. Las sondas no miran todos los lugares por igual: un vacío no prueba que no los haya.',
   'devils.hours':
     'Viven de día: se ven de {first} a {last}, sobre todo entre {from} y {to}, cuando el Sol está alto.',
+  'compass.label': 'El polo Norte que se pasea',
+  'compass.lead':
+    'Una brújula no señala el polo Norte. Sigue el campo magnético de la Tierra, y este nunca se está quieto. Toque el globo para poner allí una brújula.',
+  'compass.show': 'Mostrar las brújulas y el camino del polo',
+  'compass.pole.north': 'polo Norte',
+  'compass.pole.south': 'polo Sur',
+  'compass.pole.now':
+    '{year}: el polo magnético está a {away} del polo Norte, y avanzó {speed} en un año.',
+  'compass.pole.first':
+    '{year}: el polo magnético está a {away} del polo Norte.',
+  'compass.speed': '{year}: {km} en un año',
+  'compass.plate': '{year}: {text}',
+  'compass.true': 'justo al norte',
+  'compass.east': '{angle}° al este del norte verdadero',
+  'compass.west': '{angle}° al oeste del norte verdadero',
+  'compass.unknown': 'brújula desconocida antes de {first}',
+  'compass.points': 'La brújula apunta {where}.',
+  'compass.walk':
+    'Camine {walk} siguiendo la aguja: llega a {miss} de su meta.',
+  'compass.pick.none': 'Todo el camino del polo',
+  'compass.place.greenwich': 'Greenwich, en Londres',
+  'compass.place.fairbanks': 'Fairbanks, en Alaska',
+  'compass.place.resolute': 'Resolute, al norte de Canadá',
+  'compass.story.greenwich':
+    'En septiembre de 2019, por primera vez en unos 360 años, la brújula señaló aquí el norte verdadero. Solo estaba de paso: ahora se desliza hacia el este.',
+  'compass.story.fairbanks':
+    'El número pintado en una pista de aterrizaje es su rumbo según la brújula, en decenas de grados. En 2009, la pista 1 de este aeropuerto pasó a ser la pista 2. La pista no se había movido; la brújula, sí.',
+  'compass.story.resolute':
+    'El polo magnético pasó junto a esta isla. En 1900, una brújula señalaba aquí casi el sur; hoy vuelve a tener casi razón. Tan cerca del polo, la fuerza que gira la aguja es muy débil.',
+  'compass.chart': '{place}: el este arriba, el oeste abajo',
+  'compass.cause':
+    'Este campo nace muy por debajo de nuestros pies, en hierro líquido que se arremolina alrededor del corazón de la Tierra. En el sur, el polo magnético está en el mar, a {away} del polo Sur.',
+  'compass.note':
+    'El camino viene de modelos, no de una visita cada año. Las brújulas se calculan a partir de {first}; unas rocas imantadas o una tormenta solar aún pueden desviar una brújula de verdad.',
   'seaice.label': 'El hielo marino desde 1979',
   'seaice.lead':
     'Alrededor de los polos, el propio mar se congela. Los satélites dibujan su hielo cada mes desde {first}.',

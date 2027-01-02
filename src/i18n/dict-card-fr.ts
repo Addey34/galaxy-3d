@@ -3146,6 +3146,40 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
   'devils.hours':
     'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
+  'compass.label': 'Le pôle Nord qui se promène',
+  'compass.lead':
+    'Une boussole ne montre pas le pôle Nord. Elle suit le champ magnétique de la Terre, et lui ne tient pas en place. Touchez le globe pour y poser une boussole.',
+  'compass.show': 'Montrer les boussoles et le chemin du pôle',
+  'compass.pole.north': 'pôle Nord',
+  'compass.pole.south': 'pôle Sud',
+  'compass.pole.now':
+    '{year} : le pôle magnétique est à {away} du pôle Nord, et il a avancé de {speed} en un an.',
+  'compass.pole.first':
+    '{year} : le pôle magnétique est à {away} du pôle Nord.',
+  'compass.speed': '{year} : {km} en un an',
+  'compass.plate': '{year} : {text}',
+  'compass.true': 'plein nord',
+  'compass.east': '{angle}° à l’est du vrai nord',
+  'compass.west': '{angle}° à l’ouest du vrai nord',
+  'compass.unknown': 'boussole inconnue avant {first}',
+  'compass.points': 'La boussole pointe {where}.',
+  'compass.walk':
+    'Marchez {walk} droit sur l’aiguille : vous arrivez à {miss} de votre but.',
+  'compass.pick.none': 'Tout le chemin du pôle',
+  'compass.place.greenwich': 'Greenwich, à Londres',
+  'compass.place.fairbanks': 'Fairbanks, en Alaska',
+  'compass.place.resolute': 'Resolute, au nord du Canada',
+  'compass.story.greenwich':
+    'En septembre 2019, pour la première fois depuis environ 360 ans, la boussole a montré ici le vrai nord. Elle n’a fait que passer : elle glisse maintenant vers l’est.',
+  'compass.story.fairbanks':
+    'Le numéro peint sur une piste d’avion est son cap à la boussole, en dizaines de degrés. En 2009, la piste 1 de cet aéroport est devenue la piste 2. Elle n’avait pas bougé ; la boussole, si.',
+  'compass.story.resolute':
+    'Le pôle magnétique est passé à côté de cette île. En 1900, une boussole y montrait presque le sud ; aujourd’hui, elle a de nouveau presque raison. Si près du pôle, la force qui tourne l’aiguille est très faible.',
+  'compass.chart': '{place} : l’est en haut, l’ouest en bas',
+  'compass.cause':
+    'Ce champ naît loin sous nos pieds, dans du fer liquide qui tourbillonne autour du cœur de la Terre. Au sud, le pôle magnétique est en pleine mer, à {away} du pôle Sud.',
+  'compass.note':
+    'Le chemin vient de modèles, pas d’une visite chaque année. Les boussoles se calculent à partir de {first} ; des roches aimantées ou une tempête solaire peuvent encore dévier une vraie boussole.',
   'seaice.label': 'La banquise depuis 1979',
   'seaice.lead':
     'Autour des pôles, la mer elle-même gèle. Les satellites dessinent sa glace chaque mois depuis {first}.',

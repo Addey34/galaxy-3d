@@ -3117,6 +3117,39 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
   'devils.hours':
     'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
+  'compass.label': 'O polo Norte que passeia',
+  'compass.lead':
+    'Uma bússola não aponta para o polo Norte. Ela segue o campo magnético da Terra, e este nunca fica parado. Toque no globo para colocar uma bússola ali.',
+  'compass.show': 'Mostrar as bússolas e o caminho do polo',
+  'compass.pole.north': 'polo Norte',
+  'compass.pole.south': 'polo Sul',
+  'compass.pole.now':
+    '{year}: o polo magnético está a {away} do polo Norte, e avançou {speed} em um ano.',
+  'compass.pole.first': '{year}: o polo magnético está a {away} do polo Norte.',
+  'compass.speed': '{year}: {km} em um ano',
+  'compass.plate': '{year}: {text}',
+  'compass.true': 'bem ao norte',
+  'compass.east': '{angle}° a leste do norte verdadeiro',
+  'compass.west': '{angle}° a oeste do norte verdadeiro',
+  'compass.unknown': 'bússola desconhecida antes de {first}',
+  'compass.points': 'A bússola aponta {where}.',
+  'compass.walk':
+    'Caminhe {walk} seguindo a agulha: você chega a {miss} do seu destino.',
+  'compass.pick.none': 'Todo o caminho do polo',
+  'compass.place.greenwich': 'Greenwich, em Londres',
+  'compass.place.fairbanks': 'Fairbanks, no Alasca',
+  'compass.place.resolute': 'Resolute, no norte do Canadá',
+  'compass.story.greenwich':
+    'Em setembro de 2019, pela primeira vez em cerca de 360 anos, a bússola apontou aqui para o norte verdadeiro. Estava só de passagem: agora desliza para o leste.',
+  'compass.story.fairbanks':
+    'O número pintado em uma pista de pouso é o seu rumo na bússola, em dezenas de graus. Em 2009, a pista 1 deste aeroporto virou a pista 2. A pista não tinha se movido; a bússola, sim.',
+  'compass.story.resolute':
+    'O polo magnético passou ao lado desta ilha. Em 1900, uma bússola apontava aqui quase para o sul; hoje, ela volta a ter quase razão. Tão perto do polo, a força que gira a agulha é muito fraca.',
+  'compass.chart': '{place}: o leste em cima, o oeste embaixo',
+  'compass.cause':
+    'Este campo nasce muito abaixo dos nossos pés, em ferro líquido que gira em turbilhões ao redor do coração da Terra. No sul, o polo magnético fica no mar, a {away} do polo Sul.',
+  'compass.note':
+    'O caminho vem de modelos, não de uma visita a cada ano. As bússolas são calculadas a partir de {first}; rochas magnéticas ou uma tempestade solar ainda podem desviar uma bússola de verdade.',
   'seaice.label': 'O gelo marinho desde 1979',
   'seaice.lead':
     'Ao redor dos polos, o próprio mar congela. Os satélites desenham o seu gelo todo mês desde {first}.',

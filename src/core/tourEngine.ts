@@ -4,6 +4,7 @@ import type { SeaPlaceId } from './seaLevel';
 import type { ToldSite } from './launchSites';
 import type { DevilView } from './dustDevils';
 import type { HeatView } from './moonHeat';
+import type { CompassPlaceId } from './magneticPole';
 import type { IcePole } from './seaIce';
 import type { WarmingPlaceId } from './warming';
 import type { LightningPlaceId, LightningWorld } from './lightning';
@@ -104,6 +105,13 @@ export type TourStep =
   /** Un séisme de la Lune ou de Mars, nommé comme dans le relevé livré. */
   | { kind: 'showQuakes'; world: 'moon' | 'mars'; quake: string }
   | { kind: 'showVolcanoes'; volcano?: string | undefined }
+  /** Le chemin du pôle magnétique cette année-là, ou la boussole d'un lieu ; `play` : les années défilent jusqu'à la dernière. */
+  | {
+      kind: 'showMagneticPole';
+      year: number;
+      place?: CompassPlaceId;
+      play?: true;
+    }
   /** La banquise de ce mois ; `play` : d'année en année, ou les douze mois de l'année. */
   | {
       kind: 'showSeaIce';
@@ -225,7 +233,8 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
       step.kind === 'showDustDevils' ||
       step.kind === 'showMoonHeat' ||
       step.kind === 'showWarming' ||
-      step.kind === 'showSeaIce'
+      step.kind === 'showSeaIce' ||
+      step.kind === 'showMagneticPole'
     )
       names.add('earth');
     if (step.kind === 'showLightning') names.add(step.world);
@@ -334,6 +343,11 @@ export interface TourRuntimeHost {
   /** Montre la foudre de ce monde, et s'en approche. */
   showLightning(
     view: Omit<Extract<TourStep, { kind: 'showLightning' }>, 'kind'>
+  ): Promise<boolean>;
+  /** Montre le chemin du pôle magnétique, ou la boussole d'un lieu, cette année-là. */
+  showMagneticPole(
+    view: { year: number; place?: CompassPlaceId; play?: true },
+    again: boolean
   ): Promise<boolean>;
   /** Montre la banquise d'un mois (de 1 à 12), au pôle dit. */
   showSeaIce(
@@ -670,6 +684,7 @@ export async function runTour(
       case 'showMoonHeat':
       case 'showWarming':
       case 'showSeaIce':
+      case 'showMagneticPole':
       case 'showLightning':
       case 'showAncientEarth':
       case 'showPlates':
@@ -722,28 +737,33 @@ export async function runTour(
                                 ? host.showWarming(step, attempt > 0)
                                 : step.kind === 'showSeaIce'
                                   ? host.showSeaIce(step, attempt > 0)
-                                  : step.kind === 'showMoonHeat'
-                                    ? host.showMoonHeat(step.view)
-                                    : step.kind === 'showDustDevils'
-                                      ? host.showDustDevils(step.view)
-                                      : step.kind === 'showLaunches'
-                                        ? host.showLaunches(step, attempt > 0)
-                                        : step.kind === 'showSeaLevel'
-                                          ? host.showSeaLevel(step, attempt > 0)
-                                          : step.kind === 'showLightning'
-                                            ? host.showLightning(step)
-                                            : step.kind === 'showAncientEarth'
-                                              ? host.showAncientEarth(
-                                                  step,
-                                                  attempt > 0
-                                                )
-                                              : step.kind === 'showPlates'
-                                                ? host.showPlates(step.place)
-                                                : host.showEvents(
-                                                    step.layer,
-                                                    step.dive,
-                                                    step.frameKm
-                                                  )))
+                                  : step.kind === 'showMagneticPole'
+                                    ? host.showMagneticPole(step, attempt > 0)
+                                    : step.kind === 'showMoonHeat'
+                                      ? host.showMoonHeat(step.view)
+                                      : step.kind === 'showDustDevils'
+                                        ? host.showDustDevils(step.view)
+                                        : step.kind === 'showLaunches'
+                                          ? host.showLaunches(step, attempt > 0)
+                                          : step.kind === 'showSeaLevel'
+                                            ? host.showSeaLevel(
+                                                step,
+                                                attempt > 0
+                                              )
+                                            : step.kind === 'showLightning'
+                                              ? host.showLightning(step)
+                                              : step.kind === 'showAncientEarth'
+                                                ? host.showAncientEarth(
+                                                    step,
+                                                    attempt > 0
+                                                  )
+                                                : step.kind === 'showPlates'
+                                                  ? host.showPlates(step.place)
+                                                  : host.showEvents(
+                                                      step.layer,
+                                                      step.dive,
+                                                      step.frameKm
+                                                    )))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);
