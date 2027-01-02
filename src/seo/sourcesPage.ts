@@ -91,6 +91,7 @@ import { MOON_HEAT_FILE } from './moonHeatFile';
 import { DRIFT_FILE } from './driftFile';
 import { GRAVITY_FILE } from './gravityFile';
 import { TRAVELLERS_FILE } from './travellersFile';
+import { POPULATION_FILE } from './populationFile';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
@@ -2586,6 +2587,39 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const peopleRead = formatIsoDay(
+    POPULATION_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const peopleSource = link(
+    POPULATION_FILE.source,
+    'HYDE 3.3 (Klein Goldewijk et al., Utrecht University)'
+  );
+  const peopleCopy = link(POPULATION_FILE.mirror, 'Zenodo');
+  const peopleCheck = link(POPULATION_FILE.pages.americas, 'Koch et al., 2019');
+  const peopleWhy = [
+    link(POPULATION_FILE.pages.farming, 'National Geographic Education'),
+    link(POPULATION_FILE.pages.growth, 'Our World in Data'),
+    link(POPULATION_FILE.pages.circle, 'Wikipedia'),
+  ].join(', ');
+  sections.push(
+    docSection(
+      'population',
+      L({
+        en: 'The Earth fills up',
+        fr: 'La Terre se remplit',
+        es: 'La Tierra se llena',
+        'pt-BR': 'A Terra se enche',
+      }),
+      `<p>${L({
+        en: `The number of people at each place and time is that of ${peopleSource}, licensed CC BY, read on ${peopleRead} in the copy kept on ${peopleCopy}. Galaxy turns it into one dot per million people, placed at random inside the quarter-degree square that gets it, and into the number of people less than 100 km from a place. Before the first censuses these numbers are reconstructions: another team, ${peopleCheck}, finds 60.5 million people in the Americas in 1492, where HYDE gives 60 million for 1500. The circle that holds half of humanity is computed here from the same file. The explanations come from: ${peopleCheck}, ${peopleWhy}.`,
+        fr: `Le nombre de personnes à chaque endroit et à chaque époque est celui de ${peopleSource}, sous licence CC BY, lu le ${peopleRead} dans la copie gardée sur ${peopleCopy}. Galaxy en fait un point par million de personnes, posé au hasard dans le carré d’un quart de degré qui le reçoit, et le nombre de personnes à moins de 100 km d’un endroit. Avant les premiers recensements, ces nombres sont des reconstitutions : une autre équipe, ${peopleCheck}, trouve 60,5 millions de personnes dans les Amériques en 1492, là où HYDE en donne 60 millions pour 1500. Le cercle qui contient la moitié de l’humanité est calculé ici, sur le même fichier. Les explications viennent de : ${peopleCheck}, ${peopleWhy}.`,
+        es: `El número de personas en cada lugar y en cada época es el de ${peopleSource}, con licencia CC BY, leído el ${peopleRead} en la copia guardada en ${peopleCopy}. Galaxy lo convierte en un punto por cada millón de personas, colocado al azar dentro del cuadrado de un cuarto de grado que lo recibe, y en el número de personas a menos de 100 km de un lugar. Antes de los primeros censos, estos números son reconstrucciones: otro equipo, ${peopleCheck}, encuentra 60,5 millones de personas en América en 1492, donde HYDE da 60 millones para 1500. El círculo que contiene la mitad de la humanidad se calcula aquí, con el mismo archivo. Las explicaciones vienen de: ${peopleCheck}, ${peopleWhy}.`,
+        'pt-BR': `O número de pessoas em cada lugar e em cada época é o de ${peopleSource}, com licença CC BY, lido em ${peopleRead} na cópia guardada no ${peopleCopy}. O Galaxy o transforma em um ponto por milhão de pessoas, colocado ao acaso dentro do quadrado de um quarto de grau que o recebe, e no número de pessoas a menos de 100 km de um lugar. Antes dos primeiros censos, esses números são reconstruções: outra equipe, ${peopleCheck}, encontra 60,5 milhões de pessoas nas Américas em 1492, onde o HYDE dá 60 milhões para 1500. O círculo que contém metade da humanidade é calculado aqui, com o mesmo arquivo. As explicações vêm de: ${peopleCheck}, ${peopleWhy}.`,
       })}</p>`
     )
   );

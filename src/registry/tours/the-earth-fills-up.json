@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "the-earth-fills-up",
+  "title": {
+    "en": "The Earth fills up",
+    "fr": "La Terre se remplit",
+    "es": "La Tierra se llena",
+    "pt-BR": "A Terra se enche"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showPeople",
+      "view": "world",
+      "year": -10000
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Each dot is one million people. 12,000 years ago, there were five dots for the whole Earth. People hunted and gathered plants.",
+        "fr": "Chaque point est un million de personnes. Il y a 12 000 ans, il y avait cinq points pour toute la Terre. Les gens chassaient et cueillaient des plantes.",
+        "es": "Cada punto es un millón de personas. Hace 12.000 años, había cinco puntos para toda la Tierra. La gente cazaba y recogía plantas.",
+        "pt-BR": "Cada ponto é um milhão de pessoas. Há 12.000 anos, havia cinco pontos para toda a Terra. As pessoas caçavam e colhiam plantas."
+      }
+    },
+    {
+      "kind": "showPeople",
+      "view": "asia",
+      "year": -10000,
+      "until": 0
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Then people learn to grow their food. A field feeds many more of them than hunting does. 2,000 years ago, there are already more than 200 dots, most of them in Asia.",
+        "fr": "Puis les humains apprennent à cultiver. Un champ nourrit bien plus de monde que la chasse. Il y a 2 000 ans, on compte déjà plus de 200 points, la plupart en Asie.",
+        "es": "Luego los humanos aprenden a cultivar. Un campo alimenta a mucha más gente que la caza. Hace 2.000 años ya hay más de 200 puntos, la mayoría en Asia.",
+        "pt-BR": "Depois os humanos aprendem a cultivar. Um campo alimenta muito mais gente do que a caça. Há 2.000 anos, já são mais de 200 pontos, a maioria na Ásia."
+      }
+    },
+    {
+      "kind": "showPeople",
+      "view": "americas",
+      "year": 1000,
+      "until": 1600
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Americas: 60 dots in 1500. Then Europeans arrive, with diseases unknown there, wars and slavery. In one hundred years, about nine people out of ten disappear.",
+        "fr": "Les Amériques : 60 points en 1500. Puis les Européens arrivent, avec des maladies inconnues là-bas, des guerres et l’esclavage. En cent ans, environ neuf personnes sur dix disparaissent.",
+        "es": "América: 60 puntos en 1500. Luego llegan los europeos, con enfermedades desconocidas allí, guerras y esclavitud. En cien años, unas nueve de cada diez personas desaparecen.",
+        "pt-BR": "As Américas: 60 pontos em 1500. Depois os europeus chegam, com doenças desconhecidas ali, guerras e escravidão. Em cem anos, cerca de nove em cada dez pessoas desaparecem."
+      }
+    },
+    {
+      "kind": "showPeople",
+      "view": "world",
+      "year": 1700,
+      "until": 2023
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Around 1800, there are one billion of us. Then people live better and far fewer children die. Today there are about eight billion of us: eight times more, in just over 200 years.",
+        "fr": "Vers 1800, nous sommes un milliard. Puis on vit mieux, et beaucoup moins d’enfants meurent. Aujourd’hui, nous sommes environ huit milliards : huit fois plus, en un peu plus de 200 ans.",
+        "es": "Hacia 1800 somos mil millones. Luego se vive mejor, y mueren muchos menos niños. Hoy somos unos ocho mil millones: ocho veces más, en poco más de 200 años.",
+        "pt-BR": "Por volta de 1800, somos um bilhão. Depois se vive melhor, e muito menos crianças morrem. Hoje somos cerca de oito bilhões: oito vezes mais, em pouco mais de 200 anos."
+      }
+    },
+    {
+      "kind": "showPeople",
+      "view": "half",
+      "year": 2023
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Half of all people live inside this circle. Everyone else lives outside it.",
+        "fr": "La moitié des humains vit dans ce cercle. Tous les autres vivent en dehors.",
+        "es": "La mitad de los seres humanos vive dentro de este círculo. Todos los demás viven fuera.",
+        "pt-BR": "Metade dos seres humanos vive dentro deste círculo. Todos os outros vivem fora."
+      }
+    },
+    {
+      "kind": "showPeople",
+      "view": "nile",
+      "year": 2023
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In Egypt, almost everybody lives beside the Nile: the dots draw the river. Around it, the desert is empty. People live where there is water.",
+        "fr": "En Égypte, presque tout le monde vit au bord du Nil : les points dessinent le fleuve. Autour, le désert est vide. On vit là où il y a de l’eau.",
+        "es": "En Egipto, casi todo el mundo vive junto al Nilo: los puntos dibujan el río. Alrededor, el desierto está vacío. Se vive donde hay agua.",
+        "pt-BR": "No Egito, quase todo mundo vive à beira do Nilo: os pontos desenham o rio. Ao redor, o deserto está vazio. Vive-se onde há água."
+      }
+    }
+  ]
+}

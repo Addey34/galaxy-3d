@@ -3131,6 +3131,30 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'people.label': 'The Earth fills up',
+  'people.lead':
+    'Each dot is one million people. Watch them appear, from 12,000 years ago to today.',
+  'people.show': 'Show the dots',
+  'people.time': 'Time',
+  'people.play': 'Play the centuries',
+  'people.now': '{when}, on the whole Earth: {people}',
+  'people.now.americas': '{when}, in the Americas: {people}',
+  'people.ago': '{years} years ago',
+  'people.year': 'Year {year}',
+  'people.nobody': 'almost nobody',
+  'people.half': 'Show half of humanity',
+  'people.half.text':
+    'Half of all people live in one circle, {km} around its center.',
+  'people.around': 'Touch the globe, or choose: who lived less than {km} away?',
+  'people.choose': 'Choose a place',
+  'people.place.cairo': 'Cairo, on the Nile',
+  'people.place.dhaka': 'Dhaka, Bangladesh',
+  'people.place.mexico': 'Mexico City',
+  'people.place.paris': 'Paris, France',
+  'people.place.tokyo': 'Tokyo, Japan',
+  'people.place.lagos': 'Lagos, Nigeria',
+  'people.note':
+    'Nobody counted people so long ago. Before the first censuses, these numbers are worked out by researchers: fairly sure for a large region, much less for one place.',
   'travellers.label': 'The great travellers',
   'travellers.lead':
     'Ten animals wore a small tag that told where they were, day after day. Follow their journeys across the globe.',

@@ -68,6 +68,8 @@ const UNTRANSLATABLE = [
 const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   // Les tsunamis et les grands séismes : des noms de lieux écrits pareil.
   'tsunamis.fact.magnitude': '« magnitude » est le même mot',
+  'people.place.paris': 'la ville et le pays s’écrivent pareil en français',
+  'people.place.lagos': 'la ville et le pays s’écrivent presque partout pareil',
   'sea.pause': '« pause » est le même mot en français',
   'devils.time':
     'une heure et des minutes : l’espagnol les écrit comme l’anglais',
