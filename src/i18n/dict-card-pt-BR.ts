@@ -3117,6 +3117,48 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
   'devils.hours':
     'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
+  'travellers.label': 'Os grandes viajantes',
+  'travellers.lead':
+    'Dez animais usaram um pequeno rastreador que dizia onde eles estavam, dia após dia. Siga suas viagens pelo globo.',
+  'travellers.show': 'Mostrar os animais',
+  'travellers.pick': 'Seguir',
+  'travellers.all': 'Os dez, ao longo do ano',
+  'travellers.time': 'Dia',
+  'travellers.play': 'Iniciar a viagem',
+  'travellers.name.gull-atlantic': 'A gaivota do Atlântico',
+  'travellers.name.gull-pacific': 'A gaivota do Pacífico',
+  'travellers.name.godwit': 'O fuselo',
+  'travellers.name.whale': 'A baleia-jubarte',
+  'travellers.name.turtle': 'A tartaruga-verde',
+  'travellers.name.penguin': 'O jovem pinguim-imperador',
+  'travellers.name.stork': 'A jovem cegonha',
+  'travellers.name.osprey': 'A águia-pescadora',
+  'travellers.name.cuckoo': 'O jovem cuco',
+  'travellers.name.zebra': 'A zebra',
+  'travellers.story.all':
+    'Nem todos viajaram no mesmo ano: aqui, cada um aparece no mesmo dia do seu próprio ano. Há animais por todos os lados: gire o globo e toque em um deles para segui-lo.',
+  'travellers.story.gull-atlantic':
+    'Esta gaivota-de-sabine faz ninho em uma ilhota do Ártico canadense e passa o inverno perto da África do Sul, a {far}. Na mesma ilhota, outras vão para o Peru. Cientistas até seguiram um casal que se separava assim, dois anos seguidos, e se reencontrava no ninho.',
+  'travellers.story.gull-pacific':
+    'Mesma ilhota, mesmo verão, mesma espécie, mas outro oceano: esta gaivota passa o inverno perto do Peru e volta ao ninho em junho, depois de pelo menos {path} de viagem.',
+  'travellers.story.godwit':
+    'Do Alasca à Nova Zelândia, 11.000 quilômetros (6.800 milhas) sem pousar: nove dias de voo. O fuselo não pode descansar na água. Ele vive da sua gordura, e pode dobrar de peso antes de partir.',
+  'travellers.story.whale':
+    'Ela deixa as costas quentes da Austrália rumo à Antártida, onde está o krill: pelo menos {path}. No caminho, as baleias deste grupo às vezes param por até 35 dias para comer. A caça quase as fez desaparecer.',
+  'travellers.story.turtle':
+    'Ela pôs seus ovos em uma ilha no meio do oceano Índico e depois nadou até a costa de Moçambique, a {far}. As tartarugas se orientam em alto-mar, mas seu mapa é grosseiro: algumas passam da ilha que procuram e precisam encontrá-la.',
+  'travellers.story.penguin':
+    'Ele acabou de deixar a colônia onde nasceu, na borda da Antártida. Passa todo o seu primeiro ano no mar, a até {far} de casa, e nada pelo menos {path}.',
+  'travellers.story.stork':
+    'Nascida naquele ano na Alemanha, ela segue os adultos até a África. Eles contornam o Mediterrâneo: as cegonhas planam no ar quente que sobe, e quase não há ar assim sobre o mar.',
+  'travellers.story.osprey':
+    'Ela deixa seu ninho perto de Nova York, passa o inverno no Brasil, a {far}, e volta na primavera a menos de 10 quilômetros (6 milhas) de onde partiu. Essas aves voltam ao mesmo ninho ano após ano.',
+  'travellers.story.cuckoo':
+    'Um cuco nunca conhece seus pais: outras aves o criam. Antes da sua primeira viagem, cientistas levaram este 1.800 quilômetros (1.100 milhas) mais a leste. Sozinho, ele ainda assim achou o caminho da África.',
+  'travellers.story.zebra':
+    'Em Botsuana, esta fêmea segue a chuva e o capim, e depois volta. De 1968 a 2004, cercas cortaram essa rota. Quando elas desapareceram, as zebras voltaram a usá-la.',
+  'travellers.note':
+    'A linha liga uma posição por dia, às vezes menos. Os lugares das duas gaivotas e do fuselo, lidos na luz do dia, podem ter um erro de cerca de 200 quilômetros (120 milhas).',
   'gravity.label': 'Mais pesado aqui, mais leve ali',
   'gravity.lead.moon':
     'A Lua não atrai igual em toda parte: sob seus mares redondos, massas escondidas puxam mais forte. Ajuste uma balança para a Lua: ela marca {weight} em média. Veja o que ela marca em outros lugares.',

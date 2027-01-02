@@ -227,6 +227,34 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `travellers:generate` lit (lot 79) ; les articles de PMC, qui opposent parfois un contrôle aux scripts, n'y sont pas. */
+export const TRAVELLER_PAGES = [
+  {
+    url: 'https://datarepository.movebank.org/',
+    word: 'Movebank',
+  },
+  {
+    url: 'https://www.usgs.gov/centers/alaska-science-center/news/juvenile-bar-tailed-godwit-b6-sets-world-record',
+    word: 'godwit',
+  },
+  {
+    url: 'https://www.gi.alaska.edu/alaska-science-forum/bar-tailed-godwits-nonstop-new-zealand',
+    word: 'godwit',
+  },
+  {
+    url: 'https://www.antarctica.gov.au/magazine/issue-35-december-2018/science/hungry-humpbacks-take-migratory-snack-breaks/',
+    word: 'humpback',
+  },
+  {
+    url: 'https://www.umt.edu/osprey/timeline/',
+    word: 'return to the same nest year after year',
+  },
+  {
+    url: 'https://svs.gsfc.nasa.gov/11333/',
+    word: 'Fences blocked this zebra migration',
+  },
+];
+
 /** Ce que `gravity:generate` lit (lot 78). */
 export const GRAVITY_PAGES = [
   {
@@ -679,6 +707,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...TRAVELLER_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'voyages des animaux',
   })),
   ...GRAVITY_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1286,6 +1319,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...TRAVELLER_PAGES,
     ...GRAVITY_PAGES,
     ...DRIFT_PAGES,
     ...MAGNETIC_PAGES,

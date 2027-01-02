@@ -825,6 +825,12 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Animal journeys** (`public/assets/travellers/`). Movebank Data Repository, <https://datarepository.movebank.org/>. Two tracks under CC BY 4.0:
+bar-tailed godwit, <https://doi.org/10.5441/001/1.327>, and emperor penguin, <https://doi.org/10.5441/001/1.sg2s0f7q_2>. The others are CC0:
+Sabine's gulls 10.5441/001/1.c745vb70, humpback whale 10.5441/001/1.294, green turtle 10.5441/001/1.313, white stork 10.5441/001/1.hn1bd23k,
+osprey 10.5441/001/1.sv6335t3, common cuckoo 10.5441/001/1.vk36vq82, plains zebra 10.5441/001/1.f3550b4f. Changes made by
+`scripts/generate-travellers.mjs`: one animal kept per study, one position a day, impossible jumps removed.
+
 **Gravity of the Moon and of Mars** (`public/assets/gravity/`). Free-air gravity anomaly maps from the NASA Planetary Data System, Geosciences
 Node: GRAIL, GRGM660PRIM truncated to degree 320 (Lemoine et al., 2013), <https://pds-geosciences.wustl.edu/missions/grail/>; Mars, GMM-3
 truncated to degree 100 (Genova et al., 2016), <https://pgda.gsfc.nasa.gov/products/57>. Public domain. Changes made by

@@ -90,6 +90,7 @@ import { DUST_DEVIL_FILE } from './dustDevilFile';
 import { MOON_HEAT_FILE } from './moonHeatFile';
 import { DRIFT_FILE } from './driftFile';
 import { GRAVITY_FILE } from './gravityFile';
+import { TRAVELLERS_FILE } from './travellersFile';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
@@ -2585,6 +2586,50 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const travelRead = formatIsoDay(
+    TRAVELLERS_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const travelLinks = (licence: string): string =>
+    [
+      ...new Set(
+        TRAVELLERS_FILE.travellers
+          .filter(({ credit }) => credit === licence)
+          .map(({ doi }) => doi)
+      ),
+    ]
+      .map((doi) => link(`https://doi.org/${doi}`, doi))
+      .join(', ');
+  const travelStories = [
+    ...new Set(
+      TRAVELLERS_FILE.travellers.flatMap(({ page, also }) =>
+        also ? [page, also] : [page]
+      )
+    ),
+  ]
+    .map((page) => link(page, new URL(page).hostname.replace(/^www\./, '')))
+    .join(', ');
+  const travelHome = link(TRAVELLERS_FILE.source, 'Movebank Data Repository');
+  const travelFree = travelLinks('CC0');
+  const travelCredit = travelLinks('CC BY 4.0');
+  sections.push(
+    docSection(
+      'travellers',
+      L({
+        en: 'The great travellers',
+        fr: 'Les grands voyageurs',
+        es: 'Los grandes viajeros',
+        'pt-BR': 'Os grandes viajantes',
+      }),
+      `<p>${L({
+        en: `The journeys of ten tracked animals come from the ${travelHome} (read on ${travelRead}): CC0 for ${travelFree}; CC BY 4.0 for ${travelCredit}. From each study Galaxy keeps one animal and one place a day, the middle of that day’s positions, drops the places that would ask for an impossible speed, and joins what is left by the shortest way: the distances are therefore the least it can have travelled. The places of the gulls and of the godwit were worked out from the hours of sunrise and sunset: they can be wrong by about 200 km. The stories come from: ${travelStories}.`,
+        fr: `Les voyages de dix animaux suivis viennent du ${travelHome} (lu le ${travelRead}) : CC0 pour ${travelFree} ; CC BY 4.0 pour ${travelCredit}. De chaque étude, Galaxy garde un animal et une place par jour, le milieu des positions de la journée, écarte les places qui demanderaient une vitesse impossible, et relie le reste par le plus court chemin : les distances sont donc le moins qu’il ait pu parcourir. Les places des mouettes et de la barge ont été calculées d’après les heures du lever et du coucher du Soleil : elles peuvent se tromper d’environ 200 km. Les histoires viennent de : ${travelStories}.`,
+        es: `Los viajes de diez animales seguidos vienen del ${travelHome} (leído el ${travelRead}): CC0 para ${travelFree}; CC BY 4.0 para ${travelCredit}. De cada estudio, Galaxy conserva un animal y un lugar por día, el punto medio de las posiciones de esa jornada, descarta los lugares que exigirían una velocidad imposible y une el resto por el camino más corto: las distancias son, pues, lo mínimo que pudo recorrer. Los lugares de las gaviotas y de la aguja se calcularon a partir de las horas de salida y puesta del Sol: pueden tener un error de unos 200 km. Las historias vienen de: ${travelStories}.`,
+        'pt-BR': `As viagens de dez animais seguidos vêm do ${travelHome} (lido em ${travelRead}): CC0 para ${travelFree}; CC BY 4.0 para ${travelCredit}. De cada estudo, o Galaxy guarda um animal e um lugar por dia, o meio das posições daquele dia, descarta os lugares que exigiriam uma velocidade impossível e liga o resto pelo caminho mais curto: as distâncias são, portanto, o mínimo que ele pode ter percorrido. Os lugares das gaivotas e do fuselo foram calculados a partir das horas do nascer e do pôr do Sol: podem ter um erro de cerca de 200 km. As histórias vêm de: ${travelStories}.`,
       })}</p>`
     )
   );

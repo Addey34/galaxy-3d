@@ -11634,6 +11634,14 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Les grands voyageurs (lot 79, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `great-travellers` (étape `showTravellers`) : dix animaux ensemble au fil d'une année, ou un seul dont le chemin se dessine, avec sa date et son histoire.
+
+**Ce que la carte dit, et ce qu'elle ne dit pas.** Les dix n'ont pas voyagé la même année : ensemble, chacun est montré au même jour de son année à lui (`core/travellers.seasonDay`), et s'absente quand il n'était pas suivi. Entre deux places, le trait suit le plus court chemin : une longueur est toujours « au moins ». Les deux mouettes viennent du même îlot et du même été, mais rien ne dit qu'elles sont le couple de l'article : ne pas l'écrire.
+
+**Les données** (`scripts/generate-travellers.mjs`) : une place par jour, la médiane ; une place qui demanderait une vitesse impossible est écartée, et plus d'un huitième de places écartées fait échouer le script. Témoins : un animal marin reste en mer (carte des terres de `drift:generate`), la fin du voyage est là où l'étude le dit, la licence est relue dans la fiche du jeu. **Le dessin** : `ui/travellerLayer`, un calque de marques sur la carte unie de `PlainMapShell`.
+
 ## Plus lourd ici, plus léger là (lot 78, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans les fiches de la Lune et de Mars et la visite `heavier-lighter` (étape `showGravity`) : rouge là où le monde attire plus fort, bleu là où il attire moins, et ce que marque une balance sous une personne de 70 kg à l'endroit touché.

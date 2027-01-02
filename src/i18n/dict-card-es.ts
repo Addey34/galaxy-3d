@@ -3139,6 +3139,48 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cada punto se leyó en el mapa del estudio. Las sondas no miran todos los lugares por igual: un vacío no prueba que no los haya.',
   'devils.hours':
     'Viven de día: se ven de {first} a {last}, sobre todo entre {from} y {to}, cuando el Sol está alto.',
+  'travellers.label': 'Los grandes viajeros',
+  'travellers.lead':
+    'Diez animales llevaron una pequeña baliza que decía dónde estaban, día tras día. Siga sus viajes por el globo.',
+  'travellers.show': 'Mostrar los animales',
+  'travellers.pick': 'Seguir',
+  'travellers.all': 'Los diez, a lo largo del año',
+  'travellers.time': 'Día',
+  'travellers.play': 'Iniciar el viaje',
+  'travellers.name.gull-atlantic': 'La gaviota del Atlántico',
+  'travellers.name.gull-pacific': 'La gaviota del Pacífico',
+  'travellers.name.godwit': 'La aguja colipinta',
+  'travellers.name.whale': 'La ballena jorobada',
+  'travellers.name.turtle': 'La tortuga verde',
+  'travellers.name.penguin': 'El joven pingüino emperador',
+  'travellers.name.stork': 'La joven cigüeña',
+  'travellers.name.osprey': 'El águila pescadora',
+  'travellers.name.cuckoo': 'El joven cuco',
+  'travellers.name.zebra': 'La cebra',
+  'travellers.story.all':
+    'No todos viajaron el mismo año: aquí, cada uno se muestra en el mismo día de su propio año. Los hay por todos lados: gire el globo y toque un animal para seguirlo.',
+  'travellers.story.gull-atlantic':
+    'Esta gaviota de Sabine anida en un islote del Ártico canadiense y pasa el invierno frente a Sudáfrica, a {far}. En el mismo islote, otras van a Perú. Los científicos siguieron incluso a una pareja que se separaba así, dos años seguidos, y volvía a encontrarse en el nido.',
+  'travellers.story.gull-pacific':
+    'Mismo islote, mismo verano, misma especie, pero otro océano: esta gaviota pasa el invierno frente a Perú y vuelve al nido en junio, después de al menos {path} de ruta.',
+  'travellers.story.godwit':
+    'De Alaska a Nueva Zelanda, 11.000 kilómetros (6.800 millas) sin posarse: nueve días de vuelo. La aguja no puede descansar sobre el agua. Vive de su grasa, y puede duplicar su peso antes de partir.',
+  'travellers.story.whale':
+    'Deja las costas cálidas de Australia por la Antártida, donde está el kril: al menos {path}. En el camino, las ballenas de este grupo se detienen a veces hasta 35 días para comer. La caza casi las había hecho desaparecer.',
+  'travellers.story.turtle':
+    'Puso sus huevos en una isla en medio del océano Índico y luego nadó hasta la costa de Mozambique, a {far}. Las tortugas se orientan en alta mar, pero su mapa es aproximado: algunas pasan de largo la isla que buscan y tienen que encontrarla.',
+  'travellers.story.penguin':
+    'Acaba de dejar la colonia donde nació, al borde de la Antártida. Pasa todo su primer año en el mar, hasta a {far} de casa, y nada al menos {path}.',
+  'travellers.story.stork':
+    'Nacida ese año en Alemania, sigue a los adultos hasta África. Rodean el Mediterráneo: las cigüeñas planean sobre el aire caliente que sube, y casi no lo hay sobre el mar.',
+  'travellers.story.osprey':
+    'Deja su nido cerca de Nueva York, pasa el invierno en Brasil, a {far}, y vuelve en primavera a menos de 10 kilómetros (6 millas) de donde salió. Estas aves regresan al mismo nido año tras año.',
+  'travellers.story.cuckoo':
+    'Un cuco nunca conoce a sus padres: lo crían otras aves. Antes de su primer viaje, unos científicos llevaron a este 1.800 kilómetros (1.100 millas) más al este. Solo, encontró igualmente el camino a África.',
+  'travellers.story.zebra':
+    'En Botsuana, esta hembra sigue la lluvia y la hierba, y luego vuelve. De 1968 a 2004, unas vallas cortaron esta ruta. Cuando desaparecieron, las cebras la retomaron.',
+  'travellers.note':
+    'La línea une una posición al día, a veces menos. Los lugares de las dos gaviotas y de la aguja, leídos en la luz del día, pueden tener un error de unos 200 kilómetros (120 millas).',
   'gravity.label': 'Más pesado aquí, más ligero allá',
   'gravity.lead.moon':
     'La Luna no atrae igual en todas partes: bajo sus mares redondos, unas masas ocultas tiran más fuerte. Ajuste una báscula para la Luna: marca {weight} de media. Esto es lo que marca en otros lugares.',

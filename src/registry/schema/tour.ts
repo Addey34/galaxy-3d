@@ -18,6 +18,7 @@ import { DEVIL_VIEWS } from '@/core/dustDevils';
 import { HEAT_VIEWS } from '@/core/moonHeat';
 import { DRIFT_PLACES } from '@/core/drift';
 import { GRAVITY_PLACES, GRAVITY_WORLDS } from '@/core/gravityMap';
+import { TRAVELLERS } from '@/core/travellers';
 import { COMPASS_PLACES } from '@/core/magneticPole';
 import { ICE_POLES } from '@/core/seaIce';
 import { WARMING_PLACES } from '@/core/warming';
@@ -300,6 +301,18 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showTravellers` (lot 79) montre le voyage de l'animal `traveller` (sans lui, les dix au fil de l'année) au jour `day` de son voyage ;
+   * `play` : il avance à partir de là. La Terre est déjà la cible. L'hôte efface tout à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showTravellers'),
+      traveller: z.enum(TRAVELLERS).optional(),
+      day: z.number().int().min(0).max(500).optional(),
+      play: z.literal(true).optional(),
     })
     .strict(),
   /**
