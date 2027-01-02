@@ -23,6 +23,7 @@ import {
   type GlobeEnvironment,
   type GlobeMarks,
   type Spot,
+  takeGlobe,
 } from './globeMarks';
 import { greyBytes } from './greyImage';
 import type { DivePlace } from './placeDive';
@@ -286,9 +287,10 @@ function create(env: GlobeEnvironment): RainLayer {
     return reading;
   };
 
-  return {
+  const layer: RainLayer = {
     load,
     show(grid, drops = []) {
+      takeGlobe(layer);
       shown = true;
       paths = drops.flatMap(([lat, lon]) => grid.follow(lat, lon) ?? []);
       since = performance.now();
@@ -311,4 +313,5 @@ function create(env: GlobeEnvironment): RainLayer {
     isShown: () => shown,
     paths: () => paths,
   };
+  return layer;
 }

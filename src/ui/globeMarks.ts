@@ -35,6 +35,17 @@ export const HALO = 'rgba(8, 10, 18, 0.85)';
 /** Posé sur le groupe d'un globe dont le sol est remplacé par celui d'un autre âge (`ui/ancientEarthLayer`) : ses lieux n'y sont plus. */
 export const OTHER_AGE = 'otherAge';
 
+/** Une carte qui couvre un globe. */
+interface WholeMap {
+  hide(): void;
+}
+let holder: WholeMap | null = null;
+/** Deux cartes pleines ne se superposent pas : celle qui vient éteint l'autre, qui laissait sa légende sous une carte qui n'était plus la sienne. */
+export function takeGlobe(map: WholeMap): void {
+  if (holder !== map) holder?.hide();
+  holder = map;
+}
+
 export interface GlobeMarks extends InstrumentCanvas {
   /** La place du dernier point demandé à `at`, dans la scène, et le centre du globe. */
   readonly ground: THREE.Vector3;

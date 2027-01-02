@@ -227,6 +227,42 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `oceanfloor:generate` lit (lot 82), hors des pages déjà surveillées. */
+export const OCEAN_FLOOR_PAGES = [
+  {
+    url: 'https://svs.gsfc.nasa.gov/3487/',
+    word: 'mid-ocean ridges start to appear',
+  },
+  {
+    url: 'https://oceanservice.noaa.gov/facts/oceandepth.html',
+    word: 'Challenger Deep',
+  },
+  {
+    url: 'https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/',
+    word: '65,000 kilometers',
+  },
+  {
+    url: 'https://oceanservice.noaa.gov/facts/highestpoint.html',
+    word: '10,210 meters',
+  },
+  {
+    url: 'https://oceanservice.noaa.gov/facts/exploration.html',
+    word: 'global seafloor',
+  },
+  {
+    url: 'https://en.wikipedia.org/wiki/Messinian_salinity_crisis',
+    word: 'Messinian',
+  },
+  {
+    url: 'https://en.wikipedia.org/wiki/Zealandia',
+    word: '94%',
+  },
+  {
+    url: 'https://en.wikipedia.org/wiki/Eiffel_Tower',
+    word: '330 m',
+  },
+];
+
 /** Ce que `rivers:generate` lit (lot 81). */
 export const RIVER_PAGES = [
   {
@@ -759,6 +795,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...OCEAN_FLOOR_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'fond des mers',
   })),
   ...RIVER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1381,6 +1422,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...OCEAN_FLOOR_PAGES,
     ...RIVER_PAGES,
     ...POPULATION_PAGES,
     ...TRAVELLER_PAGES,

@@ -11634,6 +11634,16 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Vider les océans (lot 82, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `empty-oceans` (étape `drainOcean`) : un curseur baisse la mer jusqu'à 11 000 m, les fonds se colorent par leur profondeur, et l'endroit touché dit la sienne.
+
+**Les données** (`scripts/generate-ocean-floor.mjs`) : ETOPO1, un point tous les 9 km. La profondeur est rangée en racine carrée sur un octet, ce qui garde leur finesse aux hauts-fonds, où la côte se joue ; l'ombre du relief est une seconde image, avec des pentes exagérées neuf fois, ce que la fiche dit. Témoins : la profondeur moyenne de la NOAA, et les trois paliers décrits par l'animation de la NASA (plateaux à 140 m, dorsales entre 2 000 et 3 000 m, fosses seules à 6 000 m).
+
+**Ce que la carte ne dit pas.** La mer baisse partout à la fois : dans la réalité, un creux fermé garderait son eau. Le point le plus profond d'une case de 9 km est 200 m moins bas que celui qui a été mesuré : c'est le nombre de la NOAA qui s'affiche.
+
+**Une seule carte pleine à la fois** (`ui/globeMarks.takeGlobe`) : chaque couche qui couvre un globe le dit quand elle se montre, et éteint la précédente. Avant ce lot, deux cartes cochées se recouvraient, et la légende de l'une se lisait sous les couleurs de l'autre. Une nouvelle carte pleine doit l'appeler.
+
 ## Une goutte de pluie jusqu'à la mer (lot 81, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `raindrop-to-the-sea` (étape `showRain`) : chaque terre prend la couleur de l'océan où finit son eau, les grands fleuves se dessinent, et une goutte tombée à l'endroit touché descend jusqu'à la mer, avec le nom des fleuves, la mer d'arrivée et la distance.

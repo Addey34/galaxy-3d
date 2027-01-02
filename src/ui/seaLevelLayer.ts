@@ -18,7 +18,6 @@ import {
   type SeaPlace,
   type SeaState,
 } from '@/core/seaLevel';
-import { getUnitSystem } from '@/core/units';
 import { intlLocale, t } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { prefersReducedMotion } from '@/utils/reducedMotion';
@@ -27,7 +26,9 @@ import {
   OTHER_AGE,
   type GlobeEnvironment,
   type GlobeMarks,
+  takeGlobe,
 } from './globeMarks';
+import { metresName } from './heightText';
 import type { DivePlace } from './placeDive';
 
 export const SEA_WORLD = 'earth';
@@ -56,16 +57,6 @@ export interface SeaLevelLayer {
   state(): SeaState;
 }
 
-const number = (value: number, digits = 0): string =>
-  value.toLocaleString(intlLocale(), { maximumFractionDigits: digits });
-
-/** Des mètres, ou des pieds. */
-export function metresName(metres: number): string {
-  const size = Math.abs(metres);
-  return getUnitSystem() === 'imperial'
-    ? `${number(Math.round(size / 0.3048 / 5) * 5)}\u00a0ft`
-    : `${number(size)}\u00a0m`;
-}
 export function seaName(metres: number): string {
   const whole = Math.round(metres);
   if (whole === 0) return t('sea.today');
@@ -77,7 +68,7 @@ export function yearsName(kyr: number): string {
   const whole = Math.round(kyr);
   return whole === 0
     ? t('sea.now')
-    : t('sea.ago', { years: number(whole * 1000) });
+    : t('sea.ago', { years: (whole * 1000).toLocaleString(intlLocale()) });
 }
 
 export function seaPlaceName(id: SeaPlace['id']): string {
@@ -230,7 +221,7 @@ function create(env: GlobeEnvironment): SeaLevelLayer {
   });
 
   let reading: Promise<SeaLevelFile> | null = null;
-  return {
+  const layer: SeaLevelLayer = {
     load: () => {
       if (reading) return reading;
       reading = Promise.all([
@@ -250,6 +241,7 @@ function create(env: GlobeEnvironment): SeaLevelLayer {
       return reading;
     },
     show: (next, wanted, options = {}) => {
+      takeGlobe(layer);
       const from = on ? state.metres : 0;
       file = next;
       playing = null;
@@ -284,4 +276,5 @@ function create(env: GlobeEnvironment): SeaLevelLayer {
     isPlaying: () => playing !== null,
     state: () => state,
   };
+  return layer;
 }

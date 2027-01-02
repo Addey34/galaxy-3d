@@ -26,6 +26,7 @@ import {
   type GlobeEnvironment,
   type GlobeMarks,
   type Spot,
+  takeGlobe,
 } from './globeMarks';
 import type { OverlayText } from './instrumentCanvas';
 import type { DivePlace } from './placeDive';
@@ -337,7 +338,7 @@ function create(env: GlobeEnvironment): MagneticLayer {
     }
   });
 
-  return {
+  const layer: MagneticLayer = {
     load() {
       if (reading) return reading;
       reading = Promise.all([
@@ -352,6 +353,7 @@ function create(env: GlobeEnvironment): MagneticLayer {
       return reading;
     },
     show(next, wanted) {
+      takeGlobe(layer);
       const globe = env.body(MAGNETIC_WORLD);
       if (!globe) return;
       file = next;
@@ -379,4 +381,5 @@ function create(env: GlobeEnvironment): MagneticLayer {
     year: () => view?.year ?? null,
     spot: () => view?.spot ?? null,
   };
+  return layer;
 }

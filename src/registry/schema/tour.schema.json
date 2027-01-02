@@ -614,6 +614,43 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "drainOcean"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "world",
+                  "atlantic",
+                  "mediterranean",
+                  "zealandia",
+                  "hawaii",
+                  "mariana"
+                ]
+              },
+              "from": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11000
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11000
+              }
+            },
+            "required": [
+              "kind",
+              "view",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showRain"
               },
               "place": {

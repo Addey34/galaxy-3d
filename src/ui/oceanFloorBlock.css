@@ -1,0 +1,20 @@
+.bi-ocean .bi-notable-place {
+  margin: var(--sp-1) 0 var(--sp-2);
+}
+.bi-ocean-scale {
+  display: grid;
+  gap: 2px;
+  margin: var(--sp-2) 0;
+}
+.bi-ocean-scale[hidden] {
+  display: none;
+}
+.bi-ocean-bar {
+  height: 0.8em;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 3px;
+}
+.bi-ocean-ends {
+  display: flex;
+  justify-content: space-between;
+}

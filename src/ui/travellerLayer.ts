@@ -26,6 +26,7 @@ import {
   type GlobeEnvironment,
   type GlobeMarks,
   type Spot,
+  takeGlobe,
 } from './globeMarks';
 import type { DivePlace } from './placeDive';
 
@@ -256,7 +257,7 @@ function create(env: GlobeEnvironment): TravellerLayer {
     }
   });
 
-  return {
+  const layer: TravellerLayer = {
     load() {
       if (reading) return reading;
       reading = Promise.all([
@@ -271,6 +272,7 @@ function create(env: GlobeEnvironment): TravellerLayer {
       return reading;
     },
     show(next, id, from = 0, play = true) {
+      takeGlobe(layer);
       file = next;
       chosen = next.travellers.find((one) => one.id === id) ?? null;
       shown = true;
@@ -308,4 +310,5 @@ function create(env: GlobeEnvironment): TravellerLayer {
     day: () => day,
     current: () => chosen,
   };
+  return layer;
 }

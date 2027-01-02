@@ -93,6 +93,7 @@ import { GRAVITY_FILE } from './gravityFile';
 import { TRAVELLERS_FILE } from './travellersFile';
 import { POPULATION_FILE } from './populationFile';
 import { RIVERS_FILE } from './riversFile';
+import { OCEAN_FLOOR_FILE } from './oceanFloorFile';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
@@ -2588,6 +2589,39 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const oceanRead = formatIsoDay(
+    OCEAN_FLOOR_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const oceanRelief = link(OCEAN_FLOOR_FILE.relief, 'ETOPO1 (NOAA)');
+  const oceanDrain = link(OCEAN_FLOOR_FILE.pages['drain']!, 'NASA SVS');
+  const oceanMean = link(OCEAN_FLOOR_FILE.pages['depth']!, 'NOAA');
+  const oceanWhy = [
+    link(OCEAN_FLOOR_FILE.pages['ridge']!, 'NOAA Ocean Exploration'),
+    link(OCEAN_FLOOR_FILE.pages['hawaii']!, 'NOAA (Mauna Kea)'),
+    link(OCEAN_FLOOR_FILE.pages['mapped']!, 'NOAA (sea floor mapping)'),
+    link(OCEAN_FLOOR_FILE.pages['mediterranean']!, 'Wikipedia (Messinian)'),
+    link(OCEAN_FLOOR_FILE.pages['zealandia']!, 'Wikipedia (Zealandia)'),
+    link(OCEAN_FLOOR_FILE.pages['tower']!, 'Wikipedia (Eiffel Tower)'),
+  ].join(', ');
+  sections.push(
+    docSection(
+      'ocean-floor',
+      L({
+        en: 'Empty the oceans',
+        fr: 'Vider les océans',
+        es: 'Vaciar los océanos',
+        'pt-BR': 'Esvaziar os oceanos',
+      }),
+      `<p>${L({
+        en: `The depth of the sea comes from ${oceanRelief}, in the public domain, one point every 9 km. Galaxy lowers the sea by the same amount everywhere, and works out how much of the sea floor is dry and how much water is left. Slopes are drawn nine times steeper than they are. The mean depth found here is less than 2% away from the one published by ${oceanMean}, and the sea floor appears at the same levels as in the animation of ${oceanDrain}. Seas with no way to the ocean, such as the Caspian, are not emptied. Pages read on ${oceanRead}: ${oceanWhy}.`,
+        fr: `La profondeur de la mer vient de ${oceanRelief}, du domaine public, un point tous les 9 km. Galaxy baisse la mer d’autant partout, et calcule la part du fond à sec et l’eau qui reste. Les pentes sont dessinées neuf fois plus raides qu’en vrai. La profondeur moyenne trouvée ici est à moins de 2 % de celle que publie la ${oceanMean}, et le fond apparaît aux mêmes niveaux que dans l’animation de ${oceanDrain}. Les mers sans passage vers l’océan, comme la Caspienne, ne sont pas vidées. Pages lues le ${oceanRead} : ${oceanWhy}.`,
+        es: `La profundidad del mar viene de ${oceanRelief}, de dominio público, un punto cada 9 km. Galaxy baja el mar lo mismo en todas partes, y calcula qué parte del fondo queda seca y cuánta agua queda. Las pendientes se dibujan nueve veces más empinadas de lo que son. La profundidad media hallada aquí está a menos del 2 % de la que publica la ${oceanMean}, y el fondo aparece a los mismos niveles que en la animación de ${oceanDrain}. Los mares sin paso al océano, como el Caspio, no se vacían. Páginas leídas el ${oceanRead}: ${oceanWhy}.`,
+        'pt-BR': `A profundidade do mar vem do ${oceanRelief}, de domínio público, um ponto a cada 9 km. O Galaxy baixa o mar igualmente em toda parte, e calcula a parte do fundo que fica seca e a água que resta. As encostas são desenhadas nove vezes mais íngremes do que são. A profundidade média encontrada aqui fica a menos de 2% da publicada pela ${oceanMean}, e o fundo aparece nos mesmos níveis que na animação da ${oceanDrain}. Os mares sem passagem para o oceano, como o Cáspio, não são esvaziados. Páginas lidas em ${oceanRead}: ${oceanWhy}.`,
       })}</p>`
     )
   );

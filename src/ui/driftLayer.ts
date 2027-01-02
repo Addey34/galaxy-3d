@@ -25,6 +25,7 @@ import {
   type GlobeEnvironment,
   type GlobeMarks,
   type Spot,
+  takeGlobe,
 } from './globeMarks';
 import { greyBytes } from './greyImage';
 import type { DivePlace } from './placeDive';
@@ -257,7 +258,7 @@ function create(env: GlobeEnvironment): DriftLayer {
     }
   });
 
-  return {
+  const layer: DriftLayer = {
     load() {
       if (reading) return reading;
       const read = async (name: string): Promise<Response> => {
@@ -282,6 +283,7 @@ function create(env: GlobeEnvironment): DriftLayer {
       return reading;
     },
     cast(next, spot, from = 0, play = true) {
+      takeGlobe(layer);
       drift = next;
       const bottles = castBottles(next, spot.lat, spot.lon);
       cast = {
@@ -325,4 +327,5 @@ function create(env: GlobeEnvironment): DriftLayer {
     step: () => step,
     current: () => cast,
   };
+  return layer;
 }

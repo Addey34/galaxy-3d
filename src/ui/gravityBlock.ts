@@ -247,6 +247,9 @@ export function setupGravityBlock(
       write();
       if (block.open) void open();
     }
-    if (here && block.open && layer.spot() !== told) tell();
+    if (!here || !block.open) return;
+    // Une visite ou une autre carte l'éteint sans passer par la case.
+    if (layer.spot() !== told || box.checked !== (layer.shown() === here))
+      tell();
   });
 }

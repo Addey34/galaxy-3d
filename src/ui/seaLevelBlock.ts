@@ -24,7 +24,6 @@ import type { BodyInfoPanel } from './bodyInfo';
 import { createMorningLine } from './morningLine';
 import { requestPlaceDive } from './placeDive';
 import {
-  metresName,
   SEA_WORLD,
   seaDive,
   seaLevelLayer,
@@ -32,6 +31,7 @@ import {
   seaPlaceName,
   yearsName,
 } from './seaLevelLayer';
+import { metresName } from './heightText';
 import './quakesBlock.css';
 import './seaLevelBlock.css';
 
