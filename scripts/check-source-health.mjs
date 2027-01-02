@@ -227,6 +227,30 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `nightlights:generate` lit (lot 84). */
+export const NIGHT_LIGHTS_PAGES = [
+  {
+    url: 'https://zenodo.org/api/records/20558766',
+    word: 'bloomtopcode_fix.zip',
+  },
+  {
+    url: 'https://www.statistiques.developpement-durable.gouv.fr/la-pollution-lumineuse-en-france-en-2023-0',
+    word: 'pollution lumineuse',
+  },
+  {
+    url: 'https://www.hrw.org/news/2015/03/12/syria-83-lights-extinguished-after-4-years-crisis',
+    word: '83%',
+  },
+  {
+    url: 'https://svs.gsfc.nasa.gov/31099',
+    word: 'rapid electrification',
+  },
+  {
+    url: 'https://www.eurekalert.org/news-releases/928341',
+    word: '49%',
+  },
+];
+
 /** Ce que `redspot:generate` lit (lot 83). */
 export const RED_SPOT_PAGES = [
   {
@@ -807,6 +831,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...NIGHT_LIGHTS_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'lumières de la nuit',
   })),
   ...RED_SPOT_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1439,6 +1468,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...NIGHT_LIGHTS_PAGES,
     ...RED_SPOT_PAGES,
     ...OCEAN_FLOOR_PAGES,
     ...RIVER_PAGES,

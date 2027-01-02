@@ -94,6 +94,7 @@ import { TRAVELLERS_FILE } from './travellersFile';
 import { POPULATION_FILE } from './populationFile';
 import { RIVERS_FILE } from './riversFile';
 import { OCEAN_FLOOR_FILE } from './oceanFloorFile';
+import { NIGHT_LIGHTS_FILE } from './nightLightsFile';
 import { RED_SPOT } from '@/core/redSpot';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
@@ -2590,6 +2591,38 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const lightsRead = formatIsoDay(
+    NIGHT_LIGHTS_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const lightsData = link(
+    NIGHT_LIGHTS_FILE.source,
+    'Harmonized Nighttime Lights, 1992-2025'
+  );
+  const lightsPaper = link(
+    NIGHT_LIGHTS_FILE.paper,
+    'Chiovelli, Michalopoulos, Papaioannou, Regan, The Economic Journal, 2026'
+  );
+  const lightsOther = link(NIGHT_LIGHTS_FILE.pages['blue']!, 'Exeter, 2021');
+  const lightsFrance = link(NIGHT_LIGHTS_FILE.pages['france']!, 'SDES');
+  sections.push(
+    docSection(
+      'night-lights',
+      L({
+        en: 'The lights of the night since 1992',
+        fr: 'Les lumières de la nuit depuis 1992',
+        es: 'Las luces de la noche desde 1992',
+        'pt-BR': 'As luzes da noite desde 1992',
+      }),
+      `<p>${L({
+        en: `${lightsData} (CC BY 4.0; ${lightsPaper}). The authors matched two families of satellites, and corrected halos and saturated city centres. Galaxy changed the data: each map is the average of three years (four for the last one), reduced from about 1 km to 9 km. Country borders: Natural Earth; Crimea is not counted in any country. For France, these maps give about 20% less light between 2013-2015 and 2022-2025; with another method, the ${lightsFrance} gives 19% less exposure to strong light pollution between 2014 and 2023. For the whole world, teams disagree: ${lightsOther} finds at least 49% more light in 25 years, this record about twice as much. Read on ${lightsRead}.`,
+        fr: `${lightsData} (CC BY 4.0 ; ${lightsPaper}). Les auteurs ont raccordé deux familles de satellites, et corrigé les halos et les centres-villes saturés. Galaxy a modifié ces données : chaque carte est la moyenne de trois années (quatre pour la dernière), ramenée d’environ 1 km à 9 km. Frontières : Natural Earth ; la Crimée n’est comptée dans aucun pays. Pour la France, ces cartes donnent environ 20 % de lumière en moins entre 2013-2015 et 2022-2025 ; avec une autre méthode, le ${lightsFrance} donne 19 % d’exposition en moins à une forte pollution lumineuse entre 2014 et 2023. Pour le monde entier, les équipes ne sont pas d’accord : ${lightsOther} trouve au moins 49 % de lumière en plus en 25 ans, ce relevé environ deux fois plus de lumière. Lu le ${lightsRead}.`,
+        es: `${lightsData} (CC BY 4.0; ${lightsPaper}). Los autores unieron dos familias de satélites y corrigieron los halos y los centros urbanos saturados. Galaxy modificó estos datos: cada mapa es la media de tres años (cuatro en el último), reducida de aproximadamente 1 km a 9 km. Fronteras: Natural Earth; Crimea no se cuenta en ningún país. Para Francia, estos mapas dan cerca de un 20 % menos de luz entre 2013-2015 y 2022-2025; con otro método, el ${lightsFrance} da un 19 % menos de exposición a una contaminación lumínica fuerte entre 2014 y 2023. Para el mundo entero, los equipos no están de acuerdo: ${lightsOther} encuentra al menos un 49 % más de luz en 25 años, este registro cerca del doble. Leído el ${lightsRead}.`,
+        'pt-BR': `${lightsData} (CC BY 4.0; ${lightsPaper}). Os autores ligaram duas famílias de satélites e corrigiram os halos e os centros urbanos saturados. O Galaxy modificou esses dados: cada mapa é a média de três anos (quatro no último), reduzida de cerca de 1 km para 9 km. Fronteiras: Natural Earth; a Crimeia não é contada em nenhum país. Para a França, esses mapas dão cerca de 20% menos luz entre 2013-2015 e 2022-2025; com outro método, o ${lightsFrance} dá 19% menos exposição a uma poluição luminosa forte entre 2014 e 2023. Para o mundo inteiro, as equipes não concordam: ${lightsOther} encontra pelo menos 49% mais luz em 25 anos, este registro cerca do dobro. Lido em ${lightsRead}.`,
       })}</p>`
     )
   );

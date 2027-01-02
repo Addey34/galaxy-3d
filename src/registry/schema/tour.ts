@@ -21,6 +21,7 @@ import { GRAVITY_PLACES, GRAVITY_WORLDS } from '@/core/gravityMap';
 import { OCEAN_VIEWS } from '@/core/oceanFloor';
 import { PEOPLE_VIEWS } from '@/core/population';
 import { RED_SPOT_IDS } from '@/core/redSpot';
+import { LIGHT_VIEWS } from '@/core/nightLights';
 import { RAIN_PLACES } from '@/core/rivers';
 import { TRAVELLERS } from '@/core/travellers';
 import { COMPASS_PLACES } from '@/core/magneticPole';
@@ -305,6 +306,19 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showLights` (lot 84) montre les lumières de la nuit devant ce lieu, de la période `from` à la période `to` (0 : 1992 à 1994, 10 : 2022 à
+   * 2025). `change` : en couleurs, ce qui s'est allumé et ce qui s'est éteint entre les deux.
+   */
+  z
+    .object({
+      kind: z.literal('showLights'),
+      view: z.enum(LIGHT_VIEWS),
+      from: z.number().int().min(0).max(10),
+      to: z.number().int().min(0).max(10),
+      change: z.boolean().optional(),
     })
     .strict(),
   /**

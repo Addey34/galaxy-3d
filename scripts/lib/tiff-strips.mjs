@@ -46,7 +46,8 @@ function lzw(from, out, at) {
   return to;
 }
 
-export function readStrips(bytes, source = 'TIFF') {
+/** L'en-tête, et de quoi dérouler chaque bande. */
+function open(bytes, source) {
   const fail = (why) => {
     throw new Error(`${source} : ${why}`);
   };
@@ -74,18 +75,41 @@ export function readStrips(bytes, source = 'TIFF') {
     fail('LZW sans prédicteur, un canal, attendu');
   const Kind = KINDS[`${one(258)}/${one(339, 1)}`] ?? fail('type non lu');
   const [columns, rows] = [one(256), one(257)];
-  const data = new Uint8Array(columns * rows * Kind.BYTES_PER_ELEMENT);
-  let at = 0;
-  tags.get(273).forEach((from, k) => {
-    at = lzw(bytes.subarray(from, from + tags.get(279)[k]), data, at);
-  });
-  if (at !== data.length) fail(`${at} octets au lieu de ${data.length}`);
   return {
+    fail,
+    Kind,
     columns,
     rows,
-    data: new Kind(data.buffer),
-    west: tags.get(33922)[3],
-    north: tags.get(33922)[4],
-    step: tags.get(33550)[0],
+    strips: tags
+      .get(273)
+      .map((from, k) => bytes.subarray(from, from + tags.get(279)[k])),
+    place: {
+      west: tags.get(33922)[3],
+      north: tags.get(33922)[4],
+      step: tags.get(33550)[0],
+    },
   };
+}
+
+export function readStrips(bytes, source = 'TIFF') {
+  const { fail, Kind, columns, rows, strips, place } = open(bytes, source);
+  const data = new Uint8Array(columns * rows * Kind.BYTES_PER_ELEMENT);
+  let at = 0;
+  for (const strip of strips) at = lzw(strip, data, at);
+  if (at !== data.length) fail(`${at} octets au lieu de ${data.length}`);
+  return { columns, rows, data: new Kind(data.buffer), ...place };
+}
+
+/** Une image trop grande pour tenir en mémoire, ligne à ligne : `onRow(valeurs, y)`. Une bande par ligne, sinon refus. */
+export function eachRow(bytes, source, onRow) {
+  const { fail, Kind, columns, rows, strips, place } = open(bytes, source);
+  if (strips.length !== rows) fail('une bande par ligne attendue');
+  const line = new Uint8Array(columns * Kind.BYTES_PER_ELEMENT);
+  const values = new Kind(line.buffer);
+  strips.forEach((strip, y) => {
+    const got = lzw(strip, line, 0);
+    if (got !== line.length) fail(`ligne ${y} : ${got} octets`);
+    onRow(values, y);
+  });
+  return { columns, rows, ...place };
 }
