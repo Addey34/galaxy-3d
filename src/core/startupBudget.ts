@@ -728,9 +728,19 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la Terre d’autrefois et les bords des plaques (lot 63), importés par les blocs de la fiche et par une visite qui les montre.',
   },
   {
+    chunk: 'tourGlobeSteps',
+    reason:
+      'les étapes d’une visite qui dessinent sur un globe, demandées par le lecteur à la première.',
+  },
+  {
     chunk: 'greyImage',
     reason:
       'la coque de mesures et la lecture de ses images (lots 73 et 74), partagées par les cartes de la Lune et de la Terre.',
+  },
+  {
+    chunk: 'seaIceLayer',
+    reason:
+      'la banquise depuis 1979 (lot 75), importée par un bloc de la fiche et par une visite qui la montre.',
   },
   {
     chunk: 'warmingLayer',

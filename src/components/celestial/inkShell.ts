@@ -1,7 +1,7 @@
 /**
  * UNE CARTE DE MESURES POSÉE SUR UN GLOBE (lots 73 et 74) : une coque qui ne dépend pas du Soleil, pour se lire de nuit comme de jour, et qui
  * montre les couleurs de sa légende (`core/filmicInk`). Ce que vaut un point est écrit par qui s'en sert, en GLSL, d'après `vInkAt` : 0 à 1 de
- * 180° ouest à 180° est, 0 à 1 du sud au nord.
+ * 180° ouest à 180° est, 0 à 1 du sud au nord. `vInkDir` est la direction du point, pour ce qui se lit près d'un pôle.
  */
 import * as THREE from 'three';
 import { chainOnBeforeCompile } from '@/config/layerConfig';
@@ -68,16 +68,20 @@ export function createInkShell(
       uInks: inks,
     });
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec2 vInkAt;')
+      .replace(
+        '#include <common>',
+        '#include <common>\nvarying vec2 vInkAt;\nvarying vec3 vInkDir;'
+      )
       .replace(
         '#include <begin_vertex>',
-        '#include <begin_vertex>\nvInkAt = uv;'
+        '#include <begin_vertex>\nvInkAt = uv;\nvInkDir = position;'
       );
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
         `#include <common>
 varying vec2 vInkAt;
+varying vec3 vInkDir;
 uniform float uFrom[${count}];
 uniform vec3 uInks[${count}];
 ${pars}`

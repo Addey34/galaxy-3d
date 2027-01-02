@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "sea-ice",
+  "title": {
+    "en": "Sea ice, from 1979 to today",
+    "fr": "La banquise, de 1979 à aujourd’hui",
+    "es": "El hielo marino, de 1979 a hoy",
+    "pt-BR": "O gelo marinho, de 1979 até hoje"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showSeaIce",
+      "pole": "north",
+      "month": 9,
+      "year": 1979
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The top of the world, in September 1979. This white is not land: it is the sea, frozen. Ice that lasts several years is 2 to 4 meters thick.",
+        "fr": "Le sommet du monde, en septembre 1979. Ce blanc n’est pas une terre : c’est la mer, gelée. La glace qui dure plusieurs années a de 2 à 4 mètres d’épaisseur.",
+        "es": "La cima del mundo, en septiembre de 1979. Este blanco no es tierra: es el mar, congelado. El hielo que dura varios años tiene de 2 a 4 metros de espesor.",
+        "pt-BR": "O topo do mundo, em setembro de 1979. Este branco não é terra: é o mar, congelado. O gelo que dura vários anos tem de 2 a 4 metros de espessura."
+      }
+    },
+    {
+      "kind": "showSeaIce",
+      "pole": "north",
+      "month": 9,
+      "year": 1979,
+      "play": "years"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "September is the month with the least ice, after the summer. Let us watch every September, one after another. The orange line keeps the edge of 1979.",
+        "fr": "Septembre est le mois où il en reste le moins, après l’été. Regardons tous les mois de septembre, l’un après l’autre. Le trait orange garde le bord de 1979.",
+        "es": "Septiembre es el mes en que menos queda, después del verano. Veamos todos los meses de septiembre, uno tras otro. La línea naranja conserva el borde de 1979.",
+        "pt-BR": "Setembro é o mês em que menos resta, depois do verão. Vejamos todos os meses de setembro, um após o outro. A linha laranja guarda a borda de 1979."
+      }
+    },
+    {
+      "kind": "showSeaIce",
+      "pole": "north",
+      "month": 9,
+      "year": 2012
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The record: September 2012, half the ice of 1979. Every September since 2007 has had less ice than any September before it.",
+        "fr": "Le record : septembre 2012, moitié moins de glace qu’en 1979. Depuis 2007, tous les mois de septembre en ont eu moins que n’importe lequel d’avant.",
+        "es": "El récord: septiembre de 2012, la mitad del hielo de 1979. Desde 2007, todos los meses de septiembre han tenido menos que cualquiera de los anteriores.",
+        "pt-BR": "O recorde: setembro de 2012, metade do gelo de 1979. Desde 2007, todos os meses de setembro tiveram menos do que qualquer um dos anteriores."
+      }
+    },
+    {
+      "kind": "showSeaIce",
+      "pole": "north",
+      "month": 3,
+      "year": 2025
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In winter, everything freezes again: here is March 2025. Three times more ice than in September. A good part of it will melt when summer comes.",
+        "fr": "L’hiver, tout regèle : voici mars 2025. Trois fois plus de glace qu’en septembre. Une bonne part refondra l’été venu.",
+        "es": "En invierno, todo vuelve a congelarse: esto es marzo de 2025. Tres veces más hielo que en septiembre. Buena parte se derretirá al llegar el verano.",
+        "pt-BR": "No inverno, tudo volta a congelar: aqui está março de 2025. Três vezes mais gelo do que em setembro. Boa parte vai derreter quando o verão chegar."
+      }
+    },
+    {
+      "kind": "showSeaIce",
+      "pole": "south",
+      "month": 1,
+      "year": 2025,
+      "play": "months"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "At the other end of the world, a continent with the sea all around. In one year, the ice around Antarctica grows from 2 to 18 million square kilometers, then melts again: the whole ocean seems to breathe.",
+        "fr": "À l’autre bout du monde, un continent, et la mer tout autour. En une année, la glace autour de l’Antarctique passe de 2 à 18 millions de kilomètres carrés, puis refond : tout l’océan semble respirer.",
+        "es": "En la otra punta del mundo, un continente, con el mar alrededor. En un año, el hielo que rodea la Antártida pasa de 2 a 18 millones de kilómetros cuadrados y luego se derrite: todo el océano parece respirar.",
+        "pt-BR": "No outro extremo do mundo, um continente, com o mar ao redor. Em um ano, o gelo em volta da Antártida passa de 2 a 18 milhões de quilômetros quadrados, e depois derrete: o oceano inteiro parece respirar."
+      }
+    },
+    {
+      "kind": "showSeaIce",
+      "pole": "south",
+      "month": 2,
+      "year": 2023
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This one held for a long time. Then, in February 2023, it was at its smallest since the measurements began. Sea ice floats, so the sea does not rise when it melts. But dark water takes its place, and keeps the heat that the ice sent back.",
+        "fr": "Celle-là a longtemps tenu. Puis, en février 2023, elle n’avait jamais été aussi petite depuis le début des mesures. La banquise flotte : quand elle fond, la mer ne monte pas. Mais l’eau sombre prend sa place, et garde la chaleur que la glace renvoyait.",
+        "es": "Este resistió mucho tiempo. Luego, en febrero de 2023, nunca había sido tan pequeño desde el inicio de las mediciones. El hielo marino flota: cuando se derrite, el mar no sube. Pero el agua oscura ocupa su lugar y guarda el calor que el hielo devolvía.",
+        "pt-BR": "Este resistiu por muito tempo. Depois, em fevereiro de 2023, nunca tinha sido tão pequeno desde o início das medições. O gelo marinho flutua: quando derrete, o mar não sobe. Mas a água escura toma o seu lugar e guarda o calor que o gelo devolvia."
+      }
+    }
+  ]
+}

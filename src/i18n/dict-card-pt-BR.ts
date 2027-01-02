@@ -3117,6 +3117,33 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
   'devils.hours':
     'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
+  'seaice.label': 'O gelo marinho desde 1979',
+  'seaice.lead':
+    'Ao redor dos polos, o próprio mar congela. Os satélites desenham o seu gelo todo mês desde {first}.',
+  'seaice.show': 'Mostrar o gelo do mês',
+  'seaice.pole': 'Polo',
+  'seaice.pole.north': 'O Ártico',
+  'seaice.pole.south': 'A Antártida',
+  'seaice.month': 'Mês',
+  'seaice.plate': '{month}: {extent}',
+  'seaice.unknown': 'sem medição',
+  'seaice.extent.metric': '{extent} milhões de km²',
+  'seaice.extent.imperial': '{extent} milhões de milhas quadradas',
+  'seaice.play.years': 'Todo mês de {month}, ano após ano',
+  'seaice.play.months': 'Os doze meses de um ano',
+  'seaice.chart': '{pole} em {month}, uma barra por ano',
+  'seaice.change.less':
+    'De {from} a {to}, o gelo deste mês cobre {share} a menos do que de {first} a {last}.',
+  'seaice.change.more':
+    'De {from} a {to}, o gelo deste mês cobre {share} a mais do que de {first} a {last}.',
+  'seaice.change.same':
+    'De {from} a {to}, o gelo deste mês cobre o mesmo que de {first} a {last}.',
+  'seaice.story.north':
+    'Um oceano, com terras ao redor. O gelo claro devolve mais da metade da luz do Sol; a água escura, só 6%. Menos gelo significa, portanto, mais calor guardado.',
+  'seaice.story.south':
+    'Um continente, com o oceano ao redor: quase todo o gelo derrete a cada verão e volta a cada inverno. Ele resistiu por muito tempo, até um recorde em 2014; os verões com menos gelo vieram todos desde 2017.',
+  'seaice.note':
+    'A linha laranja é a borda do gelo em {first}, no mesmo mês. Um quadrado de 25 km conta assim que o gelo cobre 15% da sua água; o número é a média dos dias do mês. O gelo marinho já flutua: quando derrete, o mar não sobe.',
   'warming.label': 'A Terra está esquentando',
   'warming.lead':
     'Cada cor diz quanto um ano foi mais quente ou mais frio que a média de {from} a {to}, naquele lugar. Mostre o mapa e toque no globo para ler qualquer lugar.',

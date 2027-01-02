@@ -50,22 +50,9 @@ import type { SurfacePanelHandle } from './surfacePanel';
 import type { EarthEventsLauncher } from './earthEventsLauncher';
 import type { RoverRoutesToggle } from './roverRoutesToggle';
 import type { StoneOrbits } from './stoneOrbits';
-import type { QuakeLayer } from './quakeLayer';
 import type { FlareLayer } from './sunFlareLayer';
-import type { AncientEarthLayer } from './ancientEarthLayer';
-import type { MoonFlashLayer } from './moonFlashLayer';
-import type { NewCraterLayer } from './newCraterLayer';
-import type { IceJetLayer } from './iceJetLayer';
-import type { EruptionLayer } from './eruptionLayer';
-import type { SeaLevelLayer } from './seaLevelLayer';
-import type { LaunchLayer } from './launchLayer';
-import type { DevilLayer } from './dustDevilLayer';
-import type { MoonHeatLayer } from './moonHeatLayer';
-import type { WarmingLayer } from './warmingLayer';
-import type { LightningLayer } from './lightningLayer';
-import type { TsunamiLayer } from './tsunamiLayer';
 import type { TransitStage } from './transitStage';
-import type { VolcanoLayer } from './volcanoLayer';
+import type { GlobeStepName, GlobeSteps } from './tourGlobeSteps';
 import type { setupPlaceDive } from './placeDive';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import type { PlaybackControls } from './playback';
@@ -316,21 +303,9 @@ export function setupTourPlayer(
     recentre: () => camera.setLensShift(0, 0),
     ride: (on: boolean) => camera.rideGround(on),
   };
-  let quakes: QuakeLayer | undefined;
-  let volcanoes: VolcanoLayer | undefined;
-  let moonFlashes: MoonFlashLayer | undefined;
-  let newCraters: NewCraterLayer | undefined;
-  let iceJets: IceJetLayer | undefined;
-  let tsunamis: TsunamiLayer | undefined;
-  let lightning: LightningLayer | undefined;
-  let eruptions: EruptionLayer | undefined;
-  let seaLevel: SeaLevelLayer | undefined;
-  let launches: LaunchLayer | undefined;
-  let devils: DevilLayer | undefined;
-  let moonHeat: MoonHeatLayer | undefined;
-  let warming: WarmingLayer | undefined;
+  /** Les étapes qui dessinent sur un globe : un morceau à part, chargé à la première. */
+  let globeSteps: GlobeSteps | undefined;
   let transitStage: TransitStage | undefined;
-  let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
   /**
@@ -400,6 +375,29 @@ export function setupTourPlayer(
     xrLimits.add(kind);
     publishToXR();
   };
+
+  /** Une étape qui dessine sur un globe ; `false` si elle n'a pas pu se montrer. */
+  const onGlobe =
+    <K extends GlobeStepName>(name: K) =>
+    async (...args: Parameters<GlobeSteps[K]>): Promise<boolean> => {
+      if (xrTourBridge.isPresenting()) {
+        limit('dive');
+        return false;
+      }
+      overlays.closeAll();
+      const run = signal;
+      const chunk = await import('./tourGlobeSteps').catch(() => null);
+      if (!chunk || run.cancelled) return false;
+      globeSteps ??= chunk.createGlobeSteps({
+        globeEnvironment,
+        placeDive,
+        signal: () => signal,
+      });
+      const show = globeSteps[name] as (
+        ...all: typeof args
+      ) => Promise<boolean>;
+      return show(...args);
+    };
 
   /**
    * Ce que la session immersive montre de la visite (GAL-IMMERSIVE-EXPLORATION-003) : la carte DOM est
@@ -511,6 +509,7 @@ export function setupTourPlayer(
       case 'showDustDevils':
       case 'showMoonHeat':
       case 'showWarming':
+      case 'showSeaIce':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -627,23 +626,9 @@ export function setupTourPlayer(
   const restoreEditions = (): void => {
     expedition.frontiers.endTour();
     expedition.roverRoutes.endTour();
-    quakes?.hide();
-    volcanoes?.hide();
-    moonFlashes?.hide();
-    newCraters?.hide();
-    iceJets?.hide();
-    tsunamis?.hide();
-    lightning?.hide();
-    eruptions?.hide();
-    seaLevel?.hide();
-    launches?.hide();
-    devils?.hide();
-    moonHeat?.hide();
-    warming?.hide();
+    globeSteps?.hide();
     placeDive.halt();
     transitStage?.hide();
-    ancientEarth?.hide();
-    ancientEarth?.hidePlates();
     flares?.hide();
     expedition.stones.endTour();
     expedition.earthEvents.endTour();
@@ -851,48 +836,9 @@ export function setupTourPlayer(
         overlays.closeAll();
         return expedition.roverRoutes.show(route, again, placeDive.dive);
       },
-      showQuakes: async (world, quake) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./quakeLayer').catch(() => null);
-        quakes ??= chunk?.quakeLayer(globeEnvironment);
-        const place = await quakes?.open(world, quake, () => !run.cancelled);
-        return !!place && placeDive.dive(place);
-      },
-      showVolcanoes: async (name) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./volcanoLayer').catch(() => null);
-        volcanoes ??= chunk?.volcanoLayer(globeEnvironment);
-        const file = await volcanoes?.load().catch(() => null);
-        if (!chunk || !file || run.cancelled) return false;
-        const volcano = volcanoes!.named(file, name);
-        volcanoes!.show(file, volcano);
-        return !!volcano && placeDive.dive(chunk.volcanoPlace(volcano));
-      },
-      showMoonFlashes: async (id) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./moonFlashLayer').catch(() => null);
-        moonFlashes ??= chunk?.moonFlashLayer(globeEnvironment);
-        const file = await moonFlashes?.load().catch(() => null);
-        if (!chunk || !file || run.cancelled) return false;
-        const mark = chunk.pickMark(file, id);
-        moonFlashes!.show(file, mark);
-        return !!mark && placeDive.dive(chunk.flashPlace(mark));
-      },
+      showQuakes: onGlobe('showQuakes'),
+      showVolcanoes: onGlobe('showVolcanoes'),
+      showMoonFlashes: onGlobe('showMoonFlashes'),
       showTransit: async (view) => {
         // Un cadre plat n'a pas de place dans un casque.
         if (xrTourBridge.isPresenting()) {
@@ -906,214 +852,19 @@ export function setupTourPlayer(
         transitStage ??= chunk.createTransitStage();
         transitStage.show(view);
       },
-      showLightning: async ({ world, month = 0, place }) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./lightningLayer').catch(() => null);
-        lightning ??= chunk?.lightningLayer(globeEnvironment);
-        if (!lightning) return false;
-        if (world === 'jupiter') {
-          const file = await lightning.load(world).catch(() => null);
-          if (!file || run.cancelled) return false;
-          lightning.showJupiter(file);
-          return placeDive.dive(lightning.dive(world, null, true));
-        }
-        const file = await lightning.load(world).catch(() => null);
-        if (!file || run.cancelled) return false;
-        const picked = file.places.find(({ id }) => id === place) ?? null;
-        const shown = await lightning
-          .showEarth(file, month, picked)
-          .catch(() => false);
-        if (!shown || run.cancelled) return false;
-        return placeDive.dive(lightning.dive(world, picked, true));
-      },
-      showWarming: async ({ year, place, play }, again) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./warmingLayer').catch(() => null);
-        warming ??= chunk?.warmingLayer(globeEnvironment);
-        const map = await warming?.load().catch(() => null);
-        if (!chunk || !map || run.cancelled) return false;
-        const spot = chunk.warmingSpot(map.file, place);
-        if (!again) {
-          warming!.show(map, { year, spot });
-          if (play) warming!.play(map, year);
-        }
-        return placeDive.dive(chunk.warmingDive(spot));
-      },
-      showMoonHeat: async (view) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./moonHeatLayer').catch(() => null);
-        moonHeat ??= chunk?.moonHeatLayer(globeEnvironment);
-        const heat = await moonHeat?.load().catch(() => null);
-        if (!chunk || !heat || run.cancelled) return false;
-        const spot = chunk.spotOf(heat.file, view);
-        moonHeat!.show(heat, spot);
-        return placeDive.diveUntilReached(moonHeat!.dive(heat, spot, true));
-      },
-      showDustDevils: async (view) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./dustDevilLayer').catch(() => null);
-        devils ??= chunk?.dustDevilLayer(globeEnvironment);
-        const file = await devils?.load().catch(() => null);
-        if (!file || run.cancelled) return false;
-        devils!.show(file, view);
-        return placeDive.diveUntilReached(devils!.dive(file, view, true));
-      },
-      showLaunches: async ({ year, site: id, play }, again) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./launchLayer').catch(() => null);
-        launches ??= chunk?.launchLayer(globeEnvironment);
-        const file = await launches?.load().catch(() => null);
-        if (!chunk || !file || run.cancelled) return false;
-        const site = file.sites.find((known) => known.id === id) ?? null;
-        if (!again) {
-          launches!.show(file, { year, site });
-          if (play) launches!.play(file, year);
-        }
-        return placeDive.dive(
-          site ? chunk.launchDive(site) : chunk.LAUNCH_GLOBE
-        );
-      },
-      showSeaLevel: async ({ metres, place: id, playFrom }, again) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./seaLevelLayer').catch(() => null);
-        seaLevel ??= chunk?.seaLevelLayer(globeEnvironment);
-        const file = await seaLevel?.load().catch(() => null);
-        if (!chunk || !file || run.cancelled) return false;
-        if (!again) {
-          seaLevel!.show(
-            file,
-            { metres, kyr: playFrom ?? null },
-            { glide: playFrom === undefined, above: true }
-          );
-          if (playFrom !== undefined) seaLevel!.play(file, playFrom, 0);
-        }
-        return placeDive.dive(chunk.seaView(id));
-      },
-      showEruptions: async (view) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./eruptionLayer').catch(() => null);
-        eruptions ??= chunk?.eruptionLayer(globeEnvironment);
-        const index = await eruptions?.load().catch(() => null);
-        if (!index || run.cancelled) return false;
-        eruptions!.show(index, view);
-        return placeDive.diveUntilReached(eruptions!.dive(index, view, true));
-      },
-      showTsunamis: async (view) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./tsunamiLayer').catch(() => null);
-        tsunamis ??= chunk?.tsunamiLayer(globeEnvironment);
-        const index = await tsunamis?.load().catch(() => null);
-        if (!index || run.cancelled) return false;
-        const shown = await tsunamis!.show(index, view).catch(() => false);
-        if (!shown || run.cancelled) return false;
-        const place = tsunamis!.dive(index, view, true);
-        return !!place && placeDive.dive(place);
-      },
-      showIceJets: async (world, id) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./iceJetLayer').catch(() => null);
-        iceJets ??= chunk?.iceJetLayer(globeEnvironment);
-        const file = await iceJets?.load().catch(() => null);
-        if (!chunk || !file || run.cancelled) return false;
-        iceJets!.show(file, world, chunk.jetPlaceNamed(file, world, id));
-        const view = id && iceJets!.view(file, world, id, true);
-        return !!view && placeDive.dive(view);
-      },
-      showNewCraters: async (id) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./newCraterLayer').catch(() => null);
-        newCraters ??= chunk?.newCraterLayer(globeEnvironment);
-        const file = await newCraters?.load().catch(() => null);
-        if (!chunk || !file || run.cancelled) return false;
-        const crater = chunk.pickNewCrater(file, id);
-        newCraters!.show(file, crater);
-        return !!crater && placeDive.dive(chunk.newCraterPlace(crater));
-      },
-      showAncientEarth: async (view, again) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./ancientEarthLayer').catch(() => null);
-        ancientEarth ??= chunk?.ancientEarthLayer(globeEnvironment);
-        const file = await ancientEarth?.load().catch(() => null);
-        if (!chunk || !file || run.cancelled) return false;
-        if (!again) {
-          const city = file.cities.find(({ name }) => name === view.city);
-          ancientEarth!.show(file, view.age, city ?? null, true);
-          if (view.playTo !== undefined)
-            ancientEarth!.play(file, view.age, view.playTo);
-        }
-        return placeDive.dive(chunk.globeView(view.lat, view.lon));
-      },
-      showPlates: async (id) => {
-        if (xrTourBridge.isPresenting()) {
-          limit('dive');
-          return false;
-        }
-        overlays.closeAll();
-        const run = signal;
-        const chunk = await import('./ancientEarthLayer').catch(() => null);
-        ancientEarth ??= chunk?.ancientEarthLayer(globeEnvironment);
-        const file = await ancientEarth?.loadPlates().catch(() => null);
-        const place = chunk?.pickPlate(id);
-        if (!chunk || !file || !place || run.cancelled) return false;
-        ancientEarth!.hide();
-        ancientEarth!.showPlates(file, place);
-        return placeDive.dive(chunk.platePlace(place));
-      },
+      showLightning: onGlobe('showLightning'),
+      showWarming: onGlobe('showWarming'),
+      showSeaIce: onGlobe('showSeaIce'),
+      showMoonHeat: onGlobe('showMoonHeat'),
+      showDustDevils: onGlobe('showDustDevils'),
+      showLaunches: onGlobe('showLaunches'),
+      showSeaLevel: onGlobe('showSeaLevel'),
+      showEruptions: onGlobe('showEruptions'),
+      showTsunamis: onGlobe('showTsunamis'),
+      showIceJets: onGlobe('showIceJets'),
+      showNewCraters: onGlobe('showNewCraters'),
+      showAncientEarth: onGlobe('showAncientEarth'),
+      showPlates: onGlobe('showPlates'),
       showFlares: async () => {
         // Un repère plat n'a pas de place dans un casque.
         if (xrTourBridge.isPresenting()) {

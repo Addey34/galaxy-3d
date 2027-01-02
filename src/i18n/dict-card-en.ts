@@ -3131,6 +3131,33 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'seaice.label': 'Sea ice since 1979',
+  'seaice.lead':
+    'Around the poles, the sea itself freezes. Satellites have drawn its ice every month since {first}.',
+  'seaice.show': 'Show the ice of the month',
+  'seaice.pole': 'Pole',
+  'seaice.pole.north': 'The Arctic',
+  'seaice.pole.south': 'The Antarctic',
+  'seaice.month': 'Month',
+  'seaice.plate': '{month}: {extent}',
+  'seaice.unknown': 'no measurement',
+  'seaice.extent.metric': '{extent} million km²',
+  'seaice.extent.imperial': '{extent} million square miles',
+  'seaice.play.years': 'Every {month}, year after year',
+  'seaice.play.months': 'The twelve months of a year',
+  'seaice.chart': '{pole} in {month}, one bar per year',
+  'seaice.change.less':
+    'From {from} to {to}, the ice of this month covers {share} less than from {first} to {last}.',
+  'seaice.change.more':
+    'From {from} to {to}, the ice of this month covers {share} more than from {first} to {last}.',
+  'seaice.change.same':
+    'From {from} to {to}, the ice of this month covers as much as from {first} to {last}.',
+  'seaice.story.north':
+    'An ocean with land all around. Bright ice sends back more than half of the sunlight; dark water, only 6%. Less ice means more heat kept.',
+  'seaice.story.south':
+    'A continent with an ocean all around: nearly all the ice melts each summer and comes back each winter. It held for a long time, even reaching a record in 2014; the smallest summers have all come since 2017.',
+  'seaice.note':
+    'The orange line is the edge of the ice in {first}, the same month. A square of 25 km counts once ice covers 15% of its water; the number is the average of the days of the month. Sea ice already floats: when it melts, the sea does not rise.',
   'warming.label': 'The Earth is warming',
   'warming.lead':
     'Each color says how much warmer or colder a year was than the average of {from} to {to}, at that place. Show the map, then touch the globe to read any spot.',

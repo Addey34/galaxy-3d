@@ -11634,6 +11634,16 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## La banquise depuis 1979 (lot 75, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `sea-ice` (étape `showSeaIce`). Le globe vu du pôle, la glace d'un mois en blanc, un trait orange au bord qu'elle avait la première année ; on choisit le pôle, le mois et l'année, ou on laisse défiler (le même mois d'année en année, ou les douze mois d'une année).
+
+**La donnée.** Sea Ice Index v4 du NSIDC : une carte par mois et par pôle, des mailles de 25 km. `seaice:generate` en fait un bit par maille, rangé mois de l'année par mois de l'année, chaque carte ne gardant que ce qui change depuis l'année d'avant ; `core/seaIce.unfold` recumule à l'ouverture. Témoin : l'étendue recalculée avec la vraie surface de chaque maille retombe sur celle du NSIDC, aux mois où la glace bouge peu (ailleurs, la moyenne des jours et la carte du mois diffèrent, et la page des sources le dit).
+
+**Le dessin** (`components/celestial/SeaIceShell`, posé par `inkShell`). La projection stéréographique du NSIDC se calcule dans l'ombreur d'après la DIRECTION du point (`vInkDir`) : les coordonnées d'une sphère se pincent au pôle. La glace déborde de deux mailles sur la terre et c'est la carte des mers de la Terre (`CelestialObject.oceanMap`) qui la coupe à la côte. Cette carte prend les plateformes de glace de l'Antarctique pour de l'eau : la terre du NSIDC, livrée en dernière image au sud, les rend. Un fond de carte sombre couvre les hautes latitudes, sinon la nuit polaire ne montre rien autour de la glace.
+
+**Les étapes d'une visite sur un globe** vivent depuis ce lot dans `ui/tourGlobeSteps`, un morceau chargé à la première d'entre elles : une nouvelle couche s'y ajoute sans alourdir l'ouverture d'un lien `?tour=`.
+
 ## La Terre qui se réchauffe (lot 74, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `warming-earth` (étape `showWarming`). La carte d'une année couvre le globe, les années défilent, et une barre par an raconte le globe entier ou l'endroit TOUCHÉ, avec ce qui sépare les dix dernières années complètes des trente premières.

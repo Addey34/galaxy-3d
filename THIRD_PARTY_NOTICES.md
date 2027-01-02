@@ -825,6 +825,11 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Sea ice at the two poles** (`public/assets/sea-ice/`). Sea Ice Index, Version 4 (G02135), National Snow and Ice Data Center, Boulder, Colorado USA,
+<https://doi.org/10.7265/a98x-0f50>, dataset accessed 2027-01-02. Work of the United States government
+(<https://catalog.data.gov/dataset/sea-ice-index-version-4>). Changes made by `scripts/generate-sea-ice.mjs`: the monthly extent maps are packed as one
+bit per cell, and the ice is extended by two cells over land so that a finer coastline can cut it.
+
 **Surface temperature of the Earth since 1880** (`public/assets/warming/`). GISTEMP Team, 2026: GISS Surface Temperature Analysis (GISTEMP), version 4,
 NASA Goddard Institute for Space Studies, dataset accessed 2027-01-02 at <https://data.giss.nasa.gov/gistemp/>. N. Lenssen et al., "A NASA GISTEMPv4
 observational uncertainty ensemble", J. Geophys. Res. Atmos., 2024, <https://doi.org/10.1029/2023JD040179>. Work of the United States government, public

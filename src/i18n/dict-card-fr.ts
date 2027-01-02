@@ -3146,6 +3146,33 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
   'devils.hours':
     'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
+  'seaice.label': 'La banquise depuis 1979',
+  'seaice.lead':
+    'Autour des pôles, la mer elle-même gèle. Les satellites dessinent sa glace chaque mois depuis {first}.',
+  'seaice.show': 'Montrer la glace du mois',
+  'seaice.pole': 'Pôle',
+  'seaice.pole.north': 'L’Arctique',
+  'seaice.pole.south': 'L’Antarctique',
+  'seaice.month': 'Mois',
+  'seaice.plate': '{month} : {extent}',
+  'seaice.unknown': 'pas de mesure',
+  'seaice.extent.metric': '{extent} millions de km²',
+  'seaice.extent.imperial': '{extent} millions de milles carrés',
+  'seaice.play.years': 'Chaque mois de {month}, année après année',
+  'seaice.play.months': 'Les douze mois d’une année',
+  'seaice.chart': '{pole} en {month}, une barre par an',
+  'seaice.change.less':
+    'De {from} à {to}, la glace de ce mois couvre {share} de moins que de {first} à {last}.',
+  'seaice.change.more':
+    'De {from} à {to}, la glace de ce mois couvre {share} de plus que de {first} à {last}.',
+  'seaice.change.same':
+    'De {from} à {to}, la glace de ce mois couvre autant que de {first} à {last}.',
+  'seaice.story.north':
+    'Un océan, et des terres tout autour. La glace claire renvoie plus de la moitié de la lumière du Soleil ; l’eau sombre, 6 % seulement. Moins de glace, c’est donc plus de chaleur gardée.',
+  'seaice.story.south':
+    'Un continent, et l’océan tout autour : presque toute la glace fond chaque été et revient chaque hiver. Elle a longtemps tenu, jusqu’à un record en 2014 ; les étés où il en reste le moins sont tous venus depuis 2017.',
+  'seaice.note':
+    'Le trait orange est le bord de la glace en {first}, le même mois. Une case de 25 km compte dès que la glace couvre 15 % de son eau ; le nombre est la moyenne des jours du mois. La banquise flotte déjà : quand elle fond, la mer ne monte pas.',
   'warming.label': 'La Terre se réchauffe',
   'warming.lead':
     'Chaque couleur dit de combien une année a été plus chaude ou plus froide que la moyenne de {from} à {to}, à cet endroit. Montrez la carte, puis touchez le globe pour lire n’importe quel endroit.',
