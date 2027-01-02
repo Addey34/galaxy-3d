@@ -3146,6 +3146,38 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
   'devils.hours':
     'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
+  'gravity.label': 'Plus lourd ici, plus léger là',
+  'gravity.lead.moon':
+    'La Lune n’attire pas partout pareil : sous ses mers rondes, des masses cachées tirent plus fort. Réglez une balance pour la Lune : elle marque {weight} en moyenne. Voici ce qu’elle marque ailleurs.',
+  'gravity.lead.mars':
+    'Mars n’attire pas partout pareil. Réglez une balance pour Mars : elle marque {weight} en moyenne. Voici ce qu’elle marque ailleurs : les volcans géants alourdissent, le grand canyon allège.',
+  'gravity.show': 'Montrer où l’on pèse plus ou moins lourd',
+  'gravity.whole.mars': 'Mars tout entière',
+  'gravity.more': 'La balance marque {weight} : {gap} de plus que la moyenne.',
+  'gravity.less': 'La balance marque {weight} : {gap} de moins que la moyenne.',
+  'gravity.plate': '{place} : {weight}',
+  'gravity.place.serenity': 'Mer de la Sérénité',
+  'gravity.place.crises': 'Mer des Crises',
+  'gravity.place.orientale': 'Mer Orientale',
+  'gravity.place.olympus': 'Olympus Mons, le volcan géant',
+  'gravity.place.valles': 'Valles Marineris, le grand canyon',
+  'gravity.place.isidis': 'La plaine d’Isidis',
+  'gravity.story.serenity':
+    'Une des cinq grandes masses cachées de la face tournée vers nous. Toutes les cinq sont sous des mers rondes, visibles de la Terre avec des jumelles.',
+  'gravity.story.crises':
+    'Un sol tout plat, et pourtant on y pèse bien plus lourd que dans l’anneau qui l’entoure : toute la masse est au milieu.',
+  'gravity.story.orientale':
+    'Une cible : lourd au milieu, léger tout autour, lourd de nouveau plus loin. Un choc géant a creusé ce trou, et la roche dense des profondeurs est montée vers la surface.',
+  'gravity.story.olympus':
+    'La plus forte attraction de Mars : la montagne est si grosse qu’elle vous attire. Mais tout en haut, si loin du centre de Mars, on pèse quand même moins.',
+  'gravity.story.valles':
+    'Ici, il manque de la roche : un canyon long de 4 000 kilomètres (2 500 miles). Moins de roche sous les pieds, moins de poids.',
+  'gravity.story.isidis':
+    'Pas de montagne ici, seulement une large plaine, dans un vieux bassin d’impact. La masse est cachée dessous, comme sous les mers de la Lune.',
+  'gravity.note.moon':
+    'Mesuré en {first} par deux petites sondes qui volaient l’une derrière l’autre. Les valeurs comparent les lieux à la même altitude.',
+  'gravity.note.mars':
+    'Mesuré de {first} à {last} en suivant trois engins autour de Mars. Les valeurs comparent les lieux à la même altitude.',
   'drift.label': 'Une bouteille à la mer',
   'drift.lead':
     'Touchez la mer : 200 bouteilles partent de là. Chacune avance par bonds de dix jours, et chaque bond est un trajet qu’une vraie bouée a fait dans ces eaux.',

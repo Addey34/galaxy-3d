@@ -85,6 +85,7 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
   choix, celui de la Terre vue de Mars, et refait la mesure de 1769 qui a donné la distance du Soleil.
 - **Tsunamis et grands séismes** : la fiche de la Terre fait courir la vague de onze tsunamis, une heure par seconde, et
   chaque côte s'allume à l'heure où l'eau est arrivée ; plus tous les tsunamis connus et les grands séismes.
+- **Plus lourd ici, plus léger là** : la carte des endroits où la Lune et Mars attirent plus fort, et ce que marquerait la balance à l'endroit touché.
 - **Une bouteille à la mer** : on touche la mer, 200 bouteilles partent de là et dérivent comme les vraies bouées de la NOAA ; on voit où elles s'échouent, et après combien de temps.
 - **Le pôle Nord qui se promène** : le chemin du pôle magnétique depuis 1590, et la boussole de n'importe quel endroit du globe, année par année depuis 1900.
 - **La banquise depuis 1979** : la glace de mer mois par mois, aux deux pôles, avec le bord qu'elle avait en 1979 et les années qui défilent.

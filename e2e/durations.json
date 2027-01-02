@@ -49,6 +49,7 @@
     "e2e/displayPresets.spec.ts": 94,
     "e2e/diveMarker.spec.ts": 264,
     "e2e/drift.spec.ts": 40,
+    "e2e/gravity.spec.ts": 40,
     "e2e/dustDevils.spec.ts": 14,
     "e2e/dustRing.spec.ts": 18,
     "e2e/earth-visual.spec.ts": 48,

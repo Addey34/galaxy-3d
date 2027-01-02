@@ -1,0 +1,89 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "heavier-lighter",
+  "title": {
+    "en": "Heavier here, lighter there",
+    "fr": "Plus lourd ici, plus léger là",
+    "es": "Más pesado aquí, más ligero allá",
+    "pt-BR": "Mais pesado aqui, mais leve ali"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "showGravity",
+      "world": "moon"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In 1972, the Apollo 16 astronauts left a small satellite around the Moon. After 35 days, it crashed: something was pulling it down. Here is what. In red, the Moon pulls harder; in blue, less.",
+        "fr": "En 1972, les astronautes d’Apollo 16 ont laissé un petit satellite autour de la Lune. Après 35 jours, il s’est écrasé : quelque chose le tirait vers le bas. Voici quoi. En rouge, la Lune attire plus fort ; en bleu, moins.",
+        "es": "En 1972, los astronautas del Apolo 16 dejaron un pequeño satélite alrededor de la Luna. Después de 35 días, se estrelló: algo tiraba de él hacia abajo. Aquí está. En rojo, la Luna atrae más; en azul, menos.",
+        "pt-BR": "Em 1972, os astronautas da Apollo 16 deixaram um pequeno satélite ao redor da Lua. Depois de 35 dias, ele caiu: alguma coisa o puxava para baixo. Aqui está. Em vermelho, a Lua atrai mais; em azul, menos."
+      }
+    },
+    {
+      "kind": "showGravity",
+      "world": "moon",
+      "place": "serenity"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The great red spots are round seas, and below each one a mass is hidden. On a scale set for the Moon, a person of 70 kilograms would gain about 130 grams here, without eating anything.",
+        "fr": "Les grandes taches rouges sont des mers rondes, et sous chacune se cache une masse. Sur une balance réglée pour la Lune, une personne de 70 kilos prendrait ici environ 130 grammes, sans rien manger.",
+        "es": "Las grandes manchas rojas son mares redondos, y debajo de cada una se esconde una masa. En una báscula ajustada para la Luna, una persona de 70 kilos ganaría aquí unos 130 gramos, sin comer nada.",
+        "pt-BR": "As grandes manchas vermelhas são mares redondos, e debaixo de cada uma se esconde uma massa. Em uma balança ajustada para a Lua, uma pessoa de 70 quilos ganharia aqui uns 130 gramas, sem comer nada."
+      }
+    },
+    {
+      "kind": "showGravity",
+      "world": "moon",
+      "place": "orientale"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This sea, at the edge of the far side, looks like a target: heavy, light, heavy. A giant impact dug the hole, and dense rock rose from the depths. That is how the hidden masses were born.",
+        "fr": "Cette mer, au bord de la face cachée, ressemble à une cible : lourd, léger, lourd. Un choc géant a creusé le trou, et la roche dense est montée des profondeurs. Voilà comment sont nées les masses cachées.",
+        "es": "Este mar, al borde de la cara oculta, parece una diana: pesado, ligero, pesado. Un impacto gigante cavó el agujero, y la roca densa subió de las profundidades. Así nacieron las masas ocultas.",
+        "pt-BR": "Este mar, na beira da face oculta, parece um alvo: pesado, leve, pesado. Um impacto gigante cavou o buraco, e a rocha densa subiu das profundezas. Foi assim que nasceram as massas escondidas."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "showGravity",
+      "world": "mars",
+      "place": "olympus"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "On Mars, the giant volcano pulls so hard that the same person would gain more than 500 grams at the same altitude. But the mountain is so high that at the very top one weighs less all the same.",
+        "fr": "Sur Mars, le volcan géant attire si fort que la même personne prendrait plus de 500 grammes, à altitude égale. Mais la montagne est si haute que, tout en haut, on pèse quand même moins.",
+        "es": "En Marte, el volcán gigante atrae tanto que la misma persona ganaría más de 500 gramos a la misma altitud. Pero la montaña es tan alta que, arriba del todo, se pesa menos de todos modos.",
+        "pt-BR": "Em Marte, o vulcão gigante atrai tanto que a mesma pessoa ganharia mais de 500 gramas na mesma altitude. Mas a montanha é tão alta que, lá no topo, pesa-se menos mesmo assim."
+      }
+    },
+    {
+      "kind": "showGravity",
+      "world": "mars",
+      "place": "valles"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "And in the great canyon, rock is missing: 130 grams less. The pull of a world is a way to see what is under the ground, without ever digging.",
+        "fr": "Et dans le grand canyon, il manque de la roche : 130 grammes de moins. L’attraction d’un monde est une façon de voir ce qu’il y a sous le sol, sans jamais creuser.",
+        "es": "Y en el gran cañón falta roca: 130 gramos menos. La atracción de un mundo es una forma de ver lo que hay bajo el suelo, sin cavar nunca.",
+        "pt-BR": "E no grande cânion falta rocha: 130 gramas a menos. A atração de um mundo é um jeito de ver o que há debaixo do chão, sem nunca cavar."
+      }
+    }
+  ]
+}

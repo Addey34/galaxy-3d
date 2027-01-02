@@ -89,6 +89,7 @@ import { LAUNCH_FILE } from './launchFile';
 import { DUST_DEVIL_FILE } from './dustDevilFile';
 import { MOON_HEAT_FILE } from './moonHeatFile';
 import { DRIFT_FILE } from './driftFile';
+import { GRAVITY_FILE } from './gravityFile';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
@@ -2584,6 +2585,43 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const pullRead = formatIsoDay(
+    GRAVITY_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const { moon: moonPull, mars: marsPull } = GRAVITY_FILE.worlds;
+  const pullMoon = link(
+    moonPull.source,
+    'NASA PDS, GRAIL, GRGM660PRIM (Lemoine et al., 2013)'
+  );
+  const pullMars = link(
+    marsPull.source,
+    'NASA Goddard, GMM-3 (Genova et al., 2016)'
+  );
+  const pullWhy = [
+    link(moonPull.places[0]!.page, 'NASA, 2006'),
+    link(moonPull.places[2]!.page, 'MIT'),
+    link(marsPull.places[2]!.page, 'Purdue University'),
+    link(marsPull.places[0]!.page, 'NASA Scientific Visualization Studio'),
+  ].join(', ');
+  sections.push(
+    docSection(
+      'gravity',
+      L({
+        en: 'The pull of the Moon and of Mars',
+        fr: 'L’attraction de la Lune et de Mars',
+        es: 'La atracción de la Luna y de Marte',
+        'pt-BR': 'A atração da Lua e de Marte',
+      }),
+      `<p>${L({
+        en: `The maps of where the Moon and Mars pull harder are the free-air gravity anomalies of the NASA Planetary Data System (public domain, read on ${pullRead}): ${pullMoon}, measured in ${moonPull.first}, and ${pullMars}, measured from ${marsPull.first} to ${marsPull.last}. Galaxy averages them over squares of half a degree and turns them into what a scale set for that world would show under a person of 70 kg. These values are brought back to one altitude: they include the mountains and the hidden masses, but not the height you stand at, which changes your real weight on the ground too, often by more. The explanations come from: ${pullWhy}.`,
+        fr: `Les cartes des endroits où la Lune et Mars attirent plus fort sont les anomalies de pesanteur à l’air libre du Planetary Data System de la NASA (domaine public, lu le ${pullRead}) : ${pullMoon}, mesurée en ${moonPull.first}, et ${pullMars}, mesurée de ${marsPull.first} à ${marsPull.last}. Galaxy en fait la moyenne par carré d’un demi-degré et la traduit en ce que marquerait, sous une personne de 70 kg, une balance réglée pour ce monde. Ces valeurs sont ramenées à une même altitude : elles comptent les montagnes et les masses cachées, mais pas la hauteur où l’on se tient, qui change elle aussi le vrai poids au sol, et souvent davantage. Les explications viennent de : ${pullWhy}.`,
+        es: `Los mapas de los lugares donde la Luna y Marte atraen más son las anomalías de gravedad al aire libre del Planetary Data System de la NASA (dominio público, leído el ${pullRead}): ${pullMoon}, medida en ${moonPull.first}, y ${pullMars}, medida de ${marsPull.first} a ${marsPull.last}. Galaxy calcula la media por cuadrados de medio grado y la traduce en lo que marcaría, bajo una persona de 70 kg, una báscula ajustada para ese mundo. Estos valores se llevan a una misma altitud: cuentan las montañas y las masas ocultas, pero no la altura a la que uno está, que también cambia el peso real en el suelo, y a menudo más. Las explicaciones vienen de: ${pullWhy}.`,
+        'pt-BR': `Os mapas dos lugares onde a Lua e Marte atraem mais são as anomalias de gravidade ao ar livre do Planetary Data System da NASA (domínio público, lido em ${pullRead}): ${pullMoon}, medida em ${moonPull.first}, e ${pullMars}, medida de ${marsPull.first} a ${marsPull.last}. O Galaxy tira a média por quadrados de meio grau e a traduz no que marcaria, sob uma pessoa de 70 kg, uma balança ajustada para esse mundo. Esses valores são levados a uma mesma altitude: contam as montanhas e as massas escondidas, mas não a altura em que a pessoa está, que também muda o peso real no chão, e muitas vezes mais. As explicações vêm de: ${pullWhy}.`,
       })}</p>`
     )
   );

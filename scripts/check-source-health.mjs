@@ -227,6 +227,34 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `gravity:generate` lit (lot 78). */
+export const GRAVITY_PAGES = [
+  {
+    url: 'https://pds-geosciences.wustl.edu/missions/grail/',
+    word: 'GRAIL',
+  },
+  {
+    url: 'https://pgda.gsfc.nasa.gov/products/57',
+    word: 'GMM-3',
+  },
+  {
+    url: 'https://webarchive.library.unt.edu/eot2008/20090514225409mp_/http://science.nasa.gov/headlines/y2006/06nov_loworbit.htm',
+    word: 'only 35 days and 425 orbits',
+  },
+  {
+    url: 'https://news.mit.edu/2013/an-answer-to-why-lunar-gravity-is-so-uneven-0530',
+    word: 'creating a mascon',
+  },
+  {
+    url: 'https://www.purdue.edu/newsroom/releases/2013/Q2/purdue-led-team-solves-one-of-the-moons-mysteries.html',
+    word: 'observed on Mars and Mercury',
+  },
+  {
+    url: 'https://svs.gsfc.nasa.gov/12181/',
+    word: 'low-gravity regions',
+  },
+];
+
 /** Ce que `drift:generate` lit (lot 77). */
 export const DRIFT_PAGES = [
   {
@@ -651,6 +679,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...GRAVITY_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'pesanteur de la Lune et de Mars',
   })),
   ...DRIFT_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1253,6 +1286,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...GRAVITY_PAGES,
     ...DRIFT_PAGES,
     ...MAGNETIC_PAGES,
     ...SEA_ICE_PAGES,

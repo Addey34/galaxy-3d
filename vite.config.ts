@@ -2019,6 +2019,7 @@ export default defineConfig({
               url.pathname.startsWith('/assets/sea-ice/') ||
               url.pathname.startsWith('/assets/magnetic/') ||
               url.pathname.startsWith('/assets/drift/') ||
+              url.pathname.startsWith('/assets/gravity/') ||
               url.pathname.startsWith('/assets/tsunamis/') ||
               url.pathname.startsWith('/assets/ancient-earth/') ||
               url.pathname.startsWith('/assets/mars-sky/') ||

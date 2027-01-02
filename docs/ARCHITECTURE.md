@@ -11634,6 +11634,14 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Plus lourd ici, plus léger là (lot 78, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans les fiches de la Lune et de Mars et la visite `heavier-lighter` (étape `showGravity`) : rouge là où le monde attire plus fort, bleu là où il attire moins, et ce que marque une balance sous une personne de 70 kg à l'endroit touché.
+
+**Ce que la carte dit, et ce qu'elle ne dit pas.** Ce sont des anomalies « à l'air libre » ramenées à une même altitude (`core/gravityMap`) : le relief et les masses cachées y comptent, pas la hauteur où l'on se tient. Or un kilomètre de plus retire environ 190 milligals sur la Lune, autant qu'une grande mer en ajoute : ne jamais présenter ces grammes comme le vrai poids au sol. Au sommet d'Olympus Mons, l'altitude l'emporte ; un test le tient.
+
+**Les données** (`scripts/generate-gravity.mjs`) : une maille d'un demi-degré, un octet, la racine de l'écart. Témoins : les cinq grandes masses de la face visible ressortent à leur place et pas à leur place en miroir, ce qui prouve le sens de la carte. **Le dessin** : `components/celestial/GravityShell`, une coque d'`inkShell` par monde, le relief visible au travers.
+
 ## Une bouteille à la mer (lot 77, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `bottle-in-the-sea` (étape `showDrift`) : on touche la mer, 200 bouteilles partent de là, dérivent dix ans en une demi-minute, et s'échouent ; la fiche compte les pays, un trait blanc suit la première arrivée loin.

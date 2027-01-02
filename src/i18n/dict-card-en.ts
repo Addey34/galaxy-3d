@@ -3131,6 +3131,38 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'gravity.label': 'Heavier here, lighter there',
+  'gravity.lead.moon':
+    'The Moon does not pull the same everywhere: under its round seas, hidden masses pull harder. Set a scale for the Moon, so that it shows {weight} on average. Here is what it shows elsewhere.',
+  'gravity.lead.mars':
+    'Mars does not pull the same everywhere. Set a scale for Mars, so that it shows {weight} on average. Here is what it shows elsewhere: the giant volcanoes add weight, the great canyon takes some away.',
+  'gravity.show': 'Show where things weigh more or less',
+  'gravity.whole.mars': 'All of Mars',
+  'gravity.more': 'The scale shows {weight}: {gap} more than average.',
+  'gravity.less': 'The scale shows {weight}: {gap} less than average.',
+  'gravity.plate': '{place}: {weight}',
+  'gravity.place.serenity': 'Sea of Serenity',
+  'gravity.place.crises': 'Sea of Crises',
+  'gravity.place.orientale': 'Eastern Sea',
+  'gravity.place.olympus': 'Olympus Mons, the giant volcano',
+  'gravity.place.valles': 'Valles Marineris, the great canyon',
+  'gravity.place.isidis': 'The plain of Isidis',
+  'gravity.story.serenity':
+    'One of the five great hidden masses of the side facing us. All five lie under round seas, which you can see from Earth with binoculars.',
+  'gravity.story.crises':
+    'A flat floor, and yet one weighs more there than in the ring around it, which is much lighter: all the mass is in the middle.',
+  'gravity.story.orientale':
+    'A target: heavy in the middle, light around it, heavy again farther out. A giant impact dug this hole, and dense rock from the depths rose toward the surface.',
+  'gravity.story.olympus':
+    'The strongest pull of all Mars: the mountain is so large that it attracts you. But right at the top, so far from the center of Mars, one weighs less all the same.',
+  'gravity.story.valles':
+    'Here, rock is missing: a canyon 2,500 miles (4,000 kilometers) long. Less rock under your feet, less weight.',
+  'gravity.story.isidis':
+    'No mountain here, just a wide plain in an old impact basin. The mass is hidden below, as under the seas of the Moon.',
+  'gravity.note.moon':
+    'Measured in {first} by two small probes flying one behind the other. The values compare places at the same altitude.',
+  'gravity.note.mars':
+    'Measured from {first} to {last} by following three spacecraft around Mars. The values compare places at the same altitude.',
   'drift.label': 'A bottle in the sea',
   'drift.lead':
     'Touch the sea: 200 bottles set off from there. Each one moves in hops of ten days, and every hop is a trip that a real buoy made in those waters.',

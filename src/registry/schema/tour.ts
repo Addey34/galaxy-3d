@@ -17,6 +17,7 @@ import { TOLD_SITES } from '@/core/launchSites';
 import { DEVIL_VIEWS } from '@/core/dustDevils';
 import { HEAT_VIEWS } from '@/core/moonHeat';
 import { DRIFT_PLACES } from '@/core/drift';
+import { GRAVITY_PLACES, GRAVITY_WORLDS } from '@/core/gravityMap';
 import { COMPASS_PLACES } from '@/core/magneticPole';
 import { ICE_POLES } from '@/core/seaIce';
 import { WARMING_PLACES } from '@/core/warming';
@@ -299,6 +300,17 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showGravity` (lot 78) montre la pesanteur de la Lune ou de Mars, qui est déjà la cible ; `place` s'en approche et lit la balance. L'hôte
+   * efface la couche à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showGravity'),
+      world: z.enum(GRAVITY_WORLDS),
+      place: z.enum(GRAVITY_PLACES).optional(),
     })
     .strict(),
   /**

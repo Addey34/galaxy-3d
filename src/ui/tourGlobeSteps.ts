@@ -18,6 +18,7 @@ import type { WarmingLayer } from './warmingLayer';
 import type { SeaIceLayer } from './seaIceLayer';
 import type { MagneticLayer } from './magneticLayer';
 import type { DriftLayer } from './driftLayer';
+import type { GravityLayer } from './gravityLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -31,6 +32,7 @@ export type GlobeStepName =
   | 'showSeaIce'
   | 'showMagneticPole'
   | 'showDrift'
+  | 'showGravity'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -70,6 +72,7 @@ export function createGlobeSteps({
   let seaIce: SeaIceLayer | undefined;
   let magnetic: MagneticLayer | undefined;
   let drifting: DriftLayer | undefined;
+  let gravity: GravityLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -121,6 +124,16 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    showGravity: async ({ world, place }) => {
+      const run = signal();
+      const chunk = await import('./gravityLayer').catch(() => null);
+      gravity ??= chunk?.gravityLayer(globeEnvironment);
+      const map = await gravity?.load(world).catch(() => null);
+      if (!chunk || !map || run.cancelled) return false;
+      const spot = chunk.gravitySpot(map, place);
+      gravity!.show(map, spot);
+      return placeDive.dive(chunk.gravityDive(world, spot));
     },
     showDrift: async ({ place, months = 0, play }, again) => {
       const run = signal();
@@ -306,6 +319,7 @@ export function createGlobeSteps({
         seaIce,
         magnetic,
         drifting,
+        gravity,
         lightning,
         tsunamis,
         volcanoes,

@@ -614,6 +614,38 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showGravity"
+              },
+              "world": {
+                "type": "string",
+                "enum": [
+                  "moon",
+                  "mars"
+                ]
+              },
+              "place": {
+                "type": "string",
+                "enum": [
+                  "serenity",
+                  "crises",
+                  "orientale",
+                  "olympus",
+                  "valles",
+                  "isidis"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "world"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showDrift"
               },
               "place": {
