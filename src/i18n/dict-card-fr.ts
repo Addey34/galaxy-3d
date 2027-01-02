@@ -3146,6 +3146,14 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
   'devils.hours':
     'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
+  'redspot.label': 'La Grande Tache rouge rétrécit',
+  'redspot.lead':
+    'La Grande Tache rouge est une tempête géante. Autrefois, trois Terres y tenaient côte à côte. Aujourd’hui, une seule y tient à peine.',
+  'redspot.show': 'Montrer sa taille sur Jupiter',
+  'redspot.late1800s': 'Avant 1900',
+  'redspot.now': '{year} : {width} de large, soit {count} fois la Terre.',
+  'redspot.note':
+    'Les quatre premières largeurs sont publiées par la NASA. Galaxy a mesuré les trois dernières sur les cartes de Hubble qu’il montre, à 500 km (300 miles) près. La planète est tournée pour que la Tache soit au soleil. Pour une année sans carte, la largeur d’alors est dessinée sur la carte la plus récente. Personne ne sait si la tempête cessera de rétrécir ou disparaîtra.',
   'ocean.label': 'Vider les océans',
   'ocean.lead':
     'Qu’y a-t-il sous la mer ? Retirez le bouchon : l’eau descend, et des montagnes, des vallées et des fosses apparaissent.',

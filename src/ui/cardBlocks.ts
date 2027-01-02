@@ -53,6 +53,7 @@ import { setupTravellersBlock } from './travellersBlock';
 import { setupPeopleBlock } from './peopleBlock';
 import { setupRainBlock } from './rainBlock';
 import { setupOceanFloorBlock } from './oceanFloorBlock';
+import { setupRedSpotBlock } from './redSpotBlock';
 import { setupLightningBlock } from './lightningBlock';
 import { setupTsunamisBlock } from './tsunamisBlock';
 import { setupNewCratersBlock } from './newCratersBlock';
@@ -107,6 +108,7 @@ export function setupCardBlocks(
   setupPeopleBlock(api, bodyInfo);
   setupRainBlock(api, bodyInfo);
   setupOceanFloorBlock(api, bodyInfo);
+  setupRedSpotBlock(api, bodyInfo);
   setupSeaLevelBlock(api, bodyInfo);
   setupEruptionsBlock(api, bodyInfo, observation);
   setupTsunamisBlock(api, bodyInfo, observation.playback);

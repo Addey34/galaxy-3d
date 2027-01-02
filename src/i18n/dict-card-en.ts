@@ -3131,6 +3131,14 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'redspot.label': 'The Great Red Spot is shrinking',
+  'redspot.lead':
+    'The Great Red Spot is a giant storm. It was once wide enough for three Earths. Today, one Earth barely fits.',
+  'redspot.show': 'Show its size on Jupiter',
+  'redspot.late1800s': 'Before 1900',
+  'redspot.now': '{year}: {width} wide, or {count} times the Earth.',
+  'redspot.note':
+    'The first four widths were published by NASA. Galaxy measured the last three on the Hubble maps it shows, to within about 500 km (300 miles). The planet is turned so that the Spot is in sunlight. For a year without a map, the old width is drawn on the newest map. Nobody knows if the storm will stop shrinking or disappear.',
   'ocean.label': 'Empty the oceans',
   'ocean.lead':
     'What is under the sea? Pull out the plug: the water goes down, and mountains, valleys and trenches appear.',

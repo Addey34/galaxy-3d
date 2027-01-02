@@ -1037,6 +1037,18 @@ export default class CelestialObject {
     return localDirectionToGeographic(local);
   }
 
+  /**
+   * Tourne le globe pour qu'il fasse midi à cette longitude. Seulement un corps dont la phase n'est PAS datée (Jupiter) : elle y est arbitraire,
+   * la choisir ne fausse rien. Rend `false` pour les autres, dont la rotation dit l'heure.
+   */
+  turnToSun(longitudeDeg: number, sunWorld: THREE.Vector3): boolean {
+    if (this._surfaceRotationDriven) return false;
+    const noon = this.worldPointToGeographic(sunWorld).longitudeDeg;
+    this._meshGroup.rotation.y += THREE.MathUtils.degToRad(noon - longitudeDeg);
+    this._meshGroup.updateMatrixWorld(true);
+    return true;
+  }
+
   /** Rayon local des couches (espace du _meshGroup), avant scaleFactor de scène. */
   get layerRadius(): number {
     return this.config.radius;

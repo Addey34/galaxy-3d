@@ -3139,6 +3139,14 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cada punto se leyó en el mapa del estudio. Las sondas no miran todos los lugares por igual: un vacío no prueba que no los haya.',
   'devils.hours':
     'Viven de día: se ven de {first} a {last}, sobre todo entre {from} y {to}, cuando el Sol está alto.',
+  'redspot.label': 'La Gran Mancha Roja se encoge',
+  'redspot.lead':
+    'La Gran Mancha Roja es una tormenta gigante. Antes cabían en ella tres Tierras, una al lado de otra. Hoy apenas cabe una.',
+  'redspot.show': 'Mostrar su tamaño en Júpiter',
+  'redspot.late1800s': 'Antes de 1900',
+  'redspot.now': '{year}: {width} de ancho, es decir, {count} veces la Tierra.',
+  'redspot.note':
+    'Los cuatro primeros anchos los publicó la NASA. Galaxy midió los tres últimos en los mapas de Hubble que muestra, con un margen de unos 500 km (300 millas). El planeta se gira para que la Mancha esté al sol. Para un año sin mapa, el ancho de entonces se dibuja sobre el mapa más reciente. Nadie sabe si la tormenta dejará de encogerse o desaparecerá.',
   'ocean.label': 'Vaciar los océanos',
   'ocean.lead':
     '¿Qué hay bajo el mar? Quite el tapón: el agua baja, y aparecen montañas, valles y fosas.',

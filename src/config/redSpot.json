@@ -1,0 +1,65 @@
+{
+  "earthKm": 12742,
+  "retrieved": "2027-01-02",
+  "pages": {
+    "sizes": "https://www.nasa.gov/news-release/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/",
+    "story": "https://science.nasa.gov/missions/juno/jupiters-great-red-spot-getting-taller-as-it-shrinks/",
+    "maps": "https://archive.stsci.edu/hlsp/opal"
+  },
+  "sizes": [
+    {
+      "id": "late1800s",
+      "year": null,
+      "km": 41040,
+      "miles": 25500
+    },
+    {
+      "id": "1979",
+      "year": 1979,
+      "km": 23340,
+      "miles": 14500
+    },
+    {
+      "id": "1995",
+      "year": 1995,
+      "km": 20950,
+      "miles": 13020
+    },
+    {
+      "id": "2009",
+      "year": 2009,
+      "km": 17910,
+      "miles": 11130
+    },
+    {
+      "id": "2015",
+      "year": 2015,
+      "km": 16000,
+      "miles": 9900,
+      "edition": "opal_2015a_natural",
+      "observed": "2015-01-19",
+      "lat": -22.3,
+      "lon": -126.8
+    },
+    {
+      "id": "2020",
+      "year": 2020,
+      "km": 16000,
+      "miles": 9900,
+      "edition": "opal_2020a_natural",
+      "observed": "2020-08-24",
+      "lat": -22.3,
+      "lon": -68
+    },
+    {
+      "id": "2025",
+      "year": 2025,
+      "km": 13500,
+      "miles": 8400,
+      "edition": "opal_2025a_natural",
+      "observed": "2025-12-11",
+      "lat": -22.7,
+      "lon": 38.1
+    }
+  ]
+}

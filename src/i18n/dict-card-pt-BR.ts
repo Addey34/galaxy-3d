@@ -3117,6 +3117,14 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
   'devils.hours':
     'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
+  'redspot.label': 'A Grande Mancha Vermelha encolhe',
+  'redspot.lead':
+    'A Grande Mancha Vermelha é uma tempestade gigante. Antes cabiam nela três Terras, lado a lado. Hoje mal cabe uma.',
+  'redspot.show': 'Mostrar seu tamanho em Júpiter',
+  'redspot.late1800s': 'Antes de 1900',
+  'redspot.now': '{year}: {width} de largura, ou seja, {count} vezes a Terra.',
+  'redspot.note':
+    'As quatro primeiras larguras foram publicadas pela NASA. O Galaxy mediu as três últimas nos mapas do Hubble que mostra, com margem de cerca de 500 km (300 milhas). O planeta é girado para que a Mancha fique ao sol. Para um ano sem mapa, a largura da época é desenhada sobre o mapa mais recente. Ninguém sabe se a tempestade vai parar de encolher ou desaparecer.',
   'ocean.label': 'Esvaziar os oceanos',
   'ocean.lead':
     'O que há debaixo do mar? Tire a tampa: a água desce, e aparecem montanhas, vales e fossas.',

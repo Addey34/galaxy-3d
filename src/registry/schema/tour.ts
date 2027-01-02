@@ -20,6 +20,7 @@ import { DRIFT_PLACES } from '@/core/drift';
 import { GRAVITY_PLACES, GRAVITY_WORLDS } from '@/core/gravityMap';
 import { OCEAN_VIEWS } from '@/core/oceanFloor';
 import { PEOPLE_VIEWS } from '@/core/population';
+import { RED_SPOT_IDS } from '@/core/redSpot';
 import { RAIN_PLACES } from '@/core/rivers';
 import { TRAVELLERS } from '@/core/travellers';
 import { COMPASS_PLACES } from '@/core/magneticPole';
@@ -304,6 +305,16 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showRedSpot` (lot 83) pose sur Jupiter la largeur de la Grande Tache rouge à cette date, et les Terres qu'elle contient. La carte affichée est
+   * celle de l'étape `setEdition` qui précède.
+   */
+  z
+    .object({
+      kind: z.literal('showRedSpot'),
+      size: z.enum(RED_SPOT_IDS),
     })
     .strict(),
   /**

@@ -129,6 +129,7 @@ function toStep(step: TourStepRecord, where: string): TourStep {
     case 'showPeople':
     case 'showRain':
     case 'drainOcean':
+    case 'showRedSpot':
     case 'showSeaLevel':
       return { ...step };
     case 'showMoonHeat':

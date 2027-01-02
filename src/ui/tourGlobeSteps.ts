@@ -3,6 +3,8 @@
  * `ui/tourPlayer` à la première de ces étapes : le lecteur, lui, pèse sur chaque ouverture par lien direct.
  */
 import { oceanPlace } from '@/core/oceanFloor';
+import { redSpotSize } from '@/core/redSpot';
+import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import type { TourRuntimeHost, TourSignal } from '@/core/tourEngine';
 import type { setupPlaceDive } from './placeDive';
 import type { QuakeLayer } from './quakeLayer';
@@ -24,6 +26,7 @@ import type { TravellerLayer } from './travellerLayer';
 import type { PeopleLayer } from './peopleLayer';
 import type { RainLayer } from './rainLayer';
 import type { OceanFloorLayer } from './oceanFloorLayer';
+import type { RedSpotLayer } from './redSpotLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -42,6 +45,7 @@ export type GlobeStepName =
   | 'showPeople'
   | 'showRain'
   | 'drainOcean'
+  | 'showRedSpot'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -86,6 +90,7 @@ export function createGlobeSteps({
   let people: PeopleLayer | undefined;
   let rain: RainLayer | undefined;
   let ocean: OceanFloorLayer | undefined;
+  let redSpot: RedSpotLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -137,6 +142,18 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    showRedSpot: async ({ size }) => {
+      const run = signal();
+      const [chunk] = await Promise.all([
+        import('./redSpotLayer').catch(() => null),
+        loadDeferredMessages(),
+      ]);
+      redSpot ??= chunk?.redSpotLayer(globeEnvironment);
+      const wanted = redSpotSize(size);
+      if (!redSpot || !wanted || run.cancelled) return false;
+      redSpot.show(wanted);
+      return placeDive.dive(redSpot.dive('caption'));
     },
     drainOcean: async ({ view, from, to }, again) => {
       const run = signal();
@@ -391,6 +408,7 @@ export function createGlobeSteps({
         people,
         rain,
         ocean,
+        redSpot,
         lightning,
         tsunamis,
         volcanoes,

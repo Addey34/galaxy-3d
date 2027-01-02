@@ -748,9 +748,14 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'une hauteur en mètres ou en pieds, partagée par le niveau de la mer et le fond des océans (lot 82).',
   },
   {
-    chunk: 'oceanFloor',
+    chunk: 'redSpot',
     reason:
-      'les lieux et le calcul du fond des mers (lot 82), partagés par la couche, le bloc et les étapes de visite.',
+      'les largeurs de la Grande Tache rouge (lot 83), partagées par la couche, le bloc de Jupiter et les étapes de visite.',
+  },
+  {
+    chunk: 'redSpotLayer',
+    reason:
+      'la mesure posée sur la Grande Tache rouge (lot 83), importée par un bloc de la fiche de Jupiter et par une visite.',
   },
   {
     chunk: 'oceanFloorLayer',
