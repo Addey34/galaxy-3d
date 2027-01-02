@@ -227,6 +227,22 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `launches:generate` lit (lot 71). */
+export const LAUNCH_PAGES = [
+  {
+    url: 'https://planet4589.org/space/gcat/',
+    word: 'released under the Creative Commons CC-BY licence',
+  },
+  {
+    url: 'https://www.planetary.org/articles/3450',
+    word: 'Typical Vandenberg launches head southward',
+  },
+  {
+    url: 'https://www.asi.it/en/the-agency/the-space-centers/luigi-broglio-space-center/',
+    word: 'A total of 9 satellites took off',
+  },
+];
+
 /** Ce que `sealevel:generate` lit (lot 70) : les pages qui portent les niveaux et les faits cités. */
 export const SEA_LEVEL_PAGES = [
   {
@@ -487,6 +503,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...LAUNCH_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'bases de lancement',
   })),
   ...SEA_LEVEL_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1054,6 +1075,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...LAUNCH_PAGES,
     ...SEA_LEVEL_PAGES,
     ...ERUPTION_PAGES,
     ...LIGHTNING_PAGES,

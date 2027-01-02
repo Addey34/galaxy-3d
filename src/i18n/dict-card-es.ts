@@ -2845,6 +2845,60 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Si oye el trueno, el rayo ya puede alcanzarle. Ningún lugar al aire libre es seguro: entre a resguardarse.',
   // fin de la foudre
   // ── les grandes éruptions (lot 69) ──
+  'launches.label': 'De dónde salen los cohetes',
+  'launches.reading': 'Leyendo la lista de lanzamientos.',
+  'launches.failed':
+    'No se pudo leer la lista de lanzamientos. Cierre y vuelva a abrir para intentarlo de nuevo.',
+  'launches.lead':
+    'Desde {year}, {total} cohetes han intentado poner algo en órbita o enviarlo aún más lejos. Salieron de {sites} lugares.',
+  'launches.show': 'Mostrarlos en el globo',
+  'launches.key.total': 'Todos los lanzamientos desde {year}',
+  'launches.key.year': 'Los del año mostrado',
+  'launches.pick': 'Ir a una base',
+  'launches.pick.none': 'Ninguna',
+  'launches.option': '{site} ({country}): {total}',
+  'launches.sea': 'En el mar',
+  'launches.plate': '{year}: {count} lanzamientos',
+  'launches.slider': 'Año',
+  'launches.year': 'Lanzamientos en {year}: {count}.',
+  'launches.chart':
+    'Los lanzamientos año por año. El máximo: {count}, en {year}.',
+  'launches.chart.site': '{site}, año por año. El máximo: {count}, en {year}.',
+  'launches.play': 'Pasar los años',
+  'launches.pause': 'Pausa',
+  'launches.fact.count': 'Lanzamientos: {total}, de ellos {failed} fallidos.',
+  'launches.fact.first': 'Primer éxito: {day}, con un cohete {rocket}.',
+  'launches.fact.none': 'Ninguno ha tenido éxito hasta ahora.',
+  'launches.fact.speed':
+    'Como la Tierra gira, aquí el suelo avanza hacia el este a {speed}: un impulso para un cohete que salga hacia ese lado.',
+  'launches.story.baikonur':
+    'El primer satélite, Sputnik, salió de aquí el 4 de octubre de 1957. También la primera persona en el espacio, Yuri Gagarin, el 12 de abril de 1961, desde la misma plataforma.',
+  'launches.story.canaveral':
+    'Apolo 11 salió de aquí hacia la Luna el 16 de julio de 1969, con tres personas a bordo. El centro espacial Kennedy, justo al lado, se cuenta aquí.',
+  'launches.story.plesetsk':
+    'Ningún otro lugar ha visto tantos lanzamientos: {total}. En su año más activo hubo {count}, más de uno por semana.',
+  'launches.story.vandenberg':
+    'Desde aquí, la mayoría de los cohetes van hacia el sur, sobre el océano, para poner satélites en un camino que pasa sobre los polos.',
+  'launches.story.kourou':
+    'La base de Europa, muy cerca del ecuador. El primer cohete Ariane salió de aquí el 24 de diciembre de 1979, y el telescopio James Webb el 25 de diciembre de 2021.',
+  'launches.story.jiuquan':
+    'El primer satélite chino salió de aquí el 24 de abril de 1970, y la primera persona que China envió al espacio, Yang Liwei, el 15 de octubre de 2003.',
+  'launches.story.sriharikota':
+    'Una isla de la costa este de la India. Chandrayaan-1, la primera sonda india a la Luna, salió de aquí el 22 de octubre de 2008.',
+  'launches.story.mahia':
+    'De aquí sale un solo modelo de cohete, el Electron. La base es de la empresa que lo fabrica, Rocket Lab.',
+  'launches.story.starbase':
+    'De aquí sale el Starship. El catálogo no cuenta sus tres primeros vuelos, que no pretendían llegar a la órbita.',
+  'launches.story.sea-launch':
+    'Aquí no hay tierra: los cohetes salían de una plataforma que flotaba en el Pacífico, justo en el ecuador, donde la Tierra gira más deprisa.',
+  'launches.story.san-marco':
+    'Dos plataformas italianas apoyadas en el mar, frente a Kenia. De ellas salieron nueve satélites entre 1967 y 1988.',
+  'launches.story.hammaguir':
+    'En el Sáhara, en Argelia. Francia puso desde aquí su primer satélite en órbita el 26 de noviembre de 1965. Fue el tercer país en hacerlo con su propio cohete, después de la Unión Soviética y los Estados Unidos.',
+  'launches.story.woomera':
+    'Un desierto del sur de Australia. WRESAT, el primer satélite del país, salió de aquí el 29 de noviembre de 1967.',
+  'launches.note':
+    'Cuenta hasta el {last}, fallos incluidos. No se cuentan los cohetes que no pretendían llegar a la órbita ni los que explotaron antes de dejar el suelo. Un cohete soltado por un avión se cuenta en el lugar de donde despegó el avión. En el mar, el lugar es aproximado.',
   'sea.label': 'El mar que sube y baja',
   'sea.reading': 'Leyendo el mapa del fondo del mar.',
   'sea.failed':

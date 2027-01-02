@@ -825,6 +825,11 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Rocket launches** (`public/assets/launches/`). Data from GCAT (J. McDowell, planet4589.org/space/gcat): Jonathan C. McDowell, 2020, General
+Catalog of Artificial Space Objects, <https://planet4589.org/space/gcat>, released under the Creative Commons CC-BY licence. Changes made by
+`scripts/generate-launches.mjs`: only launches aimed at orbit or deep space are kept, without pad explosions and aborts; they are counted by
+year and by place, the successive names of one place being grouped and its position taken at the middle of the pads used. Edition of 2027-01-01.
+
 **Sea level** (`public/assets/sea-level/`). Relief with and without the ice: NOAA National Geophysical Data Center, ETOPO1 1 Arc-Minute
 Global Relief Model, <https://doi.org/10.7289/V5C8276M>, public domain. History of the level: R. M. Spratt and L. E. Lisiecki (2016), A Late
 Pleistocene sea level stack, Climate of the Past 12, 1079-1092, <https://doi.org/10.5194/cp-12-1079-2016>, file served by NOAA Paleoclimatology.

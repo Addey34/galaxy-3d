@@ -11634,6 +11634,16 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## D'où partent les fusées (lot 71, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `rocket-ports` (étape `showLaunches`). Un disque par base : en bleu tous ses lancements depuis 1957, en orange ceux de l'année montrée, à la même échelle, l'AIRE disant le nombre. Le curseur ou la lecture passe les années ; une base choisie montre ses années, son premier succès et la vitesse de son sol. De près, le disque devient un anneau pour laisser voir les pas de tir.
+
+**Ce qui est compté** (`launches:generate`, catalogue GCAT, CC BY) : les codes `O` (orbite) et `D` (espace lointain), suivis de `S`, `F` ou `U`. Les explosions avant le départ (`E`), les arrêts (`A`) et les vols « presque en orbite » (`N`, dont les trois premiers du Starship) ne le sont pas. Le générateur échoue sur une base qu'il ne connaît pas : la nommer dans `BASES`, avec son pays.
+
+**Une base n'est pas une ligne du catalogue.** NIIP-5 et GIK-5 sont Baïkonour, cap Canaveral réunit le centre Kennedy. La place publiée des sites est grossière (Baïkonour à 46,0/63,0) : celle de Galaxy est la médiane des pas de tir, pondérée par les lancements. Une fusée lâchée par un avion compte pour la piste d'où il a décollé.
+
+**À rejouer deux fois par an** : le bloc s'arrête à la fin de la dernière année COMPLÈTE du catalogue, `smallbodies:age` prévient au bout de 180 jours.
+
 ## La mer qui monte et qui descend (lot 70, 2027-01-01)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `rising-seas` (étape `showSeaLevel`). Un curseur baisse la mer de 130 m ou la monte de 70 m ; neuf endroits à voir ; la courbe des 800 000 dernières années, qu'on remonte ou qu'on fait défiler. Le trait clair est la côte d'aujourd'hui.

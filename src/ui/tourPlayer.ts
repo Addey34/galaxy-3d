@@ -58,6 +58,7 @@ import type { NewCraterLayer } from './newCraterLayer';
 import type { IceJetLayer } from './iceJetLayer';
 import type { EruptionLayer } from './eruptionLayer';
 import type { SeaLevelLayer } from './seaLevelLayer';
+import type { LaunchLayer } from './launchLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { TransitStage } from './transitStage';
@@ -321,6 +322,7 @@ export function setupTourPlayer(
   let lightning: LightningLayer | undefined;
   let eruptions: EruptionLayer | undefined;
   let seaLevel: SeaLevelLayer | undefined;
+  let launches: LaunchLayer | undefined;
   let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
@@ -499,6 +501,7 @@ export function setupTourPlayer(
       case 'showTsunamis':
       case 'showEruptions':
       case 'showSeaLevel':
+      case 'showLaunches':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -624,6 +627,7 @@ export function setupTourPlayer(
     lightning?.hide();
     eruptions?.hide();
     seaLevel?.hide();
+    launches?.hide();
     placeDive.halt();
     transitStage?.hide();
     ancientEarth?.hide();
@@ -914,6 +918,26 @@ export function setupTourPlayer(
           .catch(() => false);
         if (!shown || run.cancelled) return false;
         return placeDive.dive(lightning.dive(world, picked, true));
+      },
+      showLaunches: async ({ year, site: id, play }, again) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./launchLayer').catch(() => null);
+        launches ??= chunk?.launchLayer(globeEnvironment);
+        const file = await launches?.load().catch(() => null);
+        if (!chunk || !file || run.cancelled) return false;
+        const site = file.sites.find((known) => known.id === id) ?? null;
+        if (!again) {
+          launches!.show(file, { year, site });
+          if (play) launches!.play(file, year);
+        }
+        return placeDive.dive(
+          site ? chunk.launchDive(site) : chunk.LAUNCH_GLOBE
+        );
       },
       showSeaLevel: async ({ metres, place: id, playFrom }, again) => {
         if (xrTourBridge.isPresenting()) {

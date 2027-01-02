@@ -13,6 +13,7 @@
  */
 import { JET_WORLDS } from '@/core/iceJets';
 import { ERUPTION_VIEWS } from '@/core/eruptions';
+import { TOLD_SITES } from '@/core/launchSites';
 import { SEA_MAX_M, SEA_MIN_M, SEA_PLACE_IDS } from '@/core/seaLevel';
 import { LIGHTNING_PLACE_IDS, LIGHTNING_WORLDS } from '@/core/lightning';
 import { TSUNAMI_VIEWS } from '@/core/tsunamis';
@@ -292,6 +293,18 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showLaunches` (lot 71) montre les bases de lancement de la Terre à la fin de l'année `year`. `site` : l'une d'elles, de près ; sans elle, le
+   * globe entier. `play` : les années défilent de celle-là à la dernière. La Terre est déjà la cible. L'hôte efface les bases à la fin.
+   */
+  z
+    .object({
+      kind: z.literal('showLaunches'),
+      year: z.number().int().min(1957).max(2100),
+      site: z.enum(TOLD_SITES).optional(),
+      play: z.boolean().optional(),
     })
     .strict(),
   /**
