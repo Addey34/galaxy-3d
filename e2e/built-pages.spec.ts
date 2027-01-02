@@ -196,12 +196,18 @@ async function waitForStylesheets(page: Page, path: string): Promise<void> {
       const links = [
         ...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'),
       ];
+      // Une feuille posée mais encore vide n'habille rien (vu une fois sur 344 le 2026-12-31) ; pas encore lue, Chromium REFUSE ses règles par
+      // une erreur (vu une fois sur 393 le 2027-01-02). Les deux veulent dire « pas encore » ; si cela dure, l'attente échoue en la nommant.
+      const dressed = (link: HTMLLinkElement): boolean => {
+        try {
+          return (link.sheet?.cssRules.length ?? 0) > 0;
+        } catch {
+          return false;
+        }
+      };
       return {
         count: links.length,
-        // Une feuille posée mais encore vide n'habille rien : vu une fois sur 344 le 2026-12-31.
-        missing: links
-          .filter((l) => !l.sheet || l.sheet.cssRules.length === 0)
-          .map((l) => l.href),
+        missing: links.filter((l) => !dressed(l)).map((l) => l.href),
       };
     });
   await expect

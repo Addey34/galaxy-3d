@@ -3154,6 +3154,36 @@ export const cardFr: Record<CardMessageKey, string> = {
   'redspot.now': '{year} : {width} de large, soit {count} fois la Terre.',
   'redspot.note':
     'Les quatre premières largeurs sont publiées par la NASA. Galaxy a mesuré les trois dernières sur les cartes de Hubble qu’il montre, à 500 km (300 miles) près. La planète est tournée pour que la Tache soit au soleil. Pour une année sans carte, la largeur d’alors est dessinée sur la carte la plus récente. Personne ne sait si la tempête cessera de rétrécir ou disparaîtra.',
+  'belt.label': 'La ceinture d’astéroïdes et ses trous',
+  'belt.lead':
+    'Entre Mars et Jupiter, plus d’un million d’astéroïdes tournent autour du Soleil. De loin, Jupiter y a creusé des vides.',
+  'belt.show': 'Montrer les astéroïdes',
+  'belt.scenes': 'Quoi regarder',
+  'belt.scene.cloud': 'La ceinture telle qu’elle est',
+  'belt.scene.gaps': 'Les mêmes astéroïdes, rangés',
+  'belt.scene.side': 'Vue de côté',
+  'belt.scene.hildas': 'Le triangle des Hilda',
+  'belt.scene.trojans': 'Les deux essaims de Jupiter',
+  'belt.story.cloud':
+    '{count} astéroïdes, chacun à sa vraie place ce jour-là. Vus ainsi, aucun trou. Et presque rien que du vide : d’un astéroïde à son voisin, environ 3 millions de km (2 millions de milles).',
+  'belt.story.gaps':
+    'Chaque astéroïde est maintenant posé à sa distance moyenne au Soleil, et les vides apparaissent. À « 3 pour 1 », il ferait exactement trois tours pendant que Jupiter en fait un. Jupiter le tirerait toujours aux mêmes endroits, jusqu’à changer son chemin.',
+  'belt.story.side':
+    'La ceinture n’est pas un anneau plat : elle est épaisse, comme un pneu. Beaucoup d’astéroïdes montent au-dessus des planètes, puis plongent en dessous.',
+  'belt.story.hildas':
+    'En orange, {hildas} Hilda : trois tours pendant que Jupiter en fait deux. Ici, la même horlogerie les protège : quand ils s’éloignent du Soleil, Jupiter est toujours ailleurs. Ensemble, ils dessinent un triangle qui tourne avec Jupiter.',
+  'belt.story.trojans':
+    'En bleu, les Troyens partagent le chemin de Jupiter : {ahead} devant elle, {behind} derrière. Ils l’accompagnent tout autour du Soleil sans jamais la rattraper.',
+  'belt.run': 'Laisser passer douze ans',
+  'belt.gap': '{laps} pour {of}',
+  'belt.ahead': 'Devant Jupiter',
+  'belt.behind': 'Derrière Jupiter',
+  'belt.outside': 'Montrée de {from} à {to} seulement',
+  'belt.kind.belt': '{count} dans la ceinture et autour',
+  'belt.kind.hilda': '{count} Hilda',
+  'belt.kind.trojan': '{count} Troyens',
+  'belt.note':
+    'Seuls les {count} plus brillants sont dessinés, plus gros que 3 à 6 km (2 à 4 milles) selon qu’ils sont clairs ou sombres ; on en connaît {known} en tout. Leur place vient d’orbites simples, justes à {drift} degrés près de {from} à {to} : hors de ces années, rien n’est dessiné. Tous les points ont la même taille ; à leur vraie taille, on ne les verrait pas.',
   'forest.label': 'Les forêts qui disparaissent, et pourquoi',
   'forest.lead':
     'Depuis {year}, des satellites repèrent chaque bout de forêt qui disparaît. En voici la carte, avec une couleur par cause. Perdre des arbres n’est pas toujours perdre la forêt : ici elle repousse, là jamais.',

@@ -753,6 +753,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la couleur d’une donnée avant la courbe du rendu, partagée par les coques de cartes et la foule en orbite (lot 85).',
   },
   {
+    chunk: 'beltLayer',
+    reason:
+      'la ceinture d’astéroïdes et ses vides (lot 89), importé par un bloc de la fiche du Soleil et par une visite.',
+  },
+  {
     chunk: 'forestLayer',
     reason:
       'les forêts perdues depuis 2001, par cause (lot 87), importé par un bloc de la fiche de la Terre et par une visite.',

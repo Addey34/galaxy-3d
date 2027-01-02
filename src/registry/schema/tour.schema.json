@@ -614,6 +614,30 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showBelt"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "cloud",
+                  "gaps",
+                  "side",
+                  "hildas",
+                  "trojans"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "view"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showForest"
               },
               "view": {

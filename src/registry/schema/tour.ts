@@ -25,6 +25,7 @@ import { LIGHT_VIEWS } from '@/core/nightLights';
 import { CROWD_VIEWS } from '@/core/orbitCrowd';
 import { OZONE_VIEWS } from '@/core/ozoneHole';
 import { FOREST_VIEWS } from '@/core/forestLoss';
+import { BELT_VIEWS } from '@/core/beltGaps';
 import { RAIN_PLACES } from '@/core/rivers';
 import { TRAVELLERS } from '@/core/travellers';
 import { COMPASS_PLACES } from '@/core/magneticPole';
@@ -309,6 +310,13 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /** `showBelt` (lot 89) montre la ceinture d'astéroïdes autour du Soleil : à sa place, rangée par distance moyenne, de côté, ou une de ses familles. */
+  z
+    .object({
+      kind: z.literal('showBelt'),
+      view: z.enum(BELT_VIEWS),
     })
     .strict(),
   /** `showForest` (lot 87) montre les arbres perdus depuis 2001, une couleur par cause, à un endroit raconté. */

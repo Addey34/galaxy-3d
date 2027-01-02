@@ -227,6 +227,22 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `belt:generate` lit (lot 89). */
+export const BELT_PAGES = [
+  {
+    url: 'https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=pdes,a&sb-class=TJN&limit=1',
+    word: 'Small-Body DataBase',
+  },
+  {
+    url: 'https://ssd.jpl.nasa.gov/diagrams/mb_hist.html',
+    word: 'mean-motion resonances',
+  },
+  {
+    url: 'https://science.nasa.gov/mission/dawn/faq/',
+    word: 'mostly empty space',
+  },
+];
+
 /** Ce que `forests:generate` lit (lot 87). */
 export const FOREST_PAGES = [
   {
@@ -871,6 +887,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...BELT_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'ceinture d’astéroïdes',
   })),
   ...FOREST_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1523,6 +1544,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...BELT_PAGES,
     ...FOREST_PAGES,
     ...OZONE_PAGES,
     ...ORBIT_CROWD_PAGES,

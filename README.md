@@ -85,6 +85,7 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
   choix, celui de la Terre vue de Mars, et refait la mesure de 1769 qui a donné la distance du Soleil.
 - **Tsunamis et grands séismes** : la fiche de la Terre fait courir la vague de onze tsunamis, une heure par seconde, et
   chaque côte s'allume à l'heure où l'eau est arrivée ; plus tous les tsunamis connus et les grands séismes.
+- **La ceinture d'astéroïdes et ses trous** : 76 003 astéroïdes à leur place autour du Soleil ; rangés par distance moyenne, ils laissent voir les vides creusés par Jupiter, puis le triangle des Hilda et les deux essaims de Troyens, et douze ans qui passent.
 - **Le nord en haut** : en approchant d'un sol, l'image se redresse comme une carte ; de loin, on voit toujours chaque monde pencher sur son orbite.
 - **Les forêts qui disparaissent, et pourquoi** : les arbres perdus depuis 2001, une couleur par cause (champs, feu, coupe de bois, petits champs, mines et villes, nature), sept endroits racontés, et ce que le pays touché a perdu chaque année.
 - **Le trou dans la couche d'ozone** : l'ozone au-dessus du pôle Sud, année par année depuis 1979, le plus grand trou jamais vu, celui qui s'est coupé en deux, et pourquoi il finira par se refermer.

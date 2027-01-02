@@ -299,6 +299,7 @@ export function setupTourPlayer(
     body: (name: string) => expedition.scene.getBody(name),
     onFrame: expedition.onFrame,
     now: () => om.simulationDate,
+    morph: () => om.scaleMorph,
     positionAU: (name: string, date: Date) => om.heliocentricAU(name, date),
     recentre: () => camera.setLensShift(0, 0),
     ride: (on: boolean) => camera.rideGround(on),
@@ -522,6 +523,7 @@ export function setupTourPlayer(
       case 'showCrowd':
       case 'showOzone':
       case 'showForest':
+      case 'showBelt':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -879,6 +881,7 @@ export function setupTourPlayer(
       showCrowd: onGlobe('showCrowd'),
       showOzone: onGlobe('showOzone'),
       showForest: onGlobe('showForest'),
+      showBelt: onGlobe('showBelt'),
       showMoonHeat: onGlobe('showMoonHeat'),
       showDustDevils: onGlobe('showDustDevils'),
       showLaunches: onGlobe('showLaunches'),

@@ -1,0 +1,129 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "belt-gaps",
+  "title": {
+    "en": "The asteroid belt and its gaps",
+    "fr": "La ceinture d’astéroïdes et ses trous",
+    "es": "El cinturón de asteroides y sus huecos",
+    "pt-BR": "O cinturão de asteroides e suas lacunas"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "sun"
+    },
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "showBelt",
+      "view": "cloud"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Sun, and around it 76,003 asteroids, each in its real place today. This is the asteroid belt, between Mars and Jupiter, seen from above.",
+        "fr": "Le Soleil, et autour de lui 76 003 astéroïdes, chacun à sa vraie place aujourd’hui. C’est la ceinture d’astéroïdes, entre Mars et Jupiter, vue de dessus.",
+        "es": "El Sol, y a su alrededor 76.003 asteroides, cada uno en su lugar real hoy. Es el cinturón de asteroides, entre Marte y Júpiter, visto desde arriba.",
+        "pt-BR": "O Sol, e ao seu redor 76.003 asteroides, cada um em seu lugar real hoje. É o cinturão de asteroides, entre Marte e Júpiter, visto de cima."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "It looks crowded. It is not: from one asteroid to the next, there are about 3 million km (2 million miles), eight times the distance to the Moon. Spacecraft cross the belt without having to dodge.",
+        "fr": "On dirait une foule. C’est faux : d’un astéroïde à son voisin, il y a environ 3 millions de km (2 millions de milles), huit fois la distance de la Lune. Les sondes traversent la ceinture sans avoir à les éviter.",
+        "es": "Parece una multitud. No lo es: de un asteroide a su vecino hay unos 3 millones de km (2 millones de millas), ocho veces la distancia a la Luna. Las sondas cruzan el cinturón sin tener que esquivarlos.",
+        "pt-BR": "Parece uma multidão. Não é: de um asteroide ao vizinho há cerca de 3 milhões de km (2 milhões de milhas), oito vezes a distância da Lua. As sondas atravessam o cinturão sem precisar desviar."
+      }
+    },
+    {
+      "kind": "showBelt",
+      "view": "side"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "From the side, it is not a flat ring. It is thick, like a tire: each asteroid has its own slope.",
+        "fr": "De côté, ce n’est pas un anneau plat. Elle est épaisse, comme un pneu : chaque astéroïde a sa propre pente.",
+        "es": "De lado, no es un anillo plano. Es grueso, como un neumático: cada asteroide tiene su propia inclinación.",
+        "pt-BR": "De lado, não é um anel plano. É espesso, como um pneu: cada asteroide tem sua própria inclinação."
+      }
+    },
+    {
+      "kind": "showBelt",
+      "view": "gaps"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Back above. Now each asteroid is placed at its average distance from the Sun, and something hidden appears: empty rings. Daniel Kirkwood noticed them in 1866.",
+        "fr": "Retour au-dessus. Maintenant, chaque astéroïde est posé à sa distance moyenne au Soleil, et une chose cachée apparaît : des anneaux vides. Daniel Kirkwood les a remarqués en 1866.",
+        "es": "De nuevo desde arriba. Ahora cada asteroide está a su distancia media del Sol, y aparece algo escondido: anillos vacíos. Daniel Kirkwood los notó en 1866.",
+        "pt-BR": "De volta ao alto. Agora cada asteroide está em sua distância média do Sol, e algo escondido aparece: anéis vazios. Daniel Kirkwood os notou em 1866."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Take the “3 for 1” gap. An asteroid there would go around exactly three times while Jupiter goes around once. Jupiter would always pull it at the same places, like a child on a swing. Its path stretches, and in a few million years it can cross the path of a planet, even ours.",
+        "fr": "Prenez le vide « 3 pour 1 ». Un astéroïde y ferait exactement trois tours pendant que Jupiter en fait un. Jupiter le tirerait toujours aux mêmes endroits, comme on pousse une balançoire. Son chemin s’allonge, et en quelques millions d’années il peut croiser celui d’une planète, même la nôtre.",
+        "es": "Tome el hueco « 3 por 1 ». Allí, un asteroide daría exactamente tres vueltas mientras Júpiter da una. Júpiter tiraría de él siempre en los mismos lugares, como quien empuja un columpio. Su camino se alarga, y en unos millones de años puede cruzar el de un planeta, incluso el nuestro.",
+        "pt-BR": "Veja a lacuna “3 para 1”. Ali, um asteroide daria exatamente três voltas enquanto Júpiter dá uma. Júpiter o puxaria sempre nos mesmos lugares, como quem empurra um balanço. Seu caminho se alonga, e em alguns milhões de anos pode cruzar o de um planeta, até o nosso."
+      }
+    },
+    {
+      "kind": "showBelt",
+      "view": "hildas"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "But the same clockwork can also protect. In orange, the Hildas go around three times while Jupiter does two. When they go far from the Sun, Jupiter is always somewhere else. Together, they draw a triangle.",
+        "fr": "Mais la même horlogerie peut aussi protéger. En orange, les Hilda font trois tours pendant que Jupiter en fait deux. Quand ils s’éloignent du Soleil, Jupiter est toujours ailleurs. Ensemble, ils dessinent un triangle.",
+        "es": "Pero el mismo mecanismo también puede proteger. En naranja, los Hilda dan tres vueltas mientras Júpiter da dos. Cuando se alejan del Sol, Júpiter siempre está en otra parte. Juntos dibujan un triángulo.",
+        "pt-BR": "Mas o mesmo mecanismo também pode proteger. Em laranja, os Hilda dão três voltas enquanto Júpiter dá duas. Quando se afastam do Sol, Júpiter está sempre em outro lugar. Juntos, desenham um triângulo."
+      }
+    },
+    {
+      "kind": "showBelt",
+      "view": "trojans"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In blue, the Trojans share the path of Jupiter itself: one swarm ahead, one behind. Since 2021, the Lucy spacecraft has been on its way to visit both.",
+        "fr": "En bleu, les Troyens partagent le chemin de Jupiter elle-même : un essaim devant, un autre derrière. Depuis 2021, la sonde Lucy est en route pour visiter les deux.",
+        "es": "En azul, los troyanos comparten el camino del propio Júpiter: un enjambre por delante y otro por detrás. Desde 2021, la sonda Lucy va en camino para visitar los dos.",
+        "pt-BR": "Em azul, os troianos dividem o caminho do próprio Júpiter: um enxame à frente, outro atrás. Desde 2021, a sonda Lucy está a caminho para visitar os dois."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 31557600
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Let the years go by, one per second. In twelve years, Jupiter goes once around the Sun, and its two swarms come along.",
+        "fr": "Laissons passer les années, une par seconde. En douze ans, Jupiter fait le tour du Soleil, et ses deux essaims l’accompagnent.",
+        "es": "Dejemos pasar los años, uno por segundo. En doce años, Júpiter da una vuelta al Sol, y sus dos enjambres lo acompañan.",
+        "pt-BR": "Deixemos passar os anos, um por segundo. Em doze anos, Júpiter dá uma volta ao Sol, e seus dois enxames o acompanham."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "All these asteroids together weigh less than our Moon. When Jupiter was young, its pull stopped planets from forming here. These stones have been left over ever since.",
+        "fr": "Tous ces astéroïdes réunis pèsent moins que notre Lune. Quand Jupiter était jeune, sa force a empêché des planètes de se former ici. Ces cailloux sont restés là depuis.",
+        "es": "Todos estos asteroides juntos pesan menos que nuestra Luna. Cuando Júpiter era joven, su fuerza impidió que se formaran planetas aquí. Estas piedras quedaron desde entonces.",
+        "pt-BR": "Todos esses asteroides juntos pesam menos que a nossa Lua. Quando Júpiter era jovem, sua força impediu que planetas se formassem aqui. Estas pedras ficaram desde então."
+      }
+    }
+  ]
+}
