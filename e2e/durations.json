@@ -94,6 +94,7 @@
     "e2e/missionJournal.spec.ts": 64,
     "e2e/missionJournalContext.spec.ts": 97,
     "e2e/missions.spec.ts": 91,
+    "e2e/magneticPole.spec.ts": 40,
     "e2e/mobileControls.spec.ts": 43,
     "e2e/mobileSurfaces.spec.ts": 28,
     "e2e/modelAtlas.spec.ts": 15,

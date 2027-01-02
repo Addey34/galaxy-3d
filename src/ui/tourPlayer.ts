@@ -510,6 +510,7 @@ export function setupTourPlayer(
       case 'showMoonHeat':
       case 'showWarming':
       case 'showSeaIce':
+      case 'showMagneticPole':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -855,6 +856,7 @@ export function setupTourPlayer(
       showLightning: onGlobe('showLightning'),
       showWarming: onGlobe('showWarming'),
       showSeaIce: onGlobe('showSeaIce'),
+      showMagneticPole: onGlobe('showMagneticPole'),
       showMoonHeat: onGlobe('showMoonHeat'),
       showDustDevils: onGlobe('showDustDevils'),
       showLaunches: onGlobe('showLaunches'),

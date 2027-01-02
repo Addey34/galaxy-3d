@@ -825,6 +825,12 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Magnetic poles and compasses** (`public/assets/magnetic/`). Yearly positions of the two magnetic poles since 1590, NOAA National Centers for
+Environmental Information, <https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles>; International Geomagnetic Reference Field, 14th
+generation (IGRF-14), International Association of Geomagnetism and Aeronomy, coefficients served by NOAA,
+<https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field>. Both free to use. Changes made by
+`scripts/generate-magnetic-pole.mjs`: positions and coefficients repacked as JSON.
+
 **Sea ice at the two poles** (`public/assets/sea-ice/`). Sea Ice Index, Version 4 (G02135), National Snow and Ice Data Center, Boulder, Colorado USA,
 <https://doi.org/10.7265/a98x-0f50>, dataset accessed 2027-01-02. Work of the United States government
 (<https://catalog.data.gov/dataset/sea-ice-index-version-4>). Changes made by `scripts/generate-sea-ice.mjs`: the monthly extent maps are packed as one

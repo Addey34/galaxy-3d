@@ -227,6 +227,38 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `magneticpole:generate` lit (lot 76). */
+export const MAGNETIC_PAGES = [
+  {
+    url: 'https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles',
+    word: 'James Clark Ross',
+  },
+  {
+    url: 'https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field',
+    word: 'IGRF',
+  },
+  {
+    url: 'https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Magnetic_north_and_the_elongating_blob',
+    word: 'swirling liquid iron',
+  },
+  {
+    url: 'https://britgeopeople.blogspot.com/2019/08/when-zero-meets-zero-by-ciaran-beggan.html',
+    word: 'first time in about 360 years',
+  },
+  {
+    url: 'https://www.ncei.noaa.gov/news/airport-runway-names-shift-magnetic-field',
+    word: 'renamed runway 1L-19R to 2L-20R',
+  },
+  {
+    url: 'https://geomag.nrcan.gc.ca/mag_fld/magdec-en.php',
+    word: 'weak horizontal component',
+  },
+  {
+    url: 'https://www.usgs.gov/faqs/it-true-earths-magnetic-field-occasionally-reverses-its-polarity',
+    word: '780,000 years ago',
+  },
+];
+
 /** Ce que `seaice:generate` lit (lot 75). */
 export const SEA_ICE_PAGES = [
   {
@@ -595,6 +627,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...MAGNETIC_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'pôle magnétique',
   })),
   ...SEA_ICE_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1187,6 +1224,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...MAGNETIC_PAGES,
     ...SEA_ICE_PAGES,
     ...WARMING_PAGES,
     ...MOON_HEAT_PAGES,

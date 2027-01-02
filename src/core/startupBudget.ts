@@ -738,6 +738,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la coque de mesures et la lecture de ses images (lots 73 et 74), partagées par les cartes de la Lune et de la Terre.',
   },
   {
+    chunk: 'inkShell',
+    reason:
+      'la coque d’une carte de mesures (lots 73 à 76), partagée par les couches qui en posent une sur un globe ; aucune au démarrage.',
+  },
+  {
+    chunk: 'magneticLayer',
+    reason:
+      'le pôle magnétique et les boussoles (lot 76), importés par un bloc de la fiche et par une visite qui les montre.',
+  },
+  {
     chunk: 'seaIceLayer',
     reason:
       'la banquise depuis 1979 (lot 75), importée par un bloc de la fiche et par une visite qui la montre.',
