@@ -1,0 +1,36 @@
+.bi-spot-sizes {
+  display: grid;
+  gap: 2px;
+  margin: var(--sp-2) 0;
+  padding: 0;
+  list-style: none;
+}
+.bi-spot-sizes button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--sp-2);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bi-spot-sizes button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.bi-spot-sizes button[aria-pressed='true'] {
+  border-color: #e08a5b;
+  background: rgba(224, 138, 91, 0.14);
+}
+.bi-spot-sizes i {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(#e08a5b, #e08a5b) left / calc(var(--share) * 100%)
+    100% no-repeat rgba(255, 255, 255, 0.12);
+}

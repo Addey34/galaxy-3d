@@ -11634,6 +11634,14 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## La Grande Tache rouge rétrécit (lot 83, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de Jupiter et la visite `shrinking-red-spot` (étape `showRedSpot`) : la largeur de la Tache à sept dates, posée sur la planète, avec autant de Terres qu'elle en contient, à la même échelle. Pour 2015, 2020 et 2025, la carte de Hubble de cette année-là.
+
+**Les mesures** (`scripts/generate-red-spot.mjs`) : quatre largeurs de la NASA, cherchées dans leur page ; trois mesurées sur nos cartes OPAL, à 500 km près. La hauteur mesurée de la même façon s'écarte de 16 % de celle de la NASA : elle n'est pas publiée. Une édition neuve de Jupiter demande de rejouer le script.
+
+**La tourner vers le Soleil** (`CelestialObject.turnToSun`) : la rotation de Jupiter n'est pas datée dans l'application, donc changer l'heure n'éclaire pas un endroit choisi, et choisir sa phase ne fausse rien. La méthode refuse un corps dont la rotation dit l'heure.
+
 ## Vider les océans (lot 82, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `empty-oceans` (étape `drainOcean`) : un curseur baisse la mer jusqu'à 11 000 m, les fonds se colorent par leur profondeur, et l'endroit touché dit la sienne.

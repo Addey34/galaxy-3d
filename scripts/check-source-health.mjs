@@ -227,6 +227,18 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `redspot:generate` lit (lot 83). */
+export const RED_SPOT_PAGES = [
+  {
+    url: 'https://www.nasa.gov/news-release/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/',
+    word: '25,500 miles',
+  },
+  {
+    url: 'https://science.nasa.gov/missions/juno/jupiters-great-red-spot-getting-taller-as-it-shrinks/',
+    word: '1831',
+  },
+];
+
 /** Ce que `oceanfloor:generate` lit (lot 82), hors des pages déjà surveillées. */
 export const OCEAN_FLOOR_PAGES = [
   {
@@ -795,6 +807,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...RED_SPOT_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'Grande Tache rouge',
   })),
   ...OCEAN_FLOOR_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1422,6 +1439,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...RED_SPOT_PAGES,
     ...OCEAN_FLOOR_PAGES,
     ...RIVER_PAGES,
     ...POPULATION_PAGES,

@@ -1,0 +1,114 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "shrinking-red-spot",
+  "title": {
+    "en": "The Great Red Spot is shrinking",
+    "fr": "La Grande Tache rouge rétrécit",
+    "es": "La Gran Mancha Roja se encoge",
+    "pt-BR": "A Grande Mancha Vermelha encolhe"
+  },
+  "steps": [
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2015-01-19T07:15:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter"
+    },
+    {
+      "kind": "setEdition",
+      "body": "jupiter",
+      "edition": "opal_2015a_natural"
+    },
+    {
+      "kind": "showRedSpot",
+      "size": "2015"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This is the Great Red Spot, the biggest storm in the Solar System. Astronomers have been watching it since 1831. This map was made by the Hubble telescope in 2015.",
+        "fr": "Voici la Grande Tache rouge, la plus grande tempête du Système solaire. Les astronomes la regardent depuis 1831. Cette carte a été faite par le télescope Hubble en 2015.",
+        "es": "Esta es la Gran Mancha Roja, la mayor tormenta del Sistema Solar. Los astrónomos la observan desde 1831. Este mapa lo hizo el telescopio Hubble en 2015.",
+        "pt-BR": "Esta é a Grande Mancha Vermelha, a maior tempestade do Sistema Solar. Os astrônomos a observam desde 1831. Este mapa foi feito pelo telescópio Hubble em 2015."
+      }
+    },
+    {
+      "kind": "showRedSpot",
+      "size": "late1800s"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Before 1900, it was this wide: about 41,000 kilometers (25,500 miles). Three Earths fitted in it, side by side.",
+        "fr": "Avant 1900, elle était large comme cela : environ 41 000 kilomètres (25 500 miles). Trois Terres y tenaient, côte à côte.",
+        "es": "Antes de 1900 era así de ancha: unos 41.000 kilómetros (25.500 millas). Cabían en ella tres Tierras, una al lado de otra.",
+        "pt-BR": "Antes de 1900, ela tinha esta largura: cerca de 41.000 quilômetros (25.500 milhas). Cabiam nela três Terras, lado a lado."
+      }
+    },
+    {
+      "kind": "showRedSpot",
+      "size": "1979"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In 1979, the two Voyager probes flew past Jupiter. The Spot had already lost almost half of its width.",
+        "fr": "En 1979, les deux sondes Voyager passent près de Jupiter. La Tache a déjà perdu presque la moitié de sa largeur.",
+        "es": "En 1979, las dos sondas Voyager pasan cerca de Júpiter. La Mancha ya ha perdido casi la mitad de su ancho.",
+        "pt-BR": "Em 1979, as duas sondas Voyager passam perto de Júpiter. A Mancha já perdeu quase metade de sua largura."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2020-08-25T02:00:00Z"
+      }
+    },
+    {
+      "kind": "setEdition",
+      "body": "jupiter",
+      "edition": "opal_2020a_natural"
+    },
+    {
+      "kind": "showRedSpot",
+      "size": "2020"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Hubble photographs Jupiter every year. This is 2020. As it gets narrower, the storm also gets taller, like clay on a potter’s wheel.",
+        "fr": "Hubble photographie Jupiter chaque année. Nous voici en 2020. En devenant plus étroite, la tempête devient aussi plus haute, comme l’argile sur le tour d’un potier.",
+        "es": "Hubble fotografía Júpiter cada año. Estamos en 2020. Al estrecharse, la tormenta también se vuelve más alta, como la arcilla en el torno de un alfarero.",
+        "pt-BR": "O Hubble fotografa Júpiter todos os anos. Estamos em 2020. Ao ficar mais estreita, a tempestade também fica mais alta, como a argila no torno de um oleiro."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2025-12-11T11:30:00Z"
+      }
+    },
+    {
+      "kind": "setEdition",
+      "body": "jupiter",
+      "edition": "opal_2025a_natural"
+    },
+    {
+      "kind": "showRedSpot",
+      "size": "2025"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "December 2025: the Spot is barely wider than the Earth. Will it stop shrinking, or disappear? Nobody knows. Keep an eye on it.",
+        "fr": "Décembre 2025 : la Tache est à peine plus large que la Terre. Va-t-elle cesser de rétrécir, ou disparaître ? Personne ne le sait. Gardez l’œil dessus.",
+        "es": "Diciembre de 2025: la Mancha es apenas más ancha que la Tierra. ¿Dejará de encogerse o desaparecerá? Nadie lo sabe. No la pierda de vista.",
+        "pt-BR": "Dezembro de 2025: a Mancha é pouco mais larga que a Terra. Ela vai parar de encolher ou desaparecer? Ninguém sabe. Fique de olho nela."
+      }
+    }
+  ]
+}

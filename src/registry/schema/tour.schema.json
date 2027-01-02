@@ -614,6 +614,32 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showRedSpot"
+              },
+              "size": {
+                "type": "string",
+                "enum": [
+                  "1979",
+                  "1995",
+                  "2009",
+                  "2015",
+                  "2020",
+                  "2025",
+                  "late1800s"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "size"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "drainOcean"
               },
               "view": {

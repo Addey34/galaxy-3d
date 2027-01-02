@@ -94,6 +94,7 @@ import { TRAVELLERS_FILE } from './travellersFile';
 import { POPULATION_FILE } from './populationFile';
 import { RIVERS_FILE } from './riversFile';
 import { OCEAN_FLOOR_FILE } from './oceanFloorFile';
+import { RED_SPOT } from '@/core/redSpot';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
@@ -2589,6 +2590,31 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const spotRead = formatIsoDay(
+    RED_SPOT.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const spotSizes = link(RED_SPOT.pages.sizes, 'NASA, 2014');
+  const spotStory = link(RED_SPOT.pages.story, 'NASA, 2018');
+  const spotMaps = link(RED_SPOT.pages.maps, 'OPAL (Hubble)');
+  sections.push(
+    docSection(
+      'red-spot',
+      L({
+        en: 'The Great Red Spot is shrinking',
+        fr: 'La Grande Tache rouge rétrécit',
+        es: 'La Gran Mancha Roja se encoge',
+        'pt-BR': 'A Grande Mancha Vermelha encolhe',
+      }),
+      `<p>${L({
+        en: `The widths from the late 1800s, 1979, 1995 and 2009 are the ones given by ${spotSizes}. Galaxy measured those of 2015, 2020 and 2025 itself, on the maps of the ${spotMaps} programme that it shows: the edge is where the red falls halfway between the inside of the Spot and the pale ring around it, and the result is rounded to 500 km. In January 2015, this method gives less than 6% away from the width NASA published for April 2014. What is said about its height comes from ${spotStory}. The Spot in the app is turned towards the Sun: its place on Jupiter is not tied to the date. Pages read on ${spotRead}.`,
+        fr: `Les largeurs de la fin du XIXe siècle, de 1979, de 1995 et de 2009 sont celles que donne la ${spotSizes}. Galaxy a mesuré lui-même celles de 2015, 2020 et 2025, sur les cartes du programme ${spotMaps} qu’il montre : le bord est l’endroit où le rouge tombe à mi-chemin entre l’intérieur de la Tache et l’anneau pâle qui l’entoure, et le résultat est arrondi à 500 km. Pour janvier 2015, cette méthode tombe à moins de 6 % de la largeur que la NASA publie pour avril 2014. Ce qui est dit de sa hauteur vient de la ${spotStory}. Dans l’application, la Tache est tournée vers le Soleil : sa place sur Jupiter n’est pas calée sur la date. Pages lues le ${spotRead}.`,
+        es: `Los anchos de finales del siglo XIX, de 1979, de 1995 y de 2009 son los que da la ${spotSizes}. Galaxy midió por su cuenta los de 2015, 2020 y 2025, en los mapas del programa ${spotMaps} que muestra: el borde está donde el rojo cae a medio camino entre el interior de la Mancha y el anillo pálido que la rodea, y el resultado se redondea a 500 km. Para enero de 2015, este método queda a menos del 6 % del ancho que la NASA publica para abril de 2014. Lo que se dice de su altura viene de la ${spotStory}. En la aplicación, la Mancha está girada hacia el Sol: su lugar en Júpiter no depende de la fecha. Páginas leídas el ${spotRead}.`,
+        'pt-BR': `As larguras do fim do século XIX, de 1979, de 1995 e de 2009 são as dadas pela ${spotSizes}. O próprio Galaxy mediu as de 2015, 2020 e 2025, nos mapas do programa ${spotMaps} que mostra: a borda fica onde o vermelho cai à metade do caminho entre o interior da Mancha e o anel claro que a cerca, e o resultado é arredondado a 500 km. Para janeiro de 2015, esse método fica a menos de 6% da largura que a NASA publica para abril de 2014. O que se diz de sua altura vem da ${spotStory}. No aplicativo, a Mancha está voltada para o Sol: seu lugar em Júpiter não depende da data. Páginas lidas em ${spotRead}.`,
       })}</p>`
     )
   );
