@@ -389,7 +389,7 @@ export function setupTourPlayer(
       const chunk = await import('./tourGlobeSteps').catch(() => null);
       if (!chunk || run.cancelled) return false;
       globeSteps ??= chunk.createGlobeSteps({
-        globeEnvironment,
+        globeEnvironment: { ...globeEnvironment, cameraSystem: camera },
         placeDive,
         signal: () => signal,
       });
@@ -519,6 +519,7 @@ export function setupTourPlayer(
       case 'drainOcean':
       case 'showRedSpot':
       case 'showLights':
+      case 'showCrowd':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -873,6 +874,7 @@ export function setupTourPlayer(
       drainOcean: onGlobe('drainOcean'),
       showRedSpot: onGlobe('showRedSpot'),
       showLights: onGlobe('showLights'),
+      showCrowd: onGlobe('showCrowd'),
       showMoonHeat: onGlobe('showMoonHeat'),
       showDustDevils: onGlobe('showDustDevils'),
       showLaunches: onGlobe('showLaunches'),

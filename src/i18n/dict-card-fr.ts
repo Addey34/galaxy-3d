@@ -3154,6 +3154,41 @@ export const cardFr: Record<CardMessageKey, string> = {
   'redspot.now': '{year} : {width} de large, soit {count} fois la Terre.',
   'redspot.note':
     'Les quatre premières largeurs sont publiées par la NASA. Galaxy a mesuré les trois dernières sur les cartes de Hubble qu’il montre, à 500 km (300 miles) près. La planète est tournée pour que la Tache soit au soleil. Pour une année sans carte, la largeur d’alors est dessinée sur la carte la plus récente. Personne ne sait si la tempête cessera de rétrécir ou disparaîtra.',
+  'crowd.label': 'La foule autour de la Terre',
+  'crowd.lead':
+    'Satellites, morceaux de fusées, débris : voyez tout ce qui tourne autour de la Terre, mois après mois depuis Spoutnik, en 1957.',
+  'crowd.show': 'Montrer les objets autour du globe',
+  'crowd.scenes': 'Voir',
+  'crowd.slider': 'Mois',
+  'crowd.now': '{date} : {count} objets',
+  'crowd.kind.satellite': 'Satellites, en service ou morts : {count}',
+  'crowd.kind.part': 'Étages de fusée et pièces larguées : {count}',
+  'crowd.kind.debris': 'Débris d’objets cassés : {count}',
+  'crowd.scene.today': 'Tout ce qui est là-haut aujourd’hui',
+  'crowd.scene.sputnik': '1957, Spoutnik tout seul',
+  'crowd.scene.ring': 'L’anneau immobile',
+  'crowd.scene.fengyun': '2007, un satellite abattu',
+  'crowd.scene.collision': '2009, deux satellites se percutent',
+  'crowd.scene.cosmos': '2021, des débris qui retombent',
+  'crowd.scene.starlink': 'Les satellites Starlink',
+  'crowd.story.today':
+    'Plus de quatre objets sur cinq restent à moins de 2 000 km (1 200 miles) de haut.',
+  'crowd.story.sputnik':
+    'Deux objets pour commencer : Spoutnik, et l’étage de la fusée qui l’a porté. Lancez la lecture pour voir arriver les autres.',
+  'crowd.story.ring':
+    'À 35 786 km (22 236 miles) au-dessus de l’équateur, un satellite fait le tour en un jour, comme le sol en dessous : vu d’ici, il ne bouge pas. Les antennes de télévision visent cet anneau.',
+  'crowd.story.fengyun':
+    'En blanc, les morceaux d’un satellite météo chinois, détruit par la Chine en janvier 2007 pour essayer une arme. Encore en orbite ce mois-là : {count}.',
+  'crowd.story.collision':
+    'En blanc, les morceaux de deux satellites, un américain et un russe, qui se sont percutés le 10 février 2009 : le premier accident de ce genre. Encore en orbite ce mois-là : {count}.',
+  'crowd.story.cosmos':
+    'En blanc, les morceaux d’un vieux satellite, détruit par la Russie en novembre 2021 pour essayer une arme. Ils étaient bas, là où un peu d’air freine encore : ils sont retombés l’un après l’autre. Encore en orbite ce mois-là : {count}.',
+  'crowd.story.starlink':
+    'En blanc, les satellites d’un seul réseau, Starlink, qui transporte internet. En orbite ce mois-là : {count}. Aujourd’hui, c’est plus d’un satellite sur deux.',
+  'crowd.moon':
+    'En mode Éducatif, la Lune est dessinée trop près : en vrai, elle est neuf fois plus loin que cet anneau.',
+  'crowd.note':
+    'Chaque point est bien plus gros que l’objet qu’il marque. Les hauteurs et les inclinaisons sont vraies, mais ce sont celles du début de chaque vie : depuis, des objets sont montés, d’autres descendus. La place le long du trajet n’est pas dans le catalogue : elle est tirée au hasard. Tout bouge {haste} fois plus vite qu’en vrai. Il n’y a ici que les objets assez gros pour être suivis depuis le sol. L’ESA estime qu’il y a plus de 1,2 million de morceaux de plus de 1 cm (0,4 pouce).',
   'lights.label': 'Les lumières de la nuit depuis 1992',
   'lights.lead':
     'Vues de l’espace, les lumières des villes dessinent la nuit une carte des humains. Des satellites les regardent depuis 1992. Des pays s’allument, d’autres s’éteignent.',

@@ -3125,6 +3125,41 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'redspot.now': '{year}: {width} de largura, ou seja, {count} vezes a Terra.',
   'redspot.note':
     'As quatro primeiras larguras foram publicadas pela NASA. O Galaxy mediu as três últimas nos mapas do Hubble que mostra, com margem de cerca de 500 km (300 milhas). O planeta é girado para que a Mancha fique ao sol. Para um ano sem mapa, a largura da época é desenhada sobre o mapa mais recente. Ninguém sabe se a tempestade vai parar de encolher ou desaparecer.',
+  'crowd.label': 'A multidão ao redor da Terra',
+  'crowd.lead':
+    'Satélites, pedaços de foguetes, detritos: veja tudo o que gira ao redor da Terra, mês a mês desde o Sputnik, em 1957.',
+  'crowd.show': 'Mostrar os objetos ao redor do globo',
+  'crowd.scenes': 'Ver',
+  'crowd.slider': 'Mês',
+  'crowd.now': '{date}: {count} objetos',
+  'crowd.kind.satellite': 'Satélites, ativos ou mortos: {count}',
+  'crowd.kind.part': 'Estágios de foguete e peças soltas: {count}',
+  'crowd.kind.debris': 'Detritos de objetos quebrados: {count}',
+  'crowd.scene.today': 'Tudo o que está lá em cima hoje',
+  'crowd.scene.sputnik': '1957, o Sputnik sozinho',
+  'crowd.scene.ring': 'O anel imóvel',
+  'crowd.scene.fengyun': '2007, um satélite abatido',
+  'crowd.scene.collision': '2009, dois satélites colidem',
+  'crowd.scene.cosmos': '2021, detritos que voltam a cair',
+  'crowd.scene.starlink': 'Os satélites Starlink',
+  'crowd.story.today':
+    'Mais de quatro em cada cinco objetos ficam abaixo de 2.000 km (1.200 milhas).',
+  'crowd.story.sputnik':
+    'Dois objetos para começar: o Sputnik e o estágio do foguete que o levou. Inicie a reprodução para ver chegar os outros.',
+  'crowd.story.ring':
+    'A 35.786 km (22.236 milhas) acima do equador, um satélite dá a volta em um dia, como o chão abaixo dele: visto daqui, não se move. As antenas de televisão apontam para esse anel.',
+  'crowd.story.fengyun':
+    'Em branco, os pedaços de um satélite meteorológico chinês, destruído pela China em janeiro de 2007 para testar uma arma. Ainda em órbita nesse mês: {count}.',
+  'crowd.story.collision':
+    'Em branco, os pedaços de dois satélites, um americano e um russo, que colidiram em 10 de fevereiro de 2009: o primeiro acidente desse tipo. Ainda em órbita nesse mês: {count}.',
+  'crowd.story.cosmos':
+    'Em branco, os pedaços de um satélite velho, destruído pela Rússia em novembro de 2021 para testar uma arma. Estavam baixos, onde um pouco de ar ainda freia: caíram um após o outro. Ainda em órbita nesse mês: {count}.',
+  'crowd.story.starlink':
+    'Em branco, os satélites de uma única rede, a Starlink, que transporta a internet. Em órbita nesse mês: {count}. Hoje é mais da metade dos satélites.',
+  'crowd.moon':
+    'No modo Educativo, a Lua é desenhada perto demais: na realidade, está nove vezes mais longe do que este anel.',
+  'crowd.note':
+    'Cada ponto é muito maior do que o objeto que marca. As alturas e as inclinações são reais, mas são as do início de cada vida: desde então, alguns objetos subiram e outros desceram. O lugar ao longo do percurso não está no catálogo: é sorteado ao acaso. Tudo se move {haste} vezes mais rápido do que na realidade. Aqui só estão os objetos grandes o bastante para serem seguidos do chão. A ESA calcula que há mais de 1,2 milhão de pedaços com mais de 1 cm (0,4 polegada).',
   'lights.label': 'As luzes da noite desde 1992',
   'lights.lead':
     'Vistas do espaço, as luzes das cidades desenham à noite um mapa dos humanos. Satélites as observam desde 1992. Alguns países se acendem, outros se apagam.',

@@ -614,6 +614,35 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showCrowd"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "today",
+                  "sputnik",
+                  "ring",
+                  "fengyun",
+                  "collision",
+                  "cosmos",
+                  "starlink"
+                ]
+              },
+              "play": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "view"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showLights"
               },
               "view": {

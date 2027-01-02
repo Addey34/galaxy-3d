@@ -227,6 +227,14 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `orbitcrowd:generate` lit, en plus du catalogue de `launches:generate` (lot 85). */
+export const ORBIT_CROWD_PAGES = [
+  {
+    url: 'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025',
+    word: 'larger than 1 cm',
+  },
+];
+
 /** Ce que `nightlights:generate` lit (lot 84). */
 export const NIGHT_LIGHTS_PAGES = [
   {
@@ -831,6 +839,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...ORBIT_CROWD_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'objets en orbite',
   })),
   ...NIGHT_LIGHTS_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1468,6 +1481,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...ORBIT_CROWD_PAGES,
     ...NIGHT_LIGHTS_PAGES,
     ...RED_SPOT_PAGES,
     ...OCEAN_FLOOR_PAGES,

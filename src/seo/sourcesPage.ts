@@ -95,6 +95,7 @@ import { POPULATION_FILE } from './populationFile';
 import { RIVERS_FILE } from './riversFile';
 import { OCEAN_FLOOR_FILE } from './oceanFloorFile';
 import { NIGHT_LIGHTS_FILE } from './nightLightsFile';
+import { ORBIT_CROWD_FILE } from './orbitCrowdFile';
 import { RED_SPOT } from '@/core/redSpot';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
@@ -2591,6 +2592,37 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const crowdRead = formatIsoDay(
+    ORBIT_CROWD_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const crowdCount = ORBIT_CROWD_FILE.objects.toLocaleString(
+    INTL_LOCALE[locale]
+  );
+  const crowdData = link(
+    ORBIT_CROWD_FILE.source,
+    'GCAT (J. McDowell, planet4589.org/space/gcat)'
+  );
+  const crowdNasa = link(ORBIT_CROWD_FILE.pages.breakups, 'NASA');
+  const crowdEsa = link(ORBIT_CROWD_FILE.pages.small, 'ESA');
+  sections.push(
+    docSection(
+      'orbit-crowd',
+      L({
+        en: 'The crowd around the Earth',
+        fr: 'La foule autour de la Terre',
+        es: 'La multitud alrededor de la Tierra',
+        'pt-BR': 'A multidão ao redor da Terra',
+      }),
+      `<p>${L({
+        en: `Every object known in orbit since 1957, from the catalogue ${crowdData}, CC BY, in its edition of ${crowdRead}: ${crowdCount} objects that stayed up past the month they arrived. The catalogue gives one height and one tilt per object, those of the start of its life; it does not give the direction of the orbit or the place along it, which Galaxy draws at random. For the three great break-ups, the pieces leave from the same plane, and Galaxy computes how the bulge of the Earth then spreads them. An object that changes name or docks with another above 600 km is still counted. The break-ups are described by ${crowdNasa}, the number of small pieces by ${crowdEsa}.`,
+        fr: `Tout objet connu en orbite depuis 1957, dans le catalogue ${crowdData}, CC BY, édition du ${crowdRead} : ${crowdCount} objets restés là-haut au-delà du mois de leur arrivée. Le catalogue donne une hauteur et une inclinaison par objet, celles du début de sa vie ; il ne donne ni la direction de l’orbite ni la place le long du trajet, que Galaxy tire au hasard. Pour les trois grandes casses, les morceaux partent du même plan, et Galaxy calcule comment le renflement de la Terre les étale ensuite. Un objet qui change de nom ou s’amarre à un autre au-dessus de 600 km reste compté. Les casses sont décrites par la ${crowdNasa}, le nombre de petits morceaux par l’${crowdEsa}.`,
+        es: `Todo objeto conocido en órbita desde 1957, en el catálogo ${crowdData}, CC BY, edición del ${crowdRead}: ${crowdCount} objetos que siguieron arriba más allá del mes de su llegada. El catálogo da una altura y una inclinación por objeto, las del comienzo de su vida; no da ni la dirección de la órbita ni el lugar a lo largo del recorrido, que Galaxy sortea al azar. En las tres grandes roturas, los trozos parten del mismo plano, y Galaxy calcula cómo los extiende después el abultamiento de la Tierra. Un objeto que cambia de nombre o se acopla a otro por encima de 600 km sigue contándose. Las roturas las describe la ${crowdNasa}; el número de trozos pequeños, la ${crowdEsa}.`,
+        'pt-BR': `Todo objeto conhecido em órbita desde 1957, no catálogo ${crowdData}, CC BY, edição de ${crowdRead}: ${crowdCount} objetos que continuaram lá em cima além do mês de sua chegada. O catálogo dá uma altura e uma inclinação por objeto, as do início de sua vida; não dá nem a direção da órbita nem o lugar ao longo do percurso, que o Galaxy sorteia ao acaso. Nas três grandes quebras, os pedaços partem do mesmo plano, e o Galaxy calcula como a saliência do equador da Terra os espalha depois. Um objeto que muda de nome ou se acopla a outro acima de 600 km continua contado. As quebras são descritas pela ${crowdNasa}; o número de pedaços pequenos, pela ${crowdEsa}.`,
       })}</p>`
     )
   );

@@ -3139,6 +3139,41 @@ export const cardEn = {
   'redspot.now': '{year}: {width} wide, or {count} times the Earth.',
   'redspot.note':
     'The first four widths were published by NASA. Galaxy measured the last three on the Hubble maps it shows, to within about 500 km (300 miles). The planet is turned so that the Spot is in sunlight. For a year without a map, the old width is drawn on the newest map. Nobody knows if the storm will stop shrinking or disappear.',
+  'crowd.label': 'The crowd around the Earth',
+  'crowd.lead':
+    'Satellites, pieces of rockets, debris: see everything that circles the Earth, month after month since Sputnik, in 1957.',
+  'crowd.show': 'Show the objects around the globe',
+  'crowd.scenes': 'See',
+  'crowd.slider': 'Month',
+  'crowd.now': '{date}: {count} objects',
+  'crowd.kind.satellite': 'Satellites, working or dead: {count}',
+  'crowd.kind.part': 'Rocket stages and dropped parts: {count}',
+  'crowd.kind.debris': 'Debris from break-ups: {count}',
+  'crowd.scene.today': 'Everything up there today',
+  'crowd.scene.sputnik': '1957, Sputnik alone',
+  'crowd.scene.ring': 'The ring that never moves',
+  'crowd.scene.fengyun': '2007, a satellite shot down',
+  'crowd.scene.collision': '2009, two satellites collide',
+  'crowd.scene.cosmos': '2021, debris that falls back',
+  'crowd.scene.starlink': 'The Starlink satellites',
+  'crowd.story.today':
+    'More than four objects in five stay below 2,000 km (1,200 miles).',
+  'crowd.story.sputnik':
+    'Two objects to begin with: Sputnik, and the rocket stage that carried it. Play the years to see the others arrive.',
+  'crowd.story.ring':
+    'At 35,786 km (22,236 miles) above the equator, a satellite goes round in one day, like the ground below it: seen from here, it does not move. Television dishes point at this ring.',
+  'crowd.story.fengyun':
+    'In white, the pieces of a Chinese weather satellite, destroyed by China in January 2007 to test a weapon. Still in orbit this month: {count}.',
+  'crowd.story.collision':
+    'In white, the pieces of two satellites, one American and one Russian, that hit each other on February 10, 2009: the first accident of its kind. Still in orbit this month: {count}.',
+  'crowd.story.cosmos':
+    'In white, the pieces of an old satellite, destroyed by Russia in November 2021 to test a weapon. They were low, where a little air still slows them down: they fell back one after another. Still in orbit this month: {count}.',
+  'crowd.story.starlink':
+    'In white, the satellites of a single network, Starlink, which carries the internet. In orbit this month: {count}. Today that is more than one satellite in two.',
+  'crowd.moon':
+    'In Educational mode the Moon is drawn too close: in reality it is nine times farther than this ring.',
+  'crowd.note':
+    'Each dot is far bigger than the object it marks. Heights and tilts are real, but they are those of the start of each life: some objects have since climbed, others have sunk. The place along the path is not in the catalog: it is drawn at random. Everything moves {haste} times faster than in reality. Only objects big enough to be tracked from the ground are here. ESA estimates that there are more than 1.2 million pieces larger than 1 cm (0.4 inch).',
   'lights.label': 'The lights of the night since 1992',
   'lights.lead':
     'From space, city lights draw a map of people at night. Satellites have watched them since 1992. Some countries light up, others go dark.',

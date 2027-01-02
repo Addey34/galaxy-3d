@@ -3147,6 +3147,41 @@ export const cardEs: Record<CardMessageKey, string> = {
   'redspot.now': '{year}: {width} de ancho, es decir, {count} veces la Tierra.',
   'redspot.note':
     'Los cuatro primeros anchos los publicó la NASA. Galaxy midió los tres últimos en los mapas de Hubble que muestra, con un margen de unos 500 km (300 millas). El planeta se gira para que la Mancha esté al sol. Para un año sin mapa, el ancho de entonces se dibuja sobre el mapa más reciente. Nadie sabe si la tormenta dejará de encogerse o desaparecerá.',
+  'crowd.label': 'La multitud alrededor de la Tierra',
+  'crowd.lead':
+    'Satélites, trozos de cohetes, desechos: vea todo lo que gira alrededor de la Tierra, mes a mes desde el Sputnik, en 1957.',
+  'crowd.show': 'Mostrar los objetos alrededor del globo',
+  'crowd.scenes': 'Ver',
+  'crowd.slider': 'Mes',
+  'crowd.now': '{date}: {count} objetos',
+  'crowd.kind.satellite': 'Satélites, activos o muertos: {count}',
+  'crowd.kind.part': 'Etapas de cohete y piezas soltadas: {count}',
+  'crowd.kind.debris': 'Restos de objetos rotos: {count}',
+  'crowd.scene.today': 'Todo lo que hay arriba hoy',
+  'crowd.scene.sputnik': '1957, el Sputnik solo',
+  'crowd.scene.ring': 'El anillo inmóvil',
+  'crowd.scene.fengyun': '2007, un satélite derribado',
+  'crowd.scene.collision': '2009, dos satélites chocan',
+  'crowd.scene.cosmos': '2021, restos que vuelven a caer',
+  'crowd.scene.starlink': 'Los satélites Starlink',
+  'crowd.story.today':
+    'Más de cuatro objetos de cada cinco se quedan por debajo de 2 000 km (1 200 millas).',
+  'crowd.story.sputnik':
+    'Dos objetos para empezar: el Sputnik y la etapa del cohete que lo llevó. Pulse reproducir para ver llegar a los demás.',
+  'crowd.story.ring':
+    'A 35 786 km (22 236 millas) sobre el ecuador, un satélite da la vuelta en un día, como el suelo debajo: visto desde aquí, no se mueve. Las antenas de televisión apuntan a este anillo.',
+  'crowd.story.fengyun':
+    'En blanco, los trozos de un satélite meteorológico chino, destruido por China en enero de 2007 para probar un arma. Aún en órbita ese mes: {count}.',
+  'crowd.story.collision':
+    'En blanco, los trozos de dos satélites, uno estadounidense y otro ruso, que chocaron el 10 de febrero de 2009: el primer accidente de este tipo. Aún en órbita ese mes: {count}.',
+  'crowd.story.cosmos':
+    'En blanco, los trozos de un satélite viejo, destruido por Rusia en noviembre de 2021 para probar un arma. Estaban bajos, donde un poco de aire aún frena: fueron cayendo uno tras otro. Aún en órbita ese mes: {count}.',
+  'crowd.story.starlink':
+    'En blanco, los satélites de una sola red, Starlink, que transporta internet. En órbita ese mes: {count}. Hoy son más de la mitad de los satélites.',
+  'crowd.moon':
+    'En el modo Educativo, la Luna se dibuja demasiado cerca: en realidad está nueve veces más lejos que este anillo.',
+  'crowd.note':
+    'Cada punto es mucho más grande que el objeto que marca. Las alturas y las inclinaciones son reales, pero son las del comienzo de cada vida: desde entonces, unos objetos han subido y otros han bajado. El lugar a lo largo del recorrido no está en el catálogo: se sortea al azar. Todo se mueve {haste} veces más rápido que en la realidad. Aquí solo están los objetos bastante grandes para ser seguidos desde el suelo. La ESA calcula que hay más de 1,2 millones de trozos de más de 1 cm (0,4 pulgadas).',
   'lights.label': 'Las luces de la noche desde 1992',
   'lights.lead':
     'Vistas desde el espacio, las luces de las ciudades dibujan de noche un mapa de los humanos. Los satélites las observan desde 1992. Unos países se encienden, otros se apagan.',

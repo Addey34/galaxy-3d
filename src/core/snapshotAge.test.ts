@@ -158,6 +158,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
       ).toBeLessThan(180);
     });
 
+    it('les objets en orbite ont moins de 180 jours', () => {
+      const { retrieved } = JSON.parse(
+        readFileSync('public/assets/orbit-crowd/index.json', 'utf8')
+      ) as { retrieved: string };
+      expect(
+        snapshotAgeDays(retrieved, new Date()),
+        `relevé du ${retrieved} : relancer « pnpm orbitcrowd:generate --refresh »`
+      ).toBeLessThan(180);
+    });
+
     it('les tsunamis ont moins d’un an', () => {
       const { retrieved } = JSON.parse(
         readFileSync('public/assets/tsunamis/index.json', 'utf8')
