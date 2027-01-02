@@ -825,6 +825,18 @@ only their difference with the Astronomy Engine library. The dates and contact t
 catalogues of Fred Espenak (NASA/GSFC). The durations measured in 1769 are facts cited from P. P. Aspaas and L. Kontler
 (2020), <https://doi.org/10.1163/9789004416833>, and W. Orchiston (2005), <https://doi.org/10.1017/S1743921305001262>.
 
+**Gravity of the Moon and of Mars** (`public/assets/gravity/`). Free-air gravity anomaly maps from the NASA Planetary Data System, Geosciences
+Node: GRAIL, GRGM660PRIM truncated to degree 320 (Lemoine et al., 2013), <https://pds-geosciences.wustl.edu/missions/grail/>; Mars, GMM-3
+truncated to degree 100 (Genova et al., 2016), <https://pgda.gsfc.nasa.gov/products/57>. Public domain. Changes made by
+`scripts/generate-gravity.mjs`: averaged over half-degree cells, repacked as one byte per cell.
+
+**Ocean drift** (`public/assets/drift/`). Lumpkin, Rick; Centurioni, Luca (2019). Global Drifter Program quality-controlled 6-hour interpolated
+data from ocean surface drifting buoys (one position every five days, since 1979). NOAA National Centers for Environmental Information. Dataset.
+<https://doi.org/10.25921/7ntx-z961>. Accessed 2 January 2027. CC BY 4.0. This study used data collected and made freely available by the NOAA
+Global Drifter Program (https://www.aoml.noaa.gov/phod/gdp/) accessed from https://erddap.aoml.noaa.gov/gdp/erddap/index.html. Changes made by
+`scripts/generate-drift.mjs`: tracks cut into ten-day displacements, sampled by one-degree cell. Coasts and countries: Natural Earth v5.1.2,
+public domain.
+
 **Magnetic poles and compasses** (`public/assets/magnetic/`). Yearly positions of the two magnetic poles since 1590, NOAA National Centers for
 Environmental Information, <https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles>; International Geomagnetic Reference Field, 14th
 generation (IGRF-14), International Association of Geomagnetism and Aeronomy, coefficients served by NOAA,

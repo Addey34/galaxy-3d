@@ -93,6 +93,8 @@
     "warming:generate": "node scripts/generate-warming.mjs",
     "seaice:generate": "node scripts/generate-sea-ice.mjs",
     "magneticpole:generate": "node scripts/generate-magnetic-pole.mjs",
+    "drift:generate": "node scripts/generate-drift.mjs",
+    "gravity:generate": "node scripts/generate-gravity.mjs",
     "tsunamis:generate": "node scripts/generate-tsunamis.mjs",
     "icejets:generate": "node scripts/generate-ice-jets.mjs",
     "marscraters:generate": "node scripts/generate-mars-new-craters.mjs",

@@ -1,0 +1,10 @@
+.bi-drift-list {
+  margin: var(--sp-1) 0 var(--sp-2);
+  padding-left: var(--sp-4);
+}
+.bi-drift-list[hidden] {
+  display: none;
+}
+.bi-drift .bi-notable-place {
+  margin: var(--sp-1) 0 var(--sp-2);
+}

@@ -88,6 +88,8 @@ import { SEA_LEVEL_FILE } from './seaLevelFile';
 import { LAUNCH_FILE } from './launchFile';
 import { DUST_DEVIL_FILE } from './dustDevilFile';
 import { MOON_HEAT_FILE } from './moonHeatFile';
+import { DRIFT_FILE } from './driftFile';
+import { GRAVITY_FILE } from './gravityFile';
 import { MAGNETIC_FILE } from './magneticFile';
 import { SEA_ICE_FILE } from './seaIceFile';
 import { WARMING_FILE } from './warmingFile';
@@ -2583,6 +2585,89 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Tous les départs vers une orbite ou vers l’espace lointain depuis ${LAUNCH_FILE.firstYear}, dans le catalogue ${launchCatalogue}, CC BY, édition du ${launchRead} : ${launchTotal} lancements jusqu’au ${launchLast}, dont ${launchFailed} ratés, depuis ${launchSites} endroits. Galaxy réunit les noms successifs d’un même endroit, et le place au milieu des pas de tir utilisés. Une fusée qui a explosé avant de quitter le sol n’est pas comptée. La vitesse du sol est calculée d’après la latitude. Le départ vers le sud depuis Vandenberg est décrit par ${launchPages[0]}, les plateformes au large du Kenya par l’${launchPages[1]}.`,
         es: `Todos los lanzamientos hacia una órbita o hacia el espacio lejano desde ${LAUNCH_FILE.firstYear}, en el catálogo ${launchCatalogue}, CC BY, edición del ${launchRead}: ${launchTotal} lanzamientos hasta el ${launchLast}, ${launchFailed} de ellos fallidos, desde ${launchSites} lugares. Galaxy reúne los nombres sucesivos de un mismo lugar y lo sitúa en el centro de las plataformas usadas. No se cuenta un cohete que explotó antes de dejar el suelo. La velocidad del suelo se calcula según la latitud. La salida hacia el sur desde Vandenberg la describe ${launchPages[0]}; las plataformas frente a Kenia, la ${launchPages[1]}.`,
         'pt-BR': `Todos os lançamentos rumo a uma órbita ou ao espaço distante desde ${LAUNCH_FILE.firstYear}, no catálogo ${launchCatalogue}, CC BY, edição de ${launchRead}: ${launchTotal} lançamentos até ${launchLast}, dos quais ${launchFailed} falharam, a partir de ${launchSites} lugares. O Galaxy reúne os nomes sucessivos de um mesmo lugar e o coloca no meio das plataformas usadas. Um foguete que explodiu antes de sair do chão não é contado. A velocidade do solo é calculada pela latitude. A partida para o sul a partir de Vandenberg é descrita pela ${launchPages[0]}; as plataformas diante do Quênia, pela ${launchPages[1]}.`,
+      })}</p>`
+    )
+  );
+  const pullRead = formatIsoDay(
+    GRAVITY_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const { moon: moonPull, mars: marsPull } = GRAVITY_FILE.worlds;
+  const pullMoon = link(
+    moonPull.source,
+    'NASA PDS, GRAIL, GRGM660PRIM (Lemoine et al., 2013)'
+  );
+  const pullMars = link(
+    marsPull.source,
+    'NASA Goddard, GMM-3 (Genova et al., 2016)'
+  );
+  const pullWhy = [
+    link(moonPull.places[0]!.page, 'NASA, 2006'),
+    link(moonPull.places[2]!.page, 'MIT'),
+    link(marsPull.places[2]!.page, 'Purdue University'),
+    link(marsPull.places[0]!.page, 'NASA Scientific Visualization Studio'),
+  ].join(', ');
+  sections.push(
+    docSection(
+      'gravity',
+      L({
+        en: 'The pull of the Moon and of Mars',
+        fr: 'L’attraction de la Lune et de Mars',
+        es: 'La atracción de la Luna y de Marte',
+        'pt-BR': 'A atração da Lua e de Marte',
+      }),
+      `<p>${L({
+        en: `The maps of where the Moon and Mars pull harder are the free-air gravity anomalies of the NASA Planetary Data System (public domain, read on ${pullRead}): ${pullMoon}, measured in ${moonPull.first}, and ${pullMars}, measured from ${marsPull.first} to ${marsPull.last}. Galaxy averages them over squares of half a degree and turns them into what a scale set for that world would show under a person of 70 kg. These values are brought back to one altitude: they include the mountains and the hidden masses, but not the height you stand at, which changes your real weight on the ground too, often by more. The explanations come from: ${pullWhy}.`,
+        fr: `Les cartes des endroits où la Lune et Mars attirent plus fort sont les anomalies de pesanteur à l’air libre du Planetary Data System de la NASA (domaine public, lu le ${pullRead}) : ${pullMoon}, mesurée en ${moonPull.first}, et ${pullMars}, mesurée de ${marsPull.first} à ${marsPull.last}. Galaxy en fait la moyenne par carré d’un demi-degré et la traduit en ce que marquerait, sous une personne de 70 kg, une balance réglée pour ce monde. Ces valeurs sont ramenées à une même altitude : elles comptent les montagnes et les masses cachées, mais pas la hauteur où l’on se tient, qui change elle aussi le vrai poids au sol, et souvent davantage. Les explications viennent de : ${pullWhy}.`,
+        es: `Los mapas de los lugares donde la Luna y Marte atraen más son las anomalías de gravedad al aire libre del Planetary Data System de la NASA (dominio público, leído el ${pullRead}): ${pullMoon}, medida en ${moonPull.first}, y ${pullMars}, medida de ${marsPull.first} a ${marsPull.last}. Galaxy calcula la media por cuadrados de medio grado y la traduce en lo que marcaría, bajo una persona de 70 kg, una báscula ajustada para ese mundo. Estos valores se llevan a una misma altitud: cuentan las montañas y las masas ocultas, pero no la altura a la que uno está, que también cambia el peso real en el suelo, y a menudo más. Las explicaciones vienen de: ${pullWhy}.`,
+        'pt-BR': `Os mapas dos lugares onde a Lua e Marte atraem mais são as anomalias de gravidade ao ar livre do Planetary Data System da NASA (domínio público, lido em ${pullRead}): ${pullMoon}, medida em ${moonPull.first}, e ${pullMars}, medida de ${marsPull.first} a ${marsPull.last}. O Galaxy tira a média por quadrados de meio grau e a traduz no que marcaria, sob uma pessoa de 70 kg, uma balança ajustada para esse mundo. Esses valores são levados a uma mesma altitude: contam as montanhas e as massas escondidas, mas não a altura em que a pessoa está, que também muda o peso real no chão, e muitas vezes mais. As explicações vêm de: ${pullWhy}.`,
+      })}</p>`
+    )
+  );
+  const driftRead = formatIsoDay(
+    DRIFT_FILE.retrieved,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const driftNumber = (value: number): string =>
+    value.toLocaleString(INTL_LOCALE[locale]);
+  const buoys = driftNumber(DRIFT_FILE.buoys);
+  const driftHops = driftNumber(DRIFT_FILE.hops.measured);
+  const { first: driftFirst } = DRIFT_FILE;
+  const { kept: driftKept, days: driftDays } = DRIFT_FILE.hops;
+  const driftSource = link(
+    DRIFT_FILE.source,
+    'Lumpkin &amp; Centurioni, NOAA Global Drifter Program (CC BY 4.0)'
+  );
+  const driftLands = link('https://www.naturalearthdata.com/', 'Natural Earth');
+  const driftTales = DRIFT_FILE.places
+    .map(({ id, page }) =>
+      link(
+        page,
+        {
+          florida: 'WSVN',
+          ducks: 'Wikipedia',
+          paula: 'Western Australian Museum',
+          patch: 'NOAA Marine Debris Program',
+        }[id]
+      )
+    )
+    .join(', ');
+  sections.push(
+    docSection(
+      'drift',
+      L({
+        en: 'The bottles in the sea',
+        fr: 'Les bouteilles à la mer',
+        es: 'Las botellas en el mar',
+        'pt-BR': 'As garrafas no mar',
+      }),
+      `<p>${L({
+        en: `The voyages of the bottles are made from the tracks of ${buoys} drifting buoys followed by satellite since ${driftFirst}: ${driftSource}, read on ${driftRead}. Galaxy cut these tracks into ${driftHops} hops of ${driftDays} days and keeps ${driftKept} for each square of one degree of sea, first those of buoys that had lost the sea anchor holding them to the water below. A bottle draws one hop after another, and washes ashore as often as the buoys did there. The result shows what may happen, not what will: the hops of one voyage come from different buoys and different years, and a real bottle catches the wind in its own way. Coasts and countries: ${driftLands} (public domain). The stories come from: ${driftTales}.`,
+        fr: `Les voyages des bouteilles sont faits avec les trajets de ${buoys} bouées dérivantes suivies par satellite depuis ${driftFirst} : ${driftSource}, lu le ${driftRead}. Galaxy a coupé ces trajets en ${driftHops} bonds de ${driftDays} jours et en garde ${driftKept} par carré de mer d’un degré, d’abord ceux des bouées qui avaient perdu l’ancre flottante qui les tenait à l’eau du dessous. Une bouteille tire un bond après l’autre, et s’échoue aussi souvent que les bouées à cet endroit. Le résultat montre ce qui peut arriver, pas ce qui arrivera : les bonds d’un même voyage viennent de bouées et d’années différentes, et une vraie bouteille prend le vent à sa façon. Côtes et pays : ${driftLands} (domaine public). Les histoires viennent de : ${driftTales}.`,
+        es: `Los viajes de las botellas se hacen con los trayectos de ${buoys} boyas a la deriva seguidas por satélite desde ${driftFirst}: ${driftSource}, leído el ${driftRead}. Galaxy cortó esos trayectos en ${driftHops} saltos de ${driftDays} días y guarda ${driftKept} por cada cuadrado de mar de un grado, primero los de las boyas que habían perdido el ancla flotante que las sujetaba al agua de abajo. Una botella saca un salto tras otro, y llega a la costa tan a menudo como las boyas en ese lugar. El resultado muestra lo que puede pasar, no lo que pasará: los saltos de un mismo viaje vienen de boyas y años distintos, y una botella de verdad toma el viento a su manera. Costas y países: ${driftLands} (dominio público). Las historias vienen de: ${driftTales}.`,
+        'pt-BR': `As viagens das garrafas são feitas com os trajetos de ${buoys} boias à deriva seguidas por satélite desde ${driftFirst}: ${driftSource}, lido em ${driftRead}. O Galaxy cortou esses trajetos em ${driftHops} saltos de ${driftDays} dias e guarda ${driftKept} para cada quadrado de mar de um grau, primeiro os das boias que tinham perdido a âncora flutuante que as prendia à água de baixo. Uma garrafa sorteia um salto depois do outro, e chega à costa tantas vezes quanto as boias naquele lugar. O resultado mostra o que pode acontecer, não o que vai acontecer: os saltos de uma mesma viagem vêm de boias e anos diferentes, e uma garrafa de verdade pega o vento do seu jeito. Costas e países: ${driftLands} (domínio público). As histórias vêm de: ${driftTales}.`,
       })}</p>`
     )
   );

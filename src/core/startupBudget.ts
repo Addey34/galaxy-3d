@@ -743,6 +743,21 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la coque d’une carte de mesures (lots 73 à 76), partagée par les couches qui en posent une sur un globe ; aucune au démarrage.',
   },
   {
+    chunk: 'gravityLayer',
+    reason:
+      'la pesanteur de la Lune et de Mars (lot 78), importée par un bloc de la fiche et par une visite qui la montre.',
+  },
+  {
+    chunk: 'driftLayer',
+    reason:
+      'les bouteilles à la mer (lot 77), importées par un bloc de la fiche et par une visite qui les lance.',
+  },
+  {
+    chunk: 'PlainMapShell',
+    reason:
+      'le fond de carte uni de la Terre (lot 76), sous les boussoles et sous les bouteilles.',
+  },
+  {
     chunk: 'magneticLayer',
     reason:
       'le pôle magnétique et les boussoles (lot 76), importés par un bloc de la fiche et par une visite qui les montre.',

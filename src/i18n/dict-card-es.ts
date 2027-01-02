@@ -3139,6 +3139,69 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cada punto se leyó en el mapa del estudio. Las sondas no miran todos los lugares por igual: un vacío no prueba que no los haya.',
   'devils.hours':
     'Viven de día: se ven de {first} a {last}, sobre todo entre {from} y {to}, cuando el Sol está alto.',
+  'gravity.label': 'Más pesado aquí, más ligero allá',
+  'gravity.lead.moon':
+    'La Luna no atrae igual en todas partes: bajo sus mares redondos, unas masas ocultas tiran más fuerte. Ajuste una báscula para la Luna: marca {weight} de media. Esto es lo que marca en otros lugares.',
+  'gravity.lead.mars':
+    'Marte no atrae igual en todas partes. Ajuste una báscula para Marte: marca {weight} de media. Esto es lo que marca en otros lugares: los volcanes gigantes añaden peso, el gran cañón lo quita.',
+  'gravity.show': 'Mostrar dónde se pesa más o menos',
+  'gravity.whole.mars': 'Todo Marte',
+  'gravity.more': 'La báscula marca {weight}: {gap} más que la media.',
+  'gravity.less': 'La báscula marca {weight}: {gap} menos que la media.',
+  'gravity.plate': '{place}: {weight}',
+  'gravity.place.serenity': 'Mar de la Serenidad',
+  'gravity.place.crises': 'Mar de las Crisis',
+  'gravity.place.orientale': 'Mar Oriental',
+  'gravity.place.olympus': 'Olympus Mons, el volcán gigante',
+  'gravity.place.valles': 'Valles Marineris, el gran cañón',
+  'gravity.place.isidis': 'La llanura de Isidis',
+  'gravity.story.serenity':
+    'Una de las cinco grandes masas ocultas de la cara que nos mira. Las cinco están bajo mares redondos, que se ven desde la Tierra con unos prismáticos.',
+  'gravity.story.crises':
+    'Un suelo llano y, sin embargo, allí se pesa más que en el anillo que lo rodea, mucho más ligero: toda la masa está en el centro.',
+  'gravity.story.orientale':
+    'Una diana: pesado en el centro, ligero alrededor, pesado otra vez más lejos. Un impacto gigante cavó este agujero, y la roca densa de las profundidades subió hacia la superficie.',
+  'gravity.story.olympus':
+    'La atracción más fuerte de Marte: la montaña es tan grande que tira de usted. Pero arriba del todo, tan lejos del centro de Marte, se pesa menos de todos modos.',
+  'gravity.story.valles':
+    'Aquí falta roca: un cañón de 4.000 kilómetros (2.500 millas) de largo. Menos roca bajo los pies, menos peso.',
+  'gravity.story.isidis':
+    'Aquí no hay montaña, solo una amplia llanura en una antigua cuenca de impacto. La masa está oculta debajo, como bajo los mares de la Luna.',
+  'gravity.note.moon':
+    'Medido en {first} por dos pequeñas sondas que volaban una detrás de otra. Los valores comparan los lugares a la misma altitud.',
+  'gravity.note.mars':
+    'Medido de {first} a {last} siguiendo tres naves alrededor de Marte. Los valores comparan los lugares a la misma altitud.',
+  'drift.label': 'Una botella en el mar',
+  'drift.lead':
+    'Toque el mar: 200 botellas salen de allí. Cada una avanza a saltos de diez días, y cada salto es un trayecto que una boya de verdad hizo en esas aguas.',
+  'drift.show': 'Mostrar las botellas',
+  'drift.pick': 'Lanzarlas desde',
+  'drift.pick.none': 'Elija un lugar, o toque el mar',
+  'drift.time': 'Tiempo en el mar',
+  'drift.play': 'Dejarlas a la deriva',
+  'drift.now': 'Botellas en la costa después de {time}: {count} de {all}.',
+  'drift.plate': '{time}: {count} de {all} en la costa',
+  'drift.country': '{country}: {count}',
+  'drift.arrived': '{country}, tras {time}',
+  'drift.coast': 'Una costa remota',
+  'drift.far':
+    'La línea blanca sigue a la primera que termina un gran viaje: {country}, tras {time}.',
+  'drift.none': 'En diez años, ninguna llega a una costa lejana.',
+  'drift.nowhere': 'Tierra, o aguas que ninguna boya ha cruzado',
+  'drift.place.florida': 'Miami, en Florida',
+  'drift.place.ducks': 'Los patos perdidos, en el norte del Pacífico',
+  'drift.place.paula': 'La botella de 1886, frente a Australia',
+  'drift.place.patch': 'La isla de basura del Pacífico',
+  'drift.story.florida':
+    'Una niña de Florida lanzó una botella entre Miami y las Bahamas. Dos años después, alguien la recogió en una playa de Normandía, en Francia.',
+  'drift.story.ducks':
+    'En enero de 1992, un carguero perdió aquí 28.800 juguetes de baño: patos, tortugas, castores y ranas. Los primeros aparecieron en Alaska en noviembre.',
+  'drift.story.paula':
+    'El 12 de junio de 1886, un velero alemán lanzó aquí una botella para estudiar las corrientes. Apareció en la arena de Australia casi 132 años después. La mayoría de las nuestras se van hacia África.',
+  'drift.story.patch':
+    'Aquí las corrientes giran en un gran círculo y retienen lo que flota: la basura se acumula aquí. Después de diez años, la mayoría de las botellas siguen en el mar.',
+  'drift.note':
+    'Los saltos vienen de {buoys} boyas seguidas desde {first}. Nuestras botellas nunca se hunden; una de verdad puede llenarse o romperse.',
   'compass.label': 'El polo Norte que se pasea',
   'compass.lead':
     'Una brújula no señala el polo Norte. Sigue el campo magnético de la Tierra, y este nunca se está quieto. Toque el globo para poner allí una brújula.',

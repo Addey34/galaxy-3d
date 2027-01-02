@@ -3117,6 +3117,69 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
   'devils.hours':
     'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
+  'gravity.label': 'Mais pesado aqui, mais leve ali',
+  'gravity.lead.moon':
+    'A Lua não atrai igual em toda parte: sob seus mares redondos, massas escondidas puxam mais forte. Ajuste uma balança para a Lua: ela marca {weight} em média. Veja o que ela marca em outros lugares.',
+  'gravity.lead.mars':
+    'Marte não atrai igual em toda parte. Ajuste uma balança para Marte: ela marca {weight} em média. Veja o que ela marca em outros lugares: os vulcões gigantes acrescentam peso, o grande cânion tira.',
+  'gravity.show': 'Mostrar onde se pesa mais ou menos',
+  'gravity.whole.mars': 'Marte inteiro',
+  'gravity.more': 'A balança marca {weight}: {gap} a mais que a média.',
+  'gravity.less': 'A balança marca {weight}: {gap} a menos que a média.',
+  'gravity.plate': '{place}: {weight}',
+  'gravity.place.serenity': 'Mar da Serenidade',
+  'gravity.place.crises': 'Mar das Crises',
+  'gravity.place.orientale': 'Mar Oriental',
+  'gravity.place.olympus': 'Olympus Mons, o vulcão gigante',
+  'gravity.place.valles': 'Valles Marineris, o grande cânion',
+  'gravity.place.isidis': 'A planície de Isidis',
+  'gravity.story.serenity':
+    'Uma das cinco grandes massas escondidas da face voltada para nós. Todas as cinco ficam sob mares redondos, visíveis da Terra com um binóculo.',
+  'gravity.story.crises':
+    'Um chão plano e, mesmo assim, ali se pesa mais que no anel em volta, bem mais leve: toda a massa está no meio.',
+  'gravity.story.orientale':
+    'Um alvo: pesado no meio, leve em volta, pesado de novo mais longe. Um impacto gigante cavou este buraco, e a rocha densa das profundezas subiu em direção à superfície.',
+  'gravity.story.olympus':
+    'A atração mais forte de Marte: a montanha é tão grande que puxa você. Mas lá no topo, tão longe do centro de Marte, pesa-se menos mesmo assim.',
+  'gravity.story.valles':
+    'Aqui falta rocha: um cânion de 4.000 quilômetros (2.500 milhas) de comprimento. Menos rocha sob os pés, menos peso.',
+  'gravity.story.isidis':
+    'Aqui não há montanha, só uma larga planície em uma antiga bacia de impacto. A massa está escondida embaixo, como sob os mares da Lua.',
+  'gravity.note.moon':
+    'Medido em {first} por duas pequenas sondas que voavam uma atrás da outra. Os valores comparam os lugares na mesma altitude.',
+  'gravity.note.mars':
+    'Medido de {first} a {last} seguindo três naves ao redor de Marte. Os valores comparam os lugares na mesma altitude.',
+  'drift.label': 'Uma garrafa no mar',
+  'drift.lead':
+    'Toque no mar: 200 garrafas partem dali. Cada uma avança em saltos de dez dias, e cada salto é um trajeto que uma boia de verdade fez nessas águas.',
+  'drift.show': 'Mostrar as garrafas',
+  'drift.pick': 'Lançá-las de',
+  'drift.pick.none': 'Escolha um lugar, ou toque no mar',
+  'drift.time': 'Tempo no mar',
+  'drift.play': 'Deixá-las à deriva',
+  'drift.now': 'Garrafas na costa depois de {time}: {count} de {all}.',
+  'drift.plate': '{time}: {count} de {all} na costa',
+  'drift.country': '{country}: {count}',
+  'drift.arrived': '{country}, após {time}',
+  'drift.coast': 'Uma costa remota',
+  'drift.far':
+    'A linha branca segue a primeira a terminar uma grande viagem: {country}, após {time}.',
+  'drift.none': 'Em dez anos, nenhuma chega a uma costa distante.',
+  'drift.nowhere': 'Terra, ou águas que nenhuma boia atravessou',
+  'drift.place.florida': 'Miami, na Flórida',
+  'drift.place.ducks': 'Os patos perdidos, no norte do Pacífico',
+  'drift.place.paula': 'A garrafa de 1886, ao largo da Austrália',
+  'drift.place.patch': 'A mancha de lixo do Pacífico',
+  'drift.story.florida':
+    'Uma menina da Flórida lançou uma garrafa entre Miami e as Bahamas. Dois anos depois, alguém a apanhou em uma praia da Normandia, na França.',
+  'drift.story.ducks':
+    'Em janeiro de 1992, um cargueiro perdeu aqui 28.800 brinquedos de banho: patos, tartarugas, castores e rãs. Os primeiros foram encontrados no Alasca em novembro.',
+  'drift.story.paula':
+    'Em 12 de junho de 1886, um veleiro alemão lançou aqui uma garrafa para estudar as correntes. Ela foi encontrada na areia da Austrália quase 132 anos depois. A maioria das nossas vai para a África.',
+  'drift.story.patch':
+    'Aqui as correntes giram em um grande círculo e seguram o que flutua: o lixo se acumula aqui. Depois de dez anos, a maioria das garrafas ainda está no mar.',
+  'drift.note':
+    'Os saltos vêm de {buoys} boias seguidas desde {first}. Nossas garrafas nunca afundam; uma de verdade pode se encher ou se quebrar.',
   'compass.label': 'O polo Norte que passeia',
   'compass.lead':
     'Uma bússola não aponta para o polo Norte. Ela segue o campo magnético da Terra, e este nunca fica parado. Toque no globo para colocar uma bússola ali.',
