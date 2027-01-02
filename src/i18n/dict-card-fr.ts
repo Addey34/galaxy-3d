@@ -3146,6 +3146,31 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
   'devils.hours':
     'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
+  'people.label': 'La Terre se remplit',
+  'people.lead':
+    'Chaque point est un million de personnes. Regardez-les apparaître, d’il y a 12 000 ans à aujourd’hui.',
+  'people.show': 'Montrer les points',
+  'people.time': 'Époque',
+  'people.play': 'Faire défiler les siècles',
+  'people.now': '{when}, sur toute la Terre : {people}',
+  'people.now.americas': '{when}, dans les Amériques : {people}',
+  'people.ago': 'Il y a {years} ans',
+  'people.year': 'An {year}',
+  'people.nobody': 'presque personne',
+  'people.half': 'Montrer la moitié de l’humanité',
+  'people.half.text':
+    'La moitié des humains vit dans un seul cercle, à moins de {km} de son centre.',
+  'people.around':
+    'Touchez le globe, ou choisissez : combien vivaient à moins de {km} ?',
+  'people.choose': 'Choisir un endroit',
+  'people.place.cairo': 'Le Caire, sur le Nil',
+  'people.place.dhaka': 'Dacca, Bangladesh',
+  'people.place.mexico': 'Mexico',
+  'people.place.paris': 'Paris, France',
+  'people.place.tokyo': 'Tokyo, Japon',
+  'people.place.lagos': 'Lagos, Nigeria',
+  'people.note':
+    'Personne ne comptait les gens il y a si longtemps. Avant les premiers recensements, des chercheurs ont calculé ces nombres : assez sûrs pour une grande région, beaucoup moins pour un seul endroit.',
   'travellers.label': 'Les grands voyageurs',
   'travellers.lead':
     'Dix animaux ont porté une petite balise qui disait où ils étaient, jour après jour. Suivez leurs voyages sur le globe.',

@@ -227,6 +227,30 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `population:generate` lit (lot 80). */
+export const POPULATION_PAGES = [
+  {
+    url: 'https://zenodo.org/records/23208896',
+    word: 'HYDE 3.3',
+  },
+  {
+    url: 'https://education.nationalgeographic.org/resource/development-agriculture/',
+    word: 'from some five million people',
+  },
+  {
+    url: 'https://eprints.whiterose.ac.uk/id/eprint/154711/',
+    word: '60.5 million',
+  },
+  {
+    url: 'https://ourworldindata.org/population-growth',
+    word: 'In 1800',
+  },
+  {
+    url: 'https://en.wikipedia.org/wiki/Valeriepieris_circle',
+    word: 'Mong Khet',
+  },
+];
+
 /** Ce que `travellers:generate` lit (lot 79) ; les articles de PMC, qui opposent parfois un contrôle aux scripts, n'y sont pas. */
 export const TRAVELLER_PAGES = [
   {
@@ -707,6 +731,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...POPULATION_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'habitants de la Terre',
   })),
   ...TRAVELLER_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1319,6 +1348,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...POPULATION_PAGES,
     ...TRAVELLER_PAGES,
     ...GRAVITY_PAGES,
     ...DRIFT_PAGES,

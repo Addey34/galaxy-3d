@@ -614,6 +614,41 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showPeople"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "world",
+                  "asia",
+                  "americas",
+                  "nile",
+                  "half"
+                ]
+              },
+              "year": {
+                "type": "integer",
+                "minimum": -10000,
+                "maximum": 2023
+              },
+              "until": {
+                "type": "integer",
+                "minimum": -10000,
+                "maximum": 2023
+              }
+            },
+            "required": [
+              "kind",
+              "view",
+              "year"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showTravellers"
               },
               "traveller": {

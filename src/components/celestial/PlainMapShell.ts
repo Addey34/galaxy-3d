@@ -15,7 +15,7 @@ export class PlainMapShell {
       name: 'plain_map',
       height: 1.01,
       order,
-      veil: 0.97,
+      veil: 1,
       stops: [
         [0, '#56625c'],
         [1, '#0d3050'],

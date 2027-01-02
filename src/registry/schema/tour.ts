@@ -18,6 +18,7 @@ import { DEVIL_VIEWS } from '@/core/dustDevils';
 import { HEAT_VIEWS } from '@/core/moonHeat';
 import { DRIFT_PLACES } from '@/core/drift';
 import { GRAVITY_PLACES, GRAVITY_WORLDS } from '@/core/gravityMap';
+import { PEOPLE_VIEWS } from '@/core/population';
 import { TRAVELLERS } from '@/core/travellers';
 import { COMPASS_PLACES } from '@/core/magneticPole';
 import { ICE_POLES } from '@/core/seaIce';
@@ -301,6 +302,18 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /**
+   * `showPeople` (lot 80) montre un point par million de personnes à l'année `year`, vu de `view` ; `until` : les étapes défilent jusqu'à
+   * cette année-là. Les deux sont des étapes du fichier (un test le vérifie). `half` trace le cercle de la moitié de l'humanité.
+   */
+  z
+    .object({
+      kind: z.literal('showPeople'),
+      view: z.enum(PEOPLE_VIEWS),
+      year: z.number().int().min(-10000).max(2023),
+      until: z.number().int().min(-10000).max(2023).optional(),
     })
     .strict(),
   /**

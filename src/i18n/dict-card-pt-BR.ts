@@ -3117,6 +3117,31 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
   'devils.hours':
     'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
+  'people.label': 'A Terra se enche',
+  'people.lead':
+    'Cada ponto é um milhão de pessoas. Veja-os aparecer, de 12.000 anos atrás até hoje.',
+  'people.show': 'Mostrar os pontos',
+  'people.time': 'Época',
+  'people.play': 'Ver passar os séculos',
+  'people.now': '{when}, em toda a Terra: {people}',
+  'people.now.americas': '{when}, nas Américas: {people}',
+  'people.ago': 'Há {years} anos',
+  'people.year': 'Ano {year}',
+  'people.nobody': 'quase ninguém',
+  'people.half': 'Mostrar metade da humanidade',
+  'people.half.text':
+    'Metade dos seres humanos vive em um único círculo, a menos de {km} do seu centro.',
+  'people.around':
+    'Toque no globo, ou escolha: quantos viviam a menos de {km}?',
+  'people.choose': 'Escolher um lugar',
+  'people.place.cairo': 'Cairo, às margens do Nilo',
+  'people.place.dhaka': 'Daca, Bangladesh',
+  'people.place.mexico': 'Cidade do México',
+  'people.place.paris': 'Paris, França',
+  'people.place.tokyo': 'Tóquio, Japão',
+  'people.place.lagos': 'Lagos, Nigéria',
+  'people.note':
+    'Ninguém contava as pessoas há tanto tempo. Antes dos primeiros censos, pesquisadores calcularam esses números: bastante seguros para uma grande região, muito menos para um só lugar.',
   'travellers.label': 'Os grandes viajantes',
   'travellers.lead':
     'Dez animais usaram um pequeno rastreador que dizia onde eles estavam, dia após dia. Siga suas viagens pelo globo.',

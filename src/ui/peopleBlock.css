@@ -1,0 +1,30 @@
+.bi-people .bi-notable-place {
+  margin: var(--sp-1) 0 var(--sp-2);
+}
+.bi-people-around {
+  margin: var(--sp-2) 0 var(--sp-4);
+  padding: 0;
+  list-style: none;
+}
+.bi-people-around[hidden] {
+  display: none;
+}
+.bi-people-around li {
+  display: grid;
+  grid-template-columns: minmax(0, 8.2em) minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: center;
+  margin-bottom: 3px;
+}
+.bi-people-bar {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: center;
+}
+.bi-people-bar::after {
+  width: calc(var(--share) * 100%);
+  height: 0.7em;
+  border-radius: 2px;
+  background: #ffd34d;
+  content: '';
+}

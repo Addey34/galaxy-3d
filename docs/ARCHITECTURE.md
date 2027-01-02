@@ -11634,6 +11634,16 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## La Terre se remplit (lot 80, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `the-earth-fills-up` (étape `showPeople`) : un point par million de personnes depuis 12 000 ans, le cercle qui contient la moitié de l'humanité, et combien vivaient à moins de 100 km de l'endroit touché.
+
+**Ce que la carte dit, et ce qu'elle ne dit pas.** HYDE est une reconstitution : solide pour une grande région, fragile pour un lieu et avant les recensements ; la fiche le dit, et aucun nombre n'a plus de deux chiffres (`core/population.roundPeople`). Un point n'est la place de personne : il est tiré au hasard dans le quart de degré qui le reçoit.
+
+**Les données** (`scripts/generate-population.mjs`, `scripts/population-grid.py`). Les points se partagent de moitié en moitié du globe. Un point déjà posé reste tant que sa région n'en a pas un de trop, sinon ils sauteraient d'une étape à l'autre ; l'arrondi est tiré au hasard, en faveur de la moitié la plus peuplée : au plus proche, ils s'alignaient sur une grille, et tout à fait au hasard, l'un des cinq premiers tombait aux Galápagos. Témoins : le compte de chaque étape, du monde autour de chaque point, les Amériques de 1500, le cercle de Danny Quah.
+
+**Le dessin** (`ui/peopleLayer`) : huit mille points par image, donc le repère du globe se calcule une fois et chaque point n'est plus qu'une somme. La grille des habitants n'est lue qu'au premier endroit touché. Une carte presque opaque (`components/celestial/inkShell`) cache aussi le halo des villes, que `GlowPass` ajoute après elle.
+
 ## Les grands voyageurs (lot 79, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `great-travellers` (étape `showTravellers`) : dix animaux ensemble au fil d'une année, ou un seul dont le chemin se dessine, avec sa date et son histoire.

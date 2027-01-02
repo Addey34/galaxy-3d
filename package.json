@@ -96,6 +96,7 @@
     "drift:generate": "node scripts/generate-drift.mjs",
     "gravity:generate": "node scripts/generate-gravity.mjs",
     "travellers:generate": "node scripts/generate-travellers.mjs",
+    "population:generate": "node scripts/generate-population.mjs",
     "tsunamis:generate": "node scripts/generate-tsunamis.mjs",
     "icejets:generate": "node scripts/generate-ice-jets.mjs",
     "marscraters:generate": "node scripts/generate-mars-new-craters.mjs",

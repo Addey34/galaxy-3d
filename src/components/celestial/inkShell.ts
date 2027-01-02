@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { chainOnBeforeCompile } from '@/config/layerConfig';
 import { figureRadius } from '@/core/ellipsoid';
 import { beforeFilmic } from '@/core/filmicInk';
+import { markGlowOccluder } from '@/components/systems/glowSelection';
 import type { DustWorld } from './MarsDust';
 
 /** Une valeur, et sa couleur. */
@@ -104,6 +105,8 @@ ${over}`
   mesh.renderOrder = order;
   mesh.visible = false;
   mesh.raycast = () => undefined;
+  // Une carte presque opaque cache aussi le halo des villes, qui s'ajoute après elle.
+  if (veil >= 0.9) markGlowOccluder(mesh);
   let exposure = 0;
   mesh.onBeforeRender = ({ toneMappingExposure }) => {
     if (toneMappingExposure === exposure) return;

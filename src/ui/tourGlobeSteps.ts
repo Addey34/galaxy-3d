@@ -20,6 +20,7 @@ import type { MagneticLayer } from './magneticLayer';
 import type { DriftLayer } from './driftLayer';
 import type { GravityLayer } from './gravityLayer';
 import type { TravellerLayer } from './travellerLayer';
+import type { PeopleLayer } from './peopleLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { VolcanoLayer } from './volcanoLayer';
@@ -35,6 +36,7 @@ export type GlobeStepName =
   | 'showDrift'
   | 'showGravity'
   | 'showTravellers'
+  | 'showPeople'
   | 'showMoonHeat'
   | 'showDustDevils'
   | 'showLaunches'
@@ -76,6 +78,7 @@ export function createGlobeSteps({
   let drifting: DriftLayer | undefined;
   let gravity: GravityLayer | undefined;
   let travellers: TravellerLayer | undefined;
+  let people: PeopleLayer | undefined;
   let lightning: LightningLayer | undefined;
   let tsunamis: TsunamiLayer | undefined;
   let volcanoes: VolcanoLayer | undefined;
@@ -127,6 +130,23 @@ export function createGlobeSteps({
         .catch(() => false);
       if (!shown || run.cancelled) return false;
       return placeDive.dive(lightning.dive(world, picked, true));
+    },
+    showPeople: async ({ view, year, until }, again) => {
+      const run = signal();
+      const chunk = await import('./peopleLayer').catch(() => null);
+      people ??= chunk?.peopleLayer(globeEnvironment);
+      const file = await people?.load().catch(() => null);
+      if (!chunk || !file || run.cancelled) return false;
+      if (!again)
+        people!.show(file, file.years.indexOf(year), {
+          half: view === 'half',
+          americas: view === 'americas',
+        });
+      const arrived = await placeDive.dive(chunk.peopleDive(view));
+      // Les siècles défilent une fois arrivé, sinon on les manquerait en route.
+      if (arrived && until !== undefined && !run.cancelled)
+        people!.play(file.years.indexOf(until));
+      return arrived;
     },
     showTravellers: async ({ traveller = null, day = 0, play }, again) => {
       const run = signal();
@@ -333,6 +353,7 @@ export function createGlobeSteps({
         drifting,
         gravity,
         travellers,
+        people,
         lightning,
         tsunamis,
         volcanoes,
