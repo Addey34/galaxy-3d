@@ -1,0 +1,28 @@
+.bi-rain .bi-notable-place {
+  margin: var(--sp-1) 0 var(--sp-2);
+}
+.bi-rain-list {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+  padding: 0;
+  list-style: none;
+}
+.bi-rain-list[hidden] {
+  display: none;
+}
+.bi-rain-list li {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  gap: var(--sp-2);
+}
+.bi-rain-swatch {
+  width: 0.9em;
+  height: 0.9em;
+  margin-top: 0.25em;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 3px;
+}
+.bi-rain-swatch-drop {
+  border-radius: 50%;
+}

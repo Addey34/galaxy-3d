@@ -11634,6 +11634,18 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Une goutte de pluie jusqu'à la mer (lot 81, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `raindrop-to-the-sea` (étape `showRain`) : chaque terre prend la couleur de l'océan où finit son eau, les grands fleuves se dessinent, et une goutte tombée à l'endroit touché descend jusqu'à la mer, avec le nom des fleuves, la mer d'arrivée et la distance.
+
+**Les données** (`scripts/generate-rivers.mjs`) sont une base ADAPTÉE, livrée sous ODbL, seule dans son dossier avec sa notice : n'y rien ajouter d'une autre licence. Le navigateur ne reçoit que le voisin où chaque carré se vide ; les surfaces, les bassins et les chemins se recomptent dans `core/rivers` (moins d'une demi-seconde), et un test les confronte à ce qui est publié. Les deux images portent des codes, pas des couleurs : leurs valeurs sont espacées pour survivre à un navigateur qui brouille les images relues.
+
+**Ce que la carte ne dit pas.** Un carré fait environ 9 km : un ruisseau, un barrage ou un canal n'y est pas, et un départ près d'une ligne de partage peut tomber du mauvais côté. La longueur compte les détours mesurés dans la source : le Mississippi sort à moins d'un dixième de sa longueur publiée.
+
+**Les noms** sont portés du plus long fleuve au plus court, ses trous comblés : sinon le nom de chaque affluent coupait celui du fleuve à son confluent. Un nom tenu moins de 60 km ne se dit pas, sauf celui où la goutte tombe.
+
+**Le dessin** : `components/celestial/RiverMapShell` (bassins au plus proche voisin, jamais lissés : entre deux codes, il y aurait un troisième océan ; fleuves en traits, les petits de près seulement), et `ui/rainLayer` pour les gouttes.
+
 ## La Terre se remplit (lot 80, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `the-earth-fills-up` (étape `showPeople`) : un point par million de personnes depuis 12 000 ans, le cercle qui contient la moitié de l'humanité, et combien vivaient à moins de 100 km de l'endroit touché.

@@ -1,0 +1,93 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "raindrop-to-the-sea",
+  "title": {
+    "en": "A raindrop’s way to the sea",
+    "fr": "Une goutte de pluie jusqu’à la mer",
+    "es": "Una gota de lluvia hasta el mar",
+    "pt-BR": "Uma gota de chuva até o mar"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showRain"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Each color leads to one ocean: green to the Atlantic, red to the Pacific, purple to the Indian Ocean, blue to the Arctic. On the yellow land, the water never reaches any ocean.",
+        "fr": "Chaque couleur mène à un océan : le vert à l’Atlantique, le rouge au Pacifique, le violet à l’océan Indien, le bleu à l’Arctique. Sur les terres jaunes, l’eau n’atteint aucun océan.",
+        "es": "Cada color lleva a un océano: el verde al Atlántico, el rojo al Pacífico, el morado al Índico, el azul al Ártico. En las tierras amarillas, el agua no llega a ningún océano.",
+        "pt-BR": "Cada cor leva a um oceano: o verde ao Atlântico, o vermelho ao Pacífico, o roxo ao Índico, o azul ao Ártico. Nas terras amarelas, a água não chega a nenhum oceano."
+      }
+    },
+    {
+      "kind": "showRain",
+      "place": "alps"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Four drops fall close together in the Swiss Alps. They part: one goes to the North Sea, one to the Mediterranean, one to the Adriatic and one to the Black Sea.",
+        "fr": "Quatre gouttes tombent tout près l’une de l’autre, dans les Alpes suisses. Elles se séparent : une va à la mer du Nord, une à la Méditerranée, une à l’Adriatique et une à la mer Noire.",
+        "es": "Cuatro gotas caen muy cerca unas de otras, en los Alpes suizos. Se separan: una va al mar del Norte, una al Mediterráneo, una al Adriático y una al mar Negro.",
+        "pt-BR": "Quatro gotas caem bem perto umas das outras, nos Alpes suíços. Elas se separam: uma vai ao mar do Norte, uma ao Mediterrâneo, uma ao Adriático e uma ao mar Negro."
+      }
+    },
+    {
+      "kind": "showRain",
+      "place": "montana"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In Montana, in the United States, three neighboring drops leave for three oceans: the Pacific, the Arctic through Hudson Bay, and the Atlantic through the Gulf of Mexico.",
+        "fr": "Dans le Montana, aux États-Unis, trois gouttes voisines partent vers trois océans : le Pacifique, l’Arctique par la baie d’Hudson, et l’Atlantique par le golfe du Mexique.",
+        "es": "En Montana, en Estados Unidos, tres gotas vecinas salen hacia tres océanos: el Pacífico, el Ártico por la bahía de Hudson, y el Atlántico por el golfo de México.",
+        "pt-BR": "Em Montana, nos Estados Unidos, três gotas vizinhas partem para três oceanos: o Pacífico, o Ártico pela baía de Hudson, e o Atlântico pelo golfo do México."
+      }
+    },
+    {
+      "kind": "showRain",
+      "place": "itasca"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Mississippi begins at Lake Itasca. Its water needs about three months to reach the sea, 3,800 kilometers (2,350 miles) farther on.",
+        "fr": "Le Mississippi naît au lac Itasca. Son eau met environ trois mois pour atteindre la mer, 3 800 kilomètres (2 350 miles) plus loin.",
+        "es": "El Misisipi nace en el lago Itasca. Su agua tarda unos tres meses en llegar al mar, 3800 kilómetros (2350 millas) más lejos.",
+        "pt-BR": "O Mississippi nasce no lago Itasca. Sua água leva cerca de três meses para chegar ao mar, 3.800 quilômetros (2.350 milhas) adiante."
+      }
+    },
+    {
+      "kind": "showRain",
+      "place": "amazon"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This drop falls in Peru, quite near the Pacific. But the mountains bar its way: it crosses the whole continent to the Atlantic. The Amazon alone carries one fifth of all the river water that reaches the oceans.",
+        "fr": "Cette goutte tombe au Pérou, tout près du Pacifique. Mais les montagnes lui barrent la route : elle traverse tout le continent, jusqu’à l’Atlantique. À elle seule, l’Amazone porte un cinquième de l’eau que les fleuves versent dans les océans.",
+        "es": "Esta gota cae en Perú, muy cerca del Pacífico. Pero las montañas le cierran el paso: cruza todo el continente hasta el Atlántico. El Amazonas solo lleva una quinta parte del agua que los ríos vierten en los océanos.",
+        "pt-BR": "Esta gota cai no Peru, bem perto do Pacífico. Mas as montanhas barram seu caminho: ela atravessa todo o continente até o Atlântico. Sozinho, o Amazonas leva um quinto da água que os rios despejam nos oceanos."
+      }
+    },
+    {
+      "kind": "showRain",
+      "place": "moscow"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "From Moscow, the drop goes down the Volga to the Caspian Sea. No river leaves it: the water can only evaporate, and fall again as rain somewhere else.",
+        "fr": "De Moscou, la goutte descend la Volga jusqu’à la mer Caspienne. Aucun fleuve n’en sort : l’eau ne peut que s’évaporer, puis retomber en pluie ailleurs.",
+        "es": "Desde Moscú, la gota baja por el Volga hasta el mar Caspio. Ningún río sale de él: el agua solo puede evaporarse, y volver a caer como lluvia en otro lugar.",
+        "pt-BR": "De Moscou, a gota desce o Volga até o mar Cáspio. Nenhum rio sai dele: a água só pode evaporar, e cair de novo como chuva em outro lugar."
+      }
+    }
+  ]
+}

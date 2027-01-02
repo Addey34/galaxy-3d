@@ -85,6 +85,7 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
   choix, celui de la Terre vue de Mars, et refait la mesure de 1769 qui a donné la distance du Soleil.
 - **Tsunamis et grands séismes** : la fiche de la Terre fait courir la vague de onze tsunamis, une heure par seconde, et
   chaque côte s'allume à l'heure où l'eau est arrivée ; plus tous les tsunamis connus et les grands séismes.
+- **Une goutte de pluie jusqu'à la mer** : touchez une terre, et suivez l'eau de ruisseau en fleuve jusqu'à l'océan où elle finit.
 - **La Terre se remplit** : un point par million de personnes, d'il y a 12 000 ans à aujourd'hui, et combien vivaient à moins de 100 km de l'endroit touché.
 - **Les grands voyageurs** : dix animaux suivis par une balise, de la mouette de Sabine au zèbre, chacun sur son vrai chemin, jour par jour.
 - **Plus lourd ici, plus léger là** : la carte des endroits où la Lune et Mars attirent plus fort, et ce que marquerait la balance à l'endroit touché.

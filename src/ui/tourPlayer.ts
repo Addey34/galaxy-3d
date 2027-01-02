@@ -515,6 +515,7 @@ export function setupTourPlayer(
       case 'showGravity':
       case 'showTravellers':
       case 'showPeople':
+      case 'showRain':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -865,6 +866,7 @@ export function setupTourPlayer(
       showGravity: onGlobe('showGravity'),
       showTravellers: onGlobe('showTravellers'),
       showPeople: onGlobe('showPeople'),
+      showRain: onGlobe('showRain'),
       showMoonHeat: onGlobe('showMoonHeat'),
       showDustDevils: onGlobe('showDustDevils'),
       showLaunches: onGlobe('showLaunches'),

@@ -743,6 +743,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la coque d’une carte de mesures (lots 73 à 76), partagée par les couches qui en posent une sur un globe ; aucune au démarrage.',
   },
   {
+    chunk: 'rainLayer',
+    reason:
+      'les bassins et le chemin de la pluie (lot 81), importés par un bloc de la fiche de la Terre et par une visite qui les montre.',
+  },
+  {
     chunk: 'peopleLayer',
     reason:
       'un point par million de personnes (lot 80), importé par un bloc de la fiche de la Terre et par une visite qui le montre.',

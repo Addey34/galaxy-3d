@@ -51,6 +51,7 @@ import { setupDriftBlock } from './driftBlock';
 import { setupGravityBlock } from './gravityBlock';
 import { setupTravellersBlock } from './travellersBlock';
 import { setupPeopleBlock } from './peopleBlock';
+import { setupRainBlock } from './rainBlock';
 import { setupLightningBlock } from './lightningBlock';
 import { setupTsunamisBlock } from './tsunamisBlock';
 import { setupNewCratersBlock } from './newCratersBlock';
@@ -103,6 +104,7 @@ export function setupCardBlocks(
   setupGravityBlock(api, bodyInfo);
   setupTravellersBlock(api, bodyInfo);
   setupPeopleBlock(api, bodyInfo);
+  setupRainBlock(api, bodyInfo);
   setupSeaLevelBlock(api, bodyInfo);
   setupEruptionsBlock(api, bodyInfo, observation);
   setupTsunamisBlock(api, bodyInfo, observation.playback);

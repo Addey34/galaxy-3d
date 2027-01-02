@@ -3139,6 +3139,28 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cada punto se leyó en el mapa del estudio. Las sondas no miran todos los lugares por igual: un vacío no prueba que no los haya.',
   'devils.hours':
     'Viven de día: se ven de {first} a {last}, sobre todo entre {from} y {to}, cuando el Sol está alto.',
+  'rain.label': 'Una gota de lluvia hasta el mar',
+  'rain.lead':
+    'Una gota de lluvia baja, de arroyo en río. Toque una tierra para ver adónde va.',
+  'rain.show': 'Mostrar adónde va la lluvia',
+  'rain.ocean.closed': 'Sin salida: el agua se evapora',
+  'rain.ocean.atlantic': 'Hacia el océano Atlántico',
+  'rain.ocean.pacific': 'Hacia el océano Pacífico',
+  'rain.ocean.indian': 'Hacia el océano Índico',
+  'rain.ocean.arctic': 'Hacia el océano Ártico',
+  'rain.place': 'Hacer llover sobre',
+  'rain.choose': 'Elegir un lugar',
+  'rain.place.alps': 'Los Alpes suizos: cuatro gotas, cuatro mares',
+  'rain.place.montana': 'Montana, EE. UU.: tres gotas, tres océanos',
+  'rain.place.itasca': 'El lago Itasca, donde nace el Misisipi',
+  'rain.place.amazon': 'Perú, donde nace el Amazonas',
+  'rain.place.moscow': 'Moscú, lejos de todo océano',
+  'rain.by': 'Ríos: {rivers}.',
+  'rain.ends': 'Llegada: {sea}, tras unos {length}.',
+  'rain.stays': 'Se detiene tras unos {length}, en una hondonada sin salida.',
+  'rain.replay': 'Hacer llover otra vez',
+  'rain.note':
+    'La región más clara es toda la tierra cuya agua acaba en el mismo lugar. El mapa sigue la forma del suelo en cuadrados de unos 9 km (6 millas): los arroyos pequeños, las presas y los canales no están.',
   'people.label': 'La Tierra se llena',
   'people.lead':
     'Cada punto es un millón de personas. Mire cómo aparecen, desde hace 12.000 años hasta hoy.',
