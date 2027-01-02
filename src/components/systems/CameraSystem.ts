@@ -13,6 +13,7 @@ import {
   altitudeRotationFactor,
 } from '@/core/altitudeZoom';
 import { horizonTiltRad } from '@/core/horizonTilt';
+import { northUpAxis, northUpShare, turnTowards } from '@/core/northUp';
 import { warmShapeLoader } from '@/components/celestial/shapeModelLoader';
 import TWEEN, { Group as TweenGroup } from '@tweenjs/tween.js';
 import * as THREE from 'three';
@@ -102,9 +103,12 @@ export interface CameraTarget {
  * ne change : on voit la planète tourner, comme avant.
  */
 const CO_ROTATION_RADII = 1.1;
+const SCENE_UP = new THREE.Vector3(0, 1, 0);
 
 /** Durée (s) du retour du relevé vers l'horizon après une plongée, au premier geste. */
 const TILT_RELEASE_S = 0.6;
+/** Vitesse à laquelle l'image peut se redresser (radians par seconde) : un quart de tour en une seconde. */
+const NORTH_TURN_RATE = 1.6;
 /** Au-delà (radians), la vue a changé par un geste, pas par l'arrondi d'une image à l'autre. */
 const ASIDE_GESTURE = 1e-5;
 /** Rotation maximale de la planète vue de la lune, par image (radians) : soit un tour en une seconde à 60 images par seconde. */
@@ -277,7 +281,9 @@ export class CameraSystem {
         THREE.MathUtils.degToRad(this.camera.fov),
         this.controls.rotateSpeed
       );
-    rotate._rotateLeft = (angle) => rotateLeft(angle * orbit());
+    // Loin de l'équateur, un tour complet fait moins de chemin : sans cela le sol ne suivait que la moitié du geste au-dessus de la Suède.
+    rotate._rotateLeft = (angle) =>
+      rotateLeft(angle * orbit() * this._parallelGain);
     rotate._rotateUp = (angle) => rotateUp(angle * orbit());
     rotate._pan = (dx, dy) => {
       const k = motion();
@@ -312,6 +318,7 @@ export class CameraSystem {
    * mode) et lance un vol animé de la caméra vers lui. Le corps sera ensuite suivi.
    */
   setTarget(bodyName: string): void {
+    this._reading = null;
     const body = this._target(bodyName)?.group;
     if (!body) {
       Logger.warn(`[CameraSystem] Body "${bodyName}" not found`);
@@ -713,6 +720,7 @@ export class CameraSystem {
     if (!this._tiltHeld && this._tiltShare < 1)
       this._tiltShare = Math.min(1, this._tiltShare + _delta / TILT_RELEASE_S);
     this._updateClipPlanes();
+    this._turnNorthUp(_delta);
     this.controls.update();
     this._tiltTowardsHorizon();
   }
@@ -883,6 +891,71 @@ export class CameraSystem {
     this._lastSpin.copy(this._spinNow);
     this._lastSpinOf = name;
   }
+
+  /**
+   * Redresse l'image, le nord du monde en haut, quand on s'approche de son sol (`core/northUp`, lot 88). C'est l'AXE de la commande qui
+   * bascule, pas l'image : la caméra ne bouge pas, et un glissé fait toujours tourner autour de ce qui est en haut. OrbitControls ne lit
+   * `camera.up` qu'à sa création : on repose ses deux rotations.
+   */
+  private _turnNorthUp(delta: number): void {
+    const name = this.currentTarget?.name;
+    const target = name ? this._target(name) : undefined;
+    const wanted = this._upWanted.set(0, 1, 0);
+    this._parallelGain = 1;
+    if (name && target?.getSpinQuaternion) {
+      const pole = this._pole
+        .set(0, 1, 0)
+        .applyQuaternion(target.getSpinQuaternion(this._spinNow));
+      // Mesuré depuis le corps, pas depuis la visée : pendant un vol, elle est encore entre deux mondes.
+      const away = target.group
+        .getWorldPosition(this._upAway)
+        .sub(this.camera.position)
+        .negate();
+      const distance = away.length();
+      const radius =
+        target.renderedRadius?.() ??
+        (target.group.userData['radius'] as number | undefined) ??
+        0;
+      const slant = 90 - THREE.MathUtils.radToDeg(away.angleTo(pole));
+      const share = northUpShare(
+        distance,
+        radius,
+        slant,
+        this._reading === this.currentTarget
+      );
+      northUpAxis(pole, share, wanted);
+      this._parallelGain = THREE.MathUtils.lerp(
+        1,
+        1 / Math.max(0.2, Math.cos(THREE.MathUtils.degToRad(slant))),
+        share
+      );
+    }
+    const { up } = this.camera;
+    if (up.equals(wanted)) return;
+    turnTowards(
+      up,
+      wanted,
+      prefersReducedMotion() ? Math.PI : delta * NORTH_TURN_RATE
+    );
+    const controls = this.controls as unknown as {
+      _quat?: THREE.Quaternion;
+      _quatInverse?: THREE.Quaternion;
+    };
+    controls._quat?.setFromUnitVectors(up, SCENE_UP);
+    if (controls._quat) controls._quatInverse?.copy(controls._quat).invert();
+  }
+  private _parallelGain = 1;
+  /** Le monde sur lequel on a plongé vers un lieu (`readMap`) ; un vol, même vers lui, l'oublie. */
+  private _reading: object | null = null;
+
+  /** On va regarder un lieu : le nord se met en haut, même vu de haut (`ui/placeDive`). */
+  readMap(): void {
+    this._reading = this.currentTarget;
+  }
+
+  private readonly _upWanted = new THREE.Vector3();
+  private readonly _upAway = new THREE.Vector3();
+  private readonly _pole = new THREE.Vector3();
 
   /**
    * Relève la visée vers l'horizon près du sol (`core/horizonTilt.ts`), APRÈS `controls.update()`
@@ -1390,11 +1463,11 @@ export class CameraSystem {
     distance: number;
   } | null {
     if (!this.controls) return null;
-    return {
-      azimuthDeg: THREE.MathUtils.radToDeg(this.controls.getAzimuthalAngle()),
-      polarDeg: THREE.MathUtils.radToDeg(this.controls.getPolarAngle()),
-      distance: this.controls.getDistance(),
-    };
+    // Dans le repère de la SCÈNE, comme `applyViewAngles` : ceux de la commande suivent l'axe qui bascule près d'un sol (`_turnNorthUp`).
+    const angles = viewAnglesFromDirection(
+      this.camera.position.clone().sub(this.controls.target)
+    );
+    return angles && { ...angles, distance: this.controls.getDistance() };
   }
 
   /**

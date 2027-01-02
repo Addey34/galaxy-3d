@@ -168,6 +168,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
       ).toBeLessThan(180);
     });
 
+    it('les forêts perdues ont moins de 400 jours : une année de plus chaque printemps', () => {
+      const { retrieved } = JSON.parse(
+        readFileSync('public/assets/forest-loss/index.json', 'utf8')
+      ) as { retrieved: string };
+      expect(
+        snapshotAgeDays(retrieved, new Date()),
+        `relevé du ${retrieved} : relancer « pnpm forests:generate --refresh »`
+      ).toBeLessThan(400);
+    });
+
     it('l’ozone du pôle Sud a moins de 320 jours : une saison de plus chaque automne', () => {
       const { retrieved } = JSON.parse(
         readFileSync('public/assets/ozone-hole/index.json', 'utf8')

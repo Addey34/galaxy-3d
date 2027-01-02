@@ -79,6 +79,7 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   'gravity.plate': 'un lieu et un poids : la même mise en forme',
   'drift.country': 'un pays et un nombre : la même mise en forme',
   'compass.plate': 'une année et une direction : la même mise en forme',
+  'forest.area.metric': 'une surface et son unité : la même mise en forme',
   'ozone.now': 'une date et une surface : la même mise en forme',
   'seaice.plate': 'un mois et une étendue : la même mise en forme',
   'warming.plate': 'une année et un écart : la même mise en forme',

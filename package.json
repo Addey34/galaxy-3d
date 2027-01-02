@@ -102,6 +102,7 @@
     "nightlights:generate": "node scripts/generate-night-lights.mjs",
     "orbitcrowd:generate": "node scripts/generate-orbit-crowd.mjs",
     "ozone:generate": "node scripts/generate-ozone-hole.mjs",
+    "forests:generate": "node scripts/generate-forest-loss.mjs",
     "redspot:generate": "node scripts/generate-red-spot.mjs",
     "tsunamis:generate": "node scripts/generate-tsunamis.mjs",
     "icejets:generate": "node scripts/generate-ice-jets.mjs",

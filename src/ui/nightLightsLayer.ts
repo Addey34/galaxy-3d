@@ -22,6 +22,7 @@ import { intlLocale, t } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import {
   createGlobeMarks,
+  freeDive,
   takeGlobe,
   type GlobeEnvironment,
   type GlobeMarks,
@@ -71,21 +72,10 @@ export function periodText(file: NightLightsFile, period: number): string {
 export const lightCountry = (code: string): string =>
   new Intl.DisplayNames(intlLocale(), { type: 'region' }).of(code) ?? code;
 
-/** Ce qu'on met en face ; `over` : la fiche couvre le tiers droit d'un grand écran, la légende d'une visite le bas. */
-export function lightsDive(id: LightView, over: 'card' | 'caption'): DivePlace {
-  const { lat, lon, frameKm } = lightPlace(id)!;
-  const wide = window.innerWidth > 900;
-  const turn = frameKm / 111;
-  const shrink = Math.cos((lat * Math.PI) / 180);
-  return {
-    body: LIGHTS_WORLD,
-    name: '',
-    lat: lat - (over === 'caption' ? turn * 0.2 : wide ? 0 : -turn * 0.35),
-    lon: lon + (over === 'card' && wide ? (turn * 0.45) / shrink : 0),
-    diameterKm: frameKm,
-    unmarked: true,
-  };
-}
+export const lightsDive = (
+  id: LightView,
+  over: 'card' | 'caption'
+): DivePlace => freeDive(LIGHTS_WORLD, lightPlace(id)!, over);
 
 let shared: NightLightsLayer | null = null;
 

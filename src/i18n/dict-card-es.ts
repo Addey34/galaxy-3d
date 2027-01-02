@@ -3147,6 +3147,56 @@ export const cardEs: Record<CardMessageKey, string> = {
   'redspot.now': '{year}: {width} de ancho, es decir, {count} veces la Tierra.',
   'redspot.note':
     'Los cuatro primeros anchos los publicó la NASA. Galaxy midió los tres últimos en los mapas de Hubble que muestra, con un margen de unos 500 km (300 millas). El planeta se gira para que la Mancha esté al sol. Para un año sin mapa, el ancho de entonces se dibuja sobre el mapa más reciente. Nadie sabe si la tormenta dejará de encogerse o desaparecerá.',
+  'forest.label': 'Los bosques que desaparecen, y por qué',
+  'forest.lead':
+    'Desde {year}, los satélites detectan cada trozo de bosque que desaparece. Este es el mapa, con un color por causa. Perder árboles no siempre es perder el bosque: en unos lugares vuelve a crecer, en otros nunca.',
+  'forest.show': 'Mostrar el mapa en el globo',
+  'forest.only': 'Causas mostradas',
+  'forest.all': 'Todas',
+  'forest.group.farms': 'Campos y pastos que se quedan',
+  'forest.group.fire': 'Fuego',
+  'forest.group.logging': 'Tala de madera',
+  'forest.group.shifting': 'Campos pequeños, pronto abandonados',
+  'forest.group.built': 'Minas, ciudades y carreteras',
+  'forest.group.nature': 'Tormentas, crecidas, insectos',
+  'forest.cause.farms': 'campos o pastos',
+  'forest.cause.mines': 'minas o energía',
+  'forest.cause.shifting': 'campos pequeños, pronto abandonados',
+  'forest.cause.logging': 'tala de madera',
+  'forest.cause.fire': 'fuego',
+  'forest.cause.towns': 'ciudades o carreteras',
+  'forest.cause.nature': 'tormentas, crecidas o insectos',
+  'forest.now': '{who}, de {first} a {last}: {area} de árboles perdidos',
+  'forest.area.metric': '{area} km²',
+  'forest.area.imperial': '{area} millas cuadradas',
+  'forest.none': '{who}: no se cuenta bosque aquí',
+  'forest.few': 'menos del {percent}',
+  'forest.touch': 'Toque un país para ver lo que ha perdido, y por qué.',
+  'forest.here': 'Causa principal en el lugar que tocó: {cause}.',
+  'forest.here.none': 'Ninguna pérdida detectada justo donde tocó.',
+  'forest.place.world': 'El mundo',
+  'forest.place.amazon': 'Brasil, talado para campos y pastos',
+  'forest.place.indonesia': 'Indonesia, convertida en plantaciones',
+  'forest.place.congo': 'El Congo, junto a los caminos',
+  'forest.place.sweden': 'Suecia, talada y replantada',
+  'forest.place.siberia': 'Siberia en llamas',
+  'forest.place.gold': 'Perú, por el oro',
+  'forest.story.world':
+    'Cerca de un tercio de los árboles perdidos no volverá a crecer: sobre todo campos y pastos han ocupado su lugar. El resto puede volver a crecer, a veces después de décadas.',
+  'forest.story.amazon':
+    'En rosa, el bosque carcomido desde el sur para hacer campos y pastos. Más al norte, su corazón sigue en pie. En 2025, Brasil perdió mucho menos bosque antiguo que el año anterior.',
+  'forest.story.indonesia':
+    'Campos y plantaciones han reemplazado el bosque, en Sumatra y Borneo. En este mapa, las palmas aceiteras y los árboles de caucho cuentan como cultivos, no como bosque.',
+  'forest.story.congo':
+    'Estos hilos verdes siguen los caminos y los ríos. Las familias abren un campo pequeño, lo cultivan unos años y luego dejan que el bosque vuelva y van un poco más lejos. Pero hay cada vez más gente que alimentar, y el bosque antiguo también se tala.',
+  'forest.story.sweden':
+    'Casi todo es azul: se corta la madera para papel y tablas, y luego el bosque se replanta o vuelve a crecer solo. El mapa muestra una pérdida, pero el bosque se queda.',
+  'forest.story.siberia':
+    'Incendios inmensos, lejos de cualquier ciudad. Estos bosques siempre han ardido y vuelto a crecer, pero el calor y la sequía hacen que los incendios sean más frecuentes y más violentos.',
+  'forest.story.gold':
+    'En blanco, la cicatriz que dejan los buscadores de oro junto a los ríos, en la región de Madre de Dios: casi un tercio de los árboles perdidos allí.',
+  'forest.note':
+    'El mapa va de {first} a {last}. Cada punto toma el color de su causa principal, hallada por una computadora entrenada con lugares revisados a simple vista. Los satélites ven cada vez mejor: los años recientes no se comparan del todo con los primeros. Los árboles que vuelven a crecer no se cuentan.',
   'ozone.label': 'El agujero de la capa de ozono',
   'ozone.lead':
     'Muy por encima de nosotros, un gas detiene la mayoría de los rayos dañinos del Sol: el ozono. Reunido al nivel del suelo, formaría una capa de solo {thickness}. Cada primavera desde los años 1980, gran parte desaparece sobre la Antártida.',

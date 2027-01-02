@@ -15,6 +15,7 @@ import {
   createInstrumentCanvas,
   type InstrumentCanvas,
 } from './instrumentCanvas';
+import type { DivePlace } from './placeDive';
 
 export interface Spot {
   x: number;
@@ -29,6 +30,25 @@ export interface GlobeEnvironment {
   onFrame(paint: () => void): void;
   /** La date de la scène, pour une couche qui la suit. */
   now?(): Date;
+}
+
+/** Ce qu'on met en face ; `over` : la fiche couvre le tiers droit d'un grand écran, la légende d'une visite le bas. */
+export function freeDive(
+  body: string,
+  { lat, lon, frameKm }: { lat: number; lon: number; frameKm: number },
+  over: 'card' | 'caption'
+): DivePlace {
+  const wide = window.innerWidth > 900;
+  const turn = frameKm / 111;
+  const shrink = Math.cos((lat * Math.PI) / 180);
+  return {
+    body,
+    name: '',
+    lat: lat - (over === 'caption' ? turn * 0.2 : wide ? 0 : -turn * 0.35),
+    lon: lon + (over === 'card' && wide ? (turn * 0.45) / shrink : 0),
+    diameterKm: frameKm,
+    unmarked: true,
+  };
 }
 
 /** Une couche qui cadre elle-même tout le globe. */

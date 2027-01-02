@@ -113,3 +113,49 @@ export function eachRow(bytes, source, onRow) {
   });
   return { columns, rows, ...place };
 }
+
+/**
+ * Une image à plusieurs canaux d'un octet, rangée en carreaux (lot 87) : `onTile(octets, x, y, canaux)` pour chacun, les canaux d'un point
+ * l'un après l'autre. Un carreau sans octets, ou fait d'une seule valeur, revient comme les autres.
+ */
+export function eachTile(bytes, source, onTile) {
+  const fail = (why) => {
+    throw new Error(`${source} : ${why}`);
+  };
+  if (bytes.toString('latin1', 0, 2) !== 'II' || bytes.readUInt16LE(2) !== 42)
+    fail('TIFF petit-boutien attendu');
+  const ifd = bytes.readUInt32LE(4);
+  const tags = new Map();
+  for (let i = 0; i < bytes.readUInt16LE(ifd); i += 1) {
+    const at = ifd + 2 + i * 12;
+    const wide = { 3: 2, 4: 4 }[bytes.readUInt16LE(at + 2)];
+    if (!wide) continue;
+    const n = bytes.readUInt32LE(at + 4);
+    const from = wide * n <= 4 ? at + 8 : bytes.readUInt32LE(at + 8);
+    tags.set(
+      bytes.readUInt16LE(at),
+      Array.from({ length: n }, (_, k) =>
+        bytes.readUIntLE(from + wide * k, wide)
+      )
+    );
+  }
+  const one = (tag, otherwise) => tags.get(tag)?.[0] ?? otherwise;
+  const bands = one(277, 1);
+  if (one(259) !== 5 || one(317, 1) !== 1 || one(284, 1) !== 1)
+    fail('LZW sans prédicteur, canaux mêlés, attendu');
+  if (tags.get(258).some((bits) => bits !== 8))
+    fail('canaux d’un octet attendus');
+  const [columns, rows, wide, high] = [one(256), one(257), one(322), one(323)];
+  const across = Math.ceil(columns / wide);
+  const tile = new Uint8Array(wide * high * bands);
+  tags.get(324).forEach((from, k) => {
+    tile.fill(0);
+    const length = tags.get(325)[k];
+    if (length) {
+      const got = lzw(bytes.subarray(from, from + length), tile, 0);
+      if (got !== tile.length) fail(`carreau ${k} : ${got} octets`);
+    }
+    onTile(tile, (k % across) * wide, Math.floor(k / across) * high, bands);
+  });
+  return { columns, rows, wide, high };
+}

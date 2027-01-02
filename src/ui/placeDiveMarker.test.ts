@@ -69,6 +69,7 @@ async function build() {
     },
     getViewAngles: () => ({ azimuthDeg: 0, polarDeg: 90, distance: 1e9 }),
     holdLevelView: () => {},
+    readMap: () => {},
     applyViewAngles: () => {
       applied += 1;
     },

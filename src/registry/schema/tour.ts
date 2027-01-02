@@ -24,6 +24,7 @@ import { RED_SPOT_IDS } from '@/core/redSpot';
 import { LIGHT_VIEWS } from '@/core/nightLights';
 import { CROWD_VIEWS } from '@/core/orbitCrowd';
 import { OZONE_VIEWS } from '@/core/ozoneHole';
+import { FOREST_VIEWS } from '@/core/forestLoss';
 import { RAIN_PLACES } from '@/core/rivers';
 import { TRAVELLERS } from '@/core/travellers';
 import { COMPASS_PLACES } from '@/core/magneticPole';
@@ -308,6 +309,13 @@ const step = z.discriminatedUnion('kind', [
       world: z.enum(LIGHTNING_WORLDS),
       month: z.number().int().min(1).max(12).optional(),
       place: z.enum(LIGHTNING_PLACE_IDS).optional(),
+    })
+    .strict(),
+  /** `showForest` (lot 87) montre les arbres perdus depuis 2001, une couleur par cause, à un endroit raconté. */
+  z
+    .object({
+      kind: z.literal('showForest'),
+      view: z.enum(FOREST_VIEWS),
     })
     .strict(),
   /**

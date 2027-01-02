@@ -11634,6 +11634,24 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Le nord en haut près d'un sol (lot 88, 2027-01-02)
+
+**Le défaut.** La caméra gardait partout l'axe de la scène (le pôle de l'écliptique) en haut. Un lieu de l'équateur terrestre arrivait penché de 23 degrés, la Suède couchée (elle est près du pôle de l'écliptique), un lieu d'Uranus presque à l'horizontale.
+
+**La règle** (`core/northUp.ts`, `CameraSystem._turnNorthUp`) : au-delà de 2,6 rayons rien ne change, on voit le monde pencher ; sous 1,7 rayon le pôle nord du monde est en haut ; entre les deux, l'axe passe de l'un à l'autre. Une plongée vers un lieu (`CameraSystem.readMap`) redresse dès 4,2 rayons, jusqu'au prochain vol : on lit une carte. La distance seule ne suffisait pas, la visite des saisons de Mars montre son axe penché à 4 rayons. Au-dessus de 76 degrés de latitude l'axe de la scène revient, entier à 86 : le pôle se traverse d'un glissé, comme avant. L'image ne tourne jamais à plus de 1,6 radian par seconde (immédiat sous `prefers-reduced-motion`).
+
+**C'est l'axe de la commande qui bascule, pas l'image** : `camera.up` et les deux rotations internes d'OrbitControls. La caméra ne bouge pas, et un glissé tourne autour de ce qui est en haut. Un glissé de côté compte l'inverse du cosinus de la latitude, pour que le sol suive le doigt. `getViewAngles` et `applyViewAngles` restent dans le repère de la SCÈNE : les liens partagés d'avant gardent leur cadrage.
+
+## Les forêts qui disparaissent, et pourquoi (lot 87, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `forest-loss` (étape `showForest`) : les arbres perdus depuis 2001, une couleur par cause, sept endroits racontés, une seule cause à la fois si on veut, et ce que le monde ou le pays touché a perdu année par année.
+
+**Les données** (`scripts/generate-forest-loss.mjs`) : la carte de Sims et al. 2025 (WRI et Google DeepMind, CC BY 4.0, 1 km, 2001 à 2025), lue dans son GeoTIFF en carreaux par `eachTile` (`scripts/lib/tiff-strips.mjs`) (`sharp` refuse ses huit bandes), ramenée à des cases de 5 km (8 km au téléphone) : la cause la plus fréquente, et la part des carrés touchés en six marches. Un octet par case, sans perte. Les surfaces par pays viennent d'Our World in Data, d'après Global Forest Watch, et s'arrêtent un an plus tôt. Les pays touchés se lisent dans la carte des lumières de la nuit (`night-lights/lands.webp`), un test tient les deux d'accord.
+
+**Ce qu'il ne faut pas dire.** Que toute perte est une déforestation : un tiers environ l'est, le reste peut repousser. Que la carte donne une quantité : elle nomme une cause par carré. Que les pertes montent d'année en année sans le dire aussi des satellites : la détection s'est améliorée.
+
+**Le dessin** (`components/celestial/ForestShell.ts`, sur `inkShell`) : six parts, une par groupe de causes (quatre de quatre bits dans une texture, deux dans une autre), lissées et réduites séparément. Une seule texture de numéros de causes aurait montré, entre deux causes voisines, une troisième qui n'existe pas. **Une couleur de légende se vérifie par l'aller-retour** `filmic(beforeFilmic(x))` : un bleu trop vif sortait violet. **Le nom du pays** s'écrit sur la carte, qui n'a pas de frontières.
+
 ## Le trou dans la couche d'ozone (lot 86, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `ozone-hole` (étape `showOzone`) : l'ozone au-dessus du pôle Sud, une carte par an depuis 1979, six moments racontés, les années qui défilent, et l'ozone au-dessus de l'endroit touché, dit en millimètres de gaz ramené au sol.

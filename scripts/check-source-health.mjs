@@ -227,6 +227,22 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `forests:generate` lit (lot 87). */
+export const FOREST_PAGES = [
+  {
+    url: 'https://zenodo.org/api/records/19485190',
+    word: 'drivers_forest_loss_1km_2001_2025',
+  },
+  {
+    url: 'https://ourworldindata.org/grapher/tree-cover-loss-by-dominant-driver.csv?csvType=filtered&country=OWID_WRL&useColumnShortNames=true',
+    word: 'tree_cover_loss_ha__category_logging',
+  },
+  {
+    url: 'https://www.wri.org/insights/forest-loss-drivers-data-trends',
+    word: 'permanent land use change',
+  },
+];
+
 /** Ce que `ozone:generate` lit (lot 86). */
 export const OZONE_PAGES = [
   {
@@ -855,6 +871,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...FOREST_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'forêts perdues',
   })),
   ...OZONE_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1502,6 +1523,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...FOREST_PAGES,
     ...OZONE_PAGES,
     ...ORBIT_CROWD_PAGES,
     ...NIGHT_LIGHTS_PAGES,

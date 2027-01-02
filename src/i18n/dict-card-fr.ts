@@ -3154,6 +3154,56 @@ export const cardFr: Record<CardMessageKey, string> = {
   'redspot.now': '{year} : {width} de large, soit {count} fois la Terre.',
   'redspot.note':
     'Les quatre premières largeurs sont publiées par la NASA. Galaxy a mesuré les trois dernières sur les cartes de Hubble qu’il montre, à 500 km (300 miles) près. La planète est tournée pour que la Tache soit au soleil. Pour une année sans carte, la largeur d’alors est dessinée sur la carte la plus récente. Personne ne sait si la tempête cessera de rétrécir ou disparaîtra.',
+  'forest.label': 'Les forêts qui disparaissent, et pourquoi',
+  'forest.lead':
+    'Depuis {year}, des satellites repèrent chaque bout de forêt qui disparaît. En voici la carte, avec une couleur par cause. Perdre des arbres n’est pas toujours perdre la forêt : ici elle repousse, là jamais.',
+  'forest.show': 'Montrer la carte sur le globe',
+  'forest.only': 'Causes montrées',
+  'forest.all': 'Toutes',
+  'forest.group.farms': 'Champs et pâturages qui restent',
+  'forest.group.fire': 'Feu',
+  'forest.group.logging': 'Coupe de bois',
+  'forest.group.shifting': 'Petits champs, vite abandonnés',
+  'forest.group.built': 'Mines, villes et routes',
+  'forest.group.nature': 'Tempêtes, crues, insectes',
+  'forest.cause.farms': 'champs ou pâturages',
+  'forest.cause.mines': 'mines ou énergie',
+  'forest.cause.shifting': 'petits champs, vite abandonnés',
+  'forest.cause.logging': 'coupe de bois',
+  'forest.cause.fire': 'feu',
+  'forest.cause.towns': 'villes ou routes',
+  'forest.cause.nature': 'tempêtes, crues ou insectes',
+  'forest.now': '{who}, de {first} à {last} : {area} d’arbres perdus',
+  'forest.area.metric': '{area} km²',
+  'forest.area.imperial': '{area} milles carrés',
+  'forest.none': '{who} : pas de forêt comptée ici',
+  'forest.few': 'moins de {percent}',
+  'forest.touch': 'Touchez un pays pour voir ce qu’il a perdu, et pourquoi.',
+  'forest.here': 'Cause principale à l’endroit touché : {cause}.',
+  'forest.here.none': 'Aucune perte repérée juste à l’endroit touché.',
+  'forest.place.world': 'Le monde',
+  'forest.place.amazon': 'Le Brésil, défriché pour les champs',
+  'forest.place.indonesia': 'L’Indonésie, devenue plantations',
+  'forest.place.congo': 'Le Congo, au bord des routes',
+  'forest.place.sweden': 'La Suède, coupée et replantée',
+  'forest.place.siberia': 'La Sibérie en feu',
+  'forest.place.gold': 'Le Pérou, pour l’or',
+  'forest.story.world':
+    'Environ un tiers des arbres perdus ne repousseront pas : surtout des champs et des pâturages ont pris leur place. Le reste peut repousser, parfois après des dizaines d’années.',
+  'forest.story.amazon':
+    'En rose, la forêt grignotée par le sud pour faire des champs et des pâturages. Plus au nord, son cœur tient encore debout. En 2025, le Brésil a perdu bien moins de forêt ancienne que l’année d’avant.',
+  'forest.story.indonesia':
+    'Des champs et des plantations ont remplacé la forêt, à Sumatra et à Bornéo. Sur cette carte, les palmiers à huile et les hévéas comptent comme des cultures, pas comme une forêt.',
+  'forest.story.congo':
+    'Ces fils verts suivent les routes et les rivières. Des familles ouvrent un petit champ, le cultivent quelques années, puis laissent revenir la forêt et vont un peu plus loin. Mais il y a de plus en plus de monde à nourrir, et la vieille forêt est entamée aussi.',
+  'forest.story.sweden':
+    'Presque tout est bleu : on coupe le bois pour le papier et les planches, puis la forêt est replantée ou repousse seule. La carte montre une perte, mais la forêt reste.',
+  'forest.story.siberia':
+    'D’immenses incendies, loin de toute ville. Ces forêts ont toujours brûlé, puis repoussé, mais la chaleur et la sécheresse rendent les feux plus fréquents et plus violents.',
+  'forest.story.gold':
+    'En blanc, la cicatrice laissée par les chercheurs d’or au bord des rivières, dans la région de Madre de Dios : près d’un tiers des arbres perdus là-bas.',
+  'forest.note':
+    'La carte va de {first} à {last}. Chaque point prend la couleur de sa cause principale, trouvée par un ordinateur entraîné sur des endroits vérifiés à l’œil. Les satellites voient de mieux en mieux : les années récentes ne se comparent pas tout à fait aux premières. Les arbres qui repoussent ne sont pas comptés.',
   'ozone.label': 'Le trou dans la couche d’ozone',
   'ozone.lead':
     'Très haut au-dessus de nous, un gaz arrête la plupart des rayons dangereux du Soleil : l’ozone. Rassemblé au niveau du sol, il ne ferait qu’une couche de {thickness}. Chaque printemps depuis les années 1980, une grande part disparaît au-dessus de l’Antarctique.',

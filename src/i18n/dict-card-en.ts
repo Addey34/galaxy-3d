@@ -3139,6 +3139,56 @@ export const cardEn = {
   'redspot.now': '{year}: {width} wide, or {count} times the Earth.',
   'redspot.note':
     'The first four widths were published by NASA. Galaxy measured the last three on the Hubble maps it shows, to within about 500 km (300 miles). The planet is turned so that the Spot is in sunlight. For a year without a map, the old width is drawn on the newest map. Nobody knows if the storm will stop shrinking or disappear.',
+  'forest.label': 'Vanishing forests, and why',
+  'forest.lead':
+    'Since {year}, satellites have spotted every patch of trees that disappears. Here is the map, with one color for each cause. Losing trees does not always mean losing the forest: in some places it grows back, in others never.',
+  'forest.show': 'Show the map on the globe',
+  'forest.only': 'Causes shown',
+  'forest.all': 'All of them',
+  'forest.group.farms': 'Fields and pastures that stay',
+  'forest.group.fire': 'Fire',
+  'forest.group.logging': 'Logging',
+  'forest.group.shifting': 'Small fields, soon abandoned',
+  'forest.group.built': 'Mines, towns and roads',
+  'forest.group.nature': 'Storms, floods, insects',
+  'forest.cause.farms': 'fields or pastures',
+  'forest.cause.mines': 'mines or energy',
+  'forest.cause.shifting': 'small fields, soon abandoned',
+  'forest.cause.logging': 'logging',
+  'forest.cause.fire': 'fire',
+  'forest.cause.towns': 'towns or roads',
+  'forest.cause.nature': 'storms, floods or insects',
+  'forest.now': '{who}, {first} to {last}: {area} of trees lost',
+  'forest.area.metric': '{area} km²',
+  'forest.area.imperial': '{area} square miles',
+  'forest.none': '{who}: no forest counted here',
+  'forest.few': 'under {percent}',
+  'forest.touch': 'Touch a country to see what it has lost, and why.',
+  'forest.here': 'Main cause at the spot you touched: {cause}.',
+  'forest.here.none': 'No loss spotted right where you touched.',
+  'forest.place.world': 'The world',
+  'forest.place.amazon': 'Brazil, cleared for fields and pasture',
+  'forest.place.indonesia': 'Indonesia, turned into plantations',
+  'forest.place.congo': 'The Congo, along the roads',
+  'forest.place.sweden': 'Sweden, cut and regrown',
+  'forest.place.siberia': 'Siberia, on fire',
+  'forest.place.gold': 'Peru, for gold',
+  'forest.story.world':
+    'About a third of the trees lost will not grow back: mostly fields and pastures have taken their place. The rest can grow back, sometimes after decades.',
+  'forest.story.amazon':
+    'In pink, the forest eaten away from the south by fields and pastures. Farther north, its heart still stands. In 2025, Brazil lost much less old forest than the year before.',
+  'forest.story.indonesia':
+    'Fields and plantations have replaced the forest here, on Sumatra and Borneo. On this map, oil palms and rubber trees count as crops, not as forest.',
+  'forest.story.congo':
+    'These green threads follow roads and rivers. Families clear a small field, farm it for a few years, then let the forest come back and go a little farther. But there are more and more people to feed, and old forest is being cut too.',
+  'forest.story.sweden':
+    'Almost everything is blue: wood is cut for paper and planks, then the forest is replanted or grows back by itself. The map shows a loss, but the forest stays.',
+  'forest.story.siberia':
+    'Huge fires, far from any town. These forests have always burned and grown back, but heat and drought now make fires more frequent and more severe.',
+  'forest.story.gold':
+    'In white, the scar left by gold diggers along the rivers, in the Madre de Dios region: nearly a third of the trees lost there.',
+  'forest.note':
+    'The map covers {first} to {last}. Each dot takes the color of its main cause, found by a computer trained on places that people checked by eye. Satellites see better and better: recent years are not quite comparable with the first ones. Trees that grow back are not counted.',
   'ozone.label': 'The hole in the ozone layer',
   'ozone.lead':
     'High above us, a gas stops most of the harmful rays of the Sun: ozone. Gathered at ground level, all of it would make a layer only {thickness} thick. Every spring since the 1980s, much of it disappears above Antarctica.',
