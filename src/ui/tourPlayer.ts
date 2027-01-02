@@ -60,6 +60,7 @@ import type { EruptionLayer } from './eruptionLayer';
 import type { SeaLevelLayer } from './seaLevelLayer';
 import type { LaunchLayer } from './launchLayer';
 import type { DevilLayer } from './dustDevilLayer';
+import type { MoonHeatLayer } from './moonHeatLayer';
 import type { LightningLayer } from './lightningLayer';
 import type { TsunamiLayer } from './tsunamiLayer';
 import type { TransitStage } from './transitStage';
@@ -325,6 +326,7 @@ export function setupTourPlayer(
   let seaLevel: SeaLevelLayer | undefined;
   let launches: LaunchLayer | undefined;
   let devils: DevilLayer | undefined;
+  let moonHeat: MoonHeatLayer | undefined;
   let transitStage: TransitStage | undefined;
   let ancientEarth: AncientEarthLayer | undefined;
   let flares: FlareLayer | undefined;
@@ -505,6 +507,7 @@ export function setupTourPlayer(
       case 'showSeaLevel':
       case 'showLaunches':
       case 'showDustDevils':
+      case 'showMoonHeat':
       case 'showLightning':
       case 'showTransit':
       case 'showAncientEarth':
@@ -632,6 +635,7 @@ export function setupTourPlayer(
     seaLevel?.hide();
     launches?.hide();
     devils?.hide();
+    moonHeat?.hide();
     placeDive.halt();
     transitStage?.hide();
     ancientEarth?.hide();
@@ -922,6 +926,21 @@ export function setupTourPlayer(
           .catch(() => false);
         if (!shown || run.cancelled) return false;
         return placeDive.dive(lightning.dive(world, picked, true));
+      },
+      showMoonHeat: async (view) => {
+        if (xrTourBridge.isPresenting()) {
+          limit('dive');
+          return false;
+        }
+        overlays.closeAll();
+        const run = signal;
+        const chunk = await import('./moonHeatLayer').catch(() => null);
+        moonHeat ??= chunk?.moonHeatLayer(globeEnvironment);
+        const heat = await moonHeat?.load().catch(() => null);
+        if (!chunk || !heat || run.cancelled) return false;
+        const spot = chunk.spotOf(heat.file, view);
+        moonHeat!.show(heat, spot);
+        return placeDive.diveUntilReached(moonHeat!.dive(heat, spot, true));
       },
       showDustDevils: async (view) => {
         if (xrTourBridge.isPresenting()) {

@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "moon-hot-cold",
+  "title": {
+    "en": "The hot and the cold of the Moon",
+    "fr": "Le chaud et le froid de la Lune",
+    "es": "El calor y el frío de la Luna",
+    "pt-BR": "O calor e o frio da Lua"
+  },
+  "steps": [
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1969-07-20T20:17:40Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "showMoonHeat",
+      "view": "world"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Here is how hot the ground of the Moon is. At noon, near the equator: 121 °C, hotter than boiling water. Before dawn: 178 °C below zero. There is no air to soften anything.",
+        "fr": "Voici la température du sol de la Lune. À midi, près de l’équateur : 121 °C, plus que l’eau bouillante. Avant l’aube : 178 °C sous zéro. Aucun air n’adoucit rien.",
+        "es": "Esta es la temperatura del suelo de la Luna. Al mediodía, cerca del ecuador: 121 °C, más que el agua hirviendo. Antes del amanecer: 178 °C bajo cero. No hay aire que suavice nada.",
+        "pt-BR": "Esta é a temperatura do solo da Lua. Ao meio-dia, perto do equador: 121 °C, mais que a água fervendo. Antes do amanhecer: 178 °C abaixo de zero. Não há ar para suavizar nada."
+      }
+    },
+    {
+      "kind": "showMoonHeat",
+      "view": "apollo-11"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This is the very moment when Apollo 11 landed, on 20 July 1969. It was early morning there: about 30 °C below zero. One week later, at noon, the same ground would be above 120 °C.",
+        "fr": "C’est l’instant même où Apollo 11 s’est posé, le 20 juillet 1969. Là-bas, le matin commençait : environ 30 °C sous zéro. Une semaine plus tard, à midi, le même sol dépassait 120 °C.",
+        "es": "Es el instante mismo en que se posó el Apolo 11, el 20 de julio de 1969. Allí empezaba la mañana: unos 30 °C bajo cero. Una semana después, al mediodía, el mismo suelo superaba los 120 °C.",
+        "pt-BR": "É o instante exato em que a Apollo 11 pousou, em 20 de julho de 1969. Lá a manhã começava: cerca de 30 °C abaixo de zero. Uma semana depois, ao meio-dia, o mesmo solo passava de 120 °C."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1969-07-26T13:00:00Z"
+      }
+    },
+    {
+      "kind": "showMoonHeat",
+      "view": "pit"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Six days later, not far away, it is noon: the plain bakes at 121 °C. But a pit about 100 m deep opens here. At the bottom, in the shade, it is always about 17 °C, according to NASA. Astronauts might shelter there one day.",
+        "fr": "Six jours plus tard, non loin de là, il est midi : la plaine cuit à 121 °C. Mais un puits d’environ 100 m de profondeur s’ouvre ici. Au fond, à l’ombre, il fait toujours environ 17 °C, selon la NASA. Des astronautes s’y abriteront peut-être un jour.",
+        "es": "Seis días después, no lejos de allí, es mediodía: la llanura arde a 121 °C. Pero aquí se abre un pozo de unos 100 m de profundidad. En el fondo, a la sombra, siempre hay unos 17 °C, según la NASA. Quizá algún día se refugien allí astronautas.",
+        "pt-BR": "Seis dias depois, não longe dali, é meio-dia: a planície arde a 121 °C. Mas um poço de cerca de 100 m de profundidade se abre aqui. No fundo, à sombra, faz sempre cerca de 17 °C, segundo a NASA. Astronautas talvez se abriguem ali um dia."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-14T21:40:00Z"
+      }
+    },
+    {
+      "kind": "showMoonHeat",
+      "view": "tycho"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Here it is the end of the night. The bright spot is Tycho, a young crater full of rocks. Like a wall on a summer evening, rock keeps the heat of the day: it is about 30 °C warmer here than elsewhere at this latitude.",
+        "fr": "Ici, c’est la fin de la nuit. La tache claire est Tycho, un cratère jeune, plein de rochers. Comme un mur un soir d’été, la roche garde la chaleur du jour : il y fait environ 30 °C de plus qu’ailleurs à cette latitude.",
+        "es": "Aquí es el final de la noche. La mancha clara es Tycho, un cráter joven lleno de rocas. Como un muro en una noche de verano, la roca guarda el calor del día: hay unos 30 °C más que en otros lugares de esta latitud.",
+        "pt-BR": "Aqui é o fim da noite. A mancha clara é Tycho, uma cratera jovem cheia de rochas. Como um muro numa noite de verão, a rocha guarda o calor do dia: faz cerca de 30 °C a mais do que em outros lugares desta latitude."
+      }
+    },
+    {
+      "kind": "showMoonHeat",
+      "view": "hermite"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Near the north pole, some hollows never see the Sun. In 2009, at the bottom of Hermite, a probe measured 249 °C below zero: the coldest then known in the whole Solar System.",
+        "fr": "Près du pôle Nord, des creux ne voient jamais le Soleil. En 2009, au fond de Hermite, une sonde a mesuré 249 °C sous zéro : le plus grand froid alors connu dans tout le Système solaire.",
+        "es": "Cerca del polo norte, algunos huecos nunca ven el Sol. En 2009, en el fondo de Hermite, una sonda midió 249 °C bajo cero: el mayor frío conocido entonces en todo el Sistema Solar.",
+        "pt-BR": "Perto do polo norte, alguns buracos nunca veem o Sol. Em 2009, no fundo de Hermite, uma sonda mediu 249 °C abaixo de zero: o maior frio então conhecido em todo o Sistema Solar."
+      }
+    },
+    {
+      "kind": "showMoonHeat",
+      "view": "haworth"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "At the other pole, the floor of Haworth has probably been in shadow for more than 3 billion years. Ice that falls there never leaves: this is where we will look for water.",
+        "fr": "À l’autre pôle, le fond de Haworth est sans doute à l’ombre depuis plus de 3 milliards d’années. La glace qui y tombe n’en repart pas : c’est là qu’on cherchera de l’eau.",
+        "es": "En el otro polo, el fondo de Haworth lleva probablemente más de 3 mil millones de años a la sombra. El hielo que cae allí no se va: es donde buscaremos agua.",
+        "pt-BR": "No outro polo, o fundo de Haworth está provavelmente à sombra há mais de 3 bilhões de anos. O gelo que cai ali não vai embora: é onde procuraremos água."
+      }
+    }
+  ]
+}

@@ -3146,6 +3146,42 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Chaque point a été lu sur la carte de l’étude. Les sondes ne regardent pas tous les endroits autant : un vide ne prouve pas qu’il n’y en a pas.',
   'devils.hours':
     'Ils vivent le jour : on en voit de {first} à {last}, surtout entre {from} et {to}, quand le Soleil est haut.',
+  'moonheat.label': 'Le chaud et le froid',
+  'moonheat.lead':
+    'Aucun air n’adoucit rien : près de l’équateur, le sol passe de {high} à midi à {low} avant l’aube. Montrez la carte, puis touchez la Lune pour lire n’importe quel endroit.',
+  'moonheat.show': 'Montrer la température du sol',
+  'moonheat.pick': 'Aller à un endroit',
+  'moonheat.pick.none': 'La Lune entière',
+  'moonheat.noon': 'Sous le Soleil',
+  'moonheat.plate': '{place} : {heat}',
+  'moonheat.place.apollo-11': 'Apollo 11',
+  'moonheat.place.pit': 'Le puits de la Tranquillité',
+  'moonheat.place.tycho': 'Tycho',
+  'moonheat.place.chang-e-4': 'Chang’e 4, sur la face cachée',
+  'moonheat.place.hermite': 'Hermite, près du pôle Nord',
+  'moonheat.place.haworth': 'Haworth, près du pôle Sud',
+  'moonheat.place.touched': 'L’endroit touché',
+  'moonheat.story.apollo-11':
+    'Les deux premiers humains sur la Lune se sont posés ici tôt dans le matin lunaire, bien avant la chaleur de midi.',
+  'moonheat.story.pit':
+    'Un trou profond d’environ 100 m. Au fond, à l’ombre, il fait toujours environ {pit}, selon la NASA : un jour, un abri. Il est trop petit pour cette carte, qui montre le sol autour.',
+  'moonheat.story.tycho':
+    'Un cratère jeune, plein de rochers. La roche garde mieux la chaleur du jour que la poussière : juste avant l’aube, ce sol a {more} de plus que la moyenne de sa latitude.',
+  'moonheat.story.chang-e-4':
+    'La face cachée n’est pas une face noire : on ne la voit jamais depuis la Terre, mais le Soleil la chauffe tout autant.',
+  'moonheat.story.hermite':
+    'En 2009, au fond de ce cratère, la sonde LRO a mesuré {record}. La NASA y voit la température la plus basse mesurée jusque-là dans tout le Système solaire.',
+  'moonheat.story.haworth':
+    'Le fond de ce cratère est sans doute à l’ombre depuis plus de 3 milliards d’années. La glace qui y tombe y reste : c’est l’un des meilleurs endroits où chercher de l’eau.',
+  'moonheat.now': '{heat} en ce moment : il est {time} là-bas.',
+  'moonheat.range':
+    'En une journée lunaire : de {low} à {high}. La ligne en pointillés est à {zero}.',
+  'moonheat.axis.midnight': 'minuit',
+  'moonheat.axis.noon': 'midi',
+  'moonheat.go.noon': 'Aller à midi là-bas',
+  'moonheat.go.dawn': 'Aller à la fin de la nuit là-bas',
+  'moonheat.note':
+    'Une journée lunaire dure 29 de nos jours et demi ; on la partage en 24 heures. Ce sont des moyennes de mesures de {from} à {to}, à quelques degrés près, moins précises au lever et au coucher du Soleil. Un creux plus étroit que 15 km se fond dans ce qui l’entoure, et les éclipses ne sont pas montrées.',
   'newcraters.label': 'Cratères neufs',
   'newcraters.lead':
     '{count} trous repérés en comparant des photos prises depuis l’orbite : sur la première, le sol est intact ; sur la suivante, un caillou est tombé. D’après les secousses senties par la sonde InSight, il se creuse chaque année, sur toute la planète, {least} à {most} trous de plus de {width} de large.',

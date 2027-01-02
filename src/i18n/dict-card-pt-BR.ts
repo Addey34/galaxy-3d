@@ -3117,6 +3117,42 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
   'devils.hours':
     'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
+  'moonheat.label': 'O calor e o frio',
+  'moonheat.lead':
+    'Sem ar para suavizar nada, o solo perto do equador vai de {high} ao meio-dia a {low} antes do amanhecer. Mostre o mapa e toque na Lua para ler qualquer lugar.',
+  'moonheat.show': 'Mostrar a temperatura do solo',
+  'moonheat.pick': 'Ir a um lugar',
+  'moonheat.pick.none': 'A Lua inteira',
+  'moonheat.noon': 'Sob o Sol',
+  'moonheat.plate': '{place}: {heat}',
+  'moonheat.place.apollo-11': 'Apollo 11',
+  'moonheat.place.pit': 'O poço da Tranquilidade',
+  'moonheat.place.tycho': 'Tycho',
+  'moonheat.place.chang-e-4': 'Chang’e 4, no lado oculto',
+  'moonheat.place.hermite': 'Hermite, perto do polo norte',
+  'moonheat.place.haworth': 'Haworth, perto do polo sul',
+  'moonheat.place.touched': 'O lugar tocado',
+  'moonheat.story.apollo-11':
+    'As duas primeiras pessoas na Lua pousaram aqui cedo na manhã lunar, bem antes do calor do meio-dia.',
+  'moonheat.story.pit':
+    'Um buraco de cerca de 100 m de profundidade. No fundo, à sombra, faz sempre cerca de {pit}, segundo a NASA: um dia, um abrigo. É pequeno demais para este mapa, que mostra o solo ao redor.',
+  'moonheat.story.tycho':
+    'Uma cratera jovem, cheia de rochas. A rocha guarda o calor do dia melhor que a poeira: logo antes do amanhecer, este solo tem {more} a mais que a média da sua latitude.',
+  'moonheat.story.chang-e-4':
+    'O lado oculto não é um lado escuro: nunca o vemos da Terra, mas o Sol o aquece igual.',
+  'moonheat.story.hermite':
+    'Em 2009, no fundo desta cratera, a sonda LRO mediu {record}. Segundo a NASA, é a temperatura mais baixa medida até então em todo o Sistema Solar.',
+  'moonheat.story.haworth':
+    'O fundo desta cratera está provavelmente à sombra há mais de 3 bilhões de anos. O gelo que cai ali fica: é um dos melhores lugares para procurar água.',
+  'moonheat.now': '{heat} agora: lá são {time}.',
+  'moonheat.range':
+    'Em um dia lunar: de {low} a {high}. A linha pontilhada está em {zero}.',
+  'moonheat.axis.midnight': 'meia-noite',
+  'moonheat.axis.noon': 'meio-dia',
+  'moonheat.go.noon': 'Ir ao meio-dia de lá',
+  'moonheat.go.dawn': 'Ir ao fim da noite de lá',
+  'moonheat.note':
+    'Um dia lunar dura 29 dos nossos dias e meio; nós o dividimos em 24 horas. São médias de medições de {from} a {to}, com margem de alguns graus, menos precisas ao nascer e ao pôr do Sol. Um buraco com menos de 15 km se confunde com o entorno, e os eclipses não são mostrados.',
   'newcraters.label': 'Crateras novas',
   'newcraters.lead':
     '{count} buracos encontrados ao comparar fotos tiradas da órbita: na primeira, o solo está intacto; na seguinte, uma pedra caiu. Pelos tremores que a sonda InSight sentiu, abrem-se a cada ano, em todo o planeta, de {least} a {most} buracos com mais de {width} de largura.',

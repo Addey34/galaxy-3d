@@ -3,6 +3,7 @@ import type { EruptionView } from './eruptions';
 import type { SeaPlaceId } from './seaLevel';
 import type { ToldSite } from './launchSites';
 import type { DevilView } from './dustDevils';
+import type { HeatView } from './moonHeat';
 import type { LightningPlaceId, LightningWorld } from './lightning';
 import type { TsunamiView } from './tsunamis';
 import type { PlatePlaceId } from './ancientEarth';
@@ -101,6 +102,8 @@ export type TourStep =
   /** Un séisme de la Lune ou de Mars, nommé comme dans le relevé livré. */
   | { kind: 'showQuakes'; world: 'moon' | 'mars'; quake: string }
   | { kind: 'showVolcanoes'; volcano?: string | undefined }
+  /** La température du sol de la Lune, entière ou en un lieu. */
+  | { kind: 'showMoonHeat'; view: HeatView }
   /** Un tourbillon de Mars, ou tous par saison. */
   | { kind: 'showDustDevils'; view: DevilView }
   /** Les bases de lancement ; `site` : l'une d'elles de près ; `play` : les années défilent depuis `year`. */
@@ -202,7 +205,8 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
       step.kind === 'showEruptions' ||
       step.kind === 'showSeaLevel' ||
       step.kind === 'showLaunches' ||
-      step.kind === 'showDustDevils'
+      step.kind === 'showDustDevils' ||
+      step.kind === 'showMoonHeat'
     )
       names.add('earth');
     if (step.kind === 'showLightning') names.add(step.world);
@@ -312,6 +316,8 @@ export interface TourRuntimeHost {
   showLightning(
     view: Omit<Extract<TourStep, { kind: 'showLightning' }>, 'kind'>
   ): Promise<boolean>;
+  /** Montre la température du sol de la Lune à l'heure de la scène, et ce lieu. */
+  showMoonHeat(view: HeatView): Promise<boolean>;
   /** Montre ce tourbillon de Mars, de côté en Exploration, ou les lieux où l'on en a vu. */
   showDustDevils(view: DevilView): Promise<boolean>;
   /** Montre les bases de lancement cette année-là, et va à celle qu'on nomme ; sans elle, le globe entier. */
@@ -627,6 +633,7 @@ export async function runTour(
       case 'showSeaLevel':
       case 'showLaunches':
       case 'showDustDevils':
+      case 'showMoonHeat':
       case 'showLightning':
       case 'showAncientEarth':
       case 'showPlates':
@@ -675,26 +682,28 @@ export async function runTour(
                             ? host.showTsunamis(step.view)
                             : step.kind === 'showEruptions'
                               ? host.showEruptions(step.view)
-                              : step.kind === 'showDustDevils'
-                                ? host.showDustDevils(step.view)
-                                : step.kind === 'showLaunches'
-                                  ? host.showLaunches(step, attempt > 0)
-                                  : step.kind === 'showSeaLevel'
-                                    ? host.showSeaLevel(step, attempt > 0)
-                                    : step.kind === 'showLightning'
-                                      ? host.showLightning(step)
-                                      : step.kind === 'showAncientEarth'
-                                        ? host.showAncientEarth(
-                                            step,
-                                            attempt > 0
-                                          )
-                                        : step.kind === 'showPlates'
-                                          ? host.showPlates(step.place)
-                                          : host.showEvents(
-                                              step.layer,
-                                              step.dive,
-                                              step.frameKm
-                                            )))
+                              : step.kind === 'showMoonHeat'
+                                ? host.showMoonHeat(step.view)
+                                : step.kind === 'showDustDevils'
+                                  ? host.showDustDevils(step.view)
+                                  : step.kind === 'showLaunches'
+                                    ? host.showLaunches(step, attempt > 0)
+                                    : step.kind === 'showSeaLevel'
+                                      ? host.showSeaLevel(step, attempt > 0)
+                                      : step.kind === 'showLightning'
+                                        ? host.showLightning(step)
+                                        : step.kind === 'showAncientEarth'
+                                          ? host.showAncientEarth(
+                                              step,
+                                              attempt > 0
+                                            )
+                                          : step.kind === 'showPlates'
+                                            ? host.showPlates(step.place)
+                                            : host.showEvents(
+                                                step.layer,
+                                                step.dive,
+                                                step.frameKm
+                                              )))
           )
             break;
           await waitUntil(() => !host.isDiving(), signal);

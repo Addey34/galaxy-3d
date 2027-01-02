@@ -1,0 +1,60 @@
+.bi-heat-scale {
+  margin: var(--sp-2) 0 var(--sp-4);
+}
+.bi-heat-scale[hidden],
+.bi-heat-hours[hidden],
+.bi-heat-curve[hidden] {
+  display: none;
+}
+.bi-heat-bar {
+  height: 10px;
+  border-radius: 5px;
+}
+.bi-heat-ticks {
+  position: relative;
+  height: 1.3em;
+  font-size: var(--fs-2);
+}
+.bi-heat-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.bi-heat-ticks span:first-child {
+  transform: none;
+}
+.bi-heat-ticks span:last-child {
+  transform: translateX(-100%);
+}
+.bi-heat .bi-notable-place {
+  margin-top: var(--sp-2);
+}
+.bi-heat-now {
+  font-weight: 600;
+}
+.bi-heat-curve {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+.bi-heat-line {
+  fill: none;
+  stroke: #f1834c;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.bi-heat-freezing,
+.bi-heat-cursor {
+  stroke: #ffffff;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.bi-heat-freezing {
+  stroke-dasharray: 3 4;
+  opacity: 0.5;
+}
+.bi-heat-hours {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-2);
+}
