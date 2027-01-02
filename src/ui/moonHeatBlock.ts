@@ -3,7 +3,6 @@
  * l'heure de la scène et tout au long de la journée lunaire. Le dessin est `ui/moonHeatLayer`, le calcul `core/moonHeat`. Rien ne se charge
  * avant l'ouverture du bloc.
  */
-import * as THREE from 'three';
 import { nextMoonHour } from '@/config/moonHour';
 import { formatIsoDay } from '@/core/dateText';
 import {
@@ -13,12 +12,12 @@ import {
   warmerThanBand,
   type MoonHeat,
 } from '@/core/moonHeat';
-import { pickGeographic } from '@/core/surfacePick';
 import { onUnitSystemChange } from '@/core/units';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import Logger from '@/utils/Logger';
 import type { BodyInfoPanel } from './bodyInfo';
+import { onGlobeTap } from './globeTap';
 import {
   HEAT_WORLD,
   heatGapText,
@@ -34,8 +33,6 @@ import './moonHeatBlock.css';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const CURVE = { width: 240, height: 80, from: 20, to: 410 } as const;
-/** Au-delà, le doigt a tourné la Lune : il n'a rien touché. */
-const TAP_PX = 6;
 /** L'option d'un endroit touché, qui n'est pas dans la liste. */
 const TOUCHED = 'touched';
 /** La fin de la nuit : l'heure la plus froide, à peu près. */
@@ -47,7 +44,7 @@ export function setupMoonHeatBlock(
 ): void {
   const anchor = document.getElementById('quakes');
   if (!anchor) return;
-  const { camera, renderer } = api.cameraSystem;
+  const { camera } = api.cameraSystem;
   const om = api.orbitalMechanics;
   const layer = moonHeatLayer({
     camera,
@@ -336,48 +333,15 @@ export function setupMoonHeatBlock(
       requestPlaceDive(layer.dive(heat, spot));
     });
 
-  // Toucher la Lune : le lieu sous le doigt, sans bouger la caméra.
-  let pressed: { id: number; x: number; y: number } | null = null;
-  const canvas = renderer.domElement;
-  canvas.addEventListener(
-    'pointerdown',
-    ({ isPrimary, pointerId, clientX, clientY }) => {
-      pressed = isPrimary ? { id: pointerId, x: clientX, y: clientY } : null;
+  onGlobeTap(
+    api,
+    HEAT_WORLD,
+    () => heat !== null && layer.isShown() && !block.hidden,
+    (lat, lon) => {
+      layer.show(heat!, { lat, lon, id: null });
+      tell();
     }
   );
-  canvas.addEventListener('pointerup', ({ pointerId, clientX, clientY }) => {
-    const start = pressed;
-    pressed = null;
-    const moon = api.sceneSystem.getBody(HEAT_WORLD);
-    if (
-      !start ||
-      start.id !== pointerId ||
-      Math.hypot(clientX - start.x, clientY - start.y) > TAP_PX ||
-      !heat ||
-      !moon ||
-      !layer.isShown() ||
-      block.hidden
-    )
-      return;
-    const rect = canvas.getBoundingClientRect();
-    const origin = camera.getWorldPosition(new THREE.Vector3());
-    const direction = new THREE.Vector3(
-      ((clientX - rect.left) / rect.width) * 2 - 1,
-      1 - ((clientY - rect.top) / rect.height) * 2,
-      0.5
-    )
-      .unproject(camera)
-      .sub(origin)
-      .normalize();
-    const hit = pickGeographic(origin, direction, moon);
-    if (!hit) return;
-    layer.show(heat, {
-      lat: hit.latitudeDeg,
-      lon: hit.longitudeDeg,
-      id: null,
-    });
-    tell();
-  });
 
   onLocaleChange(write);
   onUnitSystemChange(write);

@@ -1,0 +1,16 @@
+.bi-warming-chart {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+.bi-warming-chart[hidden] {
+  display: none;
+}
+.bi-warming-chart .is-now {
+  stroke: #ffffff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.bi-warming .bi-notable-place {
+  margin: var(--sp-1) 0 var(--sp-2);
+}

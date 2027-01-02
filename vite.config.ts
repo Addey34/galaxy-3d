@@ -2015,6 +2015,7 @@ export default defineConfig({
               url.pathname.startsWith('/assets/launches/') ||
               url.pathname.startsWith('/assets/dust-devils/') ||
               url.pathname.startsWith('/assets/moon-heat/') ||
+              url.pathname.startsWith('/assets/warming/') ||
               url.pathname.startsWith('/assets/tsunamis/') ||
               url.pathname.startsWith('/assets/ancient-earth/') ||
               url.pathname.startsWith('/assets/mars-sky/') ||

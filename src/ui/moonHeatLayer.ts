@@ -24,6 +24,7 @@ import {
   type GlobeEnvironment,
   type GlobeMarks,
 } from './globeMarks';
+import { greyBytes } from './greyImage';
 import type { DivePlace } from './placeDive';
 
 export const HEAT_WORLD = 'moon';
@@ -80,35 +81,6 @@ let shared: MoonHeatLayer | null = null;
 /** La même couche pour la fiche et pour les visites. */
 export function moonHeatLayer(env: HeatEnvironment): MoonHeatLayer {
   return (shared ??= create(env));
-}
-
-/** Les octets d'une image en gris, relus tels qu'ils ont été écrits. */
-async function bytesOf(blob: Blob, file: MoonHeatFile): Promise<Uint8Array> {
-  const image = await createImageBitmap(blob, {
-    colorSpaceConversion: 'none',
-    premultiplyAlpha: 'none',
-  });
-  const { width, height } = image;
-  if (width !== file.columns || height !== file.rows * file.steps)
-    throw new Error('température : image inattendue');
-  const canvas = document.createElement('canvas');
-  const ground = new Uint8Array(width * height);
-  // Par heure : une image de 4 320 lignes dépasse ce qu'un téléphone accepte de peindre d'un coup.
-  canvas.width = width;
-  canvas.height = file.rows;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-  let sum = 0;
-  for (let step = 0; step < file.steps; step++) {
-    ctx.drawImage(image, 0, -step * file.rows);
-    const { data } = ctx.getImageData(0, 0, width, file.rows);
-    const from = step * width * file.rows;
-    for (let i = 0; i < width * file.rows; i++)
-      sum += ground[from + i] = data[i * 4]!;
-  }
-  image.close();
-  if (Math.abs(sum / ground.length - file.mean) > 1)
-    throw new Error('température : ce navigateur brouille les images relues');
-  return ground;
 }
 
 function create(env: HeatEnvironment): MoonHeatLayer {
@@ -193,7 +165,7 @@ function create(env: HeatEnvironment): MoonHeatLayer {
         return {
           file,
           hours: new Uint16Array(hours),
-          ground: await bytesOf(image, file),
+          ground: await greyBytes(image, { ...file, count: file.steps }),
         };
       });
       // Une carte qui n'est pas venue se redemande à la fois suivante.

@@ -128,6 +128,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
       ).toBeLessThan(120);
     });
 
+    it('le réchauffement de la Terre a moins de 380 jours', () => {
+      const { retrieved } = JSON.parse(
+        readFileSync('public/assets/warming/index.json', 'utf8')
+      ) as { retrieved: string };
+      expect(
+        snapshotAgeDays(retrieved, new Date()),
+        `relevé du ${retrieved} : relancer « pnpm warming:generate --refresh »`
+      ).toBeLessThan(380);
+    });
+
     it('les lancements de fusées ont moins de 180 jours', () => {
       const { retrieved } = JSON.parse(
         readFileSync('public/assets/launches/sites.json', 'utf8')

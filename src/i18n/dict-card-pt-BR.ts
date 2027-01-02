@@ -3117,6 +3117,31 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cada ponto foi lido no mapa do estudo. As sondas não olham todos os lugares por igual: um vazio não prova que não existam.',
   'devils.hours':
     'Eles vivem de dia: são vistos das {first} às {last}, sobretudo entre {from} e {to}, quando o Sol está alto.',
+  'warming.label': 'A Terra está esquentando',
+  'warming.lead':
+    'Cada cor diz quanto um ano foi mais quente ou mais frio que a média de {from} a {to}, naquele lugar. Mostre o mapa e toque no globo para ler qualquer lugar.',
+  'warming.show': 'Mostrar o mapa do ano',
+  'warming.pick.none': 'O globo inteiro',
+  'warming.place.arctic': 'O Ártico, em Svalbard',
+  'warming.place.cold-spot': 'A mancha fria do Atlântico',
+  'warming.place.el-nino': 'O Pacífico do El Niño',
+  'warming.plate': '{year}: {heat}',
+  'warming.unknown': 'medições insuficientes',
+  'warming.year.part': '{year}, até {month}',
+  'warming.story.arctic':
+    'Em nenhum lugar a Terra esquenta tão rápido quanto no Ártico. Uma das grandes razões: o gelo marinho, claro, devolvia a luz do Sol ao espaço; a água escura que o substitui guarda o calor.',
+  'warming.story.cold-spot':
+    'Um dos raros lugares que esfriaram. Os cientistas suspeitam das grandes correntes que trazem água quente para cá: elas estariam enfraquecendo. O ar também tem seu papel.',
+  'warming.story.el-nino':
+    'A cada poucos anos, os ventos alísios enfraquecem e a água quente volta para a América: é o El Niño. As barras vermelhas mais altas são os seus anos.',
+  'warming.change.warmer':
+    'De {from} a {to}, fez {heat} a mais do que de {first} a {last}.',
+  'warming.change.colder':
+    'De {from} a {to}, fez {heat} a menos do que de {first} a {last}.',
+  'warming.change.unknown':
+    'Ninguém media aqui em {from}: não dá para dizer quanto mudou desde então.',
+  'warming.note':
+    'Um valor cobre cerca de 200 km e, longe das estações meteorológicas, é completado pelas mais próximas, até 1.200 km. Onde não há nenhuma, o mapa deixa a Terra à mostra. No mar, é a temperatura da água.',
   'moonheat.label': 'O calor e o frio',
   'moonheat.lead':
     'Sem ar para suavizar nada, o solo perto do equador vai de {high} ao meio-dia a {low} antes do amanhecer. Mostre o mapa e toque na Lua para ler qualquer lugar.',

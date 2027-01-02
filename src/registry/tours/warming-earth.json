@@ -1,0 +1,98 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "warming-earth",
+  "title": {
+    "en": "The warming Earth, year by year",
+    "fr": "La Terre se réchauffe, année par année",
+    "es": "La Tierra se calienta, año tras año",
+    "pt-BR": "A Terra esquenta, ano após ano"
+  },
+  "steps": [
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "showWarming",
+      "year": 1909
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This is the Earth in 1909. Blue: colder than usual; red: warmer. “Usual” is the average of the years 1951 to 1980. Where nobody was measuring, the map leaves a hole.",
+        "fr": "Voici la Terre en 1909. En bleu, plus froid que d’habitude ; en rouge, plus chaud. « D’habitude », c’est la moyenne des années 1951 à 1980. Là où personne ne mesurait, la carte laisse un trou.",
+        "es": "Esta es la Tierra en 1909. En azul, más frío que de costumbre; en rojo, más cálido. «De costumbre» es la media de los años 1951 a 1980. Donde nadie medía, el mapa deja un hueco.",
+        "pt-BR": "Esta é a Terra em 1909. Em azul, mais frio que o habitual; em vermelho, mais quente. «Habitual» é a média dos anos de 1951 a 1980. Onde ninguém media, o mapa deixa um buraco."
+      }
+    },
+    {
+      "kind": "showWarming",
+      "year": 1909,
+      "play": true
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Now let the years go by, until today. For a long time, blue and red take turns. Then, from the 1980s on, red wins.",
+        "fr": "Laissons passer les années, jusqu’à aujourd’hui. Longtemps, le bleu et le rouge alternent. Puis, à partir des années 1980, le rouge l’emporte.",
+        "es": "Dejemos pasar los años, hasta hoy. Durante mucho tiempo, el azul y el rojo se alternan. Luego, a partir de los años 1980, gana el rojo.",
+        "pt-BR": "Deixemos passar os anos, até hoje. Por muito tempo, o azul e o vermelho se alternam. Depois, a partir dos anos 1980, o vermelho vence."
+      }
+    },
+    {
+      "kind": "showWarming",
+      "year": 2024
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "2024: the globe is 1.3 °C warmer than usual. The eleven warmest full years since 1880 are the last eleven, from 2015 to 2025.",
+        "fr": "2024 : le globe a 1,3 °C de plus que d’habitude. Les onze années complètes les plus chaudes depuis 1880 sont les onze dernières, de 2015 à 2025.",
+        "es": "2024: el globo está 1,3 °C más cálido que de costumbre. Los once años completos más cálidos desde 1880 son los once últimos, de 2015 a 2025.",
+        "pt-BR": "2024: o globo está 1,3 °C mais quente que o habitual. Os onze anos completos mais quentes desde 1880 são os onze últimos, de 2015 a 2025."
+      }
+    },
+    {
+      "kind": "showWarming",
+      "year": 2025,
+      "place": "arctic"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Arctic warms more than twice as fast as the globe. One of the main reasons: bright sea ice sent the sunlight back to space, and the dark water that replaces it keeps the heat.",
+        "fr": "L’Arctique se réchauffe plus de deux fois plus vite que le globe. L’une des grandes raisons : la banquise claire renvoyait la lumière du Soleil vers l’espace, et l’eau sombre qui la remplace garde la chaleur.",
+        "es": "El Ártico se calienta a más del doble de velocidad que el globo. Una de las grandes razones: el hielo marino, claro, devolvía la luz del Sol al espacio, y el agua oscura que lo reemplaza guarda el calor.",
+        "pt-BR": "O Ártico esquenta mais de duas vezes mais rápido que o globo. Uma das grandes razões: o gelo marinho, claro, devolvia a luz do Sol ao espaço, e a água escura que o substitui guarda o calor."
+      }
+    },
+    {
+      "kind": "showWarming",
+      "year": 2015,
+      "place": "cold-spot"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Yet in 2015, a blue spot remains south of Greenland. It is one of the rare places that have cooled in a century. Scientists suspect the great currents that bring warm water here: they may be weakening.",
+        "fr": "Pourtant, en 2015, une tache bleue résiste au sud du Groenland. C’est l’un des rares endroits qui se sont refroidis en un siècle. Les scientifiques soupçonnent les grands courants qui amènent ici l’eau chaude : ils faibliraient.",
+        "es": "Sin embargo, en 2015 una mancha azul resiste al sur de Groenlandia. Es uno de los raros lugares que se han enfriado en un siglo. Los científicos sospechan de las grandes corrientes que traen aquí el agua cálida: se estarían debilitando.",
+        "pt-BR": "No entanto, em 2015 uma mancha azul resiste ao sul da Groenlândia. É um dos raros lugares que esfriaram em um século. Os cientistas suspeitam das grandes correntes que trazem água quente para cá: elas estariam enfraquecendo."
+      }
+    },
+    {
+      "kind": "showWarming",
+      "year": 2015,
+      "place": "el-nino"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same year, the Pacific is burning: this is El Niño. Every few years, the trade winds weaken and warm water flows back toward America. In the Earth’s card, touch the globe to see the history of your own region.",
+        "fr": "La même année, le Pacifique brûle : c’est El Niño. Toutes les quelques années, les alizés faiblissent et l’eau chaude revient vers l’Amérique. Dans la fiche de la Terre, touchez le globe pour voir l’histoire de votre région.",
+        "es": "El mismo año, el Pacífico arde: es El Niño. Cada pocos años, los vientos alisios se debilitan y el agua cálida vuelve hacia América. En la ficha de la Tierra, toque el globo para ver la historia de su región.",
+        "pt-BR": "No mesmo ano, o Pacífico arde: é o El Niño. A cada poucos anos, os ventos alísios enfraquecem e a água quente volta para a América. Na ficha da Terra, toque no globo para ver a história da sua região."
+      }
+    }
+  ]
+}

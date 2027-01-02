@@ -3131,6 +3131,31 @@ export const cardEn = {
     'Each dot was read on the map of the study. Probes do not watch every place equally: an empty area is not proof that there are none.',
   'devils.hours':
     'They live by day: seen from {first} to {last}, mostly between {from} and {to}, when the Sun is high.',
+  'warming.label': 'The Earth is warming',
+  'warming.lead':
+    'Each color says how much warmer or colder a year was than the average of {from} to {to}, at that place. Show the map, then touch the globe to read any spot.',
+  'warming.show': 'Show the map of the year',
+  'warming.pick.none': 'The whole globe',
+  'warming.place.arctic': 'The Arctic, in Svalbard',
+  'warming.place.cold-spot': 'The cold spot of the Atlantic',
+  'warming.place.el-nino': 'The Pacific of El Niño',
+  'warming.plate': '{year}: {heat}',
+  'warming.unknown': 'not enough measurements',
+  'warming.year.part': '{year}, up to {month}',
+  'warming.story.arctic':
+    'Nowhere warms as fast as the Arctic. One of the main reasons: bright sea ice sent the sunlight back to space; the dark water that replaces it keeps the heat.',
+  'warming.story.cold-spot':
+    'One of the rare places that have cooled. Scientists suspect the great currents that bring warm water here: they may be weakening. The air plays its part too.',
+  'warming.story.el-nino':
+    'Every few years, the trade winds weaken and warm water flows back toward America: this is El Niño. The tallest red bars are its years.',
+  'warming.change.warmer':
+    'From {from} to {to}, it was {heat} warmer than from {first} to {last}.',
+  'warming.change.colder':
+    'From {from} to {to}, it was {heat} colder than from {first} to {last}.',
+  'warming.change.unknown':
+    'Nobody was measuring here in {from}: we cannot say how much it has changed since.',
+  'warming.note':
+    'One value covers about 200 km, and far from weather stations it is filled from the nearest ones, up to 1,200 km away. Where there are none, the map leaves the Earth bare. At sea, it is the temperature of the water.',
   'moonheat.label': 'Hot and cold',
   'moonheat.lead':
     'With no air to soften anything, the ground near the equator goes from {high} at noon to {low} before dawn. Show the map, then touch the Moon to read any spot.',
