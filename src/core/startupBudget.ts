@@ -753,6 +753,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'la couleur d’une donnée avant la courbe du rendu, partagée par les coques de cartes et la foule en orbite (lot 85).',
   },
   {
+    chunk: 'ozoneLayer',
+    reason:
+      'le trou dans la couche d’ozone depuis 1979 (lot 86), importé par un bloc de la fiche de la Terre et par une visite.',
+  },
+  {
     chunk: 'orbitCrowdLayer',
     reason:
       'tout ce qui tourne autour de la Terre depuis 1957 (lot 85), importé par un bloc de la fiche de la Terre et par une visite.',

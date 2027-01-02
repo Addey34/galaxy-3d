@@ -1,0 +1,45 @@
+.bi-ozone-scale {
+  margin: var(--sp-2) 0;
+}
+.bi-ozone-bar {
+  height: 12px;
+  border-radius: 3px;
+}
+.bi-ozone-ticks {
+  position: relative;
+  height: 1.6em;
+  font-size: 0.85em;
+}
+.bi-ozone-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.bi-ozone-years {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 72px;
+  margin: var(--sp-1) 0 2px;
+}
+.bi-ozone-years > span {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: #c0358f;
+  opacity: 0.55;
+}
+.bi-ozone-years > .bi-ozone-now {
+  background: #ff8fb0;
+  opacity: 1;
+}
+.bi-ozone-ends {
+  display: flex;
+  justify-content: space-between;
+}
+.bi-ozone-years[hidden],
+.bi-ozone-ends[hidden] {
+  display: none;
+}
+.bi-ozone .bi-notable-place {
+  margin: var(--sp-1) 0 var(--sp-2);
+}

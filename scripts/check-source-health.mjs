@@ -227,6 +227,22 @@ export const TSUNAMI_PAGES = [
   },
 ];
 
+/** Ce que `ozone:generate` lit (lot 86). */
+export const OZONE_PAGES = [
+  {
+    url: 'https://ozonewatch.gsfc.nasa.gov/meteorology/figures/ozone/to3area_0907-1013_toms+omi+omps.txt',
+    word: 'SH ozone hole area',
+  },
+  {
+    url: 'https://ozonewatch.gsfc.nasa.gov/facts/hole_SH.html',
+    word: '220 Dobson Units',
+  },
+  {
+    url: 'https://wmo.int/media/press-release/ozone-layer-recovery-track-helping-avoid-global-warming-05degc',
+    word: '2066 over the Antarctic',
+  },
+];
+
 /** Ce que `orbitcrowd:generate` lit, en plus du catalogue de `launches:generate` (lot 85). */
 export const ORBIT_CROWD_PAGES = [
   {
@@ -839,6 +855,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: 'page des éclairs de la Lune',
+  })),
+  ...OZONE_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'couche d’ozone',
   })),
   ...ORBIT_CROWD_PAGES.map(({ url, word }) => ({
     prefix: url,
@@ -1481,6 +1502,7 @@ export function derivedSources() {
     ...FLARE_PAGES,
     ...ANCIENT_PAGES,
     ...FLASH_PAGES,
+    ...OZONE_PAGES,
     ...ORBIT_CROWD_PAGES,
     ...NIGHT_LIGHTS_PAGES,
     ...RED_SPOT_PAGES,

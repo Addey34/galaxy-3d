@@ -11634,6 +11634,18 @@ qui a lieu à l'heure de la scène.
 
 **La caméra suit le sol.** À une heure par seconde, l'océan Indien passait de l'autre côté du globe en douze secondes : `CameraSystem.rideGround` fait tourner la caméra avec le corps à toute distance tant qu'une vague est montrée. Le trait des côtes sert à se repérer du côté de la nuit ; au demi-degré, il n'est pas dessiné de près.
 
+## Le trou dans la couche d'ozone (lot 86, 2027-01-02)
+
+**Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `ozone-hole` (étape `showOzone`) : l'ozone au-dessus du pôle Sud, une carte par an depuis 1979, six moments racontés, les années qui défilent, et l'ozone au-dessus de l'endroit touché, dit en millimètres de gaz ramené au sol.
+
+**Les données** (`scripts/generate-ozone-hole.mjs`, NASA Ozone Watch) : les jours du 7 septembre au 13 octobre de chaque année, cinq satellites (Nimbus 7, Meteor 3, Earth Probe, Aura, Suomi NPP), ramenés à une moyenne par case de deux degrés sur un. `years.webp` empile les années, puis deux jours seuls (9 septembre 2000, 24 septembre 2002). 0 : pas de mesure. 1995 est vide, 1993 n'a que dix-neuf jours.
+
+**Témoin.** La surface sous 220 unités Dobson, recomptée case par case (la nuit du pôle prise avec la bande qui l'entoure), contre la table publiée : 0,8 million de km² d'écart au plus. L'application montre la valeur publiée, sauf pour le 24 septembre 2002, que la table ne donne pas.
+
+**Ce qu'il ne faut pas dire.** Que le trou se referme d'année en année : 2026 est le septième plus grand. Ce qui tient : aucun jour n'a dépassé le 9 septembre 2000, il reste plus d'ozone au fond qu'il y a vingt ans, et les dix dernières années font un trou plus petit que celles d'autour de 2000 (`core/ozoneHole.test.ts`).
+
+**Le dessin** (`components/celestial/OzoneShell.ts`, sur `inkShell`) : deux octets par case (valeur, mesurée ou non), le bord du trou tracé en blanc à 220. La lecture saute l'année sans mesure en passant de 1994 à 1996. **La vue** : `ui/globeMarks.frameGlobe`, partagé avec la foule en orbite, met le globe dans la place que la fiche ou la légende laisse libre.
+
 ## La foule autour de la Terre (lot 85, 2027-01-02)
 
 **Ce que voit l'utilisateur.** Un bloc dans la fiche de la Terre et la visite `orbit-crowd` (étape `showCrowd`) : un point par objet suivi en orbite, mois par mois depuis octobre 1957, en trois couleurs (satellites ; étages et pièces ; débris), et six moments racontés, dont trois casses mises en blanc.
@@ -11644,7 +11656,7 @@ qui a lieu à l'heure de la scène.
 
 **Le dessin** (`components/celestial/OrbitCrowd.ts`) : tout le mouvement est calculé par la carte graphique, 120 fois plus vite que nature, arrêté sous `prefers-reduced-motion`. Le nuage est accroché au globe qui tourne : l'anneau géostationnaire y reste immobile. C'est une couche d'instrument : un point garde sa taille à l'écran.
 
-**La vue** (`ui/orbitCrowdLayer.frame`) : une plongée s'arrête à quatre rayons, l'anneau en demande davantage ; `CameraSystem.viewWide` lève la borne de recul, et la couche la rend en s'éteignant. En Éducatif, la Lune est plus près que l'anneau : le bloc le dit, et la visite se joue en Exploration.
+**La vue** (`ui/orbitCrowdLayer.frame`, sur `ui/globeMarks.frameGlobe`) : une plongée s'arrête à quatre rayons, l'anneau en demande davantage ; `CameraSystem.viewWide` lève la borne de recul, et la couche la rend en s'éteignant. En Éducatif, la Lune est plus près que l'anneau : le bloc le dit, et la visite se joue en Exploration.
 
 ## Les lumières de la nuit depuis 1992 (lot 84, 2027-01-02)
 

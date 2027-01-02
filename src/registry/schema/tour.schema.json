@@ -614,6 +614,34 @@
             "properties": {
               "kind": {
                 "type": "string",
+                "const": "showOzone"
+              },
+              "view": {
+                "type": "string",
+                "enum": [
+                  "before",
+                  "alarm",
+                  "record",
+                  "split",
+                  "small",
+                  "now"
+                ]
+              },
+              "play": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "view"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
                 "const": "showCrowd"
               },
               "view": {

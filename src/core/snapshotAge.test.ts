@@ -168,6 +168,16 @@ describe.runIf(process.env.GALAXY_SNAPSHOT_AGE_CHECK === '1')(
       ).toBeLessThan(180);
     });
 
+    it('l’ozone du pôle Sud a moins de 320 jours : une saison de plus chaque automne', () => {
+      const { retrieved } = JSON.parse(
+        readFileSync('public/assets/ozone-hole/index.json', 'utf8')
+      ) as { retrieved: string };
+      expect(
+        snapshotAgeDays(retrieved, new Date()),
+        `relevé du ${retrieved} : relancer « pnpm ozone:generate --refresh »`
+      ).toBeLessThan(320);
+    });
+
     it('les tsunamis ont moins d’un an', () => {
       const { retrieved } = JSON.parse(
         readFileSync('public/assets/tsunamis/index.json', 'utf8')

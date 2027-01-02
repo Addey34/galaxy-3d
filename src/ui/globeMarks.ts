@@ -4,6 +4,7 @@
  */
 import * as THREE from 'three';
 import type CelestialObject from '@/components/celestial/CelestialObject';
+import type { CameraSystem } from '@/components/systems/CameraSystem';
 import {
   LabelSpace,
   overlayLabelBounds,
@@ -28,6 +29,43 @@ export interface GlobeEnvironment {
   onFrame(paint: () => void): void;
   /** La date de la scène, pour une couche qui la suit. */
   now?(): Date;
+}
+
+/** Une couche qui cadre elle-même tout le globe. */
+export interface FrameEnvironment extends GlobeEnvironment {
+  cameraSystem: CameraSystem;
+}
+/**
+ * TOUT LE GLOBE DANS LA PLACE LIBRE : ce que la fiche (`card`) ou la légende d'une visite (`caption`) ne recouvre pas. `reach` : ce qu'il faut
+ * voir autour du centre, en rayons. À rendre ensuite par `viewWide(null)` et `setLensShift(0, 0)`.
+ */
+export async function frameGlobe(
+  camera: CameraSystem,
+  globe: CelestialObject,
+  {
+    over,
+    direction,
+    reach,
+  }: { over: 'card' | 'caption'; direction: THREE.Vector3; reach: number }
+): Promise<void> {
+  const { innerWidth: width, innerHeight: height } = window;
+  const wide = width > 900;
+  const tour = document.querySelector('.stour-card');
+  const right = over === 'card' && wide ? width * 0.32 : 0;
+  const top = over === 'card' && !wide ? height * 0.35 : 56;
+  const bottom =
+    (over === 'caption' && tour?.getBoundingClientRect().top) || height - 60;
+  camera.setLensShift(-right / 2, (top + bottom - height) / 2);
+  // Le rayon AFFICHÉ : en Exploration, la Terre est bien plus petite.
+  const radius =
+    (globe.group.userData['radius'] as number | undefined) ?? globe.layerRadius;
+  const free = Math.min(bottom - top, width - right) / 2;
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.camera.fov) / 2);
+  camera.viewWide({
+    direction,
+    distance: (((reach * radius) / half) * (height / 2)) / free,
+  });
+  await new Promise<void>((done) => camera.whenSettled(done));
 }
 
 export const HALO = 'rgba(8, 10, 18, 0.85)';

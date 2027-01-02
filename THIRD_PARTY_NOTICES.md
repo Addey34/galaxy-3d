@@ -866,6 +866,8 @@ generation (IGRF-14), International Association of Geomagnetism and Aeronomy, co
 <https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field>. Both free to use. Changes made by
 `scripts/generate-magnetic-pole.mjs`: positions and coefficients repacked as JSON.
 
+**Ozone over the Earth since 1979** (`public/assets/ozone-hole/`). NASA Ozone Watch, NASA Goddard Space Flight Center (<https://ozonewatch.gsfc.nasa.gov>): "public data whose release is authorized by NASA" (`data/README.txt`, read 2027-01-02). Changes made by `scripts/generate-ozone-hole.mjs`: the daily maps from September 7 to October 13 are averaged year by year on a grid of 2 by 1 degrees, in steps of two Dobson units.
+
 **Sea ice at the two poles** (`public/assets/sea-ice/`). Sea Ice Index, Version 4 (G02135), National Snow and Ice Data Center, Boulder, Colorado USA,
 <https://doi.org/10.7265/a98x-0f50>, dataset accessed 2027-01-02. Work of the United States government
 (<https://catalog.data.gov/dataset/sea-ice-index-version-4>). Changes made by `scripts/generate-sea-ice.mjs`: the monthly extent maps are packed as one

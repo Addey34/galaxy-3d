@@ -57,6 +57,7 @@
     "e2e/redSpot.spec.ts": 40,
     "e2e/nightLights.spec.ts": 40,
     "e2e/orbitCrowd.spec.ts": 40,
+    "e2e/ozoneHole.spec.ts": 40,
     "e2e/dustDevils.spec.ts": 14,
     "e2e/dustRing.spec.ts": 18,
     "e2e/earth-visual.spec.ts": 48,

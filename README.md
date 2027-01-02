@@ -85,6 +85,7 @@ démarrage complètent les contrôles de navigation, de temps et les deux modes 
   choix, celui de la Terre vue de Mars, et refait la mesure de 1769 qui a donné la distance du Soleil.
 - **Tsunamis et grands séismes** : la fiche de la Terre fait courir la vague de onze tsunamis, une heure par seconde, et
   chaque côte s'allume à l'heure où l'eau est arrivée ; plus tous les tsunamis connus et les grands séismes.
+- **Le trou dans la couche d'ozone** : l'ozone au-dessus du pôle Sud, année par année depuis 1979, le plus grand trou jamais vu, celui qui s'est coupé en deux, et pourquoi il finira par se refermer.
 - **La foule autour de la Terre** : tout ce qui est en orbite, mois par mois depuis Spoutnik, l'anneau géostationnaire, et les trois grandes casses (2007, 2009, 2021) dont on suit les morceaux.
 - **Les lumières de la nuit depuis 1992** : onze cartes, ce qui s'est allumé et ce qui s'est éteint (la Chine, l'Inde, la Syrie, l'Ukraine, la France), et la lumière du pays qu'on touche.
 - **La Grande Tache rouge rétrécit** : trois Terres y tenaient au XIXe siècle, une seule aujourd'hui ; on le voit sur les cartes de Hubble de 2015, 2020 et 2025.
